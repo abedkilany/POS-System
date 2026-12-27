@@ -40,3 +40,17 @@ No tests, analyzer, build, application, or Actions were run. No application code
 ## Resume point
 
 R10 batch 1 sequences 1–10 have been reviewed and checkpointed. Next is sequence 11, `PRD-020.concurrency`. The row-level source/evidence distinctions above are review findings only; no status changed and no test was run.
+
+## R10 batch 1 — sequences 11–15
+
+| Seq | Requirement | Candidate evidence reviewed | What it supports | Remaining boundary / next action |
+|---:|---|---|---|---|
+| 11 | `PRD-020.concurrency` | `test/runtime_audit_w10_pricing_test.dart`, revision `620119fe8537f593e0114be9d721182b243aec1d`, SHA-256 `cfd81c427f2f8f733fb7faef4e50e0c0cb3f410a44d7281b1c321b4fb2f8608d`, selector `supplier price update retains a history step and deleting one supplier does not delete another` | It concurrently creates separate supplier-price rows, replays one supplier write, independently reads SQLite, and checks history/isolation. | It does not overlap updates to the same supplier-price identity or compare all final durable rows after same-row contention. Keep partial; next witness must target repeated/concurrent update of one ID. |
+| 12 | `PRD-020.failure_atomicity` | Same pinned pricing witness. | It shows normal update history, invalid-value rejection, persisted rows, sync rows and reload. | No storage-stage failure is injected; cache/SQLite/outbox behavior after failure is unknown. Keep partial. |
+| 13 | `PRD-021.failure_atomicity` | Same pinned pricing witness. | It shows successful supplier-price deletion, independent supplier preservation, repeated deletion and reload. | No rejected delete write is observed. Keep partial; preserve the preimage and all queue effects in a late-failure witness. |
+| 14 | `PRD-023.retry_idempotency` | Same pinned pricing file, selector `price list preview requires a field and reads selected tier values`. | Reopening a preview retains chosen fields and reads selected price tiers. | The selector does not print a price list or observe a print receipt/artifact, and has no stable print replay identity. Keep partial; the print-side effect remains unproven. |
+| 15 | `PRD-024.failure_atomicity` | Same pinned pricing file, selector `quick product assignment recovers from malformed saved grid data`. | Malformed saved grid JSON is tolerated and a product can be assigned once to the recovered grid. | The product/grid cross-write is not fault-injected, and the final grid is read from the cache rather than an independent SQLite postimage. Keep partial. |
+
+## Resume point
+
+R10 batch 1 sequences 1–15 are now reviewed. Next is sequence 16, `SET-001.sync`. Existing candidate evidence cannot be promoted by this pass; all statuses remain unaccepted and `NOT_RUN`.
