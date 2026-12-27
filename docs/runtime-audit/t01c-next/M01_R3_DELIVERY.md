@@ -11,6 +11,10 @@
 
 Existing accepted evidence was not duplicated or relabeled. The routing ledger already identifies which open rows have a candidate witness and which have no pinned witness. This round did not independently establish additional behavioral evidence: the checkout available in the workspace was at `02b8cef554d2caf26b485b6813e366963d97ee49`, not the requested base, so it was not used to inspect or edit the requested snapshot. The branch was created from the requested commit through GitHub.
 
+### Checkout and continuation update
+
+After the initial inventory commit, the exact base commit was fetched and verified locally. The created branch was then fetched and checked out at `db09109a6bdcd6dc8fdf4611f3a90767f51d595c`. The workspace is now aligned to the requested branch and base ancestry. No application source, central ledger, or test file was changed in that update, and no test, analyzer, build, app, or Actions command was run. The initial 80-row inventory above is still the only delivered batch; exact checkout access removes the environment mismatch as a continuation blocker.
+
 For each row below, the first status/reason comes from the central requirements snapshot. Evidence references are existing pointers only; they are not new execution results. The routing reason/action names the precise remaining work or contract/source blocker.
 
 | Requirement | Status | Ledger / route | Existing evidence pointer | Remaining blocker and routed next step |
@@ -110,4 +114,4 @@ The following five are excluded from the 80-row scope and remain for the central
 
 ## Resume point
 
-Resume from this branch and this report. First obtain a checkout exactly at the stated base/branch head; then process the 80 rows by `tracking_lane` and priority (sales, purchases, accounting/journals, reports), validating the pinned source revision and existing witness before creating any new witness. For `SOURCE_TRACE` rows, resolve the indexed operation, contract, and source/test candidates. For `EVIDENCE_REVIEW`, verify source SHA, selector, and semantic scope; extend only the gap. For `FUNCTIONAL_DECISION` or `BLOCKED`, retain the blocker until an authorized rule or implementation exists. Route any newly found implementation defect to the central architect. Keep execution `NOT_RUN` and send the final evidence set for central review.
+Resume from the current branch head (`db09109a6bdcd6dc8fdf4611f3a90767f51d595c`); the exact base and branch are now available locally. Process the 80 rows by `tracking_lane` and priority (sales, purchases, accounting/journals, reports), validating the pinned source revision and existing witness before creating any new witness. For `SOURCE_TRACE` rows, resolve the indexed operation, contract, and source/test candidates. For `EVIDENCE_REVIEW`, verify source SHA, selector, and semantic scope; extend only the gap. For `FUNCTIONAL_DECISION` or `BLOCKED`, retain the blocker until an authorized rule or implementation exists. Route any newly found implementation defect to the central architect. Keep execution `NOT_RUN` and send the final evidence set for central review.
