@@ -19,8 +19,9 @@ class _ScannerFeedbackSettingsCardState
   }
 
   Future<void> _save(BarcodeFeedbackSettings value) async {
-    setState(() => _settings = value);
     await BarcodeFeedbackService.saveSettings(value);
+    if (!mounted) return;
+    setState(() => _settings = value);
   }
 
   @override

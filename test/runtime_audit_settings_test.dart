@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
 import 'package:ventio/data/app_store.dart';
@@ -144,25 +146,80 @@ void main() {
       },
     );
 
-    test('device-name update normalizes, persists, and records the change', () async {
-      await store.sync.ensureLoaded();
-      await store.runtime.updateDeviceName('  Front   Cash   Register  ');
+    test('scanner feedback settings roll back together on a failed write',
+        () async {
+      final db = SqliteMigrationManager.database!;
+      const soundKey = 'barcode_feedback_sound_enabled_v1';
+      const vibrationKey = 'barcode_feedback_vibration_enabled_v1';
+      const volumeKey = 'barcode_feedback_volume_v1';
+      const trigger = 'audit_fail_barcode_feedback_volume';
 
-      expect(store.runtime.identity.deviceName, 'Front Cash Register');
-      final change = store.sync.changes.lastWhere(
-        (item) => item.entityType == 'app_identity',
+      const before = BarcodeFeedbackSettings(
+        soundEnabled: true,
+        vibrationEnabled: true,
+        volume: 0.85,
       );
-      expect(change.payload['deviceName'], 'Front Cash Register');
+      await BarcodeFeedbackService.saveSettings(before);
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON settings
+        WHEN NEW.key = '$volumeKey'
+        BEGIN SELECT RAISE(ABORT, 'injected barcode feedback write failure'); END;
+      ''');
 
-      await store.runtime.reloadAllAfterDatabaseChange();
-      expect(store.runtime.identity.deviceName, 'Front Cash Register');
-
-      await expectLater(
-        store.runtime.updateDeviceName('   '),
-        throwsA(isA<ArgumentError>()),
-      );
-      expect(store.runtime.identity.deviceName, 'Front Cash Register');
+      try {
+        await expectLater(
+          BarcodeFeedbackService.saveSettings(const BarcodeFeedbackSettings(
+            soundEnabled: false,
+            vibrationEnabled: false,
+            volume: 0.2,
+          )),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+      final rows = await db.customSelect(
+        'SELECT key, value FROM settings WHERE key IN (?, ?, ?)',
+        variables: <Variable<Object>>[
+          const Variable<String>(soundKey),
+          const Variable<String>(vibrationKey),
+          const Variable<String>(volumeKey),
+        ],
+      ).get();
+      final values = <String, String>{
+        for (final row in rows)
+          row.data['key'] as String: row.data['value'] as String,
+      };
+      expect(values[soundKey], 'true');
+      expect(values[vibrationKey], 'true');
+      expect(values[volumeKey], '0.85');
+      expect(BarcodeFeedbackService.loadSettings().soundEnabled, isTrue);
+      expect(BarcodeFeedbackService.loadSettings().vibrationEnabled, isTrue);
+      expect(BarcodeFeedbackService.loadSettings().volume, 0.85);
     });
+
+    test(
+      'device-name update normalizes, persists, and records the change',
+      () async {
+        await store.sync.ensureLoaded();
+        await store.runtime.updateDeviceName('  Front   Cash   Register  ');
+
+        expect(store.runtime.identity.deviceName, 'Front Cash Register');
+        final change = store.sync.changes.lastWhere(
+          (item) => item.entityType == 'app_identity',
+        );
+        expect(change.payload['deviceName'], 'Front Cash Register');
+
+        await store.runtime.reloadAllAfterDatabaseChange();
+        expect(store.runtime.identity.deviceName, 'Front Cash Register');
+
+        await expectLater(
+          store.runtime.updateDeviceName('   '),
+          throwsA(isA<ArgumentError>()),
+        );
+        expect(store.runtime.identity.deviceName, 'Front Cash Register');
+      },
+    );
 
     test('keyboard shortcut changes persist and reset to defaults', () async {
       final defaults = SaleShortcutSettings.defaults();
