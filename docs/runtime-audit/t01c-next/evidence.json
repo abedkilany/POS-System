@@ -60064,6 +60064,36 @@
       "line": 198,
       "execution": "NOT_RUN",
       "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+    },
+    {
+      "manager": "M02",
+      "head": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+      "requirement_id": "MFG-006.failure_atomicity",
+      "witness_ref": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "AUD-T01C-ARCH-M02-MFG006-ATOMIC-ORDER-AND-OUTBOX",
+      "reason": "SQLite authoritative open manufacturing order edit stages the business payload and sync envelope; business row, sync event, pending record, queue and durable sequence share a transaction. The direct-host fixture injects separate business/event/pending/queue insertion failures and asserts durable and in-memory preimages, revision, notification and isolated sequence rollback; a subsequent retry verifies one persisted matching business row and one pending event/queue. Local static witness only, NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, multi-device replay, cross-lifecycle concurrency or legacy-backend certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 396,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "9519d5e98cb354163f18072478d164406fd89ab3fb8ae2d78292c5d20344646d"
+    },
+    {
+      "manager": "M02",
+      "head": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+      "requirement_id": "INV-001.failure_atomicity",
+      "witness_ref": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "AUD-T01C-ARCH-M02-INV001-ATOMIC-WAREHOUSE-AND-OUTBOX",
+      "reason": "SQLite authoritative warehouse creation stages the business payload and sync envelope; business row, sync event, pending record, queue and durable sequence share a transaction. The direct-host fixture injects separate business/event/pending/queue insertion failures and asserts durable and in-memory preimages, revision, notification and isolated sequence rollback; a subsequent retry verifies one persisted matching business row and one pending event/queue. Local static witness only, NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, multi-device replay, cross-lifecycle concurrency or legacy-backend certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 433,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "9519d5e98cb354163f18072478d164406fd89ab3fb8ae2d78292c5d20344646d"
     }
   ],
   "architect_decisions": {
@@ -111084,6 +111114,44 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
       }
+    },
+    "MFG-006.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "SQLite authoritative open manufacturing order edit stages the business payload and sync envelope; business row, sync event, pending record, queue and durable sequence share a transaction. The direct-host fixture injects separate business/event/pending/queue insertion failures and asserts durable and in-memory preimages, revision, notification and isolated sequence rollback; a subsequent retry verifies one persisted matching business row and one pending event/queue. Local static witness only, NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+        "requirement_id": "MFG-006.failure_atomicity",
+        "witness_ref": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+        "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+        "selector": "AUD-T01C-ARCH-M02-MFG006-ATOMIC-ORDER-AND-OUTBOX",
+        "reason": "SQLite authoritative open manufacturing order edit stages the business payload and sync envelope; business row, sync event, pending record, queue and durable sequence share a transaction. The direct-host fixture injects separate business/event/pending/queue insertion failures and asserts durable and in-memory preimages, revision, notification and isolated sequence rollback; a subsequent retry verifies one persisted matching business row and one pending event/queue. Local static witness only, NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, multi-device replay, cross-lifecycle concurrency or legacy-backend certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 396,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "9519d5e98cb354163f18072478d164406fd89ab3fb8ae2d78292c5d20344646d"
+      }
+    },
+    "INV-001.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "SQLite authoritative warehouse creation stages the business payload and sync envelope; business row, sync event, pending record, queue and durable sequence share a transaction. The direct-host fixture injects separate business/event/pending/queue insertion failures and asserts durable and in-memory preimages, revision, notification and isolated sequence rollback; a subsequent retry verifies one persisted matching business row and one pending event/queue. Local static witness only, NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+        "requirement_id": "INV-001.failure_atomicity",
+        "witness_ref": "23a6f79b446404d03a00a15fbc5125124b55cf68",
+        "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+        "selector": "AUD-T01C-ARCH-M02-INV001-ATOMIC-WAREHOUSE-AND-OUTBOX",
+        "reason": "SQLite authoritative warehouse creation stages the business payload and sync envelope; business row, sync event, pending record, queue and durable sequence share a transaction. The direct-host fixture injects separate business/event/pending/queue insertion failures and asserts durable and in-memory preimages, revision, notification and isolated sequence rollback; a subsequent retry verifies one persisted matching business row and one pending event/queue. Local static witness only, NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, multi-device replay, cross-lifecycle concurrency or legacy-backend certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 433,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "9519d5e98cb354163f18072478d164406fd89ab3fb8ae2d78292c5d20344646d"
+      }
     }
   },
   "reopened": {
@@ -115883,6 +115951,14 @@
           "INV-013.failure_atomicity",
           "INV-014.failure_atomicity",
           "INV-017.failure_atomicity"
+        ]
+      },
+      {
+        "baseline": "6b53b9c4e2e46830d6d74c53e911c3bf749568ce",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_09_2026-12-27.json",
+        "ids": [
+          "MFG-006.failure_atomicity",
+          "INV-001.failure_atomicity"
         ]
       }
     ],

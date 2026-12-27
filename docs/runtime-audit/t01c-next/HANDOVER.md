@@ -314,3 +314,10 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Witnesses inject a child insert fault and assert unchanged parent/child, memory, revision, notifications, stock, ledger, audit and sync tables; retry after removing the fault. No runtime PASS or certification of distributed concurrency, legacy backend or approval/reversal failure atomicity.
 - Canonical: 3045/3428 accepted (88.8273%); 383 open (231 PARTIAL, 120 MISSING, 32 BLOCKED). M01=85, M02=121, M03=177. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
 - See CENTRAL_ACCEPTANCE_BATCH_08_2026-12-27.json and R4_REMEDIATION_ROUTING_2026-12-27.csv. Continue from this central branch; preserve all historical witnesses and pending decisions.
+
+## 2026-12-27 — Central remediation batch 09
+
+- Source/witness commit: 23a6f79b446404d03a00a15fbc5125124b55cf68. SQLite warehouse create and open manufacturing edit now transact the business row, sync event, pending row, queue and durable sequence before publishing local cache. Local creation/edit requests are serialized; warehouse duplicate and manufacturing terminal status guards are rechecked against SQLite.
+- Two scoped M02 keys accepted NOT_RUN: MFG-006.failure_atomicity, INV-001.failure_atomicity. Direct-host test fixture injects four separate insertion failures, asserts unchanged local and durable snapshots, and retries to one matching persisted change and queue. No runtime PASS, remote-peer delivery, legacy-backend or cross-lifecycle concurrency certification. MFG-006.retry_idempotency remains PARTIAL; W13 event-count oracle corrected to four distinct successful edits without claiming stable request replay.
+- Canonical: 3047/3428 accepted (88.8856%); 381 open (230 PARTIAL, 120 MISSING, 31 BLOCKED). M01=85, M02=119, M03=177. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
+- See CENTRAL_ACCEPTANCE_BATCH_09_2026-12-27.json and R5_REMEDIATION_ROUTING_2026-12-27.csv. Continue from central branch, preserve all historical witnesses and pending decisions.
