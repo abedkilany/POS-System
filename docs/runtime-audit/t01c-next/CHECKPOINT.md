@@ -358,3 +358,9 @@ The task request states 3,059 statically accepted and 369 open. The checkpoint a
 `SET-012.failure_atomicity`, `SET-014.failure_atomicity`, and `SET-015.failure_atomicity` now use `_persistBusinessAndSync` on SQLite: profile persistence, the sync event, queue item, and sequence are committed together. Runtime profile/accounting policy changes publish only after commit. The injected sync-event failure regression is added but `NOT_RUN`. Source/test commit: `fa84978f` (`fix(settings): commit store profile with sync outbox`). No requirement status was promoted.
 
 R1 has code changes for four of 43 defect rows; 39 remain open. All tests remain `NOT_RUN`.
+
+### Batch 3 — Google Drive scalar settings
+
+`GoogleDriveBackupService.saveSettings` now writes the non-secret SQLite settings (enabled, client/folder IDs, expiry, and retention counts) in one SQLite transaction before its secure-storage operations. This prevents partial SQLite field updates and interleaving of those scalar fields. The regression test injects a failure on the final monthly-count write and asserts the scalar preimage remains. The test is `NOT_RUN`. References: `SYS-029.concurrency`, `SYS-029.failure_atomicity`, `SYS-031.failure_atomicity`; source/test commit `ff9afef4` (`fix(settings): group Google Drive scalar writes`). Secure-storage operations remain outside SQLite's transaction and are not claimed as atomically certified.
+
+R1 now has code changes covering seven of 43 defect rows. Thirty-six remain without code changes; no requirement status was promoted.
