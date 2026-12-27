@@ -193,30 +193,67 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     required String operation,
     required Map<String, dynamic> payload,
     required Future<void> Function() writeBusiness,
+    Map<String, String> committedScalarValues = const <String, String>{},
+    Future<void> Function(VentioDriftDatabase db)? writeAudit,
+  }) async {
+    await _persistBusinessAndSyncBatch(
+      db,
+      entityType: entityType,
+      changes: <({
+        String entityId,
+        String operation,
+        Map<String, dynamic> payload,
+      })>[
+        (
+          entityId: entityId,
+          operation: operation,
+          payload: payload,
+        ),
+      ],
+      writeBusiness: writeBusiness,
+      committedScalarValues: committedScalarValues,
+      writeAudit: writeAudit,
+    );
+  }
+
+  Future<void> _persistBusinessAndSyncBatch(
+    VentioDriftDatabase db, {
+    required String entityType,
+    required List<({
+      String entityId,
+      String operation,
+      Map<String, dynamic> payload,
+    })> changes,
+    required Future<void> Function() writeBusiness,
+    Map<String, String> committedScalarValues = const <String, String>{},
+    Future<void> Function(VentioDriftDatabase db)? writeAudit,
   }) async {
     await _ensureSyncDataLoaded();
-    ({SyncChange change, SyncQueueItem? queue})? staged;
+    final staged = <({SyncChange change, SyncQueueItem? queue})>[];
     int? sequenceBefore;
     try {
       await db.transaction(() async {
         await writeBusiness();
         sequenceBefore = _syncSequence;
-        final prepared = _prepareSyncChange(
-          entityType: entityType,
-          entityId: entityId,
-          operation: operation,
-          payload: payload,
-        );
-        staged = prepared;
-        await SyncSqliteStore.upsertSyncChange(db, prepared.change);
-        final queued = prepared.queue;
-        if (queued != null) {
-          await SyncSqliteStore.upsertSyncQueueItem(db, queued);
+        for (final change in changes) {
+          final prepared = _prepareSyncChange(
+            entityType: entityType,
+            entityId: change.entityId,
+            operation: change.operation,
+            payload: change.payload,
+          );
+          staged.add(prepared);
+          await SyncSqliteStore.upsertSyncChange(db, prepared.change);
+          final queued = prepared.queue;
+          if (queued != null) {
+            await SyncSqliteStore.upsertSyncQueueItem(db, queued);
+          }
         }
         await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+        if (writeAudit != null) await writeAudit(db);
       });
     } catch (_) {
-      final reserved = staged?.change.sequence;
+      final reserved = staged.isEmpty ? null : staged.last.change.sequence;
       // Restore an isolated failed reservation; never rewind another
       // concurrently allocated sequence. Sequence gaps are not events.
       if (reserved != null && reserved > 0 && _syncSequence == reserved) {
@@ -224,10 +261,16 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       }
       rethrow;
     }
-    final committed = staged!;
-    _syncChanges.add(committed.change);
-    final queued = committed.queue;
-    if (queued != null) _syncQueue.add(queued);
+    if (committedScalarValues.isNotEmpty) {
+      LocalDatabaseService.rememberCommittedScalarValues(
+        committedScalarValues,
+      );
+    }
+    for (final committed in staged) {
+      _syncChanges.add(committed.change);
+      final queued = committed.queue;
+      if (queued != null) _syncQueue.add(queued);
+    }
   }
 
   DateTime? _loadPhase8AccountingSyncCursor() {

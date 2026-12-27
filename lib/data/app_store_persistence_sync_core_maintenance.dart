@@ -119,105 +119,222 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<int> cleanupSoftDeletedRecords({
     Duration retention = const Duration(days: 30),
   }) async {
-    final cutoff = DateTime.now().subtract(retention);
-    var removed = 0;
-    var productsChanged = false;
-    var catalogChanged = false;
-    var customersChanged = false;
-    var suppliersChanged = false;
-    var supplierProductPricesChanged = false;
-    var expensesChanged = false;
-    var salesChanged = false;
-    var purchasesChanged = false;
+    final inFlight = _softDeleteCleanupInFlight;
+    if (inFlight != null) {
+      try {
+        await inFlight;
+      } catch (_) {
+        // A concurrent caller must still get its own attempt after the first
+        // cleanup rolls back. The first caller receives its original error.
+      }
+      return cleanupSoftDeletedRecords(retention: retention);
+    }
+    final completion = Completer<void>();
+    _softDeleteCleanupInFlight = completion.future;
+    try {
+      return await _cleanupSoftDeletedRecordsOnce(retention: retention);
+    } finally {
+      completion.complete();
+      if (identical(_softDeleteCleanupInFlight, completion.future)) {
+        _softDeleteCleanupInFlight = null;
+      }
+    }
+  }
 
+  Future<int> _cleanupSoftDeletedRecordsOnce({
+    required Duration retention,
+  }) async {
+    final cutoff = DateTime.now().subtract(retention);
     bool expired(DateTime? deletedAt) =>
         deletedAt != null && deletedAt.isBefore(cutoff);
-
-    final beforeProducts = _products.length;
-    _products.removeWhere(
-      (item) =>
-          expired(item.deletedAt) &&
-          !_hasPendingSyncFor('product', item.id) &&
-          !_isProductReferenced(item.id),
-    );
-    removed += beforeProducts - _products.length;
-    productsChanged = productsChanged || beforeProducts != _products.length;
-
-    final beforeCustomers = _customers.length;
-    _customers.removeWhere(
-      (item) =>
-          expired(item.deletedAt) &&
-          item.id != 'walk_in' &&
-          !_hasPendingSyncFor('customer', item.id),
-    );
-    removed += beforeCustomers - _customers.length;
-    customersChanged = customersChanged || beforeCustomers != _customers.length;
-
-    final beforeSuppliers = _suppliers.length;
-    _suppliers.removeWhere(
-      (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('supplier', item.id),
-    );
-    removed += beforeSuppliers - _suppliers.length;
-    suppliersChanged = suppliersChanged || beforeSuppliers != _suppliers.length;
-
-    final beforeSupplierProductPrices = _supplierProductPrices.length;
-    _supplierProductPrices.removeWhere(
-      (item) =>
-          expired(item.deletedAt) &&
-          !_hasPendingSyncFor('supplier_product_price', item.id),
-    );
-    removed += beforeSupplierProductPrices - _supplierProductPrices.length;
-    supplierProductPricesChanged = supplierProductPricesChanged ||
-        beforeSupplierProductPrices != _supplierProductPrices.length;
-
-    final beforeExpenses = _expenses.length;
-    _expenses.removeWhere(
-      (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('expense', item.id),
-    );
-    removed += beforeExpenses - _expenses.length;
-    expensesChanged = expensesChanged || beforeExpenses != _expenses.length;
-
-    final beforeCategories = _categories.length;
-    _categories.removeWhere(
-      (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('category', item.id),
-    );
-    removed += beforeCategories - _categories.length;
-    catalogChanged = catalogChanged || beforeCategories != _categories.length;
-
-    final beforeBrands = _brands.length;
-    _brands.removeWhere(
-      (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('brand', item.id),
-    );
-    removed += beforeBrands - _brands.length;
-    catalogChanged = catalogChanged || beforeBrands != _brands.length;
-
-    final beforeUnits = _units.length;
-    _units.removeWhere(
-      (item) => expired(item.deletedAt) && !_hasPendingSyncFor('unit', item.id),
-    );
-    removed += beforeUnits - _units.length;
-    catalogChanged = catalogChanged || beforeUnits != _units.length;
-
-    final beforeSales = _sales.length;
-    _sales.removeWhere(
-      (item) => expired(item.deletedAt) && !_hasPendingSyncFor('sale', item.id),
-    );
-    removed += beforeSales - _sales.length;
-    salesChanged = salesChanged || beforeSales != _sales.length;
-
-    final beforePurchases = _purchases.length;
-    _purchases.removeWhere(
-      (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('purchase', item.id),
-    );
-    removed += beforePurchases - _purchases.length;
-    purchasesChanged = purchasesChanged || beforePurchases != _purchases.length;
+    final nextProducts = _products
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('product', item.id) ||
+              _isProductReferenced(item.id),
+        )
+        .toList();
+    final nextCustomers = _customers
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              item.id == 'walk_in' ||
+              _hasPendingSyncFor('customer', item.id),
+        )
+        .toList();
+    final nextSuppliers = _suppliers
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('supplier', item.id),
+        )
+        .toList();
+    final nextSupplierProductPrices = _supplierProductPrices
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('supplier_product_price', item.id),
+        )
+        .toList();
+    final nextExpenses = _expenses
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('expense', item.id),
+        )
+        .toList();
+    final nextCategories = _categories
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('category', item.id),
+        )
+        .toList();
+    final nextBrands = _brands
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('brand', item.id),
+        )
+        .toList();
+    final nextUnits = _units
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('unit', item.id),
+        )
+        .toList();
+    final nextSales = _sales
+        .where(
+          (item) =>
+              !expired(item.deletedAt) || _hasPendingSyncFor('sale', item.id),
+        )
+        .toList();
+    final nextPurchases = _purchases
+        .where(
+          (item) =>
+              !expired(item.deletedAt) ||
+              _hasPendingSyncFor('purchase', item.id),
+        )
+        .toList();
+    var removed = 0;
+    final productsChanged = nextProducts.length != _products.length;
+    final customersChanged = nextCustomers.length != _customers.length;
+    final suppliersChanged = nextSuppliers.length != _suppliers.length;
+    final supplierProductPricesChanged =
+        nextSupplierProductPrices.length != _supplierProductPrices.length;
+    final expensesChanged = nextExpenses.length != _expenses.length;
+    final categoriesChanged = nextCategories.length != _categories.length;
+    final brandsChanged = nextBrands.length != _brands.length;
+    final unitsChanged = nextUnits.length != _units.length;
+    final catalogChanged = categoriesChanged || brandsChanged || unitsChanged;
+    final salesChanged = nextSales.length != _sales.length;
+    final purchasesChanged = nextPurchases.length != _purchases.length;
+    removed = _products.length - nextProducts.length;
+    removed += _customers.length - nextCustomers.length;
+    removed += _suppliers.length - nextSuppliers.length;
+    removed += _supplierProductPrices.length - nextSupplierProductPrices.length;
+    removed += _expenses.length - nextExpenses.length;
+    removed += _categories.length - nextCategories.length;
+    removed += _brands.length - nextBrands.length;
+    removed += _units.length - nextUnits.length;
+    removed += _sales.length - nextSales.length;
+    removed += _purchases.length - nextPurchases.length;
 
     if (removed > 0) {
+      final writes = <String, String>{
+        if (productsChanged)
+          AppStore._productsKey:
+              jsonEncode(nextProducts.map((item) => item.toJson()).toList()),
+        if (customersChanged)
+          AppStore._customersKey:
+              jsonEncode(nextCustomers.map((item) => item.toJson()).toList()),
+        if (suppliersChanged)
+          AppStore._suppliersKey:
+              jsonEncode(nextSuppliers.map((item) => item.toJson()).toList()),
+        if (supplierProductPricesChanged)
+          AppStore._supplierProductPricesKey: jsonEncode(
+            nextSupplierProductPrices.map((item) => item.toJson()).toList(),
+          ),
+        if (expensesChanged)
+          AppStore._expensesKey:
+              jsonEncode(nextExpenses.map((item) => item.toJson()).toList()),
+        if (categoriesChanged)
+          AppStore._categoriesKey:
+              jsonEncode(nextCategories.map((item) => item.toJson()).toList()),
+        if (brandsChanged)
+          AppStore._brandsKey:
+              jsonEncode(nextBrands.map((item) => item.toJson()).toList()),
+        if (unitsChanged)
+          AppStore._unitsKey:
+              jsonEncode(nextUnits.map((item) => item.toJson()).toList()),
+        if (salesChanged)
+          AppStore._salesKey:
+              jsonEncode(nextSales.map((item) => item.toJson()).toList()),
+        if (purchasesChanged)
+          AppStore._purchasesKey:
+              jsonEncode(nextPurchases.map((item) => item.toJson()).toList()),
+      };
+      final db = SqliteMigrationManager.database;
+      try {
+        if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
+          await db.transaction(() async {
+            for (final entry in writes.entries) {
+              await LocalDatabaseService.setString(entry.key, entry.value);
+            }
+            await LocalDatabaseService.setString(
+              AppStore._syncChangesKey,
+              jsonEncode(_syncChanges.map((item) => item.toJson()).toList()),
+            );
+            await LocalDatabaseService.setString(
+              AppStore._syncQueueKey,
+              jsonEncode(_syncQueue.map((item) => item.toJson()).toList()),
+            );
+            await LocalDatabaseService.setString(
+              AppStore._syncSequenceKey,
+              _syncSequence.toString(),
+            );
+          });
+        } else {
+          for (final entry in writes.entries) {
+            await LocalDatabaseService.setString(entry.key, entry.value);
+          }
+          await _saveSyncStateOnly();
+        }
+      } catch (_) {
+        rethrow;
+      }
+      _products
+        ..clear()
+        ..addAll(nextProducts);
+      _customers
+        ..clear()
+        ..addAll(nextCustomers);
+      _suppliers
+        ..clear()
+        ..addAll(nextSuppliers);
+      _supplierProductPrices
+        ..clear()
+        ..addAll(nextSupplierProductPrices);
+      _expenses
+        ..clear()
+        ..addAll(nextExpenses);
+      _categories
+        ..clear()
+        ..addAll(nextCategories);
+      _brands
+        ..clear()
+        ..addAll(nextBrands);
+      _units
+        ..clear()
+        ..addAll(nextUnits);
+      _sales
+        ..clear()
+        ..addAll(nextSales);
+      _purchases
+        ..clear()
+        ..addAll(nextPurchases);
       if (productsChanged) {
         _rebuildProductIndexes();
         _rebuildProductPricingLookupCaches();
@@ -256,7 +373,6 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
         _warehouseStockCacheDirty = true;
         _accountLedgerCacheDirty = true;
       }
-      await _saveSyncStateOnly();
       notifyListeners();
     }
     return removed;
@@ -343,6 +459,31 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<void> updateStoreProfile(StoreProfile profile) async {
     requirePermission(AppPermission.settingsManage);
     final normalizedProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
+    if (LocalDatabaseService.isSqliteAuthoritative &&
+        _wants('storeProfile')) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Store profile database is unavailable.');
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'store_profile',
+        entityId: 'store',
+        operation: 'update',
+        payload: normalizedProfile.toJson(),
+        committedScalarValues: <String, String>{
+          AppStore._storeProfileKey: jsonEncode(normalizedProfile.toJson()),
+        },
+        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._storeProfileKey,
+          jsonEncode(normalizedProfile.toJson()),
+        ),
+      );
+      _storeProfile = normalizedProfile;
+      AccountingService.configureMoneyPolicy(_storeProfile);
+      _touchDataRevisions(storeProfile: true);
+      notifyListeners();
+      return;
+    }
     if (_wants('storeProfile')) {
       _storeProfile = normalizedProfile;
       AccountingService.configureMoneyPolicy(_storeProfile);

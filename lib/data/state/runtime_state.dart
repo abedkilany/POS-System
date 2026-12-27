@@ -21,6 +21,7 @@ class RuntimeState {
   bool productDerivedDataDirty = false;
   Timer? productDerivedDataFlushTimer;
   Future<void>? productDerivedDataFlushInFlight;
+  Future<void>? softDeleteCleanupInFlight;
   int derivedListCacheGeneration = 0;
   bool isReady = false;
   bool heavyDataLoadCompleted = false;

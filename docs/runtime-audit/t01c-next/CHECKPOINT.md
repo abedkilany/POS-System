@@ -7,6 +7,51 @@
 - Execution order: [R10_EXECUTION_ASSIGNMENTS.csv](R10_EXECUTION_ASSIGNMENTS.csv) and [R10_EXECUTION_PROTOCOL.md](R10_EXECUTION_PROTOCOL.md).
 - Independent review of 11 published repair candidates: [R10_CENTRAL_REPAIR_REVIEW.csv](R10_CENTRAL_REPAIR_REVIEW.csv). No status promoted. Do not redo existing branch work.
 
+## Central repair continuation — 2026-12-27
+
+- Branch `audit/t01c/next/central-defect-remediation-r1`; latest source repair head `34af09d1` (AUX-004), with register/checkpoint followups through `2e6bcff6`. No requirement status or ledger projection changed.
+- Added source and regression witnesses for SET-009/012/014/015, SEC-003/006/009, and SYS-018. The witnesses cover injected failure and successful route, exact profile policy fields, durable settings/local_key_values mirrors, event/outbox state, post-commit cache and reload, secure identity persistence, audit rollback, and `_wants` routing. SEC-003 remains open because `AccountAuthCache.clear` follows the local preference commit and secure-store failure has no compensation contract.
+- Test selectors: `test/runtime_audit_settings_test.dart` — `store profile and outbox roll back together on event failure`, `device name and sync event roll back together on event failure`, `Host transfer request and outbox roll back together on event failure`; `test/runtime_audit_w16_security_accounts_test.dart` — `AUD-T01C-W16-SEC-003 failed logout keeps session and preferences`, `AUD-T01C-W16-SEC-006 deleting a user removes the database row`, `AUD-T01C-W16-SEC-006 failed user delete leaves cache and outbox unchanged`, `AUD-T01C-W16-SEC-009 failed role delete leaves cache and outbox unchanged`. All `NOT_RUN`.
+- SHA-256: settings test `568047655ded9bc2477270706dcaedabcb5a99b48ba136313cfd447f2add30b7`; security test `65b8dd38b349566fcd0e58c25bc561e99df585d70858a295bc9358dbcbc047e9`.
+- Next: continue with the next executable `CENTRAL_REPAIR` row in R10 routing, keeping the 16 disputed R9 classifications separate. Do not promote these candidates without independent review.
+
+## Central repair continuation — SEC-010
+
+- Commit `70944bf58acb5597747c0128487c71933f71910d` (`Stage support reset before publishing user cache [skip ci]`) stages the password hash and timestamp, persists the users list, then publishes the changed user to runtime state. Scope stays on the local reset's observed cache/durable split; it does not add a new synchronization or account policy.
+- Test `test/runtime_audit_t01c_m02_w1_support_reset_retry_recovery_test.dart`, selector `AUD-T01C-M02-W1-SEC-010 reset write failure preserves cache and durable user before retry` (NOT_RUN), checks cached, typed-row, settings and local_key_values preimages after injected app_users insert failure, then successful retry, mirror agreement and reload. SHA-256 `26a4878d0ecfc62839852e87e3d776d8d4acd985a5a7769912abc2de76b9ed1a`.
+- `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps SEC-010 to the source, selector and commit; the row stays open for independent review. Next R10 central repair row: BAR-003.failure_atomicity.
+
+## Central repair continuation — BAR-003
+
+- Commit `1130d78f1a96b6b986b70d9d93c7428e7a016984` (`Persist generated product barcodes as one batch [skip ci]`) changes the public “Generate missing barcodes” route to stage unique values and submit one product update batch. SQLite commits all affected product rows, their individual update events/queue entries and audit entries together; cache and mirror update only after commit. Non-SQLite backends keep the existing per-product route.
+- Test `test/runtime_audit_t01c_m02_w1_batch_barcode_failure_atomicity_test.dart`, selector `AUD-T01C-M02-W1-BAR-003 batch failure rolls back all product and outbox state` (NOT_RUN), injects a later product write failure, checks all product/cache/mirror/event preimages, then retries and checks durable event/queue/mirror and reload postimages. SHA-256 `333310e7acc6afdf9b0d4ca87cfcd48822a6fa98c3bbd22eeef380c2ec731fd1`.
+- `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps BAR-003 to source, witness and commit; the requirement remains open for independent review. Next central-repair rows: QUO-002.failure_atomicity and ACC-011.sync.
+
+## Central repair continuation — database audit mutations
+
+- Commit `a831897904a82fddfc349ecc321d7fe8de60844c` (`Commit database changes with audit records [skip ci]`) places ordinary SQLite key writes, selected-row writes and key deletion in the same transaction as `raw_write`/`delete_key` audit rows. On rollback the scalar mirror is rehydrated before the Database page can reload.
+- Test `test/runtime_audit_database_mutation_atomicity_test.dart` (NOT_RUN) covers selectors `SYS-012 selected row and audit roll back together on audit failure` and `SYS-039 selected key and audit roll back together on audit failure`. Failure witnesses compare durable and runtime preimages, and successful retry paths check the durable/audit postimage. SHA-256 `157c2e7e8a2b2d16749e31603d1306a60ca90fb004666c0a3d392f341923498f`.
+- The database page leaves `app_identity_v1` on the legacy path because secure identity writes cross the SQLite transaction boundary. SYS-012/039 remain open pending review of all supported key classes.
+- ACC-011/015/021/022 share a decision blocker: `OWNER_DECISIONS.md` OD-021 still says same-company sync scope needs an owner decision, while R10 routing labels those rows implementation defects and describes the scope as authorized. D01–D09 does not resolve this sync scope. No payload scope was changed; the register records the exact mismatch. Continue to SYS-005.failure_atomicity.
+
+## Central repair continuation — AUX-004 tombstone cleanup
+
+- Commit `34af09d1` (`[skip ci] Make tombstone cleanup durable and atomic`) stages eligible collections, persists changed business values and sync state in one SQLite transaction, then publishes the collections and rebuilds indexes. Concurrent cleanup calls serialize; after a failed first attempt, a waiting caller makes its own retry.
+- Test `test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart` (all `NOT_RUN`) covers durable removal and retention, injected persistence failure with runtime/durable preimage preservation and retry, same-file reopen, and overlapping cleanup. No tests or analyzer were run.
+- SHA-256: source `c29934c313e7a63ca48bd682fe7fc77a6cfd718e398da77293022ba9ef6ed075`; test `34335dd0824f0b59be419ed557d8bf0dc21e92fe50d71aa8a640071ad330fae3`.
+- `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps AUX-004.physical_reads_writes, AUX-004.failure_atomicity, and AUX-004.restart to this commit. The rows remain open for independent review; the witnesses are `NOT_RUN`. Continue to SYS-005.failure_atomicity.
+
+## Central repair continuation — AUX-011/AUX-024 ACK persistence trace
+
+- Current source already commits SQLite ACK queue/event changes in `LocalDatabaseService.commitSyncMaintenance` before `_commitSyncMaintenance` publishes them to memory (`9309a7a34562667d845634fb8633809b5a01db2c`). The routed R10 witness description claims the reverse order and refers to a W3 test path that is absent from this branch. The related lower-level `AUX-066` rollback witness in `test/runtime_audit_t01c_r8_sync_ack_compaction_test.dart` is also `NOT_RUN` and does not prove the exact automatic controller route.
+- Updated the R1 register with this source mismatch and kept AUX-011/AUX-024 open. No status was promoted and no test was run. Continue with SYS-005, then proceed to the next row without waiting on its protocol decision.
+
+## Central repair continuation — remote recovery and factory reset boundaries
+
+- SYS-005 remains blocked at the Direct recovery boundary: the remote recovery claim completes before `recoverExistingStoreIdentity` writes local identity, and local/secure-storage rollback cannot undo the remote claim. Its R1 row records the required idempotent reconciliation or approved compensation contract; continue without changing the remote protocol.
+- SYS-006 remains blocked at snapshot-generation completion: business snapshot application and generation/ACK completion are separate phases. The R1 row records the required atomic marker or startup recovery contract; do not claim a locally atomic transaction covers the remote ACK.
+- Traced SYS-008 to `factoryResetLocalDevice`, `_saveAll`, and `_ensureDefaultAdminUser`. Runtime state and admin role rows mutate before scattered persistence; identity rotation additionally crosses secure storage outside SQLite. Updated its R1 row with these source locations and the exact requirement for a staged durable reset journal. No reset behavior was changed because a partial transaction would risk inventory and identity divergence. Next: continue through SYS-013 and later rows.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
@@ -355,3 +400,55 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - One M03 key accepted NOT_RUN: AUX-034.failure_atomicity. Authored Windows-only service test injects HTTP 503, hash rejection, later SQLite metadata fault, and retries with a valid artifact; no installer launch. Actual installation, filesystem crash recovery, cross-path concurrency, UI end-to-end and cleanup failure are not certified.
 - Canonical: 3059/3428 accepted (89.2357%); 369 open (220 PARTIAL, 120 MISSING, 29 BLOCKED). M01=85, M02=119, M03=165. 43 open rows provisionally classified implementation defects. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
 - See CENTRAL_ACCEPTANCE_BATCH_13_2026-12-27.json and R9_REMEDIATION_ROUTING_2026-12-27.csv. Continue central remediation before assigning new architects.
+
+## Central defect remediation R1 — first batch
+
+Branch `audit/t01c/next/central-defect-remediation-r1` starts at the requested checkpoint `18c858fec767b2090a733a87079c14d87c8719e7`. Batch 1 addresses `SET-018.failure_atomicity` by persisting barcode sound, vibration, and volume settings in one SQLite transaction and updating the Settings UI only after persistence succeeds. The failure-injection regression test is recorded as `NOT_RUN`; no acceptance status changed. Source/test commit: `7ed150db` (`fix(settings): persist scanner feedback atomically`).
+
+`CENTRAL_DEFECT_REMEDIATION_R1.csv` tracks all 43 rows categorized `IMPLEMENTATION_DEFECT` in `gap-triage.csv`, including source/test references, remediation state, commit, and execution. The remaining 42 rows are still open. This remediation record does not revise the central evidence ledger or claim acceptance.
+
+The R10 header above is the current source of truth. These R1 batch notes are execution history only; the R10 central review file governs candidate dispositions. No tests, Analyzer, Build, app, or Actions were run.
+
+### Batch 2 — store profile/outbox atomicity
+
+`SET-012.failure_atomicity`, `SET-014.failure_atomicity`, and `SET-015.failure_atomicity` now use `_persistBusinessAndSync` on SQLite: profile persistence, the sync event, queue item, and sequence are committed together. Runtime profile/accounting policy changes publish only after commit. The injected sync-event failure regression is added but `NOT_RUN`. Source/test commit: `fa84978f` (`fix(settings): commit store profile with sync outbox`). No requirement status was promoted.
+
+R1 has code changes for four of 43 defect rows; 39 remain open. All tests remain `NOT_RUN`.
+
+### Batch 3 — Google Drive scalar settings
+
+`GoogleDriveBackupService.saveSettings` now writes the non-secret SQLite settings (enabled, client/folder IDs, expiry, and retention counts) in one SQLite transaction before its secure-storage operations. This prevents partial SQLite field updates and interleaving of those scalar fields. The regression test injects a failure on the final monthly-count write and asserts the scalar preimage remains. The test is `NOT_RUN`. References in the 43-row `gap-triage.csv` denominator: `SYS-029.failure_atomicity`, `SYS-031.failure_atomicity`; source/test commit `ff9afef4` (`fix(settings): group Google Drive scalar writes`). Secure-storage operations remain outside SQLite's transaction and are not claimed as atomically certified.
+
+At this checkpoint R1 has code changes for six of the 43 rows. Thirty-seven remain without code changes; no requirement status was promoted. The routing file also lists `SYS-029.concurrency`, but that key is absent from the current 43-row `gap-triage.csv` set, so it is not counted in the R1 denominator.
+
+
+### Batch 4 — device identity/outbox atomicity
+
+`SET-009.failure_atomicity` now commits the sanitized app identity JSON, sync event, queue item, and sequence together through `_persistBusinessAndSync`; in-memory identity changes only after commit. `deviceToken` and `recoveryKey` remain omitted from the ordinary SQLite JSON and continue to use secure storage. The failure-injected outbox test is `NOT_RUN`. Source/test commit: `c98f737c` (`fix(sync): persist device identity with outbox`).
+
+R1 now has code changes for seven of the 43 rows; 36 remain without code changes. No test or requirement was promoted to accepted.
+
+### Batch 5 — user and role deletion atomicity
+
+`SEC-006.failure_atomicity` and `SEC-009.failure_atomicity` now stage the typed user/role list write and delete sync event/outbox in `_persistBusinessAndSync`. The live cache changes only after the SQLite transaction commits, preserving the prior active user/role on injected row failure. Added scoped user and role delete failure tests; both are `NOT_RUN`. Source/test commit: `ace46033` (`fix(security): persist user and role deletes atomically`).
+
+R1 now has code changes for nine of the 43 rows; 34 remain without code changes. No requirements were promoted.
+
+## Remaining remediation blockers and scope
+
+The R1 handoff register now records the precise remaining implementation task or decision barrier per row in `CENTRAL_DEFECT_REMEDIATION_R1.csv`. Remote/local operations (pairing, activation, wipe, suspension, and recovery claims) need an idempotent recovery or compensation contract before code can safely assert atomicity. Backup ZIP creation crosses a filesystem/SQLite boundary and needs a disposition for an orphan artifact. Secure-storage credential migration and app identity require a safe cross-store recovery contract. `AUX-070`, `AUX-075`, and `AUX-077` route through a Direct client whose source comment explicitly says the transport is retired; reinstating live HTTP requires a product/owner decision. `AUX-011` and `AUX-024` have a source-level discrepancy: the current sync maintenance helper commits SQLite before updating memory, while the unrun candidate claims the opposite; exact test route reconciliation is required.
+
+All 34 rows without code changes remain open. The R1 code changes cover nine of 43 defect rows and none has been accepted by test execution or independent evidence review. The sourced checkpoint count mismatch recorded above remains unresolved.
+
+
+### Batch 6 — Host transfer request/outbox
+
+`SYS-018.failure_atomicity` now writes the Host-transfer request, sync event, queue item, and sequence within one SQLite transaction; the request row is rolled back if outbox persistence fails. Added an injected event-write test, recorded `NOT_RUN`. Source/test commit: `ad0d9c39` (`fix(sync): persist host transfer request with outbox`).
+
+R1 now has code changes for ten of the 43 rows; 33 remain without code changes. No requirement status was promoted.
+
+### Batch 7 — logout preference atomicity
+
+`SEC-003.failure_atomicity` now commits `active_user_v1` and `remember_login_v1` in one SQLite transaction. The in-memory active user and remember-login state are cleared only after the local transaction succeeds; remote account logout remains best effort after the local commit. Added an injected second-key failure test and recorded it as `NOT_RUN`. Source/test commit: `773a56e5` (`fix(security): commit logout settings together`).
+
+R1 now has code changes for 11 of 43 rows; 32 remain without code changes. No requirement status was promoted.

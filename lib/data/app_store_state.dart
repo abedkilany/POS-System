@@ -378,6 +378,10 @@ mixin _AppStoreStateAccessors on ChangeNotifier {
       _appStoreState.runtime.productDerivedDataFlushInFlight;
   set _productDerivedDataFlushInFlight(Future<void>? value) =>
       _appStoreState.runtime.productDerivedDataFlushInFlight = value;
+  Future<void>? get _softDeleteCleanupInFlight =>
+      _appStoreState.runtime.softDeleteCleanupInFlight;
+  set _softDeleteCleanupInFlight(Future<void>? value) =>
+      _appStoreState.runtime.softDeleteCleanupInFlight = value;
   int get _derivedListCacheGeneration =>
       _appStoreState.runtime.derivedListCacheGeneration;
   set _derivedListCacheGeneration(int value) =>

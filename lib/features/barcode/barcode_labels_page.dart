@@ -146,13 +146,20 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     if (!confirmed || !mounted) return;
     setState(() => _generating = true);
     try {
+      final used = widget.store.catalog.products
+          .map((item) => item.barcode.trim().toLowerCase())
+          .where((value) => value.isNotEmpty)
+          .toSet();
+      final updates = <String, String>{};
       for (final product in widget.store.catalog.products) {
-        if (!product.isDeleted && product.barcode.trim().isEmpty) {
-          await widget.store.catalog.addOrUpdateProduct(
-            product.copyWith(barcode: _newBarcode()),
-          );
+        if (product.isDeleted || product.barcode.trim().isNotEmpty) continue;
+        var barcode = _newBarcode();
+        while (!used.add(barcode.toLowerCase())) {
+          barcode = _newBarcode();
         }
+        updates[product.id] = barcode;
       }
+      await widget.store.catalog.updateMissingProductBarcodes(updates);
       if (mounted) setState(() {});
     } finally {
       if (mounted) setState(() => _generating = false);

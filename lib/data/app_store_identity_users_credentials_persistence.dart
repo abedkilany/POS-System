@@ -204,35 +204,79 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
     if (user.isSystem) {
       throw StateError('The built-in admin user cannot be deleted.');
     }
-    _users.removeWhere((item) => item.id == id);
-    _recordSyncChange(
-      entityType: 'user',
-      entityId: id,
-      operation: 'delete',
-      payload: user.toJson(),
-    );
-    await _saveRolesAndUsers();
-    await _saveSyncStateOnly();
-    await AuditLogger.record(
-      entityType: 'user',
-      entityId: id,
-      action: 'delete',
-      summary: 'User deleted',
-      details: jsonEncode(<String, Object?>{
-        'username': user.username,
-        'fullName': user.fullName,
-        'roleId': user.roleId,
-      }),
-      userId: _activeUser?.id ?? '',
-      userName: _activeUser?.username ?? '',
-      storeId: appIdentity.storeId,
-      branchId: appIdentity.branchId,
-      sessionId: _deviceId,
-      traceId: _deviceId,
-      deviceId: _deviceId,
-      sourceModule: 'security',
-      isImportant: true,
-    );
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('User database is unavailable.');
+      final remainingUsers = _users.where((item) => item.id != id).toList();
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'user',
+        entityId: id,
+        operation: 'delete',
+        payload: user.toJson(),
+        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._usersKey,
+          jsonEncode(remainingUsers.map((item) => item.toJson()).toList()),
+        ),
+        writeAudit: (transaction) => AuditLogger.recordInTransaction(
+          transaction,
+          entityType: 'user',
+          entityId: id,
+          action: 'delete',
+          summary: 'User deleted',
+          details: jsonEncode(<String, Object?>{
+            'username': user.username,
+            'fullName': user.fullName,
+            'roleId': user.roleId,
+          }),
+          userId: _activeUser?.id ?? '',
+          userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId,
+          branchId: appIdentity.branchId,
+          sessionId: _deviceId,
+          traceId: _deviceId,
+          deviceId: _deviceId,
+          sourceModule: 'security',
+          isImportant: true,
+        ),
+      );
+      _users
+        ..clear()
+        ..addAll(remainingUsers);
+    } else {
+      _users.removeWhere((item) => item.id == id);
+      _recordSyncChange(
+        entityType: 'user',
+        entityId: id,
+        operation: 'delete',
+        payload: user.toJson(),
+      );
+      await _saveRolesAndUsers();
+      await _saveSyncStateOnly();
+    }
+    if (!LocalDatabaseService.isSqliteAuthoritative) {
+      await AuditLogger.record(
+        entityType: 'user',
+        entityId: id,
+        action: 'delete',
+        summary: 'User deleted',
+        details: jsonEncode(<String, Object?>{
+          'username': user.username,
+          'fullName': user.fullName,
+          'roleId': user.roleId,
+        }),
+        userId: _activeUser?.id ?? '',
+        userName: _activeUser?.username ?? '',
+        storeId: appIdentity.storeId,
+        branchId: appIdentity.branchId,
+        sessionId: _deviceId,
+        traceId: _deviceId,
+        deviceId: _deviceId,
+        sourceModule: 'security',
+        isImportant: true,
+      );
+    }
     notifyListeners();
   }
 

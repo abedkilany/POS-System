@@ -174,8 +174,28 @@ extension _DatabasePageStatePart3 on _DatabasePageState {
     if (!widget.store.security.canManageDatabase) return;
     if (!await _ensureDatabaseMutationAuthorization()) return;
     final changedKey = _selectedKey;
-    await LocalDatabaseService.setString(changedKey, value);
-    await _auditDatabaseMutation('raw_write', details: 'key=$changedKey');
+    final database = LocalDatabaseService.isSqliteAuthoritative &&
+            changedKey != 'app_identity_v1'
+        ? SqliteMigrationManager.database
+        : null;
+    if (database == null) {
+      await LocalDatabaseService.setString(changedKey, value);
+      await _auditDatabaseMutation('raw_write', details: 'key=$changedKey');
+    } else {
+      try {
+        await database.transaction(() async {
+          await LocalDatabaseService.setString(changedKey, value);
+          await _auditDatabaseMutation(
+            'raw_write',
+            details: 'key=$changedKey',
+            transaction: database,
+          );
+        });
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
+      }
+    }
     await widget.store.runtime.refreshAfterDatabaseChange(changedKey);
     await _reload();
     if (!mounted) return;
@@ -274,8 +294,28 @@ extension _DatabasePageStatePart3 on _DatabasePageState {
     if (confirmed != true) return;
     if (!await _ensureDatabaseMutationAuthorization()) return;
     final changedKey = _selectedKey;
-    await LocalDatabaseService.deleteString(changedKey);
-    await _auditDatabaseMutation('delete_key', details: 'key=$changedKey');
+    final database = LocalDatabaseService.isSqliteAuthoritative &&
+            changedKey != 'app_identity_v1'
+        ? SqliteMigrationManager.database
+        : null;
+    if (database == null) {
+      await LocalDatabaseService.deleteString(changedKey);
+      await _auditDatabaseMutation('delete_key', details: 'key=$changedKey');
+    } else {
+      try {
+        await database.transaction(() async {
+          await LocalDatabaseService.deleteString(changedKey);
+          await _auditDatabaseMutation(
+            'delete_key',
+            details: 'key=$changedKey',
+            transaction: database,
+          );
+        });
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
+      }
+    }
     await widget.store.runtime.refreshAfterDatabaseChange(changedKey);
     await _reload();
   }

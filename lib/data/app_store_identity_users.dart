@@ -75,11 +75,36 @@ Future<void> updateDeviceName(String deviceName) async {
     final normalized = _normalizedLocalIdentity(
       current.copyWith(deviceName: cleanName),
     );
-    _appIdentity = normalized;
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Identity database is unavailable.');
+      final persistedIdentity = Map<String, dynamic>.from(normalized.toJson())
+        ..remove('deviceToken')
+        ..remove('recoveryKey');
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'app_identity',
+        entityId: _deviceId,
+        operation: 'update',
+        payload: persistedIdentity,
+        committedScalarValues: <String, String>{
+          AppStore._appIdentityKey: jsonEncode(persistedIdentity),
+        },
+        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._appIdentityKey,
+          jsonEncode(persistedIdentity),
+        ),
+      );
+      _appIdentity = normalized;
+      notifyListeners();
+      return;
+    }
     await LocalDatabaseService.setString(
       AppStore._appIdentityKey,
       jsonEncode(normalized.toJson()),
     );
+    _appIdentity = normalized;
     _recordSyncChange(
       entityType: 'app_identity',
       entityId: _deviceId,
@@ -470,17 +495,37 @@ Future<void> requestHostTransfer({String reason = ''}) async {
       'requestedAt': DateTime.now().toIso8601String(),
       'status': 'pending',
     };
-    await LocalDatabaseService.setString(
-      AppStore._hostTransferRequestKey,
-      jsonEncode(payload),
-    );
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: _deviceId,
-      operation: 'request',
-      payload: payload,
-    );
-    await _saveSyncStateOnly();
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Host transfer database is unavailable.');
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'host_transfer',
+        entityId: _deviceId,
+        operation: 'request',
+        payload: payload,
+        committedScalarValues: <String, String>{
+          AppStore._hostTransferRequestKey: jsonEncode(payload),
+        },
+        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._hostTransferRequestKey,
+          jsonEncode(payload),
+        ),
+      );
+    } else {
+      await LocalDatabaseService.setString(
+        AppStore._hostTransferRequestKey,
+        jsonEncode(payload),
+      );
+      _recordSyncChange(
+        entityType: 'host_transfer',
+        entityId: _deviceId,
+        operation: 'request',
+        payload: payload,
+      );
+      await _saveSyncStateOnly();
+    }
     notifyListeners();
   }
 

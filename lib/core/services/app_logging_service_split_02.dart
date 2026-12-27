@@ -26,16 +26,14 @@ class AuditLogger {
     String sourceModule = '',
     bool isImportant = true,
   }) async {
-    final item = _PendingAuditLog(
-      id: _id('audit'),
-      createdAt: DateTime.now().toUtc(),
-      entityType: entityType.trim().isEmpty ? 'general' : entityType.trim(),
+    final item = _newPendingAuditLog(
+      entityType: entityType,
       entityId: entityId,
-      action: action.trim().isEmpty ? 'update' : action.trim(),
+      action: action,
+      summary: summary,
       fieldName: fieldName,
       oldValue: oldValue,
       newValue: newValue,
-      summary: summary,
       details: details,
       userId: userId,
       userName: userName,
@@ -50,6 +48,90 @@ class AuditLogger {
     _pending.add(item);
     await flushPending();
   }
+
+  static Future<void> recordInTransaction(
+    VentioDriftDatabase db, {
+    required String entityType,
+    required String entityId,
+    required String action,
+    required String summary,
+    String fieldName = '',
+    String oldValue = '',
+    String newValue = '',
+    String details = '',
+    String userId = '',
+    String userName = '',
+    String storeId = '',
+    String branchId = '',
+    String sessionId = '',
+    String traceId = '',
+    String deviceId = '',
+    String sourceModule = '',
+    bool isImportant = true,
+  }) async {
+    await _insertAuditLog(
+      db,
+      _newPendingAuditLog(
+        entityType: entityType,
+        entityId: entityId,
+        action: action,
+        summary: summary,
+        fieldName: fieldName,
+        oldValue: oldValue,
+        newValue: newValue,
+        details: details,
+        userId: userId,
+        userName: userName,
+        storeId: storeId,
+        branchId: branchId,
+        sessionId: sessionId,
+        traceId: traceId,
+        deviceId: deviceId,
+        sourceModule: sourceModule,
+        isImportant: isImportant,
+      ),
+    );
+  }
+
+  static _PendingAuditLog _newPendingAuditLog({
+    required String entityType,
+    required String entityId,
+    required String action,
+    required String summary,
+    required String fieldName,
+    required String oldValue,
+    required String newValue,
+    required String details,
+    required String userId,
+    required String userName,
+    required String storeId,
+    required String branchId,
+    required String sessionId,
+    required String traceId,
+    required String deviceId,
+    required String sourceModule,
+    required bool isImportant,
+  }) => _PendingAuditLog(
+        id: _id('audit'),
+        createdAt: DateTime.now().toUtc(),
+        entityType: entityType.trim().isEmpty ? 'general' : entityType.trim(),
+        entityId: entityId,
+        action: action.trim().isEmpty ? 'update' : action.trim(),
+        fieldName: fieldName,
+        oldValue: oldValue,
+        newValue: newValue,
+        summary: summary,
+        details: details,
+        userId: userId,
+        userName: userName,
+        storeId: storeId,
+        branchId: branchId,
+        sessionId: sessionId,
+        traceId: traceId,
+        deviceId: deviceId,
+        sourceModule: sourceModule,
+        isImportant: isImportant,
+      );
 
   static Future<void> flushPending() {
     return _flushInFlight ??= _flushPendingInternal().whenComplete(() {
