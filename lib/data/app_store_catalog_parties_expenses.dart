@@ -222,6 +222,113 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
     notifyListeners();
   }
 
+  Future<void> updateMissingProductBarcodes(
+    Map<String, String> barcodes,
+  ) async {
+    if (barcodes.isEmpty) return;
+    await _ensureProductsLoaded();
+    _requireAnyPermission(<String>{
+      AppPermission.productsManage,
+      AppPermission.productsEdit,
+    });
+
+    final reserved = _products
+        .where((product) => !barcodes.containsKey(product.id))
+        .map((product) => product.barcode.trim().toLowerCase())
+        .where((value) => value.isNotEmpty)
+        .toSet();
+    final reservedUpdates = <String>{};
+    final now = DateTime.now();
+    final updatedById = <String, Product>{};
+    for (final entry in barcodes.entries) {
+      final index = _productIndexById[entry.key];
+      if (index == null) {
+        throw StateError('Product ${entry.key} is unavailable.');
+      }
+      final current = _products[index];
+      final barcode = entry.value.trim();
+      if (current.isDeleted || current.barcode.trim().isNotEmpty) {
+        throw StateError('Product ${entry.key} no longer needs a barcode.');
+      }
+      final normalized = barcode.toLowerCase();
+      if (normalized.isEmpty ||
+          reserved.contains(normalized) ||
+          !reservedUpdates.add(normalized)) {
+        throw ArgumentError('Product barcode is empty or already in use.');
+      }
+      updatedById[entry.key] = _markProductForSync(
+        current.copyWith(barcode: barcode),
+        now,
+      );
+    }
+
+    if (!LocalDatabaseService.isSqliteAuthoritative) {
+      for (final updated in updatedById.values) {
+        await addOrUpdateProduct(updated);
+      }
+      return;
+    }
+
+    final db = SqliteMigrationManager.database;
+    if (db == null) throw StateError('Product database is unavailable.');
+    final nextProducts = _products
+        .map((product) => updatedById[product.id] ?? product)
+        .toList(growable: false);
+    final updates = updatedById.values.toList(growable: false);
+    final encodedProducts = jsonEncode(
+      nextProducts.map((product) => product.toJson()).toList(),
+    );
+    await _persistBusinessAndSyncBatch(
+      db,
+      entityType: 'product',
+      changes: updates
+          .map((product) => (
+                entityId: product.id,
+                operation: 'update',
+                payload: product.toJson(),
+              ))
+          .toList(growable: false),
+      committedScalarValues: <String, String>{
+        AppStore._productsKey: encodedProducts,
+      },
+      writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+        db,
+        AppStore._productsKey,
+        encodedProducts,
+      ),
+      writeAudit: (transaction) async {
+        for (final product in updates) {
+          await AuditLogger.recordInTransaction(
+            transaction,
+            entityType: 'product',
+            entityId: product.id,
+            action: 'update',
+            summary: 'Product updated',
+            details: jsonEncode(product.toJson()),
+            userId: _activeUser?.id ?? '',
+            userName: _actorName(),
+            storeId: appIdentity.storeId,
+            branchId: appIdentity.branchId,
+            sessionId: _deviceId,
+            traceId: _deviceId,
+            deviceId: _deviceId,
+            sourceModule: 'products',
+            isImportant: true,
+          );
+        }
+      },
+    );
+
+    for (final entry in updatedById.entries) {
+      final index = _productIndexById[entry.key]!;
+      final previous = _products[index];
+      _products[index] = entry.value;
+      _indexProductAt(index, entry.value, previousProduct: previous);
+    }
+    _touchDataRevisions(products: true);
+    notifyListeners();
+  }
+
   bool isProductReferenced(String productId) {
     if (productId.trim().isEmpty) return false;
     final usedInSales = _sales.any(
