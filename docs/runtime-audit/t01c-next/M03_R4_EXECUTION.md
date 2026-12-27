@@ -564,3 +564,79 @@ Next R10 assignment is `AUX-041.cross_module` (sequence 61). Continue in assignm
 ## Resume point after batch 5
 
 Next R10 assignment is `AUX-059.failure_atomicity` (sequence 71).
+
+## Batch 4 — IDs 71–80
+
+### 71. `AUX-056.physical_reads_writes` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_02.dart`; selector/route: `MainShell.initState` → `_checkForUpdates` → `AppUpdateService.checkForUpdate` / `getDownloadedInstallerPath`
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `38ec679771fe2648983ddcb7e75081891f64ff98d943b1f9b88af6bc2c205747`.
+- **Review note:** The route can read/update platform updater state and restore a downloaded installer path, but the owning method returns before the updater call when `kReleaseMode` is false. This test configuration cannot independently read the release updater’s artifact/record; R10 also prohibits release app execution. No physical readback is claimed.
+
+### 72. `AUX-056.restart` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_02.dart`; selector/route: shell startup update check and restored downloaded installer path
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `38ec679771fe2648983ddcb7e75081891f64ff98d943b1f9b88af6bc2c205747`.
+- **Review note:** The UI requests `getDownloadedInstallerPath(update)` on startup, but `kReleaseMode` blocks the path in test mode. Existing installer handoff coverage exercises Settings and a fresh service/store, not a fresh release `MainShell`; proving this shell startup route requires release/app execution prohibited by R10.
+
+### 73. `AUX-056.retry_idempotency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_02.dart`; selector/route: `_checkingForUpdate` in-flight guard around release-only update check
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `38ec679771fe2648983ddcb7e75081891f64ff98d943b1f9b88af6bc2c205747`.
+- **Review note:** Source has an overlap guard, then clears or restores installer state from the check result. No test-mode seam can enter this branch (`kReleaseMode == false`), so replay count and updater side effects cannot be observed without release execution. Keep open; no retry/idempotency result is inferred from source alone.
+
+### 74. `AUX-067.sync` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/sync_unified/direct_sync_transport_adapter.dart`; selector/route: Host `syncNow` → `_startHostListener` → listener failure/stop restart → Host peer endpoint
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `69a974a0f5498870b5ac72ee86f0e38696b6bb88540d4fd4d84af47d763182a4`.
+- **Review note:** Existing `test/runtime_audit_t01c_m03_w2_direct_host_failure_atomicity_test.dart` observes ICE failure followed by signaling listener recovery and checks business/queue preimages. It does not establish successful peer sync after listener recreation: the test has no controllable WebRTC peer/session, and the app transport manager is concrete. Keep MISSING for post-restart sync; witness SHA-256 `346ca061ca1bbf68aac9c88b07ad7eb02ed7ceda6fe271ad0db11a782f76d82e`.
+
+### 75. `AUX-070.concurrency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_backup.dart`; selector/route: backup import completion → `_publishImportedSnapshotToDirectIfNeeded`
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `4c1a36a9729f3410db2613dc079a3376ee13b51b2a10c7dabe3b8b2a049eb35c`.
+- **Review note:** Import awaits Direct publication before health verification. No witness overlaps import/restore publication with an already active Host publication or pending Client push, and there is no injectable Direct transport at this UI call site. Establishing concurrency requires a controllable Direct peer route; no live service or app execution is allowed. No concurrent outcome is claimed.
+
+### 76. `AUX-070.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_backup.dart`; selector/route: selected backup import → Direct Host snapshot publication → receiving Direct Client
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `4c1a36a9729f3410db2613dc079a3376ee13b51b2a10c7dabe3b8b2a049eb35c`.
+- **Review note:** The route invokes publication after import, but no current candidate drives backup import and independently reads the receiving Client’s resulting snapshot. Existing M03 snapshot witnesses concern setup/rebuild paths, not this import-triggered handoff. Exact Host+Direct configuration and an observable receiving Client are required; this boundary remains open.
+
+### 77. `AUX-070.retry_idempotency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_backup.dart`; selector/route: repeated restore of the same selected backup and Direct publication
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `4c1a36a9729f3410db2613dc079a3376ee13b51b2a10c7dabe3b8b2a049eb35c`.
+- **Review note:** No witness replays a selected backup import and observes the cardinality/state of Direct publication at a receiving Client. The code path reaches concrete post-import publication, with no UI-level publication identity exposed for a deterministic duplicate-effect oracle. No replay contract is inferred; keep open.
+
+### 78. `AUX-075.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_monitoring.dart`; selector/route: Settings monitoring load/refresh → legacy Direct link repair → refreshed device list
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `73c54d4e6bc38289938c10b65672df64da9531684af163b87817f1d0969ca614`.
+- **Review note:** `test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart` covers service-level repair and replay via loopback HTTP, but not the Settings monitoring load/refresh consumer or its refreshed device list. The widget test requires a configured local control plane plus local Host registry setup; no current candidate proves that full cross-module handoff. Keep MISSING; service witness SHA-256 `55608b9d1b872cbb9dd651fd4b3628116a3a982b4d02455fab94b57f384fc7d1`.
+
+### 79. `AUX-076.sync` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_monitoring.dart`; selector/route: Direct device refresh → `_adoptDirectRegistryDevices` → persisted Host Registry
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `73c54d4e6bc38289938c10b65672df64da9531684af163b87817f1d0969ca614`.
+- **Review note:** Existing `test/runtime_audit_t01c_m03_w1_direct_monitoring_failure_atomicity_test.dart` covers failed registry persistence and no partial local row, not successful sync/publication of adopted/refreshed registry data to a Direct peer. The monitoring consumer writes locally; no outbound sync result is currently observable in the candidate. Keep MISSING; witness SHA-256 `e06d71436c8879b9612ae4f39c47fa440b33a88f8cfa1955e0c37cf072581404`.
+
+### 80. `AUX-077.concurrency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_pairing_actions.dart`; selector/route: mounted Settings pairing countdown timer and periodic Direct pairing status refresh
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `3035747cceb99eca1467e79dab5a1f9460a4118eaf23d129b627c650ceb2c851`.
+- **Review note:** The page starts a one-second countdown and gates Direct status checks by elapsed time. There is no injected clock/timer or pairing-status client at the widget seam; overlap with expiry, consumption, refresh, and page disposal cannot be asserted deterministically using the current candidate without waiting on the mounted page and configured service. No timer execution was performed; keep open.
+
+## Resume point after batch 4, slice 2
+
+R10 IDs 71–80 are source-traced and their evidence boundaries are documented above; no status was promoted and no tests ran. Next R10 assignment is sequence 81. Continue in assignment order, keeping every commit tagged `[skip ci]` and every execution `NOT_RUN`.
