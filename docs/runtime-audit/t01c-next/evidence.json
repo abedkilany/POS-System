@@ -59767,48 +59767,48 @@
     },
     {
       "manager": "M01",
-      "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "head": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
       "requirement_id": "SAL-003.permissions",
-      "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "witness_ref": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
       "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
       "selector": "AUD-T01C-M01-SAL003-PERMISSION sales viewer cannot restore a held cart",
       "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
       "structural_issues": [],
-      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation. Follow-on correction: synchronous getString wrapped with async callback for tester.runAsync; no behavioral assertion change.",
       "disposition": "ACCEPTED_NOT_RUN",
       "line": 95,
       "execution": "NOT_RUN",
-      "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+      "witness_source_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06"
     },
     {
       "manager": "M01",
-      "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "head": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
       "requirement_id": "SAL-016.permissions",
-      "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "witness_ref": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
       "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
       "selector": "AUD-T01C-M01-SAL016-PERMISSION sales viewer cannot change cart quantity",
       "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
       "structural_issues": [],
-      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation. Follow-on correction: synchronous getString wrapped with async callback for tester.runAsync; no behavioral assertion change.",
       "disposition": "ACCEPTED_NOT_RUN",
       "line": 126,
       "execution": "NOT_RUN",
-      "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+      "witness_source_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06"
     },
     {
       "manager": "M01",
-      "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "head": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
       "requirement_id": "SAL-017.permissions",
-      "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "witness_ref": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
       "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
       "selector": "AUD-T01C-M01-SAL017-PERMISSION sales viewer cannot remove a cart line",
       "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
       "structural_issues": [],
-      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation. Follow-on correction: synchronous getString wrapped with async callback for tester.runAsync; no behavioral assertion change.",
       "disposition": "ACCEPTED_NOT_RUN",
       "line": 161,
       "execution": "NOT_RUN",
-      "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+      "witness_source_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06"
     },
     {
       "manager": "M01",
@@ -81932,18 +81932,18 @@
       "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "head": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
         "requirement_id": "SAL-003.permissions",
-        "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "witness_ref": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
         "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
         "selector": "AUD-T01C-M01-SAL003-PERMISSION sales viewer cannot restore a held cart",
         "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
         "structural_issues": [],
-        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation. Follow-on correction: synchronous getString wrapped with async callback for tester.runAsync; no behavioral assertion change.",
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 95,
         "execution": "NOT_RUN",
-        "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+        "witness_source_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06"
       }
     },
     "SAL-004.permissions": {
@@ -110692,18 +110692,18 @@
       "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "head": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
         "requirement_id": "SAL-016.permissions",
-        "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "witness_ref": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
         "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
         "selector": "AUD-T01C-M01-SAL016-PERMISSION sales viewer cannot change cart quantity",
         "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
         "structural_issues": [],
-        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation. Follow-on correction: synchronous getString wrapped with async callback for tester.runAsync; no behavioral assertion change.",
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 126,
         "execution": "NOT_RUN",
-        "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+        "witness_source_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06"
       }
     },
     "SAL-017.permissions": {
@@ -110711,18 +110711,18 @@
       "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "head": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
         "requirement_id": "SAL-017.permissions",
-        "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "witness_ref": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
         "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
         "selector": "AUD-T01C-M01-SAL017-PERMISSION sales viewer cannot remove a cart line",
         "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
         "structural_issues": [],
-        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation. Follow-on correction: synchronous getString wrapped with async callback for tester.runAsync; no behavioral assertion change.",
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 161,
         "execution": "NOT_RUN",
-        "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+        "witness_source_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06"
       }
     },
     "ACC-001.failure_atomicity": {
@@ -116145,6 +116145,35 @@
         "match": true,
         "scope": "locator only; semantic disposition unchanged",
         "execution": "NOT_RUN"
+      }
+    ],
+    "batch07_witness_reference_correction": [
+      {
+        "requirement_id": "SAL-003.permissions",
+        "prior_revision": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "prior_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7",
+        "corrected_revision": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
+        "corrected_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06",
+        "selector": "AUD-T01C-M01-SAL003-PERMISSION sales viewer cannot restore a held cart",
+        "status": "ACCEPTED_NOT_RUN"
+      },
+      {
+        "requirement_id": "SAL-016.permissions",
+        "prior_revision": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "prior_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7",
+        "corrected_revision": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
+        "corrected_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06",
+        "selector": "AUD-T01C-M01-SAL016-PERMISSION sales viewer cannot change cart quantity",
+        "status": "ACCEPTED_NOT_RUN"
+      },
+      {
+        "requirement_id": "SAL-017.permissions",
+        "prior_revision": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "prior_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7",
+        "corrected_revision": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
+        "corrected_sha256": "1436aa7426cc26d4c74d3d26d2bbd0918579d219216a8798a08e369780659a06",
+        "selector": "AUD-T01C-M01-SAL017-PERMISSION sales viewer cannot remove a cart line",
+        "status": "ACCEPTED_NOT_RUN"
       }
     ]
   }

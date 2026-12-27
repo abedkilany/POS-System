@@ -215,6 +215,11 @@
       "count": 22,
       "artifact": "CENTRAL_ACCEPTANCE_BATCH_07_2026-12-27.json",
       "status_changes": 0
+    },
+    "batch07_witness_reference_correction": {
+      "count": 3,
+      "commit": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
+      "acceptance_change": 0
     }
   }
 }
