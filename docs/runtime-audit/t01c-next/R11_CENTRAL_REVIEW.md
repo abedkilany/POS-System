@@ -24,3 +24,11 @@ Four scoped acceptances, all NOT_RUN. All 226 architect assignments have a deliv
 
 ## Next
 Prioritize already-authored exact tests, then central source defects and approved contract gaps. R11 routing contains only current open IDs; R10 is historical. Do not claim complete review of all delivered rows.
+
+## Additional independent source findings (no new acceptance)
+
+- **AUX-004.physical_reads_writes / failure_atomicity / restart:** confirmed more than a weak oracle. The central candidate _cleanupSoftDeletedRecordsOnce calls LocalDatabaseService.setString on filtered typed lists. BusinessSqliteStore.saveKeyJson delegates to _mergeEntityList in business_sqlite_store_sql_helpers.dart. For absent IDs in tables with deleted_at, that helper issues only UPDATE ... WHERE deleted_at = ''; an already-soft-deleted product is not physically removed. The central candidate also calls setString inside the outer transaction, publishing the scalar mirror before the late sync write can fail, and its catch merely rethrows. Keep all three open; use a specifically authorized reference-safe cleanup or durable purge marker that preserves history, not an unsafe blanket DELETE; independently verify typed rows, cache rehydration and sync state after rollback/reopen.
+- **SEC-010.failure_atomicity:** the source change stages resetUser and persists before mutating _users, which improves the original local ordering. However users_v1 is a typed entity key mapped to app_users. BusinessSqliteStore.saveKeyJson does not write settings/local_key_values for typed lists, whereas the published regression reads each with getSingle and expects their refreshed JSON. Correct the oracle to typed app_users plus hydrated runtime scalar mirror, and verify the full reset route including the preceding remote result separately. Do not promote from the current candidate.
+- **Central contract boundary ACC-011/015/021/022.sync:** the central handover flags the mismatch between R10 and OWNER_DECISIONS.md OD-021 (same-company accounting synchronization scope). Preserve both original decision sources; no cross-company or remote data movement authorized by inference. The exact permitted scope must be reconciled before implementation.
+
+These source findings are not executed results. Other central repair candidates are preserved at the immutable central delivery head for focused review.
