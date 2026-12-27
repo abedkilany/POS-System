@@ -1492,5 +1492,35 @@ void main() {
       expect(report.ledgerRowsCreated, 0);
     });
 
+    test('full-store snapshot carries the persisted cheque identity and state', () async {
+      final store = await phase5Support.readyPhase5SqliteStore();
+      addTearDown(phase5Support.shutdownPhase5SqliteStoreForTesting);
+      await AccountingService.createCheque(
+        chequeNo: 'W04-SNAPSHOT-CHEQUE',
+        direction: 'received',
+        partyType: 'customer',
+        partyId: 'w04-snapshot-customer',
+        partyName: 'Snapshot customer',
+        bankName: 'Test bank',
+        dueDate: DateTime.utc(2026, 9, 1),
+        amount: 57.25,
+        notes: 'snapshot cheque',
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+      );
+      final row = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cheques WHERE cheque_no='W04-SNAPSHOT-CHEQUE'",
+      ).getSingle();
+      final chequeId = row.read<String>('id');
+      final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+      final payload = store.sync.snapshotPayloadFromChunks(chunks);
+      final cheques = (payload['cheques'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      final snapshotCheque = cheques.singleWhere((item) => item['id'] == chequeId);
+      expect(snapshotCheque['status'], 'pending');
+      expect(snapshotCheque['notes'], 'snapshot cheque');
+      expect(snapshotCheque['amount'], 57.25);
+    });
+
   });
 }
