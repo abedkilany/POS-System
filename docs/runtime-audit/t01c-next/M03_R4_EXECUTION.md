@@ -214,3 +214,45 @@ All 20 assigned batch 1 IDs have a pinned or extended candidate witness and an e
 ## Resume point after batch 2, slice 1
 
 Next key is `AUX-047.retry_idempotency` (sequence 26). Continue through sequence 30, then batch 3 at sequence 31.
+
+## Batch 2 — IDs 26–30
+
+
+### 26. `AUX-047.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_assistant_rename_replay_test.dart`; selector: M03 replaying the same history rename updates its timestamp again
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `f14016b79317e6fc51dd6659f9f9eccd0a4001bb5a0c077568be898868140d00`.
+- **Review note:** The UI action repeats the same rename and the witness reads SQLite after each call: title remains equal while updated_at changes. The source exposes no stable replay identity. This is scoped duplicate-effect evidence, not idempotent success; preserve PARTIAL.
+
+### 27. `AUX-051.cross_module` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_w21_assistant_exports_behavior_test.dart`; selector: PDF report export writes a PDF file to the chosen temp path
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current candidate SHA-256: `270392a78bddec8c0d64cd9fa8aa6a321f3a4a7f95554ed4cc23cfac45b572f6`.
+- **Review note:** The existing W21 PDF witness drives the chosen-path writer and confirms PDF framing/file creation. It does not decode the PDF report contents or compare the displayed calculated value with text inside the artifact; keep PARTIAL.
+
+### 28. `AUX-058.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_w18_shutdown_checkpoint_failure_behavior_test.dart`; selector: busy shutdown checkpoint closes safely and preserves committed WAL data
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current candidate SHA-256: `2311506ab4b86614787430aebe22352e6bc569b9a360abc4d0ba31e19f6846c9`.
+- **Review note:** The existing shutdown checkpoint witness injects a busy WAL checkpoint and independently reopens the file to confirm committed data. It exercises the shutdown helper but not the Windows close-request path or app exit guard; keep PARTIAL.
+
+### 29. `AUX-067.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w2_direct_host_failure_atomicity_test.dart`; selector: M03 failed Host listener start retries without changing business state
+- **Source revision:** `5f354fab00ae0865664ef7992747494ecfcec0ba`; current candidate SHA-256: `346ca061ca1bbf68aac9c88b07ad7eb02ed7ceda6fe271ad0db11a782f76d82e`.
+- **Review note:** The Direct Host listener candidate injects ICE bootstrap 500, then a scheduled retry with 404 and verifies host identity, product state, and durable queue preimage. It does not force a failure after a remote business change has been applied; preserve the narrow boundary.
+
+### 30. `AUX-069.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart`; selector: failed post-claim Direct snapshot restores provisional identity and settings
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `6a023a344c99b5b26eead5944e0ba3dbff69f2fb0251e207c15a5758d7b66e36`.
+- **Review note:** Static review of the exact R9 witness finds stronger evidence than its summary states: this file-backed test compares identity/settings before and after injected post-claim snapshot failure, closes/reopens the same SQLite file, and compares them again. R9’s “does not reopen” caveat is stale. The test still covers one snapshot sequence and does not certify all restore/service effects; retain PARTIAL and flag the stale description for central review.
+
+## Resume point after batch 2, slice 2
+
+Next R10 assignment is `AUX-075.concurrency` (batch 3, sequence 31).
