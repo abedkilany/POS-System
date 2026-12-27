@@ -371,3 +371,9 @@ At this checkpoint R1 has code changes for six of the 43 rows. Thirty-seven rema
 `SET-009.failure_atomicity` now commits the sanitized app identity JSON, sync event, queue item, and sequence together through `_persistBusinessAndSync`; in-memory identity changes only after commit. `deviceToken` and `recoveryKey` remain omitted from the ordinary SQLite JSON and continue to use secure storage. The failure-injected outbox test is `NOT_RUN`. Source/test commit: `c98f737c` (`fix(sync): persist device identity with outbox`).
 
 R1 now has code changes for seven of the 43 rows; 36 remain without code changes. No test or requirement was promoted to accepted.
+
+### Batch 5 — user and role deletion atomicity
+
+`SEC-006.failure_atomicity` and `SEC-009.failure_atomicity` now stage the typed user/role list write and delete sync event/outbox in `_persistBusinessAndSync`. The live cache changes only after the SQLite transaction commits, preserving the prior active user/role on injected row failure. Added scoped user and role delete failure tests; both are `NOT_RUN`. Source/test commit: `ace46033` (`fix(security): persist user and role deletes atomically`).
+
+R1 now has code changes for nine of the 43 rows; 34 remain without code changes. No requirements were promoted.
