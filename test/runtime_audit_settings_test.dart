@@ -6,6 +6,7 @@ import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
 import 'package:ventio/core/services/google_drive_backup_service.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/store_profile.dart';
 
 import 'helpers/settings_page_source.dart';
@@ -284,6 +285,45 @@ void main() {
       expect(
         store.sync.changes
             .where((change) => change.entityType == 'app_identity')
+            .length,
+        beforeEvents,
+      );
+    });
+
+    test('Host transfer request and outbox roll back together on event failure',
+        () async {
+      final db = SqliteMigrationManager.database!;
+      const trigger = 'audit_fail_host_transfer_outbox';
+      await store.sync.ensureLoaded();
+      final identity = store.runtime.identity.copyWith(
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+        hostDeviceId: 'audit-host',
+        activeSyncTransport: 'lan',
+      );
+      await store.runtime.updateAppIdentityDuringSetup(identity);
+      final beforeEvents = store.sync.changes
+          .where((change) => change.entityType == 'host_transfer')
+          .length;
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type = 'host_transfer' AND NEW.operation = 'request'
+        BEGIN SELECT RAISE(ABORT, 'injected transfer outbox failure'); END;
+      ''');
+
+      try {
+        await expectLater(store.sync.requestHostTransfer(), throwsA(anything));
+      } finally {
+        await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+
+      final storedRequest = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'host_transfer_request_v1'",
+      ).get();
+      expect(storedRequest, isEmpty);
+      expect(
+        store.sync.changes
+            .where((change) => change.entityType == 'host_transfer')
             .length,
         beforeEvents,
       );

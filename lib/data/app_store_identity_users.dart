@@ -492,17 +492,34 @@ Future<void> requestHostTransfer({String reason = ''}) async {
       'requestedAt': DateTime.now().toIso8601String(),
       'status': 'pending',
     };
-    await LocalDatabaseService.setString(
-      AppStore._hostTransferRequestKey,
-      jsonEncode(payload),
-    );
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: _deviceId,
-      operation: 'request',
-      payload: payload,
-    );
-    await _saveSyncStateOnly();
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Host transfer database is unavailable.');
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'host_transfer',
+        entityId: _deviceId,
+        operation: 'request',
+        payload: payload,
+        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._hostTransferRequestKey,
+          jsonEncode(payload),
+        ),
+      );
+    } else {
+      await LocalDatabaseService.setString(
+        AppStore._hostTransferRequestKey,
+        jsonEncode(payload),
+      );
+      _recordSyncChange(
+        entityType: 'host_transfer',
+        entityId: _deviceId,
+        operation: 'request',
+        payload: payload,
+      );
+      await _saveSyncStateOnly();
+    }
     notifyListeners();
   }
 
