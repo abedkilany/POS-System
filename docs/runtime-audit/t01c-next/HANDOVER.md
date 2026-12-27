@@ -1,3 +1,14 @@
+# CURRENT RESUME — R10 (2026-12-27)
+
+**Authoritative current status:** 3,428 mandatory requirements; 3,059 ACCEPTED_NOT_RUN (89.2357%), 369 open (220 PARTIAL / 120 MISSING / 29 BLOCKED). Execution: NOT_RUN. T01c remains OPEN. Historical figures below or in other handovers are NOT the current baseline.
+
+- Source of truth for acceptance: `requirements.csv` and `summary.json`, reconciled at 18c858fec767b2090a733a87079c14d87c8719e7.
+- Single active routing: [R10_REMEDIATION_ROUTING_2026-12-27.csv](R10_REMEDIATION_ROUTING_2026-12-27.csv). R9 and gap-triage are preserved provenance; do not use either independently for new assignments.
+- Execution order: [R10_EXECUTION_ASSIGNMENTS.csv](R10_EXECUTION_ASSIGNMENTS.csv) and [R10_EXECUTION_PROTOCOL.md](R10_EXECUTION_PROTOCOL.md).
+- Independent review of 11 published repair candidates: [R10_CENTRAL_REPAIR_REVIEW.csv](R10_CENTRAL_REPAIR_REVIEW.csv). No status promoted. Do not redo existing branch work.
+
+## Historical material (not the current counters)
+
 # T01c Architect Handover
 
 **Repository:** `abedkilany/POS-System`  

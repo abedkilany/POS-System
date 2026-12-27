@@ -1,3 +1,14 @@
+# CURRENT RESUME — R10 (2026-12-27)
+
+**Authoritative current status:** 3,428 mandatory requirements; 3,059 ACCEPTED_NOT_RUN (89.2357%), 369 open (220 PARTIAL / 120 MISSING / 29 BLOCKED). Execution: NOT_RUN. T01c remains OPEN. Historical figures below or in other handovers are NOT the current baseline.
+
+- Source of truth for acceptance: `requirements.csv` and `summary.json`, reconciled at 18c858fec767b2090a733a87079c14d87c8719e7.
+- Single active routing: [R10_REMEDIATION_ROUTING_2026-12-27.csv](R10_REMEDIATION_ROUTING_2026-12-27.csv). R9 and gap-triage are preserved provenance; do not use either independently for new assignments.
+- Execution order: [R10_EXECUTION_ASSIGNMENTS.csv](R10_EXECUTION_ASSIGNMENTS.csv) and [R10_EXECUTION_PROTOCOL.md](R10_EXECUTION_PROTOCOL.md).
+- Independent review of 11 published repair candidates: [R10_CENTRAL_REPAIR_REVIEW.csv](R10_CENTRAL_REPAIR_REVIEW.csv). No status promoted. Do not redo existing branch work.
+
+## Historical material (not the current counters)
+
 # نقطة استئناف T01c والمراجعة المعمارية
 
 استؤنف العمل من فرع `audit/t01c/evidence-repair` عند `b621e7efb353d42f00a1fa99c1ae7e238adb425b`. ثُبّت كل تسليم على Commit مستقل، وطوبقت مفاتيح الوظيفة والمحور مع قوائم الملكية الأصلية. حالة التنفيذ لجميع الأزواج `NOT_RUN`. هذه نقطة متابعة منشورة، والمرحلة مفتوحة.
@@ -351,7 +362,7 @@ Branch `audit/t01c/next/central-defect-remediation-r1` starts at the requested c
 
 `CENTRAL_DEFECT_REMEDIATION_R1.csv` tracks all 43 rows categorized `IMPLEMENTATION_DEFECT` in `gap-triage.csv`, including source/test references, remediation state, commit, and execution. The remaining 42 rows are still open. This remediation record does not revise the central evidence ledger or claim acceptance.
 
-The task request states 3,059 statically accepted and 369 open. The checkpoint and handover files at the pinned source revision instead report 1,899 accepted and 1,529 open. This discrepancy is preserved for central reconciliation; no denominator or status was changed here. No tests, Analyzer, Build, app, or Actions were run.
+The R10 header above is the current source of truth. These R1 batch notes are execution history only; the R10 central review file governs candidate dispositions. No tests, Analyzer, Build, app, or Actions were run.
 
 ### Batch 2 — store profile/outbox atomicity
 
