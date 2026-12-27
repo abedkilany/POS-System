@@ -68,3 +68,17 @@ R10 batch 1 sequences 1–15 are now reviewed. Next is sequence 16, `SET-001.syn
 ## Batch 1 complete
 
 R10 batch 1 sequences 1–20 are reviewed and the row-level checkpoint is complete. No row is accepted here. Next is batch 2 sequence 21, `SET-008.cross_module`. Continue assignment order.
+
+## R10 batch 2 — sequences 21–25
+
+| Seq | Requirement | Candidate evidence reviewed | What it supports | Remaining boundary / next action |
+|---:|---|---|---|---|
+| 21 | `SET-008.cross_module` | `test/runtime_audit_w14_store_currency_test.dart`, revision `dc015c3112b3f4bc8c9a7420fe483de9cec566f9`, SHA-256 `608715e4badae6f405aac4238ddff834d1f02e1c785ff622d7d23d9d8482539f`, selector `posted sales freeze store configuration used at posting` | A downstream posting operation captures configured store numbering/profile fields at the operation boundary. | The shared candidate also exercises legal/branch/currency profile, and not every document numbering consumer. Retain the exact local posting scope. |
+| 22 | `SET-015.concurrency` | `test/runtime_audit_w15_device_policy_test.dart`, revision `b928bdd2769aeb6673da9c183ed1074743c2dc24`, SHA-256 `e79e5d772c6a98c0d33770c0db9ee2f1a2284832f46e62528ebe774b37b3dab0`, selector `AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook` | Two overlapping profile writes are followed by reload and a live AccountingService policy check. | It does not assert every competing completion outcome or outbox cardinality. Keep partial. |
+| 23 | `SET-022.concurrency` | W14 pinned file/revision/hash, selector `concurrent edits preserve one complete profile snapshot` | The concurrent winner/loser profile snapshots cover default invoice currency along with other settings. | The evidence is conditional on which write wins and does not assert the enabled-currency collection or exact sync consumer. Keep scoped/partial. |
+| 24 | `AUX-061.failure_atomicity` | `test/runtime_audit_w16_security_accounts_test.dart`, R4 revision `565a1e47b6fc5f855b8e127bf8c4ae492a488d92`, SHA-256 `4bba39223e389723696d6c486e36b5cdd624d28f92b1c63b287d96f3493575aa`, selector `AUD-T01C-W16-AUX-061 incomplete direct bootstrap clears remembered login on restart` | Incomplete Direct bootstrap clears remembered session state on restart while preserving user data. | No injected startup write failure or comparison of memory/SQLite/session/outbox preimages exists. Keep missing; record it and continue. |
+| 25 | `BAR-004.concurrency` | No pinned witness in the R10 ledger. Indexed source route: `products_page_methods_03.dart` barcode generation; base/extra-unit and purchase quick-form callers. | Source inspection identifies several entry points that share barcode-generation behavior. | No witness establishes overlap outcomes or uniqueness across those callers. No controlled generator seam is identified in the current candidate material; classify as an exact source/test seam gap and continue to `INV-002.sync`. |
+
+## Resume point
+
+R10 batch 2 sequences 21–25 are reviewed. Next is sequence 26, `INV-002.sync`. Row 25 remains a source/test seam gap, not a queue stop.
