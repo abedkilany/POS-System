@@ -398,6 +398,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
   }
 
   Future<void> _commitSyncMaintenance({
+    List<SyncChange> changeUpserts = const [],
     List<SyncQueueItem> queueUpserts = const [],
     Set<String> queueDeletes = const {},
     Set<String> changeDeletes = const {},
@@ -405,6 +406,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     final sqlite = LocalDatabaseService.isSqliteAuthoritative;
     if (sqlite) {
       await LocalDatabaseService.commitSyncMaintenance(
+        changeUpserts: changeUpserts,
         queueUpserts: queueUpserts,
         queueDeletes: queueDeletes,
         changeDeletes: changeDeletes,
@@ -421,10 +423,20 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       }
     }
     _syncChanges.removeWhere((item) => changeDeletes.contains(item.id));
+    final changeUpsertIds = changeUpserts.map((change) => change.id).toSet();
+    for (final change in changeUpserts) {
+      final index = _syncChanges.indexWhere((existing) => existing.id == change.id);
+      if (index < 0) {
+        _syncChanges.add(change);
+      } else {
+        _syncChanges[index] = change;
+      }
+    }
     if (sqlite) {
       _sqliteDirtySyncQueue.removeWhere((item) =>
           queueDeletes.contains(item.id) || upsertIds.contains(item.id));
-      _sqliteDirtySyncChanges.removeWhere((item) => changeDeletes.contains(item.id));
+      _sqliteDirtySyncChanges.removeWhere((item) =>
+          changeDeletes.contains(item.id) || changeUpsertIds.contains(item.id));
     } else {
       // Preserve existing behavior for non-SQLite backends.
       await _saveSyncStateOnly();

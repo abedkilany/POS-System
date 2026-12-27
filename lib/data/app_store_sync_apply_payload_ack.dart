@@ -632,34 +632,44 @@ extension _AppStoreSyncApplyPayloadAck on AppStore {
     notifyListeners();
   }
 
-  Future<void> markSyncChangesSyncedByIds(Iterable<String> ids) async {
+  Future<void> markSyncChangesSyncedByIds(Iterable<String> ids) =>
+      _serializeSyncMaintenance(() => _markSyncChangesSyncedByIds(ids));
+
+  // Caller holds the maintenance gate. A peer safe-floor settlement is based
+  // on exact event IDs; generic acknowledgments can also match command aliases.
+  Future<void> _markSyncChangesSyncedByIds(
+    Iterable<String> ids, {
+    bool matchAliases = true,
+  }) async {
     final idSet = ids.toSet();
     if (idSet.isEmpty) return;
     final now = DateTime.now();
     final matchedChangeIds = <String>{};
-    for (var i = 0; i < _syncChanges.length; i++) {
-      final change = _syncChanges[i];
+    final changes = <SyncChange>[];
+    final queue = <SyncQueueItem>[];
+    for (final change in _syncChanges) {
       final matches = idSet.contains(change.id) ||
-          idSet.contains(_syncMetaString(change, 'eventId')) ||
-          idSet.contains(_syncMetaString(change, 'requestId')) ||
-          idSet.contains(_syncMetaString(change, 'sourceCommandId'));
+          (matchAliases &&
+              (idSet.contains(_syncMetaString(change, 'eventId')) ||
+               idSet.contains(_syncMetaString(change, 'requestId')) ||
+               idSet.contains(_syncMetaString(change, 'sourceCommandId'))));
       if (matches) {
         matchedChangeIds.add(change.id);
-        _syncChanges[i] = change.copyWith(isSynced: true, syncedAt: now);
+        changes.add(change.copyWith(isSynced: true, syncedAt: now));
       }
     }
-    for (var i = 0; i < _syncQueue.length; i++) {
-      final item = _syncQueue[i];
+    for (final item in _syncQueue) {
       if (idSet.contains(item.changeId) ||
           matchedChangeIds.contains(item.changeId)) {
-        _syncQueue[i] = item.copyWith(
+        queue.add(item.copyWith(
           status: 'synced',
           updatedAt: now,
           clearNextRetryAt: true,
-        );
+        ));
       }
     }
-    await _saveSyncStateOnly();
+    if (changes.isEmpty && queue.isEmpty) return;
+    await _commitSyncMaintenance(changeUpserts: changes, queueUpserts: queue);
     notifyListeners();
   }
 
@@ -678,6 +688,7 @@ extension _AppStoreSyncApplyPayloadAck on AppStore {
 
   Future<int> settleHostQueueThroughPeerAck() async {
     await _ensureSyncDataLoaded();
+    return _serializeSyncMaintenance(() async {
     if (!appIdentity.isHost || _syncQueue.isEmpty) return 0;
 
     final safeFloorSequence = _minimumActivePeerAckSequence();
@@ -698,12 +709,13 @@ extension _AppStoreSyncApplyPayloadAck on AppStore {
     }).toList(growable: false);
     if (ids.isEmpty) return 0;
 
-    await markSyncChangesSyncedByIds(ids);
+    await _markSyncChangesSyncedByIds(ids, matchAliases: false);
     SyncDiagnosticsLog.add(
       '[SYNC_TRACE] hostQueue:settledThroughPeerAck '
       'count=${ids.length} safeFloorSequence=$safeFloorSequence '
       'remainingPending=${_pendingSyncQueue.length}',
     );
     return ids.length;
+    });
   }
 }

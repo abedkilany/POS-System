@@ -418,7 +418,7 @@ extension _AppStoreSplitSyncApply on AppStore {
     int keepRecentSyncedChanges = AppStore._syncMaintenanceKeepRecentChanges,
     int minChangesBeforeCompact =
         AppStore._syncMaintenanceMinChangesBeforeCompact,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     final safeFloorSequence = _minimumActivePeerAckSequence();
     final before = _syncHistoryCompactionResult(
       beforeChanges: _syncChanges.length,
@@ -451,149 +451,87 @@ extension _AppStoreSplitSyncApply on AppStore {
       _syncHistoryCompactionLogLine('AFTER_AUTO_COMPACT_SYNC_HISTORY', result),
     );
     return result;
-  }
+  });
 
   Future<Map<String, int>> compactClientSyncedSyncHistoryForMaintenance({
     int keepRecentSyncedChanges = AppStore._syncMaintenanceKeepRecentChanges,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     final latestAppliedSequence = _latestStoredAuthoritativeSequence();
+    final beforeChanges = _syncChanges.length;
+    final beforeQueue = _syncQueue.length;
     final before = _syncHistoryCompactionResult(
-      beforeChanges: _syncChanges.length,
-      beforeQueue: _syncQueue.length,
+      beforeChanges: beforeChanges,
+      beforeQueue: beforeQueue,
       safeFloorSequence: latestAppliedSequence,
     );
-
     if (!appIdentity.isClient) {
       return Map<String, int>.from(before)..['skipped'] = 1;
     }
-    final removedStaleQueue = _removeStaleClientSyncedQueueRows();
-    if (removedStaleQueue > 0) {
-      debugPrint(
-        'CLIENT_SYNC_STALE_QUEUE_CLEANUP removedQueue=$removedStaleQueue '
-        'remainingQueue=${_syncQueue.length} pendingQueue=${_pendingSyncQueue.length}',
-      );
-    }
-    if (_pendingSyncQueue.isNotEmpty || _pendingSyncChanges.isNotEmpty) {
-      if (removedStaleQueue > 0) {
-        await _saveSyncStateOnly();
-        notifyListeners();
-        return _syncHistoryCompactionResult(
-          beforeChanges: before['remainingChanges'] ?? _syncChanges.length,
-          beforeQueue: before['remainingQueue'] ??
-              (_syncQueue.length + removedStaleQueue),
-          safeFloorSequence: latestAppliedSequence,
-          skipped: 1,
-        );
-      }
-      return Map<String, int>.from(before)..['skipped'] = 1;
-    }
-    if (latestAppliedSequence <= 0) {
-      if (removedStaleQueue > 0) {
-        await _saveSyncStateOnly();
-        notifyListeners();
-        return _syncHistoryCompactionResult(
-          beforeChanges: before['remainingChanges'] ?? _syncChanges.length,
-          beforeQueue: before['remainingQueue'] ??
-              (_syncQueue.length + removedStaleQueue),
-          safeFloorSequence: latestAppliedSequence,
-          skipped: 1,
-        );
-      }
-      return Map<String, int>.from(before)..['skipped'] = 1;
-    }
-    // Client compaction must still run when authoritative history is above the
-    // retention window, even if it is below the Host maintenance threshold.
-    // Example: Direct Client can have 353 authoritative synced changes, queue=0,
-    // and keepRecentSyncedChanges=200. The old minChangesBeforeCompact=1000
-    // guard skipped compaction forever, leaving DB_BLOAT=FAIL although there
-    // was no pending work. Skip only when there is nothing to trim.
+    final changesById = {for (final change in _syncChanges) change.id: change};
+    // Already accepted local drafts cannot protect stale pending/failed queue
+    // entries from compaction. Stage the deletion until the same commit as
+    // any history pruning (even when the remaining work forces a skip).
+    final staleQueueIds = <String>{
+      for (final item in _syncQueue)
+        if (changesById[item.changeId]?.isSynced == true &&
+            changesById[item.changeId]!.sequence <= 0)
+          item.id,
+    };
+    final remainingQueue = _syncQueue
+        .where((item) => !staleQueueIds.contains(item.id))
+        .toList(growable: false);
     final hasAuthoritativeHistoryOverRetention = _syncChanges.any(
-          (item) =>
-              item.isSynced &&
+          (item) => item.isSynced &&
               item.sequence > 0 &&
               item.sequence <= latestAppliedSequence,
         ) &&
-        _syncChanges
-                .where((item) => item.isSynced && item.sequence > 0)
-                .length >
+        _syncChanges.where((item) => item.isSynced && item.sequence > 0).length >
             keepRecentSyncedChanges;
-    final hasSyncedLocalDrafts = _syncChanges.any(
-      (item) => item.isSynced && item.sequence <= 0,
-    );
-    if (!hasAuthoritativeHistoryOverRetention &&
-        !hasSyncedLocalDrafts &&
-        _syncQueue.isEmpty) {
-      if (removedStaleQueue > 0) {
-        await _saveSyncStateOnly();
+    final hasSyncedLocalDrafts =
+        _syncChanges.any((item) => item.isSynced && item.sequence <= 0);
+    if (remainingQueue.any((item) => item.isPending) ||
+        _pendingSyncChanges.isNotEmpty ||
+        latestAppliedSequence <= 0 ||
+        (!hasAuthoritativeHistoryOverRetention &&
+            !hasSyncedLocalDrafts && remainingQueue.isEmpty)) {
+      if (staleQueueIds.isNotEmpty) {
+        await _commitSyncMaintenance(queueDeletes: staleQueueIds);
         notifyListeners();
-        return _syncHistoryCompactionResult(
-          beforeChanges: before['remainingChanges'] ?? _syncChanges.length,
-          beforeQueue: before['remainingQueue'] ??
-              (_syncQueue.length + removedStaleQueue),
-          safeFloorSequence: latestAppliedSequence,
-          skipped: 1,
-        );
       }
-      return Map<String, int>.from(before)..['skipped'] = 1;
+      return _syncHistoryCompactionResult(
+        beforeChanges: beforeChanges,
+        beforeQueue: beforeQueue,
+        safeFloorSequence: latestAppliedSequence,
+        skipped: 1,
+      );
     }
-
-    debugPrint(
-      _syncHistoryCompactionLogLine(
-        'BEFORE_CLIENT_AUTO_COMPACT_SYNC_HISTORY',
-        before,
-      ),
-    );
-    final rawResult = await _compactSyncedSyncHistory(
+    debugPrint(_syncHistoryCompactionLogLine(
+      'BEFORE_CLIENT_AUTO_COMPACT_SYNC_HISTORY', before,
+    ));
+    final result = await _compactSyncedSyncHistory(
       keepRecentSyncedChanges: keepRecentSyncedChanges,
       requireSafeFloorSequence: false,
       knownSafeFloorSequence: latestAppliedSequence,
+      initialQueueDeletes: staleQueueIds,
     );
-    final result = Map<String, int>.from(rawResult);
-    if (removedStaleQueue > 0) {
-      result['removedQueue'] =
-          (result['removedQueue'] ?? 0) + removedStaleQueue;
-      result['remainingQueue'] = _syncQueue.length;
-      result['pendingQueue'] = _pendingSyncQueue.length;
-      result['pendingChanges'] = _pendingSyncChanges.length;
-    }
-    debugPrint(
-      _syncHistoryCompactionLogLine(
-        'AFTER_CLIENT_AUTO_COMPACT_SYNC_HISTORY',
-        result,
-      ),
-    );
+    debugPrint(_syncHistoryCompactionLogLine(
+      'AFTER_CLIENT_AUTO_COMPACT_SYNC_HISTORY', result,
+    ));
     return result;
-  }
-
-  int _removeStaleClientSyncedQueueRows() {
-    if (!appIdentity.isClient || _syncQueue.isEmpty || _syncChanges.isEmpty) {
-      return 0;
-    }
-    final changesById = {for (final change in _syncChanges) change.id: change};
-    final beforeQueue = _syncQueue.length;
-    _syncQueue.removeWhere((item) {
-      final change = changesById[item.changeId];
-      if (change == null) return false;
-      // A Client may keep old draft queue rows as pending/failed after the Host
-      // has already accepted the draft and the local SyncChange is marked
-      // synced. Those rows are stale bookkeeping, not real pending work. If we
-      // leave them in the queue, client compaction is skipped forever and
-      // sequence=0 synced draft changes keep bloating the local database.
-      return change.isSynced && change.sequence <= 0;
-    });
-    return beforeQueue - _syncQueue.length;
-  }
+  });
 
   Future<Map<String, int>> _compactSyncedSyncHistory({
     required int keepRecentSyncedChanges,
     required bool requireSafeFloorSequence,
     int? knownSafeFloorSequence,
+    Set<String> initialQueueDeletes = const {},
   }) async {
     final beforeChanges = _syncChanges.length;
     final beforeQueue = _syncQueue.length;
 
     final changesById = {for (final change in _syncChanges) change.id: change};
     final pendingChangeIds = _syncQueue
+        .where((item) => !initialQueueDeletes.contains(item.id))
         .where((item) {
           if (item.status == 'synced') return false;
           final change = changesById[item.changeId];
@@ -625,7 +563,8 @@ extension _AppStoreSplitSyncApply on AppStore {
 
     final isClientLocalCompaction = !requireSafeFloorSequence;
 
-    _syncQueue.removeWhere((item) {
+    final queueDeletes = Set<String>.of(initialQueueDeletes);
+    queueDeletes.addAll(_syncQueue.where((item) {
       if (item.status != 'synced') return false;
       // Client-side maintenance may safely remove every already-synced queue
       // row, including local draft commands that never received an
@@ -643,7 +582,7 @@ extension _AppStoreSplitSyncApply on AppStore {
       if (change == null) return true;
       if (change.sequence <= 0) return false;
       return change.sequence <= safeFloorSequence;
-    });
+    }).map((item) => item.id));
 
     final syncedChanges = _syncChanges.where((item) {
       if (!item.isSynced) return false;
@@ -657,7 +596,7 @@ extension _AppStoreSplitSyncApply on AppStore {
         .map((item) => item.id)
         .toSet();
 
-    _syncChanges.removeWhere((item) {
+    final changeDeletes = _syncChanges.where((item) {
       if (!item.isSynced) return false;
       if (pendingChangeIds.contains(item.id)) return false;
       // Client-created draft changes commonly remain at sequence=0 after the
@@ -667,18 +606,19 @@ extension _AppStoreSplitSyncApply on AppStore {
       if (item.sequence <= 0) return isClientLocalCompaction;
       if (item.sequence > safeFloorSequence) return false;
       return !keepSyncedIds.contains(item.id);
-    });
+    }).map((item) => item.id).toSet();
 
-    final result = _syncHistoryCompactionResult(
+    if (queueDeletes.isNotEmpty || changeDeletes.isNotEmpty) {
+      await _commitSyncMaintenance(
+        queueDeletes: queueDeletes,
+        changeDeletes: changeDeletes,
+      );
+      notifyListeners();
+    }
+    return _syncHistoryCompactionResult(
       beforeChanges: beforeChanges,
       beforeQueue: beforeQueue,
       safeFloorSequence: safeFloorSequence,
     );
-    if ((result['removedChanges'] ?? 0) > 0 ||
-        (result['removedQueue'] ?? 0) > 0) {
-      await _saveSyncStateOnly();
-      notifyListeners();
-    }
-    return result;
   }
 }

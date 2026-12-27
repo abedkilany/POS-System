@@ -77,6 +77,7 @@ extension _LocalDatabaseServiceImplPart3
   }
 
   Future<void> commitSyncMaintenance({
+    required List<SyncChange> changeUpserts,
     required List<SyncQueueItem> queueUpserts,
     required Set<String> queueDeletes,
     required Set<String> changeDeletes,
@@ -99,6 +100,7 @@ extension _LocalDatabaseServiceImplPart3
           'DELETE FROM sync_events WHERE id = ?', <Object?>[id],
         );
       }
+      await SyncSqliteStore.upsertSyncChanges(db, changeUpserts);
       await SyncSqliteStore.upsertSyncQueueItems(db, queueUpserts);
     });
     _sqliteMirror.remove(SyncSqliteStore.syncChangesKey);

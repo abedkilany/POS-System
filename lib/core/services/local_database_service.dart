@@ -631,11 +631,13 @@ class LocalDatabaseService {
 
   /// Persist only the queue/history rows affected by sync maintenance.
   static Future<void> commitSyncMaintenance({
+    required List<SyncChange> changeUpserts,
     required List<SyncQueueItem> queueUpserts,
     required Set<String> queueDeletes,
     required Set<String> changeDeletes,
   }) =>
       _localDatabaseServiceImplementation.commitSyncMaintenance(
+        changeUpserts: changeUpserts,
         queueUpserts: queueUpserts,
         queueDeletes: queueDeletes,
         changeDeletes: changeDeletes,
