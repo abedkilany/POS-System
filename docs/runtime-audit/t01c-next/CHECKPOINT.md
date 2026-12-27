@@ -27,6 +27,13 @@
 - Test `test/runtime_audit_t01c_m02_w1_batch_barcode_failure_atomicity_test.dart`, selector `AUD-T01C-M02-W1-BAR-003 batch failure rolls back all product and outbox state` (NOT_RUN), injects a later product write failure, checks all product/cache/mirror/event preimages, then retries and checks durable event/queue/mirror and reload postimages. SHA-256 `333310e7acc6afdf9b0d4ca87cfcd48822a6fa98c3bbd22eeef380c2ec731fd1`.
 - `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps BAR-003 to source, witness and commit; the requirement remains open for independent review. Next central-repair rows: QUO-002.failure_atomicity and ACC-011.sync.
 
+## Central repair continuation — database audit mutations
+
+- Commit `a831897904a82fddfc349ecc321d7fe8de60844c` (`Commit database changes with audit records [skip ci]`) places ordinary SQLite key writes, selected-row writes and key deletion in the same transaction as `raw_write`/`delete_key` audit rows. On rollback the scalar mirror is rehydrated before the Database page can reload.
+- Test `test/runtime_audit_database_mutation_atomicity_test.dart` (NOT_RUN) covers selectors `SYS-012 selected row and audit roll back together on audit failure` and `SYS-039 selected key and audit roll back together on audit failure`. Failure witnesses compare durable and runtime preimages, and successful retry paths check the durable/audit postimage. SHA-256 `157c2e7e8a2b2d16749e31603d1306a60ca90fb004666c0a3d392f341923498f`.
+- The database page leaves `app_identity_v1` on the legacy path because secure identity writes cross the SQLite transaction boundary. SYS-012/039 remain open pending review of all supported key classes.
+- ACC-011/015/021/022 share a decision blocker: `OWNER_DECISIONS.md` OD-021 still says same-company sync scope needs an owner decision, while R10 routing labels those rows implementation defects and describes the scope as authorized. D01–D09 does not resolve this sync scope. No payload scope was changed; the register records the exact mismatch. Continue to SYS-005.failure_atomicity.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
