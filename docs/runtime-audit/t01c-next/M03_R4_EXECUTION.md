@@ -792,3 +792,88 @@ R10 IDs 81–90 are source-traced; one local-only backup replay witness was adde
 ## Resume point after batch 6
 
 R10 IDs 91–100 are traced; the remaining exact evidence gaps are listed per requirement above. No tests ran, no CI results were processed, and no central ledger or application source was edited. Next assignment is sequence 101.
+
+## Batch 7 — IDs 101–111
+
+### 101. `SYS-005.sync` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_backup.dart`; selector/route: recover existing business data via Direct → snapshot transfer and local apply
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `4c1a36a9729f3410db2613dc079a3376ee13b51b2a10c7dabe3b8b2a049eb35c`.
+- **Review note:** The only current Direct recovery candidate covers denied claims with no local identity mutation. It does not observe successful snapshot transfer or a receiving store’s selected business rows; no live Direct endpoint was contacted. Keep MISSING.
+
+### 102. `SYS-013.sync` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_configuration.dart`; selector/route: LAN pairing configuration and Client claim setup
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `b8f9eac23ffba0ac3924cbe8186c645a20e6d3460173d326aa2a29b5533ce4d3`.
+- **Review note:** `test/runtime_audit_t01c_m03_w1_lan_pairing_empty_code_boundary_test.dart` drives the real LAN claim service through loopback and independently checks identity/settings remain unchanged after rejected blank code. It does not establish successful LAN pairing/sync to a distinct Host. Keep PARTIAL; witness SHA-256 `7555714621c775ee4e2b412e769f653a694d38c6848b8b419ff347e7be235575`.
+
+### 103. `SYS-014.invalid_boundary` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart`; selector/route: rejected Direct claim leaves pre-claim identity and settings unchanged
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; candidate SHA-256: `6a023a344c99b5b26eead2d2ca9ba69aa67e006e1c488a717858fbf7584c1d7f9`.
+- **Review note:** The existing unrun witness drives an invalid Direct claim response and independently compares pre/post identity and Direct settings. This covers the invalid claim boundary, not every malformed Direct setup setting/transport error. Keep PARTIAL; execution NOT_RUN.
+
+### 104. `SYS-014.normal` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_direct_setup_success_flow_test.dart`; selector/route: Sync Setup Direct claim → initial snapshot manifest/chunk relay → Client store state
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; candidate SHA-256: `e9667ffc57098fb834c74fa60810c6ede59477c2ab518229f6940cfdb36ac524`.
+- **Review note:** This unrun scoped UI witness performs successful Direct setup against a loopback receiver, relays a Host snapshot to a fresh Client fixture and verifies imported data/settings. It covers Direct pairing normal path, but actual remote provider and end-to-end WebRTC are simulated. Keep PARTIAL.
+
+### 105. `SYS-014.permissions` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_configuration.dart`; selector/route: Sync Settings save/connect/pair permission boundary
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `b8f9eac23ffba0ac3924cbe8186c645a20e6d3460173d326aa2a29b5533ce4d3`.
+- **Review note:** No explicit pairing permission contract or restricted actor policy is linked for this settings action. Existing setup witnesses run the normal owner route and do not define an unauthorized actor outcome. Keep MISSING for central policy review; do not invent a permission rule.
+
+### 106. `SYS-014.retry_idempotency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_configuration.dart`; selector/route: repeat Direct setup/pair claim with same pairing intent
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `b8f9eac23ffba0ac3924cbe8186c645a20e6d3460173d326aa2a29b5533ce4d3`.
+- **Review note:** Existing concurrency witness covers overlapping UI submission, and invalid-claim witness covers an HTTP rejection; neither replays a successfully consumed code and checks stable identity/device cardinality after uncertain commit. No approved replay policy or stable request identity is exposed. Keep open.
+
+### 107. `SYS-014.sync` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_direct_setup_success_flow_test.dart`; selector/route: Direct setup relay and snapshot import to Client
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; candidate SHA-256: `e9667ffc57098fb834c74fa60810c6ede59477c2ab518229f6940cfdb36ac524`.
+- **Review note:** The existing candidate verifies that a fresh Client receives the Host snapshot during Direct setup and persists paired settings. It uses loopback relay simulation rather than an actual peer session; keep PARTIAL and NOT_RUN.
+
+### 108. `SYS-017.cross_module` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/sync_unified/unified_auto_sync_controller.dart`; selector/route: recovered/retried failed queue item → automatic transport engine → receiving peer
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `342a02312f9f46907564649cadb79000afb80d4e0d9d5966dae968ee24b5d09f`.
+- **Review note:** Existing queue recovery unit witness checks failed/stale items become pending for the requested target; the Direct automatic bootstrap candidate checks retry after ICE failure. Neither carries that retried item through a receiving LAN/Direct peer and independently reads the receiver’s applied state. Keep PARTIAL.
+
+### 109. `SYS-017.failure_atomicity` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_auto_direct_sync_failure_atomicity_test.dart`; selector/route: failed automatic Direct bootstrap preserves pre-operation local queue/product state
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; witness SHA-256 is recorded under `AUX-025.failure_atomicity` in Batch 2.
+- **Review note:** The unrun witness independently reads local product/queue preimages after ICE bootstrap failure. Because the injected fault occurs before peer push/acknowledgment, this is not a post-dispatch failure atomicity result. Keep PARTIAL; no central source fix performed.
+
+### 110. `SYS-017.physical_reads_writes` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/sync_queue_recovery_service_test.dart`; selector/route: retry failed queue item for requested transport target
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current witness SHA-256: `b4fcfdb985f72852999af9d6b10f5ae38e4309f679f6b508685ae699e0306990`.
+- **Review note:** The service witness checks queue object transitions and target scoping in memory. It does not independently query the durable SQLite queue before/after the automatic controller retry. Physical storage result remains open; execution NOT_RUN.
+
+### 111. `SYS-017.sync` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/sync_unified/unified_auto_sync_controller.dart`; selector/route: automatic retry of failed synchronization work
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `342a02312f9f46907564649cadb79000afb80d4e0d9d5966dae968ee24b5d09f`.
+- **Review note:** Existing evidence establishes local retry eligibility and a later Direct bootstrap attempt, but not successful re-delivery to a LAN/Direct peer after a failure that occurred after dispatch. Keep PARTIAL; both peer transports remain outside this witness.
+
+## M03 R10 assignment completion checkpoint
+
+All 111 M03 rows assigned by `R10_EXECUTION_ASSIGNMENTS.csv` have been source-traced and recorded in this report; none is accepted by this worker, and every execution remains `NOT_RUN`. Rows lacking a scoped behavior witness are kept `MISSING` or `PARTIAL` with the exact route, available candidate, and missing observable boundary recorded. No code or central ledger was modified. No Tests, Analyzer, Build, app, Actions, live service, production data, or CI result was used. All worker commits use `[skip ci]`; no Pull Request was opened.
+
+**Next action / resume point:** Central reviewer should review the remaining open cases, especially release-only shell updater behavior, successful Direct recovery, Direct/LAN post-retry receiver readback, UI timer and monitor integration, permissions policy, and audit-chain fault injection. Continue on `audit/t01c/next/arch-m03-r4` at the current pushed head; do not rerun prior inventory.
