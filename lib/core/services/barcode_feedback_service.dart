@@ -69,12 +69,11 @@ class BarcodeFeedbackService {
   }
 
   static Future<void> saveSettings(BarcodeFeedbackSettings settings) async {
-    await LocalDatabaseService.setString(
-        _soundEnabledKey, settings.soundEnabled.toString());
-    await LocalDatabaseService.setString(
-        _vibrationEnabledKey, settings.vibrationEnabled.toString());
-    await LocalDatabaseService.setString(
-        _volumeKey, settings.volume.toStringAsFixed(2));
+    await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+      _soundEnabledKey: settings.soundEnabled.toString(),
+      _vibrationEnabledKey: settings.vibrationEnabled.toString(),
+      _volumeKey: settings.volume.toStringAsFixed(2),
+    });
   }
 
   static bool get canPlayNow {
