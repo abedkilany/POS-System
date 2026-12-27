@@ -1,7 +1,14 @@
+import 'dart:typed_data';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/interface.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/purchase_pdf_service.dart';
@@ -23,6 +30,32 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 const _productId = 'audit-w02-gap-product';
 const _supplierId = 'audit-w02-gap-supplier';
 const _refundDrawerCode = 'AUD-W02-RETURN-REFUND';
+
+class _PurchasePrintObserver extends PrintingPlatform {
+  final names = <String>[];
+  final outputs = <Uint8List>[];
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    names.add(name);
+    outputs.add(await onLayout(format));
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Only purchase print dispatch is observed.');
+}
 
 Future<void> _openW02RefundDrawer(AppStore store) async {
   await AccountingService.createCashLocation(
@@ -1156,6 +1189,46 @@ void main() {
     expect(await digest(concurrent[0]), isNot(await digest(concurrent[1])));
     expect(await _rowCount('purchases', '1 = 1', const []), beforeRows);
     expect(await _rowCount('purchase_items', 'purchase_id = ?', <Object>[purchase.id]), 1);
+  });
+
+  test('purchase print retries dispatch the invoice PDF and preserve purchase rows',
+      () async {
+    final store = await _readyStore();
+    final purchase = await _draft(store);
+    final beforePurchases = await _rowCount('purchases', '1 = 1', const []);
+    final beforeItems = await _rowCount(
+      'purchase_items',
+      'purchase_id = ?',
+      <Object>[purchase.id],
+    );
+    final observer = _PurchasePrintObserver();
+    final previous = PrintingPlatform.instance;
+    PrintingPlatform.instance = observer;
+    addTearDown(() => PrintingPlatform.instance = previous);
+
+    await PurchasePdfService.printPurchase(
+      context: null,
+      purchase: purchase,
+      profile: store.runtime.profile,
+      locale: const Locale('en'),
+    );
+    await PurchasePdfService.printPurchase(
+      context: null,
+      purchase: purchase,
+      profile: store.runtime.profile,
+      locale: const Locale('en'),
+    );
+
+    expect(observer.names, <String>[purchase.purchaseNo, purchase.purchaseNo]);
+    expect(observer.outputs, hasLength(2));
+    for (final bytes in observer.outputs) {
+      expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+    }
+    expect(await _rowCount('purchases', '1 = 1', const []), beforePurchases);
+    expect(
+      await _rowCount('purchase_items', 'purchase_id = ?', <Object>[purchase.id]),
+      beforeItems,
+    );
   });
 
   // AUD-T01C-W02-102.
