@@ -361,6 +361,13 @@ R1 has code changes for four of 43 defect rows; 39 remain open. All tests remain
 
 ### Batch 3 — Google Drive scalar settings
 
-`GoogleDriveBackupService.saveSettings` now writes the non-secret SQLite settings (enabled, client/folder IDs, expiry, and retention counts) in one SQLite transaction before its secure-storage operations. This prevents partial SQLite field updates and interleaving of those scalar fields. The regression test injects a failure on the final monthly-count write and asserts the scalar preimage remains. The test is `NOT_RUN`. References: `SYS-029.concurrency`, `SYS-029.failure_atomicity`, `SYS-031.failure_atomicity`; source/test commit `ff9afef4` (`fix(settings): group Google Drive scalar writes`). Secure-storage operations remain outside SQLite's transaction and are not claimed as atomically certified.
+`GoogleDriveBackupService.saveSettings` now writes the non-secret SQLite settings (enabled, client/folder IDs, expiry, and retention counts) in one SQLite transaction before its secure-storage operations. This prevents partial SQLite field updates and interleaving of those scalar fields. The regression test injects a failure on the final monthly-count write and asserts the scalar preimage remains. The test is `NOT_RUN`. References in the 43-row `gap-triage.csv` denominator: `SYS-029.failure_atomicity`, `SYS-031.failure_atomicity`; source/test commit `ff9afef4` (`fix(settings): group Google Drive scalar writes`). Secure-storage operations remain outside SQLite's transaction and are not claimed as atomically certified.
 
-R1 now has code changes covering seven of 43 defect rows. Thirty-six remain without code changes; no requirement status was promoted.
+At this checkpoint R1 has code changes for six of the 43 rows. Thirty-seven remain without code changes; no requirement status was promoted. The routing file also lists `SYS-029.concurrency`, but that key is absent from the current 43-row `gap-triage.csv` set, so it is not counted in the R1 denominator.
+
+
+### Batch 4 — device identity/outbox atomicity
+
+`SET-009.failure_atomicity` now commits the sanitized app identity JSON, sync event, queue item, and sequence together through `_persistBusinessAndSync`; in-memory identity changes only after commit. `deviceToken` and `recoveryKey` remain omitted from the ordinary SQLite JSON and continue to use secure storage. The failure-injected outbox test is `NOT_RUN`. Source/test commit: `c98f737c` (`fix(sync): persist device identity with outbox`).
+
+R1 now has code changes for seven of the 43 rows; 36 remain without code changes. No test or requirement was promoted to accepted.
