@@ -352,3 +352,9 @@ Branch `audit/t01c/next/central-defect-remediation-r1` starts at the requested c
 `CENTRAL_DEFECT_REMEDIATION_R1.csv` tracks all 43 rows categorized `IMPLEMENTATION_DEFECT` in `gap-triage.csv`, including source/test references, remediation state, commit, and execution. The remaining 42 rows are still open. This remediation record does not revise the central evidence ledger or claim acceptance.
 
 The task request states 3,059 statically accepted and 369 open. The checkpoint and handover files at the pinned source revision instead report 1,899 accepted and 1,529 open. This discrepancy is preserved for central reconciliation; no denominator or status was changed here. No tests, Analyzer, Build, app, or Actions were run.
+
+### Batch 2 — store profile/outbox atomicity
+
+`SET-012.failure_atomicity`, `SET-014.failure_atomicity`, and `SET-015.failure_atomicity` now use `_persistBusinessAndSync` on SQLite: profile persistence, the sync event, queue item, and sequence are committed together. Runtime profile/accounting policy changes publish only after commit. The injected sync-event failure regression is added but `NOT_RUN`. Source/test commit: `fa84978f` (`fix(settings): commit store profile with sync outbox`). No requirement status was promoted.
+
+R1 has code changes for four of 43 defect rows; 39 remain open. All tests remain `NOT_RUN`.
