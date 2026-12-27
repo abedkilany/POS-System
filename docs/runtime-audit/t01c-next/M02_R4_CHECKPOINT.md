@@ -96,3 +96,17 @@ R10 batch 2 sequences 21–25 are reviewed. Next is sequence 26, `INV-002.sync`.
 ## Resume point
 
 R10 batch 2 sequences 21–30 are reviewed. Next is sequence 31, `AUX-063.cross_module`. The cross-device SEC-014 assertions remain absent, but that gap does not stop the queue.
+
+## R10 batch 2 — sequences 31–35
+
+| Seq | Requirement | Candidate evidence reviewed | What it supports | Remaining boundary / next action |
+|---:|---|---|---|---|
+| 31 | `AUX-063.cross_module` | R10-base test `test/unified_batch_phase4_test.dart`, SHA-256 `7c05c8147d37755c4923577cc9f1e5d6ac57b9f9c2011a8bd85703a60d02f85a`; selectors `phase 4 closes non-expiry inventory into Unified Batch idempotently` and `phase 4 production source locks costing and values inventory by batch` | The service cutover joins inventory batches/balances, cost history, costing lock and migration marker. | These tests call the closure service directly, not the startup migration wrapper at `app_store_startup_migrations.dart:73–105`. Keep partial and continue. |
+| 32 | `AUX-063.failure_atomicity` | Same phase-4 test file/hash; selector `phase 4 can participate in an outer snapshot transaction rollback` | An outer SQLite transaction rollback removes a staged probe and rejects an invalid closure. | It does not assert startup `markBlocked`, in-memory costing state, and every migration/cutover/outbox postimage under the same injected failure. Keep partial. |
+| 33 | `AUX-063.normal` | Same phase-4 file/hash; selector `phase 4 closes non-expiry inventory into Unified Batch idempotently` | Direct closure creates cutovers, inventory batch balances, one open costing-history row, `inventory_costing_method_v1=batch`, and a stable closure timestamp. | The source-indexed startup/background invocation is not driven. Keep partial. |
+| 34 | `AUX-063.physical_reads_writes` | Same phase-4 file/hash; same normal closure selector with independent SQL reads of cutovers, balances, setting, history and migration metadata. | Independent SQLite queries observe the service’s durable rows and quantities. | Startup wrapper writes/error state and the application-visible projection are not compared. Keep partial. |
+| 35 | `INV-003.invalid_boundary` | R10-base test `test/runtime_audit_stock_settings_test.dart`, SHA-256 `5015a8308d37948e290339ffc992c1b76d10da86ebd8c5a8847f88032b41377a`, selectors `default costing uses Unified Batch and repeated selection is stable` and `costing-method transitions persist one active history row and close the prior row` | The typed `InventoryCostingMethod` values can transition and repeated selection is stable. | No unsupported/raw persisted method boundary is asserted; the public setter takes the closed enum and the requirement lists no direct UI caller. Keep partial pending a precise invalid-input contract; continue to retry/idempotency. |
+
+## Resume point
+
+R10 batch 2 sequences 21–35 are reviewed. Next is sequence 36, `INV-003.retry_idempotency`. The phase-4 evidence is concrete at the direct service boundary; the separate startup wrapper gap remains explicit.
