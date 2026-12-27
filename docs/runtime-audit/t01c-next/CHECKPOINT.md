@@ -390,3 +390,9 @@ All 34 rows without code changes remain open. The R1 code changes cover nine of 
 `SYS-018.failure_atomicity` now writes the Host-transfer request, sync event, queue item, and sequence within one SQLite transaction; the request row is rolled back if outbox persistence fails. Added an injected event-write test, recorded `NOT_RUN`. Source/test commit: `ad0d9c39` (`fix(sync): persist host transfer request with outbox`).
 
 R1 now has code changes for ten of the 43 rows; 33 remain without code changes. No requirement status was promoted.
+
+### Batch 7 — logout preference atomicity
+
+`SEC-003.failure_atomicity` now commits `active_user_v1` and `remember_login_v1` in one SQLite transaction. The in-memory active user and remember-login state are cleared only after the local transaction succeeds; remote account logout remains best effort after the local commit. Added an injected second-key failure test and recorded it as `NOT_RUN`. Source/test commit: `773a56e5` (`fix(security): commit logout settings together`).
+
+R1 now has code changes for 11 of 43 rows; 32 remain without code changes. No requirement status was promoted.
