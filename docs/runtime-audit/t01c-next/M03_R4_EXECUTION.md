@@ -46,3 +46,45 @@ R10 prohibits running tests, Analyzer, Build, app, or Actions. This checkpoint r
 ## Resume point
 
 Batch 1 still has IDs 6–20. The next key is `AUX-025.concurrency`; continue in R10 assignment order, recording a precise source or environment boundary for any item that cannot be strengthened and then move to the next ID. Commit each 5–10 ID slice and keep the ledger and application source unchanged.
+
+## Batch 1 — IDs 6–10
+
+
+### 6. `AUX-025.concurrency` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_auto_direct_sync_concurrency_test.dart`; selector: overlapping automatic Direct starts share one in-flight client bootstrap
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `2a4f175a65bd43bd8573bdc398d7be37c49ce4b8a230834b08032bfd2adc2247`.
+- **Review note:** Extended the overlapping-start witness with a later retry after the injected first ICE bootstrap failure. It asserts one initial request during overlap and a second request after the failed in-flight attempt unwinds; no runtime result is claimed.
+
+### 7. `AUX-025.sync` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_direct_host_push_acceptance_test.dart`; selector: Direct Host acknowledges an applied Client product command (R41)
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current candidate SHA-256: `da9cee25f7abffb4a40d161dbd88b68803807397adf3b961aa4625067e1263af`.
+- **Review note:** Extended the existing Direct Host endpoint witness with an independent SQLite read of the authoritative sync event ID, operation, sequence, and synced bit after the Client command is accepted. The automatic controller/peer transport remains outside this test.
+
+### 8. `AUX-026.concurrency` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_local_auto_backup_concurrency_test.dart`; selector: overlapping local automatic backups reject the second writer
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `981a6eed712a69d73933b994b3fa587f66969c2546b4fae4fa29f97b29f8f6f0`.
+- **Review note:** The existing witness covers overlapping `createBackupNow` calls, not the after-login `runDueBackup` wrapper. `local_auto_backup_service_io.dart:115-134` uses `DateTime.now()` and a hard 02:00 due boundary without a clock seam. With M03 prohibited from app edits and execution prohibited, wrapper success cannot be deterministic here; keep PARTIAL and move on.
+
+### 9. `AUX-026.cross_module` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_local_auto_backup_physical_test.dart`; selector: automatic backup writes an inspectable encrypted archive to disk
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `02ef49e561295169360a75b05f40b9593e0328f4f5f7f0379e3a42fd23316198`.
+- **Review note:** The existing witness independently reads the emitted encrypted archive, but calls `createBackupNow` directly. `app_split_01.dart:143-155` and `local_auto_backup_service_io.dart:115-134` have a fixed 15-second login delay and hard wall-clock gate, with no test seam. Keep PARTIAL for the automatic parent trigger; no application edit is authorized.
+
+### 10. `AUX-027.cross_module` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_google_drive_auto_artifacts_test.dart`; selector: automatic Google Drive backup sends daily and retention artifacts
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `9087646653ac62ef12161e558618fe7b940a3fbe98133f3ed16d6af60380e3f8`.
+- **Review note:** The existing witness checks mocked Drive folder/upload artifacts from `createBackupNow`, but bypasses the after-login due wrapper. `app_split_01.dart:156-166` and `google_drive_backup_service_split_02.dart:363-378` use a fixed 15-second delay and hard 02:15 wall-clock gate with no clock seam. Keep PARTIAL for the trigger boundary; no live provider access or app edit.
+
+## Resume point after batch 1, slice 2
+
+Batch 1 IDs 11–20 remain. Next key is `AUX-027.restart`. Continue without redoing prior inventory; keep the ledger unchanged and commit the next 5–10 IDs as a separate slice.

@@ -1,4 +1,6 @@
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/services/direct_sync_protocol_service.dart';
 import 'package:ventio/models/sync_change.dart';
 
@@ -58,6 +60,21 @@ void main() {
       expect(authoritative.deviceId, identity.deviceId);
       expect(authoritative.sequence, greaterThan(0));
       expect(authoritative.isSynced, isTrue);
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT id, operation, sequence, is_synced
+        FROM sync_events
+        WHERE entity_type = 'product' AND entity_id = ?
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>('audit-r41-direct-host-product'),
+        ],
+      ).get();
+      expect(persisted, hasLength(1));
+      expect(persisted.single.read<String>('id'), authoritative.id);
+      expect(persisted.single.read<String>('operation'), 'create');
+      expect(persisted.single.read<int>('sequence'), authoritative.sequence);
+      expect(persisted.single.read<int>('is_synced'), 1);
     },
   );
 
