@@ -39,6 +39,7 @@ extension _SalesPageCartPanel on _SalesPageState {
             return LayoutBuilder(
                 key: itemKey,
                 builder: (context, constraints) {
+                  final canSell = widget.store.security.canSell;
                   final actions = Row(
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -49,7 +50,9 @@ extension _SalesPageCartPanel on _SalesPageState {
                             constraints: const BoxConstraints(
                                 minWidth: 30, minHeight: 30),
                             tooltip: tr.text('decrease_qty'),
-                            onPressed: () => _decreaseOrMarkCartItem(index),
+                            onPressed: canSell
+                                ? () => _decreaseOrMarkCartItem(index)
+                                : null,
                             icon: const Icon(Icons.remove_circle_outline,
                                 size: 19)),
                         SizedBox(
@@ -58,6 +61,7 @@ extension _SalesPageCartPanel on _SalesPageState {
                                 key: ValueKey(
                                     'cart_quantity_${item.product.id}_${item.unitName}_${item.quantity}'),
                                 initialValue: editedQuantity,
+                                readOnly: !canSell,
                                 textAlign: TextAlign.center,
                                 keyboardType: item.product.allowsDecimalQuantity
                                     ? const TextInputType.numberWithOptions(
@@ -75,19 +79,24 @@ extension _SalesPageCartPanel on _SalesPageState {
                                     contentPadding: EdgeInsets.symmetric(
                                         horizontal: 4, vertical: 5),
                                     border: OutlineInputBorder()),
-                                onChanged: (value) => editedQuantity = value,
-                                onFieldSubmitted: (value) =>
-                                    _commitCartQuantityText(index, value),
-                                onTapOutside: (_) => _commitCartQuantityText(
-                                    index, editedQuantity))),
+                                onChanged: canSell
+                                    ? (value) => editedQuantity = value
+                                    : null,
+                                onFieldSubmitted: canSell
+                                    ? (value) => _commitCartQuantityText(index, value)
+                                    : null,
+                                onTapOutside: canSell
+                                    ? (_) => _commitCartQuantityText(index, editedQuantity)
+                                    : null)),
                         IconButton(
                             visualDensity: VisualDensity.compact,
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(
                                 minWidth: 30, minHeight: 30),
                             tooltip: tr.text('increase_qty'),
-                            onPressed: () =>
-                                _changeCartQuantity(index, item.quantity + 1),
+                            onPressed: canSell
+                                ? () => _changeCartQuantity(index, item.quantity + 1)
+                                : null,
                             icon:
                                 const Icon(Icons.add_circle_outline, size: 19)),
                         IconButton(
@@ -96,7 +105,7 @@ extension _SalesPageCartPanel on _SalesPageState {
                             constraints: const BoxConstraints(
                                 minWidth: 30, minHeight: 30),
                             tooltip: tr.text('delete'),
-                            onPressed: () => _removeCartItem(index),
+                            onPressed: canSell ? () => _removeCartItem(index) : null,
                             icon: const Icon(Icons.delete_outline, size: 19))
                       ]);
                   if (constraints.maxWidth < 520) {

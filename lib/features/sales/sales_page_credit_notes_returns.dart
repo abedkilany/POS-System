@@ -200,6 +200,7 @@ extension _SalesPageCreditNotesReturns on _SalesPageState {
   }
 
   void _changeCartQuantity(int index, double quantity) {
+    if (!widget.store.security.canSell) return;
     if (index < 0 || index >= _cart.length) return;
     var willNeedCorrection = false;
     setState(() {

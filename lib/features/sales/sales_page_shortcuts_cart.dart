@@ -136,6 +136,7 @@ extension _SalesPageShortcutsCart on _SalesPageState {
   }
 
   void _decreaseOrMarkCartItem(int index) {
+    if (!widget.store.security.canSell) return;
     if (index < 0 || index >= _cart.length) return;
     final item = _cart[index];
     if (item.quantity > 1) {
@@ -161,6 +162,7 @@ extension _SalesPageShortcutsCart on _SalesPageState {
   }
 
   void _removeCartItem(int index) {
+    if (!widget.store.security.canSell) return;
     if (index < 0 || index >= _cart.length) return;
     setState(() {
       _saleCart.removeAt(index);
@@ -296,7 +298,7 @@ extension _SalesPageShortcutsCart on _SalesPageState {
   }
 
   Future<void> _confirmClearCart() async {
-    if (_cart.isEmpty) return;
+    if (!widget.store.security.canSell || _cart.isEmpty) return;
     final tr = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
         context: context,
@@ -311,7 +313,7 @@ extension _SalesPageShortcutsCart on _SalesPageState {
                       onPressed: () => Navigator.of(context).pop(true),
                       child: Text(tr.text('clear')))
                 ]));
-    if (confirmed == true && mounted) {
+    if (confirmed == true && mounted && widget.store.security.canSell) {
       setState(() {
         _saleCart.clear();
         _selectedCartIndex = null;

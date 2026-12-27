@@ -129,7 +129,7 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
                       child: Text(tr.text('hold')))
                 ]));
     nameController.dispose();
-    if (name == null) return false;
+    if (name == null || !mounted || !widget.store.security.canSell) return false;
     final trimmedName =
         name.trim().isEmpty ? _defaultHeldCartName() : name.trim();
     final cart = _HeldSaleCart(
@@ -152,6 +152,7 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
   }
 
   Future<void> _restoreHeldCart(_HeldSaleCart heldCart) async {
+    if (!widget.store.security.canSell) return;
     if (_cart.isNotEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
@@ -206,11 +207,13 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
   }
 
   Future<void> _deleteHeldCart(_HeldSaleCart heldCart) async {
+    if (!widget.store.security.canSell) return;
     setState(() => _heldCarts.removeWhere((cart) => cart.id == heldCart.id));
     await _saveHeldSaleCarts();
   }
 
   Future<void> _showHeldCartsDialog() async {
+    if (!widget.store.security.canSell) return;
     final tr = AppLocalizations.of(context);
     await showDialog<void>(
         context: context,
