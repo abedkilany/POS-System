@@ -307,3 +307,10 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Reverified all 22 M03 cited provenance exceptions at the original pinned revisions; source available, existing hashes match; corrected selector/line and filled missing hashes. No M03 status promotion.
 - Remaining {"M01":85,"M02":126,"M03":177}; canonical 3040/3428 accepted (88.6814%), 388 open (236 PARTIAL, 120 MISSING, 32 BLOCKED). All execution NOT_RUN. No old workers resumed; no tests/analyzer/build/app/Actions/main merge.
 - Work routing is historical at R2; use current gaps/requirements, owner decision artifact and batch 07. Next review other test-only and repair candidates; coordinate common source ownership before parallel work.
+
+## 2026-12-27 — Central remediation batch 08
+
+- Source/witness commit: 635c98bf39b11dfda46f5bdfe6c88953474ec0f6; parent and child count-draft writes are transacted before publishing AppStore cache, revision or notifications. Local count mutations are serialized; concurrent creation is additionally checked in the database transaction. Five scoped M02 keys accepted NOT_RUN: INV-012.concurrency, INV-012.failure_atomicity, INV-013.failure_atomicity, INV-014.failure_atomicity, INV-017.failure_atomicity.
+- Witnesses inject a child insert fault and assert unchanged parent/child, memory, revision, notifications, stock, ledger, audit and sync tables; retry after removing the fault. No runtime PASS or certification of distributed concurrency, legacy backend or approval/reversal failure atomicity.
+- Canonical: 3045/3428 accepted (88.8273%); 383 open (231 PARTIAL, 120 MISSING, 32 BLOCKED). M01=85, M02=121, M03=177. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
+- See CENTRAL_ACCEPTANCE_BATCH_08_2026-12-27.json and R4_REMEDIATION_ROUTING_2026-12-27.csv. Continue from this central branch; preserve all historical witnesses and pending decisions.

@@ -59989,6 +59989,81 @@
       "line": 235,
       "execution": "NOT_RUN",
       "witness_source_sha256": "4911a920844668655943a4d155130e0c64427a7e1045b5215377d654922fa948"
+    },
+    {
+      "manager": "M02",
+      "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "requirement_id": "INV-012.concurrency",
+      "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+      "selector": "AUD-T01C-ARCH-M02-INV012-CONCURRENT-CREATE",
+      "reason": "Per-AppStore serialization and SQLite in-transaction open-session check protect local competing creates. Witness starts two public requests and asserts one success, one StateError, one open local and durable session, and unchanged stock, journal, audit and queue tables. No multi-device contract claim. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 119,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+    },
+    {
+      "manager": "M02",
+      "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "requirement_id": "INV-012.failure_atomicity",
+      "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+      "selector": "AUD-T01C-ARCH-M02-INV012-ATOMIC-CREATE",
+      "reason": "Stage create before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 151,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+    },
+    {
+      "manager": "M02",
+      "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "requirement_id": "INV-013.failure_atomicity",
+      "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+      "selector": "AUD-T01C-ARCH-M02-INV013-ATOMIC-COUNT",
+      "reason": "Stage count quantity before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 165,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+    },
+    {
+      "manager": "M02",
+      "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "requirement_id": "INV-014.failure_atomicity",
+      "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+      "selector": "AUD-T01C-ARCH-M02-INV014-ATOMIC-RESET",
+      "reason": "Stage reset quantity before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 179,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+    },
+    {
+      "manager": "M02",
+      "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "requirement_id": "INV-017.failure_atomicity",
+      "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+      "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+      "selector": "AUD-T01C-ARCH-M02-INV017-ATOMIC-CANCEL",
+      "reason": "Stage cancel before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 198,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
     }
   ],
   "architect_decisions": {
@@ -110914,6 +110989,101 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "4911a920844668655943a4d155130e0c64427a7e1045b5215377d654922fa948"
       }
+    },
+    "INV-012.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Per-AppStore serialization and SQLite in-transaction open-session check protect local competing creates. Witness starts two public requests and asserts one success, one StateError, one open local and durable session, and unchanged stock, journal, audit and queue tables. No multi-device contract claim. NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "requirement_id": "INV-012.concurrency",
+        "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+        "selector": "AUD-T01C-ARCH-M02-INV012-CONCURRENT-CREATE",
+        "reason": "Per-AppStore serialization and SQLite in-transaction open-session check protect local competing creates. Witness starts two public requests and asserts one success, one StateError, one open local and durable session, and unchanged stock, journal, audit and queue tables. No multi-device contract claim. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 119,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+      }
+    },
+    "INV-012.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Stage create before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "requirement_id": "INV-012.failure_atomicity",
+        "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+        "selector": "AUD-T01C-ARCH-M02-INV012-ATOMIC-CREATE",
+        "reason": "Stage create before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 151,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+      }
+    },
+    "INV-013.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Stage count quantity before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "requirement_id": "INV-013.failure_atomicity",
+        "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+        "selector": "AUD-T01C-ARCH-M02-INV013-ATOMIC-COUNT",
+        "reason": "Stage count quantity before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 165,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+      }
+    },
+    "INV-014.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Stage reset quantity before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "requirement_id": "INV-014.failure_atomicity",
+        "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+        "selector": "AUD-T01C-ARCH-M02-INV014-ATOMIC-RESET",
+        "reason": "Stage reset quantity before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 179,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+      }
+    },
+    "INV-017.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Stage cancel before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "requirement_id": "INV-017.failure_atomicity",
+        "witness_ref": "635c98bf39b11dfda46f5bdfe6c88953474ec0f6",
+        "test_path": "test/runtime_audit_architect_m02_inventory_count_draft_atomicity_test.dart",
+        "selector": "AUD-T01C-ARCH-M02-INV017-ATOMIC-CANCEL",
+        "reason": "Stage cancel before publishing AppStore state; SQLite parent and child writes occur in one transaction. Witness injects child insert failure after the parent operation, checks complete durable parent/child and stock/journal/audit/sync snapshots plus unchanged application-visible state, revision and notifications, then removes fault and retries successfully. SQLite authoritative path only. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, or remote peer/legacy-backend certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 198,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "f2261d81ce4af121104bb1751161d84e8d9b4f997fc9051f498af26e99f862bf"
+      }
     }
   },
   "reopened": {
@@ -115702,6 +115872,17 @@
           "ACC-022.failure_atomicity",
           "RPT-008.reversal",
           "RPT-009.reversal"
+        ]
+      },
+      {
+        "baseline": "e6df8f29a0268635bb74ba2aa6abb8b4db8e6726",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_08_2026-12-27.json",
+        "ids": [
+          "INV-012.concurrency",
+          "INV-012.failure_atomicity",
+          "INV-013.failure_atomicity",
+          "INV-014.failure_atomicity",
+          "INV-017.failure_atomicity"
         ]
       }
     ],
