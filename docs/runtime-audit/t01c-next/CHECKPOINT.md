@@ -15,6 +15,12 @@
 - SHA-256: settings test `568047655ded9bc2477270706dcaedabcb5a99b48ba136313cfd447f2add30b7`; security test `65b8dd38b349566fcd0e58c25bc561e99df585d70858a295bc9358dbcbc047e9`.
 - Next: continue with the next executable `CENTRAL_REPAIR` row in R10 routing, keeping the 16 disputed R9 classifications separate. Do not promote these candidates without independent review.
 
+## Central repair continuation — SEC-010
+
+- Commit `70944bf58acb5597747c0128487c71933f71910d` (`Stage support reset before publishing user cache [skip ci]`) stages the password hash and timestamp, persists the users list, then publishes the changed user to runtime state. Scope stays on the local reset's observed cache/durable split; it does not add a new synchronization or account policy.
+- Test `test/runtime_audit_t01c_m02_w1_support_reset_retry_recovery_test.dart`, selector `AUD-T01C-M02-W1-SEC-010 reset write failure preserves cache and durable user before retry` (NOT_RUN), checks cached, typed-row, settings and local_key_values preimages after injected app_users insert failure, then successful retry, mirror agreement and reload. SHA-256 `26a4878d0ecfc62839852e87e3d776d8d4acd985a5a7769912abc2de76b9ed1a`.
+- `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps SEC-010 to the source, selector and commit; the row stays open for independent review. Next R10 central repair row: BAR-003.failure_atomicity.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
