@@ -377,3 +377,9 @@ R1 now has code changes for seven of the 43 rows; 36 remain without code changes
 `SEC-006.failure_atomicity` and `SEC-009.failure_atomicity` now stage the typed user/role list write and delete sync event/outbox in `_persistBusinessAndSync`. The live cache changes only after the SQLite transaction commits, preserving the prior active user/role on injected row failure. Added scoped user and role delete failure tests; both are `NOT_RUN`. Source/test commit: `ace46033` (`fix(security): persist user and role deletes atomically`).
 
 R1 now has code changes for nine of the 43 rows; 34 remain without code changes. No requirements were promoted.
+
+## Remaining remediation blockers and scope
+
+The R1 handoff register now records the precise remaining implementation task or decision barrier per row in `CENTRAL_DEFECT_REMEDIATION_R1.csv`. Remote/local operations (pairing, activation, wipe, suspension, and recovery claims) need an idempotent recovery or compensation contract before code can safely assert atomicity. Backup ZIP creation crosses a filesystem/SQLite boundary and needs a disposition for an orphan artifact. Secure-storage credential migration and app identity require a safe cross-store recovery contract. `AUX-070`, `AUX-075`, and `AUX-077` route through a Direct client whose source comment explicitly says the transport is retired; reinstating live HTTP requires a product/owner decision. `AUX-011` and `AUX-024` have a source-level discrepancy: the current sync maintenance helper commits SQLite before updating memory, while the unrun candidate claims the opposite; exact test route reconciliation is required.
+
+All 34 rows without code changes remain open. The R1 code changes cover nine of 43 defect rows and none has been accepted by test execution or independent evidence review. The sourced checkpoint count mismatch recorded above remains unresolved.
