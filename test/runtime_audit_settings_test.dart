@@ -4,6 +4,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
+import 'package:ventio/core/services/google_drive_backup_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/store_profile.dart';
 
@@ -246,6 +247,40 @@ void main() {
             .length,
         beforeEvents,
       );
+    });
+
+    test('Google Drive scalar settings commit together on write failure',
+        () async {
+      final db = SqliteMigrationManager.database!;
+      const trigger = 'audit_fail_drive_monthly_setting';
+      final before = await GoogleDriveBackupService.loadSettings();
+      await GoogleDriveBackupService.saveSettings(before);
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON settings
+        WHEN NEW.key = 'google_drive_backup_monthly_count_v1'
+        BEGIN SELECT RAISE(ABORT, 'injected Drive setting failure'); END;
+      ''');
+
+      try {
+        await expectLater(
+          GoogleDriveBackupService.saveSettings(before.copyWith(
+            enabled: !before.enabled,
+            clientId: 'uncommitted-client',
+            folderId: 'uncommitted-folder',
+            dailyCount: before.dailyCount == 1 ? 2 : 1,
+          )),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+
+      final after = await GoogleDriveBackupService.loadSettings();
+      expect(after.enabled, before.enabled);
+      expect(after.clientId, before.clientId);
+      expect(after.folderId, before.folderId);
+      expect(after.dailyCount, before.dailyCount);
+      expect(after.monthlyCount, before.monthlyCount);
     });
 
     test(

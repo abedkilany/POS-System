@@ -75,14 +75,18 @@ class GoogleDriveBackupService {
   }
 
   static Future<void> saveSettings(GoogleDriveBackupSettings settings) async {
-    await LocalDatabaseService.setString(
-        _enabledKey, settings.enabled ? 'true' : 'false');
-    await LocalDatabaseService.setString(
-        _clientIdKey, settings.clientId.trim());
+    await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+      _enabledKey: settings.enabled ? 'true' : 'false',
+      _clientIdKey: settings.clientId.trim(),
+      _folderIdKey: settings.folderId.trim(),
+      _accessTokenExpiresAtKey:
+          settings.accessTokenExpiresAt?.toIso8601String() ?? '',
+      _dailyCountKey: settings.dailyCount.clamp(1, 365).toString(),
+      _weeklyCountKey: settings.weeklyCount.clamp(1, 52).toString(),
+      _monthlyCountKey: settings.monthlyCount.clamp(1, 24).toString(),
+    });
     await LocalDatabaseService.setSecureString(
         _clientSecretKey, settings.clientSecret.trim());
-    await LocalDatabaseService.setString(
-        _folderIdKey, settings.folderId.trim());
     await LocalDatabaseService.setSecureString(
         _refreshTokenKey, settings.refreshToken.trim());
     await LocalDatabaseService.setSecureString(
@@ -92,14 +96,6 @@ class GoogleDriveBackupService {
       LocalDatabaseService.deleteString(_refreshTokenKey),
       LocalDatabaseService.deleteString(_accessTokenKey),
     ]);
-    await LocalDatabaseService.setString(_accessTokenExpiresAtKey,
-        settings.accessTokenExpiresAt?.toIso8601String() ?? '');
-    await LocalDatabaseService.setString(
-        _dailyCountKey, settings.dailyCount.clamp(1, 365).toString());
-    await LocalDatabaseService.setString(
-        _weeklyCountKey, settings.weeklyCount.clamp(1, 52).toString());
-    await LocalDatabaseService.setString(
-        _monthlyCountKey, settings.monthlyCount.clamp(1, 24).toString());
   }
 
   static Future<void> disconnect() async {
