@@ -1,0 +1,105 @@
+{
+  "owner_approved": true,
+  "execution": "NOT_RUN",
+  "baseline": "b64582e5e056f157c27c87a2e2afca2ee9850c8b",
+  "scope": 76,
+  "groups": {
+    "D01": [
+      "SET-001.retry_idempotency",
+      "SET-002.retry_idempotency",
+      "SET-003.retry_idempotency",
+      "SET-004.retry_idempotency",
+      "SET-005.retry_idempotency",
+      "SET-006.retry_idempotency",
+      "SET-007.retry_idempotency",
+      "SET-008.retry_idempotency",
+      "SET-012.retry_idempotency",
+      "SET-014.retry_idempotency",
+      "SET-015.retry_idempotency",
+      "SET-020.retry_idempotency",
+      "SET-022.retry_idempotency",
+      "SEC-001.retry_idempotency",
+      "SEC-004.retry_idempotency",
+      "SEC-005.retry_idempotency",
+      "SEC-007.retry_idempotency",
+      "SEC-008.retry_idempotency",
+      "SEC-010.retry_idempotency",
+      "SEC-011.retry_idempotency",
+      "SEC-012.retry_idempotency",
+      "SEC-013.retry_idempotency",
+      "PRD-007.retry_idempotency",
+      "MFG-001.retry_idempotency",
+      "MFG-002.retry_idempotency",
+      "MFG-005.retry_idempotency",
+      "MFG-006.retry_idempotency"
+    ],
+    "D02": [
+      "QUO-005.retry_idempotency",
+      "INV-006.retry_idempotency",
+      "INV-008.retry_idempotency",
+      "INV-009.retry_idempotency",
+      "INV-018.retry_idempotency",
+      "INV-019.retry_idempotency"
+    ],
+    "D03": [
+      "BAR-002.retry_idempotency",
+      "BAR-002.concurrency",
+      "BAR-002.restart",
+      "CSH-012.retry_idempotency",
+      "CSH-012.concurrency",
+      "INV-025.retry_idempotency"
+    ],
+    "D04": [
+      "SAL-014.concurrency",
+      "SAL-015.restart",
+      "INV-031.invalid_boundary",
+      "INV-031.physical_reads_writes",
+      "INV-031.reversal"
+    ],
+    "D05": [
+      "ACC-020.invalid_boundary",
+      "RPT-004.invalid_boundary",
+      "RPT-017.invalid_boundary"
+    ],
+    "D06": [
+      "SYS-002.cross_module",
+      "SYS-002.reversal",
+      "SYS-003.normal",
+      "SYS-003.permissions"
+    ],
+    "D07": [
+      "SYS-007.retry_idempotency",
+      "SYS-018.retry_idempotency",
+      "SYS-019.retry_idempotency",
+      "SYS-022.retry_idempotency",
+      "SYS-032.retry_idempotency",
+      "SYS-044.retry_idempotency"
+    ],
+    "D08": [
+      "SEC-014.permissions",
+      "SYS-043.physical_reads_writes",
+      "SYS-043.failure_atomicity",
+      "SYS-043.restart",
+      "AUX-040.reversal",
+      "AUX-041.reversal",
+      "AUX-045.permissions",
+      "AUX-050.permissions",
+      "AUX-076.permissions",
+      "AUX-077.permissions"
+    ],
+    "D09": [
+      "AUX-015.reversal",
+      "AUX-015.sync",
+      "AUX-061.sync",
+      "AUX-063.reversal",
+      "AUX-063.sync",
+      "AUX-064.sync",
+      "AUX-072.reversal",
+      "AUX-073.reversal",
+      "AUX-080.reversal"
+    ]
+  },
+  "acceptance_change": 0,
+  "implementation_authorized": "scoped, existing design preserved",
+  "policy_document": "OWNER_DECISIONS_D01_D09_2026-12-27.md"
+}
