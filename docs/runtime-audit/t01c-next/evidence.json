@@ -60274,6 +60274,66 @@
       "line": 19,
       "execution": "NOT_RUN",
       "witness_source_sha256": "363adbfec477a2b3d2c6682e4932173f87ccfdf9ab76aa12bd34824816a58760"
+    },
+    {
+      "manager": "M02",
+      "head": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "witness_ref": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "requirement_id": "SET-018.failure_atomicity",
+      "test_path": "test/runtime_audit_r11_scanner_atomicity_test.dart",
+      "selector": "scanner feedback settings roll back together on a failed write",
+      "reason": "Windows/SQLite scoped scanner configuration: the actual saveSettings call stages all three scalar values in one SQLite transaction; a late injected settings insert failure preserves both durable mirrors and live readback, rehydrates the scalar mirror, and a successful retry proves the expected three-value postimage. Non-SQLite fallback and UI presentation outside scope. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R11 scoped central source/witness review; runtime NOT_RUN. Original branch retained: 3cb078ed8b81149309879aac6e4d0d94fe3a7ffd",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "a1ac400073f29ea9ef2ffa76219b2e04e65269706663d046cc918b4dc67471ba"
+    },
+    {
+      "manager": "M01",
+      "head": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "witness_ref": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "requirement_id": "SAL-019.cross_module",
+      "test_path": "test/runtime_audit_r11_invoice_share_test.dart",
+      "selector": "AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data",
+      "reason": "Source trace verifies the Sales share callback invokes InvoicePdfService.shareInvoice, which builds PDF and calls Printing.sharePdf. Imported focused service witness posts a real credit sale, captures two named PDF payloads at the mock OS share boundary and checks independent pre/post business-table snapshots unchanged. Actual OS delivery and UI permissions outside scope. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R11 scoped central source/witness review; runtime NOT_RUN. Original branch retained: d7f82d282095a7ad78d7bcdf83b80ca978c3f995",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 113,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3f60c69f8156428d1e5452046b41e09938d76c36ed449466b644472d1bfe5826"
+    },
+    {
+      "manager": "M01",
+      "head": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "witness_ref": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "requirement_id": "SAL-019.restart",
+      "test_path": "test/runtime_audit_r11_invoice_share_test.dart",
+      "selector": "AUD-T01C-W01-0038 invoice PDF sharing works from a reopened sale",
+      "reason": "The scoped service witness shuts down the original AppStore and SQLite connection, initializes the validated file and a fresh AppStore, selects the same persisted sale ID and observes the named PDF at the mocked share platform channel. Not a claim of OS delivery or GUI restart. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R11 scoped central source/witness review; runtime NOT_RUN. Original branch retained: d7f82d282095a7ad78d7bcdf83b80ca978c3f995",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 153,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3f60c69f8156428d1e5452046b41e09938d76c36ed449466b644472d1bfe5826"
+    },
+    {
+      "manager": "M03",
+      "head": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "witness_ref": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "requirement_id": "AUX-002.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_failure_preserves_previous_test.dart",
+      "selector": "AUX-002 failed newer download preserves the prior installer record",
+      "reason": "Windows-gated download service witness exercises the real HTTP staged short-body rejection after attempt-directory creation, confirms failed attempt cleanup, prior bytes/path and exact independent settings/local_key_values record preserved. Removed mismatched-version getDownloadedInstallerPath probe because it clears the saved record. Installer launch, shell UI and errors during alternate failure stages are outside this scoped witness. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R11 scoped central source/witness review; runtime NOT_RUN. Original branch retained: e05a739969b6aa30c142c1136f1ec9e58a875b57",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7f9c86f5b76d2fc390347402407df4bccc3c45cf36eae2a15b930ca8c3757e2a"
     }
   ],
   "architect_decisions": {
@@ -116403,6 +116463,16 @@
         "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_13_2026-12-27.json",
         "ids": [
           "AUX-034.failure_atomicity"
+        ]
+      },
+      {
+        "baseline": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_14_2026-12-27.json",
+        "ids": [
+          "SET-018.failure_atomicity",
+          "SAL-019.cross_module",
+          "SAL-019.restart",
+          "AUX-002.failure_atomicity"
         ]
       }
     ],

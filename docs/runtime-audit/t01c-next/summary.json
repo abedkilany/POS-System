@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3059,
+    "ACCEPTED_NOT_RUN": 3063,
     "BLOCKED": 29,
-    "PARTIAL": 220,
+    "PARTIAL": 216,
     "MISSING": 120
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 89.2357,
-  "newly_accepted": 1740,
+  "accepted_percent_after": 89.3524,
+  "newly_accepted": 1744,
   "reopened_or_unanchored": 4,
-  "net_change": 1736,
-  "open_mandatory": 369,
+  "net_change": 1740,
+  "open_mandatory": 365,
   "open_historical_planning": 65,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1092,
+    "ACCEPTED_NOT_RUN": 1096,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -38,16 +38,16 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 814,
-    "M02": 455,
-    "M03": 471
+    "M01": 816,
+    "M02": 456,
+    "M03": 472
   },
   "remaining_by_responsibility": {
-    "M01": 85,
-    "M02": 119,
-    "M03": 165
+    "M01": 83,
+    "M02": 118,
+    "M03": 164
   },
-  "accepted_distinct_witnesses_now": 1932,
+  "accepted_distinct_witnesses_now": 1936,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {
     "W14-PROFILE-REPLAY-CONTRACT": 10,
@@ -68,33 +68,33 @@
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 814,
-      "PARTIAL": 31,
+      "ACCEPTED_NOT_RUN": 816,
+      "PARTIAL": 29,
       "MISSING": 50,
       "BLOCKED": 4,
-      "open": 85,
+      "open": 83,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     },
     "m02": {
       "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
       "total": 644,
-      "ACCEPTED_NOT_RUN": 525,
-      "PARTIAL": 76,
+      "ACCEPTED_NOT_RUN": 526,
+      "PARTIAL": 75,
       "MISSING": 26,
       "BLOCKED": 17,
-      "open": 119,
+      "open": 118,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     },
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 471,
-      "PARTIAL": 113,
+      "ACCEPTED_NOT_RUN": 472,
+      "PARTIAL": 112,
       "MISSING": 44,
       "BLOCKED": 8,
-      "open": 165,
+      "open": 164,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     }
@@ -102,8 +102,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / CENTRAL REMEDIATION; 1 new M03 static acceptance; all execution NOT_RUN",
-  "final_checkpoint": "Central batch 13: Windows updater staged download cleanup and metadata registration.",
+  "round_status": "OPEN / R11 first scoped integrations; all execution NOT_RUN",
+  "final_checkpoint": "R11 central review batch 14: 4 scoped static acceptances; remaining candidate review pending.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -114,11 +114,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 525,
-        "PARTIAL": 76,
+        "ACCEPTED_NOT_RUN": 526,
+        "PARTIAL": 75,
         "MISSING": 26,
         "BLOCKED": 17,
-        "open": 119
+        "open": 118
       },
       "CENTRAL_UNASSIGNED": {
         "total": 1249,
@@ -130,22 +130,22 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 814,
-        "PARTIAL": 31,
+        "ACCEPTED_NOT_RUN": 816,
+        "PARTIAL": 29,
         "MISSING": 50,
         "BLOCKED": 4,
-        "open": 85
+        "open": 83
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 471,
-        "PARTIAL": 113,
+        "ACCEPTED_NOT_RUN": 472,
+        "PARTIAL": 112,
         "MISSING": 44,
         "BLOCKED": 8,
-        "open": 165
+        "open": 164
       }
     },
-    "net_additional_accepted_vs_central": 947,
+    "net_additional_accepted_vs_central": 951,
     "m02_reference_repairs": [
       {
         "requirement_id": "PRD-023.restart",
@@ -195,8 +195,8 @@
     ],
     "triage_counts": {
       "FUNCTIONAL_DECISION": 31,
-      "UNRESOLVED": 263,
-      "IMPLEMENTATION_DEFECT": 43,
+      "UNRESOLVED": 260,
+      "IMPLEMENTATION_DEFECT": 42,
       "TEST_ONLY": 21,
       "ENVIRONMENT": 11
     },
@@ -208,7 +208,7 @@
       "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
     },
     "distinct_witness_definition": "Unique revision + path + selector; not test execution count.",
-    "follow_on_acceptances": 55,
+    "follow_on_acceptances": 59,
     "m03_reference_reverification": {
       "count": 22,
       "artifact": "CENTRAL_ACCEPTANCE_BATCH_07_2026-12-27.json",
@@ -218,6 +218,22 @@
       "count": 3,
       "commit": "36144dde57b1cc318dfbc4b2963e50d6edbb2b59",
       "acceptance_change": 0
+    },
+    "r11_review": {
+      "source_heads": {
+        "central": "3cb078ed8b81149309879aac6e4d0d94fe3a7ffd",
+        "m01": "d7f82d282095a7ad78d7bcdf83b80ca978c3f995",
+        "m02": "5b56b1350e8f958f1c1e04b7682068db3f785366",
+        "m03": "e05a739969b6aa30c142c1136f1ec9e58a875b57"
+      },
+      "integrated_source_revision": "56b131e0b86061d65c3a648302f3053f41cb0b98",
+      "accepted_ids": [
+        "SET-018.failure_atomicity",
+        "SAL-019.cross_module",
+        "SAL-019.restart",
+        "AUX-002.failure_atomicity"
+      ],
+      "other_candidates": "Preserved at R4 and central repair branches; remaining independent semantic review not completed."
     }
   }
 }

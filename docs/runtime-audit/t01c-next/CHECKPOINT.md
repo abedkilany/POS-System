@@ -1,3 +1,13 @@
+# CURRENT RESUME — R11 (2026-12-27)
+
+**Current ledger: 3428 mandatory / 3063 ACCEPTED_NOT_RUN (89.3524%) / 365 open (216 PARTIAL, 120 MISSING, 29 BLOCKED).** T01c OPEN; every execution NOT_RUN.
+
+- [Independent batch 14 decisions](CENTRAL_ACCEPTANCE_BATCH_14_2026-12-27.json) and [review and remaining boundaries](R11_CENTRAL_REVIEW.md).
+- [R11 active open routing](R11_REMEDIATION_ROUTING_2026-12-27.csv); R10 routing/assignments preserved as historical.
+- Scope: reviewed selected four candidates, not all 226 delivered rows. Branch heads preserved; no additional worker resumption, no CI/PR/main merge.
+
+## Historical checkpoints (not current counters)
+
 # CURRENT RESUME — R10 (2026-12-27)
 
 **Authoritative current status:** 3,428 mandatory requirements; 3,059 ACCEPTED_NOT_RUN (89.2357%), 369 open (220 PARTIAL / 120 MISSING / 29 BLOCKED). Execution: NOT_RUN. T01c remains OPEN. Historical figures below or in other handovers are NOT the current baseline.
