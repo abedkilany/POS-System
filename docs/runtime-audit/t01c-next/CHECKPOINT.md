@@ -383,3 +383,10 @@ R1 now has code changes for nine of the 43 rows; 34 remain without code changes.
 The R1 handoff register now records the precise remaining implementation task or decision barrier per row in `CENTRAL_DEFECT_REMEDIATION_R1.csv`. Remote/local operations (pairing, activation, wipe, suspension, and recovery claims) need an idempotent recovery or compensation contract before code can safely assert atomicity. Backup ZIP creation crosses a filesystem/SQLite boundary and needs a disposition for an orphan artifact. Secure-storage credential migration and app identity require a safe cross-store recovery contract. `AUX-070`, `AUX-075`, and `AUX-077` route through a Direct client whose source comment explicitly says the transport is retired; reinstating live HTTP requires a product/owner decision. `AUX-011` and `AUX-024` have a source-level discrepancy: the current sync maintenance helper commits SQLite before updating memory, while the unrun candidate claims the opposite; exact test route reconciliation is required.
 
 All 34 rows without code changes remain open. The R1 code changes cover nine of 43 defect rows and none has been accepted by test execution or independent evidence review. The sourced checkpoint count mismatch recorded above remains unresolved.
+
+
+### Batch 6 — Host transfer request/outbox
+
+`SYS-018.failure_atomicity` now writes the Host-transfer request, sync event, queue item, and sequence within one SQLite transaction; the request row is rolled back if outbox persistence fails. Added an injected event-write test, recorded `NOT_RUN`. Source/test commit: `ad0d9c39` (`fix(sync): persist host transfer request with outbox`).
+
+R1 now has code changes for ten of the 43 rows; 33 remain without code changes. No requirement status was promoted.
