@@ -102,6 +102,12 @@ For each row below, the first status/reason comes from the central requirements 
 
 ## Central architect exclusions
 
+### Exact-base witness availability check
+
+The witness path was checked in the requested base tree without running it. Eleven routed witness paths are absent at this base: `SAL-004.restart`, `SAL-014.permissions`, `SAL-014.concurrency`, `SAL-015.physical_reads_writes`, `SAL-015.restart`, `SAL-019.cross_module`, `SAL-019.retry_idempotency`, `SAL-019.restart`, `EXP-001.failure_atomicity`, `EXP-009.reversal`, and `CSH-012.concurrency`. Their ledger entries cite later worker revisions; therefore the pointer cannot be treated as a file in this branch snapshot. The rows remain PARTIAL or MISSING and `NOT_RUN`. Resume by retrieving each cited immutable revision, checking its source SHA and selector, then deciding whether a narrowly scoped test-file transfer is appropriate. Do not copy the test blindly or claim execution.
+
+The other nine nonempty witness paths among these 80 rows exist at the base and their selectors were found by static text search: `PUR-001.retry_idempotency`, `PUR-014.retry_idempotency`, `ACC-008.retry_idempotency`, `ACC-010.retry_idempotency`, `ACC-012.failure_atomicity`, `ACC-013.failure_atomicity`, `ACC-014.reversal`, `ACC-016.retry_idempotency`, and `AUX-074.reversal`. This verifies only file/selector availability, not semantics or runtime behavior. For example, the purchase PDF test repeats service builds and checks PDF bytes plus unchanged purchase rows, but it does not prove UI dispatch deduplication. The cheque-transition test checks duplicate/concurrent state transitions, but it does not inject a failed persistence stage required by the failure-atomicity axis. The closed-period reversal test checks the original journal status and reversal link after rejection; it does not establish a successful compensating entry or equal-and-opposite ledger balances. These remain partial and `NOT_RUN`.
+
 The following five are excluded from the 80-row scope and remain for the central architect: `QUO-002.failure_atomicity`, `ACC-011.sync`, `ACC-015.sync`, `ACC-021.sync`, `ACC-022.sync`. Their routing records describe production implementation defects or missing accounting synchronization. No application changes were made here.
 
 ## Cross-cutting review checks
