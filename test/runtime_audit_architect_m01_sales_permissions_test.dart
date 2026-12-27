@@ -104,7 +104,7 @@ void main() {
       final restore = find.widgetWithText(TextButton, '${tr.text('restore')} (1)');
       expect(restore, findsOneWidget);
       final staleRestore = tester.widget<TextButton>(restore).onPressed!;
-      final heldBefore = await tester.runAsync(() => LocalDatabaseService.getString(_heldKey));
+      final heldBefore = await tester.runAsync(() async => LocalDatabaseService.getString(_heldKey));
       expect(heldBefore, contains('Held permission probe'));
       expect(_quantity(), findsNothing);
 
@@ -115,7 +115,7 @@ void main() {
       expect(restore, findsOneWidget);
       expect(find.text('Held permission probe'), findsNothing);
       expect(_quantity(), findsNothing);
-      expect(await tester.runAsync(() => LocalDatabaseService.getString(_heldKey)), heldBefore);
+      expect(await tester.runAsync(() async => LocalDatabaseService.getString(_heldKey)), heldBefore);
       expect(await _stock(tester, store), 8);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
