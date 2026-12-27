@@ -333,3 +333,80 @@ Next R10 assignment is `AUX-075.concurrency` (batch 3, sequence 31).
 ## Resume point after batch 3, slice 1
 
 Next R10 assignment is `SYS-007.retry_idempotency` (sequence 41). Continue in assignment order.
+
+## Batch 4 — IDs 41–50
+
+
+### 41. `SYS-013.invalid_boundary` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_lan_pairing_empty_code_boundary_test.dart`; selector: blank LAN pairing code is sent empty and rejected without local pairing
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `7555714621c775ee4e2b412e769f653a694d38c6848b8b419ff347e7be235575`.
+- **Review note:** Blank LAN code is trimmed to empty, sent once, and rejected with 401 while local identity bytes and LAN settings remain unchanged. Server-side code-state validation is not observed.
+
+### 42. `SYS-015.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w2_sync_invalid_boundary_test.dart`; selector: SYS-015 failed Sync now preserves durable pending preimage
+- **Source revision:** `5f354fab00ae0865664ef7992747494ecfcec0ba`; current candidate SHA-256: `5f92bf1a82c4b08722f45a413c129997eb91064b197286dd02db1dc2129eddbf`.
+- **Review note:** Settings Sync now receives one mocked pull 503; cursor, visible pending state, durable product state, event IDs, and queue IDs remain at the preimage. Remote peer state and retry after failure are unobserved.
+
+### 43. `SYS-019.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_w20_host_device_behavior_test.dart`; selector: Direct approval failure and retry do not mutate local transfer state
+- **Source revision:** `680c13c8a9713e897a560de961a3326bf0839504`; current candidate SHA-256: `a1674523fc9319c941552f2efc1eae851b557d73961eac9264602f17ec38467f`.
+- **Review note:** Pinned at its exact immutable revision; the approval failure/retry witness compares local transfer state around a controlled provider response. External durable server transition is not observed.
+
+### 44. `SYS-023.sync` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart`; selector: M03 Settings clear action updates persisted sync changes and queue
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `bdb69feec30efb7523ae18699e4f99d60a1924237a38b0c93b0e355a5e142593`.
+- **Review note:** Settings Clear removes invalid pending identity state and queue rows, persists empty data, preserves identity bytes, and creates no identity sync event. No outgoing transport or peer ACK is exercised.
+
+### 45. `SYS-024.invalid_boundary` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w2_suspend_blank_device_boundary_test.dart`; selector: SYS-024 blank device id reaches Direct suspend boundary
+- **Source revision:** `5f354fab00ae0865664ef7992747494ecfcec0ba`; current candidate SHA-256: `94f01d3ef131d5b5bbdfb86eafb21288a7baa6878b14aa9528e647951c61279e`.
+- **Review note:** Whitespace-only device ID is forwarded to one mocked Direct POST and rejected with 400 without local suspended-device state. Server-side validation remains unobserved.
+
+### 46. `SYS-025.concurrency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_w20_host_device_behavior_test.dart`; selector: concurrent duplicate wipe acknowledgments do not finalize either device deletion
+- **Source revision:** `680c13c8a9713e897a560de961a3326bf0839504`; current candidate SHA-256: `a1674523fc9319c941552f2efc1eae851b557d73961eac9264602f17ec38467f`.
+- **Review note:** Pinned witness holds concurrent duplicate wipe acknowledgments and checks neither deletion is finalized. It does not concurrently apply revoke/permanent-delete transitions or verify client wipe completion.
+
+### 47. `SYS-025.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w2_device_delete_remote_failure_test.dart`; selector: SYS-025 failed remote revoke leaves durable wipe pending state
+- **Source revision:** `5f354fab00ae0865664ef7992747494ecfcec0ba`; current candidate SHA-256: `138a8aa4c8a157cc2c202ab9f9fedd457e382aa6182997455b9207b17ad03bda`.
+- **Review note:** The real Settings delete/revoke path receives 503 and preserves paired-device/registry state plus durable wipe-pending records for retry. Successful revoke and client wipe completion remain outside the witness.
+
+### 48. `SYS-026.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_w20_host_device_behavior_test.dart`; selector: LAN wipe acknowledgments require the addressed device token and retain pending records
+- **Source revision:** `680c13c8a9713e897a560de961a3326bf0839504`; current candidate SHA-256: `a1674523fc9319c941552f2efc1eae851b557d73961eac9264602f17ec38467f`.
+- **Review note:** Pinned witness verifies LAN wipe-ack token targeting and retained pending records. It does not inject a late failure after command state changes or prove client wipe completion.
+
+### 49. `SYS-036.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_w18_database_sql_behavior_test.dart`; selector: write scripts roll back partial failure and successful retries survive reopen
+- **Source revision:** `dc015c3112b3f4bc8c9a7420fe483de9cec566f9`; current candidate SHA-256: `5457c797c33f103a252be977fdbf94219d13d8a8f0678486b9a89c6e1a018485`.
+- **Review note:** Pinned file-backed SQL editor evidence shows write scripts roll back a partial failure and successful retries survive reopen. It does not replay a stable SQL intent with an exact duplicate-side-effect oracle.
+
+### 50. `AUX-002.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_update_download_ui_handoff_test.dart`; selector: M03 Settings download hands the validated installer path to update UI
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current candidate SHA-256: `32dcf5bc611b94805e4175a8c6460637b5c6266a78415fb67ec7e0dd2ee71ac6`.
+- **Review note:** New Windows-gated widget/service witness drives Settings manifest check and download via loopback, reads validated installer bytes and durable path, and checks the UI transitions to `update_now`. It stops before installer launch; execution `NOT_RUN`.
+
+## Resume point after batch 3, slice 2
+
+Batch 3 IDs 41–50 are recorded; next R10 assignment is `AUX-003.cross_module` (sequence 51).
