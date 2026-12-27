@@ -130,3 +130,45 @@ Batch 1 IDs 11–20 remain. Next key is `AUX-027.restart`. Continue without redo
 ## Resume point after batch 1, slice 3
 
 Batch 1 IDs 16–20 remain. Next key is `AUX-002.retry_idempotency`. Continue with the pinned source/witness evidence review, record any exact uncovered semantics, and proceed to batch 2 after sequence 20.
+
+## Batch 1 — IDs 16–20
+
+
+### 16. `AUX-002.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w2_update_download_retry_idempotency_test.dart`; selector: M03 retrying the same Windows update reuses one local artifact path
+- **Source revision:** `5f354fab00ae0865664ef7992747494ecfcec0ba`; current candidate SHA-256: `ebe9fb20bb74c6a05f951e7dab26bbc19505bcffcd0c56a4cfc734b26aaf25c4`.
+- **Review note:** Rebased the candidate against the current attempt-owned installer implementation. It retries the exact same version/build twice, asserts two GETs and two distinct valid local installer artifacts, and checks the durable download record points to the second attempt. This documents repeat side effects rather than claiming idempotency; PARTIAL remains.
+
+### 17. `AUX-013.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_checkpoint_replay_identity_test.dart`; selector: M03 replaying a completed checkpoint request creates another artifact
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `e97fa32d3f19676064ab89c63d4da5abb908fe5a9e104c4a2371f2a5cba376fd`.
+- **Review note:** The pinned local checkpoint test repeats the same action and asserts two distinct `.vtb` files plus two audit rows. The service exposes no stable request ID; the exact duplicate-effect behavior is evidenced, but no approved replay policy or deduplication exists. Keep PARTIAL.
+
+### 18. `AUX-021.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_failure_atomicity_test.dart`; selector: failed subscriber edit leaves the displayed profile unchanged
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `db0e2be5bf81e6f4f692259b90f363c0b69c1f04111de405e7e105890d15b83a`.
+- **Review note:** The widget test sends the actual PATCH path and injects a 503, then checks the UI still shows the preimage and allows cancel. The provider database is mocked, so durable external preimage across service/process restart is not proven; keep PARTIAL.
+
+### 19. `AUX-021.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_subscriber_replay_boundary_test.mjs`; selector: replaying the same subscriber update writes all three rows again
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `c31343248641fca74125a591f6c19fbf5ebe7840086ceedbada2004525d37f64`.
+- **Review note:** The Node handler witness sends the same subscriber update body twice through the actual handler with an isolated query recorder. It observes account/store/subscription UPDATE on both calls and updated_at side effects; no request identity/deduplication is present. This is concrete replay evidence, not success idempotency.
+
+### 20. `AUX-022.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_boundary_test.dart`; selector: M03 replayed subscriber delete sends the same account twice
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `465c921da454a28e7aca785fcdce1d4f735c8ba8120ec875c3c3ffc6ff183445`.
+- **Review note:** The service test dispatches the same delete twice with the same account ID and observes two successful mock responses. The remote receiver’s cardinality and retry after uncertain commit are not available without live control-plane state; keep PARTIAL.
+
+## Batch 1 complete; resume at batch 2
+
+All 20 assigned batch 1 IDs have a pinned or extended candidate witness and an exact scope note; no status was promoted. Next R10 ID is `AUX-023.retry_idempotency` (batch 2, sequence 21). Continue there without rerunning prior rows.
