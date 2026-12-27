@@ -328,3 +328,10 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Six scoped M03 keys accepted NOT_RUN: AUX-045.failure_atomicity, AUX-006.failure_atomicity, SYS-038.failure_atomicity, SYS-027.failure_atomicity, AUX-040.permissions, SYS-041.permissions. Authored independent durable/cache/permission witnesses including injected failures and positive retries. No runtime PASS; no live Google/provider access, other admin audit stages, web/legacy atomicity or distributed sync/restore certification.
 - Canonical: 3053/3428 accepted (89.0607%); 375 open (224 PARTIAL, 120 MISSING, 31 BLOCKED). M01=85, M02=119, M03=171. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
 - See CENTRAL_ACCEPTANCE_BATCH_10_2026-12-27.json and R6_REMEDIATION_ROUTING_2026-12-27.csv. Continue from central branch, preserve all historical witnesses and pending decisions.
+
+## 2026-12-27 — Central remediation batch 11
+
+- Source/witness commit: 3050a9c83ba8a12a1718dc84681a21b7ea8b38c5. Invalid local identity clear, stale in-progress recovery and loader outbox reconciliation stage changed rows/IDs and publish only after SQLite commit; related deletes are transacted, unrelated history and sequence are not rewritten. Maintenance calls serialize with each other.
+- Three scoped M03 keys accepted NOT_RUN: SYS-023.failure_atomicity, AUX-059.failure_atomicity, AUX-082.failure_atomicity. Independent authored witnesses inject SQLite aborts, compare durable and app-visible state, then retry. Other sync paths, cross-path/distributed concurrency and non-SQLite atomicity are not certified. AUX-065 and AUX-066 remain open.
+- Canonical: 3056/3428 accepted (89.1482%); 372 open (222 PARTIAL, 120 MISSING, 30 BLOCKED). M01=85, M02=119, M03=168. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
+- See CENTRAL_ACCEPTANCE_BATCH_11_2026-12-27.json and R7_REMEDIATION_ROUTING_2026-12-27.csv. Continue from central branch; preserve prior witnesses and pending decisions.

@@ -60184,6 +60184,51 @@
       "line": 271,
       "execution": "NOT_RUN",
       "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+    },
+    {
+      "manager": "M03",
+      "head": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+      "requirement_id": "SYS-023.failure_atomicity",
+      "witness_ref": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+      "test_path": "test/runtime_audit_t01c_r7_sync_maintenance_atomicity_test.dart",
+      "selector": "SYS-023 clear rolls back queue and pending event on SQLite abort",
+      "reason": "Invalid identity event/queue removal stages affected IDs, deletes queue, pending and event rows in one SQLite transaction, then publishes the removal. The authored test aborts the pending delete after queue deletion, compares independent durable tables and visible state, removes the trigger and retries; sequence is unchanged. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped SQLite repair; static review only. Other sync paths, cross-path concurrency, non-SQLite and remote delivery not certified.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 49,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
+    },
+    {
+      "manager": "M03",
+      "head": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+      "requirement_id": "AUX-059.failure_atomicity",
+      "witness_ref": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+      "test_path": "test/runtime_audit_t01c_r7_sync_maintenance_atomicity_test.dart",
+      "selector": "AUX-059 stale recovery leaves queue unchanged on SQLite abort",
+      "reason": "Stale recovery runs on a staged queue copy and writes changed rows in a SQLite transaction before publishing them. The authored test aborts pending reinsertion, compares durable and full visible queue state, then retries and checks the recovered status. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped SQLite repair; static review only. Other sync paths, cross-path concurrency, non-SQLite and remote delivery not certified.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 75,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
+    },
+    {
+      "manager": "M03",
+      "head": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+      "requirement_id": "AUX-082.failure_atomicity",
+      "witness_ref": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+      "test_path": "test/runtime_audit_t01c_r7_sync_maintenance_atomicity_test.dart",
+      "selector": "AUX-082 loader reconciliation does not publish an aborted queue repair",
+      "reason": "Reconciliation stages missing/reset rows and persists queue deltas before publishing them. Authored reload test removes a persisted queue row and aborts repair insertion, verifies missing queue in memory and SQLite and unchanged durable changes, then retries reload. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped SQLite repair; static review only. Other sync paths, cross-path concurrency, non-SQLite and remote delivery not certified.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 104,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
     }
   ],
   "architect_decisions": {
@@ -111356,6 +111401,63 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
       }
+    },
+    "SYS-023.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invalid identity event/queue removal stages affected IDs, deletes queue, pending and event rows in one SQLite transaction, then publishes the removal. The authored test aborts the pending delete after queue deletion, compares independent durable tables and visible state, removes the trigger and retries; sequence is unchanged. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+        "requirement_id": "SYS-023.failure_atomicity",
+        "witness_ref": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+        "test_path": "test/runtime_audit_t01c_r7_sync_maintenance_atomicity_test.dart",
+        "selector": "SYS-023 clear rolls back queue and pending event on SQLite abort",
+        "reason": "Invalid identity event/queue removal stages affected IDs, deletes queue, pending and event rows in one SQLite transaction, then publishes the removal. The authored test aborts the pending delete after queue deletion, compares independent durable tables and visible state, removes the trigger and retries; sequence is unchanged. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped SQLite repair; static review only. Other sync paths, cross-path concurrency, non-SQLite and remote delivery not certified.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 49,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
+      }
+    },
+    "AUX-059.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Stale recovery runs on a staged queue copy and writes changed rows in a SQLite transaction before publishing them. The authored test aborts pending reinsertion, compares durable and full visible queue state, then retries and checks the recovered status. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+        "requirement_id": "AUX-059.failure_atomicity",
+        "witness_ref": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+        "test_path": "test/runtime_audit_t01c_r7_sync_maintenance_atomicity_test.dart",
+        "selector": "AUX-059 stale recovery leaves queue unchanged on SQLite abort",
+        "reason": "Stale recovery runs on a staged queue copy and writes changed rows in a SQLite transaction before publishing them. The authored test aborts pending reinsertion, compares durable and full visible queue state, then retries and checks the recovered status. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped SQLite repair; static review only. Other sync paths, cross-path concurrency, non-SQLite and remote delivery not certified.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 75,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
+      }
+    },
+    "AUX-082.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Reconciliation stages missing/reset rows and persists queue deltas before publishing them. Authored reload test removes a persisted queue row and aborts repair insertion, verifies missing queue in memory and SQLite and unchanged durable changes, then retries reload. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+        "requirement_id": "AUX-082.failure_atomicity",
+        "witness_ref": "3050a9c83ba8a12a1718dc84681a21b7ea8b38c5",
+        "test_path": "test/runtime_audit_t01c_r7_sync_maintenance_atomicity_test.dart",
+        "selector": "AUX-082 loader reconciliation does not publish an aborted queue repair",
+        "reason": "Reconciliation stages missing/reset rows and persists queue deltas before publishing them. Authored reload test removes a persisted queue row and aborts repair insertion, verifies missing queue in memory and SQLite and unchanged durable changes, then retries reload. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped SQLite repair; static review only. Other sync paths, cross-path concurrency, non-SQLite and remote delivery not certified.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 104,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
+      }
     }
   },
   "reopened": {
@@ -116175,6 +116277,15 @@
           "SYS-027.failure_atomicity",
           "AUX-040.permissions",
           "SYS-041.permissions"
+        ]
+      },
+      {
+        "baseline": "f92f47e69325ae913bf141911ced1f1988a8e179",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_11_2026-12-27.json",
+        "ids": [
+          "SYS-023.failure_atomicity",
+          "AUX-059.failure_atomicity",
+          "AUX-082.failure_atomicity"
         ]
       }
     ],
