@@ -42,7 +42,7 @@ Sub-batch 1 (assignment rows 1–8) is committed. Sub-batch 2 (rows 9–17) has 
 `test/runtime_audit_m01_r4_sales_batch1_test.dart` SHA-256: `e870d974eafbe36b1f6d963dc620e4f93a9990212f34617891a45abd4c80c35b`.
 `test/runtime_audit_m01_r4_expense_batch1_test.dart` SHA-256: `44f346ee8f59031380e5d30bb07f9179eb0aa1d9af388d4c002642ba6af7a137`.
 
-Next assigned ID: `ACC-012.reversal` (assignment row 18). The following two rows, `ACC-012.sync` and `ACC-013.reversal`, will be traced and referred if the source/API gap is confirmed. No tests, analyzer, build, application, or Actions were run.
+No tests, analyzer, build, application, or Actions were run.
 
 ## Sub-batch 3: assignment rows 18–20
 
@@ -57,3 +57,15 @@ Next assigned ID: `ACC-012.reversal` (assignment row 18). The following two rows
 `test/runtime_audit_w04_cash_cheque_behavior_test.dart` SHA-256 after rows 18–21: `59aa1fd3bac613dab12e4656ac95a12ff561e5d7e5c4e4f1aba903265f460736`.
 
 Batch 1 (rows 1–20) has candidate evidence or specific referral documented. Batch 2 rows 21–22 are in progress and both remain `NOT_RUN`; no ledger acceptance was claimed. Next assigned ID: `ACC-017.sync` (batch 2, assignment row 23). Continue with the next row without re-opening the previous row inventory.
+
+## Sub-batch 4: assignment rows 23–27
+
+| Seq | Requirement | Reviewed candidate / result | Revision and SHA-256 | Next |
+| ---: | --- | --- | --- | --- |
+| 23 | `ACC-017.sync` | Source trace: `LocalDatabaseService.phase8AccountingSnapshotTables` in `lib/core/services/local_database_service.dart:106-123` and both full snapshot/delta readers omit `fixed_assets`. Fixed-asset creation writes `fixed_assets` plus its journal; no snapshot/delta export exists for that asset record. Refer this concrete collection omission to the central architect; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | 24 |
+| 24 | `ACC-018.reversal` | `runFixedAssetDepreciation` in `lib/core/services/accounting_service_fixed_assets.dart:330-450` posts both a depreciation schedule row and journal. The existing generic journal reversal does not remove or compensate the schedule row or its accumulated/book-value fields; no depreciation-specific reversal route was found. Refer this accounting consistency gap to the central architect under Owner Decision 05; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | 25 |
+| 25 | `ACC-018.sync` | The same Phase 8 table map and `getPhase8AccountingSnapshotRows` / `getPhase8AccountingDeltaRows` omit `fixed_asset_depreciation`; the full-store payload can therefore omit schedules even when its journal is included. Central sync implementation referral; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | 26 |
+| 26 | `AUX-029.failure_atomicity` | Existing candidate `test/cash_phase8_integration_contract_test.dart`, `startup recovery re-queues accounting rows committed after durable cursor` (around line 230), confirms a committed delta is queued and the cursor advances. It does not inject failure into recovery or prove cursor/event atomicity under failed queue persistence. `recoverPhase8AccountingSyncAfterStartup` delegates to capture; capture persists the event before advancing the cursor. Keep PARTIAL pending a failure-injection witness; the test was not run. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; existing test unchanged | 27 |
+| 27 | `AUX-030.concurrency` | Existing `test/runtime_audit_account_diagnostics_test.dart`, `Direct supplier save displays and copies the current synchronization trace`, verifies the view/copy wiring only. `suppliers_page.dart:550-603` clears and reads the process-global `SyncDiagnosticsLog.lines` around an async save; overlapping saves have no per-operation trace scope, so the shown/copyable lines can mix or be cleared by another operation. Refer trace correlation isolation to central; keep PARTIAL. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; existing test unchanged | 28 |
+
+Rows 23–27 are documented; all remain `NOT_RUN`. No app code or central ledger was changed. Next assigned ID: `AUX-030.failure_atomicity` (assignment row 28).
