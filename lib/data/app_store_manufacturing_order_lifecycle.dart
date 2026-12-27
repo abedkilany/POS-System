@@ -10,7 +10,11 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
     required String finishedGoodsWarehouseId,
     required String finishedGoodsWarehouseName,
     String notes = '',
-  }) async {
+  }) => _serializeDraftBusinessMutation(() async {
+    requirePermission(AppPermission.inventoryManufacturingManage);
+    await _ensureManufacturingOrdersLoaded();
+    await _ensureBillsOfMaterialsLoaded();
+    await _ensureWarehousesLoaded();
     requirePermission(AppPermission.inventoryManufacturingManage);
     final index = _manufacturingOrders.indexWhere((item) => item.id == id);
     if (index == -1 || _manufacturingOrders[index].isDeleted) {
@@ -38,8 +42,7 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
     final finishedWarehouse =
         _resolveWarehouseForSale(warehouseId: finishedGoodsWarehouseId);
     final now = DateTime.now();
-    final updated = _withSyncMeta<ManufacturingOrder>(
-      existing.copyWith(
+    final updated = existing.copyWith(
         bomId: bom.id,
         bomName: bom.name,
         outputProductId: output.id,
@@ -55,38 +58,64 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
             : finishedGoodsWarehouseName.trim(),
         notes: notes.trim(),
         updatedAt: now,
-      ),
-      now,
-      isCreate: false,
-    );
-    _manufacturingOrders[index] = updated;
-    _recordSyncChange(
-      entityType: 'manufacturing_order',
-      entityId: updated.id,
-      operation: 'update',
-      payload: updated.toJson(),
-    );
+        deviceId: _deviceId,
+        syncStatus: 'pending',
+        storeId: appIdentity.storeId,
+        branchId: appIdentity.branchId,
+        version: existing.version + 1,
+        lastModifiedByDeviceId: _deviceId,
+        clearDeletedAt: true,
+      );
     final sqliteDb = SqliteMigrationManager.database;
-    if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
-      await sqliteDb.transaction(() async {
-        await BusinessSqliteStore.upsertManufacturingOrderPayloadInTransaction(
-          sqliteDb,
-          updated.toJson(),
-          id: updated.id,
-          payloadJson: jsonEncode(updated.toJson()),
-          createdAt: updated.createdAt.toIso8601String(),
-          updatedAt: updated.updatedAt.toIso8601String(),
-          deletedAt: '',
-          sortIndex: 0,
-        );
-      });
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      if (sqliteDb == null) {
+        throw StateError('Manufacturing database is unavailable.');
+      }
+      await _persistBusinessAndSync(
+        sqliteDb,
+        entityType: 'manufacturing_order',
+        entityId: updated.id,
+        operation: 'update',
+        payload: updated.toJson(),
+        writeBusiness: () async {
+          final row = await sqliteDb.customSelect(
+            "SELECT status, deleted_at FROM manufacturing_orders WHERE id = ?",
+            variables: <Variable<Object>>[Variable<String>(updated.id)],
+          ).getSingleOrNull();
+          if (row == null ||
+              row.data['deleted_at'] != '' ||
+              <String>{'completed', 'complete', 'reversed', 'posted'}
+                  .contains(row.data['status'].toString().trim().toLowerCase())) {
+            throw StateError('The manufacturing order is no longer editable.');
+          }
+          await BusinessSqliteStore.upsertManufacturingOrderPayloadInTransaction(
+            sqliteDb,
+            updated.toJson(),
+            id: updated.id,
+            payloadJson: jsonEncode(updated.toJson()),
+            createdAt: updated.createdAt.toIso8601String(),
+            updatedAt: updated.updatedAt.toIso8601String(),
+            deletedAt: '',
+            sortIndex: 0,
+          );
+        },
+      );
+      _forgetSqliteDirtyBusinessRow(AppStore._manufacturingOrdersKey, updated.id);
+      _manufacturingOrders[index] = updated;
     } else {
+      _manufacturingOrders[index] = updated;
+      _recordSyncChange(
+        entityType: 'manufacturing_order',
+        entityId: updated.id,
+        operation: 'update',
+        payload: updated.toJson(),
+      );
       await _saveDirty(manufacturingOrders: true, sync: true);
     }
     _invalidateDerivedDataCaches();
     notifyListeners();
     return updated;
-  }
+  });
 
   Future<ManufacturingOrder> startManufacturingOrder({
     required String bomId,

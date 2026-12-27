@@ -5,8 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/manufacturing.dart';
+import 'package:ventio/models/app_identity.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -203,6 +205,109 @@ Future<({ManufacturingOrder order, String batchId})> _expectCompleted(
   return (order: order, batchId: outputBatchId);
 }
 
+Future<void> _useDirectHostOutbox(AppStore store) async {
+  await store.runtime.updateIdentityDuringSetup(store.runtime.identity.copyWith(
+    syncMode: SyncMode.directConnected,
+    activeSyncTransport: 'direct',
+  ));
+  expect(store.runtime.identity.isHost, isTrue);
+  expect(store.runtime.identity.activeSyncTransportNormalized, 'direct');
+  await store.sync.ensureLoaded();
+}
+
+Future<Map<String, Object?>> _draftMutationSnapshot(
+  AppStore store,
+  VentioDriftDatabase db,
+) async {
+  final durable = <String, Object?>{};
+  for (final table in [
+    'warehouses',
+    'manufacturing_orders',
+    'stock_movements',
+    'journal_entries',
+    'sync_events',
+    'pending_sync_changes',
+    'sync_queue',
+  ]) {
+    durable[table] = (await db.customSelect('SELECT * FROM $table ORDER BY rowid').get())
+        .map((row) => row.data)
+        .toList();
+  }
+  durable['sequence'] = (await db.customSelect(
+    "SELECT value FROM migration_meta WHERE key = 'sync_sequence_v1'",
+  ).get()).map((row) => row.data).toList();
+  return {
+    ...durable,
+    'localOrders': store.inventory.manufacturingOrders.map((x) => x.toJson()).toList(),
+    'localWarehouses': store.inventory.warehouses.map((x) => x.toJson()).toList(),
+    'localEvents': store.sync.changes.map((x) => x.toJson()).toList(),
+    'localQueue': store.sync.queue.map((x) => x.toJson()).toList(),
+    'localSequence': store.sync.sequence,
+    'revision': store.inventory.revision,
+  };
+}
+
+Future<void> _expectDraftRollback(
+  AppStore store,
+  VentioDriftDatabase db, {
+  required String table,
+  required String predicateSql,
+  required Future<void> Function() operation,
+}) async {
+  final before = await _draftMutationSnapshot(store, db);
+  var notifications = 0;
+  void listener() { notifications++; }
+  store.addListener(listener);
+  await db.customStatement("""
+    CREATE TEMP TRIGGER audit_draft_write_fault
+    BEFORE INSERT ON $table WHEN $predicateSql
+    BEGIN SELECT RAISE(ABORT, 'audit draft write fault'); END
+  """);
+  try {
+    await expectLater(
+      operation(),
+      throwsA(predicate<Object>((e) => e.toString().contains('audit draft write fault'))),
+    );
+    expect(await _draftMutationSnapshot(store, db), equals(before));
+    expect(notifications, 0);
+  } finally {
+    store.removeListener(listener);
+    await db.customStatement('DROP TRIGGER audit_draft_write_fault');
+  }
+}
+
+Future<void> _expectSingleCommittedDraftEvent(
+  AppStore store,
+  VentioDriftDatabase db,
+  String entityType,
+  String entityId,
+  String operation,
+  Map<String, dynamic> payload,
+) async {
+  final row = await db.customSelect("""
+    SELECT e.id, e.payload_json, e.is_synced, p.event_id, q.change_id,
+           q.target, q.status
+    FROM sync_events e
+    JOIN pending_sync_changes p ON p.event_id = e.id
+    JOIN sync_queue q ON q.change_id = e.id
+    WHERE e.entity_type = ? AND e.entity_id = ? AND e.operation = ?
+  """, variables: <Variable<Object>>[
+    Variable<String>(entityType),
+    Variable<String>(entityId),
+    Variable<String>(operation),
+  ]).getSingle();
+  final data = jsonDecode(row.read<String>('payload_json')) as Map<String, dynamic>;
+  expect(data.remove('_syncV2'), isA<Map>());
+  expect(data, equals(payload));
+  expect(row.read<int>('is_synced'), 0);
+  expect(row.read<String>('event_id'), row.read<String>('id'));
+  expect(row.read<String>('change_id'), row.read<String>('id'));
+  expect(row.read<String>('target'), 'host');
+  expect(row.read<String>('status'), 'pending');
+  expect(store.sync.changes.where((e) => e.id == row.read<String>('id')), hasLength(1));
+  expect(store.sync.queue.where((q) => q.changeId == row.read<String>('id')), hasLength(1));
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -288,4 +393,67 @@ void main() {
       await _expectCompleted(store, started.id);
     },
   );
+  test('AUD-T01C-ARCH-M02-MFG006-ATOMIC-ORDER-AND-OUTBOX', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final order = await _start(store);
+    final db = SqliteMigrationManager.database!;
+    await _useDirectHostOutbox(store);
+    Future<ManufacturingOrder> edit() => store.inventory.updateManufacturingOrder(
+      id: order.id,
+      bomId: order.bomId,
+      quantity: 7,
+      rawMaterialsWarehouseId: order.rawMaterialsWarehouseId,
+      rawMaterialsWarehouseName: order.rawMaterialsWarehouseName,
+      finishedGoodsWarehouseId: order.finishedGoodsWarehouseId,
+      finishedGoodsWarehouseName: order.finishedGoodsWarehouseName,
+      notes: 'M02 atomic order edit',
+    );
+    final eventPredicate =
+        "entity_type = 'manufacturing_order' AND entity_id = '${order.id}' AND operation = 'update'";
+    for (final fault in [
+      ('manufacturing_orders', "NEW.id = '${order.id}' AND NEW.quantity = 7"),
+      ('sync_events', "NEW.entity_type = 'manufacturing_order' AND NEW.entity_id = '${order.id}' AND NEW.operation = 'update'"),
+      ('pending_sync_changes', "NEW.entity_type = 'manufacturing_order' AND NEW.entity_id = '${order.id}' AND NEW.operation = 'update'"),
+      ('sync_queue', "EXISTS (SELECT 1 FROM sync_events WHERE id = NEW.change_id AND $eventPredicate)"),
+    ]) {
+      await _expectDraftRollback(store, db,
+        table: fault.$1, predicateSql: fault.$2,
+        operation: () async { await edit(); });
+    }
+    final updated = await edit();
+    final persisted = (await BusinessSqliteStore.readManufacturingOrders(db))
+        .singleWhere((item) => item.id == order.id);
+    expect(persisted.quantity, 7);
+    expect(persisted.notes, 'M02 atomic order edit');
+    expect(store.inventory.manufacturingOrders.singleWhere((x) => x.id == order.id).toJson(), updated.toJson());
+    await _expectSingleCommittedDraftEvent(store, db, 'manufacturing_order',
+      order.id, 'update', updated.toJson());
+  });
+
+  test('AUD-T01C-ARCH-M02-INV001-ATOMIC-WAREHOUSE-AND-OUTBOX', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final db = SqliteMigrationManager.database!;
+    await _useDirectHostOutbox(store);
+    const name = 'M02 transactional warehouse';
+    for (final fault in [
+      ('warehouses', "NEW.name = '$name'"),
+      ('sync_events', "NEW.entity_type = 'warehouse' AND NEW.operation = 'create'"),
+      ('pending_sync_changes', "NEW.entity_type = 'warehouse' AND NEW.operation = 'create'"),
+      ('sync_queue', "EXISTS (SELECT 1 FROM sync_events WHERE id = NEW.change_id AND entity_type = 'warehouse' AND operation = 'create')"),
+    ]) {
+      await _expectDraftRollback(store, db,
+        table: fault.$1, predicateSql: fault.$2,
+        operation: () async { await store.inventory.createWarehouse(name: name, code: 'M02-ATOMIC'); });
+    }
+    final warehouse = await store.inventory.createWarehouse(name: name, code: 'M02-ATOMIC');
+    expect(store.inventory.warehouses.where((x) => x.name == name), hasLength(1));
+    final persisted = await db.customSelect(
+      'SELECT id, name, code FROM warehouses WHERE id = ? AND deleted_at = ?',
+      variables: <Variable<Object>>[Variable<String>(warehouse.id), const Variable<String>('')],
+    ).getSingle();
+    expect(persisted.data, {'id': warehouse.id, 'name': name, 'code': 'M02-ATOMIC'});
+    await _expectSingleCommittedDraftEvent(store, db, 'warehouse',
+      warehouse.id, 'create', warehouse.toJson());
+  });
+
 }

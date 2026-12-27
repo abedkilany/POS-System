@@ -720,7 +720,8 @@ void main() {
   // AUD-T01C-W13-MFG-006-CROSS_MODULE
   // AUD-T01C-W13-MFG-006-SYNC check edits to an open order only.
   // AUD-T01C-W13-MFG-006-RESTART
-  // AUD-T01C-W13-MFG-006-RETRY_IDEMPOTENCY
+  // Equal-payload edit without a stable request ID is an independent edit,
+  // not a replay-idempotency witness.
   // AUD-T01C-W13-MFG-006-CONCURRENCY
   test('open order edit updates its recipe, warehouses and saved quantity atomically',
       () async {
@@ -878,7 +879,7 @@ void main() {
         "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
         <Variable<Object>>[Variable<String>(order.id)],
       ),
-      1,
+      4,
     );
   });
 

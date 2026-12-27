@@ -10,7 +10,9 @@ extension _AppStoreSplitWarehouseCash on AppStore {
     required String name,
     String code = '',
     String location = '',
-  }) async {
+  }) => _serializeDraftBusinessMutation(() async {
+    requirePermission(AppPermission.inventoryWarehousesManage);
+    await _ensureWarehousesLoaded();
     requirePermission(AppPermission.inventoryWarehousesManage);
     final cleanedName = name.trim();
     if (cleanedName.isEmpty) throw ArgumentError('Warehouse name is required.');
@@ -47,16 +49,45 @@ extension _AppStoreSplitWarehouseCash on AppStore {
       branchId: appIdentity.branchId,
       lastModifiedByDeviceId: _deviceId,
     );
-    _warehouses.add(warehouse);
-    _rememberSqliteDirtyBusinessRow(
-        AppStore._warehousesKey, warehouse.toJson());
-    _recordSyncChange(
-      entityType: 'warehouse',
-      entityId: warehouse.id,
-      operation: 'create',
-      payload: warehouse.toJson(),
-    );
-    await _saveDirty(warehouses: true, sync: true);
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Warehouse database is unavailable.');
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'warehouse',
+        entityId: warehouse.id,
+        operation: 'create',
+        payload: warehouse.toJson(),
+        writeBusiness: () async {
+          final rows = await db.customSelect(
+            'SELECT id, name, deleted_at FROM warehouses',
+          ).get();
+          if (rows.any((row) =>
+              row.data['id'] == warehouse.id ||
+              (row.data['deleted_at'] == '' &&
+                  row.data['name'].toString().toLowerCase() ==
+                      cleanedName.toLowerCase()))) {
+            throw ArgumentError('Warehouse already exists.');
+          }
+          await BusinessSqliteStore.upsertEntityPayloads(
+            db,
+            AppStore._warehousesKey,
+            <Map<String, dynamic>>[warehouse.toJson()],
+          );
+        },
+      );
+      _warehouses.add(warehouse);
+      _touchDataRevisions(warehouses: true);
+    } else {
+      _warehouses.add(warehouse);
+      _recordSyncChange(
+        entityType: 'warehouse',
+        entityId: warehouse.id,
+        operation: 'create',
+        payload: warehouse.toJson(),
+      );
+      await _saveDirty(warehouses: true, sync: true);
+    }
     unawaited(
       AppLogger.info(
         area: 'inventory',
@@ -95,7 +126,7 @@ extension _AppStoreSplitWarehouseCash on AppStore {
     );
     notifyListeners();
     return warehouse;
-  }
+  });
 
   Future<List<WarehouseTransferOrder>> recentWarehouseTransferOrders({
     int limit = 100,

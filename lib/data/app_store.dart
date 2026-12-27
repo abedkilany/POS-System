@@ -256,6 +256,18 @@ class AppStore extends ChangeNotifier
     implements BusinessSessionContext, ApplicationSession {
   static AppStoreTraceSink? _traceSink;
 
+  Future<void> _draftBusinessMutationTail = Future<void>.value();
+
+  Future<T> _serializeDraftBusinessMutation<T>(Future<T> Function() action) {
+    final result = _draftBusinessMutationTail.then<T>((_) => action());
+    _draftBusinessMutationTail = result.then<void>(
+      (_) {},
+      onError: (Object error, StackTrace stack) {},
+    );
+    return result;
+  }
+
+
   Future<void> _inventoryCountMutationTail = Future<void>.value();
 
   Future<T> _serializeInventoryCountMutation<T>(Future<T> Function() action) {

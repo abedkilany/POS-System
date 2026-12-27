@@ -89,6 +89,69 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     // Product rows intentionally carry no inventory quantity anymore.
   }
 
+  ({SyncChange change, SyncQueueItem? queue}) _prepareSyncChange({
+    required String entityType,
+    required String entityId,
+    required String operation,
+    required Map<String, dynamic> payload,
+  }) {
+    final now = DateTime.now();
+    final identity = appIdentity;
+    final changeId = _newSyncEnvelopeId(now, identity.isHost ? 'evt' : 'cmd');
+
+    // Sync V2 bridge:
+    // The existing SyncChange envelope is still kept for compatibility with
+    // tests, LAN endpoints, and old installations, but every new local change
+    // is explicitly tagged as either a Client DraftCommand or a Host
+    // AuthoritativeEvent. Direct/LAN transports can therefore enforce the new
+    // Host-authoritative contract without guessing from endpoint names.
+    final mutationId =
+        '${_deviceId}_${now.microsecondsSinceEpoch}_${entityType}_${entityId}_$operation';
+    final isHostEvent = identity.isHost;
+    final requestId = isHostEvent ? '' : changeId;
+    final eventId = isHostEvent ? changeId : '';
+    final syncV2Meta = <String, dynamic>{
+      'kind': isHostEvent ? 'authoritativeEvent' : 'draftCommand',
+      'requestId': requestId,
+      'eventId': eventId,
+      'clientMutationId': mutationId,
+      'sourceDeviceId': _deviceId,
+      'sourceRole': identity.deviceRole.name,
+      'transport': identity.transportType,
+      'recordedAt': now.toIso8601String(),
+    };
+    final wrappedPayload = <String, dynamic>{
+      ...payload,
+      '_syncV2': syncV2Meta
+    };
+
+    final draftChange = SyncChange(
+      id: changeId,
+      entityType: entityType,
+      entityId: entityId,
+      operation: operation,
+      deviceId: _deviceId,
+      createdAt: now,
+      payload: wrappedPayload,
+      storeId: identity.storeId,
+      branchId: identity.branchId,
+      storeEpoch: identity.storeEpoch,
+      // Host is the only authority that may assign final ordering. Client
+      // draft commands carry sequence 0 until the Host accepts and republishes
+      // them as authoritative events.
+      sequence: isHostEvent ? _nextSyncSequence() : 0,
+    );
+    final queued = _enqueueSyncChange(changeId, now, publish: false);
+    // If no sync transport is enabled by the current Sync settings, keep the
+    // local audit envelope but mark it complete immediately. This prevents
+    // local-only usage from accumulating misleading pending LAN work
+    // just because a legacy AppIdentity still says syncMode=lanOnly.
+    final change = queued == null
+        ? draftChange.copyWith(isSynced: true, syncedAt: now)
+        : draftChange;
+    return (change: change, queue: queued);
+  }
+
   void _recordSyncChange({
     required String entityType,
     required String entityId,
@@ -96,72 +159,75 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     required Map<String, dynamic> payload,
   }) {
     _traceSync('syncChange', 'enqueue_change', () {
-      final now = DateTime.now();
-      final identity = appIdentity;
-      final changeId = _newSyncEnvelopeId(now, identity.isHost ? 'evt' : 'cmd');
-
-      // Sync V2 bridge:
-      // The existing SyncChange envelope is still kept for compatibility with
-      // tests, LAN endpoints, and old installations, but every new local change
-      // is explicitly tagged as either a Client DraftCommand or a Host
-      // AuthoritativeEvent. Direct/LAN transports can therefore enforce the new
-      // Host-authoritative contract without guessing from endpoint names.
-      final mutationId =
-          '${_deviceId}_${now.microsecondsSinceEpoch}_${entityType}_${entityId}_$operation';
-      final isHostEvent = identity.isHost;
-      final requestId = isHostEvent ? '' : changeId;
-      final eventId = isHostEvent ? changeId : '';
-      final syncV2Meta = <String, dynamic>{
-        'kind': isHostEvent ? 'authoritativeEvent' : 'draftCommand',
-        'requestId': requestId,
-        'eventId': eventId,
-        'clientMutationId': mutationId,
-        'sourceDeviceId': _deviceId,
-        'sourceRole': identity.deviceRole.name,
-        'transport': identity.transportType,
-        'recordedAt': now.toIso8601String(),
-      };
-      final wrappedPayload = <String, dynamic>{
-        ...payload,
-        '_syncV2': syncV2Meta
-      };
-
-      final draftChange = SyncChange(
-        id: changeId,
+      final staged = _prepareSyncChange(
         entityType: entityType,
         entityId: entityId,
         operation: operation,
-        deviceId: _deviceId,
-        createdAt: now,
-        payload: wrappedPayload,
-        storeId: identity.storeId,
-        branchId: identity.branchId,
-        storeEpoch: identity.storeEpoch,
-        // Host is the only authority that may assign final ordering. Client
-        // draft commands carry sequence 0 until the Host accepts and republishes
-        // them as authoritative events.
-        sequence: isHostEvent ? _nextSyncSequence() : 0,
+        payload: payload,
       );
-      final queued = _enqueueSyncChange(changeId, now);
-      // If no sync transport is enabled by the current Sync settings, keep the
-      // local audit envelope but mark it complete immediately. This prevents
-      // local-only usage from accumulating misleading pending LAN work
-      // just because a legacy AppIdentity still says syncMode=lanOnly.
-      final change = queued == null
-          ? draftChange.copyWith(isSynced: true, syncedAt: now)
-          : draftChange;
-      _syncChanges.add(change);
-      _sqliteDirtySyncChanges.add(change);
+      _syncChanges.add(staged.change);
+      _sqliteDirtySyncChanges.add(staged.change);
       final businessKey = _sqliteKeyForEntityType(entityType);
       if (businessKey != null) {
         _rememberSqliteDirtyBusinessRow(businessKey, payload);
       }
-      if (queued != null) _sqliteDirtySyncQueue.add(queued);
+      final queued = staged.queue;
+      if (queued != null) {
+        _syncQueue.add(queued);
+        _sqliteDirtySyncQueue.add(queued);
+      }
     }, metadata: <String, Object?>{
       'entityType': entityType,
       'entityId': entityId,
       'operation': operation,
     });
+  }
+
+  // Opt-in for authoritative business writes that must commit their outbox
+  // alongside the business row. Do not publish dirty rows or queue entries
+  // until the entire SQLite transaction succeeds.
+  Future<void> _persistBusinessAndSync(
+    VentioDriftDatabase db, {
+    required String entityType,
+    required String entityId,
+    required String operation,
+    required Map<String, dynamic> payload,
+    required Future<void> Function() writeBusiness,
+  }) async {
+    await _ensureSyncDataLoaded();
+    ({SyncChange change, SyncQueueItem? queue})? staged;
+    int? sequenceBefore;
+    try {
+      await db.transaction(() async {
+        await writeBusiness();
+        sequenceBefore = _syncSequence;
+        final prepared = _prepareSyncChange(
+          entityType: entityType,
+          entityId: entityId,
+          operation: operation,
+          payload: payload,
+        );
+        staged = prepared;
+        await SyncSqliteStore.upsertSyncChange(db, prepared.change);
+        final queued = prepared.queue;
+        if (queued != null) {
+          await SyncSqliteStore.upsertSyncQueueItem(db, queued);
+        }
+        await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+      });
+    } catch (_) {
+      final reserved = staged?.change.sequence;
+      // Restore an isolated failed reservation; never rewind another
+      // concurrently allocated sequence. Sequence gaps are not events.
+      if (reserved != null && reserved > 0 && _syncSequence == reserved) {
+        _syncSequence = sequenceBefore!;
+      }
+      rethrow;
+    }
+    final committed = staged!;
+    _syncChanges.add(committed.change);
+    final queued = committed.queue;
+    if (queued != null) _syncQueue.add(queued);
   }
 
   DateTime? _loadPhase8AccountingSyncCursor() {
@@ -276,7 +342,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     }
   }
 
-  SyncQueueItem? _enqueueSyncChange(String changeId, DateTime now) {
+  SyncQueueItem? _enqueueSyncChange(String changeId, DateTime now, {bool publish = true}) {
     final identity = appIdentity;
     final activeTransport = identity.activeSyncTransportNormalized;
     final isLanClient =
@@ -303,7 +369,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       createdAt: now,
       updatedAt: now,
     );
-    _syncQueue.add(item);
+    if (publish) _syncQueue.add(item);
     return item;
   }
 
