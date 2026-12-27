@@ -58,41 +58,45 @@ Future<AccountingAccount> createAccount({
   }
   final now = DateTime.now().toUtc().toIso8601String();
   final id = _newId('acc');
-  await _db.customInsert(
-    '''
-      INSERT INTO accounts
-        (id, code, name, type, subtype, parent_id, normal_balance, currency,
-         is_system, is_postable, is_active, description, created_at, updated_at,
-         store_id, branch_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 1, ?, ?, ?, ?, ?)
-      ''',
-    variables: <Variable<Object>>[
-      Variable<String>(id),
-      Variable<String>(normalizedCode),
-      Variable<String>(normalizedName),
-      Variable<String>(normalizedType),
-      Variable<String>(subtype.trim()),
-      Variable<String>(normalizedParentId),
-      Variable<String>(normalizedBalance),
-      Variable<String>(normalizedCurrency),
-      Variable<int>(isPostable ? 1 : 0),
-      Variable<String>(description.trim()),
-      Variable<String>(now),
-      Variable<String>(now),
-      Variable<String>(storeId.trim()),
-      Variable<String>(branchId.trim()),
-    ],
-  );
+  final db = _db;
+  await db.transaction(() async {
+    await db.customInsert(
+      '''
+        INSERT INTO accounts
+          (id, code, name, type, subtype, parent_id, normal_balance, currency,
+           is_system, is_postable, is_active, description, created_at, updated_at,
+           store_id, branch_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 1, ?, ?, ?, ?, ?)
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(id),
+        Variable<String>(normalizedCode),
+        Variable<String>(normalizedName),
+        Variable<String>(normalizedType),
+        Variable<String>(subtype.trim()),
+        Variable<String>(normalizedParentId),
+        Variable<String>(normalizedBalance),
+        Variable<String>(normalizedCurrency),
+        Variable<int>(isPostable ? 1 : 0),
+        Variable<String>(description.trim()),
+        Variable<String>(now),
+        Variable<String>(now),
+        Variable<String>(storeId.trim()),
+        Variable<String>(branchId.trim()),
+      ],
+    );
+    await _writeAuditLogInTransaction(db,
+      action: 'create_account',
+      entityType: 'account',
+      entityId: id,
+      details: 'تم إنشاء الحساب $normalizedCode - $normalizedName',
+      storeId: storeId,
+      branchId: branchId,
+        createdAt: now,
+      );
+  });
   _clearAccountSnapshotCache();
   _notifyMutation();
-  await _writeAuditLog(
-    action: 'create_account',
-    entityType: 'account',
-    entityId: id,
-    details: 'تم إنشاء الحساب $normalizedCode - $normalizedName',
-    storeId: storeId,
-    branchId: branchId,
-  );
   return _accountSnapshot(_db, id);
 }
 
@@ -146,37 +150,41 @@ Future<void> updateAccount({
     throw StateError('لا يمكن تغيير بنية حساب نظام أساسي.');
   }
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customUpdate(
-    '''
-      UPDATE accounts
-      SET code = ?, name = ?, type = ?, subtype = ?, parent_id = ?,
-          normal_balance = ?, currency = ?, is_postable = ?, description = ?,
-          updated_at = ?, version = version + 1
-      WHERE id = ? AND deleted_at = ''
-      ''',
-    variables: <Variable<Object>>[
-      Variable<String>(normalizedCode),
-      Variable<String>(normalizedName),
-      Variable<String>(normalizedType),
-      Variable<String>(subtype.trim()),
-      Variable<String>(normalizedParentId),
-      Variable<String>(normalizedBalance),
-      Variable<String>(
-          currency.trim().isEmpty ? 'USD' : currency.trim().toUpperCase()),
-      Variable<int>(isPostable ? 1 : 0),
-      Variable<String>(description.trim()),
-      Variable<String>(now),
-      Variable<String>(current.id),
-    ],
-  );
+  final db = _db;
+  await db.transaction(() async {
+    await db.customUpdate(
+      '''
+        UPDATE accounts
+        SET code = ?, name = ?, type = ?, subtype = ?, parent_id = ?,
+            normal_balance = ?, currency = ?, is_postable = ?, description = ?,
+            updated_at = ?, version = version + 1
+        WHERE id = ? AND deleted_at = ''
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(normalizedCode),
+        Variable<String>(normalizedName),
+        Variable<String>(normalizedType),
+        Variable<String>(subtype.trim()),
+        Variable<String>(normalizedParentId),
+        Variable<String>(normalizedBalance),
+        Variable<String>(
+            currency.trim().isEmpty ? 'USD' : currency.trim().toUpperCase()),
+        Variable<int>(isPostable ? 1 : 0),
+        Variable<String>(description.trim()),
+        Variable<String>(now),
+        Variable<String>(current.id),
+      ],
+    );
+    await _writeAuditLogInTransaction(db,
+      action: 'update_account',
+      entityType: 'account',
+      entityId: current.id,
+      details: 'تم تعديل الحساب $normalizedCode - $normalizedName',
+        createdAt: now,
+      );
+  });
   _clearAccountSnapshotCache();
   _notifyMutation();
-  await _writeAuditLog(
-    action: 'update_account',
-    entityType: 'account',
-    entityId: current.id,
-    details: 'تم تعديل الحساب $normalizedCode - $normalizedName',
-  );
 }
 
 Future<void> setAccountActive({
@@ -190,24 +198,28 @@ Future<void> setAccountActive({
   }
   if (!active) await _assertAccountCanBeDisabled(account.id);
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customUpdate(
-    "UPDATE accounts SET is_active = ?, updated_at = ?, version = version + 1 WHERE id = ? AND deleted_at = ''",
-    variables: <Variable<Object>>[
-      Variable<int>(active ? 1 : 0),
-      Variable<String>(now),
-      Variable<String>(account.id),
-    ],
-  );
+  final db = _db;
+  await db.transaction(() async {
+    await db.customUpdate(
+      "UPDATE accounts SET is_active = ?, updated_at = ?, version = version + 1 WHERE id = ? AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<int>(active ? 1 : 0),
+        Variable<String>(now),
+        Variable<String>(account.id),
+      ],
+    );
+    await _writeAuditLogInTransaction(db,
+      action: active ? 'activate_account' : 'deactivate_account',
+      entityType: 'account',
+      entityId: account.id,
+      details: active
+          ? 'تم تفعيل الحساب ${account.code}'
+          : 'تم تعطيل الحساب ${account.code}',
+        createdAt: now,
+      );
+  });
   _clearAccountSnapshotCache();
   _notifyMutation();
-  await _writeAuditLog(
-    action: active ? 'activate_account' : 'deactivate_account',
-    entityType: 'account',
-    entityId: account.id,
-    details: active
-        ? 'تم تفعيل الحساب ${account.code}'
-        : 'تم تعطيل الحساب ${account.code}',
-  );
 }
 
 Future<void> deleteAccount(String accountId) async {
@@ -216,22 +228,26 @@ Future<void> deleteAccount(String accountId) async {
   if (account.isSystem) throw StateError('لا يمكن حذف حساب نظام أساسي.');
   await _assertAccountCanBeDeleted(account.id);
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customUpdate(
-    "UPDATE accounts SET deleted_at = ?, is_active = 0, updated_at = ?, version = version + 1 WHERE id = ? AND deleted_at = ''",
-    variables: <Variable<Object>>[
-      Variable<String>(now),
-      Variable<String>(now),
-      Variable<String>(account.id),
-    ],
-  );
+  final db = _db;
+  await db.transaction(() async {
+    await db.customUpdate(
+      "UPDATE accounts SET deleted_at = ?, is_active = 0, updated_at = ?, version = version + 1 WHERE id = ? AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(now),
+        Variable<String>(now),
+        Variable<String>(account.id),
+      ],
+    );
+    await _writeAuditLogInTransaction(db,
+      action: 'delete_account',
+      entityType: 'account',
+      entityId: account.id,
+      details: 'تم حذف الحساب غير المستخدم ${account.code} - ${account.name}',
+        createdAt: now,
+      );
+  });
   _clearAccountSnapshotCache();
   _notifyMutation();
-  await _writeAuditLog(
-    action: 'delete_account',
-    entityType: 'account',
-    entityId: account.id,
-    details: 'تم حذف الحساب غير المستخدم ${account.code} - ${account.name}',
-  );
 }
 
 void _clearAccountSnapshotCache() {

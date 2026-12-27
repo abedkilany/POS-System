@@ -25,6 +25,11 @@ class AccountingAgingService {
           rows: const <AgingReportRow>[],
           openDocuments: const <AgingOpenDocument>[]);
     }
+    final cutoff = asOfDate ?? DateTime.now();
+    // Aging is a calendar-day report. Match the same date-only cutoff used
+    // by _buildFromLedgerRows; a later reversal must not hide earlier debt.
+    final cutoffDay = DateTime.utc(cutoff.year, cutoff.month, cutoff.day)
+        .toIso8601String();
     final rows = await db.customSelect(
       '''
       SELECT je.reference_id, je.reference_no, je.entry_date, jl.party_id, jl.party_name,
@@ -38,13 +43,15 @@ class AccountingAgingService {
           SELECT 1 FROM journal_entries rev
           WHERE rev.reversed_entry_id = je.id
             AND rev.deleted_at = '' AND rev.status = 'posted'
+            AND date(rev.entry_date) <= date(?)
         )
       GROUP BY je.reference_id, je.reference_no, je.entry_date, jl.party_id, jl.party_name
       HAVING ABS(amount) > 0.0001
       ORDER BY datetime(je.entry_date), je.reference_no
       ''',
+      variables: <Variable<Object>>[Variable<String>(cutoffDay)],
     ).get();
-    return _buildFromLedgerRows(rows, asOfDate ?? DateTime.now(),
+    return _buildFromLedgerRows(rows, cutoff,
         receivableMode: true);
   }
 
@@ -57,6 +64,11 @@ class AccountingAgingService {
           rows: const <AgingReportRow>[],
           openDocuments: const <AgingOpenDocument>[]);
     }
+    final cutoff = asOfDate ?? DateTime.now();
+    // Aging is a calendar-day report. Match the same date-only cutoff used
+    // by _buildFromLedgerRows; a later reversal must not hide earlier debt.
+    final cutoffDay = DateTime.utc(cutoff.year, cutoff.month, cutoff.day)
+        .toIso8601String();
     final rows = await db.customSelect(
       '''
       SELECT je.reference_id, je.reference_no, je.entry_date, jl.party_id, jl.party_name,
@@ -70,13 +82,15 @@ class AccountingAgingService {
           SELECT 1 FROM journal_entries rev
           WHERE rev.reversed_entry_id = je.id
             AND rev.deleted_at = '' AND rev.status = 'posted'
+            AND date(rev.entry_date) <= date(?)
         )
       GROUP BY je.reference_id, je.reference_no, je.entry_date, jl.party_id, jl.party_name
       HAVING ABS(amount) > 0.0001
       ORDER BY datetime(je.entry_date), je.reference_no
       ''',
+      variables: <Variable<Object>>[Variable<String>(cutoffDay)],
     ).get();
-    return _buildFromLedgerRows(rows, asOfDate ?? DateTime.now(),
+    return _buildFromLedgerRows(rows, cutoff,
         receivableMode: false);
   }
 

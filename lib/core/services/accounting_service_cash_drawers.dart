@@ -403,33 +403,41 @@ Future<void> createAccountingPeriod({
   String storeId = '',
   String branchId = '',
 }) async {
+  if (endDate.isBefore(startDate)) {
+    throw ArgumentError('تاريخ نهاية الفترة يسبق تاريخ بدايتها.');
+  }
   if (!isAvailable) return;
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customInsert(
-    '''
-      INSERT INTO accounting_periods
-        (id, name, start_date, end_date, status, created_at, updated_at, store_id, branch_id)
-      VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?)
-      ''',
-    variables: <Variable<Object>>[
-      Variable<String>(_newId('period')),
-      Variable<String>(name.trim().isEmpty ? 'فترة محاسبية' : name.trim()),
-      Variable<String>(startDate.toUtc().toIso8601String()),
-      Variable<String>(endDate.toUtc().toIso8601String()),
-      Variable<String>(now),
-      Variable<String>(now),
-      Variable<String>(storeId),
-      Variable<String>(branchId),
-    ],
-  );
+  final db = _db;
+  await db.transaction(() async {
+    await db.customInsert(
+      '''
+        INSERT INTO accounting_periods
+          (id, name, start_date, end_date, status, created_at, updated_at, store_id, branch_id)
+        VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?)
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(_newId('period')),
+        Variable<String>(name.trim().isEmpty ? 'فترة محاسبية' : name.trim()),
+        Variable<String>(startDate.toUtc().toIso8601String()),
+        Variable<String>(endDate.toUtc().toIso8601String()),
+        Variable<String>(now),
+        Variable<String>(now),
+        Variable<String>(storeId),
+        Variable<String>(branchId),
+      ],
+    );
+    await _writeAuditLogInTransaction(db,
+        action: 'create_period',
+        entityType: 'accounting_period',
+        details: name,
+        createdBy: createdBy,
+        storeId: storeId,
+        branchId: branchId,
+        createdAt: now,
+      );
+  });
   _notifyMutation();
-  await _writeAuditLog(
-      action: 'create_period',
-      entityType: 'accounting_period',
-      details: name,
-      createdBy: createdBy,
-      storeId: storeId,
-      branchId: branchId);
 }
 
 Future<void> closeAccountingPeriod(

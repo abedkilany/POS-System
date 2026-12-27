@@ -461,37 +461,42 @@ Future<void> createCheque({
   if (!isAvailable) return;
   if (_cleanAmount(amount) <= 0) throw ArgumentError('قيمة الشيك مطلوبة.');
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customInsert(
-    '''
-      INSERT INTO cheques
-        (id, cheque_no, direction, party_type, party_id, party_name, bank_name, due_date,
-         amount, status, notes, created_at, updated_at, store_id, branch_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)
-      ''',
-    variables: <Variable<Object>>[
-      Variable<String>(_newId('chq')),
-      Variable<String>(chequeNo.trim()),
-      Variable<String>(direction == 'issued' ? 'issued' : 'received'),
-      Variable<String>(partyType),
-      Variable<String>(partyId),
-      Variable<String>(partyName),
-      Variable<String>(bankName),
-      Variable<String>(dueDate.toUtc().toIso8601String()),
-      Variable<double>(_roundMoney(amount)),
-      Variable<String>(notes),
-      Variable<String>(now),
-      Variable<String>(now),
-      Variable<String>(storeId),
-      Variable<String>(branchId),
-    ],
-  );
+  final db = _db;
+  await db.transaction(() async {
+    await db.customInsert(
+      '''
+        INSERT INTO cheques
+          (id, cheque_no, direction, party_type, party_id, party_name, bank_name, due_date,
+           amount, status, notes, created_at, updated_at, store_id, branch_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(_newId('chq')),
+        Variable<String>(chequeNo.trim()),
+        Variable<String>(direction == 'issued' ? 'issued' : 'received'),
+        Variable<String>(partyType),
+        Variable<String>(partyId),
+        Variable<String>(partyName),
+        Variable<String>(bankName),
+        Variable<String>(dueDate.toUtc().toIso8601String()),
+        Variable<double>(_roundMoney(amount)),
+        Variable<String>(notes),
+        Variable<String>(now),
+        Variable<String>(now),
+        Variable<String>(storeId),
+        Variable<String>(branchId),
+      ],
+    );
+    await _writeAuditLogInTransaction(db,
+        action: 'create_cheque',
+        entityType: 'cheque',
+        details: chequeNo,
+        storeId: storeId,
+        branchId: branchId,
+        createdAt: now,
+      );
+  });
   _notifyMutation();
-  await _writeAuditLog(
-      action: 'create_cheque',
-      entityType: 'cheque',
-      details: chequeNo,
-      storeId: storeId,
-      branchId: branchId);
 }
 
 Future<void> settleCheque(

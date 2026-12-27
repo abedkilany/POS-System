@@ -162,6 +162,8 @@ void main() {
     );
     final historical = await aging(asOfDate: cutoff);
     final later = await aging(asOfDate: laterCutoff);
+    final onReversalDay = await aging(asOfDate: reversalDate);
+    expect(_agingSnapshot(onReversalDay), _agingSnapshot(later));
     final survivingDocument = (
       survivingId,
       'INV-$survivingId',

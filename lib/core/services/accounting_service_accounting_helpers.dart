@@ -10,24 +10,29 @@ Future<void> createSimpleMasterData({
     throw ArgumentError('جدول بيانات محاسبية أساسية غير مدعوم: $table');
   }
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customInsert(
-    '''
-      INSERT INTO $table (id, code, name, is_active, notes, created_at, updated_at)
-      VALUES (?, ?, ?, 1, '', ?, ?)
-      ''',
-    variables: <Variable<Object>>[
-      Variable<String>(_newId(table == 'cost_centers' ? 'cc' : 'br')),
-      Variable<String>(code.trim().toUpperCase()),
-      Variable<String>(name.trim()),
-      Variable<String>(now),
-      Variable<String>(now),
-    ],
-  );
+  final db = _db;
+  await db.transaction(() async {
+    await db.customInsert(
+      '''
+        INSERT INTO $table (id, code, name, is_active, notes, created_at, updated_at)
+        VALUES (?, ?, ?, 1, '', ?, ?)
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(_newId(table == 'cost_centers' ? 'cc' : 'br')),
+        Variable<String>(code.trim().toUpperCase()),
+        Variable<String>(name.trim()),
+        Variable<String>(now),
+        Variable<String>(now),
+      ],
+    );
+    await _writeAuditLogInTransaction(db,
+        action: 'create_master_data',
+        entityType: table,
+        details: '$code - $name',
+        createdAt: now,
+      );
+  });
   _notifyMutation();
-  await _writeAuditLog(
-      action: 'create_master_data',
-      entityType: table,
-      details: '$code - $name');
 }
 
 _FrozenAccountingTax? _snapshotTaxBreakdown(
