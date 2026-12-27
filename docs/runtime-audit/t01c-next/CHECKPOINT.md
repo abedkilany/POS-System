@@ -1,3 +1,13 @@
+# CURRENT RESUME — R11 / batch 15 (2026-12-27)
+
+**Current ledger: 3428 mandatory / 3066 ACCEPTED_NOT_RUN (89.4399%) / 362 open (213 PARTIAL, 120 MISSING, 29 BLOCKED).** T01c OPEN; every execution NOT_RUN.
+
+- [Batch 15 decisions](CENTRAL_ACCEPTANCE_BATCH_15_2026-12-27.json), [batch 14 decisions](CENTRAL_ACCEPTANCE_BATCH_14_2026-12-27.json), [current review](R11_CENTRAL_REVIEW.md).
+- [Current open routing](R11_REMEDIATION_ROUTING_2026-12-27.csv).
+- 7 scoped acceptances since R10; remaining independent review still open. No test execution, CI, PR or main merge.
+
+## Historical checkpoints (not current counters)
+
 # CURRENT RESUME — R11 (2026-12-27)
 
 **Current ledger: 3428 mandatory / 3063 ACCEPTED_NOT_RUN (89.3524%) / 365 open (216 PARTIAL, 120 MISSING, 29 BLOCKED).** T01c OPEN; every execution NOT_RUN.

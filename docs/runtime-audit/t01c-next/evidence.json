@@ -60334,6 +60334,51 @@
       "line": 12,
       "execution": "NOT_RUN",
       "witness_source_sha256": "7f9c86f5b76d2fc390347402407df4bccc3c45cf36eae2a15b930ca8c3757e2a"
+    },
+    {
+      "manager": "M02",
+      "head": "5841c0df90f746936b0a5437a9fcc8a0abb4f930",
+      "witness_ref": "5841c0df90f746936b0a5437a9fcc8a0abb4f930",
+      "requirement_id": "INV-003.retry_idempotency",
+      "test_path": "test/runtime_audit_r11_replay_transfer_test.dart",
+      "selector": "R11 INV-003 same costing method replay preserves durable history and settings",
+      "reason": "The indexed typed costing setter is local and has a same-method early return when history is initialized. The authored SQLite fixture establishes Batch then replays that method and compares typed history values/cardinality, settings and compatibility mirror, sync-event identities and runtime history. Unsupported methods and concurrent calls outside this scoped sequential replay. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R11 batch 15, authored narrow SQLite witness after source review; NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "a775a1166a1b2a8f26d23505e8d1db90a648c05c1e9b89f907a6fc08491bb32a"
+    },
+    {
+      "manager": "M01",
+      "head": "5841c0df90f746936b0a5437a9fcc8a0abb4f930",
+      "witness_ref": "5841c0df90f746936b0a5437a9fcc8a0abb4f930",
+      "requirement_id": "PUR-005.retry_idempotency",
+      "test_path": "test/runtime_audit_r11_replay_transfer_test.dart",
+      "selector": "R11 PUR-005 sequential same purchase receipt replay leaves one posting",
+      "reason": "Source receipt checks isReceived/isCancelled before posting. Credit-purchase fixture receives the stable draft ID then repeats it, independently compares purchase row, one posted journal, one receipt stock movement, supplier ledger, durable receipt-event rows, local outbox projection and stock 2. Sequential successful receipt replay only; concurrent stale pre-read and payment fault boundaries remain open. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R11 batch 15, authored narrow SQLite witness after source review; NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 66,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "a775a1166a1b2a8f26d23505e8d1db90a648c05c1e9b89f907a6fc08491bb32a"
+    },
+    {
+      "manager": "M02",
+      "head": "5841c0df90f746936b0a5437a9fcc8a0abb4f930",
+      "witness_ref": "5841c0df90f746936b0a5437a9fcc8a0abb4f930",
+      "requirement_id": "INV-019.reversal",
+      "test_path": "test/runtime_audit_r11_replay_transfer_test.dart",
+      "selector": "R11 INV-019 single-line transfer edit reverses each original movement exactly once",
+      "reason": "The indexed individual stock transfer delegates to one-line transfer order edit; source reverses each original stock movement with exact negative quantity and reversal_of_movement_id before replacing effects. Witness edits 3 to 5, verifies every original retained and exactly one linked compensating movement per original with equal/opposite quantity and warehouse, expected version and durable warehouse quantities 9/3 then 7/5. No independent one-line UI claimed. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R11 batch 15, authored narrow SQLite witness after source review; NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 115,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "a775a1166a1b2a8f26d23505e8d1db90a648c05c1e9b89f907a6fc08491bb32a"
     }
   ],
   "architect_decisions": {
@@ -116473,6 +116518,15 @@
           "SAL-019.cross_module",
           "SAL-019.restart",
           "AUX-002.failure_atomicity"
+        ]
+      },
+      {
+        "baseline": "5841c0df90f746936b0a5437a9fcc8a0abb4f930",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_15_2026-12-27.json",
+        "ids": [
+          "INV-003.retry_idempotency",
+          "PUR-005.retry_idempotency",
+          "INV-019.reversal"
         ]
       }
     ],
