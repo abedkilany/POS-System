@@ -942,5 +942,73 @@ void main() {
         expect(await store.security.login('owner', 'OwnerChanged987'), isTrue);
       }, () => client);
     });
+
+    test('AUD-T01C-M02-SEC-014-PH-01 client suspension writes both durable mirrors', () async {
+      final clientIdentity = store.runtime.identity.copyWith(
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        hostDeviceId: 'r10-suspension-host',
+      );
+      await store.runtime.updateIdentityDuringSetup(clientIdentity);
+      await store.runtime.markSuspendedByHost(reason: 'R10 maintenance');
+      await LocalDatabaseService.flushPendingWrites();
+
+      expect(store.runtime.isSuspendedByHost, isTrue);
+      expect(store.runtime.suspendedByHostReason, 'R10 maintenance');
+      final db = SqliteMigrationManager.database!;
+      for (final key in <String>[
+        'app_identity_v1',
+        'client_suspended_by_host_v1',
+        'client_suspended_by_host_reason_v1',
+        'client_suspended_by_host_updated_at_v1',
+      ]) {
+        final settingsRows = await db.customSelect(
+          'SELECT value FROM settings WHERE key = ?',
+          variables: <Variable<Object>>[Variable<String>(key)],
+        ).get();
+        final localRows = await db.customSelect(
+          'SELECT value FROM local_key_values WHERE key = ?',
+          variables: <Variable<Object>>[Variable<String>(key)],
+        ).get();
+        expect(settingsRows, hasLength(1), reason: 'settings:$key');
+        expect(localRows, hasLength(1), reason: 'local_key_values:$key');
+        expect(settingsRows.single.read<String>('value'),
+            localRows.single.read<String>('value'), reason: key);
+      }
+    });
+
+    test('AUD-T01C-M02-SEC-014-R-01 suspended client state survives SQLite reopen', () async {
+      final clientIdentity = store.runtime.identity.copyWith(
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        hostDeviceId: 'r10-suspension-host',
+      );
+      await store.runtime.updateIdentityDuringSetup(clientIdentity);
+      await store.runtime.markSuspendedByHost(reason: 'R10 restart check');
+      await LocalDatabaseService.flushPendingWrites();
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        expect(restarted.runtime.identity.isClient, isTrue);
+        expect(restarted.runtime.isSuspendedByHost, isTrue);
+        expect(restarted.runtime.suspendedByHostReason, 'R10 restart check');
+        final row = await SqliteMigrationManager.database!.customSelect(
+          'SELECT value FROM local_key_values WHERE key = ?',
+          variables: const <Variable<Object>>[
+            Variable<String>('client_suspended_by_host_v1'),
+          ],
+        ).getSingle();
+        expect(row.read<String>('value'), 'true');
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
+    });
+
   });
 }
