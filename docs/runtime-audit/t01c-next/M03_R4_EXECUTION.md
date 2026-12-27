@@ -487,3 +487,80 @@ Batch 3 IDs 41–50 are recorded; next R10 assignment is `AUX-003.cross_module` 
 ## Resume point after batch 4
 
 Next R10 assignment is `AUX-041.cross_module` (sequence 61). Continue in assignment order.
+
+## Batch 5 — IDs 61–70
+
+
+### 61. `AUX-034.reversal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_update_download_ui_handoff_test.dart`; selector/route: M03 Settings download hands the validated installer path to update UI; fake launcher stops before OS launch
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `c5385b9c1c90b2648a3b6d343dcd9b2cdf94e2ffdcf19ed0a7cc24b2ad138680`.
+- **Review note:** The recorded Windows launch boundary invokes `launchInstaller`, then the shell exits after 500 ms. Proving rollback/compensation requires launching and observing an installed app version; R10 forbids app execution and the original task forbids installer/service effects. This is a precise environment boundary, not an acceptance claim.
+
+### 62. `AUX-035.invalid_boundary` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/services/windows_release_catalog_web.dart`; selector/route: WindowsReleaseItem.fromJson blank name/URL boundary
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `91d2a85e3f516b6593b86f66c50a53e242381b34dc198bb3c90fcb9cc5c50009`.
+- **Review note:** The release catalogue parser rejects blank names and defaults blank URLs to a local release path (`windows_release_catalog_web.dart:27-45`), but the selecting UI triggers a browser anchor download (`login_gate_page_methods_02.dart:320-333`). No browser/app execution is allowed here, so the invalid selection’s user-facing side effects remain unobserved.
+
+### 63. `AUX-035.normal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/services/windows_release_catalog_web.dart`; selector/route: fetchReleases → selected WindowsReleaseItem → browser download anchor
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `91d2a85e3f516b6593b86f66c50a53e242381b34dc198bb3c90fcb9cc5c50009`.
+- **Review note:** Source path is catalogue fetch → sorted release list → selected item → `AnchorElement.click` (`windows_release_catalog_web.dart:56-120`, `login_gate_page_methods_02.dart:293-333`). The browser download cannot be exercised under R10’s no-app execution rule. Existing source test `runtime_audit_update_tools_test.dart` is structural only.
+
+### 64. `AUX-035.permissions` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/security/login_gate_page_methods_02.dart`; selector/route: _showWindowsInstallerReleases selected item download action
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `b009977d0ec65479c4e45dcb66b953648378db567f2db0e5f03883c9c2e76b01`.
+- **Review note:** No role/permission check appears in the selected release action; an approved permission contract for shell/browser downloads is absent. Do not invent an actor denial or click an external/browser download; keep MISSING for central policy review.
+
+### 65. `AUX-035.physical_reads_writes` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/services/windows_release_catalog_web.dart`; selector/route: WindowsReleaseCatalogService.download browser-managed file output
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `91d2a85e3f516b6593b86f66c50a53e242381b34dc198bb3c90fcb9cc5c50009`.
+- **Review note:** The owning web path hands a URL to a browser download anchor, so output lands in browser-managed storage rather than the app filesystem. Physical output cannot be independently read without browser interaction, prohibited by R10; keep open.
+
+### 66. `AUX-035.restart` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/services/windows_release_catalog_web.dart`; selector/route: selected Windows release browser download persistence boundary
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `91d2a85e3f516b6593b86f66c50a53e242381b34dc198bb3c90fcb9cc5c50009`.
+- **Review note:** The selected release uses browser-managed download state and writes no app-owned durable update record in this path. Browser process/file state cannot be tested here; applicability and required persistence policy need central owner review.
+
+### 67. `AUX-056.concurrency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_update_tools_test.dart`; selector/route: startup update check guard and release build gate
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `c1d85acb986236c38b2057a9c26da904be99266439ac7eaa22bb8bd482657d99`.
+- **Review note:** `MainShell._checkForUpdates` has `_checkingForUpdate` overlap guard and no explicit release-mode test seam (`app_split_02.dart:127-169`). In test mode `kReleaseMode` is false and the method returns before the request. Exercising release startup would require app/release execution, prohibited by R10.
+
+### 68. `AUX-056.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_02.dart`; selector/route: MainShell.initState → _checkForUpdates → AppUpdateService
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `38ec679771fe2648983ddcb7e75081891f64ff98d943b1f9b88af6bc2c205747`.
+- **Review note:** Source traces shell init → status listener → `_checkForUpdates` → `AppUpdateService.checkForUpdate` → restored installer path (`app_split_02.dart:90-169`). The existing worker witness covers manual Settings service handoff, not the release-only shell route; release-mode execution is blocked by `kReleaseMode` and R10.
+
+### 69. `AUX-056.invalid_boundary` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_02.dart`; selector/route: MainShell._checkForUpdates release-only gate
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `38ec679771fe2648983ddcb7e75081891f64ff98d943b1f9b88af6bc2c205747`.
+- **Review note:** Malformed/threshold release data is handled by AppUpdateService, but the shell caller short-circuits under debug/test `kReleaseMode == false`. No release app or Actions run is allowed, so the indexed startup error/invalid boundary cannot be behaviorally asserted; keep MISSING.
+
+### 70. `AUX-056.normal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_02.dart`; selector/route: MainShell startup update check and restored installer path
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `38ec679771fe2648983ddcb7e75081891f64ff98d943b1f9b88af6bc2c205747`.
+- **Review note:** The source route registers update-state listener then starts a release-only check and restores a matching installer path. The call short-circuits in the permitted test environment because `kReleaseMode` is false; no runtime success is claimed.
+
+## Resume point after batch 5
+
+Next R10 assignment is `AUX-059.failure_atomicity` (sequence 71).
