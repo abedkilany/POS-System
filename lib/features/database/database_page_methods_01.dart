@@ -143,9 +143,46 @@ extension _DatabasePageStatePart1 on _DatabasePageState {
   Future<void> _auditDatabaseMutation(
     String action, {
     String details = '',
+    VentioDriftDatabase? transaction,
   }) async {
     final user = widget.store.security.activeUser;
     final identity = widget.store.runtime.identity;
+    final audit = <String, Object?>{
+      'entityType': 'database',
+      'entityId': _selectedKey,
+      'action': action,
+      'summary': 'Database maintenance mutation',
+      'details': details,
+      'userId': user?.id ?? '',
+      'userName': user?.username ?? '',
+      'storeId': identity.storeId,
+      'branchId': identity.branchId,
+      'sessionId': widget.store.sync.deviceId,
+      'traceId': widget.store.sync.deviceId,
+      'deviceId': widget.store.sync.deviceId,
+      'sourceModule': 'database',
+      'isImportant': true,
+    };
+    if (transaction != null) {
+      await AuditLogger.recordInTransaction(
+        transaction,
+        entityType: audit['entityType']! as String,
+        entityId: audit['entityId']! as String,
+        action: audit['action']! as String,
+        summary: audit['summary']! as String,
+        details: audit['details']! as String,
+        userId: audit['userId']! as String,
+        userName: audit['userName']! as String,
+        storeId: audit['storeId']! as String,
+        branchId: audit['branchId']! as String,
+        sessionId: audit['sessionId']! as String,
+        traceId: audit['traceId']! as String,
+        deviceId: audit['deviceId']! as String,
+        sourceModule: audit['sourceModule']! as String,
+        isImportant: audit['isImportant']! as bool,
+      );
+      return;
+    }
     await AuditLogger.record(
       entityType: 'database',
       entityId: _selectedKey,
