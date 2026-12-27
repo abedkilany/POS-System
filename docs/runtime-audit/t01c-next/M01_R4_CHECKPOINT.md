@@ -23,4 +23,23 @@ All entries below remain `NOT_RUN`. This sub-batch does not promote ledger statu
 
 ## Batch position
 
-Sub-batch 1 is committed. The next assigned ID is `EXP-001.failure_atomicity` (assignment row 9). After rows 9–17, proceed to rows 18–20 and record the specific source/policy referrals without pausing the queue. No tests, analyzer, build, application, or Actions were run.
+Sub-batch 1 (assignment rows 1–8) is committed. Sub-batch 2 (rows 9–17) has been pushed in commits `11f61be` and `b98c316`.
+
+## Sub-batch 2: assignment rows 9–17
+
+| Seq | Requirement | Reviewed candidate / result | Revision and SHA-256 | Next |
+| ---: | --- | --- | --- | --- |
+| 9 | `EXP-001.failure_atomicity` | `test/runtime_audit_m01_r4_expense_batch1_test.dart`, `[AUD-T01C-W05-023] failed draft persistence leaves no SQLite or in-memory row` (line 113). Triggered SQLite insert rejection is checked against durable row, AppStore row, and appended sync change. Source mutates in-memory expense and outbox before `_saveDirty`; central repair referral required. | `11f61be`; `e870d974eafbe36b1f6d963dc620e4f93a9990212f34617891a45abd4c80c35b` | 10 |
+| 10 | `EXP-009.reversal` | `test/runtime_audit_m01_r4_expense_batch1_test.dart`, `[AUD-T01C-W05-033] reversing a refund restores cash and preserves linked ledger and journal history` (line 149). Checks $20 cash compensation, original/inverse ledger linkage, original/reversing journal linkage and balanced $40 total debit/credit. | `11f61be`; `44f346ee8f59031380e5d30bb07f9179eb0aa1d9af388d4c002642ba6af7a137` | 11 |
+| 11 | `PUR-014.retry_idempotency` | `test/runtime_audit_w02_purchase_gap_cases_test.dart`, `purchase print retries dispatch the invoice PDF and preserve purchase rows` (line 1194). The print platform observer receives two PDFs for two same-intent calls; both are valid PDF payloads and purchase/item rows remain unchanged. External printer delivery is outside OD-010's app boundary. | `b98c316`; `c405c367dacf9029ef7a6f21bfb2136b049970eab1a8d9045bba3b0e1b6af937` | 12 |
+| 12 | `SAL-004.restart` | `test/runtime_audit_m01_r4_sales_batch1_test.dart`, `AUD-T01C-W01-0044 cleared draft remains empty after SQLite restart` (line 128). Selectively imported from the pinned W01 witness; clears draft, reopens SQLite and checks cart/sale/stock postimage. | Witness revision `9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9`; blob `b6790707df7d59ee6c6c6e9f40afad54a814de19`; R4 commit `11f61be`; local test SHA-256 `e870d974eafbe36b1f6d963dc620e4f93a9990212f34617891a45abd4c80c35b` | 13 |
+| 13 | `SAL-014.permissions` | Same file, `AUD-T01C-W01-0059 view-only role cannot edit quick-grid layout` (line 159). Restricted actor sees no Save control and the persisted quick-grid setting remains unchanged. | Same pinned W01 witness and local R4 file as row 12. | 14 |
+| 14 | `SAL-015.physical_reads_writes` | Same file, `AUD-T01C-W01-0010 quick tile adds, changes quantity, and removes cart line` (line 190). Reads cart/quantity outputs and independently queries stock to show the transient cart action changes no persisted inventory. | Same pinned W01 witness and local R4 file as row 12. | 15 |
+| 15 | `SAL-019.cross_module` | Same file, `AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data` (line 247). A mocked OS share receives the generated PDF and an independent full business snapshot stays unchanged. | Same pinned W01 witness and local R4 file as row 12. | 16 |
+| 16 | `SAL-019.restart` | Same file, `AUD-T01C-W01-0038 invoice PDF sharing works from a reopened sale` (line 287). Loads the sale from reopened SQLite and checks OS share payload/name. | Same pinned W01 witness and local R4 file as row 12. | 17 |
+| 17 | `SAL-019.retry_idempotency` | Reuses W01-0033's repeated share calls and exact two OS dispatch observations. This covers app dispatch and unchanged sale rows, not printer/OS completion or deduplication policy. Keep PARTIAL under OD-010. | Same pinned W01 witness and local R4 file as row 12. | 18 |
+
+`test/runtime_audit_m01_r4_sales_batch1_test.dart` SHA-256: `e870d974eafbe36b1f6d963dc620e4f93a9990212f34617891a45abd4c80c35b`.
+`test/runtime_audit_m01_r4_expense_batch1_test.dart` SHA-256: `44f346ee8f59031380e5d30bb07f9179eb0aa1d9af388d4c002642ba6af7a137`.
+
+Next assigned ID: `ACC-012.reversal` (assignment row 18). The following two rows, `ACC-012.sync` and `ACC-013.reversal`, will be traced and referred if the source/API gap is confirmed. No tests, analyzer, build, application, or Actions were run.
