@@ -4,6 +4,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/google_drive_backup_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -163,6 +164,27 @@ void main() {
         volume: 0.85,
       );
       await BarcodeFeedbackService.saveSettings(before);
+
+      Future<Map<String, String>> readSettings(String table) async {
+        final rows = await db.customSelect(
+          'SELECT key, value FROM $table WHERE key IN (?, ?, ?)',
+          variables: <Variable<Object>>[
+            const Variable<String>(soundKey),
+            const Variable<String>(vibrationKey),
+            const Variable<String>(volumeKey),
+          ],
+        ).get();
+        return <String, String>{
+          for (final row in rows)
+            row.data['key'] as String: row.data['value'] as String,
+        };
+      }
+
+      const preimage = <String, String>{
+        soundKey: 'true', vibrationKey: 'true', volumeKey: '0.85',
+      };
+      expect(await readSettings('settings'), preimage);
+      expect(await readSettings('local_key_values'), preimage);
       await db.customStatement('''
         CREATE TRIGGER $trigger BEFORE INSERT ON settings
         WHEN NEW.key = '$volumeKey'
@@ -181,24 +203,27 @@ void main() {
       } finally {
         await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
       }
-      final rows = await db.customSelect(
-        'SELECT key, value FROM settings WHERE key IN (?, ?, ?)',
-        variables: <Variable<Object>>[
-          const Variable<String>(soundKey),
-          const Variable<String>(vibrationKey),
-          const Variable<String>(volumeKey),
-        ],
-      ).get();
-      final values = <String, String>{
-        for (final row in rows)
-          row.data['key'] as String: row.data['value'] as String,
-      };
-      expect(values[soundKey], 'true');
-      expect(values[vibrationKey], 'true');
-      expect(values[volumeKey], '0.85');
+      expect(await readSettings('settings'), preimage);
+      expect(await readSettings('local_key_values'), preimage);
       expect(BarcodeFeedbackService.loadSettings().soundEnabled, isTrue);
       expect(BarcodeFeedbackService.loadSettings().vibrationEnabled, isTrue);
       expect(BarcodeFeedbackService.loadSettings().volume, 0.85);
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      expect(BarcodeFeedbackService.loadSettings().soundEnabled, isTrue);
+      expect(BarcodeFeedbackService.loadSettings().vibrationEnabled, isTrue);
+      expect(BarcodeFeedbackService.loadSettings().volume, 0.85);
+
+      await BarcodeFeedbackService.saveSettings(const BarcodeFeedbackSettings(
+        soundEnabled: false, vibrationEnabled: false, volume: 0.2,
+      ));
+      const postimage = <String, String>{
+        soundKey: 'false', vibrationKey: 'false', volumeKey: '0.20',
+      };
+      expect(await readSettings('settings'), postimage);
+      expect(await readSettings('local_key_values'), postimage);
+      expect(BarcodeFeedbackService.loadSettings().soundEnabled, isFalse);
+      expect(BarcodeFeedbackService.loadSettings().vibrationEnabled, isFalse);
+      expect(BarcodeFeedbackService.loadSettings().volume, 0.2);
     });
 
     test('store profile and outbox roll back together on event failure',
