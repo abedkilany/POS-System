@@ -294,3 +294,13 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Canonical scope: 3025/3428 accepted (88.24%); 403 open (240 PARTIAL, 120 MISSING, 43 BLOCKED). M01 100, M02 126, M03 177. Historical planning remains separately tracked. T01c OPEN; all execution NOT_RUN.
 - Next: three separately scoped architects from the central checkpoint, one per tracking_manager, isolated branches; produce reviewed witness proposals and blocker evidence without overwriting the central ledger. Do not resume previous managers or workers. No tests, analyzer, build, app, Actions or main merge.
 - Decision artifact: CENTRAL_ACCEPTANCE_BATCH_06_2026-12-27.json.
+
+## M03 architect checkpoint — `audit/t01c/next/arch-m03-r2`
+
+Started from the requested base commit `cd777be4f72ff52064c5c1b230ab7a16f04b9c5a`. The M03 row-level remainder is 177: 123 `PARTIAL`, 44 `MISSING`, and 10 `BLOCKED`. The new architect review did not edit the central ledger or application/test code; it did not run tests, Analyzer, Build, the application, or Actions. All evidence remains `NOT_RUN`; T01c remains open.
+
+An independent read-only locator audit checked each open M03 witness against its pinned revision, path, full-file SHA-256, and selector. It found 74 exact matches, 8 absent selectors, 6 absent recorded SHA-256 values, 8 paths absent at the pinned revision, and 81 rows without a witness locator. No status was promoted on locator identity alone. The mismatch and unavailable rows are listed in [`M03_EVIDENCE_REVIEW_2026-12-27.md`](M03_EVIDENCE_REVIEW_2026-12-27.md).
+
+Three new-worker reviews independently covered sync/backup/recovery, settings/configuration, and services/maintenance under [`worker-reviews/`](worker-reviews/). They document contract gaps and concrete memory/SQLite, artifact/metadata, and queue/cursor/ACK split states. The requested selected-restore and merge-entry decisions remain unresolved, and settings paths using the retired default Direct HTTP client remain unproven. The existing `AUX-069` and `AUX-078` acceptances were preserved and not reimplemented.
+
+No open M03 row was accepted in this pass. The remaining work requires (a) correcting or replacing the 8 selector mismatches and 6 missing source fingerprints, plus the 8 unavailable paths, (b) supplying evidence for 81 unanchored rows, and (c) authorized contract or application fixes for the documented implementation and policy blockers. No merge to `main` occurred. This checkpoint records the new M03 review only; the canonical ledger totals remain unchanged from the base checkpoint.
