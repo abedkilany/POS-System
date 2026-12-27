@@ -172,3 +172,45 @@ Batch 1 IDs 16–20 remain. Next key is `AUX-002.retry_idempotency`. Continue wi
 ## Batch 1 complete; resume at batch 2
 
 All 20 assigned batch 1 IDs have a pinned or extended candidate witness and an exact scope note; no status was promoted. Next R10 ID is `AUX-023.retry_idempotency` (batch 2, sequence 21). Continue there without rerunning prior rows.
+
+## Batch 2 — IDs 21–25
+
+
+### 21. `AUX-023.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart`; selector: M03 replayed subscriber password reset sends two requests without replay identity
+- **Source revision:** `5f354fab00ae0865664ef7992747494ecfcec0ba`; current candidate SHA-256: `65d3129cea4879305872877e162451c6fb895cc348b332f9f2db59058a70552c`.
+- **Review note:** Same password-reset request body is sent twice through the actual subscriber handler; the witness records two POST operations with no idempotency token and distinct reset codes. It demonstrates repeat effects; no replay contract exists, so PARTIAL.
+
+### 22. `AUX-025.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_auto_direct_sync_failure_atomicity_test.dart`; selector: automatic Direct sync keeps its local queue preimage when ICE setup fails
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `f328816d13136700fe61f347bc7d624ab88d54ce0a448e8fbfcb0fd70d6f7c32`.
+- **Review note:** The unrun test compares queue and product preimages around HTTP 500 at ICE setup. This failure is before any peer session/push/ACK begins, so it does not establish later sync failure atomicity; exact durable outbox and applied-peer boundaries remain open.
+
+### 23. `AUX-026.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_local_auto_backup_failure_test.dart`; selector: invalid backup root leaves no artifact or success checkpoint
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `671e95450544f4a078f558773a34aa0327e9563cb8e5eb79acffa91e9ee3b440`.
+- **Review note:** The candidate uses a file as the backup root and confirms no Daily artifacts or changed success checkpoint after directory setup fails. It covers pre-creation only; no post-staging archive write fault oracle is available in the service, so PARTIAL.
+
+### 24. `AUX-027.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_google_drive_upload_failure_atomicity_test.dart`; selector: rejected Google Drive upload preserves the previous success checkpoint
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `f55c6fbedd99460cbe571763877d0d284099abc51a0e869868174c6db5970955`.
+- **Review note:** The candidate drives the actual Google Drive worker through mocked folder setup and a 503 upload, then verifies the old last-success timestamp is unchanged and error status is set. It covers failure before remote artifact commit, not a post-upload metadata/storage fault.
+
+### 25. `AUX-027.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_google_drive_auto_retry_test.dart`; selector: automatic Google Drive upload retry leaves one artifact per cadence
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `e13c87a80a582a861cacc283b6fbb9ea29e499f06896c2765df339fe6c555160`.
+- **Review note:** The candidate retries the auto artifact worker after a rejected first upload and checks one successful artifact for each cadence plus no premature checkpoint. It calls createBackupNow directly, bypassing the wall-clock due wrapper; that trigger boundary remains PARTIAL.
+
+## Resume point after batch 2, slice 1
+
+Next key is `AUX-047.retry_idempotency` (sequence 26). Continue through sequence 30, then batch 3 at sequence 31.
