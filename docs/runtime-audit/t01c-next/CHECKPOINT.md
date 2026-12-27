@@ -41,6 +41,11 @@
 - SHA-256: source `c29934c313e7a63ca48bd682fe7fc77a6cfd718e398da77293022ba9ef6ed075`; test `34335dd0824f0b59be419ed557d8bf0dc21e92fe50d71aa8a640071ad330fae3`.
 - `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps AUX-004.physical_reads_writes, AUX-004.failure_atomicity, and AUX-004.restart to this commit. The rows remain open for independent review; the witnesses are `NOT_RUN`. Continue to SYS-005.failure_atomicity.
 
+## Central repair continuation — AUX-011/AUX-024 ACK persistence trace
+
+- Current source already commits SQLite ACK queue/event changes in `LocalDatabaseService.commitSyncMaintenance` before `_commitSyncMaintenance` publishes them to memory (`9309a7a34562667d845634fb8633809b5a01db2c`). The routed R10 witness description claims the reverse order and refers to a W3 test path that is absent from this branch. The related lower-level `AUX-066` rollback witness in `test/runtime_audit_t01c_r8_sync_ack_compaction_test.dart` is also `NOT_RUN` and does not prove the exact automatic controller route.
+- Updated the R1 register with this source mismatch and kept AUX-011/AUX-024 open. No status was promoted and no test was run. Continue with SYS-005, then proceed to the next row without waiting on its protocol decision.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
