@@ -218,7 +218,6 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
 
   Future<void> logout() async {
     final user = _activeUser;
-    _clearSensitiveActionAuthorization();
     final authCache = AccountAuthCache.load();
     await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
       AppStore._activeUserKey: '',
@@ -226,6 +225,7 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     });
     _activeUser = null;
     _rememberLogin = false;
+    _clearSensitiveActionAuthorization();
     if (authCache != null) {
       try {
         await AccountAuthService().logout(
@@ -480,6 +480,26 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
           AppStore._rolesKey,
           jsonEncode(remainingRoles.map((role) => role.toJson()).toList()),
         ),
+        writeAudit: (transaction) => AuditLogger.recordInTransaction(
+          transaction,
+          entityType: 'role',
+          entityId: id,
+          action: 'delete',
+          summary: 'Role deleted',
+          details: jsonEncode(<String, Object?>{
+            'name': removed.name,
+            'permissions': removed.permissions.toList()..sort(),
+          }),
+          userId: _activeUser?.id ?? '',
+          userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId,
+          branchId: appIdentity.branchId,
+          sessionId: _deviceId,
+          traceId: _deviceId,
+          deviceId: _deviceId,
+          sourceModule: 'security',
+          isImportant: true,
+        ),
       );
       _roles
         ..clear()
@@ -495,25 +515,27 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
       await _saveRolesAndUsers();
       await _saveSyncStateOnly();
     }
-    await AuditLogger.record(
-      entityType: 'role',
-      entityId: id,
-      action: 'delete',
-      summary: 'Role deleted',
-      details: jsonEncode(<String, Object?>{
-        'name': removed.name,
-        'permissions': removed.permissions.toList()..sort(),
-      }),
-      userId: _activeUser?.id ?? '',
-      userName: _activeUser?.username ?? '',
-      storeId: appIdentity.storeId,
-      branchId: appIdentity.branchId,
-      sessionId: _deviceId,
-      traceId: _deviceId,
-      deviceId: _deviceId,
-      sourceModule: 'security',
-      isImportant: true,
-    );
+    if (!LocalDatabaseService.isSqliteAuthoritative) {
+      await AuditLogger.record(
+        entityType: 'role',
+        entityId: id,
+        action: 'delete',
+        summary: 'Role deleted',
+        details: jsonEncode(<String, Object?>{
+          'name': removed.name,
+          'permissions': removed.permissions.toList()..sort(),
+        }),
+        userId: _activeUser?.id ?? '',
+        userName: _activeUser?.username ?? '',
+        storeId: appIdentity.storeId,
+        branchId: appIdentity.branchId,
+        sessionId: _deviceId,
+        traceId: _deviceId,
+        deviceId: _deviceId,
+        sourceModule: 'security',
+        isImportant: true,
+      );
+    }
     notifyListeners();
   }
 

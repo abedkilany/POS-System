@@ -86,7 +86,10 @@ Future<void> updateDeviceName(String deviceName) async {
         entityType: 'app_identity',
         entityId: _deviceId,
         operation: 'update',
-        payload: normalized.toJson(),
+        payload: persistedIdentity,
+        committedScalarValues: <String, String>{
+          AppStore._appIdentityKey: jsonEncode(persistedIdentity),
+        },
         writeBusiness: () => BusinessSqliteStore.saveKeyJson(
           db,
           AppStore._appIdentityKey,
@@ -501,6 +504,9 @@ Future<void> requestHostTransfer({String reason = ''}) async {
         entityId: _deviceId,
         operation: 'request',
         payload: payload,
+        committedScalarValues: <String, String>{
+          AppStore._hostTransferRequestKey: jsonEncode(payload),
+        },
         writeBusiness: () => BusinessSqliteStore.saveKeyJson(
           db,
           AppStore._hostTransferRequestKey,

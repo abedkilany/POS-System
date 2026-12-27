@@ -651,6 +651,9 @@ class LocalDatabaseService {
   static Future<void> setScalarStringsAtomically(Map<String, String> values) =>
       _localDatabaseServiceImplementation.setScalarStringsAtomically(values);
 
+  static void rememberCommittedScalarValues(Map<String, String> values) =>
+      _localDatabaseServiceImplementation.rememberCommittedScalarValues(values);
+
   static bool containsKey(String key) =>
       _localDatabaseServiceImplementation.containsKey(key);
 

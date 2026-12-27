@@ -8,6 +8,7 @@ import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/google_drive_backup_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/print_settings.dart';
 import 'package:ventio/models/store_profile.dart';
 
 import 'helpers/settings_page_source.dart';
@@ -232,12 +233,27 @@ void main() {
       const trigger = 'audit_fail_store_profile_outbox';
       await store.sync.ensureLoaded();
       final before = store.runtime.profile;
+      final beforeMirror = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'];
+      final next = before.copyWith(
+        name: 'Committed profile',
+        printSettings: before.printSettings.copyWith(
+          printSalesInvoiceAfterSave:
+              !before.printSettings.printSalesInvoiceAfterSave,
+        ),
+        allowNegativeStock: !before.allowNegativeStock,
+        allowNegativeCashBalance: !before.allowNegativeCashBalance,
+      );
       final beforeRaw = (await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle()).data['value'];
       final beforeEvents = store.sync.changes
           .where((change) => change.entityType == 'store_profile')
           .length;
+      final beforeDurableEvents = (await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'store_profile'",
+      ).getSingle()).data['n'] as int;
       await db.customStatement('''
         CREATE TRIGGER $trigger BEFORE INSERT ON sync_events
         WHEN NEW.entity_type = 'store_profile'
@@ -246,11 +262,7 @@ void main() {
 
       try {
         await expectLater(
-          store.runtime.updateStoreProfile(before.copyWith(
-            name: 'Uncommitted profile',
-            allowNegativeStock: !before.allowNegativeStock,
-            allowNegativeCashBalance: !before.allowNegativeCashBalance,
-          )),
+          store.runtime.updateStoreProfile(next),
           throwsA(anything),
         );
       } finally {
@@ -260,10 +272,20 @@ void main() {
       final afterRaw = (await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle()).data['value'];
+      final afterMirror = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'];
       expect(afterRaw, beforeRaw);
+      expect(afterMirror, beforeMirror);
       expect(store.runtime.profile.name, before.name);
+      expect(
+        store.runtime.profile.printSettings.printSalesInvoiceAfterSave,
+        before.printSettings.printSalesInvoiceAfterSave,
+      );
       expect(store.runtime.profile.allowNegativeStock, before.allowNegativeStock);
       expect(store.runtime.profile.allowNegativeCashBalance,
+          before.allowNegativeCashBalance);
+      expect(AccountingService.allowNegativeCashBalance,
           before.allowNegativeCashBalance);
       expect(AccountingService.allowNegativeCashBalance,
           before.allowNegativeCashBalance);
@@ -273,6 +295,76 @@ void main() {
             .length,
         beforeEvents,
       );
+      expect(
+        (await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'store_profile'",
+        ).getSingle()).data['n'],
+        beforeDurableEvents,
+      );
+
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      await store.runtime.updateStoreProfile(next);
+      final successRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'] as String;
+      final successMirror = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'];
+      expect(successMirror, successRaw);
+      final saved = jsonDecode(successRaw) as Map<String, dynamic>;
+      expect(saved['name'], next.name);
+      expect(
+        (saved['printSettings'] as Map<String, dynamic>)[
+            'printSalesInvoiceAfterSave'],
+        next.printSettings.printSalesInvoiceAfterSave,
+      );
+      expect(saved['allowNegativeStock'], next.allowNegativeStock);
+      expect(saved['allowNegativeCashBalance'], next.allowNegativeCashBalance);
+      expect(store.runtime.profile.name, next.name);
+      expect(store.runtime.profile.printSettings.printSalesInvoiceAfterSave,
+          next.printSettings.printSalesInvoiceAfterSave);
+      expect(store.runtime.profile.allowNegativeStock, next.allowNegativeStock);
+      expect(store.runtime.profile.allowNegativeCashBalance,
+          next.allowNegativeCashBalance);
+      expect(AccountingService.allowNegativeCashBalance,
+          next.allowNegativeCashBalance);
+      expect(
+        store.sync.changes
+            .where((change) => change.entityType == 'store_profile')
+            .length,
+        beforeEvents + 1,
+      );
+      final committedChange = store.sync.changes.lastWhere(
+        (change) => change.entityType == 'store_profile',
+      );
+      final durableEventIds = await db.customSelect(
+        "SELECT id FROM sync_events WHERE entity_type = 'store_profile'",
+      ).get();
+      expect(durableEventIds.any((row) => row.data['id'] == committedChange.id),
+          isTrue);
+      final durableQueue = await db.customSelect(
+        'SELECT change_id FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(committedChange.id)],
+      ).get();
+      if (store.sync.queue.any((item) => item.changeId == committedChange.id)) {
+        expect(durableQueue, isNotEmpty);
+      } else {
+        expect(committedChange.isSynced, isTrue);
+        expect(durableQueue, isEmpty);
+      }
+      expect(
+        durableEventIds.length,
+        (beforeDurableEvents) + 1,
+      );
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(store.runtime.profile.name, next.name);
+      expect(store.runtime.profile.printSettings.printSalesInvoiceAfterSave,
+          next.printSettings.printSalesInvoiceAfterSave);
+      expect(store.runtime.profile.allowNegativeStock, next.allowNegativeStock);
+      expect(store.runtime.profile.allowNegativeCashBalance,
+          next.allowNegativeCashBalance);
+      expect(AccountingService.allowNegativeCashBalance,
+          next.allowNegativeCashBalance);
     });
 
     test('device name and sync event roll back together on event failure',
@@ -280,13 +372,25 @@ void main() {
       final db = SqliteMigrationManager.database!;
       const trigger = 'audit_fail_device_name_outbox';
       await store.sync.ensureLoaded();
+      await store.runtime.updateAppIdentityDuringSetup(
+        store.runtime.identity.copyWith(
+          deviceToken: 'audit-device-secret',
+          recoveryKey: 'AUDIT-RECOVERY-KEY',
+        ),
+      );
       final before = store.runtime.identity;
       final beforeRaw = (await db.customSelect(
         "SELECT value FROM settings WHERE key = 'app_identity_v1'",
       ).getSingle()).data['value'];
+      final beforeMirror = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle()).data['value'];
       final beforeEvents = store.sync.changes
           .where((change) => change.entityType == 'app_identity')
           .length;
+      final beforeDurableEvents = (await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'app_identity'",
+      ).getSingle()).data['n'];
       await db.customStatement('''
         CREATE TRIGGER $trigger BEFORE INSERT ON sync_events
         WHEN NEW.entity_type = 'app_identity'
@@ -305,7 +409,11 @@ void main() {
       final afterRaw = (await db.customSelect(
         "SELECT value FROM settings WHERE key = 'app_identity_v1'",
       ).getSingle()).data['value'];
+      final afterMirror = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle()).data['value'];
       expect(afterRaw, beforeRaw);
+      expect(afterMirror, beforeMirror);
       expect(store.runtime.identity.deviceName, before.deviceName);
       expect(
         store.sync.changes
@@ -313,6 +421,58 @@ void main() {
             .length,
         beforeEvents,
       );
+      expect(
+        (await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'app_identity'",
+        ).getSingle()).data['n'],
+        beforeDurableEvents,
+      );
+
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      await store.runtime.updateDeviceName('Committed device name');
+      final successRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle()).data['value'] as String;
+      final successMirror = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle()).data['value'];
+      expect(successMirror, successRaw);
+      final saved = jsonDecode(successRaw) as Map<String, dynamic>;
+      expect(saved['deviceName'], 'Committed device name');
+      expect(saved.containsKey('deviceToken'), isFalse);
+      expect(saved.containsKey('recoveryKey'), isFalse);
+      expect(store.runtime.identity.deviceName, 'Committed device name');
+      expect(store.runtime.identity.deviceToken, 'audit-device-secret');
+      expect(store.runtime.identity.recoveryKey, 'AUDIT-RECOVERY-KEY');
+      expect(
+        LocalDatabaseService.getSecureString('app_identity_device_token_v1'),
+        'audit-device-secret',
+      );
+      expect(
+        LocalDatabaseService.getSecureString('app_identity_recovery_key_v1'),
+        'AUDIT-RECOVERY-KEY',
+      );
+      expect(
+        (await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'app_identity'",
+        ).getSingle()).data['n'],
+        (beforeDurableEvents as int) + 1,
+      );
+      final identitySyncPayload = await db.customSelect(
+        'SELECT payload_json FROM sync_events WHERE entity_type = ? ORDER BY rowid DESC LIMIT 1',
+        variables: <Variable<Object>>[
+          const Variable<String>('app_identity'),
+        ],
+      ).getSingle();
+      final syncIdentity = jsonDecode(
+        identitySyncPayload.data['payload_json'] as String,
+      ) as Map<String, dynamic>;
+      expect(syncIdentity.containsKey('deviceToken'), isFalse);
+      expect(syncIdentity.containsKey('recoveryKey'), isFalse);
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(store.runtime.identity.deviceName, 'Committed device name');
+      expect(store.runtime.identity.deviceToken, 'audit-device-secret');
+      expect(store.runtime.identity.recoveryKey, 'AUDIT-RECOVERY-KEY');
     });
 
     test('Host transfer request and outbox roll back together on event failure',
@@ -327,6 +487,17 @@ void main() {
         activeSyncTransport: 'lan',
       );
       await store.runtime.updateAppIdentityDuringSetup(identity);
+      const previousRequest = '{"requestingDeviceId":"previous","status":"pending"}';
+      await LocalDatabaseService.setString(
+        'host_transfer_request_v1',
+        previousRequest,
+      );
+      final beforeDurableEvents = (await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'host_transfer'",
+      ).getSingle()).data['n'];
+      final requestMirrorBefore = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'host_transfer_request_v1'",
+      ).getSingle()).data['value'];
       final beforeEvents = store.sync.changes
           .where((change) => change.entityType == 'host_transfer')
           .length;
@@ -345,13 +516,58 @@ void main() {
       final storedRequest = await db.customSelect(
         "SELECT value FROM settings WHERE key = 'host_transfer_request_v1'",
       ).get();
-      expect(storedRequest, isEmpty);
+      expect(storedRequest.single.data['value'], previousRequest);
+      final requestMirrorAfter = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'host_transfer_request_v1'",
+      ).getSingle()).data['value'];
+      expect(requestMirrorAfter, requestMirrorBefore);
       expect(
         store.sync.changes
             .where((change) => change.entityType == 'host_transfer')
             .length,
         beforeEvents,
       );
+      expect(
+        (await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'host_transfer'",
+        ).getSingle()).data['n'],
+        beforeDurableEvents,
+      );
+
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      await store.sync.requestHostTransfer(reason: 'successful retry');
+      final committedRequest = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'host_transfer_request_v1'",
+      ).getSingle()).data['value'] as String;
+      final committedMirror = (await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'host_transfer_request_v1'",
+      ).getSingle()).data['value'];
+      expect(committedMirror, committedRequest);
+      final decodedRequest = jsonDecode(committedRequest) as Map<String, dynamic>;
+      expect(decodedRequest['reason'], 'successful retry');
+      expect(decodedRequest['status'], 'pending');
+      final committedChange = store.sync.changes.lastWhere(
+        (change) => change.entityType == 'host_transfer',
+      );
+      final durableEvent = await db.customSelect(
+        'SELECT id FROM sync_events WHERE entity_type = ? AND entity_id = ? AND operation = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>('host_transfer'),
+          Variable<String>(store.sync.deviceId),
+          const Variable<String>('request'),
+        ],
+      ).get();
+      expect(durableEvent.any((row) => row.data['id'] == committedChange.id), isTrue);
+      final durableQueue = await db.customSelect(
+        'SELECT change_id FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(committedChange.id)],
+      ).get();
+      if (store.sync.queue.any((item) => item.changeId == committedChange.id)) {
+        expect(durableQueue, isNotEmpty);
+      } else {
+        expect(committedChange.isSynced, isTrue);
+        expect(durableQueue, isEmpty);
+      }
     });
 
     test('Google Drive scalar settings commit together on write failure',

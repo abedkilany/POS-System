@@ -219,6 +219,27 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
           AppStore._usersKey,
           jsonEncode(remainingUsers.map((item) => item.toJson()).toList()),
         ),
+        writeAudit: (transaction) => AuditLogger.recordInTransaction(
+          transaction,
+          entityType: 'user',
+          entityId: id,
+          action: 'delete',
+          summary: 'User deleted',
+          details: jsonEncode(<String, Object?>{
+            'username': user.username,
+            'fullName': user.fullName,
+            'roleId': user.roleId,
+          }),
+          userId: _activeUser?.id ?? '',
+          userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId,
+          branchId: appIdentity.branchId,
+          sessionId: _deviceId,
+          traceId: _deviceId,
+          deviceId: _deviceId,
+          sourceModule: 'security',
+          isImportant: true,
+        ),
       );
       _users
         ..clear()
@@ -234,26 +255,28 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
       await _saveRolesAndUsers();
       await _saveSyncStateOnly();
     }
-    await AuditLogger.record(
-      entityType: 'user',
-      entityId: id,
-      action: 'delete',
-      summary: 'User deleted',
-      details: jsonEncode(<String, Object?>{
-        'username': user.username,
-        'fullName': user.fullName,
-        'roleId': user.roleId,
-      }),
-      userId: _activeUser?.id ?? '',
-      userName: _activeUser?.username ?? '',
-      storeId: appIdentity.storeId,
-      branchId: appIdentity.branchId,
-      sessionId: _deviceId,
-      traceId: _deviceId,
-      deviceId: _deviceId,
-      sourceModule: 'security',
-      isImportant: true,
-    );
+    if (!LocalDatabaseService.isSqliteAuthoritative) {
+      await AuditLogger.record(
+        entityType: 'user',
+        entityId: id,
+        action: 'delete',
+        summary: 'User deleted',
+        details: jsonEncode(<String, Object?>{
+          'username': user.username,
+          'fullName': user.fullName,
+          'roleId': user.roleId,
+        }),
+        userId: _activeUser?.id ?? '',
+        userName: _activeUser?.username ?? '',
+        storeId: appIdentity.storeId,
+        branchId: appIdentity.branchId,
+        sessionId: _deviceId,
+        traceId: _deviceId,
+        deviceId: _deviceId,
+        sourceModule: 'security',
+        isImportant: true,
+      );
+    }
     notifyListeners();
   }
 

@@ -144,6 +144,7 @@ void main() {
     test('AUD-T01C-W16-SEC-003 failed logout keeps session and preferences', () async {
       final database = SqliteMigrationManager.database!;
       const trigger = 'w16_reject_logout_preferences';
+      await _authorize(store, SensitiveAction.usersManage);
       final activeBefore = store.security.activeUser;
       final activeValue = (await database.customSelect(
         "SELECT value FROM settings WHERE key = 'active_user_v1'",
@@ -162,12 +163,25 @@ void main() {
         await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
       }
       expect(store.security.activeUser?.id, activeBefore?.id);
+      expect(
+        () => store.security.requireSensitiveActionAuthorization(
+          SensitiveAction.usersManage,
+        ),
+        returnsNormally,
+      );
       expect((await database.customSelect(
         "SELECT value FROM settings WHERE key = 'active_user_v1'",
       ).getSingle()).data['value'], activeValue);
       expect((await database.customSelect(
         "SELECT value FROM settings WHERE key = 'remember_login_v1'",
       ).getSingle()).data['value'], rememberValue);
+      await store.security.logout();
+      expect(
+        () => store.security.requireSensitiveActionAuthorization(
+          SensitiveAction.usersManage,
+        ),
+        throwsStateError,
+      );
     });
 
     test('AUD-T01C-W16-SEC-004 invalid and duplicate user writes are rejected atomically', () async {
@@ -371,6 +385,23 @@ void main() {
           .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
           .single;
       expect(deletePayload['username'], 'w16_delete');
+      final userSettings = (await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'users_v1'",
+      ).getSingle()).data['value'] as String;
+      final userMirror = (await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'users_v1'",
+      ).getSingle()).data['value'] as String;
+      expect(userSettings, userMirror);
+      expect(
+        (jsonDecode(userSettings) as List)
+            .any((item) => (item as Map)['id'] == user.id),
+        isFalse,
+      );
+      final audit = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM audit_logs WHERE entity_type = 'user' AND entity_id = ? AND action = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(user.id)],
+      ).get();
+      expect(audit, hasLength(1));
     });
 
     test('AUD-T01C-W16-SEC-006 failed user delete leaves cache and outbox unchanged', () async {
@@ -384,6 +415,12 @@ void main() {
       );
       await store.security.addOrUpdateUser(user, password: 'StaffPass123');
       final database = SqliteMigrationManager.database!;
+      final userSettingsBefore = (await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'users_v1'",
+      ).getSingle()).data['value'];
+      final userMirrorBefore = (await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'users_v1'",
+      ).getSingle()).data['value'];
       final eventsBefore = (await database.customSelect(
         "SELECT COUNT(*) AS n FROM pending_sync_changes WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
         variables: <Variable<Object>>[Variable<String>(user.id)],
@@ -401,6 +438,12 @@ void main() {
         await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_user_soft_delete');
       }
       expect(store.security.users.any((item) => item.id == user.id), isTrue);
+      expect((await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'users_v1'",
+      ).getSingle()).data['value'], userSettingsBefore);
+      expect((await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'users_v1'",
+      ).getSingle()).data['value'], userMirrorBefore);
       final durable = await database.customSelect(
         'SELECT deleted_at FROM app_users WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(user.id)],
@@ -411,6 +454,40 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(user.id)],
       ).getSingle()).data['n'];
       expect(eventsAfter, eventsBefore);
+
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_user_delete_audit
+        BEFORE INSERT ON audit_logs
+        WHEN NEW.entity_type = 'user' AND NEW.entity_id = 'w16-delete-failure-user' AND NEW.action = 'delete'
+        BEGIN SELECT RAISE(ABORT, 'injected user delete audit failure'); END
+      ''');
+      try {
+        await _authorize(store, SensitiveAction.usersManage);
+        await expectLater(store.security.deleteUser(user.id), throwsA(anything));
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_user_delete_audit');
+      }
+      expect(store.security.users.any((item) => item.id == user.id), isTrue);
+      expect((await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'users_v1'",
+      ).getSingle()).data['value'], userSettingsBefore);
+      expect((await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'users_v1'",
+      ).getSingle()).data['value'], userMirrorBefore);
+      expect((await database.customSelect(
+        'SELECT deleted_at FROM app_users WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(user.id)],
+      ).getSingle()).data['deleted_at'], '');
+      final userDeleteEventCount = (await database.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(user.id)],
+      ).getSingle()).data['n'];
+      expect(userDeleteEventCount, eventsBefore);
+      final userDeleteAuditCount = (await database.customSelect(
+        "SELECT COUNT(*) AS n FROM audit_logs WHERE entity_type = 'user' AND entity_id = ? AND action = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(user.id)],
+      ).getSingle()).data['n'];
+      expect(userDeleteAuditCount, 0);
     });
 
     test('AUD-T01C-W16-SEC-006 invalid deletion targets leave administrator intact', () async {
@@ -468,6 +545,12 @@ void main() {
       const role = UserRole(id: 'w16-failed-role-edit', name: 'Before', permissions: {AppPermission.salesView});
       await store.security.addOrUpdateRole(role);
       final database = SqliteMigrationManager.database!;
+      final roleSettingsBefore = (await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'];
+      final roleMirrorBefore = (await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'];
       await database.customStatement('''
         CREATE TRIGGER w16_reject_role_edit
         BEFORE INSERT ON user_roles
@@ -564,6 +647,12 @@ void main() {
         await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_role_soft_delete');
       }
       expect(store.security.roleById(role.id), isNotNull);
+      expect((await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'], roleSettingsBefore);
+      expect((await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'], roleMirrorBefore);
       final durable = await database.customSelect(
         'SELECT deleted_at FROM user_roles WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(role.id)],
@@ -574,6 +663,61 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(role.id)],
       ).getSingle()).data['n'];
       expect(eventsAfter, eventsBefore);
+
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_role_delete_audit
+        BEFORE INSERT ON audit_logs
+        WHEN NEW.entity_type = 'role' AND NEW.entity_id = 'w16-delete-failure-role' AND NEW.action = 'delete'
+        BEGIN SELECT RAISE(ABORT, 'injected role delete audit failure'); END
+      ''');
+      try {
+        await _authorize(store, SensitiveAction.rolesManage);
+        await expectLater(store.security.deleteRole(role.id), throwsA(anything));
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_role_delete_audit');
+      }
+      expect(store.security.roleById(role.id), isNotNull);
+      expect((await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'], roleSettingsBefore);
+      expect((await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'], roleMirrorBefore);
+      expect((await database.customSelect(
+        'SELECT deleted_at FROM user_roles WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(role.id)],
+      ).getSingle()).data['deleted_at'], '');
+      final roleDeleteEventCount = (await database.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(role.id)],
+      ).getSingle()).data['n'];
+      expect(roleDeleteEventCount, eventsBefore);
+      final roleDeleteAuditCount = (await database.customSelect(
+        "SELECT COUNT(*) AS n FROM audit_logs WHERE entity_type = 'role' AND entity_id = ? AND action = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(role.id)],
+      ).getSingle()).data['n'];
+      expect(roleDeleteAuditCount, 0);
+
+      await _authorize(store, SensitiveAction.rolesManage);
+      await store.security.deleteRole(role.id);
+      expect(store.security.roleById(role.id), isNull);
+      final committedAudit = await database.customSelect(
+        "SELECT id FROM audit_logs WHERE entity_type = 'role' AND entity_id = ? AND action = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(role.id)],
+      ).get();
+      expect(committedAudit, hasLength(1));
+      final committedRoleSettings = (await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'] as String;
+      final committedRoleMirror = (await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'roles_v1'",
+      ).getSingle()).data['value'];
+      expect(committedRoleMirror, committedRoleSettings);
+      expect(
+        (jsonDecode(committedRoleSettings) as List)
+            .any((item) => (item as Map)['id'] == role.id),
+        isFalse,
+      );
     });
 
     test('AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role', () async {

@@ -178,6 +178,11 @@ extension _LocalDatabaseServiceImplPart3
     }
   }
 
+  void rememberCommittedScalarValues(Map<String, String> values) {
+    if (_memoryStore != null || _webStore != null || !_sqliteReady) return;
+    _sqliteMirror.addAll(values);
+  }
+
   bool containsKey(String key) {
     if (_pendingScalarDeletes.contains(key)) return false;
     if (_pendingScalarWrites.containsKey(key)) return true;

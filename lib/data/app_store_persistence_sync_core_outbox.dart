@@ -193,6 +193,8 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     required String operation,
     required Map<String, dynamic> payload,
     required Future<void> Function() writeBusiness,
+    Map<String, String> committedScalarValues = const <String, String>{},
+    Future<void> Function(VentioDriftDatabase db)? writeAudit,
   }) async {
     await _ensureSyncDataLoaded();
     ({SyncChange change, SyncQueueItem? queue})? staged;
@@ -214,6 +216,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
           await SyncSqliteStore.upsertSyncQueueItem(db, queued);
         }
         await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+        if (writeAudit != null) await writeAudit(db);
       });
     } catch (_) {
       final reserved = staged?.change.sequence;
@@ -225,6 +228,11 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       rethrow;
     }
     final committed = staged!;
+    if (committedScalarValues.isNotEmpty) {
+      LocalDatabaseService.rememberCommittedScalarValues(
+        committedScalarValues,
+      );
+    }
     _syncChanges.add(committed.change);
     final queued = committed.queue;
     if (queued != null) _syncQueue.add(queued);
