@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/store_profile.dart';
@@ -196,6 +197,55 @@ void main() {
       expect(BarcodeFeedbackService.loadSettings().soundEnabled, isTrue);
       expect(BarcodeFeedbackService.loadSettings().vibrationEnabled, isTrue);
       expect(BarcodeFeedbackService.loadSettings().volume, 0.85);
+    });
+
+    test('store profile and outbox roll back together on event failure',
+        () async {
+      final db = SqliteMigrationManager.database!;
+      const trigger = 'audit_fail_store_profile_outbox';
+      await store.sync.ensureLoaded();
+      final before = store.runtime.profile;
+      final beforeRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'];
+      final beforeEvents = store.sync.changes
+          .where((change) => change.entityType == 'store_profile')
+          .length;
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type = 'store_profile'
+        BEGIN SELECT RAISE(ABORT, 'injected profile outbox failure'); END;
+      ''');
+
+      try {
+        await expectLater(
+          store.runtime.updateStoreProfile(before.copyWith(
+            name: 'Uncommitted profile',
+            allowNegativeStock: !before.allowNegativeStock,
+            allowNegativeCashBalance: !before.allowNegativeCashBalance,
+          )),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+
+      final afterRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'];
+      expect(afterRaw, beforeRaw);
+      expect(store.runtime.profile.name, before.name);
+      expect(store.runtime.profile.allowNegativeStock, before.allowNegativeStock);
+      expect(store.runtime.profile.allowNegativeCashBalance,
+          before.allowNegativeCashBalance);
+      expect(AccountingService.allowNegativeCashBalance,
+          before.allowNegativeCashBalance);
+      expect(
+        store.sync.changes
+            .where((change) => change.entityType == 'store_profile')
+            .length,
+        beforeEvents,
+      );
     });
 
     test(
