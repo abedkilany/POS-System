@@ -59764,6 +59764,231 @@
       "end_line": 214,
       "execution": "NOT_RUN",
       "witness_source_sha256": "e2c6e93e8ca5441470ccba0714533c8606db4afc5187e042d5ffe60006ed690d"
+    },
+    {
+      "manager": "M01",
+      "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "requirement_id": "SAL-003.permissions",
+      "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
+      "selector": "AUD-T01C-M01-SAL003-PERMISSION sales viewer cannot restore a held cart",
+      "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 95,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+    },
+    {
+      "manager": "M01",
+      "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "requirement_id": "SAL-016.permissions",
+      "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
+      "selector": "AUD-T01C-M01-SAL016-PERMISSION sales viewer cannot change cart quantity",
+      "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 126,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+    },
+    {
+      "manager": "M01",
+      "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "requirement_id": "SAL-017.permissions",
+      "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+      "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
+      "selector": "AUD-T01C-M01-SAL017-PERMISSION sales viewer cannot remove a cart line",
+      "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 161,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-001.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC001 create account rolls back on audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 69,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-002.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC002 edit account rolls back on audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 76,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-003.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC003 deactivate and activate roll back on audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 88,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-004.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC004 soft delete account rolls back on audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 102,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-011.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC011 cheque creation rolls back on audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 111,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-015.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC015-021-022 both master data routes roll back on late audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 125,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-020.invalid_boundary",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC020 reversed date rejected without mutation and ordered UTC range preserved",
+      "reason": "Static witness: reversed UTC period bounds now throw ArgumentError before persistence; checks full accounting-period and audit tables plus notification counter unchanged, and ordered range writes exact UTC values with one audit and notification. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 149,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-020.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC020 period creation rolls back on late audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 137,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-021.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC015-021-022 both master data routes roll back on late audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 125,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "ACC-022.failure_atomicity",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+      "selector": "AUD-T01C-M01-ACC015-021-022 both master data routes roll back on late audit abort",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 125,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "RPT-008.reversal",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+      "selector": "customer aging preserves a receivable until its reversal date",
+      "reason": "Static post-fix aging witness: historical cutoff before linked reversal retains the original receivable/payable and an older unrelated document; same-day and later cutoff remove only reversed debt, compare report buckets/documents to general ledger balances and inspect linked reversal amounts. Calendar-day SQL predicate matches date-only report. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 222,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "4911a920844668655943a4d155130e0c64427a7e1045b5215377d654922fa948"
+    },
+    {
+      "manager": "M01",
+      "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "requirement_id": "RPT-009.reversal",
+      "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+      "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+      "selector": "supplier aging preserves a payable until its reversal date",
+      "reason": "Static post-fix aging witness: historical cutoff before linked reversal retains the original receivable/payable and an older unrelated document; same-day and later cutoff remove only reversed debt, compare report buckets/documents to general ledger balances and inspect linked reversal amounts. Calendar-day SQL predicate matches date-only report. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 235,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "4911a920844668655943a4d155130e0c64427a7e1045b5215377d654922fa948"
     }
   ],
   "architect_decisions": {
@@ -67905,24 +68130,22 @@
       }
     },
     "RPT-009.reversal": {
-      "status": "PARTIAL",
-      "reason": "The indexed historical cutoff is contradicted by supplierAgingReport: the SQL filters the original row when any posted reversal exists without comparing its date to the cutoff. The existing assertion cannot support historical preservation.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix aging witness: historical cutoff before linked reversal retains the original receivable/payable and an older unrelated document; same-day and later cutoff remove only reversed debt, compare report buckets/documents to general ledger balances and inspect linked reversal amounts. Calendar-day SQL predicate matches date-only report. NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
         "requirement_id": "RPT-009.reversal",
-        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
         "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
         "selector": "supplier aging preserves a payable until its reversal date",
-        "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
+        "reason": "Static post-fix aging witness: historical cutoff before linked reversal retains the original receivable/payable and an older unrelated document; same-day and later cutoff remove only reversed debt, compare report buckets/documents to general ledger balances and inspect linked reversal amounts. Calendar-day SQL predicate matches date-only report. NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 233,
-        "end_line": 244,
-        "assertions": [],
-        "declaration_sha256": "b83a42291ef181d68d6ec0a02683199effb1275db43cb14f965e7365a5ba6680",
-        "worker": "M01-W2"
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 235,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "4911a920844668655943a4d155130e0c64427a7e1045b5215377d654922fa948"
       }
     },
     "RPT-009.calculation": {
@@ -69629,37 +69852,22 @@
       }
     },
     "ACC-011.failure_atomicity": {
-      "status": "PARTIAL",
-      "reason": "Static source ordering inserts the cheque before calling the separate audit writer, with no encompassing transaction. The unrun scoped trigger test asserts that an audit-write abort throws after leaving the cheque row and no matching audit row; this is a source-backed split-write failure window, not an executed result, so it remains PARTIAL/open.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
         "requirement_id": "ACC-011.failure_atomicity",
-        "witness_ref": "7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e",
-        "test_path": "test/runtime_audit_t01c_m01_w3_cheque_audit_failure_test.dart",
-        "selector": "cheque remains persisted when its audit insert fails",
-        "reason": "The witness injects a SQLite abort at the create_cheque audit-log insert, after AccountingService.createCheque has completed its cheque INSERT. The call throws, the cheque row remains persisted, and no matching audit row exists. This is explicit negative evidence that the current sequence is not failure-atomic; it does not satisfy the required atomicity and must remain PARTIAL/open until implementation or an authorized contract change resolves it. Execution is NOT_RUN.",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC011 cheque creation rolls back on audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 10,
-        "end_line": 55,
-        "assertions": [
-          {
-            "line": 28,
-            "expression": "expectLater( AccountingService.createCheque( chequeNo: 'M01W3-AUDIT-FAIL', direction: 'issued', partyType: 'supplier', partyId: 'm01w3-audit-failure-supplier', partyName: 'M01 W3 Audit Failure Supplier', bankName: 'M01 W3 Test Bank', dueDate: DateTime.utc(2026, 8, 26), amount: 18.75, ), throwsA(predicate<Object>((error) => error.toString().contains('M01 W3 injected cheque audit failure'))), )"
-          },
-          {
-            "line": 53,
-            "expression": "expect(chequeCount.read<int>('n'), 1)"
-          },
-          {
-            "line": 54,
-            "expression": "expect(auditCount.read<int>('n'), 0)"
-          }
-        ],
-        "declaration_sha256": "2ac8500a182c173d8e6fa9268dcb3983683b05e20da6cb0e265856b3f3130754",
-        "worker": "M01-W3"
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 111,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
       }
     },
     "AUX-060.retry_idempotency": {
@@ -81720,22 +81928,22 @@
       }
     },
     "SAL-003.permissions": {
-      "status": "PARTIAL",
-      "reason": "The accepted witness covered only the disabled Restore button. Static source review found the restoreHeldCarts keyboard shortcut calls _showHeldCartsDialog() without a canSell permission guard, and the dialog held-cart ListTile calls _restoreHeldCart() directly, which has no permission check. The permission axis is therefore not certified across the owner route alternate trigger. Keep the button-specific witness as support, but require a revised witness and source contract covering the keyboard route before acceptance.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "c8e7ae5eca1462fe8d14bf490d6dbe5954b72183",
+        "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
         "requirement_id": "SAL-003.permissions",
-        "witness_ref": "c8e7ae5eca1462fe8d14bf490d6dbe5954b72183",
-        "test_path": "test/runtime_audit_t01c_m01_w2_held_cart_permission_test.dart",
-        "selector": "AUD-T01C-M01-W2-SAL003-PERMISSION viewer without sales create cannot restore held cart",
-        "reason": "A held cart is created and persisted by a salesCreate actor, then SalesPage is remounted for a salesView-only actor. The Restore control has no callback and the durable held-cart payload remains present. Static review supports the permission boundary and retained state; execution remains NOT_RUN.",
+        "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
+        "selector": "AUD-T01C-M01-SAL003-PERMISSION sales viewer cannot restore a held cart",
+        "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
         "structural_issues": [],
-        "notes": "Decision 295 was reopened after static review found an alternate keyboard route that bypasses the disabled Restore button.",
-        "disposition": "REOPENED",
-        "line": 17,
-        "end_line": 124,
-        "execution": "NOT_RUN"
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 95,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
       }
     },
     "SAL-004.permissions": {
@@ -110478,6 +110686,234 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "e2c6e93e8ca5441470ccba0714533c8606db4afc5187e042d5ffe60006ed690d"
       }
+    },
+    "SAL-016.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "requirement_id": "SAL-016.permissions",
+        "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
+        "selector": "AUD-T01C-M01-SAL016-PERMISSION sales viewer cannot change cart quantity",
+        "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 126,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+      }
+    },
+    "SAL-017.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "requirement_id": "SAL-017.permissions",
+        "witness_ref": "6d36e1949877f5cd12083fa053478f7210e6c537",
+        "test_path": "test/runtime_audit_architect_m01_sales_permissions_test.dart",
+        "selector": "AUD-T01C-M01-SAL017-PERMISSION sales viewer cannot remove a cart line",
+        "reason": "Static post-fix SalesPage witness: an actual owner cart is created, viewer role explicitly lacks canSell, disabled controls and previously captured callbacks are checked after role transition, and cart/held-storage and SQLite stock remain unchanged within this denied operation. Handler guard protects stale callbacks. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 161,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "82d2798abef61e214f45aa7bad0802dc248ce3a3aff477f8c4f6cbbe4327c9b7"
+      }
+    },
+    "ACC-001.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-001.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC001 create account rolls back on audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 69,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-002.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-002.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC002 edit account rolls back on audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 76,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-003.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-003.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC003 deactivate and activate roll back on audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 88,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-004.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-004.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC004 soft delete account rolls back on audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 102,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-015.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-015.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC015-021-022 both master data routes roll back on late audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 125,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-020.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static witness: reversed UTC period bounds now throw ArgumentError before persistence; checks full accounting-period and audit tables plus notification counter unchanged, and ordered range writes exact UTC values with one audit and notification. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-020.invalid_boundary",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC020 reversed date rejected without mutation and ordered UTC range preserved",
+        "reason": "Static witness: reversed UTC period bounds now throw ArgumentError before persistence; checks full accounting-period and audit tables plus notification counter unchanged, and ordered range writes exact UTC values with one audit and notification. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 149,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-020.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-020.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC020 period creation rolls back on late audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 137,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-021.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-021.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC015-021-022 both master data routes roll back on late audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 125,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "ACC-022.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "ACC-022.failure_atomicity",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_architect_m01_accounting_late_audit_test.dart",
+        "selector": "AUD-T01C-M01-ACC015-021-022 both master data routes roll back on late audit abort",
+        "reason": "Static post-fix witness: actual AccountingService operation wraps affected table mutation and audit insert in one SQLite transaction, notifies only after success (account cache invalidation also after success). A late audit trigger abort is asserted, full durable table/audit preimage and notification count retained, followed by successful retry with one audit and notification. Scope: this local database commit, not remote synchronization or UI execution. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 125,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3fb847654e0db6f8af97c64fbca20ea14eccbf1d2393c6fb34f1c5eb1a7022a3"
+      }
+    },
+    "RPT-008.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static post-fix aging witness: historical cutoff before linked reversal retains the original receivable/payable and an older unrelated document; same-day and later cutoff remove only reversed debt, compare report buckets/documents to general ledger balances and inspect linked reversal amounts. Calendar-day SQL predicate matches date-only report. NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "requirement_id": "RPT-008.reversal",
+        "witness_ref": "9d50fb206e0c16d165d8de180b78ab718cc3ddc2",
+        "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+        "selector": "customer aging preserves a receivable until its reversal date",
+        "reason": "Static post-fix aging witness: historical cutoff before linked reversal retains the original receivable/payable and an older unrelated document; same-day and later cutoff remove only reversed debt, compare report buckets/documents to general ledger balances and inspect linked reversal amounts. Calendar-day SQL predicate matches date-only report. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source correction, static review only; no runtime validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 222,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "4911a920844668655943a4d155130e0c64427a7e1045b5215377d654922fa948"
+      }
     }
   },
   "reopened": {
@@ -115246,6 +115682,469 @@
           "AUX-078.normal",
           "AUX-078.physical_reads_writes"
         ]
+      },
+      {
+        "baseline": "b64582e5e056f157c27c87a2e2afca2ee9850c8b",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_07_2026-12-27.json",
+        "ids": [
+          "SAL-003.permissions",
+          "SAL-016.permissions",
+          "SAL-017.permissions",
+          "ACC-001.failure_atomicity",
+          "ACC-002.failure_atomicity",
+          "ACC-003.failure_atomicity",
+          "ACC-004.failure_atomicity",
+          "ACC-011.failure_atomicity",
+          "ACC-015.failure_atomicity",
+          "ACC-020.failure_atomicity",
+          "ACC-020.invalid_boundary",
+          "ACC-021.failure_atomicity",
+          "ACC-022.failure_atomicity",
+          "RPT-008.reversal",
+          "RPT-009.reversal"
+        ]
+      }
+    ],
+    "m03_reference_reverification": [
+      {
+        "id": "SYS-008.failure_atomicity",
+        "prior": {
+          "revision": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+          "path": "test/runtime_audit_t01c_m03_w2_factory_reset_failure_atomicity_test.dart",
+          "line": "12",
+          "selector": "M03 factory reset failure exposes identity and product split",
+          "sha256": "c5d13bc68d8ce70b8d23ddee3dac62b235828ec18b78e00781294be53dec6e8b"
+        },
+        "verified": {
+          "revision": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+          "path": "test/runtime_audit_t01c_m03_w2_factory_reset_failure_atomicity_test.dart",
+          "line": 12,
+          "selector": "M03 factory reset failure exposes identity and product split",
+          "sha256": "c5d13bc68d8ce70b8d23ddee3dac62b235828ec18b78e00781294be53dec6e8b"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-012.failure_atomicity",
+        "prior": {
+          "revision": "c3ff045544051a0b713eb735be84a221a31f6823",
+          "path": "test/runtime_audit_t01c_m03_w2_database_delete_failure_test.dart",
+          "line": "36",
+          "selector": "M03 selected-row deletion persists before its audit write fails",
+          "sha256": "ea0fb646c48c7c870b9cf9bce646b85c8378e1b64953221dcbd2638ed6d43307"
+        },
+        "verified": {
+          "revision": "c3ff045544051a0b713eb735be84a221a31f6823",
+          "path": "test/runtime_audit_t01c_m03_w2_database_delete_failure_test.dart",
+          "line": 37,
+          "selector": "M03 selected-row deletion persists before its audit write fails",
+          "sha256": "ea0fb646c48c7c870b9cf9bce646b85c8378e1b64953221dcbd2638ed6d43307"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-019.failure_atomicity",
+        "prior": {
+          "revision": "680c13c8a9713e897a560de961a3326bf0839504",
+          "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+          "line": "475",
+          "selector": "Direct approval failure and retry do not mutate local transfer state",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "680c13c8a9713e897a560de961a3326bf0839504",
+          "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+          "line": 475,
+          "selector": "Direct approval failure and retry do not mutate local transfer state",
+          "sha256": "a1674523fc9319c941552f2efc1eae851b557d73961eac9264602f17ec38467f"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-022.retry_idempotency",
+        "prior": {
+          "revision": "131ed938db594377be69ef051c8c54e62b3a8ae0",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_pairing_code_success_replay_test.dart",
+          "line": "12",
+          "selector": "M03 repeated Direct code creation issues two fresh claims and codes",
+          "sha256": "3e65f1b1d200c7440ef0f0d5efaf8276ed9f52e5c64f840be2414732c5c0950f"
+        },
+        "verified": {
+          "revision": "131ed938db594377be69ef051c8c54e62b3a8ae0",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_pairing_code_success_replay_test.dart",
+          "line": 13,
+          "selector": "successful Direct pairing-code replay creates a second one-time code",
+          "sha256": "3e65f1b1d200c7440ef0f0d5efaf8276ed9f52e5c64f840be2414732c5c0950f"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-024.failure_atomicity",
+        "prior": {
+          "revision": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+          "path": "test/runtime_audit_t01c_m03_w2_suspend_remote_failure_atomicity_test.dart",
+          "line": "20",
+          "selector": "M03 suspend remote failure leaves local device suspension",
+          "sha256": "a702d7f49dba5d9dc2db5ec3abec96a6ffb005dfa9220d0b7b3ef88bfa073243"
+        },
+        "verified": {
+          "revision": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+          "path": "test/runtime_audit_t01c_m03_w2_suspend_remote_failure_atomicity_test.dart",
+          "line": 20,
+          "selector": "M03 suspend remote failure leaves local device suspension",
+          "sha256": "a702d7f49dba5d9dc2db5ec3abec96a6ffb005dfa9220d0b7b3ef88bfa073243"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-025.concurrency",
+        "prior": {
+          "revision": "680c13c8a9713e897a560de961a3326bf0839504",
+          "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+          "line": "1278",
+          "selector": "concurrent duplicate wipe acknowledgments do not finalize either device deletion",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "680c13c8a9713e897a560de961a3326bf0839504",
+          "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+          "line": 1278,
+          "selector": "concurrent duplicate wipe acknowledgments do not finalize either device deletion",
+          "sha256": "a1674523fc9319c941552f2efc1eae851b557d73961eac9264602f17ec38467f"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-026.failure_atomicity",
+        "prior": {
+          "revision": "680c13c8a9713e897a560de961a3326bf0839504",
+          "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+          "line": "1170",
+          "selector": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "680c13c8a9713e897a560de961a3326bf0839504",
+          "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+          "line": 1170,
+          "selector": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+          "sha256": "a1674523fc9319c941552f2efc1eae851b557d73961eac9264602f17ec38467f"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-032.physical_reads_writes",
+        "prior": {
+          "revision": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+          "path": "test/runtime_audit_w17_drive_configuration_test.dart",
+          "line": "309",
+          "selector": "Drive backup upload failure is surfaced without recording success",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+          "path": "test/runtime_audit_w17_drive_configuration_test.dart",
+          "line": 309,
+          "selector": "Drive backup upload failure is surfaced without recording success",
+          "sha256": "e18bedc22426c5db0fe53915e3b73d5e7853431d898be2d6f46a58c69030d1f4"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-036.retry_idempotency",
+        "prior": {
+          "revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+          "path": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+          "line": "71",
+          "selector": "write scripts roll back partial failure and successful retries survive reopen",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+          "path": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+          "line": 71,
+          "selector": "write scripts roll back partial failure and successful retries survive reopen",
+          "sha256": "5457c797c33f103a252be977fdbf94219d13d8a8f0678486b9a89c6e1a018485"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-040.sync",
+        "prior": {
+          "revision": "348f972992ba793124686314cccb9b6cc8a4c90f",
+          "path": "test/runtime_audit_w19_sync_permission_behavior_test.dart",
+          "line": "92",
+          "selector": "sync manager saves Direct transport and bootstrap settings together",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "348f972992ba793124686314cccb9b6cc8a4c90f",
+          "path": "test/runtime_audit_w19_sync_permission_behavior_test.dart",
+          "line": 92,
+          "selector": "sync manager saves Direct transport and bootstrap settings together",
+          "sha256": "6a86e13a50f1389b58f797ac0a5eab754d1dd00ac9287ac7f83a85712de073f7"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "SYS-044.failure_atomicity",
+        "prior": {
+          "revision": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+          "path": "test/runtime_audit_t01c_m03_w1_lan_revocation_failure_atomicity_test.dart",
+          "line": "12",
+          "selector": "LAN wipe acknowledgement precedes local reset persistence failure",
+          "sha256": "37ad44d3c3e479b46a3bd385f0041f2a7a56a6f37524a70de643e1c9af9c78cc"
+        },
+        "verified": {
+          "revision": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+          "path": "test/runtime_audit_t01c_m03_w1_lan_revocation_failure_atomicity_test.dart",
+          "line": 14,
+          "selector": "LAN wipe ACK can precede a failed local reset commit",
+          "sha256": "37ad44d3c3e479b46a3bd385f0041f2a7a56a6f37524a70de643e1c9af9c78cc"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-011.failure_atomicity",
+        "prior": {
+          "revision": "72e70d35192a1febbbccd10755983fe2d3fef50c",
+          "path": "test/runtime_audit_t01c_m03_w3_auto_sync_ack_failure_split_test.dart",
+          "line": "14",
+          "selector": "M03 ACK persistence failure exposes an in-memory and durable queue split",
+          "sha256": "a3dc84f417e9bc3ad5116937d699f701dd2950ad89e23dfc4e5b436e556ea3b9"
+        },
+        "verified": {
+          "revision": "72e70d35192a1febbbccd10755983fe2d3fef50c",
+          "path": "test/runtime_audit_t01c_m03_w3_auto_sync_ack_failure_split_test.dart",
+          "line": 16,
+          "selector": "M03 ACK persistence failure splits automatic sync memory from SQLite queue",
+          "sha256": "a3dc84f417e9bc3ad5116937d699f701dd2950ad89e23dfc4e5b436e556ea3b9"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-025.failure_atomicity",
+        "prior": {
+          "revision": "44636d9bd8535321d512356c0b54ac46043fffc2",
+          "path": "test/runtime_audit_t01c_m03_w1_auto_direct_sync_failure_atomicity_test.dart",
+          "line": "19",
+          "selector": "automatic Direct sync keeps its local queue preimage when ICE setup fails",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "44636d9bd8535321d512356c0b54ac46043fffc2",
+          "path": "test/runtime_audit_t01c_m03_w1_auto_direct_sync_failure_atomicity_test.dart",
+          "line": 18,
+          "selector": "automatic Direct sync keeps its local queue preimage when ICE setup fails",
+          "sha256": "f328816d13136700fe61f347bc7d624ab88d54ce0a448e8fbfcb0fd70d6f7c32"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-045.permissions",
+        "prior": {
+          "revision": "6cf503b87910ff0d9bb990a42066c64a02b37949",
+          "path": "test/runtime_audit_t01c_m03_w2_assistant_new_chat_permission_test.dart",
+          "line": "13",
+          "selector": "AUX-045.permissions actor without grants can clear a new-chat draft",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "6cf503b87910ff0d9bb990a42066c64a02b37949",
+          "path": "test/runtime_audit_t01c_m03_w2_assistant_new_chat_permission_test.dart",
+          "line": 12,
+          "selector": "AUX-045.permissions actor without grants can clear a new-chat draft",
+          "sha256": "a6b84a4ffcf4fa34e095ee10b9c86d5afce4107d8bd16b3e0c2189bb1c6e0553"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-051.calculation",
+        "prior": {
+          "revision": "c23d4d37e2849046fe96f5885d3c5823181187bf",
+          "path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_calculation_test.dart",
+          "line": "43",
+          "selector": "assistant PDF calculation witness computes a fixture-derived sales total",
+          "sha256": "77ea0f1f1584e02760b9d07f19817aca9f6406415b3336ca19877f7188e889f9"
+        },
+        "verified": {
+          "revision": "c23d4d37e2849046fe96f5885d3c5823181187bf",
+          "path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_calculation_test.dart",
+          "line": 42,
+          "selector": "assistant PDF export uses the calculated sales summary",
+          "sha256": "77ea0f1f1584e02760b9d07f19817aca9f6406415b3336ca19877f7188e889f9"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-051.cross_module",
+        "prior": {
+          "revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+          "path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+          "line": "122",
+          "selector": "PDF report export writes a PDF file to the chosen temp path",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+          "path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+          "line": 122,
+          "selector": "PDF report export writes a PDF file to the chosen temp path",
+          "sha256": "270392a78bddec8c0d64cd9fa8aa6a321f3a4a7f95554ed4cc23cfac45b572f6"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-058.failure_atomicity",
+        "prior": {
+          "revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+          "path": "test/runtime_audit_w18_shutdown_checkpoint_failure_behavior_test.dart",
+          "line": "12",
+          "selector": "busy shutdown checkpoint closes safely and preserves committed WAL data",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+          "path": "test/runtime_audit_w18_shutdown_checkpoint_failure_behavior_test.dart",
+          "line": 12,
+          "selector": "busy shutdown checkpoint closes safely and preserves committed WAL data",
+          "sha256": "2311506ab4b86614787430aebe22352e6bc569b9a360abc4d0ba31e19f6846c9"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-069.cross_module",
+        "prior": {
+          "revision": "d58ac9e5b72d1d0958a69d076ed99d7d1f6ef45e",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_setup_success_flow_test.dart",
+          "line": "17",
+          "selector": "Sync Setup completes a successful Direct pairing and snapshot",
+          "sha256": ""
+        },
+        "verified": {
+          "revision": "d58ac9e5b72d1d0958a69d076ed99d7d1f6ef45e",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_setup_success_flow_test.dart",
+          "line": 17,
+          "selector": "Sync Setup completes a successful Direct pairing and snapshot",
+          "sha256": "abf4b34acb40115c937402efe8e53096051789e1c8b4b5dfef1e7f779cb1d632"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-075.retry_idempotency",
+        "prior": {
+          "revision": "86691f365df7ad3b6a801bdcab0279c7263af32d",
+          "path": "test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart",
+          "line": "12",
+          "selector": "M03 Direct repair retry sends the same linked client intent twice",
+          "sha256": "4324aa041f8dd0df252355124de766eac214036fd60582838225459aeef9d28c"
+        },
+        "verified": {
+          "revision": "86691f365df7ad3b6a801bdcab0279c7263af32d",
+          "path": "test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart",
+          "line": 13,
+          "selector": "M03 replayed Direct legacy-link repair sends the same client IDs",
+          "sha256": "4324aa041f8dd0df252355124de766eac214036fd60582838225459aeef9d28c"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-076.permissions",
+        "prior": {
+          "revision": "b9c9644408dd7712331d520d4d7b3ba883df67aa",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_permissions_test.dart",
+          "line": "15",
+          "selector": "M03 view-only Host monitoring triggers Direct registry read and adoption",
+          "sha256": "8880309cfd998d0fdb4699d96ab07263080d3cd1a5e7b2371eba5172d101c6f2"
+        },
+        "verified": {
+          "revision": "b9c9644408dd7712331d520d4d7b3ba883df67aa",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_permissions_test.dart",
+          "line": 18,
+          "selector": "view-only Host monitoring still performs automatic registry adoption",
+          "sha256": "8880309cfd998d0fdb4699d96ab07263080d3cd1a5e7b2371eba5172d101c6f2"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-076.failure_atomicity",
+        "prior": {
+          "revision": "d3b75c54d5858c79e827b0844f33c0dbfc636218",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_failure_atomicity_test.dart",
+          "line": "14",
+          "selector": "M03 Direct registry adoption abort leaves no partial local setting",
+          "sha256": "e06d71436c8879b9612ae4f39c47fa440b33a88f8cfa1955e0c37cf072581404"
+        },
+        "verified": {
+          "revision": "d3b75c54d5858c79e827b0844f33c0dbfc636218",
+          "path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_failure_atomicity_test.dart",
+          "line": 15,
+          "selector": "failed local Direct registry adoption leaves no partial row",
+          "sha256": "e06d71436c8879b9612ae4f39c47fa440b33a88f8cfa1955e0c37cf072581404"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "AUX-078.concurrency",
+        "prior": {
+          "revision": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+          "path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+          "line": "13",
+          "selector": "M03 simultaneous Direct entitlement refreshes keep one cache row",
+          "sha256": "9dac3ddb2711da2d4029d2335e943604ceda1c1366e2e037eff3cce33dc0b33a"
+        },
+        "verified": {
+          "revision": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+          "path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+          "line": 14,
+          "selector": "M03 overlapping Direct entitlement refreshes persist one coherent cache",
+          "sha256": "9dac3ddb2711da2d4029d2335e943604ceda1c1366e2e037eff3cce33dc0b33a"
+        },
+        "match": true,
+        "scope": "locator only; semantic disposition unchanged",
+        "execution": "NOT_RUN"
       }
     ]
   }

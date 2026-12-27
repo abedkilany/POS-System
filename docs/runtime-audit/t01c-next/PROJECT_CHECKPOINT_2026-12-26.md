@@ -48,3 +48,11 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Canonical scope: 3025/3428 accepted (88.24%); 403 open (240 PARTIAL, 120 MISSING, 43 BLOCKED). M01 100, M02 126, M03 177. Historical planning remains separately tracked. T01c OPEN; all execution NOT_RUN.
 - Next: three separately scoped architects from the central checkpoint, one per tracking_manager, isolated branches; produce reviewed witness proposals and blocker evidence without overwriting the central ledger. Do not resume previous managers or workers. No tests, analyzer, build, app, Actions or main merge.
 - Decision artifact: CENTRAL_ACCEPTANCE_BATCH_06_2026-12-27.json.
+
+## 2026-12-27 — Central remediation batch 07
+
+- Owner D01–D09 approved for 76 keys, recorded at ac5dc64f2d0ebd18aa211169ebca542cd9702731; decisions do not close cases.
+- Source fixes: sales permissions 6d36e1949877f5cd12083fa053478f7210e6c537; accounting audit atomicity and aging cutoff 9d50fb206e0c16d165d8de180b78ab718cc3ddc2. 15 scoped M01 keys accepted NOT_RUN (3 sales permissions, 9 local audit failure-atomicity keys, 1 period boundary, 2 aging reversal axes). No general sync or full runtime certification.
+- Reverified all 22 M03 cited provenance exceptions at the original pinned revisions; source available, existing hashes match; corrected selector/line and filled missing hashes. No M03 status promotion.
+- Remaining {"M01":85,"M02":126,"M03":177}; canonical 3040/3428 accepted (88.6814%), 388 open (236 PARTIAL, 120 MISSING, 32 BLOCKED). All execution NOT_RUN. No old workers resumed; no tests/analyzer/build/app/Actions/main merge.
+- Work routing is historical at R2; use current gaps/requirements, owner decision artifact and batch 07. Next review other test-only and repair candidates; coordinate common source ownership before parallel work.
