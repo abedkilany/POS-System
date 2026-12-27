@@ -363,6 +363,10 @@ class _GoogleDriveBackupSettingsCard extends StatefulWidget {
 
 class _GoogleDriveBackupSettingsCardState
     extends State<_GoogleDriveBackupSettingsCard> {
+  bool get _canManageDriveSettings =>
+      !widget.store.runtime.identity.isClient &&
+      widget.store.security.hasPermission(AppPermission.backupManage);
+
   GoogleDriveBackupSettings? _settings;
   bool _saving = false;
   bool _hasChanges = false;
@@ -454,6 +458,7 @@ class _GoogleDriveBackupSettingsCardState
   }
 
   Future<GoogleDriveBackupSettings?> _save({bool? enabled}) async {
+    if (!_canManageDriveSettings) return null;
     final current = _settings;
     if (current == null) return null;
     final tr = AppLocalizations.of(context);
@@ -481,6 +486,7 @@ class _GoogleDriveBackupSettingsCardState
   }
 
   Future<void> _startConnect() async {
+    if (!_canManageDriveSettings) return;
     final tr = AppLocalizations.of(context);
     setState(() => _saving = true);
     try {
@@ -508,6 +514,7 @@ class _GoogleDriveBackupSettingsCardState
   }
 
   Future<void> _disconnect() async {
+    if (!_canManageDriveSettings) return;
     final tr = AppLocalizations.of(context);
     setState(() => _saving = true);
     await GoogleDriveBackupService.disconnect();
@@ -519,6 +526,7 @@ class _GoogleDriveBackupSettingsCardState
   }
 
   Future<void> _importGoogleCredentialsFile() async {
+    if (!_canManageDriveSettings) return;
     final tr = AppLocalizations.of(context);
     try {
       final result = await FilePicker.platform.pickFiles(
@@ -526,6 +534,7 @@ class _GoogleDriveBackupSettingsCardState
         allowedExtensions: const ['json'],
         withData: true,
       );
+      if (!mounted || !_canManageDriveSettings) return;
       if (result == null || result.files.isEmpty) return;
       final bytes = result.files.single.bytes;
       if (bytes == null || bytes.isEmpty) {
@@ -562,7 +571,7 @@ class _GoogleDriveBackupSettingsCardState
 
   void _handleDeveloperTap() {
     final tr = AppLocalizations.of(context);
-    if (_showAdvancedSetup) return;
+    if (!_canManageDriveSettings || _showAdvancedSetup) return;
     _developerTapCount += 1;
     if (_developerTapCount >= 5) {
       _developerTapCount = 0;
@@ -684,9 +693,10 @@ class _GoogleDriveBackupSettingsCardState
     if (settings == null) {
       return const Center(child: LinearProgressIndicator());
     }
-    final disabled = widget.store.runtime.identity.isClient;
+    final hostOnlyDisabled = widget.store.runtime.identity.isClient;
+    final disabled = !_canManageDriveSettings;
     final connected = settings.isAuthorized;
-    final showDeveloperSetup = _showAdvancedSetup;
+    final showDeveloperSetup = _showAdvancedSetup && _canManageDriveSettings;
     final googleConfigured =
         VpsControlPlaneSettings.load().apiBaseUrl.trim().isNotEmpty;
     return Container(
@@ -719,7 +729,7 @@ class _GoogleDriveBackupSettingsCardState
                       : Icons.keyboard_arrow_down),
                   const SizedBox(width: 8),
                   Switch(
-                    value: !disabled && connected && settings.enabled,
+                    value: !hostOnlyDisabled && connected && settings.enabled,
                     onChanged: disabled || _saving || !connected
                         ? null
                         : (value) => _save(enabled: value),
@@ -730,7 +740,7 @@ class _GoogleDriveBackupSettingsCardState
           ),
           if (_expanded) ...[
             const SizedBox(height: 8),
-            Text(disabled
+            Text(hostOnlyDisabled
                 ? tr.text('google_drive_backup_host_only')
                 : connected
                     ? tr.text('google_drive_backup_available_desc')
@@ -861,12 +871,12 @@ class _GoogleDriveBackupSettingsCardState
                 ),
                 FilledButton.icon(
                   onPressed:
-                      disabled || _saving || !connected ? null : _backupNow,
+                      hostOnlyDisabled || _saving || !connected ? null : _backupNow,
                   icon: const Icon(Icons.upload),
                   label: Text(tr.text('backup_now')),
                 ),
                 OutlinedButton.icon(
-                  onPressed: disabled || _saving || !connected
+                  onPressed: hostOnlyDisabled || _saving || !connected
                       ? null
                       : _downloadFromDrive,
                   icon: const Icon(Icons.download),
@@ -875,7 +885,7 @@ class _GoogleDriveBackupSettingsCardState
                 if (connected && settings.folderId.trim().isNotEmpty)
                   OutlinedButton.icon(
                     onPressed:
-                        disabled || _saving ? null : _copyDriveFolderLink,
+                        hostOnlyDisabled || _saving ? null : _copyDriveFolderLink,
                     icon: const Icon(Icons.folder_open_outlined),
                     label: Text(tr.text('copy_drive_folder_link')),
                   ),

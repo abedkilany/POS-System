@@ -150,70 +150,72 @@ class AssistantChatHistoryStore {
     final scopeHash = _scopeHash(store);
     final db = _database;
     final now = DateTime.now().toUtc().toIso8601String();
-    var resolvedConversationId = conversationId?.trim() ?? '';
-    var title = '';
-    if (resolvedConversationId.isNotEmpty) {
-      final existing = await db.customSelect(
-        'SELECT title FROM assistant_conversations WHERE id = ? AND scope_hash = ? LIMIT 1',
-        variables: <Variable<Object>>[
-          Variable<String>(resolvedConversationId),
-          Variable<String>(scopeHash),
-        ],
-      ).get();
-      if (existing.isEmpty) resolvedConversationId = '';
-      if (existing.isNotEmpty) title = existing.first.read<String>('title');
-    }
-
-    if (resolvedConversationId.isEmpty) {
-      resolvedConversationId = _newId('conversation');
-      title = _titleFromQuestion(userContent);
+    return db.transaction(() async {
+      var resolvedConversationId = conversationId?.trim() ?? '';
+      var title = '';
+      if (resolvedConversationId.isNotEmpty) {
+        final existing = await db.customSelect(
+          'SELECT title FROM assistant_conversations WHERE id = ? AND scope_hash = ? LIMIT 1',
+          variables: <Variable<Object>>[
+            Variable<String>(resolvedConversationId),
+            Variable<String>(scopeHash),
+          ],
+        ).get();
+        if (existing.isEmpty) resolvedConversationId = '';
+        if (existing.isNotEmpty) title = existing.first.read<String>('title');
+      }
+  
+      if (resolvedConversationId.isEmpty) {
+        resolvedConversationId = _newId('conversation');
+        title = _titleFromQuestion(userContent);
+        await db.customInsert(
+          '''
+          INSERT INTO assistant_conversations
+            (id, scope_hash, title, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?)
+          ''',
+          variables: <Variable<Object>>[
+            Variable<String>(resolvedConversationId),
+            Variable<String>(scopeHash),
+            Variable<String>(title),
+            Variable<String>(now),
+            Variable<String>(now),
+          ],
+        );
+      }
+  
+      final exchangeId = _newId('turn');
       await db.customInsert(
         '''
-        INSERT INTO assistant_conversations
-          (id, scope_hash, title, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO assistant_chat_turns
+          (id, conversation_id, scope_hash, user_content, assistant_content,
+           assistant_status, attachment_name, reports_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, '', 'pending', ?, '[]', ?, ?)
         ''',
         variables: <Variable<Object>>[
+          Variable<String>(exchangeId),
           Variable<String>(resolvedConversationId),
           Variable<String>(scopeHash),
-          Variable<String>(title),
+          Variable<String>(userContent),
+          Variable<String>(attachmentName ?? ''),
           Variable<String>(now),
           Variable<String>(now),
         ],
       );
-    }
-
-    final exchangeId = _newId('turn');
-    await db.customInsert(
-      '''
-      INSERT INTO assistant_chat_turns
-        (id, conversation_id, scope_hash, user_content, assistant_content,
-         assistant_status, attachment_name, reports_json, created_at, updated_at)
-      VALUES (?, ?, ?, ?, '', 'pending', ?, '[]', ?, ?)
-      ''',
-      variables: <Variable<Object>>[
-        Variable<String>(exchangeId),
-        Variable<String>(resolvedConversationId),
-        Variable<String>(scopeHash),
-        Variable<String>(userContent),
-        Variable<String>(attachmentName ?? ''),
-        Variable<String>(now),
-        Variable<String>(now),
-      ],
-    );
-    await db.customUpdate(
-      'UPDATE assistant_conversations SET updated_at = ? WHERE id = ? AND scope_hash = ?',
-      variables: <Variable<Object>>[
-        Variable<String>(now),
-        Variable<String>(resolvedConversationId),
-        Variable<String>(scopeHash),
-      ],
-    );
-    return AssistantPendingExchange(
-      conversationId: resolvedConversationId,
-      conversationTitle: title,
-      exchangeId: exchangeId,
-    );
+      await db.customUpdate(
+        'UPDATE assistant_conversations SET updated_at = ? WHERE id = ? AND scope_hash = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(now),
+          Variable<String>(resolvedConversationId),
+          Variable<String>(scopeHash),
+        ],
+      );
+      return AssistantPendingExchange(
+        conversationId: resolvedConversationId,
+        conversationTitle: title,
+        exchangeId: exchangeId,
+      );
+    });
   }
 
   Future<AssistantPendingExchange?> retryExchange(

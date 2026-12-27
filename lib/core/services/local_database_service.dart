@@ -632,6 +632,11 @@ class LocalDatabaseService {
   static Future<void> setString(String key, String value) =>
       _localDatabaseServiceImplementation.setString(key, value);
 
+  /// Atomically persist a group of ordinary scalar settings on SQLite.
+  /// Secure identity and typed/sync entities use their own write paths.
+  static Future<void> setScalarStringsAtomically(Map<String, String> values) =>
+      _localDatabaseServiceImplementation.setScalarStringsAtomically(values);
+
   static bool containsKey(String key) =>
       _localDatabaseServiceImplementation.containsKey(key);
 

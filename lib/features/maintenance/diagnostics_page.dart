@@ -10,6 +10,7 @@ import '../../core/services/startup_timing_service.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../core/localization/app_localizations.dart';
 import 'maintenance_service.dart';
+import '../../models/user_role.dart';
 
 class DiagnosticsPage extends StatefulWidget {
   const DiagnosticsPage({super.key, required this.store});
@@ -154,6 +155,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
   }
 
   Future<void> _cleanupOldLogs() async {
+    if (!widget.store.security.hasPermission(AppPermission.maintenanceManage)) return;
     final tr = AppLocalizations.of(context);
     final deletedApp = await AppLogger.cleanup();
     await _refresh();
@@ -169,6 +171,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
   }
 
   Future<void> _clearTechnicalLogs({bool includeImportant = true}) async {
+    if (!widget.store.security.hasPermission(AppPermission.maintenanceManage)) return;
     final tr = AppLocalizations.of(context);
     await AppLogger.deleteAll(includeImportant: includeImportant);
     await _refresh();
@@ -798,12 +801,14 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
                   },
                 ),
                 OutlinedButton.icon(
-                  onPressed: _loading ? null : _cleanupOldLogs,
+                  onPressed: _loading || !widget.store.security.hasPermission(AppPermission.maintenanceManage)
+                      ? null : _cleanupOldLogs,
                   icon: const Icon(Icons.cleaning_services_outlined),
                   label: Text(tr.text('delete_old_non_important_logs')),
                 ),
                 OutlinedButton.icon(
-                  onPressed: _loading ? null : () => _clearTechnicalLogs(),
+                  onPressed: _loading || !widget.store.security.hasPermission(AppPermission.maintenanceManage)
+                      ? null : () => _clearTechnicalLogs(),
                   icon: const Icon(Icons.delete_outline),
                   label: Text(tr.text('clear_all_technical_logs')),
                 ),

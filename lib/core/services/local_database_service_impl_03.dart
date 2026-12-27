@@ -121,6 +121,32 @@ extension _LocalDatabaseServiceImplPart3
     await _writeRawScalarValueImmediate(key, value);
   }
 
+  Future<void> setScalarStringsAtomically(Map<String, String> values) async {
+    final staged = Map<String, String>.of(values);
+    if (staged.keys.any((key) =>
+        key == _appIdentityKey ||
+        SyncSqliteStore.isSqliteBackedKey(key) ||
+        BusinessSqliteStore.isTypedEntityKey(key))) {
+      throw ArgumentError('Only ordinary scalar settings can be grouped.');
+    }
+    final db = SqliteMigrationManager.database;
+    if (_memoryStore == null && _webStore == null && _sqliteReady) {
+      if (db == null) throw StateError('SQLite settings database is unavailable.');
+      await db.transaction(() async {
+        for (final entry in staged.entries) {
+          await BusinessSqliteStore.saveKeyJson(db, entry.key, entry.value);
+        }
+      });
+      // No partially updated cache if any durable write rolls back.
+      _sqliteMirror.addAll(staged);
+      return;
+    }
+    // Non-SQLite backends retain their existing persistence behavior.
+    for (final entry in staged.entries) {
+      await setString(entry.key, entry.value);
+    }
+  }
+
   bool containsKey(String key) {
     if (_pendingScalarDeletes.contains(key)) return false;
     if (_pendingScalarWrites.containsKey(key)) return true;

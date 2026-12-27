@@ -821,18 +821,20 @@ Future<void> saveKeyJson(
 
   // Settings and scalar app state get their own typed table. local_key_values
   // remains as a compatibility mirror for older diagnostics/exports.
-  await db.customInsert(
-    '''
-      INSERT OR REPLACE INTO settings (key, value, updated_at)
-      VALUES (?, ?, ?)
-      ''',
-    variables: <Variable<Object>>[
-      Variable<String>(key),
-      Variable<String>(value),
-      Variable<String>(DateTime.now().toUtc().toIso8601String()),
-    ],
-  );
-  await _saveLocalMirrorValue(db, key, value);
+  await db.transaction(() async {
+    await db.customInsert(
+      '''
+        INSERT OR REPLACE INTO settings (key, value, updated_at)
+        VALUES (?, ?, ?)
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(key),
+        Variable<String>(value),
+        Variable<String>(DateTime.now().toUtc().toIso8601String()),
+      ],
+    );
+    await _saveLocalMirrorValue(db, key, value);
+  });
 }
 
 Future<void> upsertEntityPayload(

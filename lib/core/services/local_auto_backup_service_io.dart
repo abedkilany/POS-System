@@ -90,16 +90,13 @@ class LocalAutoBackupService {
   }
 
   static Future<void> saveSettings(LocalAutoBackupSettings settings) async {
-    await LocalDatabaseService.setString(
-        _enabledKey, settings.enabled ? 'true' : 'false');
-    await LocalDatabaseService.setString(
-        _locationKey, settings.locationPath.trim());
-    await LocalDatabaseService.setString(
-        _dailyCountKey, settings.dailyCount.clamp(1, 365).toString());
-    await LocalDatabaseService.setString(
-        _weeklyCountKey, settings.weeklyCount.clamp(1, 52).toString());
-    await LocalDatabaseService.setString(
-        _monthlyCountKey, settings.monthlyCount.clamp(1, 24).toString());
+    await LocalDatabaseService.setScalarStringsAtomically({
+      _enabledKey: settings.enabled ? 'true' : 'false',
+      _locationKey: settings.locationPath.trim(),
+      _dailyCountKey: settings.dailyCount.clamp(1, 365).toString(),
+      _weeklyCountKey: settings.weeklyCount.clamp(1, 52).toString(),
+      _monthlyCountKey: settings.monthlyCount.clamp(1, 24).toString(),
+    });
   }
 
   static Future<String> defaultLocationPath() async {

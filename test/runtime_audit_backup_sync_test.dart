@@ -93,7 +93,7 @@ void main() {
       expect(draft, contains('monthlyCount:'));
       expect(save, contains('GoogleDriveBackupService.saveSettings(next)'));
       expect(save, contains('google_drive_backup_settings_saved'));
-      expect(drive, contains('value: !disabled && connected && settings.enabled'));
+      expect(drive, contains('value: !hostOnlyDisabled && connected && settings.enabled'));
       expect(drive, contains('disabled || _saving || !connected'));
     },
   );
