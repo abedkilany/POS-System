@@ -43,3 +43,17 @@ Sub-batch 1 (assignment rows 1–8) is committed. Sub-batch 2 (rows 9–17) has 
 `test/runtime_audit_m01_r4_expense_batch1_test.dart` SHA-256: `44f346ee8f59031380e5d30bb07f9179eb0aa1d9af388d4c002642ba6af7a137`.
 
 Next assigned ID: `ACC-012.reversal` (assignment row 18). The following two rows, `ACC-012.sync` and `ACC-013.reversal`, will be traced and referred if the source/API gap is confirmed. No tests, analyzer, build, application, or Actions were run.
+
+## Sub-batch 3: assignment rows 18–20
+
+| Seq | Requirement | Reviewed candidate / result | Revision and SHA-256 | Next |
+| ---: | --- | --- | --- | --- |
+| 18 | `ACC-012.reversal` | Source trace at `lib/core/services/accounting_service_cash_transfers.dart:502-553` exposes `settleCheque` and `bounceCheque` pending-to-terminal transitions only; there is no cheque reversal/compensation API in the route. Owner Decision 05 applies; refer the missing recovery boundary to the central architect, keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source not modified | 19 |
+| 19 | `ACC-012.sync` | Added `full-store snapshot carries the persisted cheque identity and state` (line 1495) in `test/runtime_audit_w04_cash_cheque_behavior_test.dart`. It asserts the full-store payload carries cheque identity, pending status, notes, and amount. Current routing has `cash_accounting_delta` handling but no cheque snapshot collection; central implementation referral required. The test is `NOT_RUN` and does not establish peer delivery/isolation. | `cd4a6ee`; W04 test SHA-256 below | 20 |
+| 20 | `ACC-013.reversal` | Same source boundary as row 18: bounce is one-way pending-to-bounced with no cheque reversal/compensation route. Refer to central architect under Owner Decision 05; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source not modified | Batch 2 row 21 |
+| 21 | `ACC-013.sync` | The same full-store test (line 1495) additionally creates and bounces a cheque, then checks bounced status, persisted note, and amount in the serialized snapshot. The test is `NOT_RUN`; peer receipt/ACK and company isolation remain unverified. | `cd4a6ee`; W04 test SHA-256 below | 22 |
+| 22 | `ACC-017.reversal` | Source trace of `createFixedAsset` at `lib/core/services/accounting_service_fixed_assets.dart`, together with the accounting feature routes, shows asset registration and linked accounting creation but no fixed-asset reverse/delete entry point in the source. Refer the missing recovery/compensation boundary to central under Owner Decision 05; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source not modified | 23 |
+
+`test/runtime_audit_w04_cash_cheque_behavior_test.dart` SHA-256 after rows 18–21: `59aa1fd3bac613dab12e4656ac95a12ff561e5d7e5c4e4f1aba903265f460736`.
+
+Batch 1 (rows 1–20) has candidate evidence or specific referral documented. Batch 2 rows 21–22 are in progress and both remain `NOT_RUN`; no ledger acceptance was claimed. Next assigned ID: `ACC-017.sync` (batch 2, assignment row 23). Continue with the next row without re-opening the previous row inventory.
