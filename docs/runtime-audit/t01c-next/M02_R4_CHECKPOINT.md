@@ -124,3 +124,17 @@ R10 batch 2 sequences 21–35 are reviewed. Next is sequence 36, `INV-003.retry_
 ## Resume point
 
 R10 batch 2 sequences 21–40 are reviewed. Next is sequence 41, `SEC-011.failure_atomicity`. A concrete transfer reversal witness was found; the product replay and replacement failure boundaries remain open and do not stop the next rows.
+
+## R10 batch 3 — sequences 41–43
+
+| Seq | Requirement | Candidate evidence reviewed | What it supports | Remaining boundary / referral |
+|---:|---|---|---|---|
+| 41 | `SEC-011.failure_atomicity` | `test/runtime_audit_w16_security_accounts_test.dart`, R4 test commit `0ebeeff8aaab9c7d40a489f5833112b4e3c506a7`, SHA-256 `4bba39223e389723696d6c486e36b5cdd624d28f92b1c63b287d96f3493575aa`, selector `AUD-T01C-W16-SEC-011 recovery rejects malformed identity before local mutation` | Invalid recovery identity is rejected before the cached store ID changes. | No late SQLite failure is injected and no remote/local postimage is compared. Keep partial. |
+| 42 | `SEC-012.failure_atomicity` | Same W16 pinned file/commit/hash; selector `AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update` | Authorization denial causes no remote call; a controlled remote success changes the local owner credential. | No failure between remote success and local SQLite/secret persistence is injected; no compensation or secure-storage postimage is shown. Keep partial. |
+| 43 | `SEC-013.failure_atomicity` | The R10 ledger names `test/runtime_audit_t01c_m02_w1_registration_local_failure_atomicity_test.dart` but has no witness revision; that file is absent at R10 base. Reviewed source: `login_gate_page_methods_02.dart:193–220` and `app_store_access_auth.dart:336–412`. | The registration flow caches the successful remote result before local recovery. Local recovery mutates `_appIdentity` before writing `app_identity_v1`, then provisions the owner and saves users/state. The registered failure description says local identity persistence failure leaves changed memory/token cache but no durable identity/owner. | The referenced test is not present in this R10 tree, so the claim is not independently pinned here. This is a precise split-write defect candidate; refer it to the central architect, keep partial, and do not edit app code in M02. |
+
+## R10 M02 assignment complete
+
+All 43 assigned IDs (batch 1: 1–20; batch 2: 21–40; batch 3: 41–43) have a row-level review disposition above. The branch adds two focused SEC-014 local persistence/restart test declarations and identifies existing exact pinned witnesses where available. Unpinned/mismatched evidence, source-level splits, and contract gaps are separately stated. No R10 status is marked accepted; all runtime execution remains `NOT_RUN`. Central review is still required.
+
+No tests, analyzer, build, app, or Actions were run. No Pull Request was opened. No central ledger or application code was edited; no merge to `main` or another architect branch was made.
