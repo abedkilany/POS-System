@@ -10,4 +10,5 @@ class SyncState {
   final Map<String, Map<String, Map<String, dynamic>>> sqliteDirtyBusinessRows =
       <String, Map<String, Map<String, dynamic>>>{};
   int syncSequence = 0;
+  Future<void> maintenanceTail = Future<void>.value();
 }

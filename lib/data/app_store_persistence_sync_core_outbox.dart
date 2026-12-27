@@ -383,7 +383,56 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     return 'local';
   }
 
-  Future<void> _reconcileUnsyncedChangesWithQueue() async {
+  // Serialize maintenance operations with each other. Other sync paths retain
+  // their existing coordination; publish only affected IDs, not whole lists.
+  Future<T> _serializeSyncMaintenance<T>(Future<T> Function() action) async {
+    final previous = _appStoreState.sync.maintenanceTail;
+    final finished = Completer<void>();
+    _appStoreState.sync.maintenanceTail = finished.future;
+    await previous;
+    try {
+      return await action();
+    } finally {
+      finished.complete();
+    }
+  }
+
+  Future<void> _commitSyncMaintenance({
+    List<SyncQueueItem> queueUpserts = const [],
+    Set<String> queueDeletes = const {},
+    Set<String> changeDeletes = const {},
+  }) async {
+    final sqlite = LocalDatabaseService.isSqliteAuthoritative;
+    if (sqlite) {
+      await LocalDatabaseService.commitSyncMaintenance(
+        queueUpserts: queueUpserts,
+        queueDeletes: queueDeletes,
+        changeDeletes: changeDeletes,
+      );
+    }
+    final upsertIds = queueUpserts.map((item) => item.id).toSet();
+    _syncQueue.removeWhere((item) => queueDeletes.contains(item.id));
+    for (final item in queueUpserts) {
+      final index = _syncQueue.indexWhere((existing) => existing.id == item.id);
+      if (index < 0) {
+        _syncQueue.add(item);
+      } else {
+        _syncQueue[index] = item;
+      }
+    }
+    _syncChanges.removeWhere((item) => changeDeletes.contains(item.id));
+    if (sqlite) {
+      _sqliteDirtySyncQueue.removeWhere((item) =>
+          queueDeletes.contains(item.id) || upsertIds.contains(item.id));
+      _sqliteDirtySyncChanges.removeWhere((item) => changeDeletes.contains(item.id));
+    } else {
+      // Preserve existing behavior for non-SQLite backends.
+      await _saveSyncStateOnly();
+    }
+  }
+
+  Future<void> _reconcileUnsyncedChangesWithQueue() =>
+      _serializeSyncMaintenance(() async {
     final identity = appIdentity;
     final isRemoteClient = identity.isClient &&
         (identity.activeSyncTransportNormalized == 'direct' ||
@@ -397,6 +446,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       for (final item in _syncQueue.where((item) => item.target == target))
         item.changeId: item,
     };
+    final staged = <SyncQueueItem>[];
     var repaired = 0;
     var reset = 0;
     final now = DateTime.now();
@@ -414,7 +464,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
           createdAt: change.createdAt,
           updatedAt: now,
         );
-        _syncQueue.add(item);
+        staged.add(item);
         queueByChangeId[change.id] = item;
         repaired++;
       } else if (existing.status == 'synced') {
@@ -424,22 +474,21 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
           updatedAt: now,
           clearNextRetryAt: true,
         );
-        final index = _syncQueue.indexOf(existing);
-        if (index >= 0) _syncQueue[index] = repairedItem;
+        staged.add(repairedItem);
         queueByChangeId[change.id] = repairedItem;
         reset++;
       }
     }
 
-    if (repaired == 0 && reset == 0) return;
-    await _saveSyncStateOnly();
+    if (staged.isEmpty) return;
+    await _commitSyncMaintenance(queueUpserts: staged);
     SyncDiagnosticsLog.add(
       '[SYNC_TRACE] syncQueue:reconciled role=${identity.deviceRole.name} '
       'target=$target repaired=$repaired reset=$reset '
       'unsynced=${_syncChanges.where((item) => !item.isSynced).length} '
       'queue=${_syncQueue.length}',
     );
-  }
+  });
 
   Sale _saleSyncMetaPreview(
     Sale item,

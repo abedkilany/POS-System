@@ -224,18 +224,24 @@ extension _AppStoreSyncApplyQueueRecovery on AppStore {
   Future<void> _recoverStaleInProgressSyncQueueDomainImpl({
     String? target,
     Duration staleAfter = const Duration(seconds: 45),
-  }) async {
+  }) =>
+      _serializeSyncMaintenance(() async {
     final now = DateTime.now();
+    final staged = List<SyncQueueItem>.of(_syncQueue);
     final changed = const SyncQueueRecoveryService().recoverStaleInProgress(
-      queue: _syncQueue,
+      queue: staged,
       now: now,
       staleAfter: staleAfter,
       target: target,
     );
     if (!changed) return;
-    await _saveSyncStateOnly();
+    final updated = <SyncQueueItem>[
+      for (var i = 0; i < staged.length; i++)
+        if (!identical(staged[i], _syncQueue[i])) staged[i],
+    ];
+    await _commitSyncMaintenance(queueUpserts: updated);
     notifyListeners();
-  }
+  });
 
 
   Future<void> _recoverSubmittedSyncQueueDomainImpl({String? target}) async {

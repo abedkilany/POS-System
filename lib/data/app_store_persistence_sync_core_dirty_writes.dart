@@ -561,7 +561,8 @@ extension _AppStorePersistenceSyncCoreDirtyWrites on AppStore {
   }
 
 
-  Future<int> clearLocalOnlyPendingSyncChanges() async {
+  Future<int> clearLocalOnlyPendingSyncChanges() =>
+      _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.syncManage);
     final invalidChangeIds = _syncChanges
         .where(
@@ -574,21 +575,21 @@ extension _AppStorePersistenceSyncCoreDirtyWrites on AppStore {
         .toSet();
     if (invalidChangeIds.isEmpty) return 0;
 
-    final beforeQueue = _syncQueue.length;
-    _syncQueue.removeWhere(
-      (item) => invalidChangeIds.contains(item.changeId) && !item.isSynced,
-    );
-    final removedQueueRows = beforeQueue - _syncQueue.length;
+    final queueDeletes = _syncQueue
+        .where((item) => invalidChangeIds.contains(item.changeId) && !item.isSynced)
+        .map((item) => item.id)
+        .toSet();
+    final retainedChangeIds = _syncQueue
+        .where((item) => !queueDeletes.contains(item.id))
+        .map((item) => item.changeId)
+        .toSet();
+    final changeDeletes = invalidChangeIds.difference(retainedChangeIds);
 
-    final queuedInvalidIds = _syncQueue.map((item) => item.changeId).toSet();
-    _syncChanges.removeWhere(
-      (change) =>
-          invalidChangeIds.contains(change.id) &&
-          !queuedInvalidIds.contains(change.id),
+    await _commitSyncMaintenance(
+      queueDeletes: queueDeletes,
+      changeDeletes: changeDeletes,
     );
-
-    await _saveSyncStateOnly();
     notifyListeners();
-    return removedQueueRows;
-  }
+    return queueDeletes.length;
+  });
 }

@@ -629,6 +629,18 @@ class LocalDatabaseService {
   static Future<void> upsertSyncQueueItems(List<SyncQueueItem> items) =>
       _localDatabaseServiceImplementation.upsertSyncQueueItems(items);
 
+  /// Persist only the queue/history rows affected by sync maintenance.
+  static Future<void> commitSyncMaintenance({
+    required List<SyncQueueItem> queueUpserts,
+    required Set<String> queueDeletes,
+    required Set<String> changeDeletes,
+  }) =>
+      _localDatabaseServiceImplementation.commitSyncMaintenance(
+        queueUpserts: queueUpserts,
+        queueDeletes: queueDeletes,
+        changeDeletes: changeDeletes,
+      );
+
   static Future<void> setString(String key, String value) =>
       _localDatabaseServiceImplementation.setString(key, value);
 

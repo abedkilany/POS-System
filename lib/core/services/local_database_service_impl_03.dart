@@ -76,6 +76,35 @@ extension _LocalDatabaseServiceImplPart3
     _sqliteMirror.remove(SyncSqliteStore.syncQueueKey);
   }
 
+  Future<void> commitSyncMaintenance({
+    required List<SyncQueueItem> queueUpserts,
+    required Set<String> queueDeletes,
+    required Set<String> changeDeletes,
+  }) async {
+    final db = SqliteMigrationManager.database;
+    if (!_sqliteReady || db == null) {
+      throw StateError('SQLite sync database is unavailable.');
+    }
+    await db.transaction(() async {
+      for (final id in queueDeletes) {
+        await db.customStatement(
+          'DELETE FROM sync_queue WHERE id = ?', <Object?>[id],
+        );
+      }
+      for (final id in changeDeletes) {
+        await db.customStatement(
+          'DELETE FROM pending_sync_changes WHERE event_id = ?', <Object?>[id],
+        );
+        await db.customStatement(
+          'DELETE FROM sync_events WHERE id = ?', <Object?>[id],
+        );
+      }
+      await SyncSqliteStore.upsertSyncQueueItems(db, queueUpserts);
+    });
+    _sqliteMirror.remove(SyncSqliteStore.syncChangesKey);
+    _sqliteMirror.remove(SyncSqliteStore.syncQueueKey);
+  }
+
   Future<void> setString(String key, String value) async {
     if (key == _appIdentityKey) {
       if (_memoryStore != null || _webStore != null) {
