@@ -21,6 +21,12 @@
 - Test `test/runtime_audit_t01c_m02_w1_support_reset_retry_recovery_test.dart`, selector `AUD-T01C-M02-W1-SEC-010 reset write failure preserves cache and durable user before retry` (NOT_RUN), checks cached, typed-row, settings and local_key_values preimages after injected app_users insert failure, then successful retry, mirror agreement and reload. SHA-256 `26a4878d0ecfc62839852e87e3d776d8d4acd985a5a7769912abc2de76b9ed1a`.
 - `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps SEC-010 to the source, selector and commit; the row stays open for independent review. Next R10 central repair row: BAR-003.failure_atomicity.
 
+## Central repair continuation — BAR-003
+
+- Commit `1130d78f1a96b6b986b70d9d93c7428e7a016984` (`Persist generated product barcodes as one batch [skip ci]`) changes the public “Generate missing barcodes” route to stage unique values and submit one product update batch. SQLite commits all affected product rows, their individual update events/queue entries and audit entries together; cache and mirror update only after commit. Non-SQLite backends keep the existing per-product route.
+- Test `test/runtime_audit_t01c_m02_w1_batch_barcode_failure_atomicity_test.dart`, selector `AUD-T01C-M02-W1-BAR-003 batch failure rolls back all product and outbox state` (NOT_RUN), injects a later product write failure, checks all product/cache/mirror/event preimages, then retries and checks durable event/queue/mirror and reload postimages. SHA-256 `333310e7acc6afdf9b0d4ca87cfcd48822a6fa98c3bbd22eeef380c2ec731fd1`.
+- `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps BAR-003 to source, witness and commit; the requirement remains open for independent review. Next central-repair rows: QUO-002.failure_atomicity and ACC-011.sync.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
