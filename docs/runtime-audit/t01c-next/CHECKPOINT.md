@@ -344,3 +344,11 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - One M03 key accepted NOT_RUN: AUX-034.failure_atomicity. Authored Windows-only service test injects HTTP 503, hash rejection, later SQLite metadata fault, and retries with a valid artifact; no installer launch. Actual installation, filesystem crash recovery, cross-path concurrency, UI end-to-end and cleanup failure are not certified.
 - Canonical: 3059/3428 accepted (89.2357%); 369 open (220 PARTIAL, 120 MISSING, 29 BLOCKED). M01=85, M02=119, M03=165. 43 open rows provisionally classified implementation defects. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
 - See CENTRAL_ACCEPTANCE_BATCH_13_2026-12-27.json and R9_REMEDIATION_ROUTING_2026-12-27.csv. Continue central remediation before assigning new architects.
+
+## Central defect remediation R1 — first batch
+
+Branch `audit/t01c/next/central-defect-remediation-r1` starts at the requested checkpoint `18c858fec767b2090a733a87079c14d87c8719e7`. Batch 1 addresses `SET-018.failure_atomicity` by persisting barcode sound, vibration, and volume settings in one SQLite transaction and updating the Settings UI only after persistence succeeds. The failure-injection regression test is recorded as `NOT_RUN`; no acceptance status changed. Source/test commit: `7ed150db` (`fix(settings): persist scanner feedback atomically`).
+
+`CENTRAL_DEFECT_REMEDIATION_R1.csv` tracks all 43 rows categorized `IMPLEMENTATION_DEFECT` in `gap-triage.csv`, including source/test references, remediation state, commit, and execution. The remaining 42 rows are still open. This remediation record does not revise the central evidence ledger or claim acceptance.
+
+The task request states 3,059 statically accepted and 369 open. The checkpoint and handover files at the pinned source revision instead report 1,899 accepted and 1,529 open. This discrepancy is preserved for central reconciliation; no denominator or status was changed here. No tests, Analyzer, Build, app, or Actions were run.
