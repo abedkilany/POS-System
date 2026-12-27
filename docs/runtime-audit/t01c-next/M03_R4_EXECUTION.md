@@ -88,3 +88,45 @@ Batch 1 still has IDs 6–20. The next key is `AUX-025.concurrency`; continue in
 ## Resume point after batch 1, slice 2
 
 Batch 1 IDs 11–20 remain. Next key is `AUX-027.restart`. Continue without redoing prior inventory; keep the ledger unchanged and commit the next 5–10 IDs as a separate slice.
+
+## Batch 1 — IDs 11–15
+
+
+### 11. `AUX-027.restart` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_google_drive_auto_restart_test.dart`; selector: automatic Google Drive success checkpoint survives store reopen
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `04a6da5f34206b0fe9537a6a726300bd3be15621f42b604c17599274b9a01081`.
+- **Review note:** The pinned test uses a file-backed SQLite fixture, performs the mocked Drive upload, closes/reopens the store, and compares settings and the saved success checkpoint. It still invokes `createBackupNow` directly; the R10 trigger requirement remains blocked by the no-clock-seam 02:15 gate recorded for AUX-027.cross_module.
+
+### 12. `AUX-051.calculation` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_assistant_pdf_calculation_test.dart`; selector: assistant PDF export uses the calculated sales summary
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `77ea0f1f1584e02760b9d07f19817aca9f6406415b3336ca19877f7188e889f9`.
+- **Review note:** The candidate runs the real sales-summary tool, asserts one invoice and gross USD 36, passes that report through the PDF button, and reads the emitted PDF header. The output text/content is not decoded, so the exact number in the PDF remains unproven and the key remains PARTIAL.
+
+### 13. `AUX-058.concurrency` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_shutdown_concurrency_test.dart`; selector: M03 overlapping graceful database shutdowns preserve committed data
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `745f2fc6b95991a353f58edfe687036a861363b52284af7f27409ae41b424985`.
+- **Review note:** The file-backed witness proves two overlapping shutdown-helper calls preserve a committed SQLite row after reopen. It does not invoke the Windows close-request callback or the application active-exit guard; those remain the precise missing parent boundary.
+
+### 14. `AUX-069.concurrency` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_direct_setup_claim_concurrency_test.dart`; selector: overlapping Direct Setup taps issue only one pending claim
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `ba995549c48ea217284d54fb23b4951a8b051a68699f64049871fc3d7a629033`.
+- **Review note:** The witness holds a pre-claim request and confirms a second tap cannot issue another claim. It injects failure before any successful claim, so post-claim rollback/interleaving is not covered; preserve PARTIAL.
+
+### 15. `AUX-069.cross_module` — PARTIAL
+
+- **Action:** `AUTHOR_OR_EXTEND_SCOPED_WITNESS`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_direct_setup_success_flow_test.dart`; selector: Sync Setup completes a successful Direct pairing and snapshot
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `e9667ffc57098fb834c74fa60810c6ede59477c2ab518229f6940cfdb36ac524`.
+- **Review note:** Extended the Direct setup witness to export a full snapshot from a separate Host fixture containing a named product, then pair a fresh Client fixture and assert the imported product in the Client store after the real setup flow. Both fixtures use the same declared store scope; execution remains NOT_RUN.
+
+## Resume point after batch 1, slice 3
+
+Batch 1 IDs 16–20 remain. Next key is `AUX-002.retry_idempotency`. Continue with the pinned source/witness evidence review, record any exact uncovered semantics, and proceed to batch 2 after sequence 20.
