@@ -12,13 +12,30 @@ import 'package:ventio/features/settings/settings_page.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
+class _M03UpdateLaunchRecorder extends AppUpdateService {
+  _M03UpdateLaunchRecorder({required super.client});
+
+  final launches = <String>[];
+
+  @override
+  Future<void> launchInstaller(String installerPath) async {
+    launches.add(installerPath);
+    throw StateError('M03 injected installer handoff stop');
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
     'M03 Settings download hands the validated installer path to update UI',
     (tester) async {
-      final fixture = await m03OpenWidgetFixture(tester);
+      final directory = await Directory.systemTemp.createTemp('m03-update-handoff-');
+      addTearDown(() => directory.delete(recursive: true));
+      final databaseFile = File('${directory.path}/store.sqlite');
+      var fixture = (await tester.runAsync(
+        () => M03Fixture.open(file: databaseFile),
+      ))!;
       addTearDown(fixture.close);
       m03UseWideView(tester);
       AppUpdateService.status.value = const AppUpdateUiState();
@@ -54,7 +71,8 @@ void main() {
         );
       });
       addTearDown(manifestClient.close);
-      setAppUpdateServiceForTesting(AppUpdateService(client: manifestClient));
+      final service = _M03UpdateLaunchRecorder(client: manifestClient);
+      setAppUpdateServiceForTesting(service);
       addTearDown(() => setAppUpdateServiceForTesting(null));
 
       await http.runWithClient(() async {
@@ -98,6 +116,27 @@ void main() {
         expect(find.textContaining(tr.text('update_downloaded')), findsOneWidget);
         expect(find.widgetWithText(FilledButton, tr.text('update_now')),
             findsOneWidget);
+
+        // Exercise the receiving service boundary with a recorder that stops
+        // before any operating-system installer launch or app exit.
+        await tester.tap(find.widgetWithText(FilledButton, tr.text('update_now')));
+        await tester.pumpAndSettle();
+        expect(service.launches, <String>[installedPath]);
+
+        // A fresh service/store instance must restore the same validated path
+        // and leave its independently written artifact readable after reopen.
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpAndSettle();
+        await tester.runAsync(fixture.close);
+        fixture = (await tester.runAsync(
+          () => M03Fixture.open(file: databaseFile),
+        ))!;
+        addTearDown(fixture.close);
+        expect(
+          await AppUpdateService().getDownloadedInstallerPath(update),
+          installedPath,
+        );
+        expect(await installer.readAsBytes(), payload);
       }, () => manifestClient);
     },
     skip: !Platform.isWindows,

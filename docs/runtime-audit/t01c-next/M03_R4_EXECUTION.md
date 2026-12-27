@@ -410,3 +410,80 @@ Next R10 assignment is `SYS-007.retry_idempotency` (sequence 41). Continue in as
 ## Resume point after batch 3, slice 2
 
 Batch 3 IDs 41–50 are recorded; next R10 assignment is `AUX-003.cross_module` (sequence 51).
+
+## Batch 4 — IDs 51–60
+
+
+### 51. `AUX-004.reversal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/sync_unified/unified_snapshot_lifecycle.dart`; selector/route: UnifiedSnapshotLifecycle.applyEnvelope → cleanupSoftDeletedRecords
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `4028a9c3a1e757b3c73830e355a7ee59eb13644f35f6c45e355f434f67b5c622`.
+- **Review note:** Static trace: applyEnvelope imports the snapshot, then conditionally invokes cleanupSoftDeletedRecords (`unified_snapshot_lifecycle.dart:35-43`). Cleanup removes expired records from in-memory collections and rebuilds indexes before `_saveSyncStateOnly()` (`app_store_persistence_sync_core_maintenance.dart:139-259`). A persistence failure may leave the app-visible preimage changed while durable state remains old; no rollback is visible in this route. **Referral to central architect as a potential atomicity/reversal defect**, unconfirmed because tests cannot run here. No code changed.
+
+### 52. `AUX-011.concurrency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_auto_direct_sync_concurrency_test.dart`; selector/route: overlapping automatic Direct starts share one in-flight client bootstrap
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current source/witness SHA-256: `2a4f175a65bd43bd8573bdc398d7be37c49ce4b8a230834b08032bfd2adc2247`.
+- **Review note:** Startup schedules LAN and Direct auto controllers after login (`app_split_01.dart:128-137`). The pinned direct-controller overlap witness covers an ICE bootstrap only, not the startup-to-controller route or concurrent LAN and Direct transitions. The fixed startup delay and timer route have no injection seam; keep open.
+
+### 53. `AUX-011.permissions` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_01.dart`; selector/route: _startSyncAfterLogin requires activeUser and starts auto controllers
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `8aa77b5851a2752a766fe45d9a374ef0c13da8e0a4a4db954c7ae54b5302dea9`.
+- **Review note:** The indexed parent route requires an active logged-in user, then starts background controllers; source does not show a separate permission gate (`app_split_01.dart:128-137`). No owner-approved permission contract says which account roles may run these background requests. Do not infer permission acceptance or add an invented denial; central policy decision remains required.
+
+### 54. `AUX-012.normal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_01.dart`; selector/route: _startBackupsAfterLogin → LocalAutoBackupService.runDueBackup / GoogleDriveBackupService.runDueBackup
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `8aa77b5851a2752a766fe45d9a374ef0c13da8e0a4a4db954c7ae54b5302dea9`.
+- **Review note:** The owning trigger waits 15 seconds after login before calling local and Drive runDueBackup (`app_split_01.dart:143-166`). Each service gates on `DateTime.now()` at 02:00/02:15 and daily checkpoint state, with no clock injection (`local_auto_backup_service_io.dart:115-134`, `google_drive_backup_service_split_02.dart:363-378`). Existing worker tests call createBackupNow directly; exact due-trigger success cannot be deterministic without a source seam, which M03 cannot add.
+
+### 55. `AUX-012.sync` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_01.dart`; selector/route: after-login automatic backup routes
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `8aa77b5851a2752a766fe45d9a374ef0c13da8e0a4a4db954c7ae54b5302dea9`.
+- **Review note:** The same after-login trigger invokes the local and Drive services independently after the wall-clock gate. Existing tests validate local archive/remote upload artifacts but do not assert a sync event, receiving peer state, or ACK from automatic backup. The service path has no sync receiver contract in the indexed trigger; central clarification of the exact sync obligation is needed.
+
+### 56. `AUX-032.normal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_update_download_ui_handoff_test.dart`; selector/route: M03 Settings download hands the validated installer path to update UI
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `c5385b9c1c90b2648a3b6d343dcd9b2cdf94e2ffdcf19ed0a7cc24b2ad138680`.
+- **Review note:** The new Windows-gated UI/service witness checks Settings release discovery, exact installer bytes, recorded path, and ready-to-install UI. It provides the owning success path and remains NOT_RUN.
+
+### 57. `AUX-032.permissions` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_update_download_ui_handoff_test.dart`; selector/route: Settings Windows update access policy is unresolved
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `c5385b9c1c90b2648a3b6d343dcd9b2cdf94e2ffdcf19ed0a7cc24b2ad138680`.
+- **Review note:** Source exposes the Windows update action in Settings but has no role/permission guard around the update button. The requirement needs an owner-approved actor policy before a denial oracle can be specified; no access policy was inferred and no app source was changed.
+
+### 58. `AUX-032.physical_reads_writes` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_update_download_ui_handoff_test.dart`; selector/route: M03 Settings download hands the validated installer path to update UI
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `c5385b9c1c90b2648a3b6d343dcd9b2cdf94e2ffdcf19ed0a7cc24b2ad138680`.
+- **Review note:** The new Windows-gated witness independently reads the staged installer bytes and queries the persisted download record/path after the Settings-triggered service call. It remains NOT_RUN.
+
+### 59. `AUX-032.restart` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_update_download_ui_handoff_test.dart`; selector/route: M03 Settings download hands the validated installer path to update UI
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `c5385b9c1c90b2648a3b6d343dcd9b2cdf94e2ffdcf19ed0a7cc24b2ad138680`.
+- **Review note:** The new test uses a file-backed SQLite fixture, disposes and reopens the store after download, then checks a fresh AppUpdateService resolves the same record and the exact installer bytes remain readable. It remains NOT_RUN.
+
+### 60. `AUX-034.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_update_download_ui_handoff_test.dart`; selector/route: M03 Settings download hands the validated installer path to update UI
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source/witness SHA-256: `c5385b9c1c90b2648a3b6d343dcd9b2cdf94e2ffdcf19ed0a7cc24b2ad138680`.
+- **Review note:** The new UI/service test taps Update now but replaces `launchInstaller` with a recorder that throws before any OS installer launch or app exit. It asserts the validated path reaches the service consumer; actual installer launch/restart is deliberately outside the no-app/no-install protocol. This is scoped handoff evidence, not installation success.
+
+## Resume point after batch 4
+
+Next R10 assignment is `AUX-041.cross_module` (sequence 61). Continue in assignment order.
