@@ -91,3 +91,10 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Two M03 keys accepted NOT_RUN: AUX-065.failure_atomicity, AUX-066.failure_atomicity. Three authored tests cover Host late history fault, Client stale queue fault, and peer ACK late queue fault with retries. Peer cursor persistence, non-SQLite, distributed/cross-path concurrency and automatic controller routes are not certified. AUX-011/AUX-024 remain open pending controller-route witnesses.
 - Canonical: 3058/3428 accepted (89.2065%); 370 open (221 PARTIAL, 120 MISSING, 29 BLOCKED). M01=85, M02=119, M03=166. 44 open rows provisionally classified implementation defects. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
 - See CENTRAL_ACCEPTANCE_BATCH_12_2026-12-27.json and R8_REMEDIATION_ROUTING_2026-12-27.csv. Continue central remediation before assigning new architects.
+
+## 2026-12-27 — Central remediation batch 13
+
+- Source/witness commit: a402db4b12a4a3bfd632cd42f8a967240b825c52. Windows update downloads stage installer bytes in an attempt-owned temporary directory only after HTTP success, enforce nonempty/advertised length and hash, rename validated bytes and register only after validation. Failed attempts are cleaned up; cleanup errors are surfaced. Previously downloaded file is not truncated by a failed new attempt.
+- One M03 key accepted NOT_RUN: AUX-034.failure_atomicity. Authored Windows-only service test injects HTTP 503, hash rejection, later SQLite metadata fault, and retries with a valid artifact; no installer launch. Actual installation, filesystem crash recovery, cross-path concurrency, UI end-to-end and cleanup failure are not certified.
+- Canonical: 3059/3428 accepted (89.2357%); 369 open (220 PARTIAL, 120 MISSING, 29 BLOCKED). M01=85, M02=119, M03=165. 43 open rows provisionally classified implementation defects. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
+- See CENTRAL_ACCEPTANCE_BATCH_13_2026-12-27.json and R9_REMEDIATION_ROUTING_2026-12-27.csv. Continue central remediation before assigning new architects.

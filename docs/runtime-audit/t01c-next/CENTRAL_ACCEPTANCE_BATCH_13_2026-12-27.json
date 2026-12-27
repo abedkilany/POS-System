@@ -1,0 +1,98 @@
+{
+  "batch": 13,
+  "base": "730acee19db45de18eb90446487abb9bd54e9762",
+  "source_revision": "a402db4b12a4a3bfd632cd42f8a967240b825c52",
+  "scope": "M03 Windows update download failure atomicity",
+  "source_files": [
+    "lib/core/services/app_update_service_io.dart",
+    "test/runtime_audit_t01c_r9_update_download_atomicity_test.dart",
+    "docs/FILE_INDEX.md"
+  ],
+  "execution": "NOT_RUN",
+  "accepted": [
+    {
+      "manager": "M03",
+      "head": "a402db4b12a4a3bfd632cd42f8a967240b825c52",
+      "requirement_id": "AUX-034.failure_atomicity",
+      "witness_ref": "a402db4b12a4a3bfd632cd42f8a967240b825c52",
+      "test_path": "test/runtime_audit_t01c_r9_update_download_atomicity_test.dart",
+      "selector": "AUX-034 rejected or uncommitted installer leaves no attempt artifact",
+      "reason": "Windows update downloads now create an attempt-owned staging directory only after a successful HTTP response, validate size/hash, rename to an executable and register after validation. On transport, validation or metadata failure, close and remove the attempt and reset download state; any cleanup failure is reported. Authored service test covers HTTP 503, hash rejection, late SQLite metadata abort and positive retry without launching an installer. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped Windows download source repair, not actual installation, filesystem crash recovery or UI end-to-end certification. Windows test NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 19,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "363adbfec477a2b3d2c6682e4932173f87ccfdf9ab76aa12bd34824816a58760"
+    }
+  ],
+  "prior_rows": [
+    {
+      "requirement_id": "AUX-034.failure_atomicity",
+      "function_id": "AUX-034",
+      "axis": "failure_atomicity",
+      "description": "Install downloaded update; Settings / shell updater",
+      "owner": "W22",
+      "manager": "M03",
+      "official_baseline_status": "SOURCE_CONTRACT_ONLY",
+      "before_status": "REJECTED",
+      "before_reason": "Existing source-contract links do not show observable application behavior.",
+      "after_status": "PARTIAL",
+      "reason_code": "UPDATE_503_LEAVES_UNREGISTERED_ZERO_BYTE_ARTIFACT",
+      "reason": "The real Settings download receives a loopback 503, displays the failure, and leaves downloadedInstallerPath null; the pre-opened destination file remains as a zero-byte artifact. The operation exposes a cleanup split rather than a full rollback, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN",
+      "worker_claim_count": "0",
+      "baseline_candidates": "",
+      "baseline_witnesses": "",
+      "source_contracts": "AUD-UPDATE-MANUAL-INSTALL",
+      "supporting_cases": "",
+      "worker_case_ids": "",
+      "accepted_case_keys": "",
+      "worker_remaining": "True",
+      "original_requirement_source": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L351-L359|https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173|https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L245|https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309",
+      "required_basis": "Source review: the bounded function has a direct failure atomicity boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+      "required_evidence": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228",
+      "architect_status": "PARTIAL",
+      "architect_reason_code": "UPDATE_503_LEAVES_UNREGISTERED_ZERO_BYTE_ARTIFACT",
+      "witness_revision": "85c5fae8c20637abe2e5449ce516bd21589e52d8",
+      "witness_path": "test/runtime_audit_t01c_m03_w2_update_failure_atomicity_test.dart",
+      "witness_line": "15",
+      "witness_selector": "M03 rejected installer response leaves no registered download",
+      "launch_status": "MISSING",
+      "after_reason_code": "UPDATE_503_LEAVES_UNREGISTERED_ZERO_BYTE_ARTIFACT",
+      "after_reason": "The real Settings download receives a loopback 503, displays the failure, and leaves downloadedInstallerPath null; the pre-opened destination file remains as a zero-byte artifact. The operation exposes a cleanup split rather than a full rollback, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "tracking_manager": "M03",
+      "tracking_lane": "M03-W2",
+      "historical_planning_gap": "false",
+      "candidate_count": "0",
+      "manager_disposition": "OPEN_PARTIAL",
+      "manager_reason": "The real Settings download receives a loopback 503, displays the failure, and leaves downloadedInstallerPath null; the pre-opened destination file remains as a zero-byte artifact. The operation exposes a cleanup split rather than a full rollback, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "manager_sources": "[\"85c5fae8c20637abe2e5449ce516bd21589e52d8\"]",
+      "architect_sources": "[\"test/runtime_audit_t01c_m03_w2_update_failure_atomicity_test.dart\"]",
+      "witness_source_sha256": "bed8916130a11145bc5faa95a6d6f0acedea8ecfdcfb8d4068177c1fc55f41e1",
+      "prior_witness_source_sha256": "",
+      "launch_witness_revision": "",
+      "launch_witness_path": "",
+      "launch_witness_line": "",
+      "launch_witness_selector": ""
+    }
+  ],
+  "remaining": {
+    "after": {
+      "ACCEPTED_NOT_RUN": 3059,
+      "BLOCKED": 29,
+      "PARTIAL": 220,
+      "MISSING": 120
+    },
+    "by_manager": {
+      "M01": 85,
+      "M02": 119,
+      "M03": 165
+    }
+  },
+  "limitations": [
+    "Static review only; no test, analyzer, build or installer execution.",
+    "Acceptance is limited to the observed rejected-download cleanup defect and staged metadata registration. Filesystem crash recovery, installer launch/rollback, concurrent UI lifecycle and cleanup failure are not certified.",
+    "Updater now requires nonempty bytes and matching advertised positive sizes/hash. Valid downloads use an attempt-owned temp folder and fixed executable basename."
+  ]
+}

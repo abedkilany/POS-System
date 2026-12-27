@@ -60259,6 +60259,21 @@
       "line": 140,
       "execution": "NOT_RUN",
       "witness_source_sha256": "aaa0eaa417e48425bbeffc1f9f807e02730ef9c9ad68b749086152fdaa3905f4"
+    },
+    {
+      "manager": "M03",
+      "head": "a402db4b12a4a3bfd632cd42f8a967240b825c52",
+      "requirement_id": "AUX-034.failure_atomicity",
+      "witness_ref": "a402db4b12a4a3bfd632cd42f8a967240b825c52",
+      "test_path": "test/runtime_audit_t01c_r9_update_download_atomicity_test.dart",
+      "selector": "AUX-034 rejected or uncommitted installer leaves no attempt artifact",
+      "reason": "Windows update downloads now create an attempt-owned staging directory only after a successful HTTP response, validate size/hash, rename to an executable and register after validation. On transport, validation or metadata failure, close and remove the attempt and reset download state; any cleanup failure is reported. Authored service test covers HTTP 503, hash rejection, late SQLite metadata abort and positive retry without launching an installer. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped Windows download source repair, not actual installation, filesystem crash recovery or UI end-to-end certification. Windows test NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 19,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "363adbfec477a2b3d2c6682e4932173f87ccfdf9ab76aa12bd34824816a58760"
     }
   ],
   "architect_decisions": {
@@ -111526,6 +111541,25 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "aaa0eaa417e48425bbeffc1f9f807e02730ef9c9ad68b749086152fdaa3905f4"
       }
+    },
+    "AUX-034.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Windows update downloads now create an attempt-owned staging directory only after a successful HTTP response, validate size/hash, rename to an executable and register after validation. On transport, validation or metadata failure, close and remove the attempt and reset download state; any cleanup failure is reported. Authored service test covers HTTP 503, hash rejection, late SQLite metadata abort and positive retry without launching an installer. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a402db4b12a4a3bfd632cd42f8a967240b825c52",
+        "requirement_id": "AUX-034.failure_atomicity",
+        "witness_ref": "a402db4b12a4a3bfd632cd42f8a967240b825c52",
+        "test_path": "test/runtime_audit_t01c_r9_update_download_atomicity_test.dart",
+        "selector": "AUX-034 rejected or uncommitted installer leaves no attempt artifact",
+        "reason": "Windows update downloads now create an attempt-owned staging directory only after a successful HTTP response, validate size/hash, rename to an executable and register after validation. On transport, validation or metadata failure, close and remove the attempt and reset download state; any cleanup failure is reported. Authored service test covers HTTP 503, hash rejection, late SQLite metadata abort and positive retry without launching an installer. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped Windows download source repair, not actual installation, filesystem crash recovery or UI end-to-end certification. Windows test NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "363adbfec477a2b3d2c6682e4932173f87ccfdf9ab76aa12bd34824816a58760"
+      }
     }
   },
   "reopened": {
@@ -116362,6 +116396,13 @@
         "ids": [
           "AUX-065.failure_atomicity",
           "AUX-066.failure_atomicity"
+        ]
+      },
+      {
+        "baseline": "730acee19db45de18eb90446487abb9bd54e9762",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_13_2026-12-27.json",
+        "ids": [
+          "AUX-034.failure_atomicity"
         ]
       }
     ],
