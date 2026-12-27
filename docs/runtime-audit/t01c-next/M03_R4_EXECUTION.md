@@ -640,3 +640,79 @@ Next R10 assignment is `AUX-059.failure_atomicity` (sequence 71).
 ## Resume point after batch 4, slice 2
 
 R10 IDs 71–80 are source-traced and their evidence boundaries are documented above; no status was promoted and no tests ran. Next R10 assignment is sequence 81. Continue in assignment order, keeping every commit tagged `[skip ci]` and every execution `NOT_RUN`.
+
+## Batch 5 — IDs 81–90
+
+### 81. `AUX-077.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_pairing_actions.dart`; selector/route: countdown timer → Direct pairing status result → Settings pairing UI state
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `3035747cceb99eca1467e79dab5a1f9460a4118eaf23d129b627c650ceb2c851`.
+- **Review note:** The timer refreshes status and mutates pairing UI state, but no current candidate drives this mounted Settings route through a consumed/expired response and checks the resulting UI. Pairing service tests do not cover this UI consumer; keep open.
+
+### 82. `AUX-077.failure_atomicity` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_sync_pairing_actions.dart`; selector/route: periodic Direct pairing status failure while a code remains valid
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `3035747cceb99eca1467e79dab5a1f9460a4118eaf23d129b627c650ceb2c851`.
+- **Review note:** No candidate injects a status request failure while the countdown is mounted and independently checks that the active pairing code and stored expiry remain unchanged. Current timer/status client has no injected clock seam; no timer execution was performed. Keep open.
+
+### 83. `SYS-028.retry_idempotency` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_backup_now_replay_test.dart`; selector/route: Settings “Create backup now” → repeat same manual backup intent → independent artifact-directory listing
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current witness SHA-256: `3ca7186f64a47e8301062d2ca9ba69aa67e006e1c488a717858fbf7584c1d7f9`.
+- **Review note:** Added an unrun local-only candidate that performs the same manual backup twice with distinct timestamp slots and independently lists two `.vtb` artifacts, checking both returned paths remain readable. This documents duplicate artifact effects; the button exposes no stable request identity or deduplication contract. Keep PARTIAL and execution NOT_RUN.
+
+### 84. `AUX-010.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_01.dart`; selector/route: application startup → store initialize/hydrate → startup UI
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `8aa77b5851a2752a766fe45d9a374ef0c13da8e0a4a4db954c7ae54b5302dea9`.
+- **Review note:** Existing startup witnesses assert the initialization call order and store failure boundaries but do not mount the owning startup UI and verify hydrated state is consumed by the destination module. App startup execution is disallowed; keep the cross-module result MISSING.
+
+### 85. `AUX-010.normal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_startup_background_test.dart`; selector/route: `_initializeApp` and post-login startup ordering
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current witness SHA-256: `82fa7a074ae96e05892d562d3b1196844ad9dcbd061879811804041c27616fb6`.
+- **Review note:** This existing witness reads Dart source text and checks call order only. The separate W18 startup test covers corrupt-database fail-closed/retry behavior, not a successful full application startup and hydration. No normal startup behavior was executed; keep MISSING.
+
+### 86. `AUX-010.physical_reads_writes` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_w18_database_startup_behavior_test.dart`; selector/route: corrupt SQLite startup fails closed, then concurrent retry initializes authoritative database once
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current witness SHA-256: `71d240739c82f9494b831588bb9d0472de325b9cd5ddc6d1ca941c4c2c07ef63`.
+- **Review note:** Existing local test independently reads the corrupt SQLite file and `migration_runs` after recovery, and asserts three concurrent retries share one completed fresh migration. It covers startup physical state under failure/recovery, not the ordinary app-owned hydration path. Keep PARTIAL; NOT_RUN.
+
+### 87. `AUX-010.restart` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/app_split_01.dart`; selector/route: fresh application start after durable store initialization
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `8aa77b5851a2752a766fe45d9a374ef0c13da8e0a4a4db954c7ae54b5302dea9`.
+- **Review note:** Startup source invokes initialize and hydration, but current M03 candidates do not close a successfully initialized app/store and launch a fresh application instance to read its state. R10 prohibits application execution; database-level reopen tests do not establish the app startup consumer. Keep MISSING.
+
+### 88. `AUX-023.failure_atomicity` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/admin/admin_subscribers_page_split_01.dart`; selector/route: confirmed reset dialog → `createAdminPasswordReset` → result handling
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `d758bb66bc5a7f07ea02560d4009bba8332e773fb0c60d51bfacb2412f0d5820`.
+- **Review note:** Existing M03 password-reset candidate covers concurrent requests, invalid account boundary and successful response; none injects a post-submit server failure and independently checks the prior reset credential/control-plane state. A remote durable preimage cannot be observed without an isolated service contract; keep MISSING.
+
+### 89. `AUX-024.cross_module` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/sync_unified/unified_auto_sync_controller.dart`; selector/route: automatic LAN Client tick → failed queue retry → LAN engine sync result
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `342a02312f9f46907564649cadb79000afb80d4e0d9d5966dae968ee24b5d09f`.
+- **Review note:** Existing `runtime_audit_startup_background_test.dart` checks the controller source contract, but no scoped candidate here drives a configured LAN Host/Client path and independently reads the receiving state after the automatic tick. No LAN service was contacted and no app/controller was executed; keep MISSING.
+
+### 90. `AUX-025.cross_module` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_auto_direct_sync_concurrency_test.dart`; selector/route: automatic Direct Client tick and post-bootstrap retry
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current witness SHA-256: `2a4f175a65bd43bd8573bdc398d7be37c49ce4b8a230834b08032bfd2adc2247`.
+- **Review note:** The candidate exercises automatic controller start, Direct ICE failure, and later retry, while the Direct Host endpoint candidate independently checks an applied Client command and durable sync event. No candidate joins the automatic controller to a distinct receiving Host/Client data readback; keep PARTIAL for the cross-module consumer result.
+
+## Resume point after batch 5
+
+R10 IDs 81–90 are source-traced; one local-only backup replay witness was added but not run. No requirement was accepted. Next R10 assignment is sequence 91. Continue in order; all execution remains `NOT_RUN`.
