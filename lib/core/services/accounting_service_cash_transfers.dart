@@ -442,14 +442,37 @@ Future<void> createPaymentAccount({
 }) async {
   if (!isAvailable) return;
   await _accountSnapshot(_db, accountId);
+  final normalizedType = type.trim().isEmpty ? 'other' : type.trim();
+  final normalizedName = name.trim().isEmpty ? normalizedType : name.trim();
+  final normalizedNotes = notes.trim();
   final now = DateTime.now().toUtc().toIso8601String();
+  final paymentAccountId = _newId('payacc');
+  var created = false;
   await _db.transaction(() async {
+    final existing = await _db.customSelect(
+      """
+        SELECT id FROM payment_accounts
+        WHERE name = ? AND type = ? AND account_id = ? AND is_default = ?
+          AND notes = ? AND store_id = ? AND branch_id = ? AND deleted_at = ''
+        LIMIT 1
+        """,
+      variables: <Variable<Object>>[
+        Variable<String>(normalizedName),
+        Variable<String>(normalizedType),
+        Variable<String>(accountId),
+        Variable<int>(isDefault ? 1 : 0),
+        Variable<String>(normalizedNotes),
+        Variable<String>(storeId),
+        Variable<String>(branchId),
+      ],
+    ).getSingleOrNull();
+    if (existing != null) return;
     if (isDefault) {
       await _db.customUpdate(
         "UPDATE payment_accounts SET is_default = 0, updated_at = ? WHERE type = ? AND deleted_at = ''",
         variables: <Variable<Object>>[
           Variable<String>(now),
-          Variable<String>(type)
+          Variable<String>(normalizedType)
         ],
       );
     }
@@ -460,26 +483,32 @@ Future<void> createPaymentAccount({
         VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?)
         ''',
       variables: <Variable<Object>>[
-        Variable<String>(_newId('payacc')),
-        Variable<String>(name.trim().isEmpty ? type : name.trim()),
-        Variable<String>(type.trim().isEmpty ? 'other' : type.trim()),
+        Variable<String>(paymentAccountId),
+        Variable<String>(normalizedName),
+        Variable<String>(normalizedType),
         Variable<String>(accountId),
         Variable<int>(isDefault ? 1 : 0),
-        Variable<String>(notes),
+        Variable<String>(normalizedNotes),
         Variable<String>(now),
         Variable<String>(now),
         Variable<String>(storeId),
         Variable<String>(branchId),
       ],
     );
-  });
-  _notifyMutation();
-  await _writeAuditLog(
+    await _writeAuditLogInTransaction(
+      _db,
       action: 'create_payment_account',
       entityType: 'payment_account',
-      details: name,
+      entityId: paymentAccountId,
+      details: normalizedName,
       storeId: storeId,
-      branchId: branchId);
+      branchId: branchId,
+      createdAt: now,
+    );
+    created = true;
+  });
+  if (!created) return;
+  _notifyMutation();
 }
 
 Future<void> createCheque({
