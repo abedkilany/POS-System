@@ -472,15 +472,43 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     final removed = _roles.firstWhere(
       (role) => role.id == id && !role.isSystem,
     );
+    final remainingRoles = _roles
+        .where((role) => role.id != id || role.isSystem)
+        .map((role) => role.toJson())
+        .toList(growable: false);
+    final database = SqliteMigrationManager.database;
+    if (database != null && !LocalDatabaseService.isInMemoryStoreForTesting) {
+      try {
+        await _persistBusinessAndSync(
+          database,
+          entityType: 'role',
+          entityId: id,
+          operation: 'delete',
+          payload: removed.toJson(),
+          writeBusiness: () =>
+              LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+            AppStore._rolesKey,
+            remainingRoles,
+          ),
+        );
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
+      }
+    } else {
+      await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+        AppStore._rolesKey,
+        remainingRoles,
+      );
+      _recordSyncChange(
+        entityType: 'role',
+        entityId: id,
+        operation: 'delete',
+        payload: removed.toJson(),
+      );
+      await _saveSyncStateOnly();
+    }
     _roles.removeWhere((role) => role.id == id && !role.isSystem);
-    _recordSyncChange(
-      entityType: 'role',
-      entityId: id,
-      operation: 'delete',
-      payload: removed.toJson(),
-    );
-    await _saveRolesAndUsers();
-    await _saveSyncStateOnly();
     await AuditLogger.record(
       entityType: 'role',
       entityId: id,
