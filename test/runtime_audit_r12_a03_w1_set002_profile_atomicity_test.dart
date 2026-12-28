@@ -1,0 +1,60 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test(
+    'AUD-T01C-R12-A03-W1-SET-002-FA-01 profile and outbox roll back together',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      await store.sync.ensureLoaded();
+      const trigger = 'audit_r12_set002_fail_profile_outbox';
+      final before = store.runtime.profile;
+      final beforeRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'];
+      final beforeEvents = store.sync.changes
+          .where((change) => change.entityType == 'store_profile')
+          .length;
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type = 'store_profile'
+        BEGIN SELECT RAISE(ABORT, 'injected profile outbox failure'); END;
+      ''');
+
+      try {
+        await expectLater(
+          store.runtime.updateStoreProfile(before.copyWith(
+            name: 'Uncommitted R12 profile',
+            allowNegativeCashBalance: !before.allowNegativeCashBalance,
+          )),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+
+      final afterRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle()).data['value'];
+      expect(afterRaw, beforeRaw);
+      expect(store.runtime.profile.name, before.name);
+      expect(store.runtime.profile.allowNegativeCashBalance,
+          before.allowNegativeCashBalance);
+      expect(AccountingService.allowNegativeCashBalance,
+          before.allowNegativeCashBalance);
+      expect(
+        store.sync.changes
+            .where((change) => change.entityType == 'store_profile')
+            .length,
+        beforeEvents,
+      );
+    },
+  );
+}
