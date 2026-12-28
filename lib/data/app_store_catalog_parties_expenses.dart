@@ -76,6 +76,37 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
   }
 
   Future<void> addOrUpdateProduct(Product product) async {
+    final sqliteDb = SqliteMigrationManager.database;
+    if (!LocalDatabaseService.isSqliteAuthoritative || sqliteDb == null) {
+      await _addOrUpdateProduct(product);
+      return;
+    }
+    try {
+      // The product row, its sync event, and any opening-stock batch/movement
+      // form one operation. Nested store writes use savepoints beneath this
+      // transaction so a late opening-stock failure cannot expose a product
+      // whose create call reported failure.
+      await sqliteDb.transaction(() => _addOrUpdateProduct(product));
+    } catch (error, stackTrace) {
+      try {
+        // Mutation helpers update caches before persistence. Rehydrate from
+        // SQLite after the outer transaction rolls back to restore all indexes,
+        // derived product data, and the in-memory outbox together.
+        await _reloadAllAfterDatabaseChange();
+      } catch (reloadError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Product save failed ($error) and authoritative state reload '
+            'failed ($reloadError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  Future<void> _addOrUpdateProduct(Product product) async {
     final section = 'product.addOrUpdate';
     final index = _productIndexById[product.id];
     final exists = index != null;
