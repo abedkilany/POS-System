@@ -23,6 +23,7 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 | W2 | R12-F2-08 SAL-013.calculation | Accepted owner request: save-print route is A02-W3-owned; existing witnesses are source-only/build-only. Request captured `layoutPdf` bytes with known line/subtotal/discount/total values and saved sale readback. | `eefb6d0` note/request |
 | W3 | R12-F3-06 CSH-012.calculation, retry_idempotency, concurrency | Accepted partial: same-receipt concurrent taps coalesce; later explicit reprint dispatches; ledger cardinality/amount unchanged. PDF calculation and unknown-spooler outcome remain unproven. | `fd6ca7f` |
 | W3 | R12-F3-07 CUS-007.calculation, retry_idempotency, concurrency | Accepted partial: same-store/account overlapping statement requests coalesce and later explicit print remains available; ledger rows/balance remain unchanged. Numeric PDF values and unknown spooler result remain unproven. | `3409215`, `9e2107d` |
+| W3 | R12-F3-08 CUS-008.calculation, retry_idempotency | Blocked at route/ownership boundary: assigned A03-W2 file only supplies customer-view permission; actual unpaid-report route/PDF builder are elsewhere, with an existing in-flight guard. | request pending |
 | W3 | R12-F3-01 AUX-045.permissions | Accepted: empty-grant actor can clear ephemeral draft; SQLite witness confirms no conversation/turn writes. No production change. | `75496aa` |
 | W3 | R12-F3-02 AUX-047.retry_idempotency | Accepted: unchanged normalized title returns before store write; repeat-rename UI/SQLite witness added. | `f4e44b2` |
 | W3 | R12-F3-03 AUX-050.permissions | Accepted: Excel export requires existing `reports.export` plus current permissions for all report sources; restricted actor sees no action/picker. | `730790c` |
@@ -36,4 +37,4 @@ All accepted worker commits above were pushed to their worker branches. Tests, A
 
 - W1: R12-F1-09 AUX-042.concurrency and failure_atomicity.
 - W2: queue exhausted (all eligible tasks reviewed or blocked/skipped per dependency/ownership notes).
-- W3: R12-F3-08 CUS-008 calculation/retry; A03-W2 owns the source path.
+- W3: R12-F3-09 EXP-010 calculation/retry; expenses page is A01-W2-owned.
