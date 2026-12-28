@@ -10,7 +10,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 profile and outbox roll back together',
+    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 profile and outbox roll back together',
     () async {
       final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
@@ -38,6 +38,7 @@ void main() {
         await expectLater(
           store.runtime.updateStoreProfile(before.copyWith(
             name: 'Uncommitted R12 profile',
+            legalName: 'Uncommitted R12 Legal Details',
             allowNegativeCashBalance: !before.allowNegativeCashBalance,
             branches: <OrganizationBranch>[branch],
           )),
@@ -52,6 +53,7 @@ void main() {
       ).getSingle()).data['value'];
       expect(afterRaw, beforeRaw);
       expect(store.runtime.profile.name, before.name);
+      expect(store.runtime.profile.legalName, before.legalName);
       expect(store.runtime.profile.allowNegativeCashBalance,
           before.allowNegativeCashBalance);
       expect(store.runtime.profile.branches, before.branches);
