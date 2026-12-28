@@ -173,4 +173,22 @@ void main() {
     expect(editor, contains('item.copyWith(archived: true)'));
     expect(editor, contains('items.removeAt(position);'));
   });
+
+  test('replayed expense type delete is a no-op and editors stay serialized', () {
+    final source =
+        _source('lib/features/expenses/expenses_page_split_03.dart');
+    final editorStart = source.indexOf('Future<bool> _showCatalogManager');
+    final editorEnd = source.indexOf('bool _nameExists', editorStart);
+    final editor = source.substring(editorStart, editorEnd);
+    final typeManagerStart = source.indexOf('Future<void> _openTypeManager');
+    final typeManagerEnd = source.indexOf('Map<String, List<_ExpenseCatalogItem>> _copyTypesByCategory', typeManagerStart);
+    final typeManager = source.substring(typeManagerStart, typeManagerEnd);
+
+    expect(editor, contains('final position = items.indexOf(item);'));
+    expect(editor, contains('if (position < 0) return;'));
+    expect(typeManager, contains('if (_catalogManagerOpen) return;'));
+    expect(typeManager, contains('_catalogManagerOpen = true;'));
+    expect(typeManager, contains('finally {'));
+    expect(typeManager, contains('_catalogManagerOpen = false;'));
+  });
 }
