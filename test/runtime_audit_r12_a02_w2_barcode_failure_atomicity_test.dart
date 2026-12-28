@@ -90,6 +90,7 @@ void main() {
           Variable<String>(second.id),
         ],
       ).get();
+      expect(queued, hasLength(2));
       expect(
         queued.map(
           (row) =>
