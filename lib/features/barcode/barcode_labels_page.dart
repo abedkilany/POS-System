@@ -168,8 +168,21 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
         }
       }
       if (rollbackError != null) {
-        throw StateError(
-          'Barcode generation failed and its rollback also failed: $rollbackError',
+        Object? refreshError;
+        try {
+          await widget.store.runtime.refreshAfterDatabaseChange('products_v4');
+        } catch (error) {
+          refreshError = error;
+        }
+        final refreshFailure = refreshError == null
+            ? ''
+            : ' The authoritative reload also failed: $refreshError.';
+        Error.throwWithStackTrace(
+          StateError(
+            'Barcode generation failed ($error); rollback failed '
+            '($rollbackError).$refreshFailure',
+          ),
+          stackTrace,
         );
       }
       Error.throwWithStackTrace(error, stackTrace);
