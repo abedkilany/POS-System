@@ -11,7 +11,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 profile and outbox roll back together',
+    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together',
     () async {
       final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
@@ -70,6 +70,9 @@ void main() {
             baseCurrency: 'LBP',
             currencies: proposedCurrencies,
             exchangeRates: proposedExchangeRates,
+            defaultProductCurrency: 'LBP',
+            defaultSaleInvoiceCurrency: 'LBP',
+            defaultSalePaymentCurrency: 'USD',
             documentNumbering: const DocumentNumberingSettings(
               invoicePrefix: 'R12-UNCOMMITTED-',
             ),
@@ -113,6 +116,12 @@ void main() {
       expect(store.runtime.profile.baseCurrency, before.baseCurrency);
       expect(store.runtime.profile.currencies, before.currencies);
       expect(store.runtime.profile.exchangeRates, before.exchangeRates);
+      expect(store.runtime.profile.defaultProductCurrency,
+          before.defaultProductCurrency);
+      expect(store.runtime.profile.defaultSaleInvoiceCurrency,
+          before.defaultSaleInvoiceCurrency);
+      expect(store.runtime.profile.defaultSalePaymentCurrency,
+          before.defaultSalePaymentCurrency);
       expect(store.runtime.profile.documentNumbering, before.documentNumbering);
       expect(store.runtime.profile.printSettings.toJson(),
           before.printSettings.toJson());
