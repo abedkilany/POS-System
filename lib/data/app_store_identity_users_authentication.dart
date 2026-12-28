@@ -356,11 +356,16 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     );
     if (index < 0) return false;
     final current = _users[index];
-    _users[index] = current.copyWith(
+    final updated = current.copyWith(
       passwordHash: await _hashPasswordAsync(cleanPassword),
       updatedAt: DateTime.now(),
     );
-    await _saveRolesAndUsers();
+    final updatedUsers = List<AppUser>.from(_users)..[index] = updated;
+    await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+      AppStore._usersKey,
+      updatedUsers.map((user) => user.toJson()).toList(growable: false),
+    );
+    _users[index] = updated;
     notifyListeners();
     return true;
   }
