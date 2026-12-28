@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -95,6 +97,19 @@ Future<void> _seedExpenseAndOverpayment(VentioDriftDatabase database) async {
 
 void main() {
   tearDown(SqliteMigrationManager.resetForTesting);
+
+  test(
+    'AUD-T01C-R12-A1-W2-EXP009-ROUTE cash refund UI delegates through AppStore to voucher service',
+    () {
+      final cashPage = File('lib/features/cash/cash_page_methods_02.dart')
+          .readAsStringSync();
+      final appStore = File('lib/data/app_store_warehouse_cash_settlement.dart')
+          .readAsStringSync();
+
+      expect(cashPage, contains('widget.store.commerce.refundExpenseCash('));
+      expect(appStore, contains('PaymentVoucherService(sqliteDb).refundExpenseCash('));
+    },
+  );
 
   test(
     'AUD-T01C-R12-A1-W2-EXP009-REVERSAL refund reversal restores cash and links equal opposite history',
