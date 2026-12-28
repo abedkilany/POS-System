@@ -17,6 +17,8 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A1-09 | BLOCKED_NOT_RUN | none | Accounting period close has no same-ID reopen/restore operation; OD-007 policy is unresolved. |
 | R12-A1-10 | BLOCKED_NOT_RUN | none | ACC-015 sync is A04-owned; no payload expansion before OD-021/R10 conflict resolution. |
 | R12-A1-11 | PARTIAL_NOT_RUN | `6891720` / `9d17c70` | Default VAT-rate replay is a no-op with one audit; tax-profile selection branch is A03-W1-owned. |
+| R12-A1-12 | BLOCKED_NOT_RUN | none | ACC-021 sync is A04-owned; OD-021/R10 blocks accounting payload expansion pending policy resolution. |
+| R12-A1-13 | BLOCKED_NOT_RUN | none | ACC-022 sync is A04-owned; OD-021/R10 blocks accounting payload expansion pending policy resolution. |
 | R12-A2-01 | BLOCKED_NOT_RUN | none integrated | No W2-owned fixed-asset reversal path or A04-owned sync snapshot path; initial acquisition-link witness did not cover either requested axis and was removed. |
 | R12-A2-02 | BLOCKED_NOT_RUN | none | No W2-owned depreciation reversal/compensation path; depreciation operation/tables absent from sync snapshot mappings (A04 boundary). |
 | R12-A2-03 | BLOCKED_NOT_RUN | none | Requirement classification says no app change before owner authorization; no depreciation snapshot mapping exists in W2 scope. |
@@ -33,4 +35,4 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A3-07 | ACCEPTED_NOT_RUN | `708a924` / `d0d5f7f` | Expense type creation tied to atomic save, duplicate guard, and rollback path. |
 | R12-A3-08 | ACCEPTED_NOT_RUN | `1ef1581` / `554e666` | Type rename witness covers used-expense guard, selection, duplicate guard, and rollback. |
 
-Current dispatch: W1 `R12-A1-12`; W2 `R12-A2-09`; W3 queue exhausted.
+Current dispatch: W1 queue exhausted; W2 `R12-A2-09`; W3 queue exhausted.
