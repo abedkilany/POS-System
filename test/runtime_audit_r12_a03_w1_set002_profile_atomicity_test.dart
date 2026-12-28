@@ -22,6 +22,19 @@ void main() {
         code: 'R12-B',
       );
       final before = store.runtime.profile;
+      final proposedCurrencies = before.currencies
+          .map((item) => item.copyWith(isBase: item.code == 'LBP'))
+          .toList(growable: true);
+      if (!proposedCurrencies.any((item) => item.code == 'LBP')) {
+        proposedCurrencies.add(const FinancialCurrency(
+          code: 'LBP',
+          name: 'Lebanese Pound',
+          symbol: 'LBP',
+          decimalPlaces: 0,
+          cashDecimalPlaces: 0,
+          isBase: true,
+        ));
+      }
       final beforeRaw = (await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle()).data['value'];
@@ -44,9 +57,7 @@ void main() {
             logoMimeType: 'image/png',
             currency: 'LBP',
             baseCurrency: 'LBP',
-            currencies: before.currencies
-                .map((item) => item.copyWith(isBase: item.code == 'LBP'))
-                .toList(growable: false),
+            currencies: proposedCurrencies,
             allowNegativeCashBalance: !before.allowNegativeCashBalance,
             branches: <OrganizationBranch>[branch],
           )),
