@@ -102,4 +102,19 @@ void main() {
     expect(editor, contains('items.removeAt(position);'));
     expect(editor, contains('changed = true;'));
   });
+
+  test('replayed category delete is a no-op and overlapping managers are gated', () {
+    final source =
+        _source('lib/features/expenses/expenses_page_split_03.dart');
+    final editorStart = source.indexOf('Future<bool> _showCatalogManager');
+    final editorEnd = source.indexOf('bool _nameExists', editorStart);
+    final editor = source.substring(editorStart, editorEnd);
+
+    expect(editor, contains('final position = items.indexOf(item);'));
+    expect(editor, contains('if (position < 0) return;'));
+    expect(editor, contains('if (isUsed(item.en))'));
+    expect(source, contains('if (_catalogManagerOpen) return;'));
+    expect(source, contains('_catalogManagerOpen = true;'));
+    expect(source, contains('_catalogManagerOpen = false;'));
+  });
 }
