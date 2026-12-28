@@ -1,6 +1,54 @@
 // ignore_for_file: invalid_use_of_protected_member
 part of 'cash_page.dart';
 
+/// Keeps an ambiguous Cash-page refund retry attached to the same request.
+/// A successful post clears the entry, so a later explicit intent gets a new
+/// idempotency key even when its fields match a previous refund.
+class CashPurchaseReturnRefundRequestKeys {
+  final Map<String, String> _pendingKeys = <String, String>{};
+  int _sequence = 0;
+
+  String keyForIntent({
+    required String deviceId,
+    required String branchId,
+    required String purchaseReturnId,
+    required double amount,
+    required String notes,
+  }) {
+    final scope = <String>[
+      deviceId.trim(),
+      branchId.trim(),
+      purchaseReturnId.trim(),
+      amount.toStringAsFixed(6),
+      notes.trim(),
+    ].join('|');
+    return _pendingKeys.putIfAbsent(scope, () {
+      _sequence++;
+      return 'cash-refund:${DateTime.now().microsecondsSinceEpoch}:$_sequence';
+    });
+  }
+
+  void completeIntent({
+    required String deviceId,
+    required String branchId,
+    required String purchaseReturnId,
+    required double amount,
+    required String notes,
+  }) {
+    final scope = <String>[
+      deviceId.trim(),
+      branchId.trim(),
+      purchaseReturnId.trim(),
+      amount.toStringAsFixed(6),
+      notes.trim(),
+    ].join('|');
+    _pendingKeys.remove(scope);
+  }
+}
+
+final cashPurchaseReturnRefundRequestKeys =
+    CashPurchaseReturnRefundRequestKeys();
+
 extension _CashPageStatePart1 on _CashPageState {
   void _refresh() {
     if (mounted) setState(() => _refreshKey++);
@@ -462,10 +510,27 @@ extension _CashPageStatePart1 on _CashPageState {
     }
     try {
       final purchase = selected['purchase'] as Purchase;
+      final notes = notesController.text.trim();
+      final requestKey =
+          cashPurchaseReturnRefundRequestKeys.keyForIntent(
+        deviceId: _deviceId,
+        branchId: _branchId,
+        purchaseReturnId: purchase.id,
+        amount: amount,
+        notes: notes,
+      );
       final refunded = await widget.store.commerce.refundPurchaseReturnCash(
         purchaseReturnId: purchase.id,
         amount: amount,
-        notes: notesController.text.trim(),
+        notes: notes,
+        idempotencyKey: requestKey,
+      );
+      cashPurchaseReturnRefundRequestKeys.completeIntent(
+        deviceId: _deviceId,
+        branchId: _branchId,
+        purchaseReturnId: purchase.id,
+        amount: amount,
+        notes: notes,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
