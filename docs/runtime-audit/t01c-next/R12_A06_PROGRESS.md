@@ -30,6 +30,7 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 | W3 | R12-F3-08 CUS-008.calculation, retry_idempotency | Blocked at route/ownership boundary: assigned A03-W2 file is only a customer-view getter; actual unpaid-report route/PDF builder are not assigned to W3 and already suppress overlapping clicks. | `3d0ae55` note/request |
 | W3 | R12-F3-09 EXP-010.calculation, retry_idempotency | Accepted partial: W3-owned shared helper coalesces overlapping date/account/PDF flows; controlled dispatch witness leaves posted expense unchanged. Numeric PDF values and unknown outcome remain open. | `b373a30` |
 | W3 | R12-F3-10 EXP-011.calculation, retry_idempotency | Accepted partial: W3-owned PDF service coalesces overlapping per-expense dispatches; later explicit print remains available, and durable expense state is unchanged. PDF amount and unknown outcome remain open. | `29cd91e`, `28104ed` |
+| W3 | R12-F3-11 RPT-017.invalid_boundary | Blocked/N/A by route boundary: ReportsPage accepts no date input and internally builds ordered windows; only picker caller is A01-W1-owned and service boundary is outside W3. | request to A01-W1 pending |
 | W3 | R12-F3-01 AUX-045.permissions | Accepted: empty-grant actor can clear ephemeral draft; SQLite witness confirms no conversation/turn writes. No production change. | `75496aa` |
 | W3 | R12-F3-02 AUX-047.retry_idempotency | Accepted: unchanged normalized title returns before store write; repeat-rename UI/SQLite witness added. | `f4e44b2` |
 | W3 | R12-F3-03 AUX-050.permissions | Accepted: Excel export requires existing `reports.export` plus current permissions for all report sources; restricted actor sees no action/picker. | `730790c` |
@@ -43,4 +44,4 @@ All accepted worker commits above were pushed to their worker branches. Tests, A
 
 - W1: queue exhausted (eligible tasks reviewed or blocked/skipped per dependency/ownership notes).
 - W2: queue exhausted (all eligible tasks reviewed or blocked/skipped per dependency/ownership notes).
-- W3: R12-F3-11 RPT-017.invalid_boundary on the W3-owned reports page.
+- W3: R12-F3-12 SUP-006.calculation on the W3-owned account statement route.
