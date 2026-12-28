@@ -204,15 +204,46 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
     if (user.isSystem) {
       throw StateError('The built-in admin user cannot be deleted.');
     }
+    final remainingUsers = _users
+        .where((item) => item.id != id)
+        .map((item) => item.toJson())
+        .toList(growable: false);
+    final database = SqliteMigrationManager.database;
+    if (database != null && !LocalDatabaseService.isInMemoryStoreForTesting) {
+      try {
+        await _persistBusinessAndSync(
+          database,
+          entityType: 'user',
+          entityId: id,
+          operation: 'delete',
+          payload: user.toJson(),
+          writeBusiness: () =>
+              LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+            AppStore._usersKey,
+            remainingUsers,
+          ),
+        );
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
+      }
+    } else {
+      // Keep the non-SQLite path's existing persistence model, but do not
+      // expose the deleted user in memory until its local user and sync writes
+      // have both completed.
+      await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+        AppStore._usersKey,
+        remainingUsers,
+      );
+      _recordSyncChange(
+        entityType: 'user',
+        entityId: id,
+        operation: 'delete',
+        payload: user.toJson(),
+      );
+      await _saveSyncStateOnly();
+    }
     _users.removeWhere((item) => item.id == id);
-    _recordSyncChange(
-      entityType: 'user',
-      entityId: id,
-      operation: 'delete',
-      payload: user.toJson(),
-    );
-    await _saveRolesAndUsers();
-    await _saveSyncStateOnly();
     await AuditLogger.record(
       entityType: 'user',
       entityId: id,
