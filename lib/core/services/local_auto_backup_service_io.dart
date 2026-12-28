@@ -197,16 +197,38 @@ class LocalAutoBackupService {
         final destination = isRecovery ? recoveryDir : manualDir;
         final prefix =
             isRecovery ? 'ventio_recovery_checkpoint' : 'ventio_manual';
-        final file = File(
-            '${destination.path}${Platform.pathSeparator}${prefix}_${_dateTimeStamp(now)}.vtb');
-        await file.writeAsBytes(bytes, flush: true);
-        if (isRecovery) {
-          // Keep a bounded set of independently restorable checkpoints so the
-          // recovery tool never silently reuses today's scheduled backup.
-          await _trimBackups(recoveryDir, 5);
+        final baseName = '${prefix}_${_dateTimeStamp(now)}';
+        var file = File(
+            '${destination.path}${Platform.pathSeparator}$baseName.vtb');
+        var collision = 1;
+        while (await file.exists()) {
+          file = File(
+              '${destination.path}${Platform.pathSeparator}${baseName}_$collision.vtb');
+          collision += 1;
         }
-        await LocalDatabaseService.setString(
-            _lastSuccessKey, now.toIso8601String());
+        try {
+          await file.writeAsBytes(bytes, flush: true);
+          if (isRecovery) {
+            // Keep a bounded set of independently restorable checkpoints so
+            // the recovery tool never silently reuses today's scheduled
+            // backup.
+            await _trimBackups(recoveryDir, 5);
+          }
+          await LocalDatabaseService.setString(
+              _lastSuccessKey, now.toIso8601String());
+        } catch (_) {
+          // Backup now reports failure when durable success metadata cannot
+          // be committed. Remove its artifact so the failed action cannot
+          // leave an apparently successful backup behind.
+          if (!isRecovery) {
+            try {
+              if (await file.exists()) await file.delete();
+            } catch (_) {
+              // Preserve the original write/metadata error for the caller.
+            }
+          }
+          rethrow;
+        }
         status.value = LocalAutoBackupStatus(
             lastSuccessAt: now,
             message: isRecovery
