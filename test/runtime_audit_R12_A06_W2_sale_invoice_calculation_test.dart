@@ -1,12 +1,23 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/invoice_pdf_service.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/sales/sales_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/store_profile.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
 
 int _indexOfBytes(List<int> bytes, List<int> needle, int start) {
   for (var index = start; index <= bytes.length - needle.length; index++) {
@@ -83,6 +94,7 @@ String _extractPdfLiteralText(List<int> bytes) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
     'AUD-T01C-R12-A06-W2-SAL019-C-01 shared PDF shows fixture line and total amounts',
@@ -146,6 +158,146 @@ void main() {
       ]) {
         expect(renderedText, contains(amount), reason: amount);
       }
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-R12-A06-W2-SAL019-I-01 same invoice share stays one in flight and later click shares again',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      late AppStore store;
+      late Sale sale;
+      await tester.runAsync(() async {
+        store = await support.readyPhase5SqliteStore();
+        await store.catalog.addOrUpdateProduct(support.phase5Product(
+          id: 'r12-sal019-retry-product',
+          code: 'R12-SHARE-P',
+          name: 'R12 Share Product',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ));
+        await store.commerce.createPurchase(
+          supplierId: 'r12-sal019-supplier',
+          supplierName: 'R12 Share Supplier',
+          receiveNow: true,
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <PurchaseItem>[
+            PurchaseItem(
+              productId: 'r12-sal019-retry-product',
+              productName: 'R12 Share Product',
+              quantity: 5,
+              unitCost: 4,
+            ),
+          ],
+        );
+        sale = await store.commerce.createSale(
+          customerId: 'r12-sal019-customer',
+          customerName: 'R12 Share Customer',
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <SaleItem>[
+            SaleItem(
+              productId: 'r12-sal019-retry-product',
+              productName: 'R12 Share Product',
+              quantity: 2,
+              unitPrice: 10,
+            ),
+          ],
+        );
+        await store.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'r12-sal019-export-user',
+            fullName: 'R12 Invoice Exporter',
+            username: 'r12-sal019-exporter',
+            passwordHash: '',
+            roleId: 'r12-sal019-export-role',
+            extraPermissions: <String>{
+              AppPermission.salesView,
+              AppPermission.salesExport,
+            },
+          ),
+          currentRole: 'R12 invoice exporter',
+          permissions: const <String>{
+            AppPermission.salesView,
+            AppPermission.salesExport,
+          },
+          rememberLogin: false,
+        );
+      });
+
+      final shareGate = Completer<int>();
+      final sharedFiles = <Map<String, Object?>>[];
+      const channel = MethodChannel('net.nfet.printing');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        if (call.method != 'sharePdf') return null;
+        sharedFiles.add(Map<String, Object?>.from(call.arguments as Map));
+        return shareGate.future;
+      });
+      addTearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null);
+        if (!shareGate.isCompleted) shareGate.complete(1);
+      });
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(body: SalesPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      await tester.tap(find.text(tr.text('recent_invoices')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(sale.invoiceNo));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final shareButton = find.widgetWithText(
+        OutlinedButton,
+        tr.text('share_pdf'),
+      );
+      expect(shareButton, findsOneWidget);
+
+      Future<void> waitForShareCount(int count) async {
+        for (var frame = 0; frame < 20 && sharedFiles.length < count; frame++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+        }
+      }
+
+      await tester.tap(shareButton);
+      await waitForShareCount(1);
+      expect(sharedFiles, hasLength(1));
+
+      await tester.tap(shareButton);
+      await waitForShareCount(2);
+      expect(sharedFiles, hasLength(1));
+
+      shareGate.complete(1);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+      await tester.tap(shareButton);
+      await waitForShareCount(2);
+      expect(sharedFiles, hasLength(2));
+      expect(
+        sharedFiles.every((file) => file['name'] == '${sale.invoiceNo}.pdf'),
+        isTrue,
+      );
     },
   );
 }
