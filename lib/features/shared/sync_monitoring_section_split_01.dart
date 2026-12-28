@@ -21,6 +21,7 @@ class SyncMonitoringSection extends StatefulWidget {
 class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   Future<_DirectMonitoringSnapshot>? _directMonitoringFuture;
   StreamSubscription<SyncPeerLiveEvent>? _liveSubscription;
+  final Set<String> _deviceRevocationsInFlight = <String>{};
 
   ApplicationSession get store => widget.store;
   DirectControlPlaneService get _controlPlaneService =>
@@ -261,6 +262,8 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   }
 
   Future<void> _deleteDevice(String deviceId) async {
+    final id = deviceId.trim();
+    if (id.isEmpty) return;
     final tr = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
@@ -278,26 +281,31 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
       ),
     );
     if (confirmed != true) return;
+    if (!_deviceRevocationsInFlight.add(id)) return;
 
-    final lanSettings = LanSyncSettings.load();
-    final registryDevice = lanSettings.hostRegistry[deviceId];
-    final deletedDeviceToken = (lanSettings.pairedDevices[deviceId] ??
-            registryDevice?.deviceToken ??
-            '')
-        .trim();
+    try {
+      final lanSettings = LanSyncSettings.load();
+      final registryDevice = lanSettings.hostRegistry[id];
+      final deletedDeviceToken = (lanSettings.pairedDevices[id] ??
+              registryDevice?.deviceToken ??
+              '')
+          .trim();
 
-    await SyncDeviceAccessStore.markWipePending(deviceId,
-        deviceToken: deletedDeviceToken);
+      await SyncDeviceAccessStore.markWipePending(id,
+          deviceToken: deletedDeviceToken);
 
-    final controlPlaneSettings = VpsControlPlaneSettings.load();
-    if (controlPlaneSettings.isConfigured) {
-      await _controlPlaneService.revokeDevice(controlPlaneSettings, deviceId);
+      final controlPlaneSettings = VpsControlPlaneSettings.load();
+      if (controlPlaneSettings.isConfigured) {
+        await _controlPlaneService.revokeDevice(controlPlaneSettings, id);
+      }
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(tr.text('sync_wipe_pending'))));
+      await _refresh();
+    } finally {
+      _deviceRevocationsInFlight.remove(id);
     }
-
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(tr.text('sync_wipe_pending'))));
-    await _refresh();
   }
 
   Future<void> _permanentDeleteDevice(String deviceId) async {
@@ -380,7 +388,10 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
               onRefresh: _refresh,
             ),
           const SizedBox(height: 12),
-          const _SyncTraceDiagnosticsPanel(),
+          _SyncTraceDiagnosticsPanel(
+            canManageTrace:
+                store.security.hasPermission(AppPermission.syncManage),
+          ),
         ],
       ),
     );
@@ -624,7 +635,9 @@ int _pendingChangesCountForHostPeer({
 }
 
 class _SyncTraceDiagnosticsPanel extends StatefulWidget {
-  const _SyncTraceDiagnosticsPanel();
+  const _SyncTraceDiagnosticsPanel({required this.canManageTrace});
+
+  final bool canManageTrace;
 
   @override
   State<_SyncTraceDiagnosticsPanel> createState() =>
@@ -676,7 +689,7 @@ class _SyncTraceDiagnosticsPanelState
                     ),
                     IconButton(
                       tooltip: tr.text('copy_sync_trace'),
-                      onPressed: text.isEmpty
+                      onPressed: text.isEmpty || !widget.canManageTrace
                           ? null
                           : () async {
                               await Clipboard.setData(
@@ -693,7 +706,7 @@ class _SyncTraceDiagnosticsPanelState
                     ),
                     IconButton(
                       tooltip: tr.text('clear_sync_trace'),
-                      onPressed: text.isEmpty
+                      onPressed: text.isEmpty || !widget.canManageTrace
                           ? null
                           : SyncDiagnosticsLog.clearSyncTrace,
                       icon: const Icon(Icons.delete_sweep_outlined),
