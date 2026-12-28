@@ -145,6 +145,7 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
         ? 'trial'
         : subscriber.subscriptionStatus;
     var directSyncEnabled = subscriber.directSyncEnabled;
+    var isSaving = false;
     String? localError;
 
     final saved = await showDialog<bool>(
@@ -317,64 +318,79 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
                 FilledButton.icon(
                   icon: const Icon(Icons.save_outlined),
                   label: Text(tr.text('save')),
-                  onPressed: () async {
-                    final username =
-                        usernameController.text.trim().toLowerCase();
-                    final storeName = storeNameController.text.trim();
-                    final storeSlug =
-                        storeSlugController.text.trim().toLowerCase();
-                    final limit =
-                        int.tryParse(devicesLimitController.text.trim()) ?? 0;
-                    final trialText = trialEndsController.text.trim();
-                    final trialEndsAt =
-                        trialText.isEmpty ? null : DateTime.tryParse(trialText);
-                    if (username.isEmpty || username.contains(' ')) {
-                      setDialogState(() =>
-                          localError = tr.text('username_required_no_spaces'));
-                      return;
-                    }
-                    if (storeName.isEmpty) {
-                      setDialogState(
-                          () => localError = tr.text('store_name_required'));
-                      return;
-                    }
-                    if (storeSlug.isEmpty || storeSlug.contains(' ')) {
-                      setDialogState(() => localError =
-                          tr.text('store_slug_required_no_spaces'));
-                      return;
-                    }
-                    if (limit < 0) {
-                      setDialogState(() => localError =
-                          tr.text('device_limit_cannot_be_negative'));
-                      return;
-                    }
-                    if (trialText.isNotEmpty && trialEndsAt == null) {
-                      setDialogState(() =>
-                          localError = tr.text('trial_date_format_invalid'));
-                      return;
-                    }
-                    final cache = AccountAuthCache.load();
-                    final result = await _service.updateAdminSubscriber(
-                      adminToken: _platformAccessToken(cache),
-                      subscriber: subscriber,
-                      username: username,
-                      fullName: fullNameController.text,
-                      storeName: storeName,
-                      storeSlug: storeSlug,
-                      accountStatus: accountStatus,
-                      plan: plan,
-                      subscriptionStatus: subscriptionStatus,
-                      devicesLimit: limit,
-                      directSyncEnabled: directSyncEnabled,
-                      trialEndsAt: trialEndsAt,
-                    );
-                    if (!context.mounted) return;
-                    if (!result.ok) {
-                      setDialogState(() => localError = result.message);
-                      return;
-                    }
-                    Navigator.of(dialogContext).pop(true);
-                  },
+                  onPressed: isSaving
+                      ? null
+                      : () async {
+                        final username =
+                            usernameController.text.trim().toLowerCase();
+                        final storeName = storeNameController.text.trim();
+                        final storeSlug =
+                            storeSlugController.text.trim().toLowerCase();
+                        final limit =
+                            int.tryParse(devicesLimitController.text.trim()) ?? 0;
+                        final trialText = trialEndsController.text.trim();
+                        final trialEndsAt =
+                            trialText.isEmpty ? null : DateTime.tryParse(trialText);
+                        if (username.isEmpty || username.contains(' ')) {
+                          setDialogState(() =>
+                              localError = tr.text('username_required_no_spaces'));
+                          return;
+                        }
+                        if (storeName.isEmpty) {
+                          setDialogState(
+                              () => localError = tr.text('store_name_required'));
+                          return;
+                        }
+                        if (storeSlug.isEmpty || storeSlug.contains(' ')) {
+                          setDialogState(() => localError =
+                              tr.text('store_slug_required_no_spaces'));
+                          return;
+                        }
+                        if (limit < 0) {
+                          setDialogState(() => localError =
+                              tr.text('device_limit_cannot_be_negative'));
+                          return;
+                        }
+                        if (trialText.isNotEmpty && trialEndsAt == null) {
+                          setDialogState(() =>
+                              localError = tr.text('trial_date_format_invalid'));
+                          return;
+                        }
+                        setDialogState(() {
+                          isSaving = true;
+                          localError = null;
+                        });
+                        try {
+                          final cache = AccountAuthCache.load();
+                          final result = await _service.updateAdminSubscriber(
+                            adminToken: _platformAccessToken(cache),
+                            subscriber: subscriber,
+                            username: username,
+                            fullName: fullNameController.text,
+                            storeName: storeName,
+                            storeSlug: storeSlug,
+                            accountStatus: accountStatus,
+                            plan: plan,
+                            subscriptionStatus: subscriptionStatus,
+                            devicesLimit: limit,
+                            directSyncEnabled: directSyncEnabled,
+                            trialEndsAt: trialEndsAt,
+                          );
+                          if (!dialogContext.mounted) return;
+                          if (!result.ok) {
+                            setDialogState(() => localError = result.message);
+                            return;
+                          }
+                          Navigator.of(dialogContext).pop(true);
+                        } catch (error) {
+                          if (!dialogContext.mounted) return;
+                          setDialogState(() => localError = error.toString());
+                        } finally {
+                          if (dialogContext.mounted) {
+                            setDialogState(() => isSaving = false);
+                          }
+                        }
+                      },
                 ),
               ],
             );
