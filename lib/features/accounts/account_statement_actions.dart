@@ -6,6 +6,8 @@ import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/accounting_account.dart';
 import '../../models/expense.dart';
 
+final Set<String> _printingAccountStatementKeys = <String>{};
+
 Future<DateTimeRange?> pickAccountStatementDateRange(
   BuildContext context,
 ) async {
@@ -30,9 +32,12 @@ Future<void> printAccountStatementForAccount({
   required String accountId,
   required String accountName,
 }) async {
-  final range = await pickAccountStatementDateRange(context);
-  if (range == null || !context.mounted) return;
+  final printKey =
+      '${accountType.trim().toLowerCase()}\u0000${accountId.trim()}';
+  if (!_printingAccountStatementKeys.add(printKey)) return;
   try {
+    final range = await pickAccountStatementDateRange(context);
+    if (range == null || !context.mounted) return;
     await AccountStatementPdfService.printAccountStatement(
       context: context,
       accountType: accountType,
@@ -47,6 +52,8 @@ Future<void> printAccountStatementForAccount({
   } catch (error) {
     if (!context.mounted) return;
     _showPrintError(context, error);
+  } finally {
+    _printingAccountStatementKeys.remove(printKey);
   }
 }
 
