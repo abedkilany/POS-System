@@ -417,8 +417,8 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
   Future<void> _deleteSubscriber(AdminSubscriber subscriber) async {
     // Serialize only duplicate deletes launched from this page instance.
     if (!_deletingSubscriberIds.add(subscriber.accountId)) return;
-    final tr = AppLocalizations.of(context);
     try {
+      final tr = AppLocalizations.of(context);
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(

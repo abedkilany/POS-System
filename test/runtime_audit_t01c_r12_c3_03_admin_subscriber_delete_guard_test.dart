@@ -31,5 +31,13 @@ void main() {
       delete,
       contains('_deletingSubscriberIds.remove(subscriber.accountId)'),
     );
+    expect(
+      delete.indexOf('if (!_deletingSubscriberIds.add(subscriber.accountId))'),
+      lessThan(delete.indexOf('try {')),
+    );
+    expect(
+      delete.indexOf('try {'),
+      lessThan(delete.indexOf('final tr = AppLocalizations.of(context);')),
+    );
   });
 }
