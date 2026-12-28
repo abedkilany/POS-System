@@ -84,4 +84,22 @@ void main() {
     expect(editor, contains('onRenamed(item.en, edited.en);'));
     expect(editor, contains('if (_nameExists(items, edited.en, except: item.en)) return;'));
   });
+
+  test('failed category delete or archive restores its prior catalog item', () {
+    final source =
+        _source('lib/features/expenses/expenses_page_split_03.dart');
+    final managerStart = source.indexOf('Future<void> _openCategoryManager');
+    final managerEnd = source.indexOf('Future<void> _openTypeManager', managerStart);
+    final manager = source.substring(managerStart, managerEnd);
+    final editorStart = source.indexOf('Future<bool> _showCatalogManager');
+    final editorEnd = source.indexOf('bool _nameExists', editorStart);
+    final editor = source.substring(editorStart, editorEnd);
+
+    expect(manager, contains('isUsed: (name) => widget.existingExpenses.any'));
+    expect(manager, contains('_categories = categoriesBefore;'));
+    expect(editor, contains('if (isUsed(item.en))'));
+    expect(editor, contains('item.copyWith(archived: true)'));
+    expect(editor, contains('items.removeAt(position);'));
+    expect(editor, contains('changed = true;'));
+  });
 }
