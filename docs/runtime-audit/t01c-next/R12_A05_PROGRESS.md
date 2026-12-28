@@ -19,6 +19,7 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 | R12-E2-01 | Accepted static local backup schedule, encrypted payload and flush witness | W2 commit `26f1d049da7318211713d335cec54a4b5c02d5df` |
 | R12-E2-03 | Accepted static generation-serialized local→Drive startup queue candidate | W1 owner integration commit `9f8d4382301181b35353523a4a22078b89c7b6cb` |
 | R12-E2-04 | Accepted deterministic due-time and file-backed restart/reconciliation candidate | W2 commit `93a14f2` |
+| R12-E2-05 | Accepted automatic daily retry reconciliation and cadence completion candidate | W2 commit `a093e4b` |
 | R12-E2-06 | Accepted manual-backup failure-atomicity repair and isolated failure witness; retry idempotency remains open without stable request identity | W2 commit `0eff387` |
 | R12-E2-07 | Accepted Drive settings serialization and rollback candidate with isolated failure witness | W2 commit `8abed62` |
 | R12-E2-08 | Accepted Drive disconnect failure-boundary candidate and restored enabled UI witness | W2 commit `21a92ea` |
@@ -43,7 +44,7 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 ## Active tasks
 
 - W1: queue exhausted after E1-11; no further eligible task.
-- W2: R12-E2-05 (AUX-027), due-check retries and failure atomicity.
+- W2: queue exhausted after E2-10; no further eligible task.
 - W3: queue exhausted after E3-11; no further eligible task.
 
 Keep execution states `NOT_RUN`. Central ledger and shared indices are not modified here.
