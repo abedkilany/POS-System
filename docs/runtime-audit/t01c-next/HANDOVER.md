@@ -1,3 +1,13 @@
+# CURRENT RESUME — R13 / batch 16 (2026-12-28)
+
+**Current ledger: 3428 mandatory / 3099 ACCEPTED_NOT_RUN (90.4026%) / 329 open (189 PARTIAL, 111 MISSING, 29 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+- [Batch 16 decisions](CENTRAL_ACCEPTANCE_BATCH_16_2026-12-28.json) and [candidate dispositions](R13_CENTRAL_ACCEPTANCE_REVIEW.md).
+- [Current open routing](R13_OPEN_ROUTING.csv). Previous round counts and routing are historical.
+- 33 static acceptances from 45 reviewed candidates. 12 candidates remain open for the explicit listed reasons. No tests, Analyzer, Build, app, Actions, PR or main merge.
+
+## Historical checkpoints (not current counters)
+
 # CURRENT RESUME — R11 / batch 15 (2026-12-27)
 
 **Current ledger: 3428 mandatory / 3066 ACCEPTED_NOT_RUN (89.4399%) / 362 open (213 PARTIAL, 120 MISSING, 29 BLOCKED).** T01c OPEN; every execution NOT_RUN.

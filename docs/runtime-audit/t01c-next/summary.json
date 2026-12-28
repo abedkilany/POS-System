@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3066,
+    "ACCEPTED_NOT_RUN": 3099,
     "BLOCKED": 29,
-    "PARTIAL": 213,
-    "MISSING": 120
+    "PARTIAL": 189,
+    "MISSING": 111
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 89.4399,
-  "newly_accepted": 1747,
-  "reopened_or_unanchored": 4,
-  "net_change": 1743,
-  "open_mandatory": 362,
-  "open_historical_planning": 65,
+  "accepted_percent_after": 90.4026,
+  "newly_accepted": 1778,
+  "reopened_or_unanchored": 2,
+  "net_change": 1776,
+  "open_mandatory": 329,
+  "open_historical_planning": 59,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1099,
+    "ACCEPTED_NOT_RUN": 1132,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -38,16 +38,16 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 817,
-    "M02": 458,
-    "M03": 472
+    "M01": 827,
+    "M02": 470,
+    "M03": 483
   },
   "remaining_by_responsibility": {
-    "M01": 82,
-    "M02": 116,
-    "M03": 164
+    "M01": 72,
+    "M03": 153,
+    "M02": 104
   },
-  "accepted_distinct_witnesses_now": 1939,
+  "accepted_distinct_witnesses_now": 1957,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {
     "W14-PROFILE-REPLAY-CONTRACT": 10,
@@ -68,33 +68,33 @@
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 817,
-      "PARTIAL": 28,
-      "MISSING": 50,
+      "ACCEPTED_NOT_RUN": 827,
+      "PARTIAL": 21,
+      "MISSING": 47,
       "BLOCKED": 4,
-      "open": 82,
+      "open": 72,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     },
     "m02": {
       "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
       "total": 644,
-      "ACCEPTED_NOT_RUN": 528,
-      "PARTIAL": 73,
+      "ACCEPTED_NOT_RUN": 540,
+      "PARTIAL": 61,
       "MISSING": 26,
       "BLOCKED": 17,
-      "open": 116,
+      "open": 104,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     },
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 472,
-      "PARTIAL": 112,
-      "MISSING": 44,
+      "ACCEPTED_NOT_RUN": 483,
+      "PARTIAL": 107,
+      "MISSING": 38,
       "BLOCKED": 8,
-      "open": 164,
+      "open": 153,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     }
@@ -102,8 +102,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / R11 scoped review; all execution NOT_RUN",
-  "final_checkpoint": "R11 central review batch 15: three additional scoped static acceptances.",
+  "round_status": "OPEN / R13 batch 16; all execution NOT_RUN",
+  "final_checkpoint": "R13 central acceptance batch 16: 33 scoped static acceptances.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -114,11 +114,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 528,
-        "PARTIAL": 73,
+        "ACCEPTED_NOT_RUN": 540,
+        "PARTIAL": 61,
         "MISSING": 26,
         "BLOCKED": 17,
-        "open": 116
+        "open": 104
       },
       "CENTRAL_UNASSIGNED": {
         "total": 1249,
@@ -130,22 +130,22 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 817,
-        "PARTIAL": 28,
-        "MISSING": 50,
+        "ACCEPTED_NOT_RUN": 827,
+        "PARTIAL": 21,
+        "MISSING": 47,
         "BLOCKED": 4,
-        "open": 82
+        "open": 72
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 472,
-        "PARTIAL": 112,
-        "MISSING": 44,
+        "ACCEPTED_NOT_RUN": 483,
+        "PARTIAL": 107,
+        "MISSING": 38,
         "BLOCKED": 8,
-        "open": 164
+        "open": 153
       }
     },
-    "net_additional_accepted_vs_central": 954,
+    "net_additional_accepted_vs_central": 987,
     "m02_reference_repairs": [
       {
         "requirement_id": "PRD-023.restart",
@@ -195,10 +195,10 @@
     ],
     "triage_counts": {
       "FUNCTIONAL_DECISION": 31,
-      "UNRESOLVED": 257,
-      "IMPLEMENTATION_DEFECT": 42,
+      "UNRESOLVED": 229,
+      "IMPLEMENTATION_DEFECT": 38,
       "TEST_ONLY": 21,
-      "ENVIRONMENT": 11
+      "ENVIRONMENT": 10
     },
     "triage_is_provisional": true,
     "prior_summary_preserved_at": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -208,7 +208,7 @@
       "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
     },
     "distinct_witness_definition": "Unique revision + path + selector; not test execution count.",
-    "follow_on_acceptances": 62,
+    "follow_on_acceptances": 95,
     "m03_reference_reverification": {
       "count": 22,
       "artifact": "CENTRAL_ACCEPTANCE_BATCH_07_2026-12-27.json",
@@ -243,6 +243,46 @@
         ],
         "remaining_review": "Not all delivered candidates reviewed."
       }
+    },
+    "r13_batch16": {
+      "source_revision": "5d111a5b509336400360023b386b96a3833566fc",
+      "accepted_ids": [
+        "ACC-002.retry_idempotency",
+        "ACC-012.failure_atomicity",
+        "ACC-013.failure_atomicity",
+        "CSH-001.reversal",
+        "EXP-009.reversal",
+        "DLV-003.retry_idempotency",
+        "SET-002.failure_atomicity",
+        "SET-003.failure_atomicity",
+        "SET-004.failure_atomicity",
+        "SET-005.failure_atomicity",
+        "SET-006.failure_atomicity",
+        "SET-007.failure_atomicity",
+        "SET-008.failure_atomicity",
+        "SET-012.failure_atomicity",
+        "SET-014.failure_atomicity",
+        "SET-015.failure_atomicity",
+        "SET-020.failure_atomicity",
+        "SET-022.failure_atomicity",
+        "CSH-012.concurrency",
+        "CUS-007.concurrency",
+        "AUX-002.cross_module",
+        "AUX-002.retry_idempotency",
+        "AUX-032.normal",
+        "AUX-032.physical_reads_writes",
+        "AUX-032.restart",
+        "AUX-032.invalid_boundary",
+        "AUX-032.permissions",
+        "AUX-034.cross_module",
+        "AUX-047.retry_idempotency",
+        "RPT-004.invalid_boundary",
+        "EXP-001.failure_atomicity",
+        "SYS-029.concurrency",
+        "SYS-031.failure_atomicity"
+      ],
+      "candidate_count": 45,
+      "remaining_candidates": 12
     }
   }
 }
