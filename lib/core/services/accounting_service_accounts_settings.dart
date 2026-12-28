@@ -149,6 +149,21 @@ Future<void> updateAccount({
           subtype.trim() != current.subtype)) {
     throw StateError('لا يمكن تغيير بنية حساب نظام أساسي.');
   }
+  final normalizedSubtype = subtype.trim();
+  final normalizedCurrency =
+      currency.trim().isEmpty ? 'USD' : currency.trim().toUpperCase();
+  final normalizedDescription = description.trim();
+  if (normalizedCode == current.code &&
+      normalizedName == current.name &&
+      normalizedType == current.type &&
+      normalizedSubtype == current.subtype &&
+      normalizedParentId == current.parentId &&
+      normalizedBalance == current.normalBalance &&
+      normalizedCurrency == current.currency &&
+      isPostable == current.isPostable &&
+      normalizedDescription == current.description) {
+    return;
+  }
   final now = DateTime.now().toUtc().toIso8601String();
   final db = _db;
   await db.transaction(() async {
@@ -164,13 +179,12 @@ Future<void> updateAccount({
         Variable<String>(normalizedCode),
         Variable<String>(normalizedName),
         Variable<String>(normalizedType),
-        Variable<String>(subtype.trim()),
+        Variable<String>(normalizedSubtype),
         Variable<String>(normalizedParentId),
         Variable<String>(normalizedBalance),
-        Variable<String>(
-            currency.trim().isEmpty ? 'USD' : currency.trim().toUpperCase()),
+        Variable<String>(normalizedCurrency),
         Variable<int>(isPostable ? 1 : 0),
-        Variable<String>(description.trim()),
+        Variable<String>(normalizedDescription),
         Variable<String>(now),
         Variable<String>(current.id),
       ],

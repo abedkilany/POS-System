@@ -98,4 +98,68 @@ void main() {
       expect(saved.parentId, 'acc_rent_expense');
     },
   );
+
+  test(
+    'replaying an unchanged ledger account edit does not write a second version or audit entry',
+    () async {
+      final account = await AccountingService.createAccount(
+        code: '6997',
+        name: 'حساب ثابت عند إعادة المحاولة',
+        type: 'expense',
+        normalBalance: 'debit',
+        description: 'وصف محفوظ',
+      );
+      const edit = <String, Object>{
+        'code': '6998',
+        'name': 'حساب بعد التعديل',
+        'type': 'expense',
+        'normalBalance': 'debit',
+        'parentId': 'acc_rent_expense',
+        'currency': 'lbp',
+        'description': '  وصف معدّل  ',
+        'isPostable': false,
+      };
+
+      Future<void> applyEdit() => AccountingService.updateAccount(
+            accountId: account.id,
+            code: edit['code']! as String,
+            name: edit['name']! as String,
+            type: edit['type']! as String,
+            normalBalance: edit['normalBalance']! as String,
+            parentId: edit['parentId']! as String,
+            currency: edit['currency']! as String,
+            description: edit['description']! as String,
+            isPostable: edit['isPostable']! as bool,
+          );
+
+      await applyEdit();
+      final afterFirstEdit = await db.customSelect(
+        'SELECT version, updated_at FROM accounts WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(account.id)],
+      ).getSingle();
+      final firstEditLogCount = await db.customSelect(
+        "SELECT COUNT(*) AS count FROM accounting_audit_log WHERE entity_type = 'account' AND entity_id = ? AND action = 'update_account'",
+        variables: <Variable<Object>>[Variable<String>(account.id)],
+      ).getSingle();
+
+      await applyEdit();
+
+      final afterReplay = await db.customSelect(
+        'SELECT version, updated_at FROM accounts WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(account.id)],
+      ).getSingle();
+      final replayLogCount = await db.customSelect(
+        "SELECT COUNT(*) AS count FROM accounting_audit_log WHERE entity_type = 'account' AND entity_id = ? AND action = 'update_account'",
+        variables: <Variable<Object>>[Variable<String>(account.id)],
+      ).getSingle();
+
+      expect(afterReplay.read<int>('version'), afterFirstEdit.read<int>('version'));
+      expect(
+        afterReplay.read<String>('updated_at'),
+        afterFirstEdit.read<String>('updated_at'),
+      );
+      expect(replayLogCount.read<int>('count'), firstEditLogCount.read<int>('count'));
+      expect(firstEditLogCount.read<int>('count'), 1);
+    },
+  );
 }
