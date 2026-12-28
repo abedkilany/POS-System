@@ -209,35 +209,13 @@ class StoreBootstrapService {
       platform: platform,
       updatedAt: now,
     );
-    await store.runtime.updateIdentityDuringSetup(recoveredIdentity);
-
     final cleanStoreName = storeName.trim();
-    if (cleanStoreName.isNotEmpty) {
-      await LocalDatabaseService.setString(
-        'store_profile_v5',
-        jsonEncode(
-          store.runtime.profile.copyWith(name: cleanStoreName).toJson(),
-        ),
-      );
-      await store.runtime.refreshAfterDatabaseChange('store_profile_v5');
-    }
-
     final passwordHash = await PasswordHashing.hashPassword(cleanPassword);
     final existingAdminRole = store.security.roleById('admin');
-    if (existingAdminRole == null) {
-      await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
-        BusinessSqliteStore.rolesKey,
-        <Map<String, dynamic>>[
-          UserRole(
-            id: 'admin',
-            name: 'Admin',
-            permissions: Set<String>.from(AppPermission.all),
-            isSystem: true,
-          ).toJson(),
-        ],
-      );
-      await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.rolesKey);
-    }
+    final previousIdentity = store.runtime.identity;
+    final recoveredProfile = cleanStoreName.isEmpty
+        ? null
+        : store.runtime.profile.copyWith(name: cleanStoreName);
     AppUser? existingUser;
     for (final user in store.security.users) {
       if (user.username.trim().toLowerCase() == cleanUsername) {
@@ -269,13 +247,58 @@ class StoreBootstrapService {
         .where((user) => user.id != recoveredUser.id)
         .map((user) => user.toJson())
         .toList(growable: false);
-    await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
-      BusinessSqliteStore.usersKey,
-      <Map<String, dynamic>>[
-        ...updatedUsers,
-        recoveredUser.toJson(),
-      ],
-    );
+    try {
+      await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+        // Identity, profile, role, and local owner must move together. Keep
+        // runtime rehydration and session publication until after commit.
+        await store.runtime.updateIdentityDuringSetup(recoveredIdentity);
+        if (recoveredProfile != null) {
+          await LocalDatabaseService.setString(
+            'store_profile_v5',
+            jsonEncode(recoveredProfile.toJson()),
+          );
+        }
+        if (existingAdminRole == null) {
+          await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+            BusinessSqliteStore.rolesKey,
+            <Map<String, dynamic>>[
+              UserRole(
+                id: 'admin',
+                name: 'Admin',
+                permissions: Set<String>.from(AppPermission.all),
+                isSystem: true,
+              ).toJson(),
+            ],
+          );
+        }
+        await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+          BusinessSqliteStore.usersKey,
+          <Map<String, dynamic>>[
+            ...updatedUsers,
+            recoveredUser.toJson(),
+          ],
+        );
+      });
+    } catch (error, stackTrace) {
+      try {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      } catch (_) {
+        // Keep the original local recovery error for the caller.
+      }
+      try {
+        await store.runtime.updateIdentityDuringSetup(previousIdentity);
+      } catch (_) {
+        // updateIdentityDuringSetup sets the visible value before persistence;
+        // SQLite transaction rollback retains the durable identity preimage.
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+    if (recoveredProfile != null) {
+      await store.runtime.refreshAfterDatabaseChange('store_profile_v5');
+    }
+    if (existingAdminRole == null) {
+      await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.rolesKey);
+    }
     await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.usersKey);
     await store.security.applySessionUser(
       activeUser: recoveredUser,
