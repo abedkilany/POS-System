@@ -199,7 +199,9 @@ void main() {
       ).getSingle();
       expect(firstRefund.data['idempotency_key'], firstKey);
 
-      await submitRefund('5.00');
+      // A fresh explicit intent with identical fields must get a new key
+      // after the first successful intent cleared its pending entry.
+      await submitRefund('15.00');
       final refundKeys = await database.customSelect(
         '''
         SELECT idempotency_key FROM cash_ledger_transactions
@@ -215,6 +217,12 @@ void main() {
       expect(
         refundKeys.any((row) => row.data['idempotency_key'] == firstKey),
         isTrue,
+      );
+      expect(
+        refundKeys
+            .map((row) => row.data['idempotency_key'])
+            .where((key) => key != firstKey),
+        hasLength(1),
       );
       expect(tester.takeException(), isNull);
     },
