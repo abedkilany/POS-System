@@ -13,6 +13,8 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 | W1 | R12-F1-05/06 AUX-035 normal, invalid_boundary, permissions, physical_reads_writes, restart | Blocked/skipped: A03-W2 owns the route; external browser download and permission policy cannot be observed/decided in this phase. No owner-file edits. | none |
 | W1 | R12-F1-07 AUX-040.reversal | Accepted partial: view-only actor is blocked; manager cleanup removes old ordinary logs while recent, important and audit history remain. Destructive recovery is still blocked by prior R4. | `c4be9f7` |
 | W1 | R12-F1-08 AUX-041.reversal | Accepted partial: clear-all requires maintenanceManage and explicit confirmation; cancel preserves app logs, confirmed clear preserves append-only audit history. Deleted technical logs have no restore path. | `654061a` |
+| W1 | R12-F1-09 AUX-042.concurrency, failure_atomicity | Accepted partial: concurrent chain verification returns valid and preserves an independent row/hash snapshot; failure_atomicity is N/A/blocked because verification has no write stage or scoped query-failure injector. | `bef1e2a` |
+| W1 | R12-F1-10 AUX-056.normal, invalid_boundary, physical_reads_writes, cross_module | Accepted source witness: maps startup gates, service receiver, IO/stub export, manifest decisions, shared status and persisted file/record boundaries. Startup execution remains unrun. | `b5567db` |
 | W2 | R12-F2-01 BAR-002.physical_reads_writes, BAR-002.restart | Blocked at route/ownership boundary: task points to barcode scanner; print settings live in A02-W2-owned labels page. Existing witness verifies saved dialog options after AppStore reinitialization only. | none |
 | W2 | R12-F2-05 INV-025.retry_idempotency | Accepted: per-warehouse in-flight print guard; overlapped dispatch is suppressed while a later explicit reprint remains possible. | `49c7d76` |
 | W2 | R12-F2-04 DLV-004.retry_idempotency | Accepted owner request: A02-W3 already guards overlapping same-note dispatch; request a platform-observer witness for one held dispatch, duplicate tap suppression, and later explicit reprint. No A02 file edited. | request to A02-W3, pending |
@@ -24,7 +26,7 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 | W3 | R12-F3-06 CSH-012.calculation, retry_idempotency, concurrency | Accepted partial: same-receipt concurrent taps coalesce; later explicit reprint dispatches; ledger cardinality/amount unchanged. PDF calculation and unknown-spooler outcome remain unproven. | `fd6ca7f` |
 | W3 | R12-F3-07 CUS-007.calculation, retry_idempotency, concurrency | Accepted partial: same-store/account overlapping statement requests coalesce and later explicit print remains available; ledger rows/balance remain unchanged. Numeric PDF values and unknown spooler result remain unproven. | `3409215`, `9e2107d` |
 | W3 | R12-F3-08 CUS-008.calculation, retry_idempotency | Blocked at route/ownership boundary: assigned A03-W2 file is only a customer-view getter; actual unpaid-report route/PDF builder are not assigned to W3 and already suppress overlapping clicks. | `3d0ae55` note/request |
-| W3 | R12-F3-08 CUS-008.calculation, retry_idempotency | Blocked at route/ownership boundary: assigned A03-W2 file only supplies customer-view permission; actual unpaid-report route/PDF builder are elsewhere, with an existing in-flight guard. | request pending |
+| W3 | R12-F3-09 EXP-010.calculation, retry_idempotency | Accepted partial: W3-owned shared helper coalesces overlapping date/account/PDF flows; controlled dispatch witness leaves posted expense unchanged. Numeric PDF values and unknown outcome remain open. | `b373a30` |
 | W3 | R12-F3-01 AUX-045.permissions | Accepted: empty-grant actor can clear ephemeral draft; SQLite witness confirms no conversation/turn writes. No production change. | `75496aa` |
 | W3 | R12-F3-02 AUX-047.retry_idempotency | Accepted: unchanged normalized title returns before store write; repeat-rename UI/SQLite witness added. | `f4e44b2` |
 | W3 | R12-F3-03 AUX-050.permissions | Accepted: Excel export requires existing `reports.export` plus current permissions for all report sources; restricted actor sees no action/picker. | `730790c` |
@@ -36,6 +38,6 @@ All accepted worker commits above were pushed to their worker branches. Tests, A
 
 ## Active queue
 
-- W1: R12-F1-09 AUX-042.concurrency and failure_atomicity.
+- W1: R12-F1-11 AUX-056.retry_idempotency, concurrency, restart.
 - W2: queue exhausted (all eligible tasks reviewed or blocked/skipped per dependency/ownership notes).
-- W3: R12-F3-09 EXP-010 calculation/retry; expenses page is A01-W2-owned.
+- W3: R12-F3-10 EXP-011 calculation/retry; expense PDF service is W3-owned, page is A01-W2-owned.
