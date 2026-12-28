@@ -32,6 +32,7 @@ class GoogleDriveBackupService {
       ValueNotifier<GoogleDriveBackupStatus>(const GoogleDriveBackupStatus());
 
   static bool _isRunning = false;
+  static Future<void> _settingsWriteTail = Future<void>.value();
   static const Duration _httpTimeout = Duration(seconds: 30);
 
   static Future<GoogleDriveBackupSettings> loadSettings() async {
@@ -75,31 +76,81 @@ class GoogleDriveBackupService {
   }
 
   static Future<void> saveSettings(GoogleDriveBackupSettings settings) async {
-    await LocalDatabaseService.setString(
-        _enabledKey, settings.enabled ? 'true' : 'false');
-    await LocalDatabaseService.setString(
-        _clientIdKey, settings.clientId.trim());
-    await LocalDatabaseService.setSecureString(
-        _clientSecretKey, settings.clientSecret.trim());
-    await LocalDatabaseService.setString(
-        _folderIdKey, settings.folderId.trim());
-    await LocalDatabaseService.setSecureString(
-        _refreshTokenKey, settings.refreshToken.trim());
-    await LocalDatabaseService.setSecureString(
-        _accessTokenKey, settings.accessToken.trim());
-    await Future.wait(<Future<void>>[
-      LocalDatabaseService.deleteString(_clientSecretKey),
-      LocalDatabaseService.deleteString(_refreshTokenKey),
-      LocalDatabaseService.deleteString(_accessTokenKey),
-    ]);
-    await LocalDatabaseService.setString(_accessTokenExpiresAtKey,
-        settings.accessTokenExpiresAt?.toIso8601String() ?? '');
-    await LocalDatabaseService.setString(
-        _dailyCountKey, settings.dailyCount.clamp(1, 365).toString());
-    await LocalDatabaseService.setString(
-        _weeklyCountKey, settings.weeklyCount.clamp(1, 52).toString());
-    await LocalDatabaseService.setString(
-        _monthlyCountKey, settings.monthlyCount.clamp(1, 24).toString());
+    final operation = _settingsWriteTail.then((_) => _persistSettings(settings));
+    _settingsWriteTail = operation.catchError((Object _) {});
+    await operation;
+  }
+
+  static Future<void> _persistSettings(
+      GoogleDriveBackupSettings settings) async {
+    final secretKeys = <String>[
+      _clientSecretKey,
+      _refreshTokenKey,
+      _accessTokenKey,
+    ];
+    final previousLegacySecrets = <String?>[
+      for (final key in secretKeys) LocalDatabaseService.getString(key),
+    ];
+    final previousSecrets = await Future.wait(
+      secretKeys.map(LocalDatabaseService.readSecureString),
+    );
+    try {
+      await LocalDatabaseService.setSecureString(
+          _clientSecretKey, settings.clientSecret.trim());
+      await LocalDatabaseService.setSecureString(
+          _refreshTokenKey, settings.refreshToken.trim());
+      await LocalDatabaseService.setSecureString(
+          _accessTokenKey, settings.accessToken.trim());
+      // Remove legacy plaintext only while scalar settings are still
+      // unchanged. If either cleanup or the scalar transaction fails, both
+      // the secure and legacy secret preimages can be restored.
+      for (final key in secretKeys) {
+        await LocalDatabaseService.deleteString(key);
+      }
+      await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+        _enabledKey: settings.enabled ? 'true' : 'false',
+        _clientIdKey: settings.clientId.trim(),
+        _folderIdKey: settings.folderId.trim(),
+        _accessTokenExpiresAtKey:
+            settings.accessTokenExpiresAt?.toIso8601String() ?? '',
+        _dailyCountKey: settings.dailyCount.clamp(1, 365).toString(),
+        _weeklyCountKey: settings.weeklyCount.clamp(1, 52).toString(),
+        _monthlyCountKey: settings.monthlyCount.clamp(1, 24).toString(),
+      });
+    } catch (error, stackTrace) {
+      final rollbackErrors = <Object>[];
+      for (var index = 0; index < secretKeys.length; index += 1) {
+        try {
+          final previous = previousSecrets[index];
+          if (previous == null) {
+            await LocalDatabaseService.deleteSecureString(secretKeys[index]);
+          } else {
+            await LocalDatabaseService.setSecureString(
+                secretKeys[index], previous);
+          }
+        } catch (rollbackError) {
+          rollbackErrors.add(rollbackError);
+        }
+        try {
+          final previousLegacy = previousLegacySecrets[index];
+          if (previousLegacy == null) {
+            await LocalDatabaseService.deleteString(secretKeys[index]);
+          } else {
+            await LocalDatabaseService.setString(
+                secretKeys[index], previousLegacy);
+          }
+        } catch (rollbackError) {
+          rollbackErrors.add(rollbackError);
+        }
+      }
+      if (rollbackErrors.isNotEmpty) {
+        throw StateError(
+          'Google Drive settings write failed and rollback was incomplete: '
+          '$error; rollback errors: ${rollbackErrors.join('; ')}',
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
   }
 
   static Future<void> disconnect() async {

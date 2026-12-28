@@ -522,15 +522,30 @@ class _GoogleDriveBackupSettingsCardState
   }
 
   Future<void> _disconnect() async {
-    if (!_canManageDriveSettings) return;
+    if (!_canManageDriveSettings || _saving) return;
     final tr = AppLocalizations.of(context);
     setState(() => _saving = true);
-    await GoogleDriveBackupService.disconnect();
-    await _load();
-    if (!mounted) return;
-    setState(() => _saving = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr.text('google_drive_disconnected'))));
+    try {
+      await GoogleDriveBackupService.disconnect();
+      await _load();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tr.text('google_drive_disconnected'))));
+    } catch (error) {
+      if (!mounted) return;
+      try {
+        await _load();
+      } catch (_) {
+        // Keep the last displayed state if reloading after a failed write also
+        // fails; the original disconnect error remains the user-facing cause.
+      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr.format('could_not_save_google_drive_settings',
+              {'error': error.toString()}))));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   Future<void> _importGoogleCredentialsFile() async {
