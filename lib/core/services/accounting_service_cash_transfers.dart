@@ -604,27 +604,36 @@ Future<void> settleCheque(
 Future<void> bounceCheque(
     {required String chequeId, String reason = '', String actor = ''}) async {
   if (!isAvailable) return;
-  final row = await _db.customSelect(
-    "SELECT cheque_no, store_id, branch_id FROM cheques WHERE id = ? AND status = 'pending' LIMIT 1",
-    variables: <Variable<Object>>[Variable<String>(chequeId)],
-  ).getSingleOrNull();
-  if (row == null) return;
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customUpdate(
-    "UPDATE cheques SET status = 'bounced', notes = notes || ?, updated_at = ? WHERE id = ?",
-    variables: <Variable<Object>>[
-      Variable<String>('\nBounced: $reason'),
-      Variable<String>(now),
-      Variable<String>(chequeId)
-    ],
-  );
-  _notifyMutation();
-  await _writeAuditLog(
+  var bounced = false;
+  await _db.transaction(() async {
+    final row = await _db.customSelect(
+      "SELECT store_id, branch_id FROM cheques WHERE id = ? AND status = 'pending' LIMIT 1",
+      variables: <Variable<Object>>[Variable<String>(chequeId)],
+    ).getSingleOrNull();
+    if (row == null) return;
+    final updated = await _db.customUpdate(
+      "UPDATE cheques SET status = 'bounced', notes = notes || ?, updated_at = ? WHERE id = ? AND status = 'pending'",
+      variables: <Variable<Object>>[
+        Variable<String>('\nBounced: $reason'),
+        Variable<String>(now),
+        Variable<String>(chequeId)
+      ],
+    );
+    if (updated == 0) return;
+    await _writeAuditLogInTransaction(
+      _db,
       action: 'bounce_cheque',
       entityType: 'cheque',
       entityId: chequeId,
       details: reason,
       createdBy: actor,
       storeId: row.data['store_id']?.toString() ?? '',
-      branchId: row.data['branch_id']?.toString() ?? '');
+      branchId: row.data['branch_id']?.toString() ?? '',
+      createdAt: now,
+    );
+    bounced = true;
+  });
+  if (!bounced) return;
+  _notifyMutation();
 }
