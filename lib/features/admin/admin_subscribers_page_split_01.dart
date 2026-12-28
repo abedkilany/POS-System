@@ -17,6 +17,7 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
   Map<String, dynamic> _summary = const <String, dynamic>{};
   List<AdminSubscriber> _subscribers = const <AdminSubscriber>[];
   final Set<String> _deletingSubscriberIds = <String>{};
+  final Set<String> _issuingPasswordResetIds = <String>{};
 
   @override
   void initState() {
@@ -465,81 +466,92 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
   }
 
   Future<void> _issuePasswordReset(AdminSubscriber subscriber) async {
-    final tr = AppLocalizations.of(context);
-    final reasonController = TextEditingController();
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(tr.text('issue_password_reset')),
-        content: SizedBox(
-          width: 420,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(tr.text('issue_password_reset_confirm')),
-              const SizedBox(height: 14),
-              TextField(
-                controller: reasonController,
-                decoration: InputDecoration(
-                  labelText: tr.text('issue_password_reset_reason'),
+    if (!_issuingPasswordResetIds.add(subscriber.accountId)) return;
+    TextEditingController? reasonController;
+    try {
+      final tr = AppLocalizations.of(context);
+      final controller = TextEditingController();
+      reasonController = controller;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(tr.text('issue_password_reset')),
+          content: SizedBox(
+            width: 420,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(tr.text('issue_password_reset_confirm')),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: controller,
+                  decoration: InputDecoration(
+                    labelText: tr.text('issue_password_reset_reason'),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(tr.text('cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(tr.text('issue_password_reset')),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(tr.text('cancel')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(tr.text('issue_password_reset')),
-          ),
-        ],
-      ),
-    );
-    final reason = reasonController.text.trim();
-    reasonController.dispose();
-    if (confirmed != true || !mounted) return;
-    final cache = AccountAuthCache.load();
-    final result = await _service.createAdminPasswordReset(
-      adminToken: _platformAccessToken(cache),
-      subscriber: subscriber,
-      reason: reason,
-    );
-    if (!mounted) return;
-    if (!result.ok) {
+      );
+      final reason = controller.text.trim();
+      if (confirmed != true || !mounted) return;
+      final cache = AccountAuthCache.load();
+      final result = await _service.createAdminPasswordReset(
+        adminToken: _platformAccessToken(cache),
+        subscriber: subscriber,
+        reason: reason,
+      );
+      if (!mounted) return;
+      if (!result.ok) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(result.message)));
+        return;
+      }
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(tr.text('reset_code_issued')),
+          content: SelectableText(result.resetCode),
+          actions: [
+            TextButton.icon(
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: result.resetCode));
+                if (dialogContext.mounted) Navigator.of(dialogContext).pop();
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(tr.text('reset_code_copied'))),
+                  );
+                }
+              },
+              icon: const Icon(Icons.copy),
+              label: Text(tr.text('copy')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(tr.text('close')),
+            ),
+          ],
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(result.message)));
-      return;
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+    } finally {
+      reasonController?.dispose();
+      _issuingPasswordResetIds.remove(subscriber.accountId);
     }
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(tr.text('reset_code_issued')),
-        content: SelectableText(result.resetCode),
-        actions: [
-          TextButton.icon(
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: result.resetCode));
-              if (dialogContext.mounted) Navigator.of(dialogContext).pop();
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(tr.text('reset_code_copied'))),
-                );
-              }
-            },
-            icon: const Icon(Icons.copy),
-            label: Text(tr.text('copy')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(tr.text('close')),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
