@@ -88,6 +88,8 @@ extension _ProductDialogStatePart3 on _ProductDialogState {
         .map((item) => item.barcode.trim())
         .where((item) => item.isNotEmpty)
         .toSet();
+    final pendingBarcode = barcodeController.text.trim();
+    if (pendingBarcode.isNotEmpty) used.add(pendingBarcode);
     var seed = DateTime.now().microsecondsSinceEpoch % 1000000000000;
     String value;
     do {
