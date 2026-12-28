@@ -349,28 +349,40 @@ Future<void> updateDefaultVatRatePercent(
       ratePercent.isFinite ? ratePercent.clamp(0, 100).toDouble() : 0.0;
   if (!isAvailable) return;
   final now = DateTime.now().toUtc().toIso8601String();
-  await _db.customInsert(
-    r'''
-      INSERT INTO accounting_settings (key, account_id, value, description, updated_at)
-      VALUES ('default_vat_rate_percent', '', ?, 'نسبة ضريبة القيمة المضافة الافتراضية للترحيل المحاسبي التلقائي', ?)
-      ON CONFLICT(key) DO UPDATE SET
-        value = excluded.value,
-        updated_at = excluded.updated_at
-      ''',
-    variables: <Variable<Object>>[
-      Variable<String>(_roundMoney(normalized).toString()),
-      Variable<String>(now),
-    ],
-  );
+  final normalizedValue = _roundMoney(normalized).toString();
+  var changed = false;
+  await _db.transaction(() async {
+    final existing = await _db.customSelect(
+      "SELECT value FROM accounting_settings WHERE key = 'default_vat_rate_percent' LIMIT 1",
+    ).getSingleOrNull();
+    if (existing?.data['value']?.toString() == normalizedValue) return;
+    await _db.customInsert(
+      r'''
+        INSERT INTO accounting_settings (key, account_id, value, description, updated_at)
+        VALUES ('default_vat_rate_percent', '', ?, 'نسبة ضريبة القيمة المضافة الافتراضية للترحيل المحاسبي التلقائي', ?)
+        ON CONFLICT(key) DO UPDATE SET
+          value = excluded.value,
+          updated_at = excluded.updated_at
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(normalizedValue),
+        Variable<String>(now),
+      ],
+    );
+    await _writeAuditLogInTransaction(
+      _db,
+      action: 'update_setting',
+      entityType: 'accounting_setting',
+      entityId: 'default_vat_rate_percent',
+      details:
+          'تم ضبط نسبة ضريبة القيمة المضافة الافتراضية إلى $normalizedValue%',
+      createdAt: now,
+    );
+    changed = true;
+  });
+  if (!changed) return;
   _clearAccountingSettingsCache();
   _notifyMutation();
-  await _writeAuditLog(
-    action: 'update_setting',
-    entityType: 'accounting_setting',
-    entityId: 'default_vat_rate_percent',
-    details:
-        'تم ضبط نسبة ضريبة القيمة المضافة الافتراضية إلى ${_roundMoney(normalized)}%',
-  );
 }
 
 Future<Map<String, String>> readDefaultAccountMap() async {
