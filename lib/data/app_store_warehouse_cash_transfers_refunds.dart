@@ -669,33 +669,76 @@ extension _AppStoreWarehouseCashTransfersRefunds on AppStore {
     if (returned == null || returned.isDeleted || !returned.isPurchaseReturn) {
       throw StateError('Purchase return is not available for refund.');
     }
-    final refundable = await refundablePurchaseReturnCashAmount(returned.id);
-    if (refundable <= 0.000001) return 0;
-    final context = await _openCashVoucherContext();
     final refundKey = idempotencyKey.trim().isEmpty
         ? 'manual:${DateTime.now().microsecondsSinceEpoch}:$_deviceId'
         : idempotencyKey.trim();
-    final refunded =
-        await PaymentVoucherService(sqliteDb).refundPurchaseReturnCash(
+    final refundReferenceId = '${returned.id}:$refundKey';
+    final refundIdempotencyKey = 'purchase_return_refund:$refundReferenceId';
+
+    Future<double?> readExistingRefund() async {
+      final existing = await sqliteDb.customSelect(
+        '''
+        SELECT amount FROM cash_ledger_transactions
+        WHERE idempotency_key = ? AND reference_type = 'purchase_return_refund'
+          AND reference_id = ? AND reversal_of_id = '' AND deleted_at = ''
+        LIMIT 1
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(refundIdempotencyKey),
+          Variable<String>(refundReferenceId),
+        ],
+      ).getSingleOrNull();
+      final value = (existing?.data['amount'] as num?)?.toDouble();
+      return value != null && value.isFinite ? value : null;
+    }
+
+    // A replay remains observable after the refund has consumed the full
+    // entitlement. Resolve its stable key before looking at remaining cash.
+    final previouslyRefunded = await readExistingRefund();
+    if (previouslyRefunded != null) return previouslyRefunded;
+
+    final service = PaymentVoucherService(sqliteDb);
+    await service.ensurePurchaseReturnJournal(
       purchaseReturnId: returned.id,
       purchaseReturnNo: returned.purchaseNo,
       supplierId: returned.supplierId,
       supplierName: returned.supplierName,
-      cashLocationId: context['cashLocationId'] ?? '',
-      cashDrawerSessionId: context['sessionId'] ?? '',
-      requestedAmount: amount,
-      currency: storeProfile.baseCurrency,
-      notes: notes.trim().isEmpty
-          ? 'Cash refund for purchase return ${returned.purchaseNo}'
-          : notes.trim(),
-      createdBy: _actorName(),
-      createdByUserId: _activeUser?.id ?? '',
-      deviceId: _deviceId,
-      branchId: appIdentity.branchId,
+      returnDate: returned.date,
       storeId: appIdentity.storeId,
-      refundKey: refundKey,
-      date: date,
+      branchId: appIdentity.branchId,
+      deviceId: _deviceId,
     );
+    final refunded = await sqliteDb.transaction(() async {
+      // Serialize different keys against current entitlement and re-check the
+      // replay key after acquiring the database transaction for same-key races.
+      final replayed = await readExistingRefund();
+      if (replayed != null) return replayed;
+      final refundable = await service.refundableCashForPurchaseReturn(
+        returned.id,
+      );
+      if (refundable <= 0.000001) return 0;
+      final context = await _openCashVoucherContext();
+      return service.refundPurchaseReturnCash(
+        purchaseReturnId: returned.id,
+        purchaseReturnNo: returned.purchaseNo,
+        supplierId: returned.supplierId,
+        supplierName: returned.supplierName,
+        cashLocationId: context['cashLocationId'] ?? '',
+        cashDrawerSessionId: context['sessionId'] ?? '',
+        requestedAmount: amount,
+        currency: storeProfile.baseCurrency,
+        notes: notes.trim().isEmpty
+            ? 'Cash refund for purchase return ${returned.purchaseNo}'
+            : notes.trim(),
+        createdBy: _actorName(),
+        createdByUserId: _activeUser?.id ?? '',
+        deviceId: _deviceId,
+        branchId: appIdentity.branchId,
+        storeId: appIdentity.storeId,
+        refundKey: refundKey,
+        date: date,
+      );
+    });
     if (refunded <= 0.000001) return 0;
     await _refreshAccountTransactionsFromSqlite();
     await refreshAfterDatabaseChange(AppStore._purchasesKey);
