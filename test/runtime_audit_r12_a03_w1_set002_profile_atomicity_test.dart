@@ -39,6 +39,9 @@ void main() {
           store.runtime.updateStoreProfile(before.copyWith(
             name: 'Uncommitted R12 profile',
             legalName: 'Uncommitted R12 Legal Details',
+            logoDataBase64: 'dW5jb21taXR0ZWQtbG9nbw==',
+            logoFileName: 'uncommitted-r12.png',
+            logoMimeType: 'image/png',
             allowNegativeCashBalance: !before.allowNegativeCashBalance,
             branches: <OrganizationBranch>[branch],
           )),
@@ -54,6 +57,9 @@ void main() {
       expect(afterRaw, beforeRaw);
       expect(store.runtime.profile.name, before.name);
       expect(store.runtime.profile.legalName, before.legalName);
+      expect(store.runtime.profile.logoDataBase64, before.logoDataBase64);
+      expect(store.runtime.profile.logoFileName, before.logoFileName);
+      expect(store.runtime.profile.logoMimeType, before.logoMimeType);
       expect(store.runtime.profile.allowNegativeCashBalance,
           before.allowNegativeCashBalance);
       expect(store.runtime.profile.branches, before.branches);
