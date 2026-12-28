@@ -334,15 +334,43 @@ Future<void> updateAppIdentityDuringSetup(AppIdentity identity) async {
     final normalized = _normalizedLocalIdentity(identity);
     _assertSafeRoleTransition(normalized, source: 'setup/pairing/rebuild');
     _assertLanDirectRoleRules(normalized, source: 'setup/pairing/rebuild');
-    _appIdentity = normalized;
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(normalized.toJson()),
-    );
-    await SyncDeviceStateStore.setActiveTransport(
-      normalized,
-      normalized.activeSyncTransportNormalized,
-    );
+  final previousIdentity = appIdentity;
+  try {
+    await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+      await LocalDatabaseService.setString(
+        AppStore._appIdentityKey,
+        jsonEncode(normalized.toJson()),
+      );
+      await SyncDeviceStateStore.setActiveTransport(
+        normalized,
+        normalized.activeSyncTransportNormalized,
+      );
+    });
+  } catch (error, stackTrace) {
+    try {
+      await LocalDatabaseService.setString(
+        AppStore._appIdentityKey,
+        jsonEncode(previousIdentity.toJson()),
+      );
+    } catch (_) {
+      // A SQLite rollback already preserves the durable identity preimage.
+    }
+    try {
+      await SyncDeviceStateStore.setActiveTransport(
+        previousIdentity,
+        previousIdentity.activeSyncTransportNormalized,
+      );
+    } catch (_) {
+      // Preserve the original setup write failure for its caller.
+    }
+    try {
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+    } catch (_) {
+      // The runtime identity remains unpublished until the transaction commits.
+    }
+    Error.throwWithStackTrace(error, stackTrace);
+  }
+  _appIdentity = normalized;
     notifyListeners();
   }
 
