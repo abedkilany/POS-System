@@ -218,8 +218,21 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
 
   Future<void> logout() async {
     final user = _activeUser;
-    _clearSensitiveActionAuthorization();
     final authCache = AccountAuthCache.load();
+
+    // Persist both session markers as one boundary before exposing a logged
+    // out in-memory session or invalidating the online account cache. If the
+    // local write fails, its transaction preserves the preimage everywhere.
+    await LocalDatabaseService.setScalarStringsAtomically(
+      <String, String>{
+        AppStore._activeUserKey: '',
+        AppStore._rememberLoginKey: 'false',
+      },
+    );
+    _clearSensitiveActionAuthorization();
+    _activeUser = null;
+    _rememberLogin = false;
+
     if (authCache != null) {
       try {
         await AccountAuthService().logout(
@@ -229,12 +242,13 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
       } catch (_) {
         // Local logout must still complete when the control plane is offline.
       }
-      await AccountAuthCache.clear();
+      try {
+        await AccountAuthCache.clear();
+      } catch (_) {
+        // The local session is already durably logged out. A cache backend
+        // failure must not leave the visible local session active again.
+      }
     }
-    _activeUser = null;
-    _rememberLogin = false;
-    await LocalDatabaseService.setString(AppStore._activeUserKey, '');
-    await LocalDatabaseService.setString(AppStore._rememberLoginKey, 'false');
     unawaited(
       AppLogger.info(
         area: 'login',
