@@ -102,8 +102,12 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
     ]) {
       controller.addListener(_onSyncDraftChanged);
     }
-    _loadActivePairingCodes();
-    _startPairingCountdownTimer();
+    // Pairing codes are credentials. A view-only actor must not load them into
+    // widget state or start the expiry/status workflow that consumes them.
+    if (_canManageSync) {
+      _loadActivePairingCodes();
+      _startPairingCountdownTimer();
+    }
     unawaited(_refreshDirectSyncPlanAccess());
     // Do not auto-detect or write the LAN Host/IP when the page opens.
     // IP detection is a user-driven action from the Refresh IP button so

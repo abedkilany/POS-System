@@ -110,6 +110,9 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
     VpsControlPlaneSettings controlPlaneSettings,
     List<DirectDeviceStatus> devices,
   ) async {
+    // A view-only Host may inspect device status, but must not mutate remote
+    // device links as a side effect of opening or refreshing monitoring.
+    if (!store.security.hasPermission(AppPermission.syncManage)) return false;
     final identity = store.runtime.identity;
     if (!identity.isHost) return false;
     final hostDeviceId = store.sync.deviceId.trim();
@@ -144,6 +147,8 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
 
   Future<void> _adoptDirectRegistryDevices(
       List<DirectDeviceStatus> devices) async {
+    // Keep automatic registry adoption behind the same management permission.
+    if (!store.security.hasPermission(AppPermission.syncManage)) return;
     final identity = store.runtime.identity;
     if (!identity.isHost) return;
     final hostDeviceId = store.sync.deviceId.trim();
@@ -203,18 +208,22 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   }
 
   Future<void> _toggleSuspend(String deviceId, bool suspended) async {
+    store.security.requirePermission(AppPermission.syncManage);
+    final id = deviceId.trim();
+    if (id.isEmpty) return;
+
     final shouldResume = suspended;
     if (shouldResume) {
-      await SyncDeviceAccessStore.resume(deviceId);
+      await SyncDeviceAccessStore.resume(id);
     } else {
-      await SyncDeviceAccessStore.suspend(deviceId);
+      await SyncDeviceAccessStore.suspend(id);
     }
 
     final controlPlaneSettings = VpsControlPlaneSettings.load();
     if (controlPlaneSettings.isConfigured) {
       await _controlPlaneService.setDeviceSuspended(
         controlPlaneSettings,
-        deviceId,
+        id,
         suspended: !shouldResume,
       );
     }
