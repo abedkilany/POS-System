@@ -1,0 +1,5 @@
+# A02-W2 execution notes
+
+- **R12-B2-06 / PRD-015.retry_idempotency — BLOCKED on ownership.** The indexed route points to `lib/features/products/products_page_methods_02.dart`, but the live bulk adjustment action is `lib/features/products/products_page_methods_01.dart` (`_openBulkPriceAdjustment`) and the durable mutation is `lib/data/app_store_pricing_costing.dart` (`bulkAdjustProductPrices`). Neither actual path is listed in `R12_FILE_OWNERS.csv`; no source/test change was made for this task. The UI uses a local `submitting` guard, disables the confirmation action while its awaited write is active, clears selected IDs on success, and re-enables on error. This prevents a second tap in one live dialog but does not prove safe replay after an ambiguous commit.
+  - **Minimal seam if ownership is assigned:** create one operation ID when the bulk dialog opens, pass it through the catalog API, persist it atomically with price/history rows, and on retry read back the prior result by that ID instead of applying the percentage again. Reusing an ID with a different request payload should fail explicitly.
+  - **Runtime:** NOT_RUN.
