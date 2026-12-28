@@ -175,12 +175,12 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   }
 
   Future<void> _saveCatalog() async {
-    await LocalDatabaseService.setString(_categoriesKey,
-        jsonEncode(_categories.map((item) => item.toJson()).toList()));
-    await LocalDatabaseService.setString(
-        _typesKey,
-        jsonEncode(_typesByCategory.map((key, value) =>
-            MapEntry(key, value.map((item) => item.toJson()).toList()))));
+    await LocalDatabaseService.setScalarStringsAtomically({
+      _categoriesKey:
+          jsonEncode(_categories.map((item) => item.toJson()).toList()),
+      _typesKey: jsonEncode(_typesByCategory.map((key, value) =>
+          MapEntry(key, value.map((item) => item.toJson()).toList()))),
+    });
   }
 
   List<_ExpenseCatalogItem> get _activeCategories =>
@@ -390,6 +390,10 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   }
 
   Future<void> _openCategoryManager(BuildContext context) async {
+    final categoriesBefore = List<_ExpenseCatalogItem>.from(_categories);
+    final typesBefore = _copyTypesByCategory();
+    final selectedCategoryBefore = selectedCategory;
+    final selectedTypeBefore = selectedExpenseType;
     final changed = await _showCatalogManager(
       context: context,
       title: AppLocalizations.of(context).text('manage_expense_categories'),
@@ -404,7 +408,16 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
       },
     );
     if (changed) {
-      await _saveCatalog();
+      try {
+        await _saveCatalog();
+      } catch (_) {
+        _categories = categoriesBefore;
+        _typesByCategory = typesBefore;
+        selectedCategory = selectedCategoryBefore;
+        selectedExpenseType = selectedTypeBefore;
+        if (mounted) setState(() {});
+        rethrow;
+      }
       if (mounted) setState(() {});
     }
   }
@@ -412,6 +425,10 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   Future<void> _openTypeManager(BuildContext context) async {
     final category = selectedCategory;
     if (category == null) return;
+    final categoriesBefore = List<_ExpenseCatalogItem>.from(_categories);
+    final typesBefore = _copyTypesByCategory();
+    final selectedCategoryBefore = selectedCategory;
+    final selectedTypeBefore = selectedExpenseType;
     final items =
         _typesByCategory.putIfAbsent(category, () => <_ExpenseCatalogItem>[]);
     final changed = await _showCatalogManager(
@@ -427,10 +444,23 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
       },
     );
     if (changed) {
-      await _saveCatalog();
+      try {
+        await _saveCatalog();
+      } catch (_) {
+        _categories = categoriesBefore;
+        _typesByCategory = typesBefore;
+        selectedCategory = selectedCategoryBefore;
+        selectedExpenseType = selectedTypeBefore;
+        if (mounted) setState(() {});
+        rethrow;
+      }
       if (mounted) setState(() {});
     }
   }
+
+  Map<String, List<_ExpenseCatalogItem>> _copyTypesByCategory() =>
+      _typesByCategory.map((key, value) =>
+          MapEntry(key, List<_ExpenseCatalogItem>.from(value)));
 
   Future<bool> _showCatalogManager({
     required BuildContext context,
