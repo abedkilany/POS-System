@@ -75,18 +75,38 @@ Future<void> updateDeviceName(String deviceName) async {
     final normalized = _normalizedLocalIdentity(
       current.copyWith(deviceName: cleanName),
     );
+    final database = SqliteMigrationManager.database;
+    if (database != null && !LocalDatabaseService.isInMemoryStoreForTesting) {
+      try {
+        await _persistBusinessAndSync(
+          database,
+          entityType: 'app_identity',
+          entityId: _deviceId,
+          operation: 'update',
+          payload: normalized.toJson(),
+          writeBusiness: () => LocalDatabaseService.setString(
+            AppStore._appIdentityKey,
+            jsonEncode(normalized.toJson()),
+          ),
+        );
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
+      }
+    } else {
+      await LocalDatabaseService.setString(
+        AppStore._appIdentityKey,
+        jsonEncode(normalized.toJson()),
+      );
+      _recordSyncChange(
+        entityType: 'app_identity',
+        entityId: _deviceId,
+        operation: 'update',
+        payload: normalized.toJson(),
+      );
+      await _saveSyncStateOnly();
+    }
     _appIdentity = normalized;
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(normalized.toJson()),
-    );
-    _recordSyncChange(
-      entityType: 'app_identity',
-      entityId: _deviceId,
-      operation: 'update',
-      payload: normalized.toJson(),
-    );
-    await _saveSyncStateOnly();
     notifyListeners();
   }
 
