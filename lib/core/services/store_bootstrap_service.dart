@@ -53,24 +53,23 @@ class StoreBootstrapService {
       throw StateError('Initial administrator setup is already complete.');
     }
 
-    final platform = store.runtime.identity.platform;
+    final previousIdentity = store.runtime.identity;
+    final platform = previousIdentity.platform;
     if (platform == AppPlatformType.web) {
       throw StateError(
         'Web devices cannot create a Host. Use Connect to Store from Web.',
       );
     }
     final now = DateTime.now();
-    final hostIdentity = store.runtime.identity.copyWith(
+    final hostIdentity = previousIdentity.copyWith(
       deviceRole: DeviceRole.host,
-      syncMode: store.runtime.identity.syncMode == SyncMode.directConnected ||
-              store.runtime.identity.syncMode == SyncMode.marketplaceEnabled
-          ? store.runtime.identity.syncMode
+      syncMode: previousIdentity.syncMode == SyncMode.directConnected ||
+              previousIdentity.syncMode == SyncMode.marketplaceEnabled
+          ? previousIdentity.syncMode
           : SyncMode.lanOnly,
       hostDeviceId: '',
       updatedAt: now,
     );
-    await store.runtime.updateIdentityDuringSetup(hostIdentity);
-
     final passwordHash = await PasswordHashing.hashPassword(cleanPassword);
     final adminUser = onlyLegacyAdmin
         ? activeUsers.first.copyWith(
@@ -93,38 +92,55 @@ class StoreBootstrapService {
             updatedAt: now,
             lastLoginAt: now,
           );
-    await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
-      final existingRoles = store.security.roles;
-      if (existingRoles.indexWhere((role) => role.id == 'admin') == -1) {
-        await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
-          BusinessSqliteStore.rolesKey,
-          <Map<String, dynamic>>[
-            ...existingRoles
-                .where((role) => role.id != 'admin')
-                .map((item) => item.toJson()),
-            UserRole(
-              id: 'admin',
-              name: 'Admin',
-              permissions: Set<String>.from(AppPermission.all),
-              isSystem: true,
-            ).toJson(),
-          ],
-        );
-      }
+    try {
+      await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+        // Keep host promotion in the same authoritative transaction as the
+        // administrator and role records. A failed write must not leave a
+        // device marked as a Host without a completed local administrator.
+        await store.runtime.updateIdentityDuringSetup(hostIdentity);
+        final existingRoles = store.security.roles;
+        if (existingRoles.indexWhere((role) => role.id == 'admin') == -1) {
+          await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+            BusinessSqliteStore.rolesKey,
+            <Map<String, dynamic>>[
+              ...existingRoles
+                  .where((role) => role.id != 'admin')
+                  .map((item) => item.toJson()),
+              UserRole(
+                id: 'admin',
+                name: 'Admin',
+                permissions: Set<String>.from(AppPermission.all),
+                isSystem: true,
+              ).toJson(),
+            ],
+          );
+        }
 
-      final existingUsers = store.security.users;
-      final users = <Map<String, dynamic>>[
-        ...existingUsers
-            .where((user) => user.id != adminUser.id)
-            .map((item) => item.toJson()),
-        adminUser.toJson(),
-      ];
-      await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
-        BusinessSqliteStore.usersKey,
-        users,
-      );
-      await _seedCatalogDefaultsIfMissing(store);
-    });
+        final existingUsers = store.security.users;
+        final users = <Map<String, dynamic>>[
+          ...existingUsers
+              .where((user) => user.id != adminUser.id)
+              .map((item) => item.toJson()),
+          adminUser.toJson(),
+        ];
+        await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+          BusinessSqliteStore.usersKey,
+          users,
+        );
+        await _seedCatalogDefaultsIfMissing(store);
+      });
+    } catch (error, stackTrace) {
+      // updateIdentityDuringSetup updates its in-memory value before its
+      // persistence Future completes. Restore it as well as the rolled back
+      // SQLite value before rethrowing the original setup failure.
+      try {
+        await store.runtime.updateIdentityDuringSetup(previousIdentity);
+      } catch (_) {
+        // The update assigns the visible identity before persistence. On a
+        // failed restore, SQLite still contains the transaction's preimage.
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
     await store.security.applySessionUser(
       activeUser: adminUser,
       currentRole: 'Admin',
