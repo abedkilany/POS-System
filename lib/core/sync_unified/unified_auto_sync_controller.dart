@@ -325,7 +325,7 @@ class UnifiedAutoLanSyncController {
     if (!settings.autoSyncEnabled) {
       return;
     }
-    unawaited(_recoverClientSyncQueue(store));
+    // Recovery is serialized with the sync request in _runClientSync.
     unawaited(_runClientSync());
   }
 
@@ -341,7 +341,6 @@ class UnifiedAutoLanSyncController {
         _lanAllowedForCurrentRole(settings) &&
         settings.autoSyncEnabled &&
         settings.isClient) {
-      await _recoverClientSyncQueue(store);
       await _runClientSync();
     }
   }
@@ -386,7 +385,7 @@ class UnifiedAutoLanSyncController {
         '[SYNC_TRACE] autoLan:runClientSync start device=${store.sync.deviceId} '
         'queue=${await LocalDatabaseService.pendingSyncQueueCountForTarget('host', readyOnly: false)}',
       );
-      await store.sync.retryFailed(target: UnifiedSyncQueueTarget.host);
+      await _recoverClientSyncQueue(store);
       final result =
           await UnifiedSyncFactory.lanEngine(store, settings: settings).syncNow(
         onProgress: _snapshotOnlyProgress('LAN'),
