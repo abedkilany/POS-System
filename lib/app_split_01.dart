@@ -35,6 +35,11 @@ class _VentioAppState extends State<VentioApp> {
   late final UnifiedAutoDirectSyncController _autoDirectSyncController =
       UnifiedAutoDirectSyncController(_store);
   bool _syncStarted = false;
+  int _loginGeneration = 0;
+  bool _backupSequenceRunning = false;
+  int? _backupGenerationInProgress;
+  int? _pendingBackupGeneration;
+  int? _backupGenerationCompleted;
   bool _autoSnapshotProgressDialogOpen = false;
   bool _firstFrameMarked = false;
   String _startupError = '';
@@ -125,24 +130,68 @@ class _VentioAppState extends State<VentioApp> {
   Future<void> _startSyncAfterLogin() async {
     if (_syncStarted || _store.security.activeUser == null) return;
     _syncStarted = true;
+    final loginGeneration = ++_loginGeneration;
     await StartupTimingService.measure(
       'ventio_app.start_sync_after_login',
       () async {
         await Future<void>.delayed(const Duration(milliseconds: 500));
-        if (!mounted || _store.security.activeUser == null) return;
+        if (!_isLoginGenerationActive(loginGeneration)) return;
         await _store.sync.recoverPhase8AccountingSyncAfterStartup();
-        if (!mounted || _store.security.activeUser == null) return;
+        if (!_isLoginGenerationActive(loginGeneration)) return;
         unawaited(_autoSyncController.start());
         unawaited(_autoDirectSyncController.start());
-        unawaited(_startBackupsAfterLogin());
+        _queueBackupsAfterLogin(loginGeneration);
       },
       category: 'app_store',
     );
   }
 
-  Future<void> _startBackupsAfterLogin() async {
+  bool _isLoginGenerationActive(int generation) =>
+      mounted &&
+      _syncStarted &&
+      _loginGeneration == generation &&
+      _store.security.activeUser != null;
+
+  void _queueBackupsAfterLogin(int generation) {
+    if (!_isLoginGenerationActive(generation) ||
+        _backupGenerationCompleted == generation ||
+        _backupGenerationInProgress == generation ||
+        _pendingBackupGeneration == generation) {
+      return;
+    }
+    // Keep only the newest session request while a prior local→Drive sequence
+    // is still draining. A stale session never launches Drive after local work.
+    _pendingBackupGeneration = generation;
+    if (_backupSequenceRunning) return;
+    unawaited(_drainBackupSequences());
+  }
+
+  Future<void> _drainBackupSequences() async {
+    if (_backupSequenceRunning) return;
+    _backupSequenceRunning = true;
+    try {
+      while (_pendingBackupGeneration != null) {
+        final generation = _pendingBackupGeneration!;
+        _pendingBackupGeneration = null;
+        _backupGenerationInProgress = generation;
+        try {
+          await _runBackupsAfterLogin(generation);
+        } finally {
+          _backupGenerationInProgress = null;
+          _backupGenerationCompleted = generation;
+        }
+      }
+    } finally {
+      _backupSequenceRunning = false;
+      if (_pendingBackupGeneration != null) {
+        unawaited(_drainBackupSequences());
+      }
+    }
+  }
+
+  Future<void> _runBackupsAfterLogin(int generation) async {
     await Future<void>.delayed(const Duration(seconds: 15));
-    if (!mounted || _store.security.activeUser == null) return;
+    if (!_isLoginGenerationActive(generation)) return;
     try {
       await StartupTimingService.measure(
         'ventio_app.run_local_backup_after_login',
@@ -153,7 +202,7 @@ class _VentioAppState extends State<VentioApp> {
       // The backup service records its own error status. Keep Google Drive
       // backup independent if the local backup fails.
     }
-    if (!mounted || _store.security.activeUser == null) return;
+    if (!_isLoginGenerationActive(generation)) return;
     try {
       await StartupTimingService.measure(
         'ventio_app.run_google_backup_after_login',
@@ -167,6 +216,8 @@ class _VentioAppState extends State<VentioApp> {
 
   Future<void> _stopSyncForLogout() async {
     _syncStarted = false;
+    _loginGeneration++;
+    _pendingBackupGeneration = null;
     await _autoSyncController.stop();
     _autoDirectSyncController.stop();
     await UnifiedSyncFactory.disposeDirect(_store);
