@@ -208,18 +208,22 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   }
 
   Future<void> _toggleSuspend(String deviceId, bool suspended) async {
+    store.security.requirePermission(AppPermission.syncManage);
+    final id = deviceId.trim();
+    if (id.isEmpty) return;
+
     final shouldResume = suspended;
     if (shouldResume) {
-      await SyncDeviceAccessStore.resume(deviceId);
+      await SyncDeviceAccessStore.resume(id);
     } else {
-      await SyncDeviceAccessStore.suspend(deviceId);
+      await SyncDeviceAccessStore.suspend(id);
     }
 
     final controlPlaneSettings = VpsControlPlaneSettings.load();
     if (controlPlaneSettings.isConfigured) {
       await _controlPlaneService.setDeviceSuspended(
         controlPlaneSettings,
-        deviceId,
+        id,
         suspended: !shouldResume,
       );
     }
