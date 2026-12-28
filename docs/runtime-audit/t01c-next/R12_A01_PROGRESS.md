@@ -28,6 +28,7 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A2-07 | BLOCKED_NOT_RUN | none | Retry enters the same unallocated expense-posting service and appends a sync change before save; requires owner registration. |
 | R12-A2-08 | ACCEPTED_NOT_RUN | `0646ccc` + `911b321` / `e35ff1a` + `c70c990` | Expense refund reversal witness pins actual UI route and asserts cash/journal compensation, links, balance, and audit. |
 | R12-A2-09 | BLOCKED_NOT_RUN | none | D05 classifies cash-flow report behavior as unresolved owner policy; no expected invalid-boundary outcome can be asserted safely. |
+| R12-A2-10 | BLOCKED_NOT_RUN | none | Supplier mutation is in A02-W2-owned shared file; repeated intent appends sync events and needs that owner to implement idempotency. |
 | R12-A3-01 | ACCEPTED_NOT_RUN | `09efa29` / `d5b5ce1` | Category/type values saved atomically; UI state restored on write failure. |
 | R12-A3-02 | ACCEPTED_NOT_RUN | `340d299` / `4bf75f4` | Serialize category/type catalog managers with shared lifecycle guard. |
 | R12-A3-03 | ACCEPTED_NOT_RUN | `fd2f4c1` / `80f56d5` | Focused category-create witness ties editor mutation to atomic save and rollback path. |
@@ -36,5 +37,7 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A3-06 | ACCEPTED_NOT_RUN | `2e6c3ad` / `2153c5f` | Repeated category delete exits unchanged; overlapping editors are gated. |
 | R12-A3-07 | ACCEPTED_NOT_RUN | `708a924` / `d0d5f7f` | Expense type creation tied to atomic save, duplicate guard, and rollback path. |
 | R12-A3-08 | ACCEPTED_NOT_RUN | `1ef1581` / `554e666` | Type rename witness covers used-expense guard, selection, duplicate guard, and rollback. |
+| R12-A3-09 | ACCEPTED_NOT_RUN | `59cd508` / `befa1bf` | Type delete witness covers used/archive and unused/remove branches plus rollback. |
+| R12-A3-10 | ACCEPTED_NOT_RUN | `a01cc52` / `600d201` | Type delete replay is a no-op; shared category/type editor lock is released in finally. |
 
-Current dispatch: W1 queue exhausted; W2 `R12-A2-10`; W3 queue exhausted.
+All three queues are exhausted. W1: 6 accepted, 1 partial, 6 blocked. W2: 2 accepted, 8 blocked. W3: 10 accepted. Aggregate: 18 accepted, 1 partial, 14 blocked; all witnesses remain NOT_RUN.
