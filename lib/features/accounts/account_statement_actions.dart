@@ -33,6 +33,7 @@ Future<void> printAccountStatementForAccount({
   required String accountName,
 }) async {
   final printKey =
+      '${store.runtime.identity.storeId.trim().toLowerCase()}\u0000'
       '${accountType.trim().toLowerCase()}\u0000${accountId.trim()}';
   if (!_printingAccountStatementKeys.add(printKey)) return;
   try {
