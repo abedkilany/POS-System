@@ -3,6 +3,7 @@ part of 'inventory_page.dart';
 class _WarehousesTabState extends State<_WarehousesTab> {
   Future<Map<String, List<_WarehouseProductStock>>>? _stockRowsFuture;
   String _stockRowsFutureKey = '';
+  final Set<String> _printingWarehouseIds = <String>{};
 
   @override
   void didUpdateWidget(covariant _WarehousesTab oldWidget) {
@@ -126,6 +127,10 @@ class _WarehousesTabState extends State<_WarehousesTab> {
     Warehouse warehouse,
     List<_WarehouseProductStock> rows,
   ) async {
+    // A second tap while this warehouse's print UI is still active is the same
+    // user intent. Keep only one dispatch in flight for that warehouse.
+    if (!_printingWarehouseIds.add(warehouse.id)) return;
+    if (mounted) setState(() {});
     try {
       await WarehouseInventoryPdfService.printWarehouseInventory(
         warehouse: warehouse,
@@ -146,6 +151,9 @@ class _WarehousesTabState extends State<_WarehousesTab> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(error.toString())),
       );
+    } finally {
+      _printingWarehouseIds.remove(warehouse.id);
+      if (mounted) setState(() {});
     }
   }
 
@@ -200,10 +208,17 @@ class _WarehousesTabState extends State<_WarehousesTab> {
                           Localizations.localeOf(context).languageCode == 'ar'
                               ? 'طباعة محتوى المستودع'
                               : 'Print warehouse inventory',
-                      onPressed: stockRowsByWarehouse == null
+                      onPressed: stockRowsByWarehouse == null ||
+                              _printingWarehouseIds.contains(warehouse.id)
                           ? null
                           : () => _printWarehouseInventory(warehouse, rows),
-                      icon: const Icon(Icons.print_outlined),
+                      icon: _printingWarehouseIds.contains(warehouse.id)
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.print_outlined),
                     ),
                   ],
                 ),
