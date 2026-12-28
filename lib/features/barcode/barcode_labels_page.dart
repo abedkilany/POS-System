@@ -145,15 +145,34 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     );
     if (!confirmed || !mounted) return;
     setState(() => _generating = true);
+    final originals = <Product>[];
     try {
       for (final product in widget.store.catalog.products) {
         if (!product.isDeleted && product.barcode.trim().isEmpty) {
+          originals.add(product);
           await widget.store.catalog.addOrUpdateProduct(
             product.copyWith(barcode: _newBarcode()),
           );
         }
       }
       if (mounted) setState(() {});
+    } catch (error, stackTrace) {
+      Object? rollbackError;
+      for (final product in originals.reversed) {
+        try {
+          // addOrUpdateProduct updates the in-memory row before it persists.
+          // Restore every attempted row, including the one whose write failed.
+          await widget.store.catalog.addOrUpdateProduct(product);
+        } catch (error) {
+          rollbackError ??= error;
+        }
+      }
+      if (rollbackError != null) {
+        throw StateError(
+          'Barcode generation failed and its rollback also failed: $rollbackError',
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
     } finally {
       if (mounted) setState(() => _generating = false);
     }
