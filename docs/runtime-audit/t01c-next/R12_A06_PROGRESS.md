@@ -8,17 +8,24 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 |---|---|---|---|
 | W1 | R12-F1-01 AUX-002.cross_module, AUX-002.retry_idempotency | Accepted: matching downloaded update artifact reused on same-release retry; Settings/SQLite and request-count witness added. | `1ff518bb3ba8b23c9d1525358d25a9a745d40bf8` |
 | W1 | R12-F1-02 AUX-032.normal, invalid_boundary, permissions | Accepted: incomplete Windows manifest boundary witness; success route covered by F1-01. Permission policy remains unresolved per prior R4; no policy inferred. | `5edbfbf7b49c514f79a5d773abf38364560c585f` |
+| W1 | R12-F1-03 AUX-032.physical_reads_writes, restart | Accepted: Settings-driven download, installer bytes and dual SQLite mirrors verified, then a file-backed store and fresh service reopen the same artifact/record. | `53eee51071be2229d36169229ca68a8302fd160c` |
+| W1 | R12-F1-04 AUX-034.cross_module, reversal | Accepted: Settings hands the verified path to an injected launch service; pre-OS failure preserves record/artifact. Actual installed-version rollback is blocked by phase limits and prior R4 evidence. | `a51e46c49e0a9e917b209831f8c137ef76676b64` |
+| W1 | R12-F1-05/06 AUX-035 normal, invalid_boundary, permissions, physical_reads_writes, restart | Blocked/skipped: A03-W2 owns the route; external browser download and permission policy cannot be observed/decided in this phase. No owner-file edits. | none |
 | W2 | R12-F2-01 BAR-002.physical_reads_writes, BAR-002.restart | Blocked at route/ownership boundary: task points to barcode scanner; print settings live in A02-W2-owned labels page. Existing witness verifies saved dialog options after AppStore reinitialization only. | none |
 | W2 | R12-F2-05 INV-025.retry_idempotency | Accepted: per-warehouse in-flight print guard; overlapped dispatch is suppressed while a later explicit reprint remains possible. | `49c7d76` |
 | W2 | R12-F2-04 DLV-004.retry_idempotency | Accepted owner request: A02-W3 already guards overlapping same-note dispatch; request a platform-observer witness for one held dispatch, duplicate tap suppression, and later explicit reprint. No A02 file edited. | request to A02-W3, pending |
+| W2 | R12-F2-09 SAL-019.calculation | Accepted: captures actual shared PDF bytes and compares fixture-derived line, subtotal, discount and total text in an English/Helvetica witness. Renderer files remain outside assigned ownership. | `da0ca47` |
 | W3 | R12-F3-01 AUX-045.permissions | Accepted: empty-grant actor can clear ephemeral draft; SQLite witness confirms no conversation/turn writes. No production change. | `75496aa` |
 | W3 | R12-F3-02 AUX-047.retry_idempotency | Accepted: unchanged normalized title returns before store write; repeat-rename UI/SQLite witness added. | `f4e44b2` |
+| W3 | R12-F3-03 AUX-050.permissions | Accepted: Excel export requires existing `reports.export` plus current permissions for all report sources; restricted actor sees no action/picker. | `730790c` |
+| W3 | R12-F3-04 AUX-051.calculation, cross_module | Blocked for now: no independent PDF text reader/oracle is in the locked package set; custom CMap parsing would be brittle. No source change or export claim. | none |
+| W3 | R12-F3-05 CSH-011.calculation | Blocked at route/ownership boundary: actual shift-report route and PDF service are unowned; W3-owned cash_history_panel has no shift-print flow. | none |
+| W3 | R12-F3-01–05 local progress note | Accepted as non-central worker register with exact witness hashes and blockers. | `01cff29` |
 
 All accepted worker commits above were pushed to their worker branches. Tests, Analyzer, Build, app, and Actions were not run. No PR was opened and no branch was merged.
 
 ## Active queue
 
-- W1: R12-F1-02 (AUX-032 normal, invalid boundary, permissions); permission policy remains unresolved in prior R4 evidence, so no policy is inferred.
-- W1: R12-F1-03 (AUX-032 physical reads/writes and restart).
-- W2: R12-F2-09 (SAL-019.calculation) after the DLV-004 owner request.
-- W3: R12-F3-04 (AUX-051.calculation and cross_module).
+- W1: R12-F1-05 (AUX-035 normal, invalid boundary, permissions); A03-W2 owns the route file.
+- W2: R12-F2-10 (SAL-019.retry_idempotency), dependent on accepted F2-09.
+- W3: R12-F3-06 (CSH-012 calculation, retry/idempotency, concurrency).
