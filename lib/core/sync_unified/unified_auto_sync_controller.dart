@@ -325,7 +325,9 @@ class UnifiedAutoLanSyncController {
     if (!settings.autoSyncEnabled) {
       return;
     }
-    unawaited(_recoverClientSyncQueue(store));
+    // _runClientSync retries failed queue items before syncing. Keeping the
+    // recovery in this timer callback would overlap two queue mutations when
+    // the periodic tick and another wake arrive together.
     unawaited(_runClientSync());
   }
 
