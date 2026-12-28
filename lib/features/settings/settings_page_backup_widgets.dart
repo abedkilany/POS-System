@@ -627,8 +627,10 @@ class _GoogleDriveBackupSettingsCardState
         if (!mounted || saved == null) return;
       }
       final settings = await GoogleDriveBackupService.loadSettings();
+      final operationId =
+          await GoogleDriveBackupService.prepareManualBackupOperationId();
       await GoogleDriveBackupService.createBackupNow(widget.store,
-          settings: settings, reason: 'manual');
+          settings: settings, reason: 'manual', operationId: operationId);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(tr.text('google_drive_backup_completed'))));
