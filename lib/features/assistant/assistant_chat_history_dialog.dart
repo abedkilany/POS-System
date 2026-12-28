@@ -98,11 +98,13 @@ class _AssistantChatHistoryDialogState
     );
     controller.dispose();
     if (title == null || title.trim().isEmpty || !mounted) return;
+    final normalizedTitle = title.trim();
+    if (normalizedTitle == conversation.title) return;
     try {
       await widget.historyStore.renameConversation(
         widget.store,
         conversationId: conversation.id,
-        title: title,
+        title: normalizedTitle,
       );
       await _reload();
     } on Object {
