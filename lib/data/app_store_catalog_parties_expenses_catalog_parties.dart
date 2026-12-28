@@ -233,6 +233,15 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
         .where((existing) => existing.id == item.id)
         .cast<CatalogItem?>()
         .firstOrNull;
+    if (previousItem != null &&
+        previousItem.nameEn == item.nameEn &&
+        previousItem.nameAr == item.nameAr &&
+        previousItem.code == item.code &&
+        previousItem.deletedAt == item.deletedAt) {
+      // A replay with the same stable brand identity and payload is the same
+      // create/update intent. Do not append another business event.
+      return;
+    }
     final syncedItem = _addOrUpdateCatalogItem(_brands, item);
     final productsChanged =
         _propagateCatalogRename('brand', previousItem, syncedItem);
