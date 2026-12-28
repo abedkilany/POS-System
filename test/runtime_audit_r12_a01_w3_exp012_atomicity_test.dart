@@ -117,4 +117,23 @@ void main() {
     expect(source, contains('_catalogManagerOpen = true;'));
     expect(source, contains('_catalogManagerOpen = false;'));
   });
+
+  test('failed expense type creation restores the selected category catalog', () {
+    final source =
+        _source('lib/features/expenses/expenses_page_split_03.dart');
+    final managerStart = source.indexOf('Future<void> _openTypeManager');
+    final managerEnd = source.indexOf('Map<String, List<_ExpenseCatalogItem>> _copyTypesByCategory', managerStart);
+    final manager = source.substring(managerStart, managerEnd);
+    final editorStart = source.indexOf('Future<bool> _showCatalogManager');
+    final editorEnd = source.indexOf('bool _nameExists', editorStart);
+    final editor = source.substring(editorStart, editorEnd);
+
+    expect(manager, contains('final category = selectedCategory;'));
+    expect(manager, contains('_typesByCategory.putIfAbsent(category'));
+    expect(manager, contains('await _saveCatalog();'));
+    expect(manager, contains('_typesByCategory = typesBefore;'));
+    expect(manager, contains('selectedExpenseType = selectedTypeBefore;'));
+    expect(editor, contains('items.add(added);'));
+    expect(editor, contains('if (_nameExists(items, added.en)) return;'));
+  });
 }
