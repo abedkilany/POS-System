@@ -34,7 +34,10 @@ void main() {
         ),
       ];
       final proposedCurrencies = before.currencies
-          .map((item) => item.copyWith(isBase: item.code == 'LBP'))
+          .map((item) => item.copyWith(
+                isBase: item.code == 'LBP',
+                isActive: item.code == 'USD' ? !item.isActive : item.isActive,
+              ))
           .toList(growable: true);
       if (!proposedCurrencies.any((item) => item.code == 'LBP')) {
         proposedCurrencies.add(const FinancialCurrency(
@@ -72,7 +75,7 @@ void main() {
             exchangeRates: proposedExchangeRates,
             defaultProductCurrency: 'LBP',
             defaultSaleInvoiceCurrency: 'LBP',
-            defaultSalePaymentCurrency: 'USD',
+            defaultSalePaymentCurrency: 'LBP',
             documentNumbering: const DocumentNumberingSettings(
               invoicePrefix: 'R12-UNCOMMITTED-',
             ),
