@@ -16,6 +16,7 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
   String _statusFilter = 'all';
   Map<String, dynamic> _summary = const <String, dynamic>{};
   List<AdminSubscriber> _subscribers = const <AdminSubscriber>[];
+  final Set<String> _deletingSubscriberIds = <String>{};
 
   @override
   void initState() {
@@ -414,43 +415,53 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
   }
 
   Future<void> _deleteSubscriber(AdminSubscriber subscriber) async {
+    // Serialize only duplicate deletes launched from this page instance.
+    if (!_deletingSubscriberIds.add(subscriber.accountId)) return;
     final tr = AppLocalizations.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text('${tr.text('delete_subscriber')}?'),
-        content: Text(tr.format('delete_subscriber_desc', {
-          'loginName': subscriber.loginName,
-        })),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(tr.text('cancel'))),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-                backgroundColor: Theme.of(dialogContext).colorScheme.error),
-            icon: const Icon(Icons.delete_outline),
-            label: Text(tr.text('delete')),
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
-    final cache = AccountAuthCache.load();
-    final result = await _service.deleteAdminSubscriber(
-      adminToken: _platformAccessToken(cache),
-      subscriber: subscriber,
-    );
-    if (!mounted) return;
-    if (!result.ok) {
+    try {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text('${tr.text('delete_subscriber')}?'),
+          content: Text(tr.format('delete_subscriber_desc', {
+            'loginName': subscriber.loginName,
+          })),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel'))),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(dialogContext).colorScheme.error),
+              icon: const Icon(Icons.delete_outline),
+              label: Text(tr.text('delete')),
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return;
+      final cache = AccountAuthCache.load();
+      final result = await _service.deleteAdminSubscriber(
+        adminToken: _platformAccessToken(cache),
+        subscriber: subscriber,
+      );
+      if (!mounted) return;
+      if (!result.ok) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(result.message)));
+        return;
+      }
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(result.message)));
-      return;
+          .showSnackBar(SnackBar(content: Text(tr.text('subscriber_deleted'))));
+      await _load();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+    } finally {
+      _deletingSubscriberIds.remove(subscriber.accountId);
     }
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(tr.text('subscriber_deleted'))));
-    await _load();
   }
 
   Future<void> _issuePasswordReset(AdminSubscriber subscriber) async {
