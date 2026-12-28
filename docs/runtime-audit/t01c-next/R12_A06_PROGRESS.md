@@ -11,10 +11,15 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 | W1 | R12-F1-03 AUX-032.physical_reads_writes, restart | Accepted: Settings-driven download, installer bytes and dual SQLite mirrors verified, then a file-backed store and fresh service reopen the same artifact/record. | `53eee51071be2229d36169229ca68a8302fd160c` |
 | W1 | R12-F1-04 AUX-034.cross_module, reversal | Accepted: Settings hands the verified path to an injected launch service; pre-OS failure preserves record/artifact. Actual installed-version rollback is blocked by phase limits and prior R4 evidence. | `a51e46c49e0a9e917b209831f8c137ef76676b64` |
 | W1 | R12-F1-05/06 AUX-035 normal, invalid_boundary, permissions, physical_reads_writes, restart | Blocked/skipped: A03-W2 owns the route; external browser download and permission policy cannot be observed/decided in this phase. No owner-file edits. | none |
+| W1 | R12-F1-07 AUX-040.reversal | Accepted partial: view-only actor is blocked; manager cleanup removes old ordinary logs while recent, important and audit history remain. Destructive recovery is still blocked by prior R4. | `c4be9f7` |
+| W1 | R12-F1-08 AUX-041.reversal | Accepted partial: clear-all requires maintenanceManage and explicit confirmation; cancel preserves app logs, confirmed clear preserves append-only audit history. Deleted technical logs have no restore path. | `654061a` |
 | W2 | R12-F2-01 BAR-002.physical_reads_writes, BAR-002.restart | Blocked at route/ownership boundary: task points to barcode scanner; print settings live in A02-W2-owned labels page. Existing witness verifies saved dialog options after AppStore reinitialization only. | none |
 | W2 | R12-F2-05 INV-025.retry_idempotency | Accepted: per-warehouse in-flight print guard; overlapped dispatch is suppressed while a later explicit reprint remains possible. | `49c7d76` |
 | W2 | R12-F2-04 DLV-004.retry_idempotency | Accepted owner request: A02-W3 already guards overlapping same-note dispatch; request a platform-observer witness for one held dispatch, duplicate tap suppression, and later explicit reprint. No A02 file edited. | request to A02-W3, pending |
 | W2 | R12-F2-09 SAL-019.calculation | Accepted: captures actual shared PDF bytes and compares fixture-derived line, subtotal, discount and total text in an English/Helvetica witness. Renderer files remain outside assigned ownership. | `da0ca47` |
+| W2 | R12-F2-10 SAL-019.retry_idempotency | Accepted: same-store/sale overlapping share calls coalesce; later click remains a separate share intent. Actual channel dispatch observed. | `52a78f9` |
+| W2 | R12-F2-06 PRD-023.retry_idempotency | Blocked/cross-owner request: assigned preview witness checks fields/tiers but not print output; A02-W2 owns print route and A03-W2 owns permission source. Request a platform-observed output/replay witness. | request pending |
+| W3 | R12-F3-06 CSH-012.calculation, retry_idempotency, concurrency | Accepted partial: same-receipt concurrent taps coalesce; later explicit reprint dispatches; ledger cardinality/amount unchanged. PDF calculation and unknown-spooler outcome remain unproven. | `fd6ca7f` |
 | W3 | R12-F3-01 AUX-045.permissions | Accepted: empty-grant actor can clear ephemeral draft; SQLite witness confirms no conversation/turn writes. No production change. | `75496aa` |
 | W3 | R12-F3-02 AUX-047.retry_idempotency | Accepted: unchanged normalized title returns before store write; repeat-rename UI/SQLite witness added. | `f4e44b2` |
 | W3 | R12-F3-03 AUX-050.permissions | Accepted: Excel export requires existing `reports.export` plus current permissions for all report sources; restricted actor sees no action/picker. | `730790c` |
@@ -26,6 +31,6 @@ All accepted worker commits above were pushed to their worker branches. Tests, A
 
 ## Active queue
 
-- W1: R12-F1-05 (AUX-035 normal, invalid boundary, permissions); A03-W2 owns the route file.
-- W2: R12-F2-10 (SAL-019.retry_idempotency), dependent on accepted F2-09.
-- W3: R12-F3-06 (CSH-012 calculation, retry/idempotency, concurrency).
+- W1: R12-F1-09 AUX-042.concurrency and failure_atomicity.
+- W2: R12-F2-07 PUR-014 calculation/retry; A02-W3 owns the dialog action.
+- W3: R12-F3-07 CUS-007 calculation/retry/concurrency.
