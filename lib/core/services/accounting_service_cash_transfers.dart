@@ -22,18 +22,51 @@ Future<void> createCashLocation({
   final normalizedCode = code.trim().isEmpty
       ? 'CASH-${DateTime.now().millisecondsSinceEpoch}'
       : code.trim().toUpperCase();
-  final resolvedAccountId = accountId.trim().isEmpty
-      ? await _createCashLocationAccount(
-          locationId: locationId,
-          name: normalizedName,
-          type: normalizedType,
-          code: normalizedCode,
-          storeId: storeId,
-          branchId: branchId,
-        )
-      : accountId.trim();
-  await _accountSnapshot(_db, resolvedAccountId);
+  final normalizedAccountId = accountId.trim();
+  final normalizedPaymentAccountId = paymentAccountId.trim();
+  final normalizedNotes = notes.trim();
+  final normalizedDeviceId = deviceId.trim();
+  var created = false;
   await _db.transaction(() async {
+    final existing = await _db.customSelect(
+      """
+        SELECT id, name, type, account_id, payment_account_id, is_default,
+               notes, store_id, branch_id, device_id
+        FROM cash_locations
+        WHERE code = ? AND deleted_at = ''
+        LIMIT 1
+        """,
+      variables: <Variable<Object>>[Variable<String>(normalizedCode)],
+    ).getSingleOrNull();
+    if (existing != null) {
+      final row = existing.data;
+      final sameIntent =
+          row['name']?.toString() == normalizedName &&
+              row['type']?.toString() == normalizedType &&
+              (normalizedAccountId.isEmpty ||
+                  row['account_id']?.toString() == normalizedAccountId) &&
+              row['payment_account_id']?.toString() ==
+                  normalizedPaymentAccountId &&
+              (row['is_default'] == 1) == isDefault &&
+              row['notes']?.toString() == normalizedNotes &&
+              row['store_id']?.toString() == storeId &&
+              row['branch_id']?.toString() == branchId &&
+              row['device_id']?.toString() == normalizedDeviceId;
+      if (sameIntent) return;
+      throw StateError('رمز موقع النقدية مستخدم ببيانات مختلفة: $normalizedCode');
+    }
+
+    final resolvedAccountId = normalizedAccountId.isEmpty
+        ? await _createCashLocationAccount(
+            locationId: locationId,
+            name: normalizedName,
+            type: normalizedType,
+            code: normalizedCode,
+            storeId: storeId,
+            branchId: branchId,
+          )
+        : normalizedAccountId;
+    await _accountSnapshot(_db, resolvedAccountId);
     if (isDefault) {
       await _db.customUpdate(
         "UPDATE cash_locations SET is_default = 0, updated_at = ? WHERE type = ? AND deleted_at = ''",
@@ -57,18 +90,20 @@ Future<void> createCashLocation({
         Variable<String>(normalizedType),
         Variable<String>(resolvedAccountId),
         Variable<String>(''),
-        Variable<String>(paymentAccountId.trim()),
+        Variable<String>(normalizedPaymentAccountId),
         Variable<int>(isDefault ? 1 : 0),
         Variable<int>(0),
-        Variable<String>(notes.trim()),
+        Variable<String>(normalizedNotes),
         Variable<String>(now),
         Variable<String>(now),
         Variable<String>(storeId),
         Variable<String>(branchId),
-        Variable<String>(deviceId.trim()),
+        Variable<String>(normalizedDeviceId),
       ],
     );
+    created = true;
   });
+  if (!created) return;
   _notifyMutation();
   await _writeAuditLog(
     action: 'create_cash_location',
