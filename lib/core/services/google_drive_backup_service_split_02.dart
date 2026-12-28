@@ -454,22 +454,31 @@ class GoogleDriveBackupService {
     );
   }
 
-  static Future<void> runDueBackup(BackupSession store) async {
+  static Future<void> runDueBackup(
+    BackupSession store, {
+    DateTime? now,
+  }) async {
     if (_isRunning || kIsWeb) return;
     if (store.runtime.identity.isClient) return;
     final settings = await loadSettings();
     if (!settings.enabled || !settings.hasClient || !settings.isAuthorized) {
       return;
     }
-    final now = DateTime.now();
-    final scheduled = DateTime(now.year, now.month, now.day, 2, 15);
-    if (await _hasDailyForDate(settings, now)) {
+    final current = now ?? DateTime.now();
+    final scheduled =
+        DateTime(current.year, current.month, current.day, 2, 15);
+    if (await _hasDailyForDate(settings, current)) {
       return;
     }
-    if (now.isBefore(scheduled)) {
+    if (current.isBefore(scheduled)) {
       return;
     }
-    await createBackupNow(store, settings: settings, reason: 'auto');
+    await createBackupNow(
+      store,
+      settings: settings,
+      reason: 'auto',
+      now: current,
+    );
   }
 
   static Future<String> createBackupNow(
@@ -477,6 +486,7 @@ class GoogleDriveBackupService {
     GoogleDriveBackupSettings? settings,
     String reason = 'manual',
     String? operationId,
+    DateTime? now,
   }) async {
     if (_isRunning) throw StateError('Google Drive backup is already running.');
     if (kIsWeb) {
@@ -527,7 +537,7 @@ class GoogleDriveBackupService {
         await saveSettings(resolved);
       }
 
-      final now = DateTime.now();
+      final generatedAt = now ?? DateTime.now();
       status.value = const GoogleDriveBackupStatus(
           isRunning: true, message: 'Compressing backup...');
       final recoverySecret = store.runtime.identity.recoveryKey.trim();
@@ -542,13 +552,13 @@ class GoogleDriveBackupService {
         _buildZipBytesInIsolate,
         <String, String>{
           'backupJson': encryptedBackup,
-          'generatedAt': now.toIso8601String(),
+          'generatedAt': generatedAt.toIso8601String(),
           'reason': reason,
         },
       );
       final fileName = reason == 'manual'
-          ? 'ventio_manual_${_dateTimeStamp(now)}.vtb'
-          : 'ventio_daily_${_dateStamp(now)}.vtb';
+          ? 'ventio_manual_${_dateTimeStamp(generatedAt)}.vtb'
+          : 'ventio_daily_${_dateStamp(generatedAt)}.vtb';
       final category = reason == 'manual' ? 'Backup now' : 'Daily';
       final categoryFolderId =
           await _ensureFolder(token, category, parentId: folderId);
@@ -569,9 +579,9 @@ class GoogleDriveBackupService {
             await _ensureFolder(token, 'Weekly', parentId: folderId);
         final monthlyId =
             await _ensureFolder(token, 'Monthly', parentId: folderId);
-        final weekName = 'ventio_weekly_${_weekStamp(now)}.vtb';
+        final weekName = 'ventio_weekly_${_weekStamp(generatedAt)}.vtb';
         final monthName =
-            'ventio_monthly_${now.year.toString().padLeft(4, '0')}_${now.month.toString().padLeft(2, '0')}.vtb';
+            'ventio_monthly_${generatedAt.year.toString().padLeft(4, '0')}_${generatedAt.month.toString().padLeft(2, '0')}.vtb';
         if (!await _fileExists(token, weeklyId, weekName)) {
           await _uploadFile(token, weeklyId, weekName, bytes);
         }
@@ -584,12 +594,13 @@ class GoogleDriveBackupService {
       }
 
       await LocalDatabaseService.setString(
-          _lastSuccessKey, now.toIso8601String());
+          _lastSuccessKey, generatedAt.toIso8601String());
       if (manualOperationId != null) {
         await LocalDatabaseService.deleteString(_pendingManualOperationKey);
       }
       status.value = GoogleDriveBackupStatus(
-          lastSuccessAt: now, message: 'Google Drive backup completed.');
+          lastSuccessAt: generatedAt,
+          message: 'Google Drive backup completed.');
       return uploadedId;
     } catch (error) {
       status.value = GoogleDriveBackupStatus(
