@@ -54,12 +54,14 @@ void main() {
       final initialClientIdentity = client.store.runtime.identity;
       final manifestRequested = Completer<void>();
       final releaseManifest = Completer<void>();
+      final expectedChunksRelayed = Completer<void>();
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
       final claimedDeviceToken = 'r12-a04-w2-direct-client-token';
       var claimCount = 0;
       var manifestCount = 0;
       var chunkCount = 0;
+      final relayedChunkOrdinals = <int>{};
       server.listen((request) async {
         if (request.uri.path == '/api/sync/realtime') {
           final socket = await WebSocketTransformer.upgrade(request);
@@ -95,6 +97,7 @@ void main() {
             } else if (requestKind == 'direct_snapshot_chunk') {
               final ordinal = (packet['ordinal'] as num).toInt();
               chunkCount += 1;
+              relayedChunkOrdinals.add(ordinal);
               response.addAll(<String, Object?>{
                 'chunk': chunks[ordinal],
                 'ordinal': ordinal,
@@ -102,6 +105,11 @@ void main() {
               });
             }
             socket.add(jsonEncode(response));
+            if (requestKind == 'direct_snapshot_chunk' &&
+                relayedChunkOrdinals.length >= chunks.length &&
+                !expectedChunksRelayed.isCompleted) {
+              expectedChunksRelayed.complete();
+            }
           });
           return;
         }
@@ -168,9 +176,7 @@ void main() {
       expect(manifestCount, 1);
 
       releaseManifest.complete();
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(seconds: 5)),
-      );
+      await tester.runAsync(() => expectedChunksRelayed.future);
       await tester.pumpAndSettle();
 
       expect(claimCount, 1);
