@@ -66,165 +66,181 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
 
     await showDialog<void>(
       context: context,
-      barrierDismissible: !saving,
+      barrierDismissible: false,
       builder: (dialogContext) {
         final tr = AppLocalizations.of(dialogContext);
         return StatefulBuilder(
           builder: (context, setDialogState) {
             Future<void> submit() async {
+              if (saving) return;
               if (!(formKey.currentState?.validate() ?? false)) return;
               setDialogState(() => saving = true);
-              final locallyAuthorized =
-                  await widget.store.security.authorizeSensitiveAction(
-                action: SensitiveAction.storeOwnerCredentials,
-                password: currentController.text,
-              );
-              if (!locallyAuthorized) {
-                if (!dialogContext.mounted) return;
-                setDialogState(() => saving = false);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(tr.text('wrong_password'))),
+              try {
+                final locallyAuthorized =
+                    await widget.store.security.authorizeSensitiveAction(
+                  action: SensitiveAction.storeOwnerCredentials,
+                  password: currentController.text,
                 );
-                return;
-              }
-              final result = await AccountAuthService().changePassword(
-                accountToken: cache.accountToken,
-                currentPassword: currentController.text,
-                newPassword: newController.text,
-              );
-              if (!dialogContext.mounted) return;
-              setDialogState(() => saving = false);
-              if (result.ok) {
-                try {
-                  // Keep the local Store Owner in sync only when this account
-                  // belongs to the Store currently open on this device.
-                  if (widget.store.runtime.identity.storeId.trim().isNotEmpty &&
-                      widget.store.runtime.identity.storeId.trim() ==
-                          cache.storeId.trim() &&
-                      widget.store.security.storeOwnerUser != null) {
-                    await widget.store.security.applyStoreOwnerCredentials(
-                      username: result.username.isNotEmpty
-                          ? result.username
-                          : cache.username,
-                      fullName: null,
-                      password: newController.text,
-                    );
-                  }
-                  await AccountAuthService.cacheOnlineResult(
-                    result,
-                    mode: cache.mode.isEmpty ? 'owner' : cache.mode,
-                  );
-                } catch (error) {
-                  if (!dialogContext.mounted) return;
+                if (!dialogContext.mounted) return;
+                if (!locallyAuthorized) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(tr.format(
-                        'direct_password_changed_local_owner_not_updated',
-                        {'error': error},
-                      )),
-                    ),
+                    SnackBar(content: Text(tr.text('wrong_password'))),
                   );
-                  setDialogState(() => saving = false);
                   return;
                 }
+                final result = await AccountAuthService().changePassword(
+                  accountToken: cache.accountToken,
+                  currentPassword: currentController.text,
+                  newPassword: newController.text,
+                );
                 if (!dialogContext.mounted) return;
-                Navigator.of(dialogContext).pop();
+                if (result.ok) {
+                  try {
+                    // Keep the local Store Owner in sync only when this account
+                    // belongs to the Store currently open on this device.
+                    if (widget.store.runtime.identity.storeId.trim().isNotEmpty &&
+                        widget.store.runtime.identity.storeId.trim() ==
+                            cache.storeId.trim() &&
+                        widget.store.security.storeOwnerUser != null) {
+                      await widget.store.security.applyStoreOwnerCredentials(
+                        username: result.username.isNotEmpty
+                            ? result.username
+                            : cache.username,
+                        fullName: null,
+                        password: newController.text,
+                      );
+                    }
+                    await AccountAuthService.cacheOnlineResult(
+                      result,
+                      mode: cache.mode.isEmpty ? 'owner' : cache.mode,
+                    );
+                  } catch (error) {
+                    if (!dialogContext.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(tr.format(
+                          'direct_password_changed_local_owner_not_updated',
+                          {'error': error},
+                        )),
+                      ),
+                    );
+                    return;
+                  }
+                  if (!dialogContext.mounted) return;
+                  setDialogState(() => saving = false);
+                  Navigator.of(dialogContext).pop();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                        content: Text(result.message.isEmpty
+                            ? tr.text('account_password_changed_success')
+                            : tr.format(
+                                'account_password_changed_local_owner_updated', {
+                                'message': result.message,
+                              }))),
+                  );
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                        content: Text(result.message.isEmpty
+                            ? tr.text('account_password_change_failed')
+                            : result.message)),
+                  );
+                }
+              } catch (error) {
+                if (!dialogContext.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                      content: Text(result.message.isEmpty
-                          ? tr.text('account_password_changed_success')
-                          : tr.format(
-                              'account_password_changed_local_owner_updated', {
-                              'message': result.message,
-                            }))),
+                  SnackBar(content: Text(error.toString())),
                 );
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                      content: Text(result.message.isEmpty
-                          ? tr.text('account_password_change_failed')
-                          : result.message)),
-                );
+              } finally {
+                if (dialogContext.mounted) {
+                  setDialogState(() => saving = false);
+                }
               }
             }
 
-            return AlertDialog(
-              title: Text(tr.text('account_change_password')),
-              content: Form(
-                key: formKey,
-                child: SizedBox(
-                  width: 420,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextFormField(
-                        controller: currentController,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: tr.text('account_current_password'),
-                          prefixIcon: Icon(Icons.lock_outline),
-                        ),
-                        validator: (value) => (value ?? '').isEmpty
-                            ? tr.text('account_enter_current_password')
-                            : null,
+            return PopScope(
+              canPop: !saving,
+              child: AlertDialog(
+                title: Text(tr.text('account_change_password')),
+                content: AbsorbPointer(
+                  absorbing: saving,
+                  child: Form(
+                    key: formKey,
+                    child: SizedBox(
+                      width: 420,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          TextFormField(
+                            controller: currentController,
+                            obscureText: true,
+                            decoration: InputDecoration(
+                              labelText: tr.text('account_current_password'),
+                              prefixIcon: Icon(Icons.lock_outline),
+                            ),
+                            validator: (value) => (value ?? '').isEmpty
+                                ? tr.text('account_enter_current_password')
+                                : null,
+                          ),
+                          const SizedBox(height: 12),
+                          TextFormField(
+                            controller: newController,
+                            obscureText: true,
+                            decoration: InputDecoration(
+                              labelText: tr.text('account_new_password'),
+                              prefixIcon: Icon(Icons.password_outlined),
+                            ),
+                            validator: (value) {
+                              final text = value ?? '';
+                              if (text.length < 6) {
+                                return tr.text('account_password_min_6');
+                              }
+                              if (text == currentController.text) {
+                                return tr
+                                    .text('account_password_must_be_different');
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          TextFormField(
+                            controller: confirmController,
+                            obscureText: true,
+                            decoration: InputDecoration(
+                              labelText: tr.text('account_confirm_new_password'),
+                              prefixIcon: Icon(Icons.check_circle_outline),
+                            ),
+                            validator: (value) => value != newController.text
+                                ? tr.text('account_passwords_do_not_match')
+                                : null,
+                            onFieldSubmitted: (_) => saving ? null : submit(),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: newController,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: tr.text('account_new_password'),
-                          prefixIcon: Icon(Icons.password_outlined),
-                        ),
-                        validator: (value) {
-                          final text = value ?? '';
-                          if (text.length < 6) {
-                            return tr.text('account_password_min_6');
-                          }
-                          if (text == currentController.text) {
-                            return tr
-                                .text('account_password_must_be_different');
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: confirmController,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: tr.text('account_confirm_new_password'),
-                          prefixIcon: Icon(Icons.check_circle_outline),
-                        ),
-                        validator: (value) => value != newController.text
-                            ? tr.text('account_passwords_do_not_match')
-                            : null,
-                        onFieldSubmitted: (_) => saving ? null : submit(),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
+                actions: [
+                  TextButton(
+                    onPressed:
+                        saving ? null : () => Navigator.of(dialogContext).pop(),
+                    child: Text(tr.text('cancel')),
+                  ),
+                  FilledButton.icon(
+                    onPressed: saving ? null : submit,
+                    icon: saving
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.save_outlined),
+                    label: Text(saving
+                        ? tr.text('saving')
+                        : tr.text('account_save_password')),
+                  ),
+                ],
               ),
-              actions: [
-                TextButton(
-                  onPressed:
-                      saving ? null : () => Navigator.of(dialogContext).pop(),
-                  child: Text(tr.text('cancel')),
-                ),
-                FilledButton.icon(
-                  onPressed: saving ? null : submit,
-                  icon: saving
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.save_outlined),
-                  label: Text(saving
-                      ? tr.text('saving')
-                      : tr.text('account_save_password')),
-                ),
-              ],
             );
           },
         );
