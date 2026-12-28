@@ -10,7 +10,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 profile and outbox roll back together',
+    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 profile and outbox roll back together',
     () async {
       final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
@@ -69,6 +69,9 @@ void main() {
             baseCurrency: 'LBP',
             currencies: proposedCurrencies,
             exchangeRates: proposedExchangeRates,
+            documentNumbering: const DocumentNumberingSettings(
+              invoicePrefix: 'R12-UNCOMMITTED-',
+            ),
             allowNegativeCashBalance: !before.allowNegativeCashBalance,
             branches: <OrganizationBranch>[branch],
           )),
@@ -91,6 +94,7 @@ void main() {
       expect(store.runtime.profile.baseCurrency, before.baseCurrency);
       expect(store.runtime.profile.currencies, before.currencies);
       expect(store.runtime.profile.exchangeRates, before.exchangeRates);
+      expect(store.runtime.profile.documentNumbering, before.documentNumbering);
       expect(store.runtime.profile.allowNegativeCashBalance,
           before.allowNegativeCashBalance);
       expect(store.runtime.profile.branches, before.branches);
