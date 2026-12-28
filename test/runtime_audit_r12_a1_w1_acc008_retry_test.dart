@@ -61,4 +61,38 @@ void main() {
     expect(firstAuditCount.read<int>('count'), 1);
     expect(replayAuditCount.read<int>('count'), 1);
   });
+
+  test('cash location and generated account roll back when its audit insert fails',
+      () async {
+    await db.customStatement('''
+      CREATE TRIGGER fail_r12_cash_location_audit
+      BEFORE INSERT ON accounting_audit_log
+      WHEN NEW.entity_type = 'cash_location'
+        AND NEW.action = 'create_cash_location'
+      BEGIN
+        SELECT RAISE(ABORT, 'injected cash location audit failure');
+      END;
+      ''');
+
+    await expectLater(
+      AccountingService.createCashLocation(
+        name: 'R12 rollback drawer',
+        type: 'cash_drawer',
+        code: 'R12-ACC008-ROLLBACK',
+        storeId: 'r12-store',
+        branchId: 'r12-branch',
+      ),
+      throwsA(isA<Exception>()),
+    );
+
+    final locationCount = await db.customSelect(
+      "SELECT COUNT(*) AS count FROM cash_locations WHERE code = 'R12-ACC008-ROLLBACK'",
+    ).getSingle();
+    final accountCount = await db.customSelect(
+      "SELECT COUNT(*) AS count FROM accounts WHERE description = 'حساب تلقائي لموقع نقدية: R12-ACC008-ROLLBACK'",
+    ).getSingle();
+
+    expect(locationCount.read<int>('count'), 0);
+    expect(accountCount.read<int>('count'), 0);
+  });
 }

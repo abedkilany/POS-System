@@ -101,19 +101,21 @@ Future<void> createCashLocation({
         Variable<String>(normalizedDeviceId),
       ],
     );
+    await _writeAuditLogInTransaction(
+      _db,
+      action: 'create_cash_location',
+      entityType: 'cash_location',
+      entityId: locationId,
+      details: normalizedName,
+      createdBy: createdBy,
+      storeId: storeId,
+      branchId: branchId,
+      createdAt: now,
+    );
     created = true;
   });
   if (!created) return;
   _notifyMutation();
-  await _writeAuditLog(
-    action: 'create_cash_location',
-    entityType: 'cash_location',
-    entityId: locationId,
-    details: normalizedName,
-    createdBy: createdBy,
-    storeId: storeId,
-    branchId: branchId,
-  );
 }
 
 Future<void> linkCashDrawerToDevice({
