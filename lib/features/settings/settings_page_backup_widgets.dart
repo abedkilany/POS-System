@@ -377,6 +377,7 @@ class _GoogleDriveBackupSettingsCardState
 
   GoogleDriveBackupSettings? _settings;
   bool _saving = false;
+  bool _backupRunning = false;
   bool _hasChanges = false;
   bool _expanded = false;
   bool _showAdvancedSetup = false;
@@ -617,10 +618,13 @@ class _GoogleDriveBackupSettingsCardState
   }
 
   Future<void> _backupNow() async {
+    if (_backupRunning || !mounted) return;
+    setState(() => _backupRunning = true);
     final tr = AppLocalizations.of(context);
     try {
       if (_hasChanges) {
-        await _save();
+        final saved = await _save();
+        if (!mounted || saved == null) return;
       }
       final settings = await GoogleDriveBackupService.loadSettings();
       await GoogleDriveBackupService.createBackupNow(widget.store,
@@ -634,6 +638,8 @@ class _GoogleDriveBackupSettingsCardState
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr.format(
               'google_drive_backup_failed', {'error': error.toString()}))));
+    } finally {
+      if (mounted) setState(() => _backupRunning = false);
     }
   }
 
@@ -893,8 +899,12 @@ class _GoogleDriveBackupSettingsCardState
                       : tr.text('connect_with_google')),
                 ),
                 FilledButton.icon(
-                  onPressed:
-                      hostOnlyDisabled || _saving || !connected ? null : _backupNow,
+                  onPressed: hostOnlyDisabled ||
+                          _saving ||
+                          _backupRunning ||
+                          !connected
+                      ? null
+                      : _backupNow,
                   icon: const Icon(Icons.upload),
                   label: Text(tr.text('backup_now')),
                 ),
