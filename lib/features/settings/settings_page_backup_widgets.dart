@@ -91,6 +91,7 @@ class _AutoLocalBackupSettingsCardState
     extends State<_AutoLocalBackupSettingsCard> {
   LocalAutoBackupSettings? _settings;
   bool _saving = false;
+  bool _backupRunning = false;
   bool _hasChanges = false;
   bool _expanded = false;
   final TextEditingController _pathController = TextEditingController();
@@ -197,10 +198,13 @@ class _AutoLocalBackupSettingsCardState
   }
 
   Future<void> _backupNow() async {
+    if (_backupRunning || !mounted) return;
+    setState(() => _backupRunning = true);
     final tr = AppLocalizations.of(context);
     try {
       if (_hasChanges) {
         await _save();
+        if (!mounted || _hasChanges) return;
       }
       final settings = await LocalAutoBackupService.loadSettings();
       await LocalAutoBackupService.createBackupNow(widget.store,
@@ -213,6 +217,8 @@ class _AutoLocalBackupSettingsCardState
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
               tr.format('local_backup_failed', {'error': error.toString()}))));
+    } finally {
+      if (mounted) setState(() => _backupRunning = false);
     }
   }
 
@@ -324,7 +330,9 @@ class _AutoLocalBackupSettingsCardState
                   label: Text(tr.text('save_backup_settings')),
                 ),
                 FilledButton.icon(
-                  onPressed: disabled || _saving ? null : _backupNow,
+                  onPressed: disabled || _saving || _backupRunning
+                      ? null
+                      : _backupNow,
                   icon: const Icon(Icons.backup_outlined),
                   label: Text(tr.text('backup_now')),
                 ),
