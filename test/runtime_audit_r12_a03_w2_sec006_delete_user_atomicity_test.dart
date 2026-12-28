@@ -46,6 +46,30 @@ void main() {
             await BusinessSqliteStore.readUsers(database);
         final syncChangesBefore =
             LocalDatabaseService.getString('sync_changes_v1');
+        final userDeleteChangeIdsBefore = store.sync.changes
+            .where((change) =>
+                change.entityType == 'user' &&
+                change.entityId == user.id &&
+                change.operation == 'delete')
+            .map((change) => change.id)
+            .toList(growable: false);
+        final durableDeleteEventsBefore = (await database.customSelect(
+          '''
+            SELECT COUNT(*) AS row_count FROM sync_events
+            WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'
+          ''',
+          variables: <Variable<Object>>[Variable<String>(user.id)],
+        ).getSingle()).read<int>('row_count');
+        final durableDeleteChangesBefore = (await database.customSelect(
+          '''
+            SELECT COUNT(*) AS row_count FROM pending_sync_changes
+            WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'
+          ''',
+          variables: <Variable<Object>>[Variable<String>(user.id)],
+        ).getSingle()).read<int>('row_count');
+        final durableQueueRowsBefore = (await database.customSelect(
+          'SELECT COUNT(*) AS row_count FROM sync_queue',
+        ).getSingle()).read<int>('row_count');
 
         await database.customStatement('''
           CREATE TEMP TRIGGER r12_a03_w2_reject_user_delete
@@ -81,6 +105,42 @@ void main() {
         expect(
           LocalDatabaseService.getString('sync_changes_v1'),
           syncChangesBefore,
+        );
+        expect(
+          store.sync.changes
+              .where((change) =>
+                  change.entityType == 'user' &&
+                  change.entityId == user.id &&
+                  change.operation == 'delete')
+              .map((change) => change.id)
+              .toList(growable: false),
+          userDeleteChangeIdsBefore,
+        );
+        expect(
+          (await database.customSelect(
+            '''
+              SELECT COUNT(*) AS row_count FROM sync_events
+              WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'
+            ''',
+            variables: <Variable<Object>>[Variable<String>(user.id)],
+          ).getSingle()).read<int>('row_count'),
+          durableDeleteEventsBefore,
+        );
+        expect(
+          (await database.customSelect(
+            '''
+              SELECT COUNT(*) AS row_count FROM pending_sync_changes
+              WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'
+            ''',
+            variables: <Variable<Object>>[Variable<String>(user.id)],
+          ).getSingle()).read<int>('row_count'),
+          durableDeleteChangesBefore,
+        );
+        expect(
+          (await database.customSelect(
+            'SELECT COUNT(*) AS row_count FROM sync_queue',
+          ).getSingle()).read<int>('row_count'),
+          durableQueueRowsBefore,
         );
       } finally {
         await support.shutdownPhase5SqliteStoreForTesting();
