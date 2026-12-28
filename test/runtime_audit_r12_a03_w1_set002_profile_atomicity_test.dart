@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/models/print_settings.dart';
 import 'package:ventio/models/store_profile.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -10,7 +11,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 profile and outbox roll back together',
+    'AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 profile and outbox roll back together',
     () async {
       final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
@@ -72,6 +73,23 @@ void main() {
             documentNumbering: const DocumentNumberingSettings(
               invoicePrefix: 'R12-UNCOMMITTED-',
             ),
+            printSettings: const PrintSettings(
+              printers: <PrintPrinterProfile>[
+                PrintPrinterProfile(
+                  id: 'audit-r12-print',
+                  name: 'R12 Printer',
+                  url: 'usb://r12',
+                ),
+              ],
+              documents: <String, PrintDocumentSettings>{
+                PrintDocumentKeys.salesInvoice: PrintDocumentSettings(
+                  format: PrintPaperFormats.mm80,
+                  printerId: 'audit-r12-print',
+                  directPrint: true,
+                  copies: 2,
+                ),
+              },
+            ),
             allowNegativeCashBalance: !before.allowNegativeCashBalance,
             branches: <OrganizationBranch>[branch],
           )),
@@ -95,6 +113,8 @@ void main() {
       expect(store.runtime.profile.currencies, before.currencies);
       expect(store.runtime.profile.exchangeRates, before.exchangeRates);
       expect(store.runtime.profile.documentNumbering, before.documentNumbering);
+      expect(store.runtime.profile.printSettings.toJson(),
+          before.printSettings.toJson());
       expect(store.runtime.profile.allowNegativeCashBalance,
           before.allowNegativeCashBalance);
       expect(store.runtime.profile.branches, before.branches);
