@@ -20,6 +20,7 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 | W2 | R12-F2-10 SAL-019.retry_idempotency | Accepted: same-store/sale overlapping share calls coalesce; later click remains a separate share intent. Actual channel dispatch observed. | `52a78f9` |
 | W2 | R12-F2-06 PRD-023.retry_idempotency | Blocked/cross-owner request: assigned preview witness checks fields/tiers but not print output; A02-W2 owns print route and A03-W2 owns permission source. Request a platform-observed output/replay witness. | request pending |
 | W2 | R12-F2-07 PUR-014.calculation, retry_idempotency | Blocked/cross-owner request: actual Print route is `purchases_page_methods_02.dart` and renderer is `purchase_pdf_service.dart`, neither mapped to an owner; prior witness only builds PDF and checks unchanged rows. | `32da17c` note/request |
+| W2 | R12-F2-08 SAL-013.calculation | Accepted owner request: save-print route is A02-W3-owned; existing witnesses are source-only/build-only. Request captured `layoutPdf` bytes with known line/subtotal/discount/total values and saved sale readback. | `eefb6d0` note/request |
 | W3 | R12-F3-06 CSH-012.calculation, retry_idempotency, concurrency | Accepted partial: same-receipt concurrent taps coalesce; later explicit reprint dispatches; ledger cardinality/amount unchanged. PDF calculation and unknown-spooler outcome remain unproven. | `fd6ca7f` |
 | W3 | R12-F3-01 AUX-045.permissions | Accepted: empty-grant actor can clear ephemeral draft; SQLite witness confirms no conversation/turn writes. No production change. | `75496aa` |
 | W3 | R12-F3-02 AUX-047.retry_idempotency | Accepted: unchanged normalized title returns before store write; repeat-rename UI/SQLite witness added. | `f4e44b2` |
@@ -33,5 +34,5 @@ All accepted worker commits above were pushed to their worker branches. Tests, A
 ## Active queue
 
 - W1: R12-F1-09 AUX-042.concurrency and failure_atomicity.
-- W2: R12-F2-08 SAL-013.calculation; A02-W3 owns the listed route.
+- W2: queue exhausted (all eligible tasks reviewed or blocked/skipped per dependency/ownership notes).
 - W3: R12-F3-07 CUS-007 calculation/retry/concurrency.
