@@ -1,5 +1,8 @@
 part of 'purchases_page.dart';
 
+final Set<_PurchaseDialogSession> _savingPurchaseDialogs =
+    <_PurchaseDialogSession>{};
+
 extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
   Future<void> updateSupplierPricesFromItemsIfNeeded(
       BuildContext promptContext, List<PurchaseItem> purchaseItems) async {
@@ -431,6 +434,7 @@ extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
   Future<void> savePurchaseFromDialog(BuildContext dialogContext) async {
     if (items.isEmpty) return;
     if (!(formKey.currentState?.validate() ?? false)) return;
+    if (!_savingPurchaseDialogs.add(this)) return;
     try {
       var purchaseItems = List<PurchaseItem>.of(items);
       if (receiveNow) {
@@ -510,6 +514,8 @@ extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
             content:
                 Text(localizedErrorText(AppLocalizations.of(context), error))));
       }
+    } finally {
+      _savingPurchaseDialogs.remove(this);
     }
   }
 
