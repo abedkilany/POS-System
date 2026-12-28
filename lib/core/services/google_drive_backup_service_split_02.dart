@@ -467,9 +467,6 @@ class GoogleDriveBackupService {
     final current = now ?? DateTime.now();
     final scheduled =
         DateTime(current.year, current.month, current.day, 2, 15);
-    if (await _hasDailyForDate(settings, current)) {
-      return;
-    }
     if (current.isBefore(scheduled)) {
       return;
     }
@@ -565,14 +562,17 @@ class GoogleDriveBackupService {
 
       status.value = const GoogleDriveBackupStatus(
           isRunning: true, message: 'Uploading to Google Drive...');
-      final uploadedId =
+      final existingDailyId = reason == 'manual'
+          ? null
+          : await _findFileId(token, categoryFolderId, fileName);
+      final uploadedId = existingDailyId ??
           await _uploadFile(
-        token,
-        categoryFolderId,
-        fileName,
-        bytes,
-        operationId: manualOperationId,
-      );
+            token,
+            categoryFolderId,
+            fileName,
+            bytes,
+            operationId: manualOperationId,
+          );
 
       if (reason != 'manual') {
         final weeklyId =
@@ -832,6 +832,11 @@ class GoogleDriveBackupService {
 
   static Future<bool> _fileExists(
       String token, String folderId, String name) async {
+    return await _findFileId(token, folderId, name) != null;
+  }
+
+  static Future<String?> _findFileId(
+      String token, String folderId, String name) async {
     final query =
         "name = '${_driveQueryEscape(name)}' and '$folderId' in parents and trashed = false";
     final list = await _driveGet(token, 'files', <String, String>{
@@ -839,23 +844,9 @@ class GoogleDriveBackupService {
       'fields': 'files(id)',
       'pageSize': '1',
     });
-    return ((list['files'] as List?) ?? const []).isNotEmpty;
-  }
-
-  static Future<bool> _hasDailyForDate(
-      GoogleDriveBackupSettings settings, DateTime date) async {
-    try {
-      final token = await _accessToken(settings);
-      final folderId = await _ensureRootFolder(token, settings);
-      if (folderId != settings.folderId.trim()) {
-        await saveSettings(settings.copyWith(folderId: folderId));
-      }
-      final dailyId = await _ensureFolder(token, 'Daily', parentId: folderId);
-      return _fileExists(
-          token, dailyId, 'ventio_daily_${_dateStamp(date)}.vtb');
-    } catch (_) {
-      return false;
-    }
+    final files = (list['files'] as List?) ?? const [];
+    if (files.isEmpty) return null;
+    return (files.first as Map)['id']?.toString();
   }
 
   static Future<String> _uploadFile(
