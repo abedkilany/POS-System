@@ -646,6 +646,12 @@ class LocalDatabaseService {
   static Future<void> setString(String key, String value) =>
       _localDatabaseServiceImplementation.setString(key, value);
 
+  /// Publish only the already committed SQLite store-profile scalar. The
+  /// business row and its outbox were written in one external transaction.
+  /// Do not call before commit, and do not flush or clear unrelated mirrors.
+  static void publishCommittedStoreProfile(String value) =>
+      _localDatabaseServiceImplementation.publishCommittedStoreProfile(value);
+
   /// Atomically persist a group of ordinary scalar settings on SQLite.
   /// Secure identity and typed/sync entities use their own write paths.
   static Future<void> setScalarStringsAtomically(Map<String, String> values) =>

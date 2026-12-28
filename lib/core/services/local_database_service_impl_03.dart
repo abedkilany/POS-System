@@ -152,6 +152,12 @@ extension _LocalDatabaseServiceImplPart3
     await _writeRawScalarValueImmediate(key, value);
   }
 
+  void publishCommittedStoreProfile(String value) {
+    if (_memoryStore == null && _webStore == null && _sqliteReady) {
+      _sqliteMirror['store_profile_v5'] = value;
+    }
+  }
+
   Future<void> setScalarStringsAtomically(Map<String, String> values) async {
     final staged = Map<String, String>.of(values);
     if (staged.keys.any((key) =>

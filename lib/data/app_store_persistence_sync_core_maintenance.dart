@@ -343,6 +343,30 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<void> updateStoreProfile(StoreProfile profile) async {
     requirePermission(AppPermission.settingsManage);
     final normalizedProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
+    if (LocalDatabaseService.isSqliteAuthoritative && _wants('storeProfile')) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Store profile database is unavailable.');
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'store_profile',
+        entityId: 'store',
+        operation: 'update',
+        payload: normalizedProfile.toJson(),
+        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._storeProfileKey,
+          jsonEncode(normalizedProfile.toJson()),
+        ),
+      );
+      LocalDatabaseService.publishCommittedStoreProfile(
+        jsonEncode(normalizedProfile.toJson()),
+      );
+      _storeProfile = normalizedProfile;
+      AccountingService.configureMoneyPolicy(_storeProfile);
+      _touchDataRevisions(storeProfile: true);
+      notifyListeners();
+      return;
+    }
     if (_wants('storeProfile')) {
       _storeProfile = normalizedProfile;
       AccountingService.configureMoneyPolicy(_storeProfile);
