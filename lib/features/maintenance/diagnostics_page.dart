@@ -173,6 +173,29 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
   Future<void> _clearTechnicalLogs({bool includeImportant = true}) async {
     if (!widget.store.security.hasPermission(AppPermission.maintenanceManage)) return;
     final tr = AppLocalizations.of(context);
+    if (includeImportant) {
+      // Clearing important technical logs has no restore path, so require an
+      // explicit confirmation before executing the destructive action.
+      final confirmed = await showDialog<bool>(
+            context: context,
+            builder: (dialogContext) => AlertDialog(
+              title: Text(tr.text('final_irreversible_warning')),
+              content: Text(tr.text('clear_all_technical_logs')),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
+                  child: Text(tr.text('cancel')),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(true),
+                  child: Text(tr.text('confirm')),
+                ),
+              ],
+            ),
+          ) ??
+          false;
+      if (!confirmed || !mounted) return;
+    }
     await AppLogger.deleteAll(includeImportant: includeImportant);
     await _refresh();
     if (!mounted) return;
