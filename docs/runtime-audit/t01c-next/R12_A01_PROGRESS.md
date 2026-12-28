@@ -25,7 +25,9 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A2-04 | ACCEPTED_NOT_RUN | `c9f0484` / `598fcce` | Funded drawer close deposits back to source and checks balances, session, transfer keys, and audit history. |
 | R12-A2-05 | BLOCKED_NOT_RUN | none | Close has no compatible reopen/compensation path; opening a new handover session does not reverse the closed session. |
 | R12-A2-06 | BLOCKED_NOT_RUN | none | Expense posting mutates app-visible expense and sync queue before save; required service file is unallocated in R12 ownership. |
+| R12-A2-07 | BLOCKED_NOT_RUN | none | Retry enters the same unallocated expense-posting service and appends a sync change before save; requires owner registration. |
 | R12-A2-08 | ACCEPTED_NOT_RUN | `0646ccc` + `911b321` / `e35ff1a` + `c70c990` | Expense refund reversal witness pins actual UI route and asserts cash/journal compensation, links, balance, and audit. |
+| R12-A2-09 | BLOCKED_NOT_RUN | none | D05 classifies cash-flow report behavior as unresolved owner policy; no expected invalid-boundary outcome can be asserted safely. |
 | R12-A3-01 | ACCEPTED_NOT_RUN | `09efa29` / `d5b5ce1` | Category/type values saved atomically; UI state restored on write failure. |
 | R12-A3-02 | ACCEPTED_NOT_RUN | `340d299` / `4bf75f4` | Serialize category/type catalog managers with shared lifecycle guard. |
 | R12-A3-03 | ACCEPTED_NOT_RUN | `fd2f4c1` / `80f56d5` | Focused category-create witness ties editor mutation to atomic save and rollback path. |
@@ -35,4 +37,4 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A3-07 | ACCEPTED_NOT_RUN | `708a924` / `d0d5f7f` | Expense type creation tied to atomic save, duplicate guard, and rollback path. |
 | R12-A3-08 | ACCEPTED_NOT_RUN | `1ef1581` / `554e666` | Type rename witness covers used-expense guard, selection, duplicate guard, and rollback. |
 
-Current dispatch: W1 queue exhausted; W2 `R12-A2-09`; W3 queue exhausted.
+Current dispatch: W1 queue exhausted; W2 `R12-A2-10`; W3 queue exhausted.
