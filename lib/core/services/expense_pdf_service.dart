@@ -10,6 +10,8 @@ import '../utils/currency_utils.dart';
 import 'professional_pdf_theme.dart';
 import 'print_service.dart';
 
+final Set<String> _printingExpenseKeys = <String>{};
+
 class ExpensePdfService {
   static Future<Uint8List> buildExpensePdf({
     required Expense expense,
@@ -91,22 +93,29 @@ class ExpensePdfService {
     required StoreProfile profile,
     Locale locale = const Locale('en'),
   }) async {
-    await PrintService.printPdf(
-      context: context,
-      profile: profile,
-      documentKey: PrintDocumentKeys.expense,
-      bytesBuilder: (selection) => buildExpensePdf(
-        expense: expense,
+    final printKey =
+        '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}';
+    if (!_printingExpenseKeys.add(printKey)) return;
+    try {
+      await PrintService.printPdf(
+        context: context,
         profile: profile,
-        locale: locale,
-        pageFormat: PrintService.pageFormatFor(
-          selection.format,
-          fallback: PdfPageFormat.a4,
+        documentKey: PrintDocumentKeys.expense,
+        bytesBuilder: (selection) => buildExpensePdf(
+          expense: expense,
+          profile: profile,
+          locale: locale,
+          pageFormat: PrintService.pageFormatFor(
+            selection.format,
+            fallback: PdfPageFormat.a4,
+          ),
         ),
-      ),
-      name: expense.title,
-      defaultFormat: PdfPageFormat.a4,
-    );
+        name: expense.title,
+        defaultFormat: PdfPageFormat.a4,
+      );
+    } finally {
+      _printingExpenseKeys.remove(printKey);
+    }
   }
 
   static String _statusLabel(_ExpensePdfLabels labels, Expense expense) =>
