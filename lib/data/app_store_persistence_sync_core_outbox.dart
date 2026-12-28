@@ -193,19 +193,26 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     required String operation,
     required Map<String, dynamic> payload,
     required Future<void> Function() writeBusiness,
+    // Optional authoritative read/decision inside the transaction. Null is
+    // a durable no-op: no business write, sequence reservation or event.
+    Future<Map<String, dynamic>?> Function()? preparePayload,
   }) async {
     await _ensureSyncDataLoaded();
     ({SyncChange change, SyncQueueItem? queue})? staged;
     int? sequenceBefore;
     try {
       await db.transaction(() async {
+        final effectivePayload = preparePayload == null
+            ? payload
+            : await preparePayload();
+        if (effectivePayload == null) return;
         await writeBusiness();
         sequenceBefore = _syncSequence;
         final prepared = _prepareSyncChange(
           entityType: entityType,
           entityId: entityId,
           operation: operation,
-          payload: payload,
+          payload: effectivePayload,
         );
         staged = prepared;
         await SyncSqliteStore.upsertSyncChange(db, prepared.change);
@@ -224,7 +231,8 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       }
       rethrow;
     }
-    final committed = staged!;
+    final committed = staged;
+    if (committed == null) return;
     _syncChanges.add(committed.change);
     final queued = committed.queue;
     if (queued != null) _syncQueue.add(queued);

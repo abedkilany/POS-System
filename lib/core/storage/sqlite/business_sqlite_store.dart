@@ -402,8 +402,9 @@ class BusinessSqliteStore {
           VentioDriftDatabase db) =>
       impl.readSaleQuotations(db);
 
-  static Future<List<DeliveryNote>> readDeliveryNotes(VentioDriftDatabase db) =>
-      impl.readDeliveryNotes(db);
+  static Future<List<DeliveryNote>> readDeliveryNotes(VentioDriftDatabase db,
+          {String? noteId}) =>
+      impl.readDeliveryNotes(db, noteId: noteId);
 
   static Future<List<Purchase>> readPurchases(VentioDriftDatabase db) =>
       impl.readPurchases(db);

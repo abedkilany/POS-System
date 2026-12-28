@@ -219,8 +219,76 @@ extension _AppStoreSplitSalesReturns on AppStore {
 
   Future<void> deleteDeliveryNote(String id) async {
     requirePermission(AppPermission.deliveryNotesManage);
+    final db = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      if (db == null) throw StateError('Delivery note database unavailable.');
+      DeliveryNote? committedNote;
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'delivery_note',
+        entityId: id,
+        operation: 'delete',
+        payload: const <String, dynamic>{},
+        preparePayload: () async {
+          final rows = await BusinessSqliteStore.readDeliveryNotes(db, noteId: id);
+          if (rows.isEmpty) return null;
+          final current = rows.single;
+          if (current.isDeleted) {
+            committedNote = current;
+            return null;
+          }
+          final now = DateTime.now();
+          committedNote = _withSyncMeta<DeliveryNote>(
+            current.copyWith(deletedAt: now, updatedAt: now),
+            now,
+          );
+          return committedNote!.toJson();
+        },
+        writeBusiness: () async {
+          final deleted = committedNote!;
+          final changed = await db.customUpdate(
+            '''
+              UPDATE delivery_notes SET deleted_at = ?, updated_at = ?,
+                device_id = ?, sync_status = ?, store_id = ?, branch_id = ?,
+                version = ?, last_modified_by_device_id = ?
+              WHERE id = ? AND deleted_at = ''
+            ''',
+            variables: <Variable<Object>>[
+              Variable<String>(deleted.deletedAt!.toIso8601String()),
+              Variable<String>(deleted.updatedAt.toIso8601String()),
+              Variable<String>(deleted.deviceId),
+              Variable<String>(deleted.syncStatus),
+              Variable<String>(deleted.storeId),
+              Variable<String>(deleted.branchId),
+              Variable<int>(deleted.version),
+              Variable<String>(deleted.lastModifiedByDeviceId),
+              Variable<String>(deleted.id),
+            ],
+          );
+          if (changed != 1) {
+            throw StateError('Delivery note changed during deletion.');
+          }
+        },
+      );
+      // Publish only after the SQLite transaction (including outbox) commits.
+      // A replay of an already deleted note also reconciles a stale cache.
+      final deleted = committedNote;
+      if (deleted == null) return;
+      final index = _deliveryNotes.indexWhere((item) => item.id == id);
+      if (index == -1) {
+        _deliveryNotes.add(deleted);
+      } else {
+        if (jsonEncode(_deliveryNotes[index].toJson()) ==
+            jsonEncode(deleted.toJson())) return;
+        _deliveryNotes[index] = deleted;
+      }
+      _touchDataRevisions(deliveryNotes: true);
+      _invalidateDerivedDataCaches();
+      notifyListeners();
+      return;
+    }
     final index = _deliveryNotes.indexWhere((item) => item.id == id);
-    if (index == -1) return;
+    if (index == -1 || _deliveryNotes[index].isDeleted) return;
     final now = DateTime.now();
     final deleted = _withSyncMeta<DeliveryNote>(
       _deliveryNotes[index].copyWith(deletedAt: now, updatedAt: now),

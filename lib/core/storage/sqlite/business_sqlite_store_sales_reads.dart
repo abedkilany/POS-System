@@ -477,7 +477,11 @@ Future<List<SaleQuotation>> readSaleQuotations(VentioDriftDatabase db) async {
   }).toList(growable: false);
 }
 
-Future<List<DeliveryNote>> readDeliveryNotes(VentioDriftDatabase db) async {
+Future<List<DeliveryNote>> readDeliveryNotes(VentioDriftDatabase db,
+    {String? noteId}) async {
+  final variables = <Variable<Object>>[
+    if (noteId != null) Variable<String>(noteId),
+  ];
   final deliveryRows = await db.customSelect('''
       SELECT id, delivery_no AS deliveryNo,
              sale_id AS saleId,
@@ -492,8 +496,9 @@ Future<List<DeliveryNote>> readDeliveryNotes(VentioDriftDatabase db) async {
              branch_id AS branchId, version,
              last_modified_by_device_id AS lastModifiedByDeviceId
       FROM delivery_notes
+      ${noteId == null ? '' : 'WHERE id = ?'}
       ORDER BY sort_index ASC, updated_at ASC, id ASC
-    ''').get();
+    ''', variables: variables).get();
   final itemRows = await db.customSelect('''
       SELECT id, delivery_note_id AS deliveryNoteId, line_no AS lineNo,
              product_id AS productId, product_name AS productName,
@@ -505,8 +510,9 @@ Future<List<DeliveryNote>> readDeliveryNotes(VentioDriftDatabase db) async {
              cost_currency AS costCurrency,
              cost_exchange_rate AS costExchangeRate
       FROM delivery_note_items
+      ${noteId == null ? '' : 'WHERE delivery_note_id = ?'}
       ORDER BY delivery_note_id ASC, line_no ASC
-    ''').get();
+    ''', variables: variables).get();
   final itemsByDelivery = <String, List<Map<String, dynamic>>>{};
   for (final row in itemRows) {
     final data = Map<String, dynamic>.from(row.data);
