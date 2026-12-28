@@ -38,6 +38,7 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
   String _direction = '';
   String _type = '';
   bool _showAllReceipts = false;
+  final Set<String> _printingReceiptIds = <String>{};
   late Future<_CashHistorySnapshot> _future;
 
   CashLedgerService get _ledger => CashLedgerService.current();
@@ -533,6 +534,7 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
         actions: [
           TextButton.icon(
             onPressed: () async {
+              if (!_printingReceiptIds.add(item.id)) return;
               try {
                 await CashReceiptPdfService.printReceipt(
                   context: context,
@@ -547,6 +549,8 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
                       content:
                           Text(localizeRuntimeMessage(error.toString(), tr))),
                 );
+              } finally {
+                _printingReceiptIds.remove(item.id);
               }
             },
             icon: const Icon(Icons.print_outlined),

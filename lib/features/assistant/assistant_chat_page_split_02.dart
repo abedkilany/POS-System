@@ -1,6 +1,8 @@
 part of 'assistant_chat_page.dart';
 
 class _AssistantChatPageState extends State<AssistantChatPage> {
+  static const _reportsExportPermission = 'reports.export';
+
   final AssistantConversationService _conversation =
       AssistantConversationService();
   final AssistantChatHistoryStore _historyStore = AssistantChatHistoryStore();
@@ -470,6 +472,10 @@ class _AssistantChatPageState extends State<AssistantChatPage> {
 
   Future<void> _exportExcel(AssistantChatTurn turn) async {
     final tr = AppLocalizations.of(context);
+    if (!_canExportAssistantTurn(turn)) {
+      _showMessage(tr.text('assistant_no_report_access'));
+      return;
+    }
     try {
       await AssistantReportExportService.exportExcel(
         turn: turn,
@@ -493,6 +499,23 @@ class _AssistantChatPageState extends State<AssistantChatPage> {
       if (!mounted || error.toString().contains('Export was cancelled')) return;
       _showMessage(tr.text('assistant_export_failed'));
     }
+  }
+
+  bool _canExportAssistantTurn(AssistantChatTurn turn) {
+    if (turn.reports.isEmpty ||
+        !widget.store.security.hasPermission(_reportsExportPermission)) {
+      return false;
+    }
+    final availableTools = AssistantReadToolService.definitionsFor(widget.store)
+        .map((tool) => tool['name']?.toString())
+        .whereType<String>()
+        .toSet();
+    return turn.reports.every((report) {
+      final toolName = report['tool']?.toString().trim();
+      return toolName != null &&
+          toolName.isNotEmpty &&
+          availableTools.contains(toolName);
+    });
   }
 
   Future<void> _exportPdf(AssistantChatTurn turn) async {
@@ -732,7 +755,7 @@ class _AssistantChatPageState extends State<AssistantChatPage> {
                                 retryUserText: turn.retryUserText,
                                 retryExchangeId: turn.retryExchangeId,
                               ),
-                      onExportExcel: turn.reports.isEmpty
+                      onExportExcel: !_canExportAssistantTurn(turn)
                           ? null
                           : () => _exportExcel(turn),
                       onExportPdf:

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -197,16 +198,37 @@ class LocalAutoBackupService {
         final destination = isRecovery ? recoveryDir : manualDir;
         final prefix =
             isRecovery ? 'ventio_recovery_checkpoint' : 'ventio_manual';
-        final file = File(
-            '${destination.path}${Platform.pathSeparator}${prefix}_${_dateTimeStamp(now)}.vtb');
-        await file.writeAsBytes(bytes, flush: true);
-        if (isRecovery) {
-          // Keep a bounded set of independently restorable checkpoints so the
-          // recovery tool never silently reuses today's scheduled backup.
-          await _trimBackups(recoveryDir, 5);
+        final baseName = '${prefix}_${_dateTimeStamp(now)}';
+        var file = File(
+            '${destination.path}${Platform.pathSeparator}$baseName.vtb');
+        var collision = 1;
+        while (await file.exists()) {
+          file = File(
+              '${destination.path}${Platform.pathSeparator}${baseName}_$collision.vtb');
+          collision += 1;
         }
+        // Never expose a partial backup under a final .vtb filename.
+        final staging = await destination.createTemp('.ventio-staging-');
+        try {
+          final partial = File(
+              '${staging.path}${Platform.pathSeparator}backup.part');
+          await partial.writeAsBytes(bytes, flush: true);
+          if (await partial.length() != bytes.length ||
+              (await sha256.bind(partial.openRead()).first).toString() !=
+                  sha256.convert(bytes).toString()) {
+            throw StateError('Local backup artifact failed write verification.');
+          }
+          await partial.rename(file.path);
+        } finally {
+          await staging.delete(recursive: true);
+        }
+        // A complete verified encrypted archive is a recovery asset even if
+        // success metadata fails. Preserve it, report failure, and do not trim.
         await LocalDatabaseService.setString(
             _lastSuccessKey, now.toIso8601String());
+        if (isRecovery) {
+          await _trimBackups(recoveryDir, 5);
+        }
         status.value = LocalAutoBackupStatus(
             lastSuccessAt: now,
             message: isRecovery

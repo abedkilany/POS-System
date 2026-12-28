@@ -333,12 +333,13 @@ class AssistantChatHistoryStore {
     }
     final now = DateTime.now().toUtc().toIso8601String();
     await _database.customUpdate(
-      'UPDATE assistant_conversations SET title = ?, updated_at = ? WHERE id = ? AND scope_hash = ?',
+      'UPDATE assistant_conversations SET title = ?, updated_at = ? WHERE id = ? AND scope_hash = ? AND title <> ?',
       variables: <Variable<Object>>[
         Variable<String>(normalized),
         Variable<String>(now),
         Variable<String>(conversationId),
         Variable<String>(_scopeHash(store)),
+        Variable<String>(normalized),
       ],
     );
   }

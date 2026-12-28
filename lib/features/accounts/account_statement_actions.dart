@@ -6,6 +6,9 @@ import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/accounting_account.dart';
 import '../../models/expense.dart';
 
+final Set<String> _printingAccountStatementKeys = <String>{};
+final Set<String> _printingExpenseStatementStoreIds = <String>{};
+
 Future<DateTimeRange?> pickAccountStatementDateRange(
   BuildContext context,
 ) async {
@@ -30,9 +33,13 @@ Future<void> printAccountStatementForAccount({
   required String accountId,
   required String accountName,
 }) async {
-  final range = await pickAccountStatementDateRange(context);
-  if (range == null || !context.mounted) return;
+  final printKey =
+      '${store.runtime.identity.storeId.trim().toLowerCase()}\u0000'
+      '${accountType.trim().toLowerCase()}\u0000${accountId.trim()}';
+  if (!_printingAccountStatementKeys.add(printKey)) return;
   try {
+    final range = await pickAccountStatementDateRange(context);
+    if (range == null || !context.mounted) return;
     await AccountStatementPdfService.printAccountStatement(
       context: context,
       accountType: accountType,
@@ -47,6 +54,8 @@ Future<void> printAccountStatementForAccount({
   } catch (error) {
     if (!context.mounted) return;
     _showPrintError(context, error);
+  } finally {
+    _printingAccountStatementKeys.remove(printKey);
   }
 }
 
@@ -54,9 +63,11 @@ Future<void> printExpenseStatementForPeriod({
   required BuildContext context,
   required ApplicationSession store,
 }) async {
-  final range = await pickAccountStatementDateRange(context);
-  if (range == null || !context.mounted) return;
+  final storeId = store.runtime.identity.storeId.trim().toLowerCase();
+  if (!_printingExpenseStatementStoreIds.add(storeId)) return;
   try {
+    final range = await pickAccountStatementDateRange(context);
+    if (range == null || !context.mounted) return;
     final accounts = await AccountingService.listAccounts(activeOnly: true);
     if (!context.mounted) return;
     final selection = await _pickExpenseAccount(context, accounts);
@@ -82,6 +93,8 @@ Future<void> printExpenseStatementForPeriod({
   } catch (error) {
     if (!context.mounted) return;
     _showPrintError(context, error);
+  } finally {
+    _printingExpenseStatementStoreIds.remove(storeId);
   }
 }
 

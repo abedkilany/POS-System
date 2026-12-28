@@ -1,7 +1,30 @@
 // ignore_for_file: invalid_use_of_protected_member
 part of 'sales_page.dart';
 
+final Map<String, Future<void>> _activeSaleInvoiceShares =
+    <String, Future<void>>{};
+
 extension _SalesPageInvoiceWorkflows on _SalesPageState {
+  Future<void> _shareSaleInvoice(Sale sale) {
+    // Coalesce only overlapping shares for this store/sale. Once the share
+    // future completes, a later button press is a new user intent.
+    final requestKey = '${widget.store.runtime.identity.storeId}:${sale.id}';
+    final existingRequest = _activeSaleInvoiceShares[requestKey];
+    if (existingRequest != null) return existingRequest;
+
+    final request = _handleInvoiceAction(() => InvoicePdfService.shareInvoice(
+          sale: sale,
+          profile: widget.store.runtime.profile,
+          locale: AppLocalizations.of(context).locale,
+        ));
+    _activeSaleInvoiceShares[requestKey] = request;
+    return request.whenComplete(() {
+      if (identical(_activeSaleInvoiceShares[requestKey], request)) {
+        _activeSaleInvoiceShares.remove(requestKey);
+      }
+    });
+  }
+
   Widget _totalLine(String title, String value, {bool isBold = false}) {
     final style = isBold
         ? Theme.of(context).textTheme.titleLarge
@@ -491,16 +514,7 @@ extension _SalesPageInvoiceWorkflows on _SalesPageState {
                                                         .security.hasPermission(
                                                             AppPermission
                                                                 .salesExport)
-                                                    ? () => _handleInvoiceAction(() =>
-                                                        InvoicePdfService.shareInvoice(
-                                                            sale: sale,
-                                                            profile: widget
-                                                                .store
-                                                                .runtime.profile,
-                                                            locale:
-                                                                AppLocalizations.of(
-                                                                        context)
-                                                                    .locale))
+                                                    ? () => _shareSaleInvoice(sale)
                                                     : null,
                                                 icon: const Icon(Icons.share_outlined),
                                                 label: Text(tr.text('share_pdf'))),
@@ -743,11 +757,7 @@ extension _SalesPageInvoiceWorkflows on _SalesPageState {
                 label: Text(tr.text('print_invoice'))),
             OutlinedButton.icon(
                 onPressed: widget.store.security.hasPermission(AppPermission.salesExport)
-                    ? () => _handleInvoiceAction(() =>
-                        InvoicePdfService.shareInvoice(
-                            sale: sale,
-                            profile: widget.store.runtime.profile,
-                            locale: AppLocalizations.of(context).locale))
+                    ? () => _shareSaleInvoice(sale)
                     : null,
                 icon: const Icon(Icons.share_outlined),
                 label: Text(tr.text('share_pdf'))),
