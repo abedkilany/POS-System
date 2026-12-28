@@ -307,7 +307,7 @@ extension _Sections on SettingsPage {
                     identity.isHost ? tr.text('host') : identity.syncMode.name),
               ],
             ),
-            const _WindowsUpdateStatusCard(),
+            _WindowsUpdateStatusCard(store: store),
           ],
         ),
       ),

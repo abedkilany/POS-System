@@ -207,7 +207,17 @@ class AppUpdateService {
     final decoded = jsonDecode(response.body);
     if (decoded is! Map) throw StateError('Update manifest is invalid.');
     final update = AppUpdateInfo.fromJson(Map<String, dynamic>.from(decoded));
-    if (update.version.isEmpty || !update.hasWindowsInstaller) return null;
+    final installer = Uri.tryParse(update.windowsUrl.trim());
+    if (!RegExp(r'^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$').hasMatch(update.version) ||
+        update.build <= 0 ||
+        installer == null ||
+        !const {'http', 'https'}.contains(installer.scheme) ||
+        installer.host.isEmpty ||
+        update.sizeBytes < 0 ||
+        (update.sha256.isNotEmpty &&
+            !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(update.sha256))) {
+      throw StateError('Update manifest is invalid.');
+    }
     return update;
   }
 
@@ -236,10 +246,12 @@ class AppUpdateService {
           update.isNewerThan(AppBrand.versionName, AppBrand.buildNumber)
               ? update
               : null;
+      if (latest == null) await clearDownloadedUpdate();
       final restoredPath =
           latest == null ? null : await getDownloadedInstallerPath(update);
       status.value = status.value.copyWith(
         latest: latest,
+        clearLatest: latest == null,
         lastCheckedAt: DateTime.now(),
         checking: false,
         downloading: false,

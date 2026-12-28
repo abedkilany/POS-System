@@ -416,9 +416,11 @@ class _GoogleDriveBackupSettingsCardState
   }
 
   Future<void> _load() async {
-    final settings = await GoogleDriveBackupService.loadSettings();
+    try {
+      final settings = await GoogleDriveBackupService.loadSettings();
     if (!mounted) return;
     setState(() {
+      _driveLoadError = null;
       _settings = settings;
       _clientIdController.text = settings.clientId;
       _clientSecretController.text = settings.clientSecret;
@@ -428,6 +430,28 @@ class _GoogleDriveBackupSettingsCardState
       _monthlyController.text = settings.monthlyCount.toString();
       _hasChanges = false;
     });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _settings = null;
+        _driveLoadError = error.toString();
+      });
+    }
+  }
+
+  String? _driveLoadError;
+
+  Future<void> _recoverDriveCredentials() async {
+    if (!_canManageDriveSettings || _saving) return;
+    setState(() => _saving = true);
+    try {
+      await GoogleDriveBackupService.recoverDisconnectedSettings();
+      await _load();
+    } catch (error) {
+      if (mounted) setState(() => _driveLoadError = error.toString());
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   void _markChanged() {
@@ -699,7 +723,23 @@ class _GoogleDriveBackupSettingsCardState
     final theme = Theme.of(context);
     final tr = AppLocalizations.of(context);
     if (settings == null) {
-      return const Center(child: LinearProgressIndicator());
+      final error = _driveLoadError;
+      if (error == null) return const Center(child: LinearProgressIndicator());
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(tr.format('could_not_save_google_drive_settings', {'error': error})),
+          if (GoogleDriveBackupService.requiresSettingsRecovery && _canManageDriveSettings)
+            TextButton(
+              onPressed: _saving ? null : _recoverDriveCredentials,
+              child: Text(tr.text('disconnect')),
+            ),
+          TextButton(
+            onPressed: _saving ? null : _load,
+            child: Text(tr.text('refresh')),
+          ),
+        ],
+      );
     }
     final hostOnlyDisabled = widget.store.runtime.identity.isClient;
     final disabled = !_canManageDriveSettings;

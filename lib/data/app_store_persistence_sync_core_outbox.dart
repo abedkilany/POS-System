@@ -191,6 +191,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     required String entityType,
     required String entityId,
     required String operation,
+    String Function()? resolveOperation,
     required Map<String, dynamic> payload,
     required Future<void> Function() writeBusiness,
     // Optional authoritative read/decision inside the transaction. Null is
@@ -211,7 +212,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
         final prepared = _prepareSyncChange(
           entityType: entityType,
           entityId: entityId,
-          operation: operation,
+          operation: resolveOperation?.call() ?? operation,
           payload: effectivePayload,
         );
         staged = prepared;

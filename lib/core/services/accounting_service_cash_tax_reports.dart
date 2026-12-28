@@ -2,6 +2,9 @@ part of 'accounting_service_impl.dart';
 
 Future<CashFlowStatementReport> cashFlowStatementReport(
     {DateTime? from, DateTime? to}) async {
+  if (from != null && to != null && from.isAfter(to)) {
+    throw ArgumentError('Report start date must not be after the end date.');
+  }
   if (!isAvailable) {
     final start = from ?? DateTime.now();
     return CashFlowStatementReport(

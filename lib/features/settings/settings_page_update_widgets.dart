@@ -1,7 +1,9 @@
 part of 'settings_page.dart';
 
 class _WindowsUpdateStatusCard extends StatefulWidget {
-  const _WindowsUpdateStatusCard();
+  const _WindowsUpdateStatusCard({required this.store});
+
+  final ApplicationSession store;
 
   @override
   State<_WindowsUpdateStatusCard> createState() =>
@@ -67,6 +69,9 @@ class _WindowsUpdateStatusCardState extends State<_WindowsUpdateStatusCard> {
     super.dispose();
   }
 
+  bool get _canManageUpdates =>
+      widget.store.security.hasPermission(AppPermission.settingsManage);
+
   bool get _hasUpdate =>
       _latest?.isNewerThan(AppBrand.versionName, AppBrand.buildNumber) ?? false;
 
@@ -83,47 +88,15 @@ class _WindowsUpdateStatusCardState extends State<_WindowsUpdateStatusCard> {
   }
 
   Future<void> _check() async {
-    if (_checking) return;
+    if (_checking || !_canManageUpdates) return;
     final tr = AppLocalizations.of(context);
-    final previousUpdate = _latest;
     setState(() {
       _checking = true;
       _statusKey = 'checking_for_updates';
       _statusValue = '';
     });
     try {
-      final latest = await _service.fetchLatest();
-      if (!mounted) return;
-      setState(() {
-        _latest = latest;
-        _lastCheckedAt = DateTime.now();
-        final updateChanged =
-            previousUpdate?.displayVersion != latest?.displayVersion;
-        if (latest == null || updateChanged) {
-          _downloadedInstallerPath = null;
-          _downloadProgress = null;
-          _downloading = false;
-          _installing = false;
-        }
-        _statusKey = _hasUpdate ? 'update_available' : 'you_are_up_to_date';
-        _statusValue = latest?.displayVersion ?? '';
-      });
-      if (latest != null) {
-        final restoredPath = await _service.getDownloadedInstallerPath(latest);
-        if (!mounted) return;
-        setState(() {
-          _downloadedInstallerPath = restoredPath;
-          if (restoredPath == null) {
-            _downloadProgress = null;
-            _downloading = false;
-            _installing = false;
-          } else {
-            _statusKey = 'update_downloaded';
-          }
-        });
-      } else {
-        await _service.clearDownloadedUpdate();
-      }
+      await _service.checkForUpdate();
     } catch (error) {
       if (!mounted) return;
       setState(() {
@@ -143,7 +116,7 @@ class _WindowsUpdateStatusCardState extends State<_WindowsUpdateStatusCard> {
 
   Future<void> _downloadUpdate() async {
     final update = _latest;
-    if (update == null || !_hasUpdate) return;
+    if (update == null || !_hasUpdate || !_canManageUpdates) return;
     if (_isBusy) return;
     final tr = AppLocalizations.of(context);
     _cancelDownload = null;
@@ -199,7 +172,7 @@ class _WindowsUpdateStatusCardState extends State<_WindowsUpdateStatusCard> {
 
   Future<void> _installUpdate() async {
     final installerPath = _downloadedInstallerPath;
-    if (installerPath == null || installerPath.trim().isEmpty || _installing) {
+    if (!_canManageUpdates || installerPath == null || installerPath.trim().isEmpty || _installing) {
       return;
     }
     final tr = AppLocalizations.of(context);
@@ -227,7 +200,7 @@ class _WindowsUpdateStatusCardState extends State<_WindowsUpdateStatusCard> {
   }
 
   Future<void> _cancelDownloadUpdate() async {
-    if (!_downloading) return;
+    if (!_downloading || !_canManageUpdates) return;
     final cancel = _cancelDownload;
     _cancelDownload = null;
     cancel?.call();
@@ -242,7 +215,7 @@ class _WindowsUpdateStatusCardState extends State<_WindowsUpdateStatusCard> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_service.isSupported) return const SizedBox.shrink();
+    if (!_service.isSupported || !_canManageUpdates) return const SizedBox.shrink();
     final tr = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final iconColor = _readyToInstall

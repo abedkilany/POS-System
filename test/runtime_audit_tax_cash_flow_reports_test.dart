@@ -63,6 +63,22 @@ Future<AccountingAccount> _createReportAccount({
 void main() {
   tearDown(SqliteMigrationManager.resetForTesting);
 
+  test('R13 RPT-004 and RPT-017 reject reversed report dates', () async {
+    final db = await _openReportDatabase();
+    addTearDown(db.close);
+    final start = DateTime.utc(2036, 2, 17);
+    final end = DateTime.utc(2036, 2, 18);
+    final before = await db.customSelect('SELECT COUNT(*) AS n FROM journal_entries').getSingle();
+    await expectLater(AccountingService.cashFlowStatementReport(from: end, to: start),
+        throwsArgumentError);
+    await expectLater(AccountingService.generalLedgerReport(from: end, to: start),
+        throwsArgumentError);
+    await AccountingService.cashFlowStatementReport(from: start, to: end);
+    await AccountingService.generalLedgerReport(from: start, to: end);
+    final after = await db.customSelect('SELECT COUNT(*) AS n FROM journal_entries').getSingle();
+    expect(after.read<int>('n'), before.read<int>('n'));
+  });
+
   test(
     'trial balance columns and financial statements match independent period fixtures',
     () async {

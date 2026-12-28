@@ -25,6 +25,7 @@ class AuditLogger {
     String deviceId = '',
     String sourceModule = '',
     bool isImportant = true,
+    VentioDriftDatabase? transactionDatabase,
   }) async {
     final item = _PendingAuditLog(
       id: _id('audit'),
@@ -47,6 +48,12 @@ class AuditLogger {
       sourceModule: sourceModule,
       isImportant: isImportant,
     );
+    if (transactionDatabase != null) {
+      // The caller owns the SQLite transaction. Do not enqueue a record from
+      // an operation that might later roll back.
+      await _insertAuditLog(transactionDatabase, item);
+      return;
+    }
     _pending.add(item);
     await flushPending();
   }

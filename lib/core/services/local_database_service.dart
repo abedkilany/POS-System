@@ -197,6 +197,12 @@ class LocalDatabaseService {
   static Future<String?> readSecureString(String key) =>
       _localDatabaseServiceImplementation.readSecureString(key);
 
+  static Future<String?> readSecureStringStrict(String key) =>
+      _localDatabaseServiceImplementation.readSecureStringStrict(key);
+
+  static Future<void> setSecureStringStrict(String key, String value) =>
+      _localDatabaseServiceImplementation.setSecureStringStrict(key, value);
+
   static Future<void> setSecureString(String key, String value) =>
       _localDatabaseServiceImplementation.setSecureString(key, value);
 

@@ -326,6 +326,35 @@ extension _LocalDatabaseServiceImplPart1
     }
   }
 
+  // Critical credential workflows must not silently fall back to stale memory
+  // or swallow platform write/delete failures.
+  Future<String?> readSecureStringStrict(String key) async {
+    if (_memoryStore != null) return _secureStringMirror[key];
+    final value = await _secureStorage.read(key: key);
+    if (value == null || value.isEmpty) {
+      _secureStringMirror.remove(key);
+      return null;
+    }
+    _secureStringMirror[key] = value;
+    return value;
+  }
+
+  Future<void> setSecureStringStrict(String key, String value) async {
+    final cleaned = value.trim();
+    if (_memoryStore == null) {
+      if (cleaned.isEmpty) {
+        await _secureStorage.delete(key: key);
+      } else {
+        await _secureStorage.write(key: key, value: cleaned);
+      }
+    }
+    if (cleaned.isEmpty) {
+      _secureStringMirror.remove(key);
+    } else {
+      _secureStringMirror[key] = cleaned;
+    }
+  }
+
   Future<void> setSecureString(String key, String value) async {
     final cleaned = value.trim();
     if (cleaned.isEmpty) {

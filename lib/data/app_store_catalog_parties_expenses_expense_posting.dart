@@ -405,36 +405,129 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
         expense.amount <= 0) {
       throw ArgumentError('Invalid expense values.');
     }
-    final now = DateTime.now();
-    final index = _expenseIndexForId(expense.id);
-    final isCreate = index == -1;
-    if (!isCreate) {
-      final current = _expenses[index];
-      if (current.isPosted) {
-        throw StateError(
-          'Posted expenses cannot be edited. Cancel them first.',
-        );
-      }
-      if (current.isCancelled) {
-        throw StateError('Cancelled expenses cannot be edited.');
-      }
+    if (expense.id.trim().isEmpty || expense.id != expense.id.trim()) {
+      throw ArgumentError('Expense id is required.');
     }
-    final normalized = expense.copyWith(
-      status: isCreate ? 'Draft' : expense.status,
-    );
-    final syncedExpense = _withSyncMeta<Expense>(
-      normalized,
-      now,
-      isCreate: isCreate,
-    );
-    _putExpenseAtIndex(syncedExpense, isCreate ? _expenses.length : index);
-    _recordSyncChange(
-      entityType: 'expense',
-      entityId: syncedExpense.id,
-      operation: isCreate ? 'create' : 'update',
-      payload: syncedExpense.toJson(),
-    );
-    await _saveDirty(expenses: true, sync: true);
+    final db = SqliteMigrationManager.database;
+    bool isCreate = false;
+    late Expense syncedExpense;
+    if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
+      Expense? candidate;
+      // Read the authoritative row in the transaction rather than treating
+      // a paginated cache miss as a new expense.
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'expense',
+        entityId: expense.id,
+        operation: 'update',
+        resolveOperation: () => isCreate ? 'create' : 'update',
+        payload: const <String, dynamic>{},
+        preparePayload: () async {
+          requirePermission(AppPermission.expensesManage);
+          final current = await BusinessSqliteStore.readExpenseById(db, expense.id);
+          isCreate = current == null;
+          if (current != null) {
+            if (!current.isDraft || current.isDeleted) {
+              throw StateError('Only active draft expenses can be edited.');
+            }
+            if (current.title == expense.title &&
+                current.category == expense.category &&
+                current.amount == expense.amount &&
+                current.originalAmount == expense.originalAmount &&
+                current.originalCurrency == expense.originalCurrency &&
+                current.exchangeRateAtEntry == expense.exchangeRateAtEntry &&
+                current.date.isAtSameMomentAs(expense.date) &&
+                current.notes == expense.notes) {
+              return null;
+            }
+          }
+          final normalized = expense.copyWith(
+            status: 'Draft',
+            createdAt: current?.createdAt,
+            version: current?.version,
+          );
+          candidate = _expenseSyncMetaPreview(
+            normalized, DateTime.now(), isCreate: isCreate);
+          return candidate!.toJson();
+        },
+        writeBusiness: () async {
+          syncedExpense = candidate!;
+          await BusinessSqliteStore.upsertEntityPayload(
+            db, BusinessSqliteStore.expensesKey, syncedExpense.toJson());
+          await AuditLogger.record(
+            transactionDatabase: db,
+            entityType: 'expense',
+            entityId: syncedExpense.id,
+            action: isCreate ? 'create' : 'update',
+            summary: isCreate ? 'Expense created' : 'Expense updated',
+            details: jsonEncode(syncedExpense.toJson()),
+            userId: _activeUser?.id ?? '',
+            userName: _activeUser?.fullName ?? _activeUser?.username ?? '',
+            storeId: appIdentity.storeId,
+            branchId: appIdentity.branchId,
+            sessionId: _deviceId,
+            traceId: _deviceId,
+            deviceId: _deviceId,
+            sourceModule: 'expenses',
+            isImportant: true,
+          );
+        },
+      );
+      if (candidate == null) return;
+      final index = _expenseIndexForId(syncedExpense.id);
+      _putExpenseAtIndex(syncedExpense, index == -1 ? _expenses.length : index);
+    } else {
+      final now = DateTime.now();
+      final index = _expenseIndexForId(expense.id);
+      isCreate = index == -1;
+      if (!isCreate) {
+        final current = _expenses[index];
+        if (current.isPosted) {
+          throw StateError(
+            'Posted expenses cannot be edited. Cancel them first.',
+          );
+        }
+        if (current.isCancelled) {
+          throw StateError('Cancelled expenses cannot be edited.');
+        }
+      }
+      final normalized = expense.copyWith(
+        status: isCreate ? 'Draft' : expense.status,
+      );
+      syncedExpense = _withSyncMeta<Expense>(
+        normalized,
+        now,
+        isCreate: isCreate,
+      );
+      _putExpenseAtIndex(syncedExpense, isCreate ? _expenses.length : index);
+      _recordSyncChange(
+        entityType: 'expense',
+        entityId: syncedExpense.id,
+        operation: isCreate ? 'create' : 'update',
+        payload: syncedExpense.toJson(),
+      );
+      await _saveDirty(expenses: true, sync: true);
+  
+      unawaited(
+        AuditLogger.record(
+          entityType: 'expense',
+          entityId: syncedExpense.id,
+          action: isCreate ? 'create' : 'update',
+          summary: isCreate ? 'Expense created' : 'Expense updated',
+          details: jsonEncode(syncedExpense.toJson()),
+          userId: _activeUser?.id ?? '',
+          userName: _activeUser?.fullName ?? _activeUser?.username ?? '',
+          storeId: appIdentity.storeId,
+          branchId: appIdentity.branchId,
+          sessionId: _deviceId,
+          traceId: _deviceId,
+          deviceId: _deviceId,
+          sourceModule: 'expenses',
+          isImportant: true,
+        ),
+      );
+  
+    }
     unawaited(
       AppLogger.info(
         area: 'expenses',
@@ -451,24 +544,6 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
         traceId: _deviceId,
         devicePlatform: appIdentity.platform.name,
         deviceModel: _deviceId,
-        isImportant: true,
-      ),
-    );
-    unawaited(
-      AuditLogger.record(
-        entityType: 'expense',
-        entityId: syncedExpense.id,
-        action: isCreate ? 'create' : 'update',
-        summary: isCreate ? 'Expense created' : 'Expense updated',
-        details: jsonEncode(syncedExpense.toJson()),
-        userId: _activeUser?.id ?? '',
-        userName: _activeUser?.fullName ?? _activeUser?.username ?? '',
-        storeId: appIdentity.storeId,
-        branchId: appIdentity.branchId,
-        sessionId: _deviceId,
-        traceId: _deviceId,
-        deviceId: _deviceId,
-        sourceModule: 'expenses',
         isImportant: true,
       ),
     );

@@ -34,7 +34,48 @@ class GoogleDriveBackupService {
   static bool _isRunning = false;
   static const Duration _httpTimeout = Duration(seconds: 30);
 
-  static Future<GoogleDriveBackupSettings> loadSettings() async {
+  static const _settingsRecoveryKey = 'google_drive_settings_recovery_v1';
+  static Future<void> _settingsTail = Future<void>.value();
+
+  static Future<T> _serializeSettings<T>(Future<T> Function() action) async {
+    final previous = _settingsTail;
+    final finished = Completer<void>();
+    _settingsTail = finished.future;
+    await previous;
+    try {
+      return await action();
+    } finally {
+      finished.complete();
+    }
+  }
+
+  static bool get requiresSettingsRecovery =>
+      LocalDatabaseService.getString(_settingsRecoveryKey) == 'true';
+
+  // Explicit local recovery requires reauthorization; it is not remote revocation.
+  static Future<void> recoverDisconnectedSettings() => _serializeSettings(() async {
+    if (!requiresSettingsRecovery) return;
+    await _saveSettings(GoogleDriveBackupSettings(
+      enabled: false,
+      clientId: LocalDatabaseService.getString(_clientIdKey) ?? bundledClientId,
+      clientSecret: '',
+      folderId: LocalDatabaseService.getString(_folderIdKey) ?? '',
+      refreshToken: '',
+      accessToken: '',
+      accessTokenExpiresAt: null,
+      dailyCount: _readPositiveInt(_dailyCountKey, defaultDailyCount),
+      weeklyCount: _readPositiveInt(_weeklyCountKey, defaultWeeklyCount),
+      monthlyCount: _readPositiveInt(_monthlyCountKey, defaultMonthlyCount),
+    ));
+  });
+
+  static Future<GoogleDriveBackupSettings> loadSettings() =>
+      _serializeSettings(_loadSettings);
+
+  static Future<GoogleDriveBackupSettings> _loadSettings() async {
+    if (LocalDatabaseService.getString(_settingsRecoveryKey) == 'true') {
+      throw StateError('Google Drive credentials require recovery before use.');
+    }
     final savedClientId = LocalDatabaseService.getString(_clientIdKey) ?? '';
     final savedClientSecret = await _readSecretWithLegacyMigration(
       _clientSecretKey,
@@ -60,11 +101,16 @@ class GoogleDriveBackupService {
 
   static Future<String> _readSecretWithLegacyMigration(String key) async {
     final secure =
-        (await LocalDatabaseService.readSecureString(key))?.trim() ?? '';
-    if (secure.isNotEmpty) return secure;
+        (await LocalDatabaseService.readSecureStringStrict(key))?.trim() ?? '';
+    if (secure.isNotEmpty) {
+      if (LocalDatabaseService.getString(key) != null) {
+        await LocalDatabaseService.deleteString(key);
+      }
+      return secure;
+    }
     final legacy = (LocalDatabaseService.getString(key) ?? '').trim();
     if (legacy.isEmpty) return '';
-    await LocalDatabaseService.setSecureString(key, legacy);
+    await LocalDatabaseService.setSecureStringStrict(key, legacy);
     await LocalDatabaseService.deleteString(key);
     return legacy;
   }
@@ -74,43 +120,67 @@ class GoogleDriveBackupService {
         LocalDatabaseService.getString(_lastSuccessKey) ?? '');
   }
 
-  static Future<void> saveSettings(GoogleDriveBackupSettings settings) async {
-    await LocalDatabaseService.setString(
-        _enabledKey, settings.enabled ? 'true' : 'false');
-    await LocalDatabaseService.setString(
-        _clientIdKey, settings.clientId.trim());
-    await LocalDatabaseService.setSecureString(
-        _clientSecretKey, settings.clientSecret.trim());
-    await LocalDatabaseService.setString(
-        _folderIdKey, settings.folderId.trim());
-    await LocalDatabaseService.setSecureString(
-        _refreshTokenKey, settings.refreshToken.trim());
-    await LocalDatabaseService.setSecureString(
-        _accessTokenKey, settings.accessToken.trim());
-    await Future.wait(<Future<void>>[
-      LocalDatabaseService.deleteString(_clientSecretKey),
-      LocalDatabaseService.deleteString(_refreshTokenKey),
-      LocalDatabaseService.deleteString(_accessTokenKey),
-    ]);
-    await LocalDatabaseService.setString(_accessTokenExpiresAtKey,
-        settings.accessTokenExpiresAt?.toIso8601String() ?? '');
-    await LocalDatabaseService.setString(
-        _dailyCountKey, settings.dailyCount.clamp(1, 365).toString());
-    await LocalDatabaseService.setString(
-        _weeklyCountKey, settings.weeklyCount.clamp(1, 52).toString());
-    await LocalDatabaseService.setString(
-        _monthlyCountKey, settings.monthlyCount.clamp(1, 24).toString());
+  static Future<void> saveSettings(GoogleDriveBackupSettings settings) =>
+      _serializeSettings(() => _saveSettings(settings));
+
+  static Future<void> _saveSettings(GoogleDriveBackupSettings settings) async {
+    final secrets = <String, String>{
+      _clientSecretKey: settings.clientSecret.trim(),
+      _refreshTokenKey: settings.refreshToken.trim(),
+      _accessTokenKey: settings.accessToken.trim(),
+    };
+    // Migrate any old plaintext before staging the operation. Rollback
+    // restores only secure storage; legacy plaintext is never recreated.
+    final before = <String, String>{};
+    for (final key in secrets.keys) {
+      before[key] = await _readSecretWithLegacyMigration(key);
+    }
+    // A process death between secure and SQLite commits must fail closed.
+    final alreadyNeedsRecovery =
+        LocalDatabaseService.getString(_settingsRecoveryKey) == 'true';
+    await LocalDatabaseService.setString(_settingsRecoveryKey, 'true');
+    final attempted = <String>[];
+    try {
+      for (final entry in secrets.entries) {
+        attempted.add(entry.key);
+        await LocalDatabaseService.setSecureStringStrict(entry.key, entry.value);
+      }
+      await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+        _enabledKey: settings.enabled ? 'true' : 'false',
+        _clientIdKey: settings.clientId.trim(),
+        _folderIdKey: settings.folderId.trim(),
+        _accessTokenExpiresAtKey: settings.accessTokenExpiresAt?.toIso8601String() ?? '',
+        _dailyCountKey: settings.dailyCount.clamp(1, 365).toString(),
+        _weeklyCountKey: settings.weeklyCount.clamp(1, 52).toString(),
+        _monthlyCountKey: settings.monthlyCount.clamp(1, 24).toString(),
+        _settingsRecoveryKey: 'false',
+      });
+    } catch (error) {
+      var restored = true;
+      for (final key in attempted.reversed) {
+        try {
+          await LocalDatabaseService.setSecureStringStrict(key, before[key]!);
+        } catch (_) {
+          restored = false;
+        }
+      }
+      if (restored && !alreadyNeedsRecovery && LocalDatabaseService.isSqliteAuthoritative) {
+        await LocalDatabaseService.setString(_settingsRecoveryKey, 'false');
+      }
+      // Never expose a mixed configuration after ambiguous recovery.
+      rethrow;
+    }
   }
 
-  static Future<void> disconnect() async {
-    final settings = await loadSettings();
-    await saveSettings(settings.copyWith(
+  static Future<void> disconnect() => _serializeSettings(() async {
+    final settings = await _loadSettings();
+    await _saveSettings(settings.copyWith(
       enabled: false,
       refreshToken: '',
       accessToken: '',
       clearAccessTokenExpiresAt: true,
     ));
-  }
+  });
 
   static Future<GoogleDriveAuthorizationChallenge> startAuthorization(
       GoogleDriveBackupSettings settings) async {
@@ -560,6 +630,22 @@ class GoogleDriveBackupService {
     throw StateError('Google Drive download failed (${response.statusCode}).');
   }
 
+  static Future<void> _saveRefreshedTokens(
+      GoogleDriveBackupSettings expected, GoogleDriveBackupSettings refreshed) =>
+      _serializeSettings(() async {
+        final current = await _loadSettings();
+        if (current.clientId != expected.clientId ||
+            current.clientSecret != expected.clientSecret ||
+            current.refreshToken != expected.refreshToken ||
+            current.accessToken != expected.accessToken) {
+          throw StateError('Google Drive credentials changed during refresh.');
+        }
+        await _saveSettings(current.copyWith(
+          accessToken: refreshed.accessToken,
+          accessTokenExpiresAt: refreshed.accessTokenExpiresAt,
+        ));
+      });
+
   static Future<String> _accessToken(GoogleDriveBackupSettings settings) async {
     final expiresAt = settings.accessTokenExpiresAt;
     if (settings.accessToken.trim().isNotEmpty &&
@@ -595,7 +681,7 @@ class GoogleDriveBackupService {
         accessTokenExpiresAt: DateTime.tryParse(
             decoded['accessTokenExpiresAt']?.toString() ?? ''),
       );
-      await saveSettings(next);
+      await _saveRefreshedTokens(settings, next);
       return next.accessToken;
     }
     final body = <String, String>{
@@ -635,7 +721,7 @@ class GoogleDriveBackupService {
       accessTokenExpiresAt: DateTime.now().add(Duration(
           seconds: ((decoded['expires_in'] as num?)?.toInt() ?? 3600) - 60)),
     );
-    await saveSettings(next);
+    await _saveRefreshedTokens(settings, next);
     return next.accessToken;
   }
 

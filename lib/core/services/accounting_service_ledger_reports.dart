@@ -185,6 +185,9 @@ Future<List<GeneralLedgerAccountReport>> generalLedgerReport({
   String branchId = '',
   String costCenterId = '',
 }) async {
+  if (from != null && to != null && from.isAfter(to)) {
+    throw ArgumentError('Report start date must not be after the end date.');
+  }
   if (!isAvailable) return const <GeneralLedgerAccountReport>[];
   final normalizedAccountId = accountId.trim();
   final normalizedBranchId = branchId.trim();

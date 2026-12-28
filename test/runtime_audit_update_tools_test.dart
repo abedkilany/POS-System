@@ -16,14 +16,9 @@ void main() {
       );
       final check = _method(source, 'Future<void> _check()');
 
-      expect(check, contains('if (_checking) return'));
-      expect(check, contains('final previousUpdate = _latest'));
-      expect(check, contains('final latest = await _service.fetchLatest()'));
+      expect(check, contains('if (_checking || !_canManageUpdates) return'));
+      expect(check, contains('await _service.checkForUpdate()'));
       expect(check, contains('_lastCheckedAt = DateTime.now()'));
-      expect(check, contains('previousUpdate?.displayVersion != latest?.displayVersion'));
-      expect(check, contains('if (latest == null || updateChanged)'));
-      expect(check, contains('_service.getDownloadedInstallerPath(latest)'));
-      expect(check, contains('_service.clearDownloadedUpdate()'));
       expect(check, contains("'could_not_check_updates'"));
       expect(check, contains('finally'));
       expect(check, contains('_checking = false'));
@@ -38,7 +33,7 @@ void main() {
       );
       final download = _method(source, 'Future<void> _downloadUpdate()');
 
-      expect(download, contains('if (update == null || !_hasUpdate) return'));
+      expect(download, contains('if (update == null || !_hasUpdate || !_canManageUpdates) return'));
       expect(download, contains('if (_isBusy) return'));
       expect(download, contains('onProgress: (value)'));
       expect(download, contains('registerCancel: (cancel) => _cancelDownload = cancel'));
@@ -58,7 +53,7 @@ void main() {
       );
       final cancel = _method(source, 'Future<void> _cancelDownloadUpdate()');
 
-      expect(cancel, contains('if (!_downloading) return'));
+      expect(cancel, contains('if (!_downloading || !_canManageUpdates) return'));
       expect(cancel, contains('final cancel = _cancelDownload'));
       expect(cancel, contains('cancel?.call()'));
       expect(cancel, contains('await _service.clearDownloadedUpdate()'));
@@ -78,7 +73,7 @@ void main() {
       final install = _method(source, 'Future<void> _installUpdate()');
 
       expect(ready, contains('await _installUpdate()'));
-      expect(install, contains('if (installerPath == null || installerPath.trim().isEmpty || _installing)'));
+      expect(install, contains('if (!_canManageUpdates || installerPath == null || installerPath.trim().isEmpty || _installing)'));
       expect(install, contains('await _service.launchInstaller(installerPath)'));
       expect(install, contains('Future<void>.delayed(const Duration(milliseconds: 500))'));
       expect(install, contains('SystemNavigator.pop()'));
