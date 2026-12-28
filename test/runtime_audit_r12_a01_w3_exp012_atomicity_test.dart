@@ -33,4 +33,20 @@ void main() {
       expect(body, contains('selectedExpenseType = selectedTypeBefore;'));
     }
   });
+
+  test('category and type editors share a lifecycle lock', () {
+    final source =
+        _source('lib/features/expenses/expenses_page_split_03.dart');
+    expect(source, contains('bool _catalogManagerOpen = false;'));
+
+    for (final manager in ['_openCategoryManager', '_openTypeManager']) {
+      final start = source.indexOf('Future<void> $manager');
+      final end = source.indexOf('Future<void> _open', start + 20);
+      final body = source.substring(start, end < 0 ? source.length : end);
+      expect(body, contains('if (_catalogManagerOpen) return;'));
+      expect(body, contains('_catalogManagerOpen = true;'));
+      expect(body, contains('finally {'));
+      expect(body, contains('_catalogManagerOpen = false;'));
+    }
+  });
 }
