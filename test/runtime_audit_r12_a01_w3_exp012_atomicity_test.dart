@@ -49,4 +49,21 @@ void main() {
       expect(body, contains('_catalogManagerOpen = false;'));
     }
   });
+
+  test('failed category creation is rolled back after its commit attempt', () {
+    final source =
+        _source('lib/features/expenses/expenses_page_split_03.dart');
+    final managerStart = source.indexOf('Future<void> _openCategoryManager');
+    final managerEnd = source.indexOf('Future<void> _openTypeManager', managerStart);
+    final manager = source.substring(managerStart, managerEnd);
+    final editorStart = source.indexOf('Future<bool> _showCatalogManager');
+    final editorEnd = source.indexOf('bool _nameExists', editorStart);
+    final editor = source.substring(editorStart, editorEnd);
+
+    expect(manager, contains('items: _categories'));
+    expect(manager, contains('await _saveCatalog();'));
+    expect(manager, contains('_categories = categoriesBefore;'));
+    expect(editor, contains('items.add(added);'));
+    expect(editor, contains('changed = true;'));
+  });
 }
