@@ -269,6 +269,24 @@ class AppUpdateService {
     if (!isSupported) {
       throw UnsupportedError('Ventio updates are only supported on Windows.');
     }
+
+    // A completed download is the durable result for this release. Replaying
+    // the same request should reuse it instead of issuing another GET and
+    // creating another installer artifact.
+    final existingInstallerPath =
+        await _findMatchingDownloadedInstallerPath(update);
+    if (existingInstallerPath != null) {
+      status.value = status.value.copyWith(
+        latest: update,
+        downloading: false,
+        installing: false,
+        downloadProgress: 1,
+        downloadedInstallerPath: existingInstallerPath,
+        clearLastError: true,
+      );
+      return existingInstallerPath;
+    }
+
     final uri = Uri.parse(update.windowsUrl.trim());
     final client = _downloadClientFactory();
     var cancelled = false;
@@ -410,6 +428,24 @@ class AppUpdateService {
       return null;
     }
     return file.path;
+  }
+
+  Future<String?> _findMatchingDownloadedInstallerPath(
+    AppUpdateInfo update,
+  ) async {
+    final raw = LocalDatabaseService.getString(_downloadRecordKey);
+    if (raw == null || raw.trim().isEmpty) return null;
+    try {
+      final parsed = jsonDecode(raw);
+      if (parsed is! Map) return null;
+      final record =
+          AppUpdateDownloadRecord.fromJson(Map<String, dynamic>.from(parsed));
+      if (record == null || !record.matches(update)) return null;
+      final file = File(record.installerPath);
+      return await file.exists() ? file.path : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> clearDownloadedUpdate() async {
