@@ -390,6 +390,47 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     required CatalogItem item,
     CatalogItem? replacement,
   }) async {
+    final sqliteDb = SqliteMigrationManager.database;
+    if (!LocalDatabaseService.isSqliteAuthoritative || sqliteDb == null) {
+      await _replaceAndDeleteCatalogItem(
+        type: type,
+        item: item,
+        replacement: replacement,
+      );
+      return;
+    }
+    try {
+      // Propagated product references, the catalog tombstone, and their sync
+      // records must commit as one unit; a failed final catalog write must not
+      // leave products pointing at a replacement while the old unit remains.
+      await sqliteDb.transaction(
+        () => _replaceAndDeleteCatalogItem(
+          type: type,
+          item: item,
+          replacement: replacement,
+        ),
+      );
+    } catch (error, stackTrace) {
+      try {
+        await _reloadAllAfterDatabaseChange();
+      } catch (reloadError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Catalog replacement failed ($error) and authoritative state '
+            'reload failed ($reloadError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  Future<void> _replaceAndDeleteCatalogItem({
+    required String type,
+    required CatalogItem item,
+    CatalogItem? replacement,
+  }) async {
     requirePermission(AppPermission.catalogManage);
     if (type != 'category' && type != 'unit') {
       throw ArgumentError('Unsupported catalog type.');
