@@ -437,17 +437,19 @@ extension _AppStoreBackupRecoveryImport on AppStore {
           updatedAt: DateTime.now(),
         );
       }
-    } else {
+    } else if (wants('deviceId')) {
       _appIdentity = currentIdentityBeforeImport.copyWith(
         deviceId: _deviceId,
         platform: _detectPlatform(),
         updatedAt: DateTime.now(),
       );
     }
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(_appIdentity!.toJson()),
-    );
+    if (wants('appIdentity') || wants('deviceId')) {
+      await LocalDatabaseService.setString(
+        AppStore._appIdentityKey,
+        jsonEncode(_appIdentity!.toJson()),
+      );
+    }
     if (wants('themeMode') && decoded['themeMode'] is String) {
       await LocalDatabaseService.setString(
         AppStore._themeModeKey,
