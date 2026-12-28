@@ -29,6 +29,9 @@ void main() {
   testWidgets(
     'R12-A06-W1 AUX-040 authorized retention cleanup keeps important and audit history',
     (tester) async {
+      // This witness covers D08 authorization and retention safeguards only.
+      // Deleted old ordinary logs are not restored; the destructive recovery
+      // policy remains blocked by the prior M03 R4 contract.
       m03UseWideView(tester);
       final fixture = await m03OpenWidgetFixture(tester);
       addTearDown(fixture.close);
