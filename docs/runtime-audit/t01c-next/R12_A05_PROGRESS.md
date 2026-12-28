@@ -18,7 +18,8 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 | R12-E1-07 | Accepted failure-boundary witness only; reversal and sync axes remain blocked | W1 commit `6a2dee1` |
 | R12-E2-01 | Accepted static local backup schedule, encrypted payload and flush witness | W2 commit `26f1d049da7318211713d335cec54a4b5c02d5df` |
 | R12-E2-06 | Accepted manual-backup failure-atomicity repair and isolated failure witness; retry idempotency remains open without stable request identity | W2 commit `0eff387` |
-| R12-E2-07 | Accepted Drive settings serialization and rollback candidate with isolated failure witness | W2 candidate pending commit |
+| R12-E2-07 | Accepted Drive settings serialization and rollback candidate with isolated failure witness | W2 commit `8abed62` |
+| R12-E2-08 | Accepted Drive disconnect failure-boundary candidate and restored enabled UI witness | W2 commit `21a92ea` |
 | R12-E3-05 | Accepted source repair and isolated test candidate for preserving unselected app identity. Full task remains open: cross-module/reversal policy boundary and sync receiver/readback evidence are not established. | W3 commit `9380aa0` |
 
 ## Blockers and pending ownership
@@ -39,7 +40,7 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 ## Active tasks
 
 - W1: queue exhausted after E1-11; no further eligible task.
-- W2: R12-E2-08 (SYS-031), Drive disconnect failure atomicity.
+- W2: R12-E2-09 (SYS-032), Drive backup physical output and local persistence.
 - W3: queue exhausted after E3-11; no further eligible task.
 
 Keep execution states `NOT_RUN`. Central ledger and shared indices are not modified here.
