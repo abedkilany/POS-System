@@ -17,6 +17,7 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 | R12-E1-06 | Accepted isolated SQLite startup/cutover witness | W1 commit `733209c` |
 | R12-E1-07 | Accepted failure-boundary witness only; reversal and sync axes remain blocked | W1 commit `6a2dee1` |
 | R12-E2-01 | Accepted static local backup schedule, encrypted payload and flush witness | W2 commit `26f1d049da7318211713d335cec54a4b5c02d5df` |
+| R12-E2-03 | Accepted static generation-serialized local→Drive startup queue candidate | W1 owner integration commit `9f8d4382301181b35353523a4a22078b89c7b6cb` |
 | R12-E2-06 | Accepted manual-backup failure-atomicity repair and isolated failure witness; retry idempotency remains open without stable request identity | W2 commit `0eff387` |
 | R12-E2-07 | Accepted Drive settings serialization and rollback candidate with isolated failure witness | W2 commit `8abed62` |
 | R12-E2-08 | Accepted Drive disconnect failure-boundary candidate and restored enabled UI witness | W2 commit `21a92ea` |
@@ -30,7 +31,6 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 | R12-E1-07 reversal/sync and R12-E1-08 | Blocked | D09 lacks an approved inverse/preimage policy and exact sync receiver/readback contract for the Phase 4 and accounting-classification paths. |
 | R12-E1-09 / E1-10 / E1-11 | Blocked | Irreversible startup migrations discard legacy stock, duplicate active cost rows, or default preimages without approved post-commit recovery policy. |
 | R12-E2-02 | Blocked | Checkpoint retry lacks a stable request identity; caller is A06-W1-owned. Do not deduplicate by time. |
-| R12-E2-03 | Pending A05-W1 owner review | W2 supplied a shared-file patch request for serializing and coalescing startup backup work across login generations. |
 | R12-E2-06 retry idempotency | Blocked | In-flight tap coalescing does not establish a stable identity for replay after completion. |
 | R12-E3-06 | Blocked | Merge API exists but no indexed Settings merge route or approved action permission/authorization semantics; D06 prohibits inventing a new UX. Retry witness remains NOT_RUN. |
 | R12-E3-01 | Blocked | Durable tombstone cleanup defect is in A03-W1-owned persistence maintenance code. |
