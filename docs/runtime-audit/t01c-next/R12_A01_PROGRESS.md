@@ -12,6 +12,7 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A1-04 | BLOCKED_NOT_RUN | none | Sync payload/transport is A04-owned; OD-021 vs R10 policy conflict unresolved. No W1 shared-file edit. |
 | R12-A1-05 | ACCEPTED_NOT_RUN | `3898dc4` / `25c643f` | Cheque settlement status and audit insert share a transaction; injected audit failure leaves pending state. |
 | R12-A1-06 | BLOCKED_NOT_RUN | none | No approved same-cheque inverse boundary (OD-007); sync payload/transport belongs to A04 with unresolved OD-021/R10 conflict. |
+| R12-A1-07 | ACCEPTED_NOT_RUN | `22beb5d` / `c077777` | Cheque bounce and audit are transactional; injected audit failure restores pending status and notes. |
 | R12-A2-01 | BLOCKED_NOT_RUN | none integrated | No W2-owned fixed-asset reversal path or A04-owned sync snapshot path; initial acquisition-link witness did not cover either requested axis and was removed. |
 | R12-A2-02 | BLOCKED_NOT_RUN | none | No W2-owned depreciation reversal/compensation path; depreciation operation/tables absent from sync snapshot mappings (A04 boundary). |
 | R12-A2-03 | BLOCKED_NOT_RUN | none | Requirement classification says no app change before owner authorization; no depreciation snapshot mapping exists in W2 scope. |
@@ -27,4 +28,4 @@ No tests, analyzer, build, app, or Actions have been run. No central audit ledge
 | R12-A3-07 | ACCEPTED_NOT_RUN | `708a924` / `d0d5f7f` | Expense type creation tied to atomic save, duplicate guard, and rollback path. |
 | R12-A3-08 | ACCEPTED_NOT_RUN | `1ef1581` / `554e666` | Type rename witness covers used-expense guard, selection, duplicate guard, and rollback. |
 
-Current dispatch: W1 `R12-A1-07`; W2 `R12-A2-07` scope check then `R12-A2-08`; W3 queue exhausted.
+Current dispatch: W1 `R12-A1-08`; W2 `R12-A2-07` scope check then `R12-A2-08`; W3 queue exhausted.
