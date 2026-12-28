@@ -31,6 +31,7 @@ Workers use separate `audit/t01c/next/r12-a06-w1` through `-w3` branches. Candid
 | W3 | R12-F3-09 EXP-010.calculation, retry_idempotency | Accepted partial: W3-owned shared helper coalesces overlapping date/account/PDF flows; controlled dispatch witness leaves posted expense unchanged. Numeric PDF values and unknown outcome remain open. | `b373a30` |
 | W3 | R12-F3-10 EXP-011.calculation, retry_idempotency | Accepted partial: W3-owned PDF service coalesces overlapping per-expense dispatches; later explicit print remains available, and durable expense state is unchanged. PDF amount and unknown outcome remain open. | `29cd91e`, `28104ed` |
 | W3 | R12-F3-11 RPT-017.invalid_boundary | Blocked/N/A by route boundary: ReportsPage accepts no date input and internally builds ordered windows; only picker caller is A01-W1-owned and service boundary is outside W3. | `0afe5b3` note/request |
+| W3 | R12-F3-12 SUP-006.calculation | Blocked by output parser boundary: statement PDF uses embedded Tahoma/system TTF and no independent text reader is in dependencies; numeric supplier-statement output remains unclaimed. | `1c7eb54` note |
 | W3 | R12-F3-11 RPT-017.invalid_boundary | Blocked/N/A by route boundary: ReportsPage accepts no date input and internally builds ordered windows; only picker caller is A01-W1-owned and service boundary is outside W3. | request to A01-W1 pending |
 | W3 | R12-F3-01 AUX-045.permissions | Accepted: empty-grant actor can clear ephemeral draft; SQLite witness confirms no conversation/turn writes. No production change. | `75496aa` |
 | W3 | R12-F3-02 AUX-047.retry_idempotency | Accepted: unchanged normalized title returns before store write; repeat-rename UI/SQLite witness added. | `f4e44b2` |
@@ -45,4 +46,4 @@ All accepted worker commits above were pushed to their worker branches. Tests, A
 
 - W1: queue exhausted (eligible tasks reviewed or blocked/skipped per dependency/ownership notes).
 - W2: queue exhausted (all eligible tasks reviewed or blocked/skipped per dependency/ownership notes).
-- W3: R12-F3-12 SUP-006.calculation on the W3-owned account statement route.
+- W3: queue exhausted (all eligible tasks reviewed or blocked/skipped per ownership/evidence boundaries).
