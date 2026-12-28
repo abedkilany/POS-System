@@ -22,6 +22,7 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 | R12-E2-07 | Accepted Drive settings serialization and rollback candidate with isolated failure witness | W2 commit `8abed62` |
 | R12-E2-08 | Accepted Drive disconnect failure-boundary candidate and restored enabled UI witness | W2 commit `21a92ea` |
 | R12-E2-09 | Accepted isolated Drive backup multipart upload/re-list candidate | W2 commit `4a170ad` |
+| R12-E2-10 | Accepted stable manual operation ID and provider reconciliation candidate | W2 commit `5f670f7` |
 | R12-E3-05 | Accepted source repair and isolated test candidate for preserving unselected app identity. Full task remains open: cross-module/reversal policy boundary and sync receiver/readback evidence are not established. | W3 commit `9380aa0` |
 
 ## Blockers and pending ownership
@@ -41,7 +42,7 @@ All evidence below is static or authored test evidence. No test, analyzer, build
 ## Active tasks
 
 - W1: queue exhausted after E1-11; no further eligible task.
-- W2: R12-E2-10 (SYS-032), stable retry semantics for Drive backup creation.
+- W2: R12-E2-04 (AUX-027), startup Drive due check and post-login dispatch.
 - W3: queue exhausted after E3-11; no further eligible task.
 
 Keep execution states `NOT_RUN`. Central ledger and shared indices are not modified here.
