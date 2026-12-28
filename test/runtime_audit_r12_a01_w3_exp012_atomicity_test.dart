@@ -66,4 +66,22 @@ void main() {
     expect(editor, contains('items.add(added);'));
     expect(editor, contains('changed = true;'));
   });
+
+  test('failed category rename restores category and related type mapping', () {
+    final source =
+        _source('lib/features/expenses/expenses_page_split_03.dart');
+    final managerStart = source.indexOf('Future<void> _openCategoryManager');
+    final managerEnd = source.indexOf('Future<void> _openTypeManager', managerStart);
+    final manager = source.substring(managerStart, managerEnd);
+    final editorStart = source.indexOf('Future<bool> _showCatalogManager');
+    final editorEnd = source.indexOf('bool _nameExists', editorStart);
+    final editor = source.substring(editorStart, editorEnd);
+
+    expect(manager, contains('_typesByCategory.remove(oldName)'));
+    expect(manager, contains('_typesByCategory[newName] = existingTypes'));
+    expect(manager, contains('_typesByCategory = typesBefore;'));
+    expect(editor, contains('items[position] = edited;'));
+    expect(editor, contains('onRenamed(item.en, edited.en);'));
+    expect(editor, contains('if (_nameExists(items, edited.en, except: item.en)) return;'));
+  });
 }
