@@ -15,7 +15,6 @@ void main() {
   });
 
   tearDown(() async {
-    await db.close();
     await SqliteMigrationManager.resetForTesting();
   });
 
@@ -36,6 +35,10 @@ void main() {
       "SELECT id FROM cheques WHERE cheque_no = 'R12-ACC012-SETTLE'",
     ).getSingle();
     final chequeId = cheque.read<String>('id');
+    final before = await db.customSelect(
+      'SELECT * FROM cheques WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(chequeId)],
+    ).getSingle();
     await db.customStatement('''
       CREATE TRIGGER fail_r12_cheque_clear_audit
       BEFORE INSERT ON accounting_audit_log
@@ -65,5 +68,23 @@ void main() {
 
     expect(status.read<String>('status'), 'pending');
     expect(clearAuditCount.read<int>('count'), 0);
+    final afterFailure = await db.customSelect(
+      'SELECT * FROM cheques WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(chequeId)],
+    ).getSingle();
+    expect(afterFailure.data, before.data);
+
+    await db.customStatement('DROP TRIGGER fail_r12_cheque_clear_audit');
+    await AccountingService.settleCheque(chequeId: chequeId);
+    final afterRetry = await db.customSelect(
+      'SELECT status, notes FROM cheques WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(chequeId)],
+    ).getSingle();
+    expect(afterRetry.read<String>('status'), 'cleared');
+    final retryAudit = await db.customSelect(
+      "SELECT COUNT(*) AS count FROM accounting_audit_log WHERE entity_type = 'cheque' AND entity_id = ? AND action = 'clear_cheque'",
+      variables: <Variable<Object>>[Variable<String>(chequeId)],
+    ).getSingle();
+    expect(retryAudit.read<int>('count'), 1);
   });
 }
