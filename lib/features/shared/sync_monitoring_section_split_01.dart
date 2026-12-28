@@ -388,7 +388,10 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
               onRefresh: _refresh,
             ),
           const SizedBox(height: 12),
-          const _SyncTraceDiagnosticsPanel(),
+          _SyncTraceDiagnosticsPanel(
+            canManageTrace:
+                store.security.hasPermission(AppPermission.syncManage),
+          ),
         ],
       ),
     );
@@ -632,7 +635,9 @@ int _pendingChangesCountForHostPeer({
 }
 
 class _SyncTraceDiagnosticsPanel extends StatefulWidget {
-  const _SyncTraceDiagnosticsPanel();
+  const _SyncTraceDiagnosticsPanel({required this.canManageTrace});
+
+  final bool canManageTrace;
 
   @override
   State<_SyncTraceDiagnosticsPanel> createState() =>
@@ -684,7 +689,7 @@ class _SyncTraceDiagnosticsPanelState
                     ),
                     IconButton(
                       tooltip: tr.text('copy_sync_trace'),
-                      onPressed: text.isEmpty
+                      onPressed: text.isEmpty || !widget.canManageTrace
                           ? null
                           : () async {
                               await Clipboard.setData(
@@ -701,7 +706,7 @@ class _SyncTraceDiagnosticsPanelState
                     ),
                     IconButton(
                       tooltip: tr.text('clear_sync_trace'),
-                      onPressed: text.isEmpty
+                      onPressed: text.isEmpty || !widget.canManageTrace
                           ? null
                           : SyncDiagnosticsLog.clearSyncTrace,
                       icon: const Icon(Icons.delete_sweep_outlined),
