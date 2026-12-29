@@ -425,4 +425,117 @@ void main() {
       expect(LocalDatabaseService.getString(typeKey), after[typeKey]);
     },
   );
+
+  test(
+    'used-type archive and unused-type removal each roll back and retry atomically',
+    () async {
+      final fixture = await M03Fixture.open();
+      addTearDown(fixture.close);
+      const categoryKey = 'expense_categories_master_v1';
+      const typeKey = 'expense_types_master_v1';
+      const keys = <String>[categoryKey, typeKey];
+      const initial = <String, String>{
+        categoryKey: '[{"en":"Facilities","ar":"","archived":false}]',
+        typeKey:
+            '{"Facilities":[{"en":"Used Type","ar":"","archived":false},{"en":"Unused Type","ar":"","archived":false}]}',
+      };
+      await LocalDatabaseService.setScalarStringsAtomically(initial);
+      final manager = SerializedCatalogMutationStore();
+
+      Future<bool> updateType({
+        required String name,
+        required bool archive,
+      }) => manager.run<Map<String, String>, bool>(
+            load: () => <String, String>{
+              categoryKey: LocalDatabaseService.getString(categoryKey)!,
+              typeKey: LocalDatabaseService.getString(typeKey)!,
+            },
+            edit: (catalog) {
+              final types = jsonDecode(catalog[typeKey]!)
+                  as Map<String, dynamic>;
+              final items = (types['Facilities'] as List)
+                  .cast<Map<String, dynamic>>();
+              final index = items.indexWhere((item) =>
+                  item['en'] == name && item['archived'] != true);
+              if (index < 0) return false;
+              if (archive) {
+                items[index]['archived'] = true;
+              } else {
+                items.removeAt(index);
+              }
+              catalog[typeKey] = jsonEncode(types);
+              return true;
+            },
+            save: (catalog, changed) async {
+              if (changed) {
+                await LocalDatabaseService.setScalarStringsAtomically(catalog);
+              }
+            },
+          );
+
+      Future<void> failOnTypeCompanion(String triggerName) =>
+          fixture.database.customStatement('''
+            CREATE TEMP TRIGGER $triggerName
+            BEFORE INSERT ON local_key_values
+            WHEN NEW.key = '$typeKey'
+            BEGIN SELECT RAISE(ABORT, 'injected expense type companion failure'); END
+          ''');
+      Future<void> dropTrigger(String triggerName) =>
+          fixture.database.customStatement('DROP TRIGGER $triggerName');
+
+      final initialSettings = await _values(fixture, 'settings', keys);
+      final initialMirror = await _values(fixture, 'local_key_values', keys);
+      await failOnTypeCompanion('r17_exp018_archive_failure');
+      try {
+        await expectLater(
+          updateType(name: 'Used Type', archive: true),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('injected expense type companion failure'))),
+        );
+        expect(await _values(fixture, 'settings', keys), initialSettings);
+        expect(await _values(fixture, 'local_key_values', keys), initialMirror);
+        expect(LocalDatabaseService.getString(categoryKey), initial[categoryKey]);
+        expect(LocalDatabaseService.getString(typeKey), initial[typeKey]);
+      } finally {
+        await dropTrigger('r17_exp018_archive_failure');
+      }
+
+      await updateType(name: 'Used Type', archive: true);
+      const afterArchive = <String, String>{
+        categoryKey: '[{"en":"Facilities","ar":"","archived":false}]',
+        typeKey:
+            '{"Facilities":[{"en":"Used Type","ar":"","archived":true},{"en":"Unused Type","ar":"","archived":false}]}',
+      };
+      expect(await _values(fixture, 'settings', keys), afterArchive);
+      expect(await _values(fixture, 'local_key_values', keys), afterArchive);
+
+      final archivedSettings = await _values(fixture, 'settings', keys);
+      final archivedMirror = await _values(fixture, 'local_key_values', keys);
+      await failOnTypeCompanion('r17_exp018_remove_failure');
+      try {
+        await expectLater(
+          updateType(name: 'Unused Type', archive: false),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('injected expense type companion failure'))),
+        );
+        expect(await _values(fixture, 'settings', keys), archivedSettings);
+        expect(await _values(fixture, 'local_key_values', keys), archivedMirror);
+        expect(LocalDatabaseService.getString(categoryKey), afterArchive[categoryKey]);
+        expect(LocalDatabaseService.getString(typeKey), afterArchive[typeKey]);
+      } finally {
+        await dropTrigger('r17_exp018_remove_failure');
+      }
+
+      await updateType(name: 'Unused Type', archive: false);
+      const afterRemoval = <String, String>{
+        categoryKey: '[{"en":"Facilities","ar":"","archived":false}]',
+        typeKey:
+            '{"Facilities":[{"en":"Used Type","ar":"","archived":true}]}',
+      };
+      expect(await _values(fixture, 'settings', keys), afterRemoval);
+      expect(await _values(fixture, 'local_key_values', keys), afterRemoval);
+      expect(LocalDatabaseService.getString(categoryKey), afterRemoval[categoryKey]);
+      expect(LocalDatabaseService.getString(typeKey), afterRemoval[typeKey]);
+    },
+  );
 }
