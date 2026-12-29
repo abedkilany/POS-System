@@ -721,4 +721,230 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS005-RETRY-01 replaying identical Direct recovery repeats remote effects and leaves one coherent local state',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys005-retry-',
+      );
+      final db = VentioDriftDatabase(
+        NativeDatabase(
+          File('${directory.path}${Platform.pathSeparator}recovery.sqlite'),
+        ),
+      );
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-RETRY',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-OLD',
+        branchId: 'BR-R17-A05-OLD',
+        deviceId: 'DV-R17-A05-W2-RETRY',
+        deviceName: 'R17 A05 replay recovery host',
+        deviceRole: DeviceRole.host,
+        syncMode: SyncMode.localOnly,
+        activeSyncTransport: 'local',
+      );
+      await LocalDatabaseService.setString(
+        'account_auth_cache_v1',
+        jsonEncode(<String, Object?>{
+          'accountToken': 'r17-a05-retry-account-token',
+        }),
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      final store = AppStore();
+      await store.runtime.initialize();
+      HttpServer? relayServer;
+      final sockets = <WebSocket>[];
+      try {
+        final recovered = store.runtime.identity.copyWith(
+          storeId: 'ST-R17-A05-RETRY',
+          branchId: 'BR-R17-A05-RETRY',
+          hostDeviceId: store.sync.deviceId,
+          deviceToken: 'r17-a05-retry-device-token',
+          deviceRole: DeviceRole.host,
+          syncMode: SyncMode.directConnected,
+          activeSyncTransport: 'direct',
+        );
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: recovered.storeId,
+          branchId: recovered.branchId,
+          hostDeviceId: recovered.hostDeviceId,
+          deviceToken: recovered.deviceToken,
+          deviceRole: recovered.deviceRole,
+          syncMode: recovered.syncMode,
+        );
+        final product = Product(
+          id: 'R17-A05-SYS005-RETRY-PRODUCT',
+          name: 'Stable replay snapshot product',
+          code: 'R17-A05-RETRY',
+          price: 41,
+          cost: 13,
+          stock: 19,
+          category: 'R17 retry witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+        expect(chunks, isNotEmpty);
+        final manifest = Map<String, dynamic>.from(
+          chunks.first['snapshotManifest'] as Map,
+        );
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: identity.storeId,
+          branchId: identity.branchId,
+          hostDeviceId: identity.hostDeviceId,
+          deviceToken: identity.deviceToken,
+          deviceRole: identity.deviceRole,
+          syncMode: identity.syncMode,
+        );
+        await store.catalog.addOrUpdateProduct(
+          product.copyWith(name: 'Retry local preimage'),
+        );
+        await LocalDatabaseService.flushPendingWrites();
+
+        relayServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        var manifestRequests = 0;
+        var chunkRequests = 0;
+        var releaseRequests = 0;
+        relayServer.listen((request) async {
+          if (WebSocketTransformer.isUpgradeRequest(request)) {
+            final socket = await WebSocketTransformer.upgrade(request);
+            sockets.add(socket);
+            socket.listen((raw) {
+              final packet = jsonDecode(raw.toString()) as Map<String, dynamic>;
+              final kind = (packet['requestKind'] ?? '').toString();
+              if (kind.isEmpty) return;
+              final response = <String, Object?>{
+                'type': 'relay_response',
+                'requestId': packet['requestId'],
+                'ok': true,
+              };
+              if (kind == 'direct_snapshot_manifest') {
+                manifestRequests++;
+                response.addAll(<String, Object?>{
+                  'jobId': chunks.first['jobId'],
+                  'snapshotManifest': manifest,
+                  'totalChunks': chunks.length,
+                  'snapshotFormat': chunks.first['snapshotFormat'],
+                  'snapshotVersion': chunks.first['snapshotVersion'],
+                  'snapshotKind': 'full_store',
+                  'syncGeneratedAt': chunks.first['generatedAt'],
+                  'syncGeneratedSequence': 1,
+                  'hostSnapshotGeneration': 'r17-a05-retry-generation',
+                  'snapshotGeneration': 'r17-a05-retry-generation',
+                });
+              } else if (kind == 'direct_snapshot_chunk') {
+                chunkRequests++;
+                final ordinal = (packet['ordinal'] as num).toInt();
+                response.addAll(<String, Object?>{
+                  'ordinal': ordinal,
+                  'totalChunks': chunks.length,
+                  'chunk': chunks[ordinal],
+                });
+              } else if (kind == 'direct_snapshot_release') {
+                releaseRequests++;
+              }
+              socket.add(jsonEncode(response));
+            });
+          } else {
+            request.response.statusCode = HttpStatus.ok;
+            request.response.write('{"ticket":"r17-a05-retry-ticket"}');
+            await request.response.close();
+          }
+        });
+
+        var claimRequests = 0;
+        final claimBodies = <Map<String, dynamic>>[];
+        final service = DirectControlPlaneService(
+          store,
+          client: MockClient((request) async {
+            if (request.url.path == '/api/sync/recovery/claim') {
+              claimRequests++;
+              claimBodies.add(jsonDecode(request.body) as Map<String, dynamic>);
+              return http.Response(
+                jsonEncode(<String, Object?>{
+                  'ok': true,
+                  'branchId': 'BR-R17-A05-RETRY',
+                  'deviceToken': 'r17-a05-retry-device-token',
+                  'hostDeviceId': 'DV-R17-A05-W2-RETRY',
+                }),
+                200,
+              );
+            }
+            if (request.url.path == '/api/sync/realtime-ticket') {
+              return http.Response('{"ticket":"r17-a05-retry-ticket"}', 200);
+            }
+            return http.Response('{"ok":true}', 200);
+          }),
+        );
+        final settings = VpsControlPlaneSettings(
+          enabled: true,
+          apiBaseUrl: 'http://127.0.0.1:${relayServer.port}',
+        );
+        final first = await service.recoverExistingStoreFromDirect(
+          settings,
+          storeId: 'ST-R17-A05-RETRY',
+          branchId: 'BR-R17-A05-RETRY',
+        );
+        final firstState = store.runtime.identity.toJson();
+        final firstProductName = store.catalog.productById(product.id)?.name;
+        final second = await service.recoverExistingStoreFromDirect(
+          settings,
+          storeId: 'ST-R17-A05-RETRY',
+          branchId: 'BR-R17-A05-RETRY',
+        );
+        await LocalDatabaseService.flushPendingWrites();
+
+        final durableIdentityRows = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).get();
+        final durableProductRows = await db.customSelect(
+          'SELECT payload_json FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).get();
+        expect(first.ok, isTrue);
+        expect(second.ok, isTrue);
+        expect(first.restoredSnapshot, isTrue);
+        expect(second.restoredSnapshot, isTrue);
+        expect(firstProductName, 'Stable replay snapshot product');
+        expect(store.runtime.identity.toJson(), firstState);
+        expect(store.catalog.productById(product.id)?.name, firstProductName);
+        expect(claimRequests, 2);
+        expect(claimBodies, hasLength(2));
+        expect(claimBodies[1], claimBodies[0]);
+        expect(claimBodies.first.containsKey('requestId'), isFalse);
+        expect(claimBodies.first.containsKey('idempotencyKey'), isFalse);
+        expect(manifestRequests, 2);
+        expect(chunkRequests, chunks.length * 2);
+        expect(releaseRequests, 2);
+        expect(durableIdentityRows, hasLength(1));
+        expect(durableProductRows, hasLength(1));
+        final durableIdentity = jsonDecode(
+          durableIdentityRows.single.read<String>('value'),
+        ) as Map<String, dynamic>;
+        final durableProduct = jsonDecode(
+          durableProductRows.single.read<String>('payload_json'),
+        ) as Map<String, dynamic>;
+        expect(durableIdentity['storeId'], 'ST-R17-A05-RETRY');
+        expect(durableIdentity['branchId'], 'BR-R17-A05-RETRY');
+        expect(durableIdentity['deviceToken'], 'r17-a05-retry-device-token');
+        expect(durableProduct['name'], 'Stable replay snapshot product');
+      } finally {
+        for (final socket in sockets) {
+          await socket.close();
+        }
+        await relayServer?.close(force: true);
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
+      }
+    },
+  );
 }
