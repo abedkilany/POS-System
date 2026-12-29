@@ -63,3 +63,20 @@ witness, not reversal coverage. The exact owner decision remains whether a
 closed period may be reopened while preserving closure history, or must be
 corrected only through forward postings in a later/open period. Test evidence
 will remain `NOT_RUN`.
+
+## R17-A01-W2-06 — CSH-011.calculation (Print shift report)
+
+The R17 shared-file ownership manifest does not assign these paths to another
+architect. W2 proposes extracting the exact cash-in/cash-out aggregation used
+by the cash-shift PDF table into a small typed value object. The focused test
+will derive expected totals directly from its fixture and call the production
+PDF builder, which loads the embedded font theme.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/core/services/cash_shift_report_pdf_service.dart` | Route the summary-table totals through a deterministic `CashShiftReportTotals` value computed from movements. | A01 implementation; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r17_a01_w2_csh011_calculation_test.dart` | Assert exact fixture-derived amounts and build the production summary/detail PDFs. | W2 witness; no test execution. |
+
+The work is limited to report calculation and rendering inputs; print dispatch
+and external delivery remain outside the value oracle. Test evidence will
+remain `NOT_RUN`.
