@@ -209,6 +209,9 @@ extension SqliteSyncStateServiceSplitPart3 on SqliteSyncStateService {
           businessChanged = true;
           break;
         case 'cash_accounting_delta':
+          if (change.storeId.isEmpty || change.storeId != context.appIdentity.storeId) {
+            throw StateError('Accounting delta must belong to the current company.');
+          }
           await _applyCashAccountingDelta(change);
           businessChanged = true;
           break;

@@ -179,6 +179,7 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
       ),
     );
     if (confirmed == true) {
+      widget.store.security.requirePermission(AppPermission.accountingManage);
       await AccountingService.createSimpleMasterData(
           table: table, code: code.text, name: name.text);
       if (mounted) _refresh();

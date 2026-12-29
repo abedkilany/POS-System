@@ -105,6 +105,8 @@ bool _sqliteDatabaseForTesting = false;
 
 const Map<String, String> phase8AccountingSnapshotTables = <String, String>{
   'accountingAccounts': 'accounts',
+  'costCenters': 'cost_centers',
+  'accountingBranches': 'accounting_branches',
   'accountingSettings': 'accounting_settings',
   'accountingPeriods': 'accounting_periods',
   'paymentAccounts': 'payment_accounts',
@@ -131,6 +133,8 @@ class LocalDatabaseService {
   static const Map<String, String> phase8AccountingSnapshotTables =
       <String, String>{
     'accountingAccounts': 'accounts',
+    'costCenters': 'cost_centers',
+    'accountingBranches': 'accounting_branches',
     'accountingSettings': 'accounting_settings',
     'accountingPeriods': 'accounting_periods',
     'paymentAccounts': 'payment_accounts',

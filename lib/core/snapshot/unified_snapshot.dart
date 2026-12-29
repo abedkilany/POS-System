@@ -143,6 +143,8 @@ class UnifiedSnapshotCatalog {
     order: 70,
     collections: <String>[
       'accountingAccounts',
+      'costCenters',
+      'accountingBranches',
       'accountingSettings',
       'accountingPeriods',
       'paymentAccounts',

@@ -4,6 +4,31 @@ extension _AppStoreSyncApplyPayloadAck on AppStore {
   Future<void> _applySyncChangePayload(SyncChange change) async {
     final p = change.payload;
     switch (change.entityType) {
+      case 'cash_accounting_delta':
+        if (change.storeId.isEmpty || change.storeId != appIdentity.storeId) {
+          throw StateError('Accounting delta must belong to the current company.');
+        }
+        final rawCollections = p['collections'];
+        if (rawCollections is! Map) {
+          throw StateError('Accounting delta collections are missing.');
+        }
+        if (!LocalDatabaseService.isSqliteAuthoritative) {
+          throw StateError('Accounting delta requires authoritative SQLite.');
+        }
+        final collections = <String, List<Map<String, dynamic>>>{};
+        for (final entry in rawCollections.entries) {
+          final key = entry.key.toString();
+          if (!LocalDatabaseService.phase8AccountingSnapshotTables.containsKey(key)) continue;
+          final rows = entry.value;
+          if (rows is! List || rows.any((row) => row is! Map)) {
+            throw StateError('Invalid accounting delta collection: $key');
+          }
+          collections[key] = rows.map((row) => Map<String, dynamic>.from(row as Map)).toList(growable: false);
+        }
+        await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+          await LocalDatabaseService.upsertPhase8AccountingSnapshotRowsImmediate(collections);
+        });
+        break;
       case 'system':
         if (change.operation == 'reset_store_data') {
           _syncChanges.clear();

@@ -242,7 +242,7 @@ void main() {
   );
 
   test(
-    'full store export confirms accounting master data has no sync collection',
+    'full store export includes both accounting master data collections',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await AccountingService.createSimpleMasterData(
@@ -270,12 +270,12 @@ void main() {
 
       final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
       final payload = store.sync.snapshotPayloadFromChunks(chunks);
-      expect(payload.containsKey('costCenters'), isFalse);
-      expect(payload.containsKey('accountingBranches'), isFalse);
+      expect((payload['costCenters'] as List).where((row) => (row as Map)['code'] == 'W03-EXPORT-CC'), hasLength(1));
+      expect((payload['accountingBranches'] as List).where((row) => (row as Map)['code'] == 'W03-EXPORT-BR'), hasLength(1));
       final exportedCollections =
           chunks.map((chunk) => chunk['collection']).toList(growable: false);
-      expect(exportedCollections, isNot(contains('costCenters')));
-      expect(exportedCollections, isNot(contains('accountingBranches')));
+      expect(exportedCollections, contains('costCenters'));
+      expect(exportedCollections, contains('accountingBranches'));
     },
     timeout: const Timeout(Duration(minutes: 3)),
   );
@@ -330,4 +330,55 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 3)),
   );
+
+  test('ACC-015 ACC-021 ACC-022 same company receives master snapshot and later delta; foreign delta rejected', () async {
+    final host = await support.readyPhase5SqliteStore();
+    final identity = host.runtime.identity;
+    await AccountingService.createSimpleMasterData(
+      table: 'cost_centers', code: 'R15-SNAP-CC', name: 'Snapshot center');
+    await AccountingService.createSimpleMasterData(
+      table: 'accounting_branches', code: 'R15-SNAP-BR', name: 'Snapshot branch');
+    await host.sync.recordPhase8AccountingMutationForSync();
+    final chunks = await host.sync.exportSnapshotChunks(kind: 'full_store');
+    final snapshot = jsonEncode(<String, Object?>{'snapshotChunks': chunks});
+    await AccountingService.createSimpleMasterData(
+      table: 'cost_centers', code: 'R15-DELTA-CC', name: 'Delta center');
+    await AccountingService.createSimpleMasterData(
+      table: 'accounting_branches', code: 'R15-DELTA-BR', name: 'Delta branch');
+    await host.sync.recordPhase8AccountingMutationForSync();
+    final delta = host.sync.changes.lastWhere((event) {
+      if (event.entityType != 'cash_accounting_delta') return false;
+      final collections = event.payload['collections'] as Map;
+      return (collections['costCenters'] as List? ?? []).any(
+          (row) => (row as Map)['code'] == 'R15-DELTA-CC') &&
+          (collections['accountingBranches'] as List? ?? []).any(
+          (row) => (row as Map)['code'] == 'R15-DELTA-BR');
+    });
+    expect(delta.storeId, identity.storeId);
+    await support.shutdownPhase5SqliteStoreForTesting();
+    final client = await support.readyPhase5SqliteStore();
+    await client.security.recoverOnlineStoreOwnerIdentity(
+      storeId: identity.storeId, branchId: identity.branchId,
+      storeName: 'Phase 5 Store', username: 'owner', password: 'OwnerPass123',
+      hostDeviceId: identity.deviceId, deviceRole: DeviceRole.client,
+      syncMode: SyncMode.localOnly);
+    await client.sync.importSnapshotJson(snapshot);
+    final db = SqliteMigrationManager.database!;
+    Future<List<String>> codes() async => (await db.customSelect("""
+      SELECT code FROM cost_centers WHERE code LIKE 'R15-%'
+      UNION ALL
+      SELECT code FROM accounting_branches WHERE code LIKE 'R15-%'
+      ORDER BY code
+      """).get()).map((row) => row.data['code'].toString()).toList();
+    expect(await codes(), ['R15-SNAP-BR', 'R15-SNAP-CC']);
+    final foreign = delta.copyWith(storeId: 'ST-R15-FOREIGN');
+    await expectLater(client.sync.applyRemoteChanges([foreign],
+      markAppliedAsSynced: true), throwsStateError);
+    expect(await codes(), ['R15-SNAP-BR', 'R15-SNAP-CC']);
+    await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
+    expect(await codes(), ['R15-DELTA-BR', 'R15-DELTA-CC', 'R15-SNAP-BR', 'R15-SNAP-CC']);
+    await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
+    expect(await codes(), ['R15-DELTA-BR', 'R15-DELTA-CC', 'R15-SNAP-BR', 'R15-SNAP-CC']);
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
 }

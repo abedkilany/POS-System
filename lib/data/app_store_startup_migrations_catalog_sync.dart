@@ -172,6 +172,10 @@ extension _AppStoreStartupMigrationsCatalogSync on AppStore {
   }
 
   String? validateClientDraftForHostAcceptance(SyncChange change) {
+    if (change.entityType == 'cash_accounting_delta' &&
+        (change.storeId.isEmpty || change.storeId != appIdentity.storeId)) {
+      return 'Accounting delta must belong to the current company.';
+    }
     if (change.entityType == 'system' &&
         change.operation == 'reset_store_data') {
       return 'Reset data can only be initiated on the Host device.';
