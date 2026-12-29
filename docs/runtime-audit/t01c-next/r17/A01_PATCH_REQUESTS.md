@@ -91,7 +91,7 @@ user-initiated print intent.
 | --- | --- | --- |
 | `lib/core/services/customer_receivables_pdf_service.dart` | Return `PrintDispatchOutcome` using `PrintService.printPdfWithOutcome`, retaining the same report and PDF construction. | A01 service path; no exclusive cross-architect owner listed. |
 | `lib/features/customers/customers_page.dart` | Add outcome-aware unknown/reprint confirmations and accepted state while keeping overlapping-tap suppression. | A01 indexed UI route; no exclusive cross-architect owner listed. |
-| `test/runtime_audit_r17_a01_w2_cus008_retry_idempotency_test.dart` | Add a focused source witness for dispatch outcome propagation, confirmations, and in-flight suppression. | W2 witness; no test execution. |
+| `test/runtime_audit_r17_a01_w2_cus008_retry_idempotency_test.dart` | Drive CustomersPage with a fake PrintingPlatform for overlapping dispatch, unknown retry confirmation, and accepted reprint confirmation; assert dispatch call counts. | W2 witness; no test execution. |
 
 No customer/account data, permissions, security-domain behavior, or printer
 transport is changed. Test evidence will remain `NOT_RUN`.
