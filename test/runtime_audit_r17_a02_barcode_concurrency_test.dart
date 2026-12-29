@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -12,6 +14,8 @@ import 'package:printing/src/interface.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/barcode/barcode_labels_page.dart';
 
@@ -658,6 +662,109 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(tr.text('barcode_print_outcome_unknown')), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'failed later barcode generation leaves product and outbox preimages intact',
+    (tester) async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      final first = support.phase5Product(
+        id: 'r17-a02-barcode-batch-first',
+        code: 'R17-A02-BARCODE-FIRST',
+        name: 'R17 A02 Barcode First',
+        stock: 0,
+      );
+      final second = support.phase5Product(
+        id: 'r17-a02-barcode-batch-second',
+        code: 'R17-A02-BARCODE-SECOND',
+        name: 'R17 A02 Barcode Second',
+        stock: 0,
+      );
+      await store.catalog.addOrUpdateProduct(first);
+      await store.catalog.addOrUpdateProduct(second);
+
+      Future<List<String>> readEvents() async {
+        final rows = await db.customSelect(
+          '''
+          SELECT id, entity_id, operation, payload_json
+          FROM sync_events
+          WHERE entity_type = 'product' AND entity_id IN (?, ?)
+          ORDER BY entity_id, sequence, id
+          ''',
+          variables: <Variable<Object>>[
+            Variable<String>(first.id),
+            Variable<String>(second.id),
+          ],
+        ).get();
+        return rows
+            .map((row) =>
+                '${row.read<String>('id')}|${row.read<String>('entity_id')}|'
+                '${row.read<String>('operation')}|'
+                '${row.read<String>('payload_json')}')
+            .toList(growable: false);
+      }
+
+      final eventsBefore = await readEvents();
+      final triggerName = 'r17_a02_second_barcode_write_failure';
+      await db.customStatement('''
+        CREATE TEMP TRIGGER $triggerName
+        BEFORE UPDATE OF barcode ON products
+        WHEN OLD.id = '${second.id}' AND NEW.barcode <> ''
+        BEGIN SELECT RAISE(ABORT, 'R17 injected second barcode write failure'); END
+        ''');
+      addTearDown(() => db.customStatement('DROP TRIGGER IF EXISTS $triggerName'));
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en')],
+        home: Scaffold(body: BarcodeLabelsPage(store: store)),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Generate Missing Automatically'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Confirm'));
+      await tester.pumpAndSettle();
+      final error = tester.takeException();
+      expect(error, isNotNull);
+      expect(error.toString(), contains('R17 injected second barcode write failure'));
+
+      expect(store.catalog.productById(first.id)?.barcode, isEmpty);
+      expect(store.catalog.productById(second.id)?.barcode, isEmpty);
+      final durable = await BusinessSqliteStore.readProducts(db);
+      expect(durable.singleWhere((item) => item.id == first.id).barcode, isEmpty);
+      expect(durable.singleWhere((item) => item.id == second.id).barcode, isEmpty);
+      expect(await readEvents(), eventsBefore);
+      final queued = await db.customSelect(
+        '''
+        SELECT entity_id, operation, payload_json
+        FROM pending_sync_changes
+        WHERE entity_type = 'product' AND entity_id IN (?, ?)
+        ORDER BY entity_id, sequence, id
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(first.id),
+          Variable<String>(second.id),
+        ],
+      ).get();
+      expect(queued, hasLength(2));
+      expect(
+        queued.map((row) => row.read<String>('operation')),
+        everyElement('create'),
+      );
+      expect(
+        queued.map((row) =>
+            (jsonDecode(row.read<String>('payload_json'))
+                as Map<String, dynamic>)['barcode']),
+        everyElement(isEmpty),
+      );
     },
   );
 }
