@@ -153,7 +153,9 @@ extension _SalesPageDesktopLayout on _SalesPageState {
                           label: Text(tr.text('save')))
                     ] else
                       TextButton.icon(
-                          onPressed: _startQuickGridEditing,
+                          onPressed: widget.store.security.canSell
+                              ? _startQuickGridEditing
+                              : null,
                           icon: const Icon(Icons.edit_outlined),
                           label: Text(tr.text('edit_layout')))
                   ]),

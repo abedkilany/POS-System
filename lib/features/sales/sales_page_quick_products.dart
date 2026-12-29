@@ -136,6 +136,7 @@ extension _SalesPageQuickProducts on _SalesPageState {
   }
 
   void _startQuickGridEditing() {
+    if (!widget.store.security.canSell) return;
     setState(() {
       _quickPagesEditSnapshot ??= _cloneQuickPages(_quickPages);
       _quickGridEditMode = true;
@@ -143,6 +144,7 @@ extension _SalesPageQuickProducts on _SalesPageState {
   }
 
   void _saveQuickGridEditing() {
+    if (!widget.store.security.canSell) return;
     setState(() {
       _quickGridEditMode = false;
       _quickPagesEditSnapshot = null;

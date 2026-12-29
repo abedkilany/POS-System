@@ -11,6 +11,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/features/sales/serialized_quick_product_pages_writer.dart';
+import 'package:ventio/models/app_user.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -175,6 +176,59 @@ void main() {
       final reloadedTr =
           AppLocalizations.of(tester.element(find.byType(SalesPage)));
       expect(find.text('${reloadedTr.text('page')} 3'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-A07-SAL014-PERMISSIONS view-only actor cannot enter quick-grid edit mode or change SQLite layout',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      const initial =
+          '[{"name":"Authorized layout","slots":[{"productId":null,"shortName":null}]}]';
+      await LocalDatabaseService.setString(_quickPagesKey, initial);
+      var writeCount = 0;
+      final writer = SerializedQuickProductPagesWriter((snapshot) async {
+        writeCount += 1;
+        await LocalDatabaseService.setString(_quickPagesKey, snapshot);
+      });
+
+      await tester.pumpWidget(_salesHost(store, writer: writer));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'a07-sal014-view-only',
+          fullName: 'A07 view only',
+          username: 'a07-sal014-view-only',
+          passwordHash: '',
+          roleId: 'a07-sal014-view-only-role',
+        ),
+        currentRole: 'a07-sal014-view-only-role',
+        permissions: const <String>{'sales.view'},
+        rememberLogin: false,
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final editLayout =
+          find.widgetWithText(TextButton, tr.text('edit_layout'));
+      expect(editLayout, findsOneWidget);
+      expect(tester.widget<TextButton>(editLayout).onPressed, isNull);
+      await tester.tap(editLayout);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: <Variable<Object>>[Variable<String>(_quickPagesKey)],
+      ).getSingle();
+      expect(persisted.read<String>('value'), initial);
+      expect(writeCount, 0);
+      expect(find.widgetWithText(FilledButton, tr.text('save')), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
