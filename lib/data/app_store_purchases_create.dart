@@ -105,6 +105,7 @@ extension _AppStorePurchasesCreate on AppStore {
         await refreshAfterDatabaseChange(AppStore._productCostsKey);
         await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
         await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
+        await _refreshAccountTransactionsFromSqlite();
         if (normalizedPaidAmount > 0) {
           final paymentKey = '${committed.id}:initial-payment:v1';
           final paymentReceipt = await sqliteDb.customSelect(

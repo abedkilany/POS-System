@@ -41,6 +41,38 @@ Future<Map<String, int>> _purchaseOutboxCounts(String purchaseId) async {
   };
 }
 
+Future<Map<String, int>> _purchaseEffectCounts(String purchaseId) async {
+  final db = SqliteMigrationManager.database!;
+  Future<int> count(String sql) async {
+    final row = await db.customSelect(
+      sql,
+      variables: <Variable<Object>>[Variable<String>(purchaseId)],
+    ).getSingle();
+    return (row.data['n'] as num).toInt();
+  }
+
+  return <String, int>{
+    'purchase': await count(
+      'SELECT COUNT(*) AS n FROM purchases WHERE id = ?',
+    ),
+    'items': await count(
+      'SELECT COUNT(*) AS n FROM purchase_items WHERE purchase_id = ?',
+    ),
+    'movements': await count(
+      "SELECT COUNT(*) AS n FROM stock_movements WHERE reference_id = ? AND movement_type = 'purchase_receive' AND deleted_at = ''",
+    ),
+    'costLayers': await count(
+      "SELECT COUNT(*) AS n FROM inventory_cost_layers WHERE purchase_id = ? AND deleted_at = ''",
+    ),
+    'journals': await count(
+      "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type = 'purchase' AND reference_id = ? AND deleted_at = ''",
+    ),
+    'supplierLedger': await count(
+      "SELECT COUNT(*) AS n FROM account_transactions WHERE reference_id = ? AND transaction_type = 'purchaseInvoice' AND deleted_at = ''",
+    ),
+  };
+}
+
 Future<AppStore> _reopenPurchaseStore() async {
   await support.shutdownPhase5SqliteStoreForTesting();
   final reopened =
@@ -87,7 +119,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'purchase create request survives restart, rejects mismatched replay, and distinguishes new intent',
+    'received purchase retry survives restart without duplicate receipt or accounting effects',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await _grantPurchaseAccess(store);
@@ -119,14 +151,52 @@ void main() {
             supplierId: 'r17-purchase-supplier',
             supplierName: 'R17 Supplier',
             items: <PurchaseItem>[item.copyWith(quantity: quantity)],
-            receiveNow: false,
+            receiveNow: true,
             paymentStatus: 'credit',
+            paymentMethod: 'Credit',
             requestId: requestId,
           );
 
+      final db = SqliteMigrationManager.database!;
+      await db.customStatement('''
+        CREATE TEMP TRIGGER r17_purchase_create_outbox_failure
+        BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type = 'purchase' AND NEW.operation = 'create'
+        BEGIN SELECT RAISE(ABORT, 'R17 purchase outbox failure after commit'); END
+      ''');
+      await expectLater(
+        create(requestId: 'r17-purchase-create-1'),
+        throwsA(predicate<Object>((error) => error
+            .toString()
+            .contains('R17 purchase outbox failure after commit'))),
+      );
+      final committedDuringFailure = await db.customSelect(
+        'SELECT id FROM purchases WHERE supplier_id = ? AND deleted_at = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>('r17-purchase-supplier'),
+          const Variable<String>(''),
+        ],
+      ).getSingle();
+      final firstId = committedDuringFailure.data['id'] as String;
+      final effectsDuringFailure = await _purchaseEffectCounts(firstId);
+      expect(effectsDuringFailure['purchase'], 1);
+      expect(effectsDuringFailure['movements'], 1);
+      expect(effectsDuringFailure['journals'], 1);
+      await db.customStatement('DROP TRIGGER r17_purchase_create_outbox_failure');
+
       final first = await create(requestId: 'r17-purchase-create-1');
+      expect(first.id, firstId);
+      expect(store.commerce.purchases.where((item) => item.id == first.id),
+          hasLength(1));
       final firstOutbox = await _purchaseOutboxCounts(first.id);
       expect(firstOutbox['events'], 1);
+      final firstEffects = await _purchaseEffectCounts(first.id);
+      expect(firstEffects['purchase'], 1);
+      expect(firstEffects['items'], 1);
+      expect(firstEffects['movements'], 1);
+      expect(firstEffects['costLayers'], 1);
+      expect(firstEffects['journals'], 1);
+      expect(firstEffects['supplierLedger'], 1);
       final restarted = await _reopenPurchaseStore();
       await _grantPurchaseAccess(restarted);
       final replay = await restarted.commerce.createPurchase(
@@ -140,13 +210,20 @@ void main() {
             unitCost: 3,
           ),
         ],
-        receiveNow: false,
+        receiveNow: true,
         paymentStatus: 'credit',
+        paymentMethod: 'Credit',
         requestId: 'r17-purchase-create-1',
       );
       expect(replay.id, first.id);
       expect(replay.purchaseNo, first.purchaseNo);
       expect(await _purchaseOutboxCounts(first.id), firstOutbox);
+      expect(await _purchaseEffectCounts(first.id), firstEffects);
+      expect(
+        restarted.accounting.transactions
+            .where((row) => row.id == '${first.id}-purchase-invoice'),
+        hasLength(1),
+      );
       await expectLater(
         restarted.commerce.createPurchase(
           supplierId: 'r17-purchase-supplier',
@@ -159,8 +236,9 @@ void main() {
               unitCost: 3,
             ),
           ],
-          receiveNow: false,
+          receiveNow: true,
           paymentStatus: 'credit',
+          paymentMethod: 'Credit',
           requestId: 'r17-purchase-create-1',
         ),
         throwsStateError,
@@ -176,8 +254,9 @@ void main() {
             unitCost: 3,
           ),
         ],
-        receiveNow: false,
+        receiveNow: true,
         paymentStatus: 'credit',
+        paymentMethod: 'Credit',
         requestId: 'r17-purchase-create-2',
       );
       expect(distinct.id, isNot(first.id));
@@ -186,6 +265,13 @@ void main() {
       expect(distinctOutbox['events'], 1);
       expect(distinctOutbox['pending'], firstOutbox['pending']);
       expect(distinctOutbox['queue'], firstOutbox['queue']);
+      final distinctEffects = await _purchaseEffectCounts(distinct.id);
+      expect(distinctEffects['purchase'], 1);
+      expect(distinctEffects['items'], 1);
+      expect(distinctEffects['movements'], 1);
+      expect(distinctEffects['costLayers'], 1);
+      expect(distinctEffects['journals'], 1);
+      expect(distinctEffects['supplierLedger'], 1);
       final durableCount = await SqliteMigrationManager.database!.customSelect(
         'SELECT COUNT(*) AS n FROM purchases WHERE id IN (?, ?)',
         variables: <Variable<Object>>[
@@ -209,6 +295,12 @@ void main() {
       expect(workstationSource, contains('storedFingerprint == fingerprint'));
       expect(dialogSource, contains('requestId: requestId'));
       expect(writerSource, contains("_createIntentKey('purchase', requestId)"));
+      expect(
+        writerSource,
+        contains('refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey)'),
+      );
+      expect(writerSource, contains('_refreshAccountTransactionsFromSqlite();'));
+      expect(writerSource, contains('return replayCommittedPurchase();'));
       expect(
         writerSource,
         contains('_saveCreateIntent(sqliteDb, intentKey, intentFingerprint)'),
