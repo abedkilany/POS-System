@@ -10,12 +10,34 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
     required String finishedGoodsWarehouseId,
     required String finishedGoodsWarehouseName,
     String notes = '',
+    String? requestId,
   }) => _serializeDraftBusinessMutation(() async {
     requirePermission(AppPermission.inventoryManufacturingManage);
     await _ensureManufacturingOrdersLoaded();
     await _ensureBillsOfMaterialsLoaded();
     await _ensureWarehousesLoaded();
     requirePermission(AppPermission.inventoryManufacturingManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    final intentKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null
+        ? _createIntentKey('manufacturing_order_update', requestId)
+        : null;
+    final fingerprint = _createIntentFingerprint(<Object?>[
+      id,
+      bomId,
+      quantity,
+      rawMaterialsWarehouseId,
+      rawMaterialsWarehouseName.trim(),
+      finishedGoodsWarehouseId,
+      finishedGoodsWarehouseName.trim(),
+      notes.trim(),
+    ]);
+    if (sqliteDb != null &&
+        LocalDatabaseService.isSqliteAuthoritative &&
+        await _isCommittedCreateIntent(sqliteDb, intentKey, fingerprint)) {
+      return (await BusinessSqliteStore.readManufacturingOrders(sqliteDb))
+          .singleWhere((item) => item.id == id);
+    }
     final index = _manufacturingOrders.indexWhere((item) => item.id == id);
     if (index == -1 || _manufacturingOrders[index].isDeleted) {
       throw ArgumentError('Manufacturing order was not found.');
@@ -66,17 +88,20 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
         lastModifiedByDeviceId: _deviceId,
         clearDeletedAt: true,
       );
-    final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative) {
       if (sqliteDb == null) {
         throw StateError('Manufacturing database is unavailable.');
       }
-      await _persistBusinessAndSync(
+      final changed = await _persistBusinessAndSync(
         sqliteDb,
         entityType: 'manufacturing_order',
         entityId: updated.id,
         operation: 'update',
         payload: updated.toJson(),
+        preparePayload: () async =>
+            await _isCommittedCreateIntent(sqliteDb, intentKey, fingerprint)
+                ? null
+                : updated.toJson(),
         writeBusiness: () async {
           final row = await sqliteDb.customSelect(
             "SELECT status, deleted_at FROM manufacturing_orders WHERE id = ?",
@@ -98,8 +123,13 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
             deletedAt: '',
             sortIndex: 0,
           );
+          await _saveCreateIntent(sqliteDb, intentKey, fingerprint);
         },
       );
+      if (!changed) {
+        return (await BusinessSqliteStore.readManufacturingOrders(sqliteDb))
+            .singleWhere((item) => item.id == id);
+      }
       _forgetSqliteDirtyBusinessRow(AppStore._manufacturingOrdersKey, updated.id);
       _manufacturingOrders[index] = updated;
     } else {

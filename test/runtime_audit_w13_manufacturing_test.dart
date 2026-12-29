@@ -798,6 +798,7 @@ void main() {
       finishedGoodsWarehouseId: finished.id,
       finishedGoodsWarehouseName: finished.name,
       notes: 'changed work order',
+      requestId: 'w13-open-order-edit-replay-1',
     );
     expect(updated.bomId, otherBom.id);
     expect(updated.quantity, 5);
@@ -832,6 +833,7 @@ void main() {
       finishedGoodsWarehouseId: finished.id,
       finishedGoodsWarehouseName: finished.name,
       notes: 'changed work order',
+      requestId: 'w13-open-order-edit-replay-1',
     );
     expect(retry.id, order.id);
     expect(restarted.inventory.manufacturingOrders.where((item) => item.id == order.id), hasLength(1));
@@ -881,7 +883,7 @@ void main() {
         "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
         <Variable<Object>>[Variable<String>(order.id)],
       ),
-      4,
+      3,
     );
   });
 
