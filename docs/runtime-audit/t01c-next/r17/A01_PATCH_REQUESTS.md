@@ -92,3 +92,17 @@ through the embedded Arabic-font loader.
 
 The work does not derive or post a new amount and does not assert external
 printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
+
+## R17-A01-W3-06 — ACC-018.reversal
+
+- **Owner:** A01 W3, coordinated by the A01 architect. Avoid `lib/features/accounting/accounting_page_advanced_journal.dart`, which is owned by A01 W1.
+- **Scope:** Reverse all currently active depreciation schedule entries for one selected asset as one linked compensation operation. Require an active asset, posted unreversed source journals, and a reversal date outside closed/locked periods. Keep original schedule rows soft-deleted and original journal rows reversed with linked inverse entries. The operation is one-time against the current active schedule set; a later depreciation run creates new schedule rows as a new operation.
+- **Files and exact changes:**
+  - `lib/core/services/accounting_service_fixed_assets.dart`: add an atomic service method that validates the entire active schedule set before writing, invokes the existing journal reversal helper for each depreciation ID, soft-deletes each active schedule row, and writes an attributable reversal audit row per schedule.
+  - `lib/core/services/accounting_service.dart`: expose the service method.
+  - `lib/features/accounting/accounting_page_advanced.dart`: expose a reverse-depreciation action for active fixed assets without changing the W1-owned advanced journal page.
+  - `lib/features/accounting/accounting_page_advanced_assets.dart`: add a confirmation/reason dialog and report service refusal to the user.
+  - `test/runtime_audit_r17_a01_w3_acc018_reversal_test.dart`: assert linked inverse journal values, preserved original rows/audits, exact retry cardinality, and closed-period refusal. Execution remains `NOT_RUN`.
+- **Existing helper reused:** `reverseEntryForReference(referenceType: 'fixed_asset_depreciation', referenceId: depreciationRowId)` creates the linked inverse journal. This patch must keep all per-entry reversals, schedule updates, and reversal audit writes in one outer SQLite transaction.
+- **Boundary:** No depreciation schedule synchronization or bulk all-assets depreciation behavior is included.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence remains `NOT_RUN` pending central review.
