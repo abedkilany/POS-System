@@ -19,6 +19,6 @@ The UI should only rebuild/report completion after the batch method returns. Kee
 
 ## Witness
 
-`test/runtime_audit_r17_a02_barcode_concurrency_test.dart`, selector `failed later barcode generation leaves product and outbox preimages intact`: inserts two products with blank barcodes, injects a SQLite trigger failure on the second product barcode update, and independently compares cache, SQLite product rows, sync events and pending queue against their pre-batch values. Execution remains `NOT_RUN`.
+`test/runtime_audit_r17_a02_barcode_concurrency_test.dart`, selector `failed later barcode generation leaves product and outbox preimages intact`: inserts two products with blank barcodes, injects a SQLite `BEFORE INSERT` trigger failure on the second product upsert when the new barcode is non-empty, and independently compares cache, SQLite product rows, sync events and pending queue against their pre-batch values. The asserted trigger error proves the indexed upsert reached the injection point. Execution remains `NOT_RUN`.
 
 This request does not change the central ledger. The witness encodes the atomic postcondition for the catalog owner’s implementation review.

@@ -710,7 +710,7 @@ void main() {
       final triggerName = 'r17_a02_second_barcode_write_failure';
       await db.customStatement('''
         CREATE TEMP TRIGGER $triggerName
-        BEFORE UPDATE OF barcode ON products
+        BEFORE INSERT ON products
         WHEN OLD.id = '${second.id}' AND NEW.barcode <> ''
         BEGIN SELECT RAISE(ABORT, 'R17 injected second barcode write failure'); END
         ''');
