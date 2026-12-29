@@ -364,18 +364,26 @@ extension _OrganizationActions on SettingsPage {
                               }
                               final file = picked.files.single;
                               final bytes = file.bytes;
-                              if (bytes == null || bytes.isEmpty) return;
                               const maxLogoBytes = 2 * 1024 * 1024;
-                              if (bytes.length > maxLogoBytes) {
-                                if (!dialogContext.mounted) return;
-                                ScaffoldMessenger.of(dialogContext)
-                                    .showSnackBar(
-                                  SnackBar(
-                                    content: Text(tr.text('logo_too_large')),
-                                  ),
-                                );
-                                return;
+                              switch (validateOrganizationLogoByteLength(
+                                bytes?.length,
+                                maxBytes: maxLogoBytes,
+                              )) {
+                                case OrganizationLogoInputValidation.unavailable:
+                                  return;
+                                case OrganizationLogoInputValidation.tooLarge:
+                                  if (!dialogContext.mounted) return;
+                                  ScaffoldMessenger.of(dialogContext)
+                                      .showSnackBar(
+                                    SnackBar(
+                                      content: Text(tr.text('logo_too_large')),
+                                    ),
+                                  );
+                                  return;
+                                case OrganizationLogoInputValidation.accepted:
+                                  break;
                               }
+                              if (bytes == null) return;
                               final extension =
                                   (file.extension ?? '').toLowerCase();
                               final mime = switch (extension) {
