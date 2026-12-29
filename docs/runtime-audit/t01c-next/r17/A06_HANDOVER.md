@@ -15,3 +15,5 @@ Open gaps found so far:
 - AUX-040 log cleanup has a durable retention witness but no inverse/archive/restore contract; leave reversal unresolved pending owner direction.
 
 Remaining queue point: W1 next `R17-A06-W1-06`; W2 next `R17-A06-W2-04`; W3 next `R17-A06-W3-05`. Continue one key at a time per lane, review every delivery before its next key, and update the progress file. Push reviewed source/report batches with `[skip ci]`. No central ledger changes, PR, main merge, force push, or execution gate work is authorized.
+
+Additional reviewed work: W2-04 produced a late settings-write failure witness, with a patch request instead of editing the A05-W1-owned production file. Request atomic persistence of both session flags and only publish in-memory state after commit. W3-05 fixed the automatic backup race with a post-await active-run check; W3-06 extended its witness through encrypted archive extraction and recovery validation. These results remain NOT_RUN and their evidence boundaries are in A06_PROGRESS.csv.

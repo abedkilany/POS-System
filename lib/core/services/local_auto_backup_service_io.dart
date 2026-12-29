@@ -113,7 +113,10 @@ class LocalAutoBackupService {
     return '${support.path}${Platform.pathSeparator}Backup';
   }
 
-  static Future<void> runDueBackup(BackupSession store) async {
+  static Future<void> runDueBackup(
+    BackupSession store, {
+    DateTime? now,
+  }) async {
     if (_isRunning || kIsWeb) {
       return;
     }
@@ -124,12 +127,17 @@ class LocalAutoBackupService {
     if (!settings.enabled) {
       return;
     }
-    final now = DateTime.now();
-    final scheduled = DateTime(now.year, now.month, now.day, 2);
-    if (await _hasDailyForDate(settings, now)) {
+    final dueAt = now ?? DateTime.now();
+    final scheduled = DateTime(dueAt.year, dueAt.month, dueAt.day, 2);
+    if (await _hasDailyForDate(settings, dueAt)) {
       return;
     }
-    if (now.isBefore(scheduled)) {
+    if (dueAt.isBefore(scheduled)) {
+      return;
+    }
+    // Settings and filesystem checks above are asynchronous. Recheck after
+    // them so overlapping due checks cannot both enter the backup writer.
+    if (_isRunning) {
       return;
     }
     await createBackupNow(store, settings: settings, reason: 'auto');
