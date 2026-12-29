@@ -1,6 +1,55 @@
 part of 'app_store.dart';
 
 extension _AppStorePersistenceSyncCoreOutbox on AppStore {
+  Future<bool> _persistBusinessChangesAndSync(
+    VentioDriftDatabase db, {
+    required List<({
+      String entityType,
+      String entityId,
+      String operation,
+      Map<String, dynamic> payload,
+    })> changes,
+    required Future<void> Function() writeBusiness,
+  }) async {
+    if (changes.isEmpty) return true;
+    await _ensureSyncDataLoaded();
+    final staged = <({SyncChange change, SyncQueueItem? queue})>[];
+    final sequenceBefore = _syncSequence;
+    try {
+      await db.transaction(() async {
+        await writeBusiness();
+        for (final change in changes) {
+          final prepared = _prepareSyncChange(
+            entityType: change.entityType,
+            entityId: change.entityId,
+            operation: change.operation,
+            payload: change.payload,
+          );
+          staged.add(prepared);
+          await SyncSqliteStore.upsertSyncChange(db, prepared.change);
+          if (prepared.queue != null) {
+            await SyncSqliteStore.upsertSyncQueueItem(db, prepared.queue!);
+          }
+        }
+        await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+      });
+    } catch (_) {
+      final lastReservedSequence = staged.isEmpty
+          ? sequenceBefore
+          : staged.last.change.sequence;
+      if (lastReservedSequence > sequenceBefore &&
+          _syncSequence == lastReservedSequence) {
+        _syncSequence = sequenceBefore;
+      }
+      rethrow;
+    }
+    for (final item in staged) {
+      _syncChanges.add(item.change);
+      if (item.queue != null) _syncQueue.add(item.queue!);
+    }
+    return true;
+  }
+
   Future<void> recordBusinessChange({
     required String entityType,
     required String entityId,

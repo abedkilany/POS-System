@@ -1,0 +1,108 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/models/catalog_item.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<int> _eventCount(String type, String entityId) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = ? AND entity_id = ?',
+    variables: <Variable<Object>>[
+      Variable<String>(type),
+      Variable<String>(entityId),
+    ],
+  ).getSingle();
+  return row.read<int>('count');
+}
+
+void main() {
+  test(
+    'AUD-T01C-R17-A02-PRD012-FA-01 failed unit replacement keeps product, unit, and outbox preimages before retry',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final db = SqliteMigrationManager.database!;
+      final oldUnit = CatalogItem(
+        id: 'audit-r17-unit-old',
+        nameEn: 'R17 Old Unit',
+        nameAr: '',
+      );
+      final newUnit = CatalogItem(
+        id: 'audit-r17-unit-new',
+        nameEn: 'R17 New Unit',
+        nameAr: '',
+      );
+      await store.catalog.addOrUpdateUnit(oldUnit);
+      await store.catalog.addOrUpdateUnit(newUnit);
+      final product = support.phase5Product(
+        id: 'audit-r17-unit-product',
+        code: 'AUD-R17-UNIT',
+        stock: 0,
+      ).copyWith(unit: oldUnit.nameEn);
+      await store.catalog.addOrUpdateProduct(product);
+      final productEventsBefore = await _eventCount('product', product.id);
+      final unitEventsBefore = await _eventCount('unit', oldUnit.id);
+
+      await db.customStatement('''
+        CREATE TEMP TRIGGER audit_unit_delete_event_failure
+        BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type = 'unit'
+          AND NEW.entity_id = '${oldUnit.id}'
+          AND NEW.operation = 'delete'
+        BEGIN SELECT RAISE(ABORT, 'audit unit delete event failure'); END
+        ''');
+      try {
+        await expectLater(
+          store.catalog.replaceAndDeleteCatalogItem(
+            type: 'unit',
+            item: oldUnit,
+            replacement: newUnit,
+          ),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('audit unit delete event failure'))),
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER audit_unit_delete_event_failure');
+      }
+
+      final cachedProduct = store.catalog.productById(product.id)!;
+      expect(cachedProduct.unit, oldUnit.nameEn);
+      expect(store.catalog.units.singleWhere((unit) => unit.id == oldUnit.id).isDeleted,
+          isFalse);
+      final persistedProduct = await db.customSelect(
+        'SELECT unit FROM products WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(product.id)],
+      ).getSingle();
+      final persistedUnit = await db.customSelect(
+        'SELECT deleted_at FROM catalog_units WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(oldUnit.id)],
+      ).getSingle();
+      expect(persistedProduct.read<String>('unit'), oldUnit.nameEn);
+      expect(persistedUnit.read<String>('deleted_at'), '');
+      expect(await _eventCount('product', product.id), productEventsBefore);
+      expect(await _eventCount('unit', oldUnit.id), unitEventsBefore);
+
+      await store.catalog.replaceAndDeleteCatalogItem(
+        type: 'unit',
+        item: oldUnit,
+        replacement: newUnit,
+      );
+      expect(store.catalog.productById(product.id)!.unit, newUnit.nameEn);
+      expect(store.catalog.units.singleWhere((unit) => unit.id == oldUnit.id).isDeleted,
+          isTrue);
+      final productAfterRetry = await db.customSelect(
+        'SELECT unit FROM products WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(product.id)],
+      ).getSingle();
+      final unitAfterRetry = await db.customSelect(
+        'SELECT deleted_at FROM catalog_units WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(oldUnit.id)],
+      ).getSingle();
+      expect(productAfterRetry.read<String>('unit'), newUnit.nameEn);
+      expect(unitAfterRetry.read<String>('deleted_at'), isNotEmpty);
+      expect(await _eventCount('product', product.id), productEventsBefore + 1);
+      expect(await _eventCount('unit', oldUnit.id), unitEventsBefore + 1);
+    },
+  );
+}

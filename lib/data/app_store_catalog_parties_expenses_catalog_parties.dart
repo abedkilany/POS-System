@@ -463,7 +463,7 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     }
 
     final now = DateTime.now();
-    var productsChanged = false;
+    final replacementProducts = <Product>[];
     if (usageCount > 0) {
       final replacementValue = _catalogReferenceValue(replacement!);
       if (replacementValue.trim().isEmpty) {
@@ -481,14 +481,7 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
               : product.copyWith(unit: replacementValue),
           now,
         );
-        _products[i] = updatedProduct;
-        _recordSyncChange(
-          entityType: 'product',
-          entityId: updatedProduct.id,
-          operation: 'update',
-          payload: updatedProduct.toJson(),
-        );
-        productsChanged = true;
+        replacementProducts.add(updatedProduct);
       }
     }
 
@@ -497,20 +490,80 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
       now,
       clearDeletedAt: false,
     );
-    list[index] = deletedItem;
-    _recordSyncChange(
-      entityType: type,
-      entityId: deletedItem.id,
-      operation: 'delete',
-      payload: deletedItem.toJson(),
-    );
-
-    await _saveDirty(
-      products: productsChanged,
-      categories: type == 'category',
-      units: type == 'unit',
-      sync: true,
-    );
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Catalog database is unavailable.');
+      final catalogKey =
+          type == 'category' ? AppStore._categoriesKey : AppStore._unitsKey;
+      final changes = <({
+        String entityType,
+        String entityId,
+        String operation,
+        Map<String, dynamic> payload,
+      })>[
+        for (final product in replacementProducts)
+          (
+            entityType: 'product',
+            entityId: product.id,
+            operation: 'update',
+            payload: product.toJson(),
+          ),
+        (
+          entityType: type,
+          entityId: deletedItem.id,
+          operation: 'delete',
+          payload: deletedItem.toJson(),
+        ),
+      ];
+      final committed = await _persistBusinessChangesAndSync(
+        db,
+        changes: changes,
+        writeBusiness: () async {
+          if (replacementProducts.isNotEmpty) {
+            await BusinessSqliteStore.upsertEntityPayloads(
+              db,
+              AppStore._productsKey,
+              replacementProducts.map((product) => product.toJson()).toList(),
+            );
+          }
+          await BusinessSqliteStore.upsertEntityPayloads(
+            db,
+            catalogKey,
+            <Map<String, dynamic>>[deletedItem.toJson()],
+          );
+        },
+      );
+      if (!committed) return;
+      if (replacementProducts.isNotEmpty) {
+        await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
+      }
+      await runtime.refreshAfterDatabaseChange(catalogKey);
+    } else {
+      for (final updatedProduct in replacementProducts) {
+        final productIndex = _productIndexById[updatedProduct.id];
+        if (productIndex == null) continue;
+        _products[productIndex] = updatedProduct;
+        _recordSyncChange(
+          entityType: 'product',
+          entityId: updatedProduct.id,
+          operation: 'update',
+          payload: updatedProduct.toJson(),
+        );
+      }
+      list[index] = deletedItem;
+      _recordSyncChange(
+        entityType: type,
+        entityId: deletedItem.id,
+        operation: 'delete',
+        payload: deletedItem.toJson(),
+      );
+      await _saveDirty(
+        products: replacementProducts.isNotEmpty,
+        categories: type == 'category',
+        units: type == 'unit',
+        sync: true,
+      );
+    }
     notifyListeners();
   }
 }
