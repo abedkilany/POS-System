@@ -57,6 +57,7 @@ extension _AppStorePurchasesReceipt on AppStore {
       final receiptMovements = <StockMovement>[];
       final productCostPreviews = <String, ProductCost>{};
       final productPreviews = <String, Product>{};
+      var receiptAlreadyCompleted = false;
       for (var lineIndex = 0;
           lineIndex < received.items.length;
           lineIndex += 1) {
@@ -93,6 +94,15 @@ extension _AppStorePurchasesReceipt on AppStore {
         );
       }
       await sqliteDb.transaction(() async {
+        final authoritativePurchase =
+            (await BusinessSqliteStore.readPurchases(sqliteDb))
+                .singleWhere((item) => item.id == id);
+        if (authoritativePurchase.isReceived ||
+            authoritativePurchase.isCancelled) {
+          received = authoritativePurchase;
+          receiptAlreadyCompleted = true;
+          return;
+        }
         final ensuredUnifiedCutovers = <String>{};
         await BusinessSqliteStore.upsertEntityPayloads(
           sqliteDb,
@@ -268,6 +278,21 @@ extension _AppStorePurchasesReceipt on AppStore {
           }
         }
       });
+      if (receiptAlreadyCompleted) {
+        final currentIndex = _purchaseIndexForId(id);
+        _putPurchaseAtIndex(
+          received,
+          currentIndex < 0 ? _purchases.length : currentIndex,
+        );
+        await refreshAfterDatabaseChange(AppStore._productsKey);
+        await refreshAfterDatabaseChange(AppStore._productCostsKey);
+        await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
+        await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
+        if (postAccounting) await _refreshAccountTransactionsFromSqlite();
+        _touchPurchasesData();
+        notifyListeners();
+        return;
+      }
       if (index == -1) {
         _putPurchaseAtIndex(received, _purchases.length);
       } else {
@@ -279,6 +304,7 @@ extension _AppStorePurchasesReceipt on AppStore {
         operation: 'receive',
         payload: received.toJson(),
       );
+      await _saveDirty(sync: true);
       await refreshAfterDatabaseChange(AppStore._productsKey);
       await refreshAfterDatabaseChange(AppStore._productCostsKey);
       await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
