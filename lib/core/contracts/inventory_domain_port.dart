@@ -204,6 +204,7 @@ abstract class InventoryDomainPort {
     required String toWarehouseId,
     required List<WarehouseTransferOrderItem> items,
     String notes = '',
+    String? requestId,
   });
   Future<void> transferStock({
     required String productId,

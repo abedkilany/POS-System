@@ -143,8 +143,37 @@ extension _AppStoreSplitWarehouseCash on AppStore {
     required String toWarehouseId,
     required List<WarehouseTransferOrderItem> items,
     String notes = '',
+    String? requestId,
   }) async {
     requirePermission(AppPermission.inventoryWarehousesManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    final intentKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null
+        ? _createIntentKey('warehouse_transfer_order', requestId)
+        : null;
+    final fingerprint = _createIntentFingerprint(<Object?>[
+      fromWarehouseId.trim(),
+      toWarehouseId.trim(),
+      <Object?>[
+        for (final item in items)
+          <Object?>[
+            item.productId,
+            item.quantity,
+            item.unitId,
+            item.unitName,
+            item.conversionToBase,
+          ],
+      ],
+      notes.trim(),
+    ]);
+    final intentId = intentKey == null ? null : '$intentKey-transfer';
+    if (sqliteDb != null &&
+        LocalDatabaseService.isSqliteAuthoritative &&
+        intentId != null &&
+        await _isCommittedCreateIntent(sqliteDb, intentKey, fingerprint)) {
+      return (await BusinessSqliteStore.readWarehouseTransferOrders(sqliteDb))
+          .singleWhere((item) => item.id == intentId);
+    }
     if (fromWarehouseId == toWarehouseId) {
       throw ArgumentError('Choose two different warehouses.');
     }
@@ -188,13 +217,12 @@ extension _AppStoreSplitWarehouseCash on AppStore {
       ));
     }
 
-    final sqliteDb = SqliteMigrationManager.database;
     if (!LocalDatabaseService.isSqliteAuthoritative || sqliteDb == null) {
       throw StateError('Warehouse transfer orders require SQLite storage.');
     }
 
     final now = DateTime.now();
-    final transferId = now.microsecondsSinceEpoch.toString();
+    final transferId = intentId ?? now.microsecondsSinceEpoch.toString();
     final orderNo = 'TR-$transferId';
     final order = WarehouseTransferOrder(
       id: transferId,
@@ -227,9 +255,14 @@ extension _AppStoreSplitWarehouseCash on AppStore {
     final batchService = BatchInventoryService(sqliteDb);
     final transferMovements = <StockMovement>[];
 
+    var replayed = false;
     await _traceAsync<void>(
         'inventory.createTransferOrder', 'sqlite_transaction', () async {
       await sqliteDb.transaction(() async {
+        if (await _isCommittedCreateIntent(sqliteDb, intentKey, fingerprint)) {
+          replayed = true;
+          return;
+        }
         for (var lineIndex = 0;
             lineIndex < normalizedItems.length;
             lineIndex += 1) {
@@ -386,8 +419,14 @@ extension _AppStoreSplitWarehouseCash on AppStore {
           Variable<String>(jsonEncode(payload['items'])),
           Variable<double>(order.totalUnits),
         ]);
+        await _saveCreateIntent(sqliteDb, intentKey, fingerprint);
       });
     });
+
+    if (replayed) {
+      return (await BusinessSqliteStore.readWarehouseTransferOrders(sqliteDb))
+          .singleWhere((item) => item.id == transferId);
+    }
 
     _mirrorAuthoritativeStockMovements(transferMovements);
     await _refreshProductStockCompatibilityCache(

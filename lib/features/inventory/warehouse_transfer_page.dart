@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import '../../core/localization/app_localizations.dart';
@@ -30,6 +32,8 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
   bool _loadingStock = false;
   bool _saving = false;
   WarehouseTransferOrder? _editingOrder;
+  String? _pendingTransferRequestId;
+  String _pendingTransferFingerprint = '';
 
   List<Warehouse> get _warehouses => widget.store.inventory.warehouses
       .where((warehouse) => !warehouse.isDeleted && warehouse.isActive)
@@ -229,12 +233,38 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
         );
       }).toList(growable: false);
       final editing = _editingOrder;
+      String? requestId;
+      if (editing == null) {
+        final fingerprint = jsonEncode(<Object?>[
+          _fromWarehouseId,
+          _toWarehouseId,
+          <Object?>[
+            for (final item in requestItems)
+              <Object?>[
+                item.productId,
+                item.quantity,
+                item.unitId,
+                item.unitName,
+                item.conversionToBase,
+              ],
+          ],
+          _notesController.text.trim(),
+        ]);
+        if (_pendingTransferRequestId == null ||
+            _pendingTransferFingerprint != fingerprint) {
+          _pendingTransferRequestId =
+              'transfer-${DateTime.now().microsecondsSinceEpoch}';
+          _pendingTransferFingerprint = fingerprint;
+        }
+        requestId = _pendingTransferRequestId;
+      }
       final order = editing == null
           ? await widget.store.inventory.createWarehouseTransferOrder(
               fromWarehouseId: _fromWarehouseId,
               toWarehouseId: _toWarehouseId,
               notes: _notesController.text.trim(),
               items: requestItems,
+              requestId: requestId,
             )
           : await widget.store.inventory.editWarehouseTransferOrder(
               orderId: editing.id,
@@ -244,6 +274,10 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
               notes: _notesController.text.trim(),
               items: requestItems,
             );
+      if (editing == null) {
+        _pendingTransferRequestId = null;
+        _pendingTransferFingerprint = '';
+      }
       if (!mounted) return;
       for (final item in _cart) {
         item.dispose();
