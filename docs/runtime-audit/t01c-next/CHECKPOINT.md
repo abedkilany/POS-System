@@ -474,3 +474,7 @@ See [R17_CENTRAL_REVIEW_BATCH23_LOCATOR_FOLLOWUP.md](R17_CENTRAL_REVIEW_BATCH23_
 ## R17 batch 24 — 2026-12-30
 
 3191 static accepted / 3426 applicable (93.1407%); 235 open (135 PARTIAL, 100 MISSING); 2 owner-approved N/A. Added 18 acceptances; repaired seven test-only files; historical acceptance for INV-018 reanchored to corrected exact revision `55aec0b7f5acd9e98df800644667d5f71453e679`. See [batch 24 review](R17_CENTRAL_REVIEW_BATCH24.md), [remaining routing](R17_OPEN_ROUTING_BATCH24.csv), [review CSV](r17/R17_CENTRAL_REVIEW_BATCH24.csv). Retain all phase and execution gates OPEN/NOT_RUN; no main merge. Next: review remaining candidate semantics and remedy identified defects, with source changes only under explicitly authorized ownership.
+
+## R17 batch 25
+
+3211 static accepted, 215 open, 93.7245% applicable coverage. Added 20 scoped acceptances. See [review](R17_CENTRAL_REVIEW_BATCH25.md) and [routing](R17_OPEN_ROUTING_BATCH25.csv). All execution NOT_RUN.

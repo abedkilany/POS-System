@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3191,
-    "PARTIAL": 135,
-    "MISSING": 100,
+    "ACCEPTED_NOT_RUN": 3211,
+    "PARTIAL": 117,
+    "MISSING": 98,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 93.0863,
-  "newly_accepted": 1868,
+  "accepted_percent_after": 93.6698,
+  "newly_accepted": 1888,
   "reopened_or_unanchored": 0,
-  "net_change": 1868,
-  "open_mandatory": 235,
-  "open_historical_planning": 36,
+  "net_change": 1888,
+  "open_mandatory": 215,
+  "open_historical_planning": 24,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1224,
+    "ACCEPTED_NOT_RUN": 1244,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -38,27 +38,27 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 839,
+    "M01": 840,
     "M02": 592,
-    "M03": 511
+    "M03": 530
   },
   "remaining_by_responsibility": {
     "M02": 51,
-    "M01": 60,
-    "M03": 124
+    "M01": 59,
+    "M03": 105
   },
-  "accepted_distinct_witnesses_now": 2028,
+  "accepted_distinct_witnesses_now": 2048,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 839,
-      "PARTIAL": 15,
+      "ACCEPTED_NOT_RUN": 840,
+      "PARTIAL": 14,
       "MISSING": 45,
       "BLOCKED": 0,
-      "open": 60,
+      "open": 59,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 0
@@ -78,11 +78,11 @@
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 511,
-      "PARTIAL": 92,
-      "MISSING": 32,
+      "ACCEPTED_NOT_RUN": 530,
+      "PARTIAL": 75,
+      "MISSING": 30,
       "BLOCKED": 0,
-      "open": 124,
+      "open": 105,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 1
@@ -91,8 +91,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / R17 batch 24; all execution NOT_RUN",
-  "final_checkpoint": "R17 batch 24: 18 additional scoped static acceptances, seven test-only file corrections and one prior accepted witness reanchor; 235 open. Further semantic review and remediation incomplete.",
+  "round_status": "OPEN / R17 batch 25; all execution NOT_RUN",
+  "final_checkpoint": "R17 batch 25: 20 additional scoped static acceptances, 215 open. Review remains incomplete.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -121,20 +121,20 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 839,
-        "PARTIAL": 15,
+        "ACCEPTED_NOT_RUN": 840,
+        "PARTIAL": 14,
         "MISSING": 45,
         "BLOCKED": 0,
-        "open": 60,
+        "open": 59,
         "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 511,
-        "PARTIAL": 92,
-        "MISSING": 32,
+        "ACCEPTED_NOT_RUN": 530,
+        "PARTIAL": 75,
+        "MISSING": 30,
         "BLOCKED": 0,
-        "open": 124,
+        "open": 105,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
@@ -187,9 +187,9 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 159,
-      "IMPLEMENTATION_DEFECT": 27,
-      "TEST_ONLY": 21,
+      "UNRESOLVED": 145,
+      "IMPLEMENTATION_DEFECT": 23,
+      "TEST_ONLY": 19,
       "FUNCTIONAL_DECISION": 12,
       "ENVIRONMENT": 16
     },
@@ -513,6 +513,42 @@
       },
       "remaining_open": 235,
       "review_artifact": "r17/R17_CENTRAL_REVIEW_BATCH24.csv"
+    },
+    "r17_batch25": {
+      "source_revision": "5ea6e25fa841d4ca0ad06bf68aa160a4cd9554d0",
+      "accepted_ids": [
+        "AUX-011.concurrency",
+        "AUX-011.failure_atomicity",
+        "AUX-025.concurrency",
+        "AUX-025.cross_module",
+        "AUX-025.failure_atomicity",
+        "AUX-025.physical_reads_writes",
+        "AUX-025.retry_idempotency",
+        "AUX-025.sync",
+        "SYS-017.cross_module",
+        "SYS-017.failure_atomicity",
+        "SYS-017.physical_reads_writes",
+        "SYS-017.sync",
+        "SYS-013.failure_atomicity",
+        "SYS-014.normal",
+        "SYS-014.retry_idempotency",
+        "SYS-015.failure_atomicity",
+        "AUX-024.cross_module",
+        "AUX-024.failure_atomicity",
+        "AUX-070.failure_atomicity",
+        "AUX-060.invalid_boundary"
+      ],
+      "remaining_open": 215,
+      "hold_findings": {
+        "AUX-067.failure_atomicity": "Listener retry witness uses a mocked ICE endpoint. Verify its retry timing and durable host-state assertions against the listener manager before acceptance.",
+        "SYS-005.failure_atomicity": "Recovery witness needs further review of the identity persistence failure injection and recovery prerequisites.",
+        "SYS-005.physical_reads_writes": "Recovery witness combines simulated identity setup and snapshot transport. Confirm exact durable recovery boundary and independent reads.",
+        "SYS-005.restart": "Verify recovery snapshot setup and genuine reopened SQLite identity/product readback against current recovery lifecycle.",
+        "SAL-013.calculation": "PDF text extraction assumes literal text operators. Confirm rendered font encoding and actual print-service path before accepting.",
+        "SAL-019.calculation": "PDF text extraction and expected currency formatting need verification against the generated font encoding and formatter."
+      },
+      "execution": "NOT_RUN",
+      "review_artifact": "r17/R17_CENTRAL_REVIEW_BATCH25.csv"
     }
   },
   "owner_approved_non_applicable": [
@@ -532,5 +568,5 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 93.1407
+  "accepted_percent_applicable": 93.7245
 }
