@@ -97,6 +97,52 @@ void main() {
     expect(saved.accessToken, 'next-access');
   });
 
+  test('SYS-029.failure ambiguous secure rollback blocks use until explicit disconnected recovery', () async {
+    final secure = <String, String>{};
+    final fixture = await M03Fixture.open(secureStorageValues: secure);
+    await GoogleDriveBackupService.saveSettings(input('initial'));
+    const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    var inject = true;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      final args = call.arguments as Map;
+      final key = args['key'];
+      if (inject && call.method == 'write' &&
+          (key == 'google_drive_backup_access_token_v1' ||
+           (key == 'google_drive_backup_client_secret_v1' && args['value'] == 'initial-secret'))) {
+        throw PlatformException(code: 'r14-test', message: 'injected secure compensation fault');
+      }
+      switch (call.method) {
+        case 'read': return secure[key];
+        case 'write': secure[key as String] = args['value'] as String; return null;
+        case 'delete': secure.remove(key); return null;
+        case 'readAll': return Map<String, String>.of(secure);
+        case 'containsKey': return secure.containsKey(key);
+      }
+      throw MissingPluginException(call.method);
+    });
+    await expectLater(GoogleDriveBackupService.saveSettings(input('next')),
+        throwsA(isA<PlatformException>()));
+    expect(GoogleDriveBackupService.requiresSettingsRecovery, isTrue);
+    for (final table in ['settings', 'local_key_values']) {
+      final row = await fixture.database.customSelect(
+        "SELECT value FROM $table WHERE key = 'google_drive_settings_recovery_v1'",
+      ).getSingle();
+      expect(row.data['value'], 'true');
+    }
+    await expectLater(GoogleDriveBackupService.loadSettings(), throwsStateError);
+    inject = false;
+    await GoogleDriveBackupService.recoverDisconnectedSettings();
+    expect(GoogleDriveBackupService.requiresSettingsRecovery, isFalse);
+    final recovered = await GoogleDriveBackupService.loadSettings();
+    expect(recovered.enabled, isFalse);
+    expect(recovered.clientId, 'initial-client');
+    expect(recovered.refreshToken, isEmpty);
+    expect(recovered.accessToken, isEmpty);
+    await GoogleDriveBackupService.saveSettings(input('next'));
+    expect((await GoogleDriveBackupService.loadSettings()).enabled, isTrue);
+  });
+
   test('SYS-031 secure delete fault is propagated without reporting disconnect', () async {
     final secure = <String, String>{};
     await M03Fixture.open(secureStorageValues: secure);

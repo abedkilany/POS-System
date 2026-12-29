@@ -105,6 +105,7 @@ void main() {
           (await db.customSelect('SELECT * FROM $table').get())
               .map((row) => row.data)
               .toList();
+      final beforeSettings = await snapshot('settings');
       final beforeDurableEvents = await snapshot('sync_events');
       final beforePending = await snapshot('pending_sync_changes');
       final beforeQueue = await snapshot('sync_queue');
@@ -155,6 +156,7 @@ void main() {
             .length,
         beforeEvents,
       );
+      expect(await snapshot('settings'), beforeSettings);
       expect(await snapshot('sync_events'), beforeDurableEvents);
       expect(await snapshot('pending_sync_changes'), beforePending);
       expect(await snapshot('sync_queue'), beforeQueue);
@@ -183,8 +185,18 @@ void main() {
           beforeDurableEvents.length + 1);
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.toJson(), jsonDecode(savedRaw));
+      final committedEvents = await snapshot('sync_events');
+      final committedPending = await snapshot('pending_sync_changes');
+      final committedQueue = await snapshot('sync_queue');
       await store.runtime.updateStoreProfile(proposed, requestId: 'r14-profile-intent');
       await store.runtime.updateStoreProfile(proposed, requestId: 'r14-identical-edit');
+      expect(await snapshot('sync_events'), committedEvents);
+      expect(await snapshot('pending_sync_changes'), committedPending);
+      expect(await snapshot('sync_queue'), committedQueue);
+      expect((await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle()).read<String>('value'), savedRaw);
+      expect(store.runtime.profile.toJson(), jsonDecode(savedRaw));
       expect(await snapshot('sync_events'), hasLength(beforeDurableEvents.length + 1));
       expect(await snapshot('settings'), contains(predicate<Map<String, Object?>>(
         (row) => row['key'].toString().startsWith('store_profile_receipt_v1_'),
@@ -201,6 +213,20 @@ void main() {
       expect(await snapshot('sync_events'), hasLength(beforeDurableEvents.length + 2));
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.name, distinct.name);
+      final existing = store.runtime.profile.branches.single;
+      final second = OrganizationBranch(
+        id: 'r14-distinct-branch',
+        name: existing.name,
+        code: existing.code,
+      );
+      final twoBranches = store.runtime.profile.copyWith(
+        branches: [...store.runtime.profile.branches, second],
+      );
+      await store.runtime.updateStoreProfile(twoBranches, requestId: 'r14-new-branch');
+      await store.runtime.updateStoreProfile(twoBranches, requestId: 'r14-new-branch');
+      expect(store.runtime.profile.branches.map((item) => item.id),
+          [existing.id, second.id]);
+      expect(await snapshot('sync_events'), hasLength(beforeDurableEvents.length + 3));
     },
   );
 }
