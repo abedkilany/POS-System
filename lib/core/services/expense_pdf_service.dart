@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:pdf/pdf.dart';
@@ -11,6 +12,10 @@ import 'professional_pdf_theme.dart';
 import 'print_service.dart';
 
 final Set<String> _printingExpenseKeys = <String>{};
+final Map<String, _ExpensePrintIntent> _expensePrintIntents =
+    <String, _ExpensePrintIntent>{};
+var _expensePrintIntentSequence = 0;
+const int _retainedExpensePrintIntents = 256;
 
 class ExpensePdfAmounts {
   const ExpensePdfAmounts({
@@ -125,29 +130,226 @@ class ExpensePdfService {
     required Expense expense,
     required StoreProfile profile,
     Locale locale = const Locale('en'),
+    String? requestId,
   }) async {
     final printKey =
         '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}';
     if (!_printingExpenseKeys.add(printKey)) return;
     try {
-      await PrintService.printPdf(
+      final intentId = requestId?.trim().isNotEmpty == true
+          ? requestId!.trim()
+          : '$printKey:${DateTime.now().microsecondsSinceEpoch}:${++_expensePrintIntentSequence}';
+      await _dispatchWithFeedback(
         context: context,
+        requestId: intentId,
+        expense: expense,
         profile: profile,
-        documentKey: PrintDocumentKeys.expense,
-        bytesBuilder: (selection) => buildExpensePdf(
-          expense: expense,
-          profile: profile,
-          locale: locale,
-          pageFormat: PrintService.pageFormatFor(
-            selection.format,
-            fallback: PdfPageFormat.a4,
-          ),
-        ),
-        name: expense.title,
-        defaultFormat: PdfPageFormat.a4,
+        locale: locale,
       );
     } finally {
       _printingExpenseKeys.remove(printKey);
+    }
+  }
+
+  static Future<PrintDispatchOutcome> printExpenseWithIntent({
+    BuildContext? context,
+    required String requestId,
+    required Expense expense,
+    required StoreProfile profile,
+    Locale locale = const Locale('en'),
+  }) async {
+    final cleanRequestId = requestId.trim();
+    if (cleanRequestId.isEmpty) {
+      throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
+    }
+    final previous = _expensePrintIntents[cleanRequestId];
+    if (previous != null) {
+      if (previous.pending != null) return previous.pending!;
+      return previous.outcome!;
+    }
+    final pending = PrintService.printPdfWithOutcome(
+      context: context,
+      profile: profile,
+      documentKey: PrintDocumentKeys.expense,
+      bytesBuilder: (selection) => buildExpensePdf(
+        expense: expense,
+        profile: profile,
+        locale: locale,
+        pageFormat: PrintService.pageFormatFor(
+          selection.format,
+          fallback: PdfPageFormat.a4,
+        ),
+      ),
+      name: expense.title,
+      defaultFormat: PdfPageFormat.a4,
+    );
+    _expensePrintIntents[cleanRequestId] = _ExpensePrintIntent.pending(pending);
+    try {
+      final outcome = await pending;
+      if (outcome == PrintDispatchOutcome.rejected) {
+        _expensePrintIntents.remove(cleanRequestId);
+      } else {
+        _expensePrintIntents[cleanRequestId] =
+            _ExpensePrintIntent.completed(outcome);
+        _trimCompletedIntents();
+      }
+      return outcome;
+    } catch (_) {
+      // Resolve failures and PDF-build failures occur before output dispatch.
+      _expensePrintIntents.remove(cleanRequestId);
+      rethrow;
+    }
+  }
+
+  static Future<void> _dispatchWithFeedback({
+    required BuildContext? context,
+    required String requestId,
+    required Expense expense,
+    required StoreProfile profile,
+    required Locale locale,
+  }) async {
+    PrintDispatchOutcome outcome;
+    try {
+      outcome = await printExpenseWithIntent(
+        context: context,
+        requestId: requestId,
+        expense: expense,
+        profile: profile,
+        locale: locale,
+      );
+    } catch (error) {
+      if (context == null || !context.mounted) rethrow;
+      final languageCode = Localizations.localeOf(context).languageCode;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(languageCode == 'ar'
+            ? 'لم يبدأ الإرسال. يمكنك إعادة المحاولة. ($error)'
+            : languageCode == 'fr'
+                ? 'L’envoi n’a pas commencé. Vous pouvez réessayer. ($error)'
+                : 'The print did not start. You can retry. ($error)'),
+        action: SnackBarAction(
+          label: languageCode == 'ar'
+              ? 'إعادة المحاولة'
+              : languageCode == 'fr'
+                  ? 'Réessayer'
+                  : 'Retry',
+          onPressed: () => unawaited(_retryIntent(
+            context: context,
+            requestId: requestId,
+            expense: expense,
+            profile: profile,
+            locale: locale,
+          )),
+        ),
+      ));
+      return;
+    }
+
+    if (outcome == PrintDispatchOutcome.accepted || context == null) return;
+    if (!context.mounted) return;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    if (outcome == PrintDispatchOutcome.rejected) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(languageCode == 'ar'
+            ? 'لم يقبل نظام الطباعة الطلب.'
+            : languageCode == 'fr'
+                ? 'Le système d’impression a refusé la demande.'
+                : 'The print system did not accept the request.'),
+        action: SnackBarAction(
+          label: languageCode == 'ar'
+              ? 'إعادة المحاولة'
+              : languageCode == 'fr'
+                  ? 'Réessayer'
+                  : 'Retry',
+          onPressed: () => unawaited(_retryIntent(
+            context: context,
+            requestId: requestId,
+            expense: expense,
+            profile: profile,
+            locale: locale,
+          )),
+        ),
+      ));
+      return;
+    }
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(languageCode == 'ar'
+            ? 'حالة الطباعة غير مؤكدة'
+            : languageCode == 'fr'
+                ? 'État d’impression incertain'
+                : 'Print status is uncertain'),
+        content: Text(languageCode == 'ar'
+            ? 'قد يكون المصروف قد طُبع بالفعل. هل تريد بدء طباعة جديدة؟'
+            : languageCode == 'fr'
+                ? 'La dépense a peut-être déjà été imprimée. Démarrer une nouvelle impression ?'
+                : 'The expense may already have printed. Start a new print?'),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(languageCode == 'ar'
+                ? 'إلغاء'
+                : languageCode == 'fr'
+                    ? 'Annuler'
+                    : 'Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(languageCode == 'ar'
+                ? 'طباعة نسخة أخرى'
+                : languageCode == 'fr'
+                    ? 'Imprimer une autre copie'
+                    : 'Print another copy'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final freshId =
+        '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}:${DateTime.now().microsecondsSinceEpoch}:${++_expensePrintIntentSequence}';
+    await _dispatchWithFeedback(
+      context: context,
+      requestId: freshId,
+      expense: expense,
+      profile: profile,
+      locale: locale,
+    );
+  }
+
+  static Future<void> _retryIntent({
+    required BuildContext context,
+    required String requestId,
+    required Expense expense,
+    required StoreProfile profile,
+    required Locale locale,
+  }) async {
+    final printKey =
+        '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}';
+    if (!_printingExpenseKeys.add(printKey)) return;
+    try {
+      await _dispatchWithFeedback(
+        context: context,
+        requestId: requestId,
+        expense: expense,
+        profile: profile,
+        locale: locale,
+      );
+    } finally {
+      _printingExpenseKeys.remove(printKey);
+    }
+  }
+
+  static void _trimCompletedIntents() {
+    var completed = _expensePrintIntents.values
+        .where((intent) => intent.pending == null)
+        .length;
+    if (completed <= _retainedExpensePrintIntents) return;
+    for (final key in _expensePrintIntents.keys.toList(growable: false)) {
+      if (completed <= _retainedExpensePrintIntents) break;
+      if (_expensePrintIntents[key]?.pending != null) continue;
+      _expensePrintIntents.remove(key);
+      completed--;
     }
   }
 
@@ -162,6 +364,19 @@ class ExpensePdfService {
     final local = date.toLocal();
     return '${local.day.toString().padLeft(2, '0')}/${local.month.toString().padLeft(2, '0')}/${local.year}';
   }
+}
+
+class _ExpensePrintIntent {
+  const _ExpensePrintIntent._({this.pending, this.outcome});
+
+  const _ExpensePrintIntent.pending(Future<PrintDispatchOutcome> pending)
+      : this._(pending: pending);
+
+  const _ExpensePrintIntent.completed(PrintDispatchOutcome outcome)
+      : this._(outcome: outcome);
+
+  final Future<PrintDispatchOutcome>? pending;
+  final PrintDispatchOutcome? outcome;
 }
 
 class _ExpensePdfLabels {

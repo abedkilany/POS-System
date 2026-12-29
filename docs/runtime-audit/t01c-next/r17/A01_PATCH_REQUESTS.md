@@ -300,3 +300,14 @@ No printer dispatch or external delivery claim is made. Test evidence remains
 - **Fixture oracle:** With the default profile currency definitions, original amount is `LBP 1,000,000` (zero decimals) and reference value is `$11.17` (two decimals). PDF summary rows consume these exact calculated strings.
 - **Boundary:** No expense persistence or W2-owned page changes; do not round stored amounts, only format for display.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
+
+## R17-A01-W3-14 — EXP-011.retry_idempotency
+
+- **Owner:** A01 W3. Do not edit W2-owned `lib/features/expenses/expenses_page_split_01.dart`; keep retry/confirmation behavior behind `ExpensePdfService`.
+- **Scope:** Preserve the existing normalized `(storeId, expenseId)` in-flight guard and add stable same-intent replay handling for individual expense PDFs.
+- **Supported replay outcome:** `printExpenseWithIntent` uses accepted/rejected/unknown outcomes. Same-ID overlaps are suppressed by the existing guard; accepted and unknown IDs suppress replay within the 256 most recent completed process-local intents. Definite rejection clears state and enables same-ID Retry. Unknown results remain recorded and require confirmation before a fresh-ID print. Each ordinary user tap without an explicit ID starts a fresh intent. No physical or durable exactly-once guarantee is claimed.
+- **Files and exact changes:**
+  - `lib/core/services/expense_pdf_service.dart`: add stable per-intent dispatch registry, route through `PrintService.printPdfWithOutcome`, provide same-ID Retry and unknown confirmation/fresh-ID behavior in the service wrapper, and keep existing store+expense guard.
+  - `test/runtime_audit_r17_a01_w3_exp011_retry_test.dart`: controlled output checks overlap suppression, accepted replay, rejection/retry, unknown replay suppression, confirmation/fresh ID, and pre-dispatch failure without output. Selector: `EXP-011 same expense intent suppresses replay and controls retry`. Execution remains `NOT_RUN`.
+- **Boundary:** No page/UI edits, expense record changes, or print transport changes. Accepted/unknown suppression is in-memory and limited to the 256 most recent completed intents; older IDs and process restarts have no replay guarantee.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
