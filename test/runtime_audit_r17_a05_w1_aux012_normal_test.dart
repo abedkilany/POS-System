@@ -5,6 +5,8 @@ import 'package:archive/archive.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -25,6 +27,18 @@ void main() {
         dailyCount: 7,
         weeklyCount: 4,
         monthlyCount: 3,
+      );
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'r17-a05-w1-aux012-actor',
+          fullName: 'R17 AUX-012 actor',
+          username: 'r17-a05-w1-aux012-actor',
+          passwordHash: '',
+          roleId: 'r17-a05-w1-aux012-role',
+        ),
+        currentRole: 'r17-a05-w1-aux012-role',
+        permissions: {AppPermission.backupExport},
+        rememberLogin: false,
       );
       await LocalAutoBackupService.saveSettings(settings);
 
