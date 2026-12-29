@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 
 import 'package:ventio/core/contracts/application_session.dart';
@@ -15,6 +16,10 @@ import 'sync_contracts.dart';
 
 typedef AutoSnapshotProgressPresenter = void Function(
     String transport, double value, String label);
+typedef AutoLanSyncRunner = Future<UnifiedSyncResult> Function(
+  LanSyncSettings settings,
+  void Function(double value, String label)? onProgress,
+);
 
 typedef _SignalLoopWaitResult = ({
   bool changed,
@@ -144,10 +149,15 @@ class UnifiedSyncFactory {
 }
 
 class UnifiedAutoLanSyncController {
-  UnifiedAutoLanSyncController(this.store, {this.onSnapshotProgress});
+  UnifiedAutoLanSyncController(
+    this.store, {
+    this.onSnapshotProgress,
+    AutoLanSyncRunner? syncRunner,
+  }) : _syncRunner = syncRunner;
 
   final SyncSession store;
   final AutoSnapshotProgressPresenter? onSnapshotProgress;
+  final AutoLanSyncRunner? _syncRunner;
   Timer? _periodicTimer;
   Timer? _debounceTimer;
   bool _running = false;
@@ -223,7 +233,7 @@ class UnifiedAutoLanSyncController {
         settings.autoSyncEnabled &&
         settings.isClient) {
       unawaited(_signalLoop());
-      unawaited(_runClientSync());
+      unawaited(runClientSync());
     }
   }
 
@@ -254,7 +264,7 @@ class UnifiedAutoLanSyncController {
           ).waitForRealtimeSignal();
           return (changed: changed, debugLabel: null);
         },
-        onWake: _runClientSync,
+        onWake: runClientSync,
       );
     } finally {
       _signalLoopRunning = false;
@@ -298,7 +308,7 @@ class UnifiedAutoLanSyncController {
       }
       _debounceTimer?.cancel();
       _debounceTimer =
-          Timer(const Duration(seconds: 1), () => _runClientSync());
+          Timer(const Duration(seconds: 1), () => runClientSync());
     } finally {
       _workRefreshInFlight = false;
     }
@@ -326,7 +336,7 @@ class UnifiedAutoLanSyncController {
       return;
     }
     unawaited(_recoverClientSyncQueue(store));
-    unawaited(_runClientSync());
+    unawaited(runClientSync());
   }
 
   Future<void> _applySettingsChange(LanSyncSettings settings) async {
@@ -342,7 +352,7 @@ class UnifiedAutoLanSyncController {
         settings.autoSyncEnabled &&
         settings.isClient) {
       await _recoverClientSyncQueue(store);
-      await _runClientSync();
+      await runClientSync();
     }
   }
 
@@ -370,7 +380,8 @@ class UnifiedAutoLanSyncController {
         normalized.contains('استرجاع');
   }
 
-  Future<void> _runClientSync() async {
+  @visibleForTesting
+  Future<void> runClientSync() async {
     if (_running || _disposed) return;
     final settings = LanSyncSettings.load();
     if (!_lanAllowedForCurrentRole(settings) ||
@@ -387,10 +398,11 @@ class UnifiedAutoLanSyncController {
         'queue=${await LocalDatabaseService.pendingSyncQueueCountForTarget('host', readyOnly: false)}',
       );
       await store.sync.retryFailed(target: UnifiedSyncQueueTarget.host);
-      final result =
-          await UnifiedSyncFactory.lanEngine(store, settings: settings).syncNow(
-        onProgress: _snapshotOnlyProgress('LAN'),
-      );
+      final onProgress = _snapshotOnlyProgress('LAN');
+      final result = _syncRunner == null
+          ? await UnifiedSyncFactory.lanEngine(store, settings: settings)
+              .syncNow(onProgress: onProgress)
+          : await _syncRunner!(settings, onProgress);
       SyncDiagnosticsLog.add(
         '[SYNC_TRACE] autoLan:runClientSync done ok=${result.ok} '
         'pushed=${result.pushed} pulled=${result.pulled} '
