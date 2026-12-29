@@ -489,6 +489,12 @@ class AccountingService {
           String createdBy = ''}) =>
       impl.runDepreciationForAsset(
           assetId: assetId, throughDate: throughDate, createdBy: createdBy);
+  static Future<int> reverseAssetDepreciation(
+          {required String assetId,
+          required String reason,
+          String createdBy = ''}) =>
+      impl.reverseAssetDepreciation(
+          assetId: assetId, reason: reason, createdBy: createdBy);
   static Future<int> runDepreciationForAllAssets(
           {DateTime? throughDate, String createdBy = ''}) =>
       impl.runDepreciationForAllAssets(

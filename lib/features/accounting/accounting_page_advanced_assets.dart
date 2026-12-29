@@ -1,6 +1,180 @@
 part of 'accounting_page.dart';
 
 extension _AdvancedAssets on _AdvancedAccountingTabState {
+  Future<void> _reverseAssetDepreciationDialog(
+      AdvancedAccountingItem asset) async {
+    widget.store.security.requirePermission(AppPermission.accountingManage);
+    if (!mounted) return;
+    final tr = AppLocalizations.of(context);
+    final reason = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(_accountingUiText(
+          context,
+          'عكس إهلاك الأصل',
+          'Reverse asset depreciation',
+          'Annuler l’amortissement de l’immobilisation',
+        )),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_accountingUiText(
+              context,
+              'سيُعكس كل قسط إهلاك نشط لهذا الأصل بقيود مرتبطة. ستبقى القيود وسجلات الإهلاك الأصلية محفوظة في التاريخ.',
+              'Every active depreciation installment for this asset will be reversed with a linked journal. Original journal and schedule history will be retained.',
+              'Chaque échéance d’amortissement active de cette immobilisation sera annulée par une écriture liée. Les écritures et l’historique d’origine seront conservés.',
+            )),
+            const SizedBox(height: 12),
+            TextField(
+              controller: reason,
+              decoration: InputDecoration(labelText: tr.text('notes')),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr.text('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(_accountingUiText(
+              context,
+              'عكس الإهلاك',
+              'Reverse depreciation',
+              'Annuler l’amortissement',
+            )),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    final user = widget.store.security.activeUser;
+    final actor = user?.fullName.trim().isNotEmpty == true
+        ? user!.fullName.trim()
+        : widget.store.security.currentRole;
+    try {
+      final reversedCount = await AccountingService.reverseAssetDepreciation(
+        assetId: asset.id,
+        reason: reason.text,
+        createdBy: actor,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(_accountingUiText(
+            context,
+            reversedCount == 0
+                ? 'لا توجد أقساط إهلاك نشطة لعكسها.'
+                : 'تم عكس $reversedCount قسط إهلاك مع حفظ السجل.',
+            reversedCount == 0
+                ? 'There are no active depreciation installments to reverse.'
+                : '$reversedCount depreciation installment(s) reversed with history preserved.',
+            reversedCount == 0
+                ? 'Aucune échéance d’amortissement active à annuler.'
+                : '$reversedCount échéance(s) annulée(s), historique conservé.',
+          )),
+        ),
+      );
+      _refresh(force: true);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString().replaceFirst('Bad state: ', '')),
+        ),
+      );
+    }
+  }
+
+  Future<void> _reverseFixedAssetAcquisitionDialog(
+      AdvancedAccountingItem asset) async {
+    widget.store.security.requirePermission(AppPermission.accountingManage);
+    if (!mounted) return;
+    final tr = AppLocalizations.of(context);
+    final reason = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(_accountingUiText(
+          context,
+          'عكس اقتناء الأصل',
+          'Reverse asset acquisition',
+          'Annuler l’acquisition de l’immobilisation',
+        )),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_accountingUiText(
+              context,
+              'سيُحفظ سجل الأصل والقيد الأصليان، ويُضاف قيد عكسي مرتبط. لا يمكن عكس أصل سُجل له إهلاك.',
+              'The asset and original journal stay in history. A linked inverse journal is added. An asset with depreciation cannot be reversed here.',
+              'L’actif et l’écriture d’origine restent dans l’historique. Une écriture inverse liée est ajoutée. Une immobilisation amortie ne peut pas être annulée ici.',
+            )),
+            const SizedBox(height: 12),
+            TextField(
+              controller: reason,
+              decoration: InputDecoration(labelText: tr.text('notes')),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr.text('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(_accountingUiText(
+              context,
+              'عكس الاقتناء',
+              'Reverse acquisition',
+              'Annuler l’acquisition',
+            )),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    final user = widget.store.security.activeUser;
+    final actor = user?.fullName.trim().isNotEmpty == true
+        ? user!.fullName.trim()
+        : widget.store.security.currentRole;
+    try {
+      final reversed = await AccountingService.reverseFixedAssetAcquisition(
+        assetId: asset.id,
+        reason: reason.text,
+        createdBy: actor,
+        createdByUserId: user?.id ?? '',
+        deviceId: widget.store.runtime.identity.deviceId,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(_accountingUiText(
+            context,
+            reversed ? 'تم عكس اقتناء الأصل مع حفظ السجل.' : 'الاقتناء معكوس بالفعل.',
+            reversed
+                ? 'Asset acquisition reversed with history preserved.'
+                : 'The acquisition was already reversed.',
+            reversed
+                ? 'Acquisition annulée avec historique conservé.'
+                : 'L’acquisition était déjà annulée.',
+          )),
+        ),
+      );
+      _refresh(force: true);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString().replaceFirst('Bad state: ', '')),
+        ),
+      );
+    }
+  }
+
   Future<void> _runDepreciationForAllDialog() async {
     widget.store.security.requirePermission(AppPermission.accountingManage);
     final tr = AppLocalizations.of(context);

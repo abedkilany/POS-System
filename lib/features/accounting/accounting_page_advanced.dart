@@ -359,7 +359,29 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
                               onPressed: () =>
                                   _runDepreciationForAssetDialog(item),
                               icon: const Icon(Icons.calculate_outlined),
-                              label: Text(tr.text('depreciate')))
+                              label: Text(tr.text('depreciate'))),
+                          TextButton.icon(
+                            onPressed: () =>
+                                _reverseAssetDepreciationDialog(item),
+                            icon: const Icon(Icons.undo_outlined),
+                            label: Text(_accountingUiText(
+                              context,
+                              'عكس الإهلاك',
+                              'Reverse depreciation',
+                              'Annuler l’amortissement',
+                            )),
+                          ),
+                          TextButton.icon(
+                            onPressed: () =>
+                                _reverseFixedAssetAcquisitionDialog(item),
+                            icon: const Icon(Icons.undo_outlined),
+                            label: Text(_accountingUiText(
+                              context,
+                              'عكس الاقتناء',
+                              'Reverse acquisition',
+                              'Annuler l’acquisition',
+                            )),
+                          ),
                         ]
                       : const <Widget>[]
                   : null,
