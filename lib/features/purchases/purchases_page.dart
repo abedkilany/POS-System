@@ -14,6 +14,7 @@ import '../../core/services/page_timing_scope.dart';
 import '../../core/services/barcode_feedback_service.dart';
 import '../../core/services/local_database_service.dart';
 import '../../core/services/purchase_pdf_service.dart';
+import '../../core/services/product_barcode_generator.dart';
 import '../../core/shortcuts/app_shortcuts.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../widgets/page_data_load_indicator.dart';

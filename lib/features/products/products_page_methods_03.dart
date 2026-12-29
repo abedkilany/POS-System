@@ -85,22 +85,20 @@ extension _ProductDialogStatePart3 on _ProductDialogState {
   void _generateBarcode() {
     final used = widget.store.catalog.products
         .where((item) => item.id != widget.product?.id)
-        .map((item) => item.barcode.trim())
-        .where((item) => item.isNotEmpty)
-        .toSet();
-    var seed = DateTime.now().microsecondsSinceEpoch % 1000000000000;
-    String value;
-    do {
-      final body = seed.toString().padLeft(12, '0');
-      var sum = 0;
-      for (var index = 0; index < body.length; index++) {
-        final digit = int.parse(body[index]);
-        sum += digit * (index.isEven ? 1 : 3);
-      }
-      final checkDigit = (10 - (sum % 10)) % 10;
-      value = '$body$checkDigit';
-      seed = (seed + 1) % 1000000000000;
-    } while (used.contains(value));
+        .expand((item) => <String>[
+              item.barcode,
+              ...item.saleUnits.map((unit) => unit.barcode),
+              ...item.purchaseUnits.map((unit) => unit.barcode),
+            ])
+        .followedBy(<String>[
+          widget.product?.barcode ?? '',
+          ...?widget.product?.saleUnits.map((unit) => unit.barcode),
+          ...?widget.product?.purchaseUnits.map((unit) => unit.barcode),
+          barcodeController.text,
+        ]);
+    final value = ProductBarcodeGenerator.shared.generate(
+      existingBarcodes: used,
+    );
     setState(() => barcodeController.text = value);
   }
 

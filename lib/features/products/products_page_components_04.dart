@@ -13,21 +13,14 @@ class _SaleUnitsEditor extends StatelessWidget {
   final ValueChanged<List<_SaleUnitDraft>> onChanged;
 
   void _generateUnitBarcode(_SaleUnitDraft unit) {
-    final used = <String>{
+    final used = <String>[
       ...existingBarcodes.map((value) => value.trim()),
       ...saleUnits.map((item) => item.barcode.trim()),
-    }..remove('');
-    var seed = DateTime.now().microsecondsSinceEpoch % 1000000000000;
-    String value;
-    do {
-      final body = seed.toString().padLeft(12, '0');
-      var sum = 0;
-      for (var index = 0; index < body.length; index++) {
-        sum += int.parse(body[index]) * (index.isEven ? 1 : 3);
-      }
-      value = '$body${(10 - (sum % 10)) % 10}';
-      seed = (seed + 1) % 1000000000000;
-    } while (used.contains(value));
+      unit.barcode,
+    ];
+    final value = ProductBarcodeGenerator.shared.generate(
+      existingBarcodes: used,
+    );
     unit.barcode = value;
     onChanged(List<_SaleUnitDraft>.from(saleUnits));
   }
