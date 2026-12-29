@@ -252,7 +252,7 @@ class _CustomersPageState extends State<CustomersPage> {
           allCustomers = queriedCustomers;
         }
       }
-      final customers = allCustomers
+      final report = CustomerReceivablesReport.fromRows(allCustomers
           .where((customer) =>
               customer.id != CommerceDefaults.walkInCustomerId &&
               customer.name.trim().toLowerCase() !=
@@ -262,13 +262,11 @@ class _CustomersPageState extends State<CustomersPage> {
                 phone: customer.phone,
                 balance: widget.store.accounting.accountBalance('customer', customer.id),
               ))
-          .where((customer) => customer.balance > 0.0001)
-          .toList(growable: false)
-        ..sort((a, b) => b.balance.compareTo(a.balance));
+          );
       if (!mounted) return;
       await CustomerReceivablesPdfService.print(
         context: context,
-        customers: customers,
+        report: report,
         profile: widget.store.runtime.profile,
         locale: Localizations.localeOf(context),
       );

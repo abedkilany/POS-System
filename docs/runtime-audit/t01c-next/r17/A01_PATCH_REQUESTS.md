@@ -1,6 +1,3 @@
-
-## R17-A01-W3-05 — ACC-017.sync
-
 - **Owner:** A01 W3, coordinated by the A01 architect. Keep the change on the A01 branch; do not modify the central ledger.
 - **Scope:** Synchronize fixed-asset creation state for authorized devices in the same company. The `fixed_assets` row and its already-mapped acquisition journal and accounting audit rows are in scope. Depreciation schedule serialization remains a separate operation and is not claimed here.
 - **Files and exact changes:**
@@ -12,20 +9,86 @@
 - **Coordination:** W2-02 separately adds `cheques` to the same Phase 8 registry/catalog/order files. Integrate both non-overlapping collection additions together; preserve both mappings and their tests.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence is authored and remains `NOT_RUN` pending central review.
 
-## R17-A01-W2-08 — CSH-012.retry_idempotency (Print cash transaction receipt)
-
 The R17 shared-file ownership manifest does not assign these paths to another
-architect. W2 proposes preserving the in-flight per-receipt guard and explicit
-later reprint behavior, adding a dispatch result only for the receipt caller,
-and asking the operator before repeating an ambiguous spooler request.
+architect. W2 proposes these narrowly scoped edits so the existing Phase 8
+accounting transport carries the exact cheque row changed by `settleCheque`:
 
 | Path | Planned change | Ownership / boundary |
 | --- | --- | --- |
-| `lib/core/services/print_service.dart` | Add a result-returning receipt path while retaining legacy exception propagation for existing print callers. The receipt path maps a false/exception after dispatch to `unknown`; successful response becomes `accepted`. | A01 implementation; no exclusive cross-architect owner listed. |
-| `lib/core/services/cash_receipt_pdf_service.dart` | Return the receipt dispatch result to the indexed UI caller. | A01 implementation; no exclusive cross-architect owner listed. |
-| `lib/features/cash/cash_history_panel.dart` | Keep overlapping-tap suppression; after unknown outcome, show uncertainty and require an explicit user choice before retrying; after accepted outcome, label future action Reprint and require confirmation before a separate dispatch. | A01 indexed UI route; no exclusive cross-architect owner listed. |
-| `test/runtime_audit_r12_a06_w3_csh012_retry_concurrency_test.dart` | Extend the prior route witness to exercise unknown outcome, explicit retry choice, known acceptance, later explicit reprint, and overlapping-tap suppression with a fake printer. | W2 witness update; no test execution. |
+| `lib/core/services/local_database_service.dart` | Add the `cheques` collection to both Phase 8 snapshot table maps. | A01 implementation; no exclusive cross-architect owner listed. |
+| `lib/core/snapshot/unified_snapshot.dart` | Include `cheques` in the existing cash/accounting snapshot section. | A01 implementation; no exclusive cross-architect owner listed. |
+| `lib/core/services/local_database_service_impl_02.dart` | Add `cheques` to full-snapshot delete/insert order and receiver insert order; retain generic updated-at delta capture and upsert behavior. | A01 implementation; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r17_a01_w2_acc012_sync_test.dart` | Add a source-to-same-company-receiver settlement-status delta witness and a foreign-company rejection assertion. | W2 witness; no test execution. |
 
-No automatic retry follows an accepted result. A later same-receipt dispatch is
-a new intent only after an explicit Reprint confirmation. Test evidence will
+No transport, company identity, permission, or dataset behavior outside cheque
+row delivery is in scope. The receiving route's existing store-id check remains
+the company-isolation guard. Test evidence will remain `NOT_RUN`.
+
+## R17-A01-W2-05 — ACC-014.reversal (Close accounting period)
+
+No source implementation patch is proposed for this key. The indexed close
+route sets a period to `closed`, stores `closed_at` and `closed_by`, and appends
+a `close_period` audit row. The service exposes no reopen or same-period
+compensation method, and the accounting-period UI offers close only. Existing
+behavior also uses the closed status to block journal reversal. Reopening would
+remove that guard, so it cannot be inferred as a safe implementation detail.
+
+The only planned artifact is
+`test/runtime_audit_r17_a01_w2_acc014_reversal_test.dart`, which records the
+closed status, closure metadata and original audit row, then checks that a
+repeated close does not duplicate or erase them. This is a bounded source/state
+witness, not reversal coverage. The exact owner decision remains whether a
+closed period may be reopened while preserving closure history, or must be
+corrected only through forward postings in a later/open period. Test evidence
+will remain `NOT_RUN`.
+
+## R17-A01-W2-06 — CSH-011.calculation (Print shift report)
+
+The R17 shared-file ownership manifest does not assign these paths to another
+architect. W2 proposes extracting the exact cash-in/cash-out aggregation used
+by the cash-shift PDF table into a small typed value object. The focused test
+will derive expected totals directly from its fixture and call the production
+PDF builder, which loads the embedded font theme.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/core/services/cash_shift_report_pdf_service.dart` | Route the summary-table totals through a deterministic `CashShiftReportTotals` value computed from movements. | A01 implementation; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r17_a01_w2_csh011_calculation_test.dart` | Assert exact fixture-derived amounts and build the production summary/detail PDFs. | W2 witness; no test execution. |
+
+The work is limited to report calculation and rendering inputs; print dispatch
+and external delivery remain outside the value oracle. Test evidence will
 remain `NOT_RUN`.
+
+## R17-A01-W2-09 — CUS-008.calculation (Print unpaid customer accounts)
+
+The assignment's `lib/data/app_store_domains_security.dart` ownership note
+routes that shared file to A03-W2; W2 will not edit it. The indexed report UI
+reads each customer balance through the accounting domain and owns the
+positive-receivable filtering. W2 proposes extracting the report's positive
+balance filter, descending sort, and displayed total into a deterministic
+report model that the PDF renderer consumes.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/features/customers/customers_page.dart` | Build the report model from the already-read non-walk-in customer balances. | A01 task route; no exclusive cross-architect owner listed. |
+| `lib/core/services/customer_receivables_pdf_service.dart` | Render rows and summary total from the same report model. | A01 implementation; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r17_a01_w2_cus008_calculation_test.dart` | Assert fixture-derived positive balances/order/total and build the production PDF. | W2 witness; no test execution. |
+
+The work does not change ledger balance ownership or print delivery. Test
+evidence will remain `NOT_RUN`.
+
+## R17-A01-W2-07 — CSH-012.calculation (Print cash transaction receipt)
+
+The R17 shared-file ownership manifest does not assign these paths to another
+architect. W2 proposes a small typed receipt field projection for the existing
+persisted transaction amount, currency, reference and direction. The focused
+test will assert exact fixture values and build the production receipt PDF
+through the embedded Arabic-font loader.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/core/services/cash_receipt_pdf_service.dart` | Route amount/currency, reference and direction rendering through `CashReceiptPdfFields.fromTransaction`. | A01 implementation; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r17_a01_w2_csh012_calculation_test.dart` | Assert exact persisted receipt fields and build the production PDF artifact. | W2 witness; no test execution. |
+
+The work does not derive or post a new amount and does not assert external
+printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
