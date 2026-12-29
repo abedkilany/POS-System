@@ -760,6 +760,25 @@ void main() {
       expect(sameIntent, <double>[40, 40]);
       expect(sequentialReplay, 40);
       expect(distinctIntent, 0);
+      await expectLater(
+        store.commerce.refundPurchaseReturnCash(
+          purchaseReturnId: returned.id,
+          amount: 39,
+          idempotencyKey: refundKey,
+          date: DateTime.utc(2026, 12, 20),
+        ),
+        throwsStateError,
+      );
+      await expectLater(
+        store.commerce.refundPurchaseReturnCash(
+          purchaseReturnId: returned.id,
+          amount: 40,
+          notes: 'Changed refund notes',
+          idempotencyKey: refundKey,
+          date: DateTime.utc(2026, 12, 20),
+        ),
+        throwsStateError,
+      );
       expect(await _refundRows(returned.id), hasLength(1));
       expect(await _refundTotal(returned.id), 40);
       expect(await _refundJournalCount(returned.id), 1);
@@ -815,6 +834,73 @@ void main() {
         expect(deltaRows.single.read<int>('pending_count'), 1);
         expect(deltaRows.single.read<int>('queue_count'), greaterThan(0));
       }
+    },
+  );
+
+  test(
+    'purchase-return refund receipt retry repairs application cache after committed service write',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _openRefundDrawer(store);
+      final returned = await _createPurchaseReturn(store);
+      final database = SqliteMigrationManager.database!;
+      final cashContext = await database.customSelect(
+        '''
+        SELECT l.id AS location_id, s.id AS session_id
+        FROM cash_locations l
+        INNER JOIN cash_drawer_sessions s ON s.cash_location_id = l.id
+        WHERE l.code = ? AND l.deleted_at = '' AND l.is_active = 1
+          AND s.status = 'open' LIMIT 1
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>(_drawerCode),
+        ],
+      ).getSingle();
+      await store.accounting.ensureLoaded();
+      const refundKey = 'r17-refund-cache-repair-key';
+      final serviceAmount = await PaymentVoucherService(database)
+          .refundPurchaseReturnCash(
+        purchaseReturnId: returned.id,
+        purchaseReturnNo: returned.purchaseNo,
+        supplierId: returned.supplierId,
+        supplierName: returned.supplierName,
+        cashLocationId: cashContext.read<String>('location_id'),
+        cashDrawerSessionId: cashContext.read<String>('session_id'),
+        requestedAmount: 40,
+        currency: store.runtime.profile.baseCurrency,
+        notes: 'Cash refund for purchase return ${returned.purchaseNo}',
+        createdBy: store.security.activeUser?.fullName ?? '',
+        createdByUserId: store.security.activeUser?.id ?? '',
+        deviceId: store.sync.deviceId,
+        branchId: store.runtime.identity.branchId,
+        storeId: store.runtime.identity.storeId,
+        refundKey: refundKey,
+        date: DateTime.utc(2026, 12, 21),
+      );
+      expect(serviceAmount, 40);
+      final accountRow = await database.customSelect(
+        "SELECT id FROM account_transactions WHERE reference_id = ? AND transaction_type = 'paymentReversal' AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(returned.id)],
+      ).getSingle();
+      final movementId = accountRow.read<String>('id');
+      expect(
+        store.accounting.transactions.any((row) => row.id == movementId),
+        isFalse,
+      );
+
+      final replay = await store.commerce.refundPurchaseReturnCash(
+        purchaseReturnId: returned.id,
+        amount: 40,
+        idempotencyKey: refundKey,
+        date: DateTime.utc(2026, 12, 21),
+      );
+      expect(replay, 40);
+      expect(
+        store.accounting.transactions.any((row) => row.id == movementId),
+        isTrue,
+      );
+      expect(await _refundRows(returned.id), hasLength(1));
+      expect(await _refundJournalCount(returned.id), 1);
     },
   );
 
