@@ -307,4 +307,100 @@ void main() {
       expect(prefs.getString('barcode_label_logo_base64'), isNull);
     },
   );
+
+  testWidgets(
+    'fresh barcode label route reloads saved fields and logo from storage',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final previous = PrintingPlatform.instance;
+      final platform = _RejectingPrintingPlatform();
+      PrintingPlatform.instance = platform;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'r17-a02-barcode-restart',
+        code: 'R17-A02-BARCODE-RESTART',
+        name: 'R17 A02 Barcode Restart',
+        stock: 0,
+      ).copyWith(barcode: 'R17A02RESTART');
+      await store.catalog.addOrUpdateProduct(product);
+
+      final supportDirectory = await getApplicationSupportDirectory();
+      final logoFile = File('${supportDirectory.path}/barcode_label_logo.png');
+      final logoExisted = await logoFile.exists();
+      final oldLogo = logoExisted ? await logoFile.readAsBytes() : null;
+      addTearDown(() async {
+        if (oldLogo != null) {
+          await logoFile.writeAsBytes(oldLogo, flush: true);
+        } else if (await logoFile.exists()) {
+          await logoFile.delete();
+        }
+      });
+      final logoData = await rootBundle.load(
+        'assets/branding/ventio_symbol_transparent.png',
+      );
+      await Directory(supportDirectory.path).create(recursive: true);
+      await logoFile.writeAsBytes(
+        Uint8List.view(
+          logoData.buffer,
+          logoData.offsetInBytes,
+          logoData.lengthInBytes,
+        ),
+        flush: true,
+      );
+
+      Future<void> openLabelPage() async {
+        await tester.pumpWidget(MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          home: Scaffold(body: BarcodeLabelsPage(store: store)),
+        ));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        await tester.tap(find.byType(Checkbox).first);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        await tester.tap(find.text('Print barcodes (1)'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      await openLabelPage();
+      final weightField = find.byType(TextField).last;
+      await tester.enterText(weightField, '12 kg');
+      await tester.tap(find.byType(SwitchListTile));
+      await tester.pump(const Duration(milliseconds: 100));
+      final firstDialog = find.byType(AlertDialog).last;
+      await tester.tap(
+        find.descendant(of: firstDialog, matching: find.text('Print')),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(platform.dispatchCount, 1);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await (await SharedPreferences.getInstance()).reload();
+      await openLabelPage();
+      final tr = AppLocalizations.of(tester.element(find.byType(AlertDialog).last));
+      expect(find.byTooltip(tr.text('barcode_remove_logo')), findsOneWidget);
+      expect(find.byType(SwitchListTile), findsOneWidget);
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        true,
+      );
+      expect(
+        tester.widget<TextField>(find.byType(TextField).last).controller?.text,
+        '12 kg',
+      );
+      expect(platform.dispatchCount, 1);
+    },
+  );
 }
