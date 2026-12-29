@@ -106,3 +106,31 @@ printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
 - **Existing helper reused:** `reverseEntryForReference(referenceType: 'fixed_asset_depreciation', referenceId: depreciationRowId)` creates the linked inverse journal. This patch must keep all per-entry reversals, schedule updates, and reversal audit writes in one outer SQLite transaction.
 - **Boundary:** No depreciation schedule synchronization or bulk all-assets depreciation behavior is included.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence remains `NOT_RUN` pending central review.
+
+Witness proposal: `test/runtime_audit_r17_a01_w1_acc016_retry_test.dart`,
+selector `replaying the selected default tax profile preserves state without a second sync event`.
+It calls the same domain method used by the indexed UI route twice with the
+same three profiles/default selection, then compares the profile JSON and
+durable `store_profile` sync event count. Execution remains NOT_RUN by plan.
+
+## R17-A01-W1-14 — SUP-002 retry idempotency
+
+Primary owner: A02-W2 (`lib/data/app_store_catalog_parties_expenses.dart`,
+implemented in the current split at
+`lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:73-145`).
+A01 does not edit this owner-exclusive file.
+
+`_SupplierDialog` returns an edited supplier to
+`suppliers_page.dart:545-570`. Replaying the same resulting supplier through
+`addOrUpdateSupplier` currently always applies `_withSyncMeta`, appends an
+`update` sync event, saves, and queues a supplier audit record. Add a semantic
+no-op guard before sync metadata and `_recordSyncChange`: compare the existing
+supplier's persisted business fields with the incoming normalized fields, and
+return without revision, sync, save, or audit side effects when they match.
+Keep a different field edit as a distinct update.
+
+Witness proposal: `test/runtime_audit_r17_a01_w1_sup002_retry_test.dart`,
+selector `replaying the same supplier edit preserves one update and its sync/audit history`.
+It snapshots the supplier row (including `updated_at` and version), sync event
+count, and flushed audit count before and after an identical replay, then has a
+separate distinct-edit witness. Execution remains NOT_RUN by plan.
