@@ -745,6 +745,12 @@ void main() {
           date: DateTime.utc(2026, 12, 20),
         ),
       ]);
+      final sequentialReplay = await store.commerce.refundPurchaseReturnCash(
+        purchaseReturnId: returned.id,
+        amount: 40,
+        idempotencyKey: refundKey,
+        date: DateTime.utc(2026, 12, 20),
+      );
       final distinctIntent = await store.commerce.refundPurchaseReturnCash(
         purchaseReturnId: returned.id,
         amount: 40,
@@ -752,6 +758,7 @@ void main() {
         date: DateTime.utc(2026, 12, 20),
       );
       expect(sameIntent, <double>[40, 40]);
+      expect(sequentialReplay, 40);
       expect(distinctIntent, 0);
       expect(await _refundRows(returned.id), hasLength(1));
       expect(await _refundTotal(returned.id), 40);

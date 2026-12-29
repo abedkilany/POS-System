@@ -504,16 +504,6 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
     if (cleanReturnId.isEmpty) {
       throw ArgumentError('Purchase return is required.');
     }
-    final refundable = await refundableCashForPurchaseReturn(cleanReturnId);
-    if (refundable <= 0.000001) return 0;
-    final requested = requestedAmount == null || !requestedAmount.isFinite
-        ? refundable
-        : requestedAmount;
-    if (requested <= 0) {
-      throw ArgumentError('Refund amount must be greater than zero.');
-    }
-    final amount = _money(min(requested, refundable));
-    if (amount <= 0) return 0;
     final cleanKey = refundKey.trim().isEmpty
         ? 'manual:${DateTime.now().microsecondsSinceEpoch}:$deviceId'
         : refundKey.trim();
@@ -524,6 +514,16 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
       variables: <Variable<Object>>[Variable<String>(refundIdempotencyKey)],
     ).getSingleOrNull();
     if (existingByKey != null) return _number(existingByKey.data['amount']);
+    final refundable = await refundableCashForPurchaseReturn(cleanReturnId);
+    if (refundable <= 0.000001) return 0;
+    final requested = requestedAmount == null || !requestedAmount.isFinite
+        ? refundable
+        : requestedAmount;
+    if (requested <= 0) {
+      throw ArgumentError('Refund amount must be greater than zero.');
+    }
+    final amount = _money(min(requested, refundable));
+    if (amount <= 0) return 0;
 
     final when = (date ?? DateTime.now()).toUtc();
     final result = await _db.transaction(() async {
