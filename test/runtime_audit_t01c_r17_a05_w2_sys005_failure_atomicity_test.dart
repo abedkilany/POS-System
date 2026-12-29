@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -7,7 +8,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
+import 'package:ventio/core/services/direct_peer_protocol.dart';
+import 'package:ventio/core/services/direct_sync_protocol_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/secure_peer_session.dart';
+import 'package:ventio/core/sync_unified/sync_contracts.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -1297,4 +1302,407 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS006-PREAPPLY-01 rejected Host snapshot chunk leaves Client identity product and pull cursor unchanged before import',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys006-failure-',
+      );
+      final db = VentioDriftDatabase(
+        NativeDatabase(
+          File('${directory.path}${Platform.pathSeparator}client.sqlite'),
+        ),
+      );
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-CLIENT',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-CLIENT',
+        branchId: 'BR-R17-A05-CLIENT',
+        deviceId: 'DV-R17-A05-W2-CLIENT',
+        hostDeviceId: 'DV-R17-A05-HOST',
+        deviceName: 'R17 A05 rebuild client',
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        deviceToken: 'r17-a05-client-token',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      final store = AppStore();
+      await store.runtime.initialize();
+      final peer = _RejectFirstSnapshotChunkPeer();
+      final session = DirectPeerRequestSession(peer);
+      try {
+        final product = Product(
+          id: 'R17-A05-SYS006-CLIENT-PRODUCT',
+          name: 'Client preimage product',
+          code: 'R17-A05-SYS006',
+          price: 29,
+          cost: 10,
+          stock: 4,
+          category: 'R17 rebuild witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        final cursor = DateTime.utc(2026, 2, 3, 4, 5, 6);
+        final priorState = await SyncDeviceStateStore.save(
+          store.runtime.identity,
+          SyncDeviceStateStore.load(store.runtime.identity).copyWith(
+            activeTransport: 'direct',
+            lastAppliedSequence: 17,
+            lastAckSequence: 17,
+            directLastAppliedHostCursor: cursor,
+            directLastAckCursor: cursor,
+            directLastAppliedSequence: 17,
+            directLastAckSequence: 17,
+            lastSyncTransport: 'direct',
+          ),
+        );
+        await LocalDatabaseService.flushPendingWrites();
+        final runtimeIdentityBefore = store.runtime.identity.toJson();
+        final durableIdentityBefore = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        final durableProductBefore = await db.customSelect(
+          'SELECT payload_json FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).getSingle();
+        final durableStateBefore = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+
+        final result = await DirectClientSyncService(store, session)
+            .rebuildFromHostSnapshot();
+        await LocalDatabaseService.flushPendingWrites();
+
+        final durableIdentityAfter = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        final durableProductAfter = await db.customSelect(
+          'SELECT payload_json FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).getSingle();
+        final durableStateAfter = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+        expect(result.ok, isFalse);
+        expect(result.message, contains('Invalid Direct snapshot chunk'));
+        expect(result.error.code, UnifiedSyncErrorCode.snapshotUnavailable);
+        expect(peer.requests.map((item) => item['requestKind']), <String>[
+          'direct_client_snapshot_manifest',
+          'direct_client_snapshot_chunk',
+        ]);
+        expect(peer.rejectedStatusCodes, <int>[503]);
+        expect(
+          store.runtime.identity.toJson(),
+          runtimeIdentityBefore,
+        );
+        expect(
+          store.catalog.productById(product.id)?.name,
+          'Client preimage product',
+        );
+        expect(
+          jsonDecode(durableIdentityAfter.read<String>('value')),
+          jsonDecode(durableIdentityBefore.read<String>('value')),
+        );
+        expect(
+          jsonDecode(durableProductAfter.read<String>('payload_json')),
+          jsonDecode(durableProductBefore.read<String>('payload_json')),
+        );
+        final stateAfter = SyncDeviceState.fromJson(
+          jsonDecode(durableStateAfter.read<String>('value'))
+              as Map<String, dynamic>,
+          store.runtime.identity,
+        );
+        expect(stateAfter.toJson(), priorState.toJson());
+        expect(stateAfter.directLastAppliedSequence, 17);
+        expect(stateAfter.directLastAckSequence, 17);
+        expect(stateAfter.directLastAppliedHostCursor, cursor);
+      } finally {
+        await session.close();
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
+      }
+    },
+  );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS006-FA-01 failed transport cursor commit after snapshot import exposes a durable business data split',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys006-late-failure-',
+      );
+      final db = VentioDriftDatabase(
+        NativeDatabase(
+          File('${directory.path}${Platform.pathSeparator}client.sqlite'),
+        ),
+      );
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-LATE-FAILURE',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-CLIENT',
+        branchId: 'BR-R17-A05-CLIENT',
+        deviceId: 'DV-R17-A05-W2-LATE-FAILURE',
+        hostDeviceId: 'DV-R17-A05-HOST',
+        deviceName: 'R17 A05 late failure client',
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        deviceToken: 'r17-a05-late-client-token',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      final store = AppStore();
+      await store.runtime.initialize();
+      final peer = _ProvideSnapshotChunksPeer(const <Map<String, dynamic>>[]);
+      final session = DirectPeerRequestSession(peer);
+      try {
+        final product = Product(
+          id: 'R17-A05-SYS006-LATE-PRODUCT',
+          name: 'Client product before rebuild',
+          code: 'R17-A05-SYS006-LATE',
+          price: 37,
+          cost: 12,
+          stock: 8,
+          category: 'R17 late failure witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        final cursor = DateTime.utc(2026, 2, 4, 5, 6, 7);
+        final stateBefore = await SyncDeviceStateStore.save(
+          store.runtime.identity,
+          SyncDeviceStateStore.load(store.runtime.identity).copyWith(
+            activeTransport: 'direct',
+            lastAppliedSequence: 23,
+            lastAckSequence: 23,
+            directLastAppliedHostCursor: cursor,
+            directLastAckCursor: cursor,
+            directLastAppliedSequence: 23,
+            directLastAckSequence: 23,
+            lastSyncTransport: 'direct',
+          ),
+        );
+        await LocalDatabaseService.flushPendingWrites();
+
+        final snapshotProduct =
+            product.copyWith(name: 'Host snapshot product after apply');
+        await store.catalog.addOrUpdateProduct(snapshotProduct);
+        final snapshotChunks = await store.sync.exportSnapshotChunks(
+          kind: 'full_store',
+        );
+        expect(snapshotChunks, isNotEmpty);
+        await store.catalog.addOrUpdateProduct(product);
+        await LocalDatabaseService.flushPendingWrites();
+        peer.replaceChunks(snapshotChunks);
+
+        Future<List<Map<String, Object?>>> rows(String table) async =>
+            (await db.customSelect('SELECT * FROM $table').get())
+                .map((row) => row.data)
+                .toList(growable: false);
+
+        final productsBefore = await rows('products');
+        final syncEventsBefore = await rows('sync_events');
+        final pendingChangesBefore = await rows('pending_sync_changes');
+        final syncQueueBefore = await rows('sync_queue');
+        final identityBeforeRows = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        final stateRowBefore = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+        final stateMirrorBefore = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+        final productPayloadBefore = jsonDecode(
+          (await db.customSelect(
+            'SELECT payload_json FROM products WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(product.id)],
+          ).getSingle()).read<String>('payload_json'),
+        ) as Map<String, dynamic>;
+        final runtimeIdentityBefore = store.runtime.identity.toJson();
+        const trigger = 'r17_a05_sys006_abort_post_import_sync_state';
+        await db.customStatement('''
+          CREATE TRIGGER $trigger BEFORE INSERT ON settings
+          WHEN NEW.key = 'host_authoritative_sync_device_state_v1'
+          BEGIN SELECT RAISE(ABORT, 'injected post-import transport cursor commit failure'); END
+        ''');
+
+        final result = await DirectClientSyncService(store, session)
+            .rebuildFromHostSnapshot();
+        await LocalDatabaseService.flushPendingWrites();
+
+        final productsAfter = await rows('products');
+        final syncEventsAfter = await rows('sync_events');
+        final pendingChangesAfter = await rows('pending_sync_changes');
+        final syncQueueAfter = await rows('sync_queue');
+        final identityAfterRow = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        final stateRowAfter = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+        final stateMirrorAfter = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+        final stateAfter = SyncDeviceStateStore.load(store.runtime.identity);
+        final productPayloadAfter = jsonDecode(
+          (await db.customSelect(
+            'SELECT payload_json FROM products WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(product.id)],
+          ).getSingle()).read<String>('payload_json'),
+        ) as Map<String, dynamic>;
+        expect(result.ok, isFalse);
+        expect(result.message, contains('injected post-import transport cursor commit failure'));
+        expect(result.error.code, UnifiedSyncErrorCode.snapshotUnavailable);
+        expect(peer.requests.map((item) => item['requestKind']), <String>[
+          'direct_client_snapshot_manifest',
+          ...List<String>.generate(
+            snapshotChunks.length,
+            (_) => 'direct_client_snapshot_chunk',
+          ),
+        ]);
+        expect(peer.requests.any((item) => item['requestKind'] == 'direct_client_ack'),
+            isFalse);
+        expect(runtimeIdentityBefore['storeId'], store.runtime.identity.storeId);
+        expect(productPayloadBefore['name'], 'Client product before rebuild');
+        expect(productPayloadAfter['name'], 'Host snapshot product after apply');
+        expect(store.catalog.productById(product.id)?.name,
+            'Host snapshot product after apply');
+        final identityBeforeJson = jsonDecode(
+          identityBeforeRows.read<String>('value'),
+        ) as Map<String, dynamic>;
+        final identityAfterJson = jsonDecode(
+          identityAfterRow.read<String>('value'),
+        ) as Map<String, dynamic>;
+        for (final key in <String>[
+          'storeId',
+          'branchId',
+          'deviceId',
+          'deviceRole',
+          'hostDeviceId',
+          'deviceToken',
+        ]) {
+          expect(identityAfterJson[key], identityBeforeJson[key]);
+        }
+        expect(productsAfter, isNot(productsBefore));
+        expect(syncEventsAfter, syncEventsBefore);
+        expect(pendingChangesAfter, pendingChangesBefore);
+        expect(syncQueueAfter, syncQueueBefore);
+        expect(stateAfter.toJson(), stateBefore.toJson());
+        expect(stateAfter.directLastAppliedSequence, 23);
+        expect(stateAfter.directLastAckSequence, 23);
+        expect(stateAfter.directLastAppliedHostCursor, cursor);
+        expect(
+          stateRowAfter.read<String>('value'),
+          stateRowBefore.read<String>('value'),
+        );
+        expect(
+          stateMirrorAfter.read<String>('value'),
+          stateMirrorBefore.read<String>('value'),
+        );
+      } finally {
+        await session.close();
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
+      }
+    },
+  );
+}
+
+class _RejectFirstSnapshotChunkPeer implements SecurePeerSession {
+  final StreamController<Map<String, dynamic>> _messages =
+      StreamController<Map<String, dynamic>>.broadcast();
+  final requests = <Map<String, dynamic>>[];
+  final rejectedStatusCodes = <int>[];
+
+  @override
+  String get transportType => 'direct';
+
+  @override
+  Stream<Map<String, dynamic>> get messages => _messages.stream;
+
+  @override
+  Future<void> send(String type, Map<String, dynamic> payload) async {
+    if (type != 'direct_request') return;
+    requests.add(Map<String, dynamic>.from(payload));
+    final kind = (payload['requestKind'] ?? '').toString();
+    if (kind == 'direct_client_snapshot_manifest') {
+      _messages.add(<String, dynamic>{
+        'type': 'direct_response',
+        'requestId': payload['requestId'],
+        'ok': true,
+        'totalChunks': 1,
+      });
+    } else if (kind == 'direct_client_snapshot_chunk') {
+      rejectedStatusCodes.add(503);
+      _messages.add(<String, dynamic>{
+        'type': 'direct_response',
+        'requestId': payload['requestId'],
+        'ok': false,
+        'statusCode': 503,
+        'error': 'Host snapshot chunk returned HTTP 503.',
+      });
+    }
+  }
+
+  @override
+  Future<void> close() => _messages.close();
+}
+
+class _ProvideSnapshotChunksPeer implements SecurePeerSession {
+  _ProvideSnapshotChunksPeer(this._chunks);
+
+  final StreamController<Map<String, dynamic>> _messages =
+      StreamController<Map<String, dynamic>>.broadcast();
+  List<Map<String, dynamic>> _chunks;
+  final requests = <Map<String, dynamic>>[];
+
+  void replaceChunks(List<Map<String, dynamic>> chunks) {
+    _chunks = chunks;
+  }
+
+  @override
+  String get transportType => 'direct';
+
+  @override
+  Stream<Map<String, dynamic>> get messages => _messages.stream;
+
+  @override
+  Future<void> send(String type, Map<String, dynamic> payload) async {
+    if (type != 'direct_request') return;
+    requests.add(Map<String, dynamic>.from(payload));
+    final kind = (payload['requestKind'] ?? '').toString();
+    final response = <String, dynamic>{
+      'type': 'direct_response',
+      'requestId': payload['requestId'],
+      'ok': true,
+    };
+    if (kind == 'direct_client_snapshot_manifest') {
+      response['totalChunks'] = _chunks.length;
+    } else if (kind == 'direct_client_snapshot_chunk') {
+      final index = (payload['index'] as num).toInt();
+      response['chunk'] = _chunks[index];
+    } else if (kind == 'direct_client_ack') {
+      response['acknowledged'] = true;
+    }
+    _messages.add(response);
+  }
+
+  @override
+  Future<void> close() => _messages.close();
 }
