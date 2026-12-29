@@ -150,6 +150,7 @@ class UnifiedSnapshotCatalog {
       'paymentAccounts',
       'cheques',
       'fixedAssets',
+      'fixedAssetDepreciation',
       'cashLocations',
       'cashDrawerSessions',
       'cashTransfers',
