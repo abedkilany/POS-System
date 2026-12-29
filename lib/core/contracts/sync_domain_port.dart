@@ -50,6 +50,12 @@ abstract class SyncDomainPort {
     Duration retention = const Duration(days: 30),
   });
   Future<void> recordPhase8AccountingMutationForSync();
+  Future<void> recordBusinessChange({
+    required String entityType,
+    required String entityId,
+    required String operation,
+    required Map<String, dynamic> payload,
+  });
   Future<void> recoverPhase8AccountingSyncAfterStartup();
   Future<Map<String, int>> compactSyncedHistoryForMaintenance({
     int keepRecentSyncedChanges = SyncHistoryPolicy.keepRecentChanges,

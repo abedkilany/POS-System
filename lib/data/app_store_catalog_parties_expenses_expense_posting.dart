@@ -397,7 +397,10 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
     }
   }
 
-  Future<void> addOrUpdateExpense(Expense expense) async {
+  Future<void> addOrUpdateExpense(
+    Expense expense, {
+    String? requestId,
+  }) async {
     requirePermission(AppPermission.expensesManage);
     if (expense.title.trim().isEmpty ||
         expense.category.trim().isEmpty ||
@@ -412,6 +415,18 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
     bool isCreate = false;
     late Expense syncedExpense;
     if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
+      final createIntentKey = _createIntentKey('expense_draft', requestId);
+      final createIntentFingerprint = _createIntentFingerprint(<Object?>[
+        expense.id,
+        expense.title.trim(),
+        expense.category.trim(),
+        expense.amount,
+        expense.originalAmount,
+        expense.originalCurrency,
+        expense.exchangeRateAtEntry,
+        expense.date.toUtc().toIso8601String(),
+        expense.notes,
+      ]);
       Expense? candidate;
       // Read the authoritative row in the transaction rather than treating
       // a paginated cache miss as a new expense.
@@ -425,7 +440,20 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
         preparePayload: () async {
           requirePermission(AppPermission.expensesManage);
           final current = await BusinessSqliteStore.readExpenseById(db, expense.id);
+          if (createIntentKey != null &&
+              await _isCommittedCreateIntent(
+                db,
+                createIntentKey,
+                createIntentFingerprint,
+              )) {
+            return null;
+          }
           isCreate = current == null;
+          if (createIntentKey != null && current != null) {
+            throw StateError(
+              'Expense ID already exists for a different create request.',
+            );
+          }
           if (current != null) {
             if (!current.isDraft || current.isDeleted) {
               throw StateError('Only active draft expenses can be edited.');
@@ -454,6 +482,13 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
           syncedExpense = candidate!;
           await BusinessSqliteStore.upsertEntityPayload(
             db, BusinessSqliteStore.expensesKey, syncedExpense.toJson());
+          if (isCreate && createIntentKey != null) {
+            await _saveCreateIntent(
+              db,
+              createIntentKey,
+              createIntentFingerprint,
+            );
+          }
           await AuditLogger.record(
             transactionDatabase: db,
             entityType: 'expense',
@@ -477,6 +512,9 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
       final index = _expenseIndexForId(syncedExpense.id);
       _putExpenseAtIndex(syncedExpense, index == -1 ? _expenses.length : index);
     } else {
+      if (requestId != null) {
+        throw StateError('Durable expense draft replay requires SQLite.');
+      }
       final now = DateTime.now();
       final index = _expenseIndexForId(expense.id);
       isCreate = index == -1;

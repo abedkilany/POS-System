@@ -495,6 +495,13 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
           message:
               'Host devices cannot pair as LAN Clients. Use Transfer Host instead.');
     }
+    final pairingCode = code.trim();
+    if (pairingCode.isEmpty) {
+      return const LanSyncResult(
+        ok: false,
+        message: 'Enter a LAN pairing code.',
+      );
+    }
     // A Client may configure both LAN and Direct transports. Pairing LAN only
     // prepares another delivery method; the active transport still decides
     // which one auto-sync runs.
@@ -505,7 +512,7 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
       final request = await client.post(host.trim(), port, '/pairing/claim');
       request.headers.contentType = ContentType.json;
       request.write(jsonEncode({
-        'code': code.trim(),
+        'code': pairingCode,
         'deviceId': store.sync.deviceId,
         'deviceName': store.runtime.identity.deviceName,
         'platform': store.runtime.identity.platform.name,

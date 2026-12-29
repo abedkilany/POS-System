@@ -669,14 +669,31 @@ extension _AppStoreWarehouseCashTransfersRefunds on AppStore {
     if (returned == null || returned.isDeleted || !returned.isPurchaseReturn) {
       throw StateError('Purchase return is not available for refund.');
     }
-    final refundable = await refundablePurchaseReturnCashAmount(returned.id);
-    if (refundable <= 0.000001) return 0;
-    final context = await _openCashVoucherContext();
     final refundKey = idempotencyKey.trim().isEmpty
         ? 'manual:${DateTime.now().microsecondsSinceEpoch}:$_deviceId'
         : idempotencyKey.trim();
+    final normalizedNotes = notes.trim().isEmpty
+        ? 'Cash refund for purchase return ${returned.purchaseNo}'
+        : notes.trim();
+    final paymentService = PaymentVoucherService(sqliteDb);
+    final receipt = await paymentService.readPurchaseReturnCashRefundReceipt(
+      purchaseReturnId: returned.id,
+      requestedAmount: amount,
+      currency: storeProfile.baseCurrency,
+      notes: normalizedNotes,
+      refundKey: refundKey,
+      date: date,
+    );
+    if (receipt != null) {
+      await _refreshAccountTransactionsFromSqlite();
+      await refreshAfterDatabaseChange(AppStore._purchasesKey);
+      return receipt;
+    }
+    final refundable = await refundablePurchaseReturnCashAmount(returned.id);
+    if (refundable <= 0.000001) return 0;
+    final context = await _openCashVoucherContext();
     final refunded =
-        await PaymentVoucherService(sqliteDb).refundPurchaseReturnCash(
+        await paymentService.refundPurchaseReturnCash(
       purchaseReturnId: returned.id,
       purchaseReturnNo: returned.purchaseNo,
       supplierId: returned.supplierId,
@@ -685,9 +702,7 @@ extension _AppStoreWarehouseCashTransfersRefunds on AppStore {
       cashDrawerSessionId: context['sessionId'] ?? '',
       requestedAmount: amount,
       currency: storeProfile.baseCurrency,
-      notes: notes.trim().isEmpty
-          ? 'Cash refund for purchase return ${returned.purchaseNo}'
-          : notes.trim(),
+      notes: normalizedNotes,
       createdBy: _actorName(),
       createdByUserId: _activeUser?.id ?? '',
       deviceId: _deviceId,

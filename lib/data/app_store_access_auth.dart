@@ -213,87 +213,16 @@ extension _AppStoreSplitAccessAuth on AppStore {
     required String fullName,
     required String username,
     required String password,
-  }) async {
-    final cleanName = fullName.trim().isEmpty ? 'Admin' : fullName.trim();
-    final cleanUsername = username.trim().toLowerCase();
-    final cleanPassword = password.trim();
-    if (cleanUsername.length < 3) {
-      throw ArgumentError('Username must be at least 3 characters.');
-    }
-    if (cleanPassword.length < 6) {
-      throw ArgumentError('Password must be at least 6 characters.');
-    }
-    if (_users.isNotEmpty && !_hasOnlyLegacyDefaultAdminUser) {
-      throw StateError('Initial administrator setup is already complete.');
-    }
-    final now = DateTime.now();
-    final platform = _detectPlatform();
-    if (platform == AppPlatformType.web) {
-      throw StateError(
-        'Web devices cannot create a Host. Use Connect to Store from Web.',
+    String? requestId,
+  }) =>
+      StoreBootstrapService.completeInitialAdminSetup(
+        this,
+        fullName: fullName,
+        username: username,
+        password: password,
+        requestId: requestId ??
+            'legacy-bootstrap-${appIdentity.deviceId}-${DateTime.now().microsecondsSinceEpoch}',
       );
-    }
-    final legacyIndex = _hasOnlyLegacyDefaultAdminUser ? 0 : -1;
-    if (legacyIndex == -1 &&
-        _users.any(
-          (user) => user.username.trim().toLowerCase() == cleanUsername,
-        )) {
-      throw StateError('Username already exists.');
-    }
-    final passwordHash = await _hashPasswordAsync(cleanPassword);
-    final hostIdentity = _normalizedLocalIdentity(
-      appIdentity.copyWith(
-        deviceRole: DeviceRole.host,
-        syncMode: appIdentity.syncMode == SyncMode.directConnected ||
-                appIdentity.syncMode == SyncMode.marketplaceEnabled
-            ? appIdentity.syncMode
-            : SyncMode.lanOnly,
-        hostDeviceId: '',
-        platform: platform,
-        updatedAt: now,
-      ),
-    );
-    _assertSafeRoleTransition(
-      hostIdentity,
-      source: 'initial Host registration',
-      allowInitialHostRegistration: true,
-    );
-    _assertLanDirectRoleRules(hostIdentity,
-        source: 'initial Host registration');
-    _appIdentity = hostIdentity;
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(hostIdentity.toJson()),
-    );
-    final adminUser = legacyIndex == -1
-        ? AppUser(
-            id: 'admin_${now.microsecondsSinceEpoch}',
-            fullName: cleanName,
-            username: cleanUsername,
-            passwordHash: passwordHash,
-            roleId: 'admin',
-            isSystem: true,
-            createdAt: now,
-            updatedAt: now,
-            lastLoginAt: now,
-          )
-        : _users[legacyIndex].copyWith(
-            fullName: cleanName,
-            username: cleanUsername,
-            passwordHash: passwordHash,
-            updatedAt: now,
-            lastLoginAt: now,
-          );
-    if (legacyIndex == -1) {
-      _users.add(adminUser);
-    } else {
-      _users[legacyIndex] = adminUser;
-    }
-    _activeUser = adminUser;
-    await LocalDatabaseService.setString(AppStore._activeUserKey, adminUser.id);
-    await _saveRolesAndUsers();
-    notifyListeners();
-  }
 
   Future<void> recoverOnlineStoreOwnerIdentity({
     required String storeId,

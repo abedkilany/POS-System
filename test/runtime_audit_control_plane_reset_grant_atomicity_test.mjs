@@ -21,9 +21,10 @@ function adminToken() {
   return `${payload}.${signature}`;
 }
 
-test('failed reset-grant insertion leaves the prior grant active (R66)', async () => {
+test('failed replacement-grant statement leaves the prior grant active (R66)', async () => {
   const originalQuery = pg.Pool.prototype.query;
   let priorGrantActive = true;
+  const grantStatements = [];
   pg.Pool.prototype.query = async function (text) {
     const statement = String(text).trim().toLowerCase();
     if (statement.includes('from auth_sessions')) {
@@ -42,11 +43,8 @@ test('failed reset-grant insertion leaves the prior grant active (R66)', async (
         }],
       };
     }
-    if (statement.startsWith('update password_reset_grants')) {
-      priorGrantActive = false;
-      return { rows: [] };
-    }
-    if (statement.startsWith('insert into password_reset_grants')) {
+    if (statement.startsWith('with created_grant as')) {
+      grantStatements.push(statement);
       throw new Error('injected reset-grant insert failure');
     }
     return { rows: [] };
@@ -77,6 +75,8 @@ test('failed reset-grant insertion leaves the prior grant active (R66)', async (
     assert.equal(response.statusCode, 500);
     assert.equal(priorGrantActive, true,
       'a failed new grant must not invalidate the existing usable grant');
+    assert.equal(grantStatements.length, 1,
+      'grant creation and prior-grant retirement must use one atomic SQL statement');
   } finally {
     pg.Pool.prototype.query = originalQuery;
   }

@@ -174,8 +174,24 @@ extension _DatabasePageStatePart3 on _DatabasePageState {
     if (!widget.store.security.canManageDatabase) return;
     if (!await _ensureDatabaseMutationAuthorization()) return;
     final changedKey = _selectedKey;
-    await LocalDatabaseService.setString(changedKey, value);
-    await _auditDatabaseMutation('raw_write', details: 'key=$changedKey');
+    final user = widget.store.security.activeUser;
+    final identity = widget.store.runtime.identity;
+    await LocalDatabaseService.setStringWithAudit(
+      key: changedKey,
+      value: value,
+      entityId: changedKey,
+      action: 'raw_write',
+      summary: 'Database maintenance mutation',
+      details: 'key=$changedKey',
+      userId: user?.id ?? '',
+      userName: user?.username ?? '',
+      storeId: identity.storeId,
+      branchId: identity.branchId,
+      sessionId: widget.store.sync.deviceId,
+      traceId: widget.store.sync.deviceId,
+      deviceId: widget.store.sync.deviceId,
+      sourceModule: 'database',
+    );
     await widget.store.runtime.refreshAfterDatabaseChange(changedKey);
     await _reload();
     if (!mounted) return;
@@ -274,8 +290,23 @@ extension _DatabasePageStatePart3 on _DatabasePageState {
     if (confirmed != true) return;
     if (!await _ensureDatabaseMutationAuthorization()) return;
     final changedKey = _selectedKey;
-    await LocalDatabaseService.deleteString(changedKey);
-    await _auditDatabaseMutation('delete_key', details: 'key=$changedKey');
+    final user = widget.store.security.activeUser;
+    final identity = widget.store.runtime.identity;
+    await LocalDatabaseService.deleteStringWithAudit(
+      key: changedKey,
+      entityId: changedKey,
+      action: 'delete_key',
+      summary: 'Database maintenance mutation',
+      details: 'key=$changedKey',
+      userId: user?.id ?? '',
+      userName: user?.username ?? '',
+      storeId: identity.storeId,
+      branchId: identity.branchId,
+      sessionId: widget.store.sync.deviceId,
+      traceId: widget.store.sync.deviceId,
+      deviceId: widget.store.sync.deviceId,
+      sourceModule: 'database',
+    );
     await widget.store.runtime.refreshAfterDatabaseChange(changedKey);
     await _reload();
   }

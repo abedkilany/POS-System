@@ -13,6 +13,8 @@ class _AdvancedAccountingTab extends StatefulWidget {
 class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
   late Future<_AdvancedAccountingData> _future;
   int _lastSeenRevision = -1;
+  _PendingCashLocationRequest? _pendingCashLocationRequest;
+  _PendingPaymentAccountRequest? _pendingPaymentAccountRequest;
 
   @override
   void initState() {
@@ -357,7 +359,29 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
                               onPressed: () =>
                                   _runDepreciationForAssetDialog(item),
                               icon: const Icon(Icons.calculate_outlined),
-                              label: Text(tr.text('depreciate')))
+                              label: Text(tr.text('depreciate'))),
+                          TextButton.icon(
+                            onPressed: () =>
+                                _reverseAssetDepreciationDialog(item),
+                            icon: const Icon(Icons.undo_outlined),
+                            label: Text(_accountingUiText(
+                              context,
+                              'عكس الإهلاك',
+                              'Reverse depreciation',
+                              'Annuler l’amortissement',
+                            )),
+                          ),
+                          TextButton.icon(
+                            onPressed: () =>
+                                _reverseFixedAssetAcquisitionDialog(item),
+                            icon: const Icon(Icons.undo_outlined),
+                            label: Text(_accountingUiText(
+                              context,
+                              'عكس الاقتناء',
+                              'Reverse acquisition',
+                              'Annuler l’acquisition',
+                            )),
+                          ),
                         ]
                       : const <Widget>[]
                   : null,
@@ -375,6 +399,44 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
       },
     );
   }
+}
+
+class _PendingCashLocationRequest {
+  const _PendingCashLocationRequest({
+    required this.code,
+    required this.name,
+    required this.type,
+    required this.notes,
+    required this.isDefault,
+    required this.bindToCurrentDevice,
+  });
+
+  final String code;
+  final String name;
+  final String type;
+  final String notes;
+  final bool isDefault;
+  final bool bindToCurrentDevice;
+}
+
+class _PendingPaymentAccountRequest {
+  const _PendingPaymentAccountRequest({
+    required this.requestId,
+    required this.name,
+    required this.type,
+    required this.accountId,
+    required this.isDefault,
+    required this.storeId,
+    required this.branchId,
+  });
+
+  final String requestId;
+  final String name;
+  final String type;
+  final String accountId;
+  final bool isDefault;
+  final String storeId;
+  final String branchId;
 }
 
 class _AdvancedAccountingData {

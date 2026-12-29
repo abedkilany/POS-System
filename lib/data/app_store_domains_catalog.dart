@@ -47,15 +47,21 @@ final class _CatalogDomain implements CatalogDomainPort {
   Future<void> ensureProductPricesLoaded() =>
       _store._ensureProductPricesLoadedImpl();
   @override
-  Future<void> addOrUpdateProduct(Product product) =>
-      _AppStoreSplitCatalogPartiesExpenses(_store).addOrUpdateProduct(product);
+  Future<void> addOrUpdateProduct(Product product, {String? requestId}) =>
+      _AppStoreSplitCatalogPartiesExpenses(_store)
+          .addOrUpdateProduct(product, requestId: requestId);
+  @override
+  Future<void> updateProductBarcodesAtomically(Map<String, String> barcodes) =>
+      _AppStoreSplitCatalogPartiesExpenses(_store)
+          .updateProductBarcodesAtomically(barcodes);
   @override
   Future<void> addOrUpdateCategory(CatalogItem item) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store)
           .addOrUpdateCategory(item);
   @override
-  Future<void> addOrUpdateBrand(CatalogItem item) =>
-      _AppStoreCatalogPartiesExpensesCatalogParties(_store).addOrUpdateBrand(item);
+  Future<void> addOrUpdateBrand(CatalogItem item, {String? requestId}) =>
+      _AppStoreCatalogPartiesExpensesCatalogParties(_store)
+          .addOrUpdateBrand(item, requestId: requestId);
   @override
   Future<void> addOrUpdateUnit(CatalogItem item) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store).addOrUpdateUnit(item);
@@ -157,6 +163,7 @@ final class _CatalogDomain implements CatalogDomainPort {
     required double percentage,
     required bool increase,
     String unitId = 'base',
+    String? requestId,
   }) =>
       _AppStoreSplitPricingCosting(_store).bulkAdjustProductPrices(
         productIds: productIds,
@@ -164,6 +171,7 @@ final class _CatalogDomain implements CatalogDomainPort {
         percentage: percentage,
         increase: increase,
         unitId: unitId,
+        requestId: requestId,
       );
   @override
   Future<void> setProductPriceOverride({

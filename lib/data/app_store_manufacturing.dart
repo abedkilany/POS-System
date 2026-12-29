@@ -471,8 +471,30 @@ extension _AppStoreSplitManufacturing on AppStore {
     required double outputQuantity,
     required List<BillOfMaterialsLine> components,
     String notes = '',
+    String? requestId,
   }) async {
     requirePermission(AppPermission.inventoryManufacturingManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    final intentKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null
+        ? _createIntentKey('bom_update', requestId)
+        : null;
+    final fingerprint = _createIntentFingerprint(<Object?>[
+      id,
+      name.trim(),
+      outputProductId,
+      outputQuantity,
+      <Object?>[
+        for (final line in components) <Object?>[line.productId, line.quantity],
+      ],
+      notes.trim(),
+    ]);
+    if (sqliteDb != null &&
+        LocalDatabaseService.isSqliteAuthoritative &&
+        await _isCommittedCreateIntent(sqliteDb, intentKey, fingerprint)) {
+      return (await BusinessSqliteStore.readBillOfMaterials(sqliteDb))
+          .singleWhere((item) => item.id == id);
+    }
     final index = _billsOfMaterials.indexWhere((item) => item.id == id);
     if (index == -1 || _billsOfMaterials[index].isDeleted) {
       throw ArgumentError('BOM was not found.');
@@ -520,31 +542,46 @@ extension _AppStoreSplitManufacturing on AppStore {
       now,
       isCreate: false,
     );
-    final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
       try {
-        await sqliteDb.transaction(() async {
-          await BusinessSqliteStore.upsertBillOfMaterialsPayloadInTransaction(
-            sqliteDb,
-            updated.toJson(),
-            id: updated.id,
-            payloadJson: jsonEncode(updated.toJson()),
-            createdAt: updated.createdAt.toIso8601String(),
-            updatedAt: updated.updatedAt.toIso8601String(),
-            deletedAt: updated.deletedAt?.toIso8601String() ?? '',
-            sortIndex: index,
-          );
-          // A name, note, quantity, or component-cost edit does not change
-          // the semantic inventory account of any product. Do not block
-          // harmless metadata edits because of an unrelated old GL drift.
-          if (_bomChangesInventoryClassification(previous, updated)) {
-            await _reconcileInventoryAccountsAfterBomChange(
-              updated,
-              database: sqliteDb,
-              withinExistingTransaction: true,
+        final changed = await _persistBusinessAndSync(
+          sqliteDb,
+          entityType: 'bill_of_materials',
+          entityId: updated.id,
+          operation: 'update',
+          payload: updated.toJson(),
+          preparePayload: () async =>
+              await _isCommittedCreateIntent(sqliteDb, intentKey, fingerprint)
+                  ? null
+                  : updated.toJson(),
+          writeBusiness: () async {
+            await BusinessSqliteStore.upsertBillOfMaterialsPayloadInTransaction(
+              sqliteDb,
+              updated.toJson(),
+              id: updated.id,
+              payloadJson: jsonEncode(updated.toJson()),
+              createdAt: updated.createdAt.toIso8601String(),
+              updatedAt: updated.updatedAt.toIso8601String(),
+              deletedAt: updated.deletedAt?.toIso8601String() ?? '',
+              sortIndex: index,
             );
-          }
-        });
+            // A name, note, quantity, or component-cost edit does not change
+            // the semantic inventory account of any product. Do not block
+            // harmless metadata edits because of an unrelated old GL drift.
+            if (_bomChangesInventoryClassification(previous, updated)) {
+              await _reconcileInventoryAccountsAfterBomChange(
+                updated,
+                database: sqliteDb,
+                withinExistingTransaction: true,
+              );
+            }
+            await _saveCreateIntent(sqliteDb, intentKey, fingerprint);
+          },
+        );
+        if (!changed) {
+          return (await BusinessSqliteStore.readBillOfMaterials(sqliteDb))
+              .singleWhere((item) => item.id == id);
+        }
       } catch (_) {
         _forgetSqliteDirtyBusinessRow(
             AppStore._billsOfMaterialsKey, updated.id);
@@ -552,13 +589,6 @@ extension _AppStoreSplitManufacturing on AppStore {
       }
       _forgetSqliteDirtyBusinessRow(AppStore._billsOfMaterialsKey, updated.id);
       _billsOfMaterials[index] = updated;
-      _recordSyncChange(
-        entityType: 'bill_of_materials',
-        entityId: updated.id,
-        operation: 'update',
-        payload: updated.toJson(),
-      );
-      await _saveDirty(sync: true);
     } else {
       _billsOfMaterials[index] = updated;
       _recordSyncChange(

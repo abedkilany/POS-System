@@ -22,9 +22,52 @@ class PrintSelection {
   final int copies;
 }
 
+enum PrintDispatchOutcome { accepted, rejected, unknown }
+
+class PrintDispatchUnknown implements Exception {
+  const PrintDispatchUnknown(this.cause);
+
+  final Object cause;
+
+  @override
+  String toString() => 'Print outcome is unknown: $cause';
+}
+
 /// Centralizes the print preference behavior used by every non-barcode print
 /// action. Barcode labels intentionally keep their own specialized workflow.
 class PrintService {
+  static Future<void> printPdf({
+    required BuildContext? context,
+    required StoreProfile profile,
+    required String documentKey,
+    Uint8List? bytes,
+    Future<Uint8List> Function(PrintSelection selection)? bytesBuilder,
+    required String name,
+    required PdfPageFormat defaultFormat,
+    List<String>? allowedFormats,
+    void Function()? onLayoutProduced,
+    void Function(bool accepted)? onPrintResult,
+  }) async {
+    final outcome = await _printPdfWithOutcome(
+      context: context,
+      profile: profile,
+      documentKey: documentKey,
+      bytes: bytes,
+      bytesBuilder: bytesBuilder,
+      name: name,
+      defaultFormat: defaultFormat,
+      allowedFormats: allowedFormats,
+      mapPlatformExceptionsToUnknown: false,
+      onLayoutProduced: onLayoutProduced,
+    );
+    if (outcome == PrintDispatchOutcome.unknown) {
+      throw const PrintDispatchUnknown(
+        'The print transport outcome is unknown.',
+      );
+    }
+    onPrintResult?.call(outcome == PrintDispatchOutcome.accepted);
+  }
+
   static Future<PrintSelection> resolveSelection({
     required BuildContext? context,
     required StoreProfile profile,
@@ -58,7 +101,7 @@ class PrintService {
     return selected ?? initial;
   }
 
-  static Future<void> printPdf({
+  static Future<PrintDispatchOutcome> printPdfWithOutcome({
     required BuildContext? context,
     required StoreProfile profile,
     required String documentKey,
@@ -67,6 +110,30 @@ class PrintService {
     required String name,
     required PdfPageFormat defaultFormat,
     List<String>? allowedFormats,
+  }) =>
+      _printPdfWithOutcome(
+        context: context,
+        profile: profile,
+        documentKey: documentKey,
+        bytes: bytes,
+        bytesBuilder: bytesBuilder,
+        name: name,
+        defaultFormat: defaultFormat,
+        allowedFormats: allowedFormats,
+        mapPlatformExceptionsToUnknown: true,
+      );
+
+  static Future<PrintDispatchOutcome> _printPdfWithOutcome({
+    required BuildContext? context,
+    required StoreProfile profile,
+    required String documentKey,
+    Uint8List? bytes,
+    Future<Uint8List> Function(PrintSelection selection)? bytesBuilder,
+    required String name,
+    required PdfPageFormat defaultFormat,
+    List<String>? allowedFormats,
+    required bool mapPlatformExceptionsToUnknown,
+    void Function()? onLayoutProduced,
   }) async {
     final formats =
         allowedFormats ?? PrintDocumentKeys.allowedFormatsFor(documentKey);
@@ -86,7 +153,10 @@ class PrintService {
       throw ArgumentError('Print content is missing.');
     }
 
-    Future<Uint8List> onLayout(PdfPageFormat _) async => outputBytes;
+    Future<Uint8List> onLayout(PdfPageFormat _) async {
+      onLayoutProduced?.call();
+      return outputBytes;
+    };
 
     if (selection.directPrint && configuredPrinter != null) {
       final printer = Printer(
@@ -95,26 +165,53 @@ class PrintService {
       );
       final info = await Printing.info();
       if (info.directPrint) {
-        for (var copy = 0; copy < selection.copies; copy++) {
-          await Printing.directPrintPdf(
-            printer: printer,
-            onLayout: onLayout,
-            name: name,
-            format: format,
-            usePrinterSettings: false,
-            forceCustomPrintPaper: true,
-          );
+        var acceptedCopies = 0;
+        try {
+          for (var copy = 0; copy < selection.copies; copy++) {
+            final accepted = await Printing.directPrintPdf(
+              printer: printer,
+              onLayout: onLayout,
+              name: name,
+              format: format,
+              usePrinterSettings: false,
+              forceCustomPrintPaper: true,
+            );
+            if (!accepted) {
+              if (acceptedCopies == 0) return PrintDispatchOutcome.rejected;
+              throw const PrintDispatchUnknown(
+                'A later direct-print copy was not accepted.',
+              );
+            }
+            acceptedCopies++;
+          }
+          return PrintDispatchOutcome.accepted;
+        } on PrintDispatchUnknown {
+          rethrow;
+        } catch (error) {
+          if (mapPlatformExceptionsToUnknown || acceptedCopies > 0) {
+            throw PrintDispatchUnknown(error);
+          }
+          rethrow;
         }
-        return;
       }
     }
 
-    await Printing.layoutPdf(
-      onLayout: onLayout,
-      name: name,
-      format: format,
-      dynamicLayout: false,
-    );
+    try {
+      final accepted = await Printing.layoutPdf(
+        onLayout: onLayout,
+        name: name,
+        format: format,
+        dynamicLayout: false,
+      );
+      return accepted
+          ? PrintDispatchOutcome.accepted
+          : PrintDispatchOutcome.rejected;
+    } catch (error) {
+      if (mapPlatformExceptionsToUnknown) {
+        throw PrintDispatchUnknown(error);
+      }
+      rethrow;
+    }
   }
 
   static PdfPageFormat pageFormatFor(

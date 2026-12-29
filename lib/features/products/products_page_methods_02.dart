@@ -574,7 +574,10 @@ extension _ProductsPageStatePart2 on _ProductsPageState {
     );
     if (result == null) return;
     try {
-      await widget.store.catalog.addOrUpdateProduct(result.product);
+      await widget.store.catalog.addOrUpdateProduct(
+        result.product,
+        requestId: product == null ? result.product.id : null,
+      );
       if (result.priceSave != null) {
         await result.priceSave!();
       }

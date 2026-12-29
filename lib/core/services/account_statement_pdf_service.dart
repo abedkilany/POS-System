@@ -11,12 +11,87 @@ import '../utils/currency_utils.dart';
 import 'professional_pdf_theme.dart';
 import 'print_service.dart';
 
+class AccountStatementLine {
+  const AccountStatementLine({
+    required this.date,
+    required this.type,
+    required this.reference,
+    required this.description,
+    required this.debit,
+    required this.credit,
+    required this.balance,
+  });
+
+  final DateTime date;
+  final String type;
+  final String reference;
+  final String description;
+  final double debit;
+  final double credit;
+  final double balance;
+}
+
+class AccountStatementCalculation {
+  AccountStatementCalculation({
+    required List<AccountStatementLine> lines,
+    required this.openingBalance,
+    required this.totalDebit,
+    required this.totalCredit,
+    required this.closingBalance,
+  }) : lines = List<AccountStatementLine>.unmodifiable(lines);
+
+  final List<AccountStatementLine> lines;
+  final double openingBalance;
+  final double totalDebit;
+  final double totalCredit;
+  final double closingBalance;
+}
+
 /// Builds printable, date-bounded account and expense statements.
 ///
 /// Account statements intentionally consume the same AccountTransaction rows
 /// used by the on-screen ledger. This keeps the printed statement consistent
 /// with the balance shown in the application.
 class AccountStatementPdfService {
+  static final Map<String, _StatementPrintIntent> _printIntents =
+      <String, _StatementPrintIntent>{};
+  static const int _retainedCompletedPrintIntents = 256;
+
+  static AccountStatementCalculation calculateAccountStatement({
+    required List<AccountTransaction> transactions,
+    required DateTime from,
+    required DateTime to,
+    Locale locale = const Locale('en'),
+  }) {
+    final statementRows = _accountRows(
+      transactions: transactions,
+      from: from,
+      to: to,
+      labels: _StatementLabels(locale.languageCode),
+    );
+    final lines = statementRows
+        .map((row) => AccountStatementLine(
+              date: row.date,
+              type: row.type,
+              reference: row.reference,
+              description: row.description,
+              debit: row.debit,
+              credit: row.credit,
+              balance: row.balance,
+            ))
+        .toList(growable: false);
+    final openingBalance = _openingBalance(transactions, from);
+    final totalDebit = lines.fold<double>(0, (sum, row) => sum + row.debit);
+    final totalCredit = lines.fold<double>(0, (sum, row) => sum + row.credit);
+    return AccountStatementCalculation(
+      lines: lines,
+      openingBalance: openingBalance,
+      totalDebit: totalDebit,
+      totalCredit: totalCredit,
+      closingBalance: openingBalance + totalDebit - totalCredit,
+    );
+  }
+
   static Future<Uint8List> buildAccountStatementPdf({
     required String accountType,
     required String accountName,
@@ -28,11 +103,11 @@ class AccountStatementPdfService {
     PdfPageFormat pageFormat = PdfPageFormat.a4,
   }) async {
     final labels = _StatementLabels(locale.languageCode);
-    final rows = _accountRows(
+    final calculation = calculateAccountStatement(
       transactions: transactions,
       from: from,
       to: to,
-      labels: labels,
+      locale: locale,
     );
     return _buildPdf(
       title: accountType.toLowerCase() == 'customer'
@@ -42,18 +117,29 @@ class AccountStatementPdfService {
       partyName: accountName,
       from: from,
       to: to,
-      rows: rows,
+      rows: calculation.lines
+          .map((row) => _StatementRow(
+                date: row.date,
+                type: row.type,
+                reference: row.reference,
+                description: row.description,
+                debit: row.debit,
+                credit: row.credit,
+                balance: row.balance,
+              ))
+          .toList(growable: false),
       profile: profile,
       locale: locale,
       labels: labels,
-      openingBalance: _openingBalance(transactions, from),
+      openingBalance: calculation.openingBalance,
       showBalance: true,
       pageFormat: pageFormat,
     );
   }
 
-  static Future<void> printAccountStatement({
+  static Future<PrintDispatchOutcome> printAccountStatement({
     BuildContext? context,
+    required String requestId,
     required String accountType,
     required String accountName,
     required List<AccountTransaction> transactions,
@@ -62,26 +148,115 @@ class AccountStatementPdfService {
     required StoreProfile profile,
     Locale locale = const Locale('en'),
   }) async {
-    await PrintService.printPdf(
-      context: context,
-      profile: profile,
-      documentKey: PrintDocumentKeys.accountStatement,
-      bytesBuilder: (selection) => buildAccountStatementPdf(
-        accountType: accountType,
-        accountName: accountName,
-        transactions: transactions,
-        from: from,
-        to: to,
-        profile: profile,
-        locale: locale,
-        pageFormat: PrintService.pageFormatFor(
-          selection.format,
-          fallback: PdfPageFormat.a4,
+    return _dispatchPrintIntent(
+      requestId,
+      () => PrintService.printPdfWithOutcome(
+          context: context,
+          profile: profile,
+          documentKey: PrintDocumentKeys.accountStatement,
+          bytesBuilder: (selection) => buildAccountStatementPdf(
+                accountType: accountType,
+                accountName: accountName,
+                transactions: transactions,
+                from: from,
+                to: to,
+                profile: profile,
+                locale: locale,
+                pageFormat: PrintService.pageFormatFor(
+                  selection.format,
+                  fallback: PdfPageFormat.a4,
+                ),
+              ),
+          name: 'account-statement-$accountName',
+          defaultFormat: PdfPageFormat.a4,
         ),
-      ),
-      name: 'account-statement-$accountName',
-      defaultFormat: PdfPageFormat.a4,
     );
+  }
+
+  static Future<PrintDispatchOutcome> printExpenseStatement({
+    BuildContext? context,
+    required String requestId,
+    required List<Expense> expenses,
+    required DateTime from,
+    required DateTime to,
+    required StoreProfile profile,
+    String accountName = '',
+    Locale locale = const Locale('en'),
+  }) =>
+      _dispatchPrintIntent(
+        requestId,
+        () => PrintService.printPdfWithOutcome(
+          context: context,
+          profile: profile,
+          documentKey: PrintDocumentKeys.expenseStatement,
+          bytesBuilder: (selection) => buildExpenseStatementPdf(
+            expenses: expenses,
+            from: from,
+            to: to,
+            profile: profile,
+            accountName: accountName,
+            locale: locale,
+            pageFormat: PrintService.pageFormatFor(
+              selection.format,
+              fallback: PdfPageFormat.a4,
+            ),
+          ),
+          name: 'expense-statement',
+          defaultFormat: PdfPageFormat.a4,
+        ),
+      );
+
+  static Future<PrintDispatchOutcome> _dispatchPrintIntent(
+    String requestId,
+    Future<PrintDispatchOutcome> Function() dispatch,
+  ) async {
+    final cleanRequestId = requestId.trim();
+    if (cleanRequestId.isEmpty) {
+      throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
+    }
+    final previous = _printIntents[cleanRequestId];
+    if (previous != null) {
+      final pending = previous.pending;
+      if (pending != null) return pending;
+      return previous.outcome!;
+    }
+
+    final pending = dispatch();
+    _printIntents[cleanRequestId] = _StatementPrintIntent.pending(pending);
+    try {
+      final outcome = await pending;
+      if (outcome == PrintDispatchOutcome.rejected) {
+        _printIntents.remove(cleanRequestId);
+      } else {
+        _printIntents[cleanRequestId] =
+            _StatementPrintIntent.completed(outcome);
+        _trimCompletedPrintIntents();
+      }
+      return outcome;
+    } on PrintDispatchUnknown {
+      _printIntents[cleanRequestId] =
+          _StatementPrintIntent.completed(PrintDispatchOutcome.unknown);
+      _trimCompletedPrintIntents();
+      return PrintDispatchOutcome.unknown;
+    } catch (_) {
+      // Selection/PDF construction can fail before the print transport starts.
+      // In that definite no-output case the caller may retry with this ID.
+      _printIntents.remove(cleanRequestId);
+      rethrow;
+    }
+  }
+
+  static void _trimCompletedPrintIntents() {
+    var completed = _printIntents.values
+        .where((intent) => intent.pending == null)
+        .length;
+    if (completed <= _retainedCompletedPrintIntents) return;
+    for (final key in _printIntents.keys.toList(growable: false)) {
+      if (completed <= _retainedCompletedPrintIntents) break;
+      if (_printIntents[key]?.pending != null) continue;
+      _printIntents.remove(key);
+      completed--;
+    }
   }
 
   static Future<Uint8List> buildExpenseStatementPdf({
@@ -94,14 +269,29 @@ class AccountStatementPdfService {
     PdfPageFormat pageFormat = PdfPageFormat.a4,
   }) async {
     final labels = _StatementLabels(locale.languageCode);
-    final rows = _expenseRows(expenses, from, to, labels);
+    final calculation = calculateExpenseStatement(
+      expenses: expenses,
+      from: from,
+      to: to,
+      locale: locale,
+    );
     return _buildPdf(
       title: labels.expenseStatement,
       englishTitle: 'EXPENSE STATEMENT',
       partyName: accountName.trim().isEmpty ? profile.name : accountName,
       from: from,
       to: to,
-      rows: rows,
+      rows: calculation.lines
+          .map((row) => _StatementRow(
+                date: row.date,
+                type: row.type,
+                reference: row.reference,
+                description: row.description,
+                debit: row.debit,
+                credit: row.credit,
+                balance: row.balance,
+              ))
+          .toList(growable: false),
       profile: profile,
       locale: locale,
       labels: labels,
@@ -111,33 +301,37 @@ class AccountStatementPdfService {
     );
   }
 
-  static Future<void> printExpenseStatement({
-    BuildContext? context,
+  static AccountStatementCalculation calculateExpenseStatement({
     required List<Expense> expenses,
     required DateTime from,
     required DateTime to,
-    required StoreProfile profile,
-    String accountName = '',
     Locale locale = const Locale('en'),
-  }) async {
-    await PrintService.printPdf(
-      context: context,
-      profile: profile,
-      documentKey: PrintDocumentKeys.expenseStatement,
-      bytesBuilder: (selection) => buildExpenseStatementPdf(
-        expenses: expenses,
-        from: from,
-        to: to,
-        profile: profile,
-        accountName: accountName,
-        locale: locale,
-        pageFormat: PrintService.pageFormatFor(
-          selection.format,
-          fallback: PdfPageFormat.a4,
-        ),
-      ),
-      name: 'expense-statement',
-      defaultFormat: PdfPageFormat.a4,
+  }) {
+    final rows = _expenseRows(
+      expenses,
+      from,
+      to,
+      _StatementLabels(locale.languageCode),
+    );
+    final lines = rows
+        .map((row) => AccountStatementLine(
+              date: row.date,
+              type: row.type,
+              reference: row.reference,
+              description: row.description,
+              debit: row.debit,
+              credit: row.credit,
+              balance: row.balance,
+            ))
+        .toList(growable: false);
+    final totalDebit = lines.fold<double>(0, (sum, row) => sum + row.debit);
+    final totalCredit = lines.fold<double>(0, (sum, row) => sum + row.credit);
+    return AccountStatementCalculation(
+      lines: lines,
+      openingBalance: 0,
+      totalDebit: totalDebit,
+      totalCredit: totalCredit,
+      closingBalance: totalDebit - totalCredit,
     );
   }
 
@@ -191,7 +385,10 @@ class AccountStatementPdfService {
             !_isBefore(expense.date, from) &&
             !_isAfter(expense.date, to))
         .toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+      ..sort((a, b) {
+        final byDate = a.date.compareTo(b.date);
+        return byDate != 0 ? byDate : a.id.compareTo(b.id);
+      });
     var running = 0.0;
     return filtered.map((expense) {
       final isCancelled = expense.isCancelled;
@@ -423,7 +620,7 @@ class AccountStatementPdfService {
   }
 
   static String _money(double amount, StoreProfile profile) =>
-      formatUsdReferenceAmount(amount.abs(), profile);
+      formatUsdReferenceAmount(amount, profile);
 
   static String _formatDate(DateTime value) {
     final local = value.toLocal();
@@ -445,6 +642,20 @@ class _StatementRow {
   final DateTime date;
   final String type, reference, description;
   final double debit, credit, balance;
+}
+
+class _StatementPrintIntent {
+  const _StatementPrintIntent._({this.pending, this.outcome});
+
+  const _StatementPrintIntent.pending(
+    Future<PrintDispatchOutcome> pending,
+  ) : this._(pending: pending);
+
+  const _StatementPrintIntent.completed(PrintDispatchOutcome outcome)
+      : this._(outcome: outcome);
+
+  final Future<PrintDispatchOutcome>? pending;
+  final PrintDispatchOutcome? outcome;
 }
 
 class _StatementLabels {

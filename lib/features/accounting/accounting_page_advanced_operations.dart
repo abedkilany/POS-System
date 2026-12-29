@@ -4,14 +4,18 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
   Future<void> _createPaymentAccountDialog() async {
     widget.store.security.requirePermission(AppPermission.accountingManage);
     final tr = AppLocalizations.of(context);
-    final name = TextEditingController();
-    var type = 'bank';
-    var isDefault = false;
+    final pending = _pendingPaymentAccountRequest;
+    final name = TextEditingController(text: pending?.name ?? '');
+    var type = pending?.type ?? 'bank';
+    var isDefault = pending?.isDefault ?? false;
     final accounts = (await AccountingService.listAccounts())
         .where((account) => account.isPostable)
         .toList();
     if (accounts.isEmpty) return;
-    AccountingAccount? selected = accounts.firstWhere((a) => a.type == 'asset',
+    AccountingAccount? selected = accounts
+        .where((account) => account.id == pending?.accountId)
+        .firstOrNull;
+    selected ??= accounts.firstWhere((a) => a.type == 'asset',
         orElse: () => accounts.first);
     if (!mounted) return;
     final confirmed = await showDialog<bool>(
@@ -72,12 +76,31 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
       ),
     );
     if (confirmed == true && selected != null) {
+      final request = _PendingPaymentAccountRequest(
+        requestId: pending?.requestId ??
+            'account-${DateTime.now().microsecondsSinceEpoch}',
+        name: name.text,
+        type: type,
+        accountId: selected!.id,
+        isDefault: isDefault,
+        storeId: pending?.storeId ?? widget.store.runtime.identity.storeId,
+        branchId: pending?.branchId ?? widget.store.runtime.identity.branchId,
+      );
+      _pendingPaymentAccountRequest = request;
       await AccountingService.createPaymentAccount(
           name: name.text,
           type: type,
           accountId: selected!.id,
-          isDefault: isDefault);
+          requestId: request.requestId,
+          isDefault: isDefault,
+          storeId: request.storeId,
+          branchId: request.branchId);
+      if (identical(_pendingPaymentAccountRequest, request)) {
+        _pendingPaymentAccountRequest = null;
+      }
       if (mounted) _refresh();
+    } else if (confirmed == false) {
+      _pendingPaymentAccountRequest = null;
     }
   }
 

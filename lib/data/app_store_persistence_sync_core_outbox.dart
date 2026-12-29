@@ -1,6 +1,87 @@
 part of 'app_store.dart';
 
 extension _AppStorePersistenceSyncCoreOutbox on AppStore {
+  Future<bool> _persistBusinessChangesAndSync(
+    VentioDriftDatabase db, {
+    required List<({
+      String entityType,
+      String entityId,
+      String operation,
+      Map<String, dynamic> payload,
+    })> changes,
+    required Future<void> Function() writeBusiness,
+    Future<List<({
+      String entityType,
+      String entityId,
+      String operation,
+      Map<String, dynamic> payload,
+    })>?> Function()? prepareChanges,
+  }) async {
+    if (changes.isEmpty) return true;
+    await _ensureSyncDataLoaded();
+    final staged = <({SyncChange change, SyncQueueItem? queue})>[];
+    final sequenceBefore = _syncSequence;
+    var shouldCommit = true;
+    try {
+      await db.transaction(() async {
+        final effectiveChanges = prepareChanges == null
+            ? changes
+            : await prepareChanges();
+        if (effectiveChanges == null) {
+          shouldCommit = false;
+          return;
+        }
+        await writeBusiness();
+        for (final change in effectiveChanges) {
+          final prepared = _prepareSyncChange(
+            entityType: change.entityType,
+            entityId: change.entityId,
+            operation: change.operation,
+            payload: change.payload,
+          );
+          staged.add(prepared);
+          await SyncSqliteStore.upsertSyncChange(db, prepared.change);
+          if (prepared.queue != null) {
+            await SyncSqliteStore.upsertSyncQueueItem(db, prepared.queue!);
+          }
+        }
+        await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+      });
+    } catch (_) {
+      final lastReservedSequence = staged.isEmpty
+          ? sequenceBefore
+          : staged.last.change.sequence;
+      if (lastReservedSequence > sequenceBefore &&
+          _syncSequence == lastReservedSequence) {
+        _syncSequence = sequenceBefore;
+      }
+      rethrow;
+    }
+    for (final item in staged) {
+      _syncChanges.add(item.change);
+      if (item.queue != null) _syncQueue.add(item.queue!);
+    }
+    return shouldCommit;
+  }
+
+  Future<void> recordBusinessChange({
+    required String entityType,
+    required String entityId,
+    required String operation,
+    required Map<String, dynamic> payload,
+  }) async {
+    final db = SqliteMigrationManager.database;
+    if (db == null) throw StateError('SQLite database is not initialized.');
+    await _persistBusinessAndSync(
+      db,
+      entityType: entityType,
+      entityId: entityId,
+      operation: operation,
+      payload: payload,
+      writeBusiness: () async {},
+    );
+  }
+
   // Local, authoritative receipt for a confirmed create command. The key
   // is scoped to store/device/actor; only a digest of non-secret input is stored.
   String? _createIntentKey(String kind, String? requestId) {
@@ -220,7 +301,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
   // Opt-in for authoritative business writes that must commit their outbox
   // alongside the business row. Do not publish dirty rows or queue entries
   // until the entire SQLite transaction succeeds.
-  Future<void> _persistBusinessAndSync(
+  Future<bool> _persistBusinessAndSync(
     VentioDriftDatabase db, {
     required String entityType,
     required String entityId,
@@ -267,10 +348,11 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       rethrow;
     }
     final committed = staged;
-    if (committed == null) return;
+    if (committed == null) return false;
     _syncChanges.add(committed.change);
     final queued = committed.queue;
     if (queued != null) _syncQueue.add(queued);
+    return true;
   }
 
   DateTime? _loadPhase8AccountingSyncCursor() {

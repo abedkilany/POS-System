@@ -22,9 +22,34 @@ class CustomerReceivableRow {
   final double balance;
 }
 
+class CustomerReceivablesReport {
+  const CustomerReceivablesReport({
+    required this.customers,
+    required this.total,
+  });
+
+  final List<CustomerReceivableRow> customers;
+  final double total;
+
+  factory CustomerReceivablesReport.fromRows(
+    Iterable<CustomerReceivableRow> rows,
+  ) {
+    final customers = rows
+        .where((customer) => customer.balance > 0.0001)
+        .toList(growable: false)
+      ..sort((left, right) => right.balance.compareTo(left.balance));
+    final total =
+        customers.fold<double>(0, (sum, customer) => sum + customer.balance);
+    return CustomerReceivablesReport(
+      customers: List<CustomerReceivableRow>.unmodifiable(customers),
+      total: total,
+    );
+  }
+}
+
 class CustomerReceivablesPdfService {
   static Future<Uint8List> build({
-    required List<CustomerReceivableRow> customers,
+    required CustomerReceivablesReport report,
     required StoreProfile profile,
     required Locale locale,
     PdfPageFormat pageFormat = PdfPageFormat.a4,
@@ -32,7 +57,7 @@ class CustomerReceivablesPdfService {
     final isArabic = locale.languageCode == 'ar';
     final theme = await ProfessionalPdfTheme.loadTheme();
     final pdf = pw.Document(theme: theme);
-    final total = customers.fold<double>(0, (sum, item) => sum + item.balance);
+    final customers = report.customers;
     final title =
         isArabic ? 'حسابات الزبائن غير المسددة' : 'Unpaid Customer Accounts';
     final headers = isArabic
@@ -88,7 +113,7 @@ class CustomerReceivablesPdfService {
               rows: [
                 MapEntry(
                   isArabic ? 'إجمالي المبالغ المستحقة' : 'Total amount due',
-                  formatUsdReferenceAmount(total, profile),
+                  formatUsdReferenceAmount(report.total, profile),
                 ),
               ],
             ),
@@ -99,18 +124,18 @@ class CustomerReceivablesPdfService {
     return pdf.save();
   }
 
-  static Future<void> print({
+  static Future<PrintDispatchOutcome> print({
     required BuildContext context,
-    required List<CustomerReceivableRow> customers,
+    required CustomerReceivablesReport report,
     required StoreProfile profile,
     required Locale locale,
   }) async {
-    await PrintService.printPdf(
+    return PrintService.printPdfWithOutcome(
       context: context,
       profile: profile,
       documentKey: PrintDocumentKeys.customerReceivables,
       bytesBuilder: (selection) => build(
-        customers: customers,
+        report: report,
         profile: profile,
         locale: locale,
         pageFormat: PrintService.pageFormatFor(

@@ -21,6 +21,7 @@ import '../../core/services/local_database_service.dart';
 import '../../core/utils/currency_utils.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/revision_cache.dart';
+import 'serialized_quick_product_pages_writer.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/app_user.dart';
 import '../../models/customer.dart';
@@ -68,9 +69,17 @@ enum _BarcodeAddResult {
 enum _SalesExitChoice { clearCart, holdCart, cancel }
 
 class SalesPage extends StatefulWidget {
-  const SalesPage({super.key, required this.store, this.onExitGuardChanged});
+  const SalesPage({
+    super.key,
+    required this.store,
+    this.onExitGuardChanged,
+    this.quickProductPagesWriter,
+  });
+
   final ApplicationSession store;
   final ValueChanged<Future<bool> Function()?>? onExitGuardChanged;
+  final SerializedQuickProductPagesWriter? quickProductPagesWriter;
+
   @override
   State<SalesPage> createState() => _SalesPageState();
 }
@@ -112,6 +121,15 @@ class _SalesPageState extends State<SalesPage> {
 
   static const String _quickPagesStorageKey = 'sale_quick_product_pages_v1';
 
+  static final SerializedQuickProductPagesWriter _quickPagesWriter =
+      SerializedQuickProductPagesWriter(
+    (snapshot) =>
+        LocalDatabaseService.setString(_quickPagesStorageKey, snapshot),
+  );
+
+  SerializedQuickProductPagesWriter get quickPagesWriter =>
+      widget.quickProductPagesWriter ?? _quickPagesWriter;
+
   static const String _quickTileSizeStorageKey =
       'sale_quick_product_tile_size_v1';
 
@@ -119,6 +137,13 @@ class _SalesPageState extends State<SalesPage> {
       'sale_quick_product_panel_fraction_v1';
 
   static const String _heldSalesStorageKey = 'sale_held_carts_v1';
+  static const String _activeSaleDraftStorageKey = 'sale_active_draft_v1';
+
+  static final SerializedQuickProductPagesWriter _activeSaleDraftWriter =
+      SerializedQuickProductPagesWriter(
+    (snapshot) => LocalDatabaseService.setString(
+        _SalesPageState._activeSaleDraftStorageKey, snapshot),
+  );
 
   final SaleCart _saleCart = SaleCart();
   List<SaleCartItem> get _cart => _saleCart.items;
@@ -243,9 +268,9 @@ class _SalesPageState extends State<SalesPage> {
     _loadQuickProductPreferences();
     _loadQuickProductPages();
     _loadHeldSaleCarts();
-    _dataFuture = widget.store.commerce.ensureSalesLoaded();
-    _dataFuture.then((_) {
+    _dataFuture = widget.store.commerce.ensureSalesLoaded().then((_) {
       if (!mounted) return;
+      _restoreActiveSaleDraft();
       setState(() {
         _selectedWarehouseId = widget.store.inventory
             .resolveWarehouseForSale(

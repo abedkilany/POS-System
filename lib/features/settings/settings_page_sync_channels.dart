@@ -54,7 +54,7 @@ extension _SyncChannels on _UnifiedSyncSettingsCardState {
                           })
                 : (!lanConfigured
                     ? TextButton.icon(
-                        onPressed: _busy
+                        onPressed: (_busy || !_canManageSync)
                             ? null
                             : () => _openConnectToStoreDialog(SyncMode.lanOnly),
                         icon: const Icon(Icons.add_link_outlined),
@@ -132,9 +132,11 @@ extension _SyncChannels on _UnifiedSyncSettingsCardState {
                   )
                 : (!directConfigured
                     ? TextButton.icon(
-                        onPressed:
-                            (_busy || directPlanChecking || directPlanDenied)
-                                ? null
+                        onPressed: (_busy ||
+                                directPlanChecking ||
+                                directPlanDenied ||
+                                !_canManageSync)
+                            ? null
                                 : () => _openConnectToStoreDialog(
                                     SyncMode.directConnected),
                         icon: Icon(directPlanAllowsUi

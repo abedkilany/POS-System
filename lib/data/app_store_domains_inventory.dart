@@ -455,12 +455,14 @@ final class _InventoryDomain implements InventoryDomainPort {
     required String toWarehouseId,
     required List<WarehouseTransferOrderItem> items,
     String notes = '',
+    String? requestId,
   }) =>
       _AppStoreSplitWarehouseCash(_store).createWarehouseTransferOrder(
         fromWarehouseId: fromWarehouseId,
         toWarehouseId: toWarehouseId,
         items: items,
         notes: notes,
+        requestId: requestId,
       );
   @override
   Future<void> transferStock({

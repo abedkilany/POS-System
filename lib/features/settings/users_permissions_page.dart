@@ -172,12 +172,18 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
 
   Future<void> _editRole({UserRole? role}) async {
     final tr = AppLocalizations.of(context);
+    final createRequestId = role == null
+        ? '${DateTime.now().microsecondsSinceEpoch}-${Random.secure().nextInt(1 << 32)}'
+        : null;
+    final updateRequestId = role == null
+        ? null
+        : '${DateTime.now().microsecondsSinceEpoch}-${Random.secure().nextInt(1 << 32)}';
     final nameController = TextEditingController(text: role?.name ?? '');
     final permissions = Set<String>.from(role?.permissions ?? const <String>{});
     final permissionGroups = _permissionGroups();
     final dialogWidth = VentioResponsive.modalMaxWidth(context, 820);
 
-    final result = await showDialog<UserRole>(
+    final result = await showDialog<_RoleSaveResult>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
@@ -248,12 +254,16 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
               onPressed: () {
                 Navigator.pop(
                   dialogContext,
-                  UserRole(
-                    id: role?.id ?? '',
-                    name: nameController.text,
-                    permissions: permissions,
-                    createdAt: role?.createdAt,
-                    updatedAt: role?.updatedAt,
+                  _RoleSaveResult(
+                    role: UserRole(
+                      id: role?.id ?? '',
+                      name: nameController.text,
+                      permissions: permissions,
+                      createdAt: role?.createdAt,
+                      updatedAt: role?.updatedAt,
+                    ),
+                    createRequestId: createRequestId,
+                    updateRequestId: updateRequestId,
                   ),
                 );
               },
@@ -264,6 +274,10 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
       ),
     );
     if (result == null) return;
+    await _saveRoleEditResult(result);
+  }
+
+  Future<void> _saveRoleEditResult(_RoleSaveResult result) async {
     if (!mounted) return;
     if (!await requestSensitiveActionAuthorization(
       context,
@@ -273,12 +287,20 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
       return;
     }
     try {
-      await widget.store.security.addOrUpdateRole(result);
+      await widget.store.security.addOrUpdateRole(
+        result.role,
+        createRequestId: result.createRequestId,
+        updateRequestId: result.updateRequestId,
+      );
       if (mounted) setState(() {});
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(_friendlyErrorMessage(e))),
+          SnackBar(
+            content: Text(_friendlyErrorMessage(e)),
+            action: result.createRequestId == null && result.updateRequestId == null ? null : SnackBarAction(
+              label: 'Retry', onPressed: () => _saveRoleEditResult(result)),
+          ),
         );
       }
     }
@@ -330,6 +352,9 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
     final createRequestId = user == null
         ? '${DateTime.now().microsecondsSinceEpoch}-${Random.secure().nextInt(1 << 32)}'
         : null;
+    final updateRequestId = user == null
+        ? null
+        : '${DateTime.now().microsecondsSinceEpoch}-${Random.secure().nextInt(1 << 32)}';
     final isStoreOwner = user?.isSystem == true && user?.roleId == 'admin';
     final nameController = TextEditingController(text: user?.fullName ?? '');
     final usernameController =
@@ -488,6 +513,7 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
                   dialogContext,
                   _UserEditResult(
                     createRequestId: createRequestId,
+                    updateRequestId: updateRequestId,
                     user: AppUser(
                       id: user?.id ?? '',
                       fullName: nameController.text,
@@ -540,7 +566,8 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
     }
     try {
       await widget.store.security.addOrUpdateUser(result.user, password: result.password,
-          createRequestId: result.createRequestId);
+          createRequestId: result.createRequestId,
+          updateRequestId: result.updateRequestId);
       if (mounted) {
         setState(() {});
         ScaffoldMessenger.of(context).showSnackBar(
@@ -567,7 +594,9 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(_friendlyErrorMessage(e)),
-            action: result.createRequestId == null ? null : SnackBarAction(
+            action: result.createRequestId == null && result.updateRequestId == null
+                ? null
+                : SnackBarAction(
               label: 'Retry', onPressed: () => _saveUserEditResult(
                 result, isStoreOwner: isStoreOwner))),
         );
@@ -773,10 +802,18 @@ class _PermissionGroup {
 }
 
 class _UserEditResult {
-  const _UserEditResult({required this.user, this.password, this.createRequestId});
+  const _UserEditResult({required this.user, this.password, this.createRequestId, this.updateRequestId});
   final String? createRequestId;
+  final String? updateRequestId;
   final AppUser user;
   final String? password;
+}
+
+class _RoleSaveResult {
+  const _RoleSaveResult({required this.role, this.createRequestId, this.updateRequestId});
+  final UserRole role;
+  final String? createRequestId;
+  final String? updateRequestId;
 }
 
 class _SectionHeader extends StatelessWidget {

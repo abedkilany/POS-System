@@ -150,6 +150,20 @@ final class _SyncDomain implements SyncDomainPort {
           .recordPhase8AccountingMutationForSync();
 
   @override
+  Future<void> recordBusinessChange({
+    required String entityType,
+    required String entityId,
+    required String operation,
+    required Map<String, dynamic> payload,
+  }) =>
+      _AppStorePersistenceSyncCoreOutbox(_store).recordBusinessChange(
+        entityType: entityType,
+        entityId: entityId,
+        operation: operation,
+        payload: payload,
+      );
+
+  @override
   Future<void> recoverPhase8AccountingSyncAfterStartup() =>
       _AppStorePersistenceSyncCoreOutbox(_store)
           .recoverPhase8AccountingSyncAfterStartup();

@@ -72,6 +72,7 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             Future<void> submit() async {
+              if (saving) return;
               if (!(formKey.currentState?.validate() ?? false)) return;
               setDialogState(() => saving = true);
               final locallyAuthorized =
@@ -96,6 +97,12 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
               setDialogState(() => saving = false);
               if (result.ok) {
                 try {
+                  // Reconcile the successful remote response before the
+                  // separate local owner credential write can fail.
+                  await AccountAuthService.cacheOnlineResult(
+                    result,
+                    mode: cache.mode.isEmpty ? 'owner' : cache.mode,
+                  );
                   // Keep the local Store Owner in sync only when this account
                   // belongs to the Store currently open on this device.
                   if (widget.store.runtime.identity.storeId.trim().isNotEmpty &&
@@ -110,10 +117,6 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
                       password: newController.text,
                     );
                   }
-                  await AccountAuthService.cacheOnlineResult(
-                    result,
-                    mode: cache.mode.isEmpty ? 'owner' : cache.mode,
-                  );
                 } catch (error) {
                   if (!dialogContext.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(

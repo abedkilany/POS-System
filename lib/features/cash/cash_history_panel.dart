@@ -7,6 +7,7 @@ import '../../core/localization/app_localizations.dart';
 import '../../core/services/cash_ledger_service.dart';
 import '../../core/services/cash_receipt_pdf_service.dart';
 import '../../core/services/payment_voucher_service.dart';
+import '../../core/services/print_service.dart';
 import '../../core/services/cash_reversal_service.dart';
 import '../../core/storage/sqlite/sqlite_migration_manager.dart';
 import '../../core/utils/currency_utils.dart';
@@ -67,6 +68,64 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
   }
 
   String _l(AppLocalizations tr, String en, String ar) => tr.isArabic ? ar : en;
+
+  final Set<String> _acceptedReceiptIds = <String>{};
+
+  Future<bool> _confirmAmbiguousReceiptRetry(
+    BuildContext dialogContext,
+    AppLocalizations tr,
+  ) async {
+    final retry = await showDialog<bool>(
+      context: dialogContext,
+      builder: (context) => AlertDialog(
+        title: Text(_l(tr, 'Print status unknown', 'حالة الطباعة غير معروفة')),
+        content: Text(_l(
+          tr,
+          'The printer may have accepted this receipt. Check the printer before printing again to avoid a duplicate.',
+          'قد تكون الطابعة قد قبلت هذا الإيصال. تحقق من الطابعة قبل إعادة الطباعة لتجنب نسخة مكررة.',
+        )),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(_l(tr, 'Keep receipt', 'إبقاء الإيصال')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(_l(tr, 'Print again', 'إعادة الطباعة')),
+          ),
+        ],
+      ),
+    );
+    return retry ?? false;
+  }
+
+  Future<bool> _confirmKnownReceiptReprint(
+    BuildContext dialogContext,
+    AppLocalizations tr,
+  ) async {
+    final reprint = await showDialog<bool>(
+      context: dialogContext,
+      builder: (context) => AlertDialog(
+        title: Text(_l(tr, 'Reprint receipt?', 'إعادة طباعة الإيصال؟')),
+        content: Text(_l(
+          tr,
+          'This receipt was already accepted by the print service. Reprinting will send it again.',
+          'سبق أن قبلت خدمة الطباعة هذا الإيصال. ستؤدي إعادة الطباعة إلى إرساله مرة أخرى.',
+        )),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(_l(tr, 'Cancel', 'إلغاء')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(_l(tr, 'Reprint', 'إعادة الطباعة')),
+          ),
+        ],
+      ),
+    );
+    return reprint ?? false;
+  }
 
   Future<_CashHistorySnapshot> _load() async {
     if (widget.cashLocationId.trim().isEmpty) {
@@ -536,12 +595,53 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
             onPressed: () async {
               if (!_printingReceiptIds.add(item.id)) return;
               try {
-                await CashReceiptPdfService.printReceipt(
+                if (_acceptedReceiptIds.contains(item.id)) {
+                  final reprint = await _confirmKnownReceiptReprint(
+                    dialogContext,
+                    tr,
+                  );
+                  if (!reprint || !dialogContext.mounted) return;
+                }
+                final outcome = await CashReceiptPdfService.printReceipt(
                   context: context,
                   transaction: item,
                   profile: widget.store.runtime.profile,
                   locale: Localizations.localeOf(context),
                 );
+                if (outcome == PrintDispatchOutcome.accepted) {
+                  _acceptedReceiptIds.add(item.id);
+                }
+                if (outcome == PrintDispatchOutcome.unknown &&
+                    dialogContext.mounted) {
+                  final retry = await _confirmAmbiguousReceiptRetry(
+                    dialogContext,
+                    tr,
+                  );
+                  if (retry && dialogContext.mounted) {
+                    final retryOutcome =
+                        await CashReceiptPdfService.printReceipt(
+                      context: context,
+                      transaction: item,
+                      profile: widget.store.runtime.profile,
+                      locale: Localizations.localeOf(context),
+                    );
+                    if (retryOutcome == PrintDispatchOutcome.accepted) {
+                      _acceptedReceiptIds.add(item.id);
+                    }
+                    if (retryOutcome == PrintDispatchOutcome.unknown &&
+                        dialogContext.mounted) {
+                      ScaffoldMessenger.of(dialogContext).showSnackBar(
+                        SnackBar(
+                          content: Text(_l(
+                            tr,
+                            'Print outcome is still unknown. Check the printer before another reprint.',
+                            'لا تزال نتيجة الطباعة غير معروفة. تحقق من الطابعة قبل إعادة الطباعة مرة أخرى.',
+                          )),
+                        ),
+                      );
+                    }
+                  }
+                }
               } catch (error) {
                 if (!dialogContext.mounted) return;
                 ScaffoldMessenger.of(dialogContext).showSnackBar(
@@ -554,7 +654,9 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
               }
             },
             icon: const Icon(Icons.print_outlined),
-            label: Text(_l(tr, 'Print receipt', 'طباعة الإيصال')),
+            label: Text(_acceptedReceiptIds.contains(item.id)
+                ? _l(tr, 'Reprint receipt', 'إعادة طباعة الإيصال')
+                : _l(tr, 'Print receipt', 'طباعة الإيصال')),
           ),
           if (widget.store.security.canManageAccounting &&
               item.reversalOfId.isEmpty &&

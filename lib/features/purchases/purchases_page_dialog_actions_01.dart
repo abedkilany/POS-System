@@ -198,22 +198,16 @@ extension _PurchaseDialogSessionActions1 on _PurchaseDialogSession {
     final barcodeQuickController = TextEditingController();
     var unit = '';
     String generateBarcode() {
-      final used = widget.store.catalog.products
-          .map((item) => item.barcode.trim())
-          .where((value) => value.isNotEmpty)
-          .toSet();
-      var seed = DateTime.now().microsecondsSinceEpoch % 1000000000000;
-      String value;
-      do {
-        final body = seed.toString().padLeft(12, '0');
-        var sum = 0;
-        for (var index = 0; index < body.length; index++) {
-          sum += int.parse(body[index]) * (index.isEven ? 1 : 3);
-        }
-        value = '$body${(10 - (sum % 10)) % 10}';
-        seed = (seed + 1) % 1000000000000;
-      } while (used.contains(value));
-      return value;
+      final existing = widget.store.catalog.products.expand((item) => <String>[
+            item.barcode,
+            ...item.saleUnits.map((unit) => unit.barcode),
+            ...item.purchaseUnits.map((unit) => unit.barcode),
+          ]);
+      return ProductBarcodeGenerator.shared.generate(
+        existingBarcodes: existing.followedBy(<String>[
+          barcodeQuickController.text,
+        ]),
+      );
     }
 
     final created = await showModalBottomSheet<Product>(
@@ -324,7 +318,10 @@ extension _PurchaseDialogSessionActions1 on _PurchaseDialogSession {
     barcodeQuickController.dispose();
     if (created == null) return;
     try {
-      await widget.store.catalog.addOrUpdateProduct(created);
+      await widget.store.catalog.addOrUpdateProduct(
+        created,
+        requestId: created.id,
+      );
       selectedProduct = created;
       selectedUnit = created.effectivePurchaseUnits.first;
       selectedExpiryDate =

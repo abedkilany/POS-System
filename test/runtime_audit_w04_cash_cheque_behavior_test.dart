@@ -1393,6 +1393,7 @@ void main() {
       });
       Future<void> create() => AccountingService.createPaymentAccount(
         name: 'W04 retry card', type: 'card', accountId: 'acc_cash',
+        requestId: 'w04-payment-account-retry',
         isDefault: true, storeId: 'store-1', branchId: 'main');
       await Future.wait(<Future<void>>[create(), create()]);
       final rows = await db.customSelect(

@@ -136,6 +136,7 @@ extension _SalesPageQuickProducts on _SalesPageState {
   }
 
   void _startQuickGridEditing() {
+    if (!widget.store.security.canSell) return;
     setState(() {
       _quickPagesEditSnapshot ??= _cloneQuickPages(_quickPages);
       _quickGridEditMode = true;
@@ -143,6 +144,7 @@ extension _SalesPageQuickProducts on _SalesPageState {
   }
 
   void _saveQuickGridEditing() {
+    if (!widget.store.security.canSell) return;
     setState(() {
       _quickGridEditMode = false;
       _quickPagesEditSnapshot = null;
@@ -335,9 +337,10 @@ extension _SalesPageQuickProducts on _SalesPageState {
     if (changed) unawaited(_saveQuickProductPages());
   }
 
-  Future<void> _saveQuickProductPages() => LocalDatabaseService.setString(
-      _SalesPageState._quickPagesStorageKey,
-      jsonEncode(_quickPages.map((page) => page.toJson()).toList()));
+  Future<void> _saveQuickProductPages() =>
+      quickPagesWriter.save(
+        jsonEncode(_quickPages.map((page) => page.toJson()).toList()),
+      );
 
   Product? _productById(String id) {
     final product = widget.store.catalog.productById(id);

@@ -15,6 +15,8 @@ class GoogleDriveBackupService {
   static const String _weeklyCountKey = 'google_drive_backup_weekly_count_v1';
   static const String _monthlyCountKey = 'google_drive_backup_monthly_count_v1';
   static const String _lastSuccessKey = 'google_drive_backup_last_success_v1';
+  static const String _pendingManualOperationKey =
+      'google_drive_backup_pending_manual_operation_v1';
   static const int defaultDailyCount = 7;
   static const int defaultWeeklyCount = 4;
   static const int defaultMonthlyCount = 3;
@@ -32,6 +34,7 @@ class GoogleDriveBackupService {
       ValueNotifier<GoogleDriveBackupStatus>(const GoogleDriveBackupStatus());
 
   static bool _isRunning = false;
+  static Future<String>? _manualOperationIdWrite;
   static const Duration _httpTimeout = Duration(seconds: 30);
 
   static const _settingsRecoveryKey = 'google_drive_settings_recovery_v1';
@@ -118,6 +121,44 @@ class GoogleDriveBackupService {
   static DateTime? lastSuccessAt() {
     return DateTime.tryParse(
         LocalDatabaseService.getString(_lastSuccessKey) ?? '');
+  }
+
+  static String? pendingManualBackupOperationId() {
+    final operationId =
+        LocalDatabaseService.getString(_pendingManualOperationKey)?.trim();
+    return operationId == null || operationId.isEmpty ? null : operationId;
+  }
+
+  static Future<String> prepareManualBackupOperationId(
+      {String? requestedOperationId}) async {
+    final pending = pendingManualBackupOperationId();
+    if (pending != null) {
+      if (requestedOperationId != null &&
+          requestedOperationId.trim() != pending) {
+        throw StateError(
+          'A previous Google Drive backup outcome is still unresolved.',
+        );
+      }
+      return pending;
+    }
+    final inFlight = _manualOperationIdWrite;
+    if (inFlight != null) return inFlight;
+    final operationId = requestedOperationId?.trim().isNotEmpty == true
+        ? requestedOperationId!.trim()
+        : 'ventio_backup_${DateTime.now().microsecondsSinceEpoch}_'
+            '${Random.secure().nextInt(1 << 32).toRadixString(16)}';
+    final write = LocalDatabaseService.setString(
+      _pendingManualOperationKey,
+      operationId,
+    ).then((_) => operationId);
+    _manualOperationIdWrite = write;
+    try {
+      return await write;
+    } finally {
+      if (identical(_manualOperationIdWrite, write)) {
+        _manualOperationIdWrite = null;
+      }
+    }
   }
 
   static Future<void> saveSettings(GoogleDriveBackupSettings settings) =>
@@ -446,6 +487,7 @@ class GoogleDriveBackupService {
     BackupSession store, {
     GoogleDriveBackupSettings? settings,
     String reason = 'manual',
+    String? operationId,
     DateTime? now,
   }) async {
     if (_isRunning) throw StateError('Google Drive backup is already running.');
@@ -461,6 +503,10 @@ class GoogleDriveBackupService {
     status.value = const GoogleDriveBackupStatus(
         isRunning: true, message: 'Creating Google Drive backup...');
     try {
+      final manualOperationId = reason == 'manual'
+          ? await prepareManualBackupOperationId(
+              requestedOperationId: operationId)
+          : operationId?.trim();
       var resolved = settings ?? await loadSettings();
       if (!resolved.hasClient) {
         throw StateError('Google Drive Client ID is required.');
@@ -471,6 +517,21 @@ class GoogleDriveBackupService {
 
       final token = await _accessToken(resolved);
       resolved = await loadSettings();
+      if (manualOperationId != null) {
+        final reconciledId =
+            await _findBackupByOperationId(token, manualOperationId);
+        if (reconciledId != null) {
+          final completedAt = now ?? DateTime.now();
+          await LocalDatabaseService.setString(
+              _lastSuccessKey, completedAt.toIso8601String());
+          await LocalDatabaseService.deleteString(_pendingManualOperationKey);
+          status.value = GoogleDriveBackupStatus(
+            lastSuccessAt: completedAt,
+            message: 'Google Drive backup completed.',
+          );
+          return reconciledId;
+        }
+      }
       final folderId = await _ensureRootFolder(token, resolved);
       if (folderId != resolved.folderId.trim()) {
         resolved = resolved.copyWith(folderId: folderId);
@@ -535,7 +596,13 @@ class GoogleDriveBackupService {
         );
         status.value = const GoogleDriveBackupStatus(
             isRunning: true, message: 'Uploading to Google Drive...');
-        uploadedId ??= await _uploadFile(token, categoryFolderId, fileName, bytes);
+        uploadedId ??= await _uploadFile(
+          token,
+          categoryFolderId,
+          fileName,
+          bytes,
+          operationId: manualOperationId,
+        );
         if (weeklyId != null && priorWeekly == null) {
           await _uploadFile(token, weeklyId, weekName, bytes);
         }
@@ -550,6 +617,9 @@ class GoogleDriveBackupService {
       }
       await LocalDatabaseService.setString(
           _lastSuccessKey, backupAt.toIso8601String());
+      if (manualOperationId != null) {
+        await LocalDatabaseService.deleteString(_pendingManualOperationKey);
+      }
       status.value = GoogleDriveBackupStatus(
           lastSuccessAt: backupAt, message: 'Google Drive backup completed.');
       return uploadedId!;
@@ -811,11 +881,16 @@ class GoogleDriveBackupService {
   }
 
   static Future<String> _uploadFile(
-      String token, String folderId, String fileName, List<int> bytes) async {
+      String token, String folderId, String fileName, List<int> bytes,
+      {String? operationId}) async {
     final boundary = 'ventio_${DateTime.now().microsecondsSinceEpoch}';
     final metadata = jsonEncode(<String, Object?>{
       'name': fileName,
       'parents': <String>[folderId],
+      if (operationId != null && operationId.trim().isNotEmpty)
+        'appProperties': <String, String>{
+          'ventioBackupOperationId': operationId.trim(),
+        },
     });
     final body = <int>[
       ...utf8.encode(
@@ -857,6 +932,21 @@ class GoogleDriveBackupService {
         headers: <String, String>{'Authorization': 'Bearer $token'},
       ).timeout(_httpTimeout);
     }
+  }
+
+  static Future<String?> _findBackupByOperationId(
+      String token, String operationId) async {
+    final query =
+        "appProperties has { key='ventioBackupOperationId' and value='${_driveQueryEscape(operationId)}' } and trashed = false";
+    final result = await _driveGet(token, 'files', <String, String>{
+      'q': query,
+      'fields': 'files(id,name,createdTime)',
+      'pageSize': '10',
+      'orderBy': 'createdTime desc',
+    });
+    final files = (result['files'] as List?) ?? const [];
+    if (files.isEmpty) return null;
+    return (files.first as Map)['id']?.toString();
   }
 
   static Future<Map<String, dynamic>> _driveGet(

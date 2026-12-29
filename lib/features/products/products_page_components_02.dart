@@ -577,7 +577,14 @@ class _ProductDialogState extends State<_ProductDialog> {
                           .expand((item) => <String>[
                                 item.barcode,
                                 ...item.saleUnits.map((unit) => unit.barcode),
+                                ...item.purchaseUnits
+                                    .map((unit) => unit.barcode),
                               ])
+                          .followedBy(<String>[
+                            widget.product?.barcode ?? '',
+                            ...?widget.product?.purchaseUnits
+                                .map((unit) => unit.barcode),
+                          ])
                           .toSet(),
                       onChanged: (items) =>
                           setState(() => saleUnitDrafts = items),

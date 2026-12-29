@@ -14,6 +14,7 @@ import 'posted_document_snapshot_service.dart';
 import 'print_service.dart';
 
 class PurchasePdfService {
+  static final Set<String> _activePurchasePrints = <String>{};
   static const PdfColor _navy = PdfColor(0.035, 0.13, 0.25);
   static const PdfColor _gold = PdfColor(0.84, 0.61, 0.10);
   static const PdfColor _ink = PdfColor(0.08, 0.11, 0.17);
@@ -31,6 +32,7 @@ class PurchasePdfService {
         PostedDocumentSnapshotService.purchaseView(purchase);
     final documentProfile =
         PostedDocumentSnapshotService.profileForPurchase(purchase, profile);
+    final amounts = calculateDocumentAmounts(documentPurchase);
     final pdfFonts = await PdfFontLoader.loadArabicFonts();
     final baseFont = pdfFonts.regular;
     final boldFont = pdfFonts.bold;
@@ -74,6 +76,7 @@ class PurchasePdfService {
           _buildItemsTable(
             purchase: documentPurchase,
             profile: documentProfile,
+            lineTotals: amounts.lineTotals,
             labels: labels,
             isArabic: isArabic,
           ),
@@ -81,6 +84,7 @@ class PurchasePdfService {
           _buildBottomSection(
             purchase: documentPurchase,
             profile: documentProfile,
+            amounts: amounts,
             labels: labels,
             isArabic: isArabic,
           ),
@@ -91,11 +95,44 @@ class PurchasePdfService {
     return pdf.save();
   }
 
+  static PurchasePdfAmounts calculateDocumentAmounts(Purchase purchase) {
+    final snapshot = purchase.postedSnapshot;
+    final useSnapshot = snapshot != null &&
+        snapshot.documentType == 'purchase_invoice' &&
+        snapshot.lines.length == purchase.items.length;
+    if (useSnapshot) {
+      return PurchasePdfAmounts(
+        lineTotals: snapshot.lines.map((line) => line.lineTotal).toList(),
+        subtotal: snapshot.totals.subtotal,
+        taxableAmount: snapshot.lines.fold<double>(
+          0,
+          (sum, line) => sum + line.taxableBase,
+        ),
+        taxAmount: snapshot.totals.tax,
+        grandTotal: snapshot.totals.grandTotal,
+        paidAmount: snapshot.totals.paid,
+        balanceDue: snapshot.totals.remaining,
+      );
+    }
+    final subtotal = purchase.subtotal;
+    return PurchasePdfAmounts(
+      lineTotals: purchase.items.map((item) => item.lineTotal).toList(),
+      subtotal: subtotal,
+      taxableAmount: purchase.taxableAmount,
+      taxAmount: purchase.taxAmount,
+      grandTotal: subtotal,
+      paidAmount: purchase.paidAmount,
+      balanceDue: purchase.balanceDue,
+    );
+  }
+
   static Future<void> printPurchase({
     BuildContext? context,
     required Purchase purchase,
     required StoreProfile profile,
     Locale locale = const Locale('en'),
+    void Function()? onLayoutProduced,
+    void Function(bool accepted)? onPrintResult,
   }) async {
     await PrintService.printPdf(
       context: context,
@@ -112,7 +149,23 @@ class PurchasePdfService {
       ),
       name: purchase.purchaseNo,
       defaultFormat: PdfPageFormat.a4,
+      onLayoutProduced: onLayoutProduced,
+      onPrintResult: onPrintResult,
     );
+  }
+
+  static Future<bool> dispatchPurchasePrint({
+    required String purchaseId,
+    required Future<void> Function() dispatch,
+  }) async {
+    final key = purchaseId.trim();
+    if (key.isEmpty || !_activePurchasePrints.add(key)) return false;
+    try {
+      await dispatch();
+      return true;
+    } finally {
+      _activePurchasePrints.remove(key);
+    }
   }
 
   static pw.Widget _buildHeroHeader({
@@ -497,6 +550,7 @@ class PurchasePdfService {
   static pw.Widget _buildItemsTable({
     required Purchase purchase,
     required StoreProfile profile,
+    required List<double> lineTotals,
     required _PurchasePdfLabels labels,
     required bool isArabic,
   }) {
@@ -526,7 +580,7 @@ class PurchasePdfService {
         row.add(
             _taxLineLabel(line.taxCode, line.taxMode, line.taxRate, labels));
       }
-      row.add(_formatMoney(item.lineTotal, profile));
+      row.add(_formatMoney(lineTotals[index], profile));
       data.add(row);
     }
 
@@ -601,6 +655,7 @@ class PurchasePdfService {
   static pw.Widget _buildBottomSection({
     required Purchase purchase,
     required StoreProfile profile,
+    required PurchasePdfAmounts amounts,
     required _PurchasePdfLabels labels,
     required bool isArabic,
   }) {
@@ -612,36 +667,36 @@ class PurchasePdfService {
           children: [
             _totalsLine(
               label: labels.subtotal,
-              value: _formatMoney(purchase.subtotal, profile),
+              value: _formatMoney(amounts.subtotal, profile),
               isArabic: isArabic,
             ),
             if (purchase.hasTaxBreakdown) ...[
               pw.SizedBox(height: 7),
               _totalsLine(
                 label: labels.netAmount,
-                value: _formatMoney(purchase.taxableAmount, profile),
+                value: _formatMoney(amounts.taxableAmount, profile),
                 isArabic: isArabic,
               ),
               pw.SizedBox(height: 7),
               _totalsLine(
                 label: labels.vat,
-                value: _formatMoney(purchase.taxAmount, profile),
+                value: _formatMoney(amounts.taxAmount, profile),
                 isArabic: isArabic,
               ),
             ],
-            if (purchase.paidAmount > 0) ...[
+            if (amounts.paidAmount > 0) ...[
               pw.SizedBox(height: 7),
               _totalsLine(
                 label: labels.paid,
-                value: _formatMoney(purchase.paidAmount, profile),
+                value: _formatMoney(amounts.paidAmount, profile),
                 isArabic: isArabic,
               ),
             ],
-            if (purchase.balanceDue > 0) ...[
+            if (amounts.balanceDue > 0) ...[
               pw.SizedBox(height: 7),
               _totalsLine(
                 label: labels.balanceDue,
-                value: _formatMoney(purchase.balanceDue, profile),
+                value: _formatMoney(amounts.balanceDue, profile),
                 isArabic: isArabic,
               ),
             ],
@@ -663,7 +718,7 @@ class PurchasePdfService {
                 child: pw.Row(
                   children: [
                     pw.Text(
-                      _formatMoney(purchase.subtotal, profile),
+                      _formatMoney(amounts.grandTotal, profile),
                       textDirection: pw.TextDirection.ltr,
                       style: pw.TextStyle(
                         fontSize: 17.5,
@@ -830,6 +885,26 @@ class PurchasePdfService {
 
   static String _formatMoney(double amount, StoreProfile profile) =>
       formatUsdReferenceAmount(amount, profile);
+}
+
+class PurchasePdfAmounts {
+  PurchasePdfAmounts({
+    required List<double> lineTotals,
+    required this.subtotal,
+    required this.taxableAmount,
+    required this.taxAmount,
+    required this.grandTotal,
+    required this.paidAmount,
+    required this.balanceDue,
+  }) : lineTotals = List<double>.unmodifiable(lineTotals);
+
+  final List<double> lineTotals;
+  final double subtotal;
+  final double taxableAmount;
+  final double taxAmount;
+  final double grandTotal;
+  final double paidAmount;
+  final double balanceDue;
 }
 
 class _PurchasePdfLabels {

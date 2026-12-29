@@ -31,6 +31,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
   final _quantityControllers = <String, TextEditingController>{};
   String _query = '';
   bool _generating = false;
+  bool _printing = false;
 
   @override
   void dispose() {
@@ -117,11 +118,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     }
   }
 
-  String _newBarcode() {
-    final used = widget.store.catalog.products
-        .map((item) => item.barcode.trim())
-        .where((item) => item.isNotEmpty)
-        .toSet();
+  String _newBarcode(Set<String> used) {
     var seed = DateTime.now().microsecondsSinceEpoch % 1000000000000;
     while (true) {
       final body = seed.toString().padLeft(12, '0');
@@ -146,12 +143,20 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     if (!confirmed || !mounted) return;
     setState(() => _generating = true);
     try {
-      for (final product in widget.store.catalog.products) {
-        if (!product.isDeleted && product.barcode.trim().isEmpty) {
-          await widget.store.catalog.addOrUpdateProduct(
-            product.copyWith(barcode: _newBarcode()),
-          );
-        }
+      final products = widget.store.catalog.products;
+      final used = products
+          .map((item) => item.barcode.trim().toLowerCase())
+          .where((item) => item.isNotEmpty)
+          .toSet();
+      final updates = <String, String>{};
+      for (final product in products) {
+        if (product.isDeleted || product.barcode.trim().isNotEmpty) continue;
+        final barcode = _newBarcode(used);
+        updates[product.id] = barcode;
+        used.add(barcode.toLowerCase());
+      }
+      if (updates.isNotEmpty) {
+        await widget.store.catalog.updateProductBarcodesAtomically(updates);
       }
       if (mounted) setState(() {});
     } finally {
@@ -184,6 +189,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
   }
 
   Future<void> _print() async {
+    if (_printing) return;
     final selected = _products
         .where(_isSelected)
         .map((target) => BarcodeLabelItem(
@@ -196,27 +202,80 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
             ))
         .toList(growable: false);
     if (selected.isEmpty) return;
-    final lastOptions = await _loadLastPrintOptions();
-    if (!mounted) return;
-    final options = await showDialog<BarcodeLabelPrintOptions>(
-      context: context,
-      builder: (dialogContext) => _BarcodePrintOptionsDialog(
-        initial: lastOptions,
-        previewItem: selected.first,
-        profile: widget.store.runtime.profile,
-      ),
-    );
-    if (!mounted || options == null) return;
-    final locale = Localizations.localeOf(context);
-    await _saveLastPrintOptions(options);
-    if (!mounted) return;
-    await BarcodeLabelPdfService.printLabels(
-      context: context,
-      items: selected,
-      profile: widget.store.runtime.profile,
-      locale: locale,
-      options: options,
-    );
+    setState(() => _printing = true);
+    try {
+      final lastOptions = await _loadLastPrintOptions();
+      if (!mounted) return;
+      final options = await showDialog<BarcodeLabelPrintOptions>(
+        context: context,
+        builder: (dialogContext) => _BarcodePrintOptionsDialog(
+          initial: lastOptions,
+          previewItem: selected.first,
+          profile: widget.store.runtime.profile,
+        ),
+      );
+      if (!mounted || options == null) return;
+      final locale = Localizations.localeOf(context);
+      await _saveLastPrintOptions(options);
+      if (!mounted) return;
+      await _dispatchLabelsWithOutcomeChoice(
+        items: selected,
+        locale: locale,
+        options: options,
+      );
+    } finally {
+      if (mounted) setState(() => _printing = false);
+    }
+  }
+
+  Future<void> _dispatchLabelsWithOutcomeChoice({
+    required List<BarcodeLabelItem> items,
+    required Locale locale,
+    required BarcodeLabelPrintOptions options,
+  }) async {
+    while (mounted) {
+      var layoutProduced = false;
+      try {
+        await BarcodeLabelPdfService.printLabels(
+          context: context,
+          items: items,
+          profile: widget.store.runtime.profile,
+          locale: locale,
+          options: options,
+          onLayoutProduced: () => layoutProduced = true,
+        );
+        return;
+      } catch (_) {
+        if (!mounted) return;
+        final tr = AppLocalizations.of(context);
+        if (!layoutProduced) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(tr.text('barcode_print_failed_before_dispatch')),
+            ),
+          );
+          return;
+        }
+        final retry = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(tr.text('barcode_print_outcome_unknown')),
+            content: Text(tr.text('barcode_print_outcome_unknown_desc')),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('barcode_print_again')),
+              ),
+            ],
+          ),
+        );
+        if (!mounted || retry != true) return;
+      }
+    }
   }
 
   Future<BarcodeLabelPrintOptions> _loadLastPrintOptions() async {
@@ -336,7 +395,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
                   label: Text(tr.text('generate_missing_barcodes')),
                 ),
                 FilledButton.icon(
-                  onPressed: selectedCount == 0 ? null : _print,
+                  onPressed: selectedCount == 0 || _printing ? null : _print,
                   icon: const Icon(Icons.print_outlined),
                   label: Text('${tr.text('print_barcodes')} ($selectedCount)'),
                 ),

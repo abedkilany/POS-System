@@ -14,20 +14,43 @@ import 'sync_device_state.dart';
 import 'sync_transport_adapter.dart';
 import 'unified_sync_orchestration.dart';
 
+typedef DirectClientSessionFactory = Future<DirectPeerRequestSession> Function();
+
+typedef DirectHostManagerFactory = DirectPeerHostManager Function({
+  required SyncSession store,
+  required DirectPeerSignalingService signalingService,
+  required DirectPeerSignalingSettings signalingSettings,
+  required List<Map<String, dynamic>> iceServers,
+  required String iceTransportPolicy,
+  required int iceCandidatePoolSize,
+  required Future<void> Function(String deviceId, SecurePeerSession connection)
+      onAuthenticated,
+  void Function()? onStopped,
+});
+
 /// Direct transport adapter. The coordination API is used only for pairing
 /// and signaling; sync requests are sent through the peer data channel.
 class DirectSyncTransportAdapter implements SyncTransportAdapter {
-  DirectSyncTransportAdapter(this.store, {DirectSyncSettings? settings})
-      : _settings = settings ?? DirectSyncSettings.load(),
+  DirectSyncTransportAdapter(
+    this.store, {
+    DirectSyncSettings? settings,
+    DirectPeerPairingService? pairingService,
+    DirectHostManagerFactory? hostManagerFactory,
+    DirectClientSessionFactory? clientSessionFactory,
+  })  : _settings = settings ?? DirectSyncSettings.load(),
         _coordination = DirectPeerSignalingService(store),
-        _pairing = DirectPeerPairingService(store),
-        _usesPersistedSettings = settings == null;
+        _pairing = pairingService ?? DirectPeerPairingService(store),
+        _usesPersistedSettings = settings == null,
+        _hostManagerFactory = hostManagerFactory,
+        _clientSessionFactory = clientSessionFactory;
 
   final SyncSession store;
   DirectSyncSettings _settings;
   final bool _usesPersistedSettings;
   DirectPeerSignalingService _coordination;
   final DirectPeerPairingService _pairing;
+  final DirectHostManagerFactory? _hostManagerFactory;
+  final DirectClientSessionFactory? _clientSessionFactory;
   DirectPeerRequestSession? _session;
   Future<DirectPeerRequestSession>? _sessionFuture;
   DirectPeerHostManager? _hostManager;
@@ -150,25 +173,30 @@ class DirectSyncTransportAdapter implements SyncTransportAdapter {
       throw StateError('Direct pairing is not configured.');
     }
     try {
-      final dynamicIceServers = await _coordination.fetchIceServers(
-        DirectPeerSignalingSettings(apiBaseUrl: _apiBaseUrl),
-      );
+      final dynamicIceServers = _clientSessionFactory == null
+          ? await _coordination.fetchIceServers(
+              DirectPeerSignalingSettings(apiBaseUrl: _apiBaseUrl),
+            )
+          : const <Map<String, dynamic>>[];
       SyncDiagnosticsLog.add(
           '[DIRECT_ICE] client configured=${_settings.iceServersForApiBaseUrl(_apiBaseUrl).length} dynamic=${dynamicIceServers.length}');
-      final connection =
-          await DirectPeerConnectionService(store).connectAsClient(
-        signalingSettings: DirectPeerSignalingSettings(
-          apiBaseUrl: _apiBaseUrl,
-        ),
-        hostDeviceId: _settings.peerDeviceId,
-        iceServers: [
-          ..._settings.iceServersForApiBaseUrl(_apiBaseUrl),
-          ...dynamicIceServers,
-        ],
-        iceTransportPolicy: _settings.iceTransportPolicy,
-        iceCandidatePoolSize: _settings.iceCandidatePoolSize,
-      );
-      final session = DirectPeerRequestSession(connection);
+      final injectedSessionFactory = _clientSessionFactory;
+      final session = injectedSessionFactory == null
+          ? DirectPeerRequestSession(
+              await DirectPeerConnectionService(store).connectAsClient(
+                signalingSettings: DirectPeerSignalingSettings(
+                  apiBaseUrl: _apiBaseUrl,
+                ),
+                hostDeviceId: _settings.peerDeviceId,
+                iceServers: [
+                  ..._settings.iceServersForApiBaseUrl(_apiBaseUrl),
+                  ...dynamicIceServers,
+                ],
+                iceTransportPolicy: _settings.iceTransportPolicy,
+                iceCandidatePoolSize: _settings.iceCandidatePoolSize,
+              ),
+            )
+          : await injectedSessionFactory();
       _session = session;
       _clientEventSubscription = session.events.listen(
         (event) {
@@ -562,23 +590,36 @@ class DirectSyncTransportAdapter implements SyncTransportAdapter {
       SyncDiagnosticsLog.add(
           '[DIRECT_ICE] host configured=${_settings.iceServersForApiBaseUrl(_apiBaseUrl).length} dynamic=${dynamicIceServers.length}');
       late final DirectPeerHostManager manager;
-      manager = DirectPeerHostManager(
-        store: store,
-        signalingService: _coordination,
-        signalingSettings: _signalingSettings,
-        iceServers: [
-          ..._settings.iceServersForApiBaseUrl(_apiBaseUrl),
-          ...dynamicIceServers,
-        ],
-        iceTransportPolicy: _settings.iceTransportPolicy,
-        iceCandidatePoolSize: _settings.iceCandidatePoolSize,
-        onAuthenticated: _onHostClientAuthenticated,
-        onStopped: () {
-          if (identical(_hostManager, manager)) {
-            unawaited(_restartHostManager(manager));
-          }
-        },
-      );
+      final onStopped = () {
+        if (identical(_hostManager, manager)) {
+          unawaited(_restartHostManager(manager));
+        }
+      };
+      final iceServers = <Map<String, dynamic>>[
+        ..._settings.iceServersForApiBaseUrl(_apiBaseUrl),
+        ...dynamicIceServers,
+      ];
+      manager = _hostManagerFactory == null
+          ? DirectPeerHostManager(
+              store: store,
+              signalingService: _coordination,
+              signalingSettings: _signalingSettings,
+              iceServers: iceServers,
+              iceTransportPolicy: _settings.iceTransportPolicy,
+              iceCandidatePoolSize: _settings.iceCandidatePoolSize,
+              onAuthenticated: _onHostClientAuthenticated,
+              onStopped: onStopped,
+            )
+          : _hostManagerFactory!(
+              store: store,
+              signalingService: _coordination,
+              signalingSettings: _signalingSettings,
+              iceServers: iceServers,
+              iceTransportPolicy: _settings.iceTransportPolicy,
+              iceCandidatePoolSize: _settings.iceCandidatePoolSize,
+              onAuthenticated: _onHostClientAuthenticated,
+              onStopped: onStopped,
+            );
       _hostManager = manager;
       await manager.start();
       if (identical(_hostManager, manager) && !_hostRestartScheduled) {

@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import '../../core/localization/app_localizations.dart';
 import '../../core/localization/localized_domain_exception.dart';
+import '../../core/services/local_database_service.dart';
 import '../../core/services/warehouse_transfer_pdf_service.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/product.dart';
@@ -30,6 +33,15 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
   bool _loadingStock = false;
   bool _saving = false;
   WarehouseTransferOrder? _editingOrder;
+  String? _pendingTransferRequestId;
+  String _pendingTransferFingerprint = '';
+
+  String get _pendingTransferStorageKey {
+    final identity = widget.store.runtime.identity;
+    final actorId = widget.store.security.activeUser?.id.trim() ?? '';
+    return 'pending_warehouse_transfer_v1_${identity.storeId}_'
+        '${identity.branchId}_${identity.deviceId}_$actorId';
+  }
 
   List<Warehouse> get _warehouses => widget.store.inventory.warehouses
       .where((warehouse) => !warehouse.isDeleted && warehouse.isActive)
@@ -229,12 +241,62 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
         );
       }).toList(growable: false);
       final editing = _editingOrder;
+      String? requestId;
+      if (editing == null) {
+        final fingerprint = jsonEncode(<Object?>[
+          _fromWarehouseId,
+          _toWarehouseId,
+          <Object?>[
+            for (final item in requestItems)
+              <Object?>[
+                item.productId,
+                item.quantity,
+                item.unitId,
+                item.unitName,
+                item.conversionToBase,
+              ],
+          ],
+          _notesController.text.trim(),
+        ]);
+        final storageKey = _pendingTransferStorageKey;
+        final persistedRaw = LocalDatabaseService.getString(storageKey);
+        Map<String, dynamic>? persisted;
+        if (persistedRaw != null && persistedRaw.trim().isNotEmpty) {
+          try {
+            persisted = Map<String, dynamic>.from(
+              jsonDecode(persistedRaw) as Map,
+            );
+          } on Object {
+            persisted = null;
+          }
+        }
+        final persistedId = persisted?['requestId']?.toString() ?? '';
+        final persistedFingerprint =
+            persisted?['fingerprint']?.toString() ?? '';
+        if (_pendingTransferRequestId == null ||
+            _pendingTransferFingerprint != fingerprint) {
+          _pendingTransferRequestId = persistedId.isNotEmpty &&
+                  persistedFingerprint == fingerprint
+              ? persistedId
+              : 'transfer-${DateTime.now().microsecondsSinceEpoch}';
+          _pendingTransferFingerprint = fingerprint;
+        }
+        requestId = _pendingTransferRequestId;
+        await LocalDatabaseService.setString(
+          storageKey,
+          jsonEncode(<String, String>{
+            'requestId': requestId!,
+            'fingerprint': fingerprint,
+          }),
+        );
+      }
       final order = editing == null
           ? await widget.store.inventory.createWarehouseTransferOrder(
               fromWarehouseId: _fromWarehouseId,
               toWarehouseId: _toWarehouseId,
               notes: _notesController.text.trim(),
               items: requestItems,
+              requestId: requestId,
             )
           : await widget.store.inventory.editWarehouseTransferOrder(
               orderId: editing.id,
@@ -244,6 +306,11 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
               notes: _notesController.text.trim(),
               items: requestItems,
             );
+      if (editing == null) {
+        _pendingTransferRequestId = null;
+        _pendingTransferFingerprint = '';
+        await LocalDatabaseService.deleteString(_pendingTransferStorageKey);
+      }
       if (!mounted) return;
       for (final item in _cart) {
         item.dispose();

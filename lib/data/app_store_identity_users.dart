@@ -75,18 +75,34 @@ Future<void> updateDeviceName(String deviceName) async {
     final normalized = _normalizedLocalIdentity(
       current.copyWith(deviceName: cleanName),
     );
+    final db = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'app_identity',
+        entityId: _deviceId,
+        operation: 'update',
+        payload: normalized.toJson(),
+        writeBusiness: () => LocalDatabaseService.setString(
+          AppStore._appIdentityKey,
+          jsonEncode(normalized.toJson()),
+        ),
+      );
+    } else {
+      await LocalDatabaseService.setString(
+        AppStore._appIdentityKey,
+        jsonEncode(normalized.toJson()),
+      );
+      _recordSyncChange(
+        entityType: 'app_identity',
+        entityId: _deviceId,
+        operation: 'update',
+        payload: normalized.toJson(),
+      );
+      await _saveSyncStateOnly();
+    }
+    // Publish only after the durable identity and outbox commit succeeds.
     _appIdentity = normalized;
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(normalized.toJson()),
-    );
-    _recordSyncChange(
-      entityType: 'app_identity',
-      entityId: _deviceId,
-      operation: 'update',
-      payload: normalized.toJson(),
-    );
-    await _saveSyncStateOnly();
     notifyListeners();
   }
 
@@ -130,11 +146,14 @@ Future<void> recoverExistingStoreIdentity({
       updatedAt: DateTime.now(),
     );
     _assertLanDirectRoleRules(recoveredIdentity, source: 'store recovery');
-    _appIdentity = recoveredIdentity;
     await LocalDatabaseService.setString(
       AppStore._appIdentityKey,
-      jsonEncode(_appIdentity!.toJson()),
+      jsonEncode(recoveredIdentity.toJson()),
     );
+    // Publish the new runtime identity only after the durable write commits.
+    // A failed SQLite write must not leave the running store ahead of its
+    // persisted identity.
+    _appIdentity = recoveredIdentity;
     notifyListeners();
   }
 
@@ -332,59 +351,90 @@ void _assertLanDirectRoleRules(AppIdentity next, {required String source}) {
 
 Future<void> updateAppIdentityDuringSetup(AppIdentity identity) =>
     _serializeSyncMaintenance(() async {
-      // The setup contract is a desired identity, not a create event.
-      // Retry the same established scope without rotating its credentials
-      // or rewriting its version timestamp. A changed pairing remains new.
-      final raw = LocalDatabaseService.getString(AppStore._appIdentityKey);
-      final persisted = raw == null || raw.isEmpty
-          ? null
-          : AppIdentity.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-      var normalized = _normalizedLocalIdentity(identity);
-      Map<String, dynamic> desired(AppIdentity value, {bool ignoreToken = false}) =>
-          value.toJson()..remove('updatedAt')
-              ..remove('createdAt')
-              ..removeWhere((key, _) => ignoreToken && key == 'deviceToken');
-      if (persisted != null && identity.deviceToken.trim().isEmpty &&
-          jsonEncode(desired(normalized, ignoreToken: true)) ==
-              jsonEncode(desired(persisted, ignoreToken: true))) {
-        normalized = normalized.copyWith(deviceToken: persisted.deviceToken);
-      }
-      _assertSafeRoleTransition(normalized, source: 'setup/pairing/rebuild');
-      _assertLanDirectRoleRules(normalized, source: 'setup/pairing/rebuild');
-      final same = persisted != null &&
-          jsonEncode(desired(normalized)) == jsonEncode(desired(persisted));
-      if (same) {
-        normalized = persisted!;
-      } else {
-        await LocalDatabaseService.setString(
-          AppStore._appIdentityKey, jsonEncode(normalized.toJson()));
-      }
-      // Complete a previously interrupted transport write, but do not touch
-      // a matching durable state on exact retry.
-      final state = SyncDeviceStateStore.load(normalized);
-      final stateRaw = LocalDatabaseService.getString(
-          'host_authoritative_sync_device_state_v1');
-      Map? durableState;
+      final identityBefore = appIdentity;
+      AppIdentity? normalizedToPublish;
       try {
-        final decoded = jsonDecode(stateRaw ?? '');
-        if (decoded is Map) durableState = decoded;
-      } on FormatException {
-        // Missing or malformed transport state is repaired on retry.
+        await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+          // The setup contract is a desired identity, not a create event.
+          // Retry the same established scope without rotating its credentials
+          // or rewriting its version timestamp. A changed pairing remains new.
+          final raw = LocalDatabaseService.getString(AppStore._appIdentityKey);
+          final persisted = raw == null || raw.isEmpty
+              ? null
+              : AppIdentity.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+          var normalized = _normalizedLocalIdentity(identity);
+          Map<String, dynamic> desired(
+            AppIdentity value, {
+            bool ignoreToken = false,
+          }) => value.toJson()
+            ..remove('updatedAt')
+            ..remove('createdAt')
+            ..removeWhere((key, _) => ignoreToken && key == 'deviceToken');
+          if (persisted != null &&
+              identity.deviceToken.trim().isEmpty &&
+              jsonEncode(desired(normalized, ignoreToken: true)) ==
+                  jsonEncode(desired(persisted, ignoreToken: true))) {
+            normalized = normalized.copyWith(deviceToken: persisted.deviceToken);
+          }
+          _assertSafeRoleTransition(
+            normalized,
+            source: 'setup/pairing/rebuild',
+          );
+          _assertLanDirectRoleRules(
+            normalized,
+            source: 'setup/pairing/rebuild',
+          );
+          final same = persisted != null &&
+              jsonEncode(desired(normalized)) ==
+                  jsonEncode(desired(persisted));
+          if (same) {
+            normalized = persisted!;
+          } else {
+            await LocalDatabaseService.setString(
+              AppStore._appIdentityKey,
+              jsonEncode(normalized.toJson()),
+            );
+          }
+          // Complete a previously interrupted transport write, but do not
+          // touch matching durable state on an exact retry.
+          final state = SyncDeviceStateStore.load(normalized);
+          final stateRaw = LocalDatabaseService.getString(
+            'host_authoritative_sync_device_state_v1',
+          );
+          Map? durableState;
+          try {
+            final decoded = jsonDecode(stateRaw ?? '');
+            if (decoded is Map) durableState = decoded;
+          } on FormatException {
+            // Missing or malformed transport state is repaired on retry.
+          }
+          if (durableState == null ||
+              durableState['deviceId'] != normalized.deviceId ||
+              durableState['storeId'] != normalized.storeId ||
+              durableState['branchId'] != normalized.branchId ||
+              durableState['hostDeviceId'] != normalized.hostDeviceId ||
+              durableState['activeTransport'] !=
+                  normalized.activeSyncTransportNormalized ||
+              state.deviceId != normalized.deviceId ||
+              state.storeId != normalized.storeId ||
+              state.branchId != normalized.branchId ||
+              state.hostDeviceId != normalized.hostDeviceId ||
+              state.activeTransport !=
+                  normalized.activeSyncTransportNormalized) {
+            await SyncDeviceStateStore.setActiveTransport(
+              normalized,
+              normalized.activeSyncTransportNormalized,
+            );
+          }
+          normalizedToPublish = normalized;
+        });
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
       }
-      if (durableState == null || durableState['deviceId'] != normalized.deviceId ||
-          durableState['storeId'] != normalized.storeId ||
-          durableState['branchId'] != normalized.branchId ||
-          durableState['hostDeviceId'] != normalized.hostDeviceId ||
-          durableState['activeTransport'] != normalized.activeSyncTransportNormalized ||
-          state.deviceId != normalized.deviceId ||
-          state.storeId != normalized.storeId ||
-          state.branchId != normalized.branchId ||
-          state.hostDeviceId != normalized.hostDeviceId ||
-          state.activeTransport != normalized.activeSyncTransportNormalized) {
-        await SyncDeviceStateStore.setActiveTransport(
-          normalized, normalized.activeSyncTransportNormalized);
-      }
-      if (jsonEncode(appIdentity.toJson()) != jsonEncode(normalized.toJson())) {
+      final normalized = normalizedToPublish!;
+      if (jsonEncode(identityBefore.toJson()) !=
+          jsonEncode(normalized.toJson())) {
         _appIdentity = normalized;
         notifyListeners();
       }

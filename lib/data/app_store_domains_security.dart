@@ -252,17 +252,18 @@ final class _SecurityDomain implements SecurityDomainPort {
       _AppStoreIdentityUsersAuthentication(_store).clearSessionUser();
 
   @override
-  Future<void> addOrUpdateRole(UserRole role) =>
-      _AppStoreIdentityUsersAuthentication(_store).addOrUpdateRole(role);
+  Future<void> addOrUpdateRole(UserRole role, {String? createRequestId, String? updateRequestId}) =>
+      _AppStoreIdentityUsersAuthentication(_store)
+          .addOrUpdateRole(role, createRequestId: createRequestId, updateRequestId: updateRequestId);
 
   @override
   Future<void> deleteRole(String id) =>
       _AppStoreIdentityUsersAuthentication(_store).deleteRole(id);
 
   @override
-  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId}) =>
+  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId, String? updateRequestId}) =>
       _AppStoreIdentityUsersCredentialsPersistence(_store)
-          .addOrUpdateUser(user, password: password, createRequestId: createRequestId);
+          .addOrUpdateUser(user, password: password, createRequestId: createRequestId, updateRequestId: updateRequestId);
 
   @override
   Future<void> deleteUser(String id) =>
@@ -289,10 +290,12 @@ final class _SecurityDomain implements SecurityDomainPort {
     required String fullName,
     required String username,
     required String password,
+    String? requestId,
   }) =>
       _AppStoreSplitAccessAuth(_store).completeInitialAdminSetup(
         fullName: fullName,
         username: username,
         password: password,
+        requestId: requestId,
       );
 }

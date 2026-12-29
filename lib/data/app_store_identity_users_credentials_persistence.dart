@@ -33,29 +33,40 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
       isSystem: true,
       updatedAt: DateTime.now(),
     );
+    final activeUserBefore = _activeUser;
     _users[index] = updated;
     if (_activeUser?.id == updated.id) _activeUser = updated;
-    await _saveRolesAndUsers();
-    await AuditLogger.record(
-      entityType: 'user',
-      entityId: updated.id,
-      action: 'store_owner_credentials_changed',
-      summary: 'Store Owner credentials changed',
-      details: jsonEncode(<String, Object?>{
-        'username': updated.username,
-        'fullName': updated.fullName,
-        'passwordChanged': true,
-      }),
-      userId: _activeUser?.id ?? '',
-      userName: _activeUser?.username ?? '',
-      storeId: appIdentity.storeId,
-      branchId: appIdentity.branchId,
-      sessionId: _deviceId,
-      traceId: _deviceId,
-      deviceId: _deviceId,
-      sourceModule: 'security',
-      isImportant: true,
-    );
+    try {
+      await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+        await _saveRolesAndUsers();
+        await AuditLogger.record(
+          entityType: 'user',
+          entityId: updated.id,
+          action: 'store_owner_credentials_changed',
+          summary: 'Store Owner credentials changed',
+          details: jsonEncode(<String, Object?>{
+            'username': updated.username,
+            'fullName': updated.fullName,
+            'passwordChanged': true,
+          }),
+          userId: _activeUser?.id ?? '',
+          userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId,
+          branchId: appIdentity.branchId,
+          sessionId: _deviceId,
+          traceId: _deviceId,
+          deviceId: _deviceId,
+          sourceModule: 'security',
+          isImportant: true,
+          transactionDatabase: SqliteMigrationManager.database,
+        );
+      });
+    } catch (_) {
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      _users[index] = owner;
+      _activeUser = activeUserBefore;
+      rethrow;
+    }
     notifyListeners();
   }
 
@@ -130,10 +141,17 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
     notifyListeners();
   });
 
-  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId}) async {
+  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId, String? updateRequestId}) async {
     if (createRequestId != null && LocalDatabaseService.isSqliteAuthoritative &&
         SqliteMigrationManager.database != null) {
       await _createUserWithRequest(user, password ?? '', createRequestId);
+      return;
+    }
+    if (updateRequestId != null &&
+        LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null &&
+        !_isStoreOwnerUser(user)) {
+      await _updateUserWithRequest(user, updateRequestId, password: password);
       return;
     }
     requirePermission(AppPermission.usersManage);
@@ -266,7 +284,123 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
     notifyListeners();
   }
 
+  Future<void> _updateUserWithRequest(
+          AppUser user, String requestId, {String? password}) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.usersManage);
+    _requireSensitiveActionAuthorization(SensitiveAction.usersManage);
+    if (user.id.trim().isEmpty || user.fullName.trim().isEmpty ||
+        user.username.trim().isEmpty) {
+      throw ArgumentError('An existing user with a name and username is required.');
+    }
+    if (password != null && password.trim().isNotEmpty &&
+        password.trim().length < 6) {
+      throw ArgumentError('Password must be at least 6 characters.');
+    }
+    if (_roleById(user.roleId) == null) throw ArgumentError('Role not found.');
+    final db = SqliteMigrationManager.database!;
+    final key = _createIntentKey('user_update', requestId)!;
+    final extra = user.extraPermissions.intersection(AppPermission.all.toSet());
+    final denied = user.deniedPermissions.intersection(AppPermission.all.toSet());
+    final normalizedUsername = user.username.trim().toLowerCase();
+    final fingerprint = _createIntentFingerprint([
+      user.id.trim(), user.fullName.trim(), normalizedUsername, user.roleId,
+      extra.toList()..sort(), denied.toList()..sort(), user.isActive,
+      user.isSystem, password != null && password.trim().isNotEmpty,
+    ]);
+    AppUser? saved;
+    await _persistBusinessAndSync(
+      db,
+      entityType: 'user',
+      entityId: user.id.trim(),
+      operation: 'update',
+      payload: const {},
+      preparePayload: () async {
+        final raw = await BusinessSqliteStore.readEntityListJsonByKey(
+            db, AppStore._usersKey);
+        final durableUsers = (jsonDecode(raw ?? '[]') as List)
+            .map((item) => AppUser.fromJson(
+                Map<String, dynamic>.from(item as Map)))
+            .toList();
+        final existing = durableUsers.where((item) => item.id == user.id).firstOrNull;
+        if (await _isCommittedCreateIntent(db, key, fingerprint)) {
+          if (existing == null) {
+            throw StateError('Updated user is missing after committed request.');
+          }
+          if (password != null && password.trim().isNotEmpty &&
+              !await _verifyPasswordAsync(
+                  password.trim(), existing.passwordHash)) {
+            throw StateError('Update request ID already used for different data.');
+          }
+          saved = existing;
+          return null;
+        }
+        if (existing == null) throw StateError('User no longer exists.');
+        if (existing.isSystem) {
+          throw StateError('System users cannot be edited as regular local users.');
+        }
+        if (durableUsers.any((item) => item.id != user.id &&
+            item.username.trim().toLowerCase() == normalizedUsername)) {
+          throw ArgumentError('Username already exists.');
+        }
+        saved = AppUser(
+          id: existing.id,
+          fullName: user.fullName.trim(),
+          username: normalizedUsername,
+          passwordHash: password != null && password.trim().isNotEmpty
+              ? await _hashPasswordAsync(password.trim())
+              : existing.passwordHash,
+          roleId: user.roleId,
+          extraPermissions: extra,
+          deniedPermissions: denied,
+          isActive: user.isActive,
+          isSystem: existing.isSystem,
+          createdAt: existing.createdAt,
+          updatedAt: DateTime.now(),
+          lastLoginAt: existing.lastLoginAt,
+        );
+        return saved!.toJson();
+      },
+      writeBusiness: () async {
+        final row = saved!;
+        await BusinessSqliteStore.upsertEntityPayloads(
+            db, AppStore._usersKey, [row.toJson()]);
+        await AuditLogger.record(
+          entityType: 'user', entityId: row.id, action: 'update',
+          summary: 'User updated',
+          details: jsonEncode(<String, Object?>{
+            'username': row.username, 'fullName': row.fullName,
+            'roleId': row.roleId, 'isActive': row.isActive,
+            'extraPermissions': row.extraPermissions.toList()..sort(),
+            'deniedPermissions': row.deniedPermissions.toList()..sort(),
+            'passwordChanged': password != null && password.trim().isNotEmpty,
+          }),
+          userId: _activeUser?.id ?? '', userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+          sessionId: _deviceId, traceId: _deviceId, deviceId: _deviceId,
+          sourceModule: 'security', isImportant: true,
+          transactionDatabase: db,
+        );
+        await _saveCreateIntent(db, key, fingerprint);
+      },
+    );
+    final row = saved!;
+    final index = _users.indexWhere((item) => item.id == row.id);
+    if (index == -1) {
+      _users.add(row);
+    } else {
+      _users[index] = row;
+    }
+    if (_activeUser?.id == row.id) _activeUser = row;
+    notifyListeners();
+  });
+
   Future<void> deleteUser(String id) async {
+    if (LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null) {
+      await _deleteUserWithTransaction(id);
+      return;
+    }
     requirePermission(AppPermission.usersManage);
     _requireSensitiveActionAuthorization(SensitiveAction.usersManage);
     final user = _users.firstWhere((item) => item.id == id);
@@ -311,6 +445,70 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
     );
     notifyListeners();
   }
+
+  Future<void> _deleteUserWithTransaction(String id) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.usersManage);
+    _requireSensitiveActionAuthorization(SensitiveAction.usersManage);
+    final db = SqliteMigrationManager.database!;
+    AppUser? deleted;
+    List<AppUser>? remaining;
+    await _persistBusinessAndSync(
+      db,
+      entityType: 'user',
+      entityId: id,
+      operation: 'delete',
+      payload: const {},
+      preparePayload: () async {
+        final raw = await BusinessSqliteStore.readEntityListJsonByKey(
+            db, AppStore._usersKey);
+        final durableUsers = (jsonDecode(raw ?? '[]') as List)
+            .map((item) => AppUser.fromJson(
+                Map<String, dynamic>.from(item as Map)))
+            .toList();
+        final target = durableUsers.where((item) => item.id == id).firstOrNull;
+        if (target == null) throw StateError('User not found.');
+        final adminCount = durableUsers
+            .where((item) => item.roleId == 'admin' && item.isActive)
+            .length;
+        if (target.roleId == 'admin' && adminCount <= 1) {
+          throw StateError(
+            'Create another active admin before deleting this user.',
+          );
+        }
+        if (target.isSystem) {
+          throw StateError('The built-in admin user cannot be deleted.');
+        }
+        deleted = target;
+        remaining = durableUsers.where((item) => item.id != id).toList();
+        return target.toJson();
+      },
+      writeBusiness: () async {
+        await BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._usersKey,
+          jsonEncode(remaining!.map((item) => item.toJson()).toList()),
+        );
+        final target = deleted!;
+        await AuditLogger.record(
+          entityType: 'user', entityId: id, action: 'delete',
+          summary: 'User deleted',
+          details: jsonEncode(<String, Object?>{
+            'username': target.username,
+            'fullName': target.fullName,
+            'roleId': target.roleId,
+          }),
+          userId: _activeUser?.id ?? '', userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+          sessionId: _deviceId, traceId: _deviceId, deviceId: _deviceId,
+          sourceModule: 'security', isImportant: true,
+          transactionDatabase: db,
+        );
+      },
+    );
+    _users.removeWhere((item) => item.id == id);
+    notifyListeners();
+  });
 
   Future<String> _hashPasswordAsync(String password) async {
     final salt = _generateSalt();

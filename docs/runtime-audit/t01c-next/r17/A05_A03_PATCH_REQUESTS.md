@@ -1,0 +1,13 @@
+# A05 patch request to A03
+
+## SYS-008.failure_atomicity — factory reset caller and partial durable reset
+
+Owners: A05 for the reset operation in `lib/data/app_store_persistence_sync_core_maintenance.dart` and the reset flow in `lib/features/settings/settings_page_backup.dart`; A03 is a shared-file reviewer for `lib/features/settings/settings_page_sections.dart` and the `settings_page_backup.dart` caller boundary. A05-W3 did not edit either shared Settings file or the reset implementation.
+
+The Settings Backups route reaches `clearLocalData`, which awaits `store.recovery.factoryResetLocalDevice()` before showing the successful “device reset” message. In the reset operation, live catalog and user state are cleared and a new standalone device identity is assigned; `sync_device_id_v1` and `app_identity_v1` are persisted before `_saveAll()` writes business state. A failure while `_saveAll()` persists the reset product snapshot therefore occurs after the identity change is already durable and after live product state was cleared.
+
+W3 authored `test/runtime_audit_r17_a05_w3_sys008_failure_atomicity_test.dart` with selector `R17-A05-W3-13 SYS-008 reset failure leaves durable product and rotated identity split`. It injects an abort on the active product row’s `deleted_at` update issued by the `products_v4` reset write, asserts the exact injected error, and independently observes an empty in-memory catalog, rotated runtime and SQLite device identity, and byte-identical durable product row. The test is `NOT_RUN`; it demonstrates one late-write split and does not claim behavior for every table or full reset failure stage.
+
+Requested patch: the reset-operation owner should stage the identity keys and all reset business rows as one SQLite commit, then publish cleared in-memory state and the new identity only after commit. If the storage layout prevents one transaction, define and implement an explicit compensation path that restores the captured identity/business preimage on any later write failure. The shared Settings caller should display success only after that operation commits and should surface the failure without implying that reset completed. Preserve the existing confirmation and sensitive-action authorization flow. Add witnesses for both a successful full reset and the injected late product-write failure, independently checking live state and exact durable identity/product rows.
+
+Until the operation owner records and implements the transaction or compensation contract, SYS-008.failure_atomicity remains `PARTIAL` / `IMPLEMENTATION_DEFECT`; execution remains `NOT_RUN`.

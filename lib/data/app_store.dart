@@ -39,6 +39,7 @@ import '../core/services/sale_cost_service.dart';
 import '../core/services/sale_posting_service.dart';
 import '../core/services/sale_workflow_service.dart';
 import '../core/services/startup_timing_service.dart';
+import '../core/services/store_bootstrap_service.dart';
 import '../core/services/stock_transaction_service.dart';
 import '../core/services/sync_diagnostics_log.dart';
 import '../core/services/sync_queue_recovery_service.dart';

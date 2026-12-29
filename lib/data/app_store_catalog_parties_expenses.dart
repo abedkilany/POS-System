@@ -75,8 +75,34 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
     }
   }
 
-  Future<void> addOrUpdateProduct(Product product) async {
+  Future<void> addOrUpdateProduct(Product product, {String? requestId}) async {
     final section = 'product.addOrUpdate';
+    final sqliteDb = SqliteMigrationManager.database;
+    final createIntentKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null &&
+            requestId != null
+        ? _createIntentKey('product', requestId)
+        : null;
+    final createIntentFingerprint = _createIntentFingerprint(product.toJson());
+    if (createIntentKey != null) {
+      // A matching receipt is the same actor's already-authorized create
+      // command. It requires create permission, not edit permission.
+      _requireAnyPermission(<String>{
+        AppPermission.productsManage,
+        AppPermission.productsCreate,
+      });
+      if (await _isCommittedCreateIntent(
+        sqliteDb!,
+        createIntentKey,
+        createIntentFingerprint,
+      )) {
+        await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
+        if (!_products.any((item) => item.id == product.id)) {
+          throw StateError('Committed product create intent has no product row.');
+        }
+        return;
+      }
+    }
     final index = _productIndexById[product.id];
     final exists = index != null;
     _requireAnyPermission(<String>{
@@ -138,6 +164,46 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
         'isCreate': isCreate
       },
     );
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      if (sqliteDb == null) {
+        throw StateError('Product database is unavailable.');
+      }
+      final committed = await _persistBusinessAndSync(
+        sqliteDb,
+        entityType: 'product',
+        entityId: syncedProduct.id,
+        operation: isCreate ? 'create' : 'update',
+        payload: syncedProduct.toJson(),
+        writeBusiness: () async {
+          await BusinessSqliteStore.upsertEntityPayloads(
+            sqliteDb,
+            AppStore._productsKey,
+            <Map<String, dynamic>>[syncedProduct.toJson()],
+          );
+          if (isCreate && createIntentKey != null) {
+            await _saveCreateIntent(
+              sqliteDb,
+              createIntentKey,
+              createIntentFingerprint,
+            );
+          }
+        },
+        preparePayload: () async => await _isCommittedCreateIntent(
+                  sqliteDb,
+                  createIntentKey,
+                  createIntentFingerprint,
+                )
+            ? null
+            : syncedProduct.toJson(),
+      );
+      if (!committed) {
+        await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
+        if (!_products.any((item) => item.id == product.id)) {
+          throw StateError('Committed product create intent has no product row.');
+        }
+        return;
+      }
+    }
     if (isCreate) {
       _products.add(syncedProduct);
       _indexProductAt(_products.length - 1, syncedProduct);
@@ -157,23 +223,35 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
       _ensureProductCostEntries(product: syncedProduct);
     }, metadata: <String, Object?>{'productId': syncedProduct.id});
     _traceSync(section, 'ensure_costing_history', _ensureCostingMethodHistory);
-    _traceSync(section, 'record_sync_change', () {
-      _recordSyncChange(
-        entityType: 'product',
-        entityId: syncedProduct.id,
-        operation: isCreate ? 'create' : 'update',
-        payload: syncedProduct.toJson(),
-      );
-    }, metadata: <String, Object?>{
-      'productId': syncedProduct.id,
-      'isCreate': isCreate
-    });
-    await _traceAsync(
-        section, 'save_dirty', () => _saveDirty(products: true, sync: true),
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      await _traceAsync(
+        section,
+        'save_derived_dirty',
+        () => _saveDirty(products: false, sync: false),
         metadata: <String, Object?>{
           'productId': syncedProduct.id,
-          'isCreate': isCreate
-        });
+          'isCreate': isCreate,
+        },
+      );
+    } else {
+      _traceSync(section, 'record_sync_change', () {
+        _recordSyncChange(
+          entityType: 'product',
+          entityId: syncedProduct.id,
+          operation: isCreate ? 'create' : 'update',
+          payload: syncedProduct.toJson(),
+        );
+      }, metadata: <String, Object?>{
+        'productId': syncedProduct.id,
+        'isCreate': isCreate
+      });
+      await _traceAsync(
+          section, 'save_dirty', () => _saveDirty(products: true, sync: true),
+          metadata: <String, Object?>{
+            'productId': syncedProduct.id,
+            'isCreate': isCreate
+          });
+    }
     if (isCreate && requestedInitialStock > 0.000001) {
       await _createOpeningStockForNewProduct(
         syncedProduct,
@@ -219,6 +297,121 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
         isImportant: true,
       ),
     );
+    notifyListeners();
+  }
+
+  Future<void> updateProductBarcodesAtomically(
+    Map<String, String> barcodes,
+  ) async {
+    if (barcodes.isEmpty) return;
+    final db = SqliteMigrationManager.database;
+    if (!LocalDatabaseService.isSqliteAuthoritative || db == null) {
+      for (final entry in barcodes.entries) {
+        final product = _products
+            .where((item) => item.id == entry.key)
+            .firstOrNull;
+        if (product == null) {
+          throw StateError('Product ${entry.key} is unavailable.');
+        }
+        await addOrUpdateProduct(product.copyWith(barcode: entry.value));
+      }
+      return;
+    }
+
+    final usedBarcodes = _products
+        .where((item) => !item.isDeleted)
+        .map((item) => item.barcode.trim().toLowerCase())
+        .where((barcode) => barcode.isNotEmpty)
+        .toSet();
+    final prepared = <({int index, Product previous, Product next})>[];
+    final now = DateTime.now();
+    for (final entry in barcodes.entries) {
+      final index = _productIndexById[entry.key];
+      if (index == null) {
+        throw StateError('Product ${entry.key} is unavailable.');
+      }
+      final previous = _products[index];
+      if (previous.isDeleted || previous.barcode.trim().isNotEmpty) {
+        throw StateError(
+          'Only active products without a barcode can be batch-updated.',
+        );
+      }
+      final barcode = entry.value.trim();
+      if (barcode.isEmpty || !usedBarcodes.add(barcode.toLowerCase())) {
+        throw ArgumentError('Generated product barcodes must be unique.');
+      }
+      _requireAnyPermission(<String>{
+        AppPermission.productsManage,
+        AppPermission.productsEdit,
+      });
+      final updated = previous.copyWith(barcode: barcode);
+      _validateProduct(updated, previousProduct: previous);
+      prepared.add((
+        index: index,
+        previous: previous,
+        next: _markProductForSync(updated, now),
+      ));
+    }
+
+    await _persistBusinessChangesAndSync(
+      db,
+      changes: prepared
+          .map((item) => (
+                entityType: 'product',
+                entityId: item.next.id,
+                operation: 'update',
+                payload: item.next.toJson(),
+              ))
+          .toList(growable: false),
+      writeBusiness: () => BusinessSqliteStore.upsertEntityPayloads(
+        db,
+        AppStore._productsKey,
+        prepared.map((item) => item.next.toJson()).toList(growable: false),
+      ),
+    );
+
+    for (final item in prepared) {
+      _products[item.index] = item.next;
+      _indexProductAt(
+        item.index,
+        item.next,
+        previousProduct: item.previous,
+      );
+      unawaited(AppLogger.info(
+        area: 'products',
+        action: 'update_product',
+        message: 'Product updated successfully.',
+        details:
+            'productId=${item.next.id} code=${item.next.code} name=${item.next.name}',
+        userId: _activeUser?.id ?? '',
+        storeId: appIdentity.storeId,
+        branchId: appIdentity.branchId,
+        sessionId: _deviceId,
+        traceId: _deviceId,
+        devicePlatform: appIdentity.platform.name,
+        deviceModel: appIdentity.deviceName.isNotEmpty
+            ? appIdentity.deviceName
+            : _deviceId,
+        isImportant: true,
+      ));
+      unawaited(AuditLogger.record(
+        entityType: 'product',
+        entityId: item.next.id,
+        action: 'update',
+        summary: 'Product updated',
+        details: jsonEncode(item.next.toJson()),
+        userId: _activeUser?.id ?? '',
+        userName: _actorName(),
+        storeId: appIdentity.storeId,
+        branchId: appIdentity.branchId,
+        sessionId: _deviceId,
+        traceId: _deviceId,
+        deviceId: _deviceId,
+        sourceModule: 'products',
+        isImportant: true,
+      ));
+    }
+    _touchDataRevisions(products: true);
     notifyListeners();
   }
 

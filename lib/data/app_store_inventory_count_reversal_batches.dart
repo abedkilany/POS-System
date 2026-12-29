@@ -269,6 +269,28 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
       version: movement.version + 1,
       lastModifiedByDeviceId: _deviceId,
     );
+    final db = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      if (db == null) {
+        throw StateError('Stock movement database is unavailable.');
+      }
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'stock_movement',
+        entityId: updated.id,
+        operation: 'review',
+        payload: updated.toJson(),
+        writeBusiness: () => BusinessSqliteStore.upsertEntityPayload(
+          db,
+          AppStore._stockMovementsKey,
+          updated.toJson(),
+        ),
+      );
+      _putStockMovementAtIndex(updated, index);
+      _touchDataRevisions(stockMovements: true);
+      notifyListeners();
+      return;
+    }
     _putStockMovementAtIndex(updated, index);
     _recordSyncChange(
       entityType: 'stock_movement',

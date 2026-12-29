@@ -207,8 +207,10 @@ class _AutoLocalBackupSettingsCardState
         if (!mounted || _hasChanges) return;
       }
       final settings = await LocalAutoBackupService.loadSettings();
+      final operationId =
+          await LocalAutoBackupService.prepareManualBackupOperationId();
       await LocalAutoBackupService.createBackupNow(widget.store,
-          settings: settings, reason: 'manual');
+          settings: settings, reason: 'manual', operationId: operationId);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(tr.text('local_backup_completed'))));
@@ -632,8 +634,10 @@ class _GoogleDriveBackupSettingsCardState
         await _save();
       }
       final settings = await GoogleDriveBackupService.loadSettings();
+      final operationId =
+          await GoogleDriveBackupService.prepareManualBackupOperationId();
       await GoogleDriveBackupService.createBackupNow(widget.store,
-          settings: settings, reason: 'manual');
+          settings: settings, reason: 'manual', operationId: operationId);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(tr.text('google_drive_backup_completed'))));

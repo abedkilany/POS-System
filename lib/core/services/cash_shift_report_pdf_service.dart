@@ -10,6 +10,25 @@ import 'accounting_service.dart';
 import 'professional_pdf_theme.dart';
 import 'print_service.dart';
 
+class CashShiftReportTotals {
+  const CashShiftReportTotals({required this.cashIn, required this.cashOut});
+
+  final double cashIn;
+  final double cashOut;
+
+  factory CashShiftReportTotals.fromMovements(
+    List<CashLedgerTransaction> movements,
+  ) {
+    final cashIn = movements
+        .where((movement) => movement.isCashIn)
+        .fold<double>(0, (sum, movement) => sum + movement.amount);
+    final cashOut = movements
+        .where((movement) => !movement.isCashIn)
+        .fold<double>(0, (sum, movement) => sum + movement.amount);
+    return CashShiftReportTotals(cashIn: cashIn, cashOut: cashOut);
+  }
+}
+
 class CashShiftReportPdfService {
   static Future<void> printShift({
     BuildContext? context,
@@ -55,12 +74,7 @@ class CashShiftReportPdfService {
         ? (ar ? 'تقرير تفاصيل الوردية' : 'Shift Details Report')
         : (ar ? 'ملخص الوردية' : 'Shift Summary');
 
-    final cashIn = movements
-        .where((m) => m.isCashIn)
-        .fold<double>(0, (s, m) => s + m.amount);
-    final cashOut = movements
-        .where((m) => !m.isCashIn)
-        .fold<double>(0, (s, m) => s + m.amount);
+    final totals = CashShiftReportTotals.fromMovements(movements);
     String money(double value) => value.toStringAsFixed(2);
     String date(DateTime? value) {
       if (value == null) return '—';
@@ -127,8 +141,8 @@ class CashShiftReportPdfService {
             data: [
               [
                 money(session.openingBalance),
-                money(cashIn),
-                money(cashOut),
+                money(totals.cashIn),
+                money(totals.cashOut),
                 money(session.expectedCash),
                 money(session.countedCash),
                 money(session.difference),

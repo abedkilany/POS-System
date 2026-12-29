@@ -4,10 +4,12 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/tax_profile.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -230,18 +232,14 @@ void main() {
   );
 
   test(
-    'a failed product event write is rolled back or recovered by the next dirty save',
+    'AUD-T01C-R17-A02-PRD001-FA-01 product create rolls back cache, SQLite, and outbox on event failure and retries once',
     () async {
       final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
       final db = SqliteMigrationManager.database!;
       final first = support.phase5Product(
         id: 'audit-outbox-failed-product',
         code: 'AUD-OUTBOX-FAILED',
-        stock: 0,
-      );
-      final second = support.phase5Product(
-        id: 'audit-outbox-later-product',
-        code: 'AUD-OUTBOX-LATER',
         stock: 0,
       );
 
@@ -267,39 +265,130 @@ void main() {
           ).getSingleOrNull();
 
       expect(await _productEvents(first.id), isEmpty);
-      final firstProductAfterFailure = await persistedProduct(first.id);
-      await store.catalog.addOrUpdateProduct(second);
-      final laterEvents = await _productEvents(second.id);
-      expect(laterEvents, hasLength(1));
-      expect(laterEvents.single.read<String>('operation'), 'create');
+      expect(await persistedProduct(first.id), isNull);
+      expect(store.catalog.products.any((item) => item.id == first.id), isFalse);
 
-      final firstProductAfterNextSave = await persistedProduct(first.id);
-      final recoveredEvents = await _productEvents(first.id);
-      if (firstProductAfterFailure == null && firstProductAfterNextSave == null) {
-        expect(
-          recoveredEvents,
-          isEmpty,
-          reason: 'Both product and event rolled back.',
-        );
-      } else {
-        expect(firstProductAfterNextSave?.data, {
-          'name': first.name,
-          'code': first.code,
-        });
-        expect(recoveredEvents, hasLength(1));
-        expect(recoveredEvents.single.read<String>('operation'), 'create');
-        final payload = jsonDecode(
-          recoveredEvents.single.read<String>('payload_json'),
-        ) as Map<String, dynamic>;
-        expect((payload['id'], payload['name'], payload['code']),
-            (first.id, first.name, first.code));
-        expect(
-          recoveredEvents.single.read<int>('sequence'),
-          lessThan(laterEvents.single.read<int>('sequence')),
-        );
-      }
+      await store.catalog.addOrUpdateProduct(first);
+      final retriedProduct = await persistedProduct(first.id);
+      expect(retriedProduct?.data, {'name': first.name, 'code': first.code});
+      final retriedEvents = await _productEvents(first.id);
+      expect(retriedEvents, hasLength(1));
+      expect(retriedEvents.single.read<String>('operation'), 'create');
+      final pendingRow = await db.customSelect(
+        'SELECT COUNT(*) AS count FROM pending_sync_changes WHERE event_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(retriedEvents.single.read<String>('id')),
+        ],
+      ).getSingle();
+      expect(
+        pendingRow.read<int>('count'),
+        retriedEvents.single.read<int>('is_synced') == 1 ? 0 : 1,
+      );
+      final payload = jsonDecode(
+        retriedEvents.single.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      expect((payload['id'], payload['name'], payload['code']),
+          (first.id, first.name, first.code));
+      expect(store.catalog.products.singleWhere((item) => item.id == first.id).code,
+          first.code);
+      expect(await _productEvents(first.id), hasLength(1));
       expect(await store.inventory.totalStockFromSqlite(first.id), 0);
-      expect(await store.inventory.totalStockFromSqlite(second.id), 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-R17-A02-PRD001-RI-01 stable create request replays once and a separate update remains intentional',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final db = SqliteMigrationManager.database!;
+      final product = support.phase5Product(
+        id: 'audit-product-create-intent',
+        code: 'AUD-PRODUCT-INTENT',
+        stock: 0,
+      );
+      const requestId = 'audit-product-create-intent-request';
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'audit-product-creator',
+          fullName: 'Audit product creator',
+          username: 'audit-product-creator',
+          passwordHash: '',
+          roleId: 'audit-create-only',
+          extraPermissions: <String>{AppPermission.productsCreate},
+        ),
+        currentRole: 'audit-create-only',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+
+      await store.catalog.addOrUpdateProduct(product, requestId: requestId);
+      final committed = store.catalog.products.singleWhere(
+        (item) => item.id == product.id,
+      );
+      final initialEvents = await _productEvents(product.id);
+      expect(initialEvents, hasLength(1));
+      expect(initialEvents.single.read<String>('operation'), 'create');
+
+      await store.catalog.addOrUpdateProduct(product, requestId: requestId);
+      final replayed = store.catalog.products.singleWhere(
+        (item) => item.id == product.id,
+      );
+      expect(replayed.version, committed.version);
+      expect(await _productEvents(product.id), hasLength(1));
+
+      await expectLater(
+        store.catalog.addOrUpdateProduct(
+          product.copyWith(name: 'Changed payload under same request'),
+          requestId: requestId,
+        ),
+        throwsStateError,
+      );
+      expect(
+        store.catalog.products.singleWhere((item) => item.id == product.id).name,
+        product.name,
+      );
+      expect(await _productEvents(product.id), hasLength(1));
+
+      await expectLater(
+        store.catalog.addOrUpdateProduct(
+          product.copyWith(name: 'Edit without edit permission'),
+        ),
+        throwsStateError,
+      );
+      expect(await _productEvents(product.id), hasLength(1));
+
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'audit-product-editor',
+          fullName: 'Audit product editor',
+          username: 'audit-product-editor',
+          passwordHash: '',
+          roleId: 'audit-edit-only',
+          extraPermissions: <String>{AppPermission.productsEdit},
+        ),
+        currentRole: 'audit-edit-only',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+      await store.catalog.addOrUpdateProduct(
+        product.copyWith(name: 'Intentional product edit'),
+      );
+      final updated = store.catalog.products.singleWhere(
+        (item) => item.id == product.id,
+      );
+      final events = await _productEvents(product.id);
+      expect(updated.name, 'Intentional product edit');
+      expect(updated.version, committed.version + 1);
+      expect(events, hasLength(2));
+      expect(events.map((row) => row.read<String>('operation')).toList(),
+          ['create', 'update']);
+      final row = await db.customSelect(
+        'SELECT name, version FROM products WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(product.id)],
+      ).getSingle();
+      expect(row.read<String>('name'), 'Intentional product edit');
+      expect(row.read<int>('version'), updated.version);
     },
   );
 }

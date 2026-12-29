@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 
 import 'package:ventio/core/contracts/application_session.dart';
@@ -15,6 +16,11 @@ import 'sync_contracts.dart';
 
 typedef AutoSnapshotProgressPresenter = void Function(
     String transport, double value, String label);
+typedef AutoLanSyncRunner = Future<UnifiedSyncResult> Function(
+  LanSyncSettings settings,
+  void Function(double value, String label)? onProgress,
+);
+typedef AutoDirectSyncRunner = Future<UnifiedSyncResult> Function();
 
 typedef _SignalLoopWaitResult = ({
   bool changed,
@@ -144,10 +150,15 @@ class UnifiedSyncFactory {
 }
 
 class UnifiedAutoLanSyncController {
-  UnifiedAutoLanSyncController(this.store, {this.onSnapshotProgress});
+  UnifiedAutoLanSyncController(
+    this.store, {
+    this.onSnapshotProgress,
+    AutoLanSyncRunner? syncRunner,
+  }) : _syncRunner = syncRunner;
 
   final SyncSession store;
   final AutoSnapshotProgressPresenter? onSnapshotProgress;
+  final AutoLanSyncRunner? _syncRunner;
   Timer? _periodicTimer;
   Timer? _debounceTimer;
   bool _running = false;
@@ -223,7 +234,7 @@ class UnifiedAutoLanSyncController {
         settings.autoSyncEnabled &&
         settings.isClient) {
       unawaited(_signalLoop());
-      unawaited(_runClientSync());
+      unawaited(runClientSync());
     }
   }
 
@@ -254,7 +265,7 @@ class UnifiedAutoLanSyncController {
           ).waitForRealtimeSignal();
           return (changed: changed, debugLabel: null);
         },
-        onWake: _runClientSync,
+        onWake: runClientSync,
       );
     } finally {
       _signalLoopRunning = false;
@@ -298,19 +309,25 @@ class UnifiedAutoLanSyncController {
       }
       _debounceTimer?.cancel();
       _debounceTimer =
-          Timer(const Duration(seconds: 1), () => _runClientSync());
+          Timer(const Duration(seconds: 1), () => runClientSync());
     } finally {
       _workRefreshInFlight = false;
     }
   }
 
   void _syncBecauseOfTimer() {
+    unawaited(runScheduledSync());
+  }
+
+  @visibleForTesting
+  Future<void> runScheduledSync() async {
     final settings = LanSyncSettings.load();
     final signature = _settingsSignature(settings);
     if (signature != _lastSettingsSignature) {
       _lastSettingsSignature = signature;
-      unawaited(_applySettingsChange(settings));
       _restartPeriodicTimer(settings);
+      await _applySettingsChange(settings);
+      return;
     }
     if (!_lanAllowedForCurrentRole(settings)) {
       unawaited(UnifiedSyncFactory.lanEngine(store, settings: settings)
@@ -325,8 +342,8 @@ class UnifiedAutoLanSyncController {
     if (!settings.autoSyncEnabled) {
       return;
     }
-    unawaited(_recoverClientSyncQueue(store));
-    unawaited(_runClientSync());
+    await _recoverClientSyncQueue(store);
+    await runClientSync();
   }
 
   Future<void> _applySettingsChange(LanSyncSettings settings) async {
@@ -342,7 +359,7 @@ class UnifiedAutoLanSyncController {
         settings.autoSyncEnabled &&
         settings.isClient) {
       await _recoverClientSyncQueue(store);
-      await _runClientSync();
+      await runClientSync();
     }
   }
 
@@ -370,7 +387,8 @@ class UnifiedAutoLanSyncController {
         normalized.contains('استرجاع');
   }
 
-  Future<void> _runClientSync() async {
+  @visibleForTesting
+  Future<void> runClientSync() async {
     if (_running || _disposed) return;
     final settings = LanSyncSettings.load();
     if (!_lanAllowedForCurrentRole(settings) ||
@@ -387,10 +405,11 @@ class UnifiedAutoLanSyncController {
         'queue=${await LocalDatabaseService.pendingSyncQueueCountForTarget('host', readyOnly: false)}',
       );
       await store.sync.retryFailed(target: UnifiedSyncQueueTarget.host);
-      final result =
-          await UnifiedSyncFactory.lanEngine(store, settings: settings).syncNow(
-        onProgress: _snapshotOnlyProgress('LAN'),
-      );
+      final onProgress = _snapshotOnlyProgress('LAN');
+      final result = _syncRunner == null
+          ? await UnifiedSyncFactory.lanEngine(store, settings: settings)
+              .syncNow(onProgress: onProgress)
+          : await _syncRunner!(settings, onProgress);
       SyncDiagnosticsLog.add(
         '[SYNC_TRACE] autoLan:runClientSync done ok=${result.ok} '
         'pushed=${result.pushed} pulled=${result.pulled} '
@@ -406,9 +425,13 @@ class UnifiedAutoLanSyncController {
 /// the Direct loop: a Direct device must never wake or contact the Direct sync
 /// path just because it has Direct credentials.
 class UnifiedAutoDirectSyncController {
-  UnifiedAutoDirectSyncController(this.store);
+  UnifiedAutoDirectSyncController(
+    this.store, {
+    AutoDirectSyncRunner? syncRunner,
+  }) : _syncRunner = syncRunner;
 
   final SyncSession store;
+  final AutoDirectSyncRunner? _syncRunner;
   Timer? _timer;
   Timer? _localPushDebounce;
   bool _running = false;
@@ -420,9 +443,9 @@ class UnifiedAutoDirectSyncController {
     stop();
     _disposed = false;
     store.addListener(_onStoreChanged);
-    _timer = Timer.periodic(const Duration(seconds: 15), (_) => _tick());
+    _timer = Timer.periodic(const Duration(seconds: 15), (_) => tick());
     unawaited(_signalLoop());
-    await _tick();
+    await tick();
   }
 
   void stop() {
@@ -441,7 +464,7 @@ class UnifiedAutoDirectSyncController {
       return;
     }
     _localPushDebounce?.cancel();
-    _localPushDebounce = Timer(const Duration(milliseconds: 250), _tick);
+    _localPushDebounce = Timer(const Duration(milliseconds: 250), tick);
   }
 
   Future<void> _signalLoop() async {
@@ -457,7 +480,7 @@ class UnifiedAutoDirectSyncController {
         final changed = await UnifiedSyncFactory.directEngine(store)
             .waitForRealtimeSignal();
         if (changed && !_disposed) {
-          await _tick();
+          await tick();
         } else if (!_disposed) {
           await Future<void>.delayed(const Duration(seconds: 2));
         }
@@ -467,7 +490,8 @@ class UnifiedAutoDirectSyncController {
     }
   }
 
-  Future<void> _tick() async {
+  @visibleForTesting
+  Future<void> tick() async {
     if (_disposed ||
         store.runtime.identity.activeSyncTransportNormalized != 'direct') {
       return;
@@ -483,7 +507,9 @@ class UnifiedAutoDirectSyncController {
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] [DIRECT_RUN] start runId=$runId device=${store.sync.deviceId}');
     try {
-      final result = await UnifiedSyncFactory.directEngine(store).syncNow();
+      final result = _syncRunner == null
+          ? await UnifiedSyncFactory.directEngine(store).syncNow()
+          : await _syncRunner!();
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] autoDirect:tick result runId=$runId ok=${result.ok} '
           'pushed=${result.pushed} pulled=${result.pulled} message=${result.message}');

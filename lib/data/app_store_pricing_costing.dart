@@ -311,6 +311,7 @@ extension _AppStoreSplitPricingCosting on AppStore {
     required double percentage,
     required bool increase,
     String unitId = 'base',
+    String? requestId,
   }) async {
     _requireAnyPermission(<String>{
       AppPermission.productsManage,
@@ -339,10 +340,47 @@ extension _AppStoreSplitPricingCosting on AppStore {
       );
     }
 
+    final sqliteDb = SqliteMigrationManager.database;
+    final receiptKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null &&
+            requestId != null
+        ? _createIntentKey('bulk_product_price_adjustment', requestId)
+        : null;
+    final fingerprint = _createIntentFingerprint(<Object?>[
+      normalizedList,
+      unitId,
+      percentage,
+      increase,
+      ids.toList()..sort(),
+    ]);
+    Future<BulkPriceAdjustmentResult?> readReceipt() async {
+      if (receiptKey == null) return null;
+      final row = await sqliteDb!.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: [Variable<String>(receiptKey)],
+      ).getSingleOrNull();
+      if (row == null) return null;
+      final decoded = jsonDecode(row.read<String>('value'));
+      if (decoded is! Map || decoded['fingerprint'] != fingerprint) {
+        throw StateError('Bulk price request ID already used for different data.');
+      }
+      return BulkPriceAdjustmentResult(
+        updatedCount: (decoded['updatedCount'] as num? ?? 0).toInt(),
+        skippedMissingPriceCount:
+            (decoded['skippedMissingPriceCount'] as num? ?? 0).toInt(),
+        unchangedCount: (decoded['unchangedCount'] as num? ?? 0).toInt(),
+        batchId: decoded['batchId'] as String? ?? '',
+      );
+    }
+    final committedReceipt = await readReceipt();
+    if (committedReceipt != null) return committedReceipt;
+
     _ensureDefaultPriceLists();
     _ensureProductPricingLookupCaches();
     final now = DateTime.now();
-    final batchId = 'bulk_price_${now.microsecondsSinceEpoch}';
+    final batchId = receiptKey == null
+        ? 'bulk_price_${now.microsecondsSinceEpoch}'
+        : 'bulk_price_${receiptKey.substring('create_intent_v1_'.length)}';
     final changedPrices = <ProductPrice>[];
     final histories = <ProductPriceHistoryEntry>[];
     final changedProducts = <Product>[];
@@ -413,6 +451,24 @@ extension _AppStoreSplitPricingCosting on AppStore {
     }
 
     if (changedPrices.isEmpty) {
+      if (receiptKey != null) {
+        final db = sqliteDb!;
+        await db.transaction(() async {
+          final existing = await readReceipt();
+          if (existing != null) return;
+          await BusinessSqliteStore.saveKeyJson(
+            db,
+            receiptKey,
+            jsonEncode(<String, Object?>{
+              'fingerprint': fingerprint,
+              'batchId': batchId,
+              'updatedCount': 0,
+              'skippedMissingPriceCount': missing,
+              'unchangedCount': unchanged,
+            }),
+          );
+        });
+      }
       return BulkPriceAdjustmentResult(
         updatedCount: 0,
         skippedMissingPriceCount: missing,
@@ -421,19 +477,81 @@ extension _AppStoreSplitPricingCosting on AppStore {
       );
     }
 
-    await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
-      await _upsertSqliteBusinessRows(
-        AppStore._productPricesKey,
-        changedPrices.map((item) => item.toJson()),
+    final receipt = <String, Object?>{
+      'fingerprint': fingerprint,
+      'batchId': batchId,
+      'updatedCount': changedPrices.length,
+      'skippedMissingPriceCount': missing,
+      'unchangedCount': unchanged,
+    };
+    final changes = <({
+      String entityType,
+      String entityId,
+      String operation,
+      Map<String, dynamic> payload,
+    })>[
+      for (final price in changedPrices)
+        (
+          entityType: 'product_price',
+          entityId: price.id,
+          operation: 'update',
+          payload: price.toJson(),
+        ),
+    ];
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = sqliteDb;
+      if (db == null) throw StateError('Product pricing database is unavailable.');
+      BulkPriceAdjustmentResult? receiptFromTransaction;
+      final committed = await _persistBusinessChangesAndSync(
+        db,
+        changes: changes,
+        prepareChanges: () async {
+          receiptFromTransaction = await readReceipt();
+          return receiptFromTransaction == null ? changes : null;
+        },
+        writeBusiness: () async {
+          await _upsertSqliteBusinessRows(
+            AppStore._productPricesKey,
+            changedPrices.map((item) => item.toJson()),
+          );
+          await _persistProductPriceHistoryRows(histories);
+          if (changedProducts.isNotEmpty) {
+            await _upsertSqliteBusinessRows(
+              AppStore._productsKey,
+              changedProducts.map((item) => item.toJson()),
+            );
+          }
+          if (receiptKey != null) {
+            await BusinessSqliteStore.saveKeyJson(
+              db,
+              receiptKey,
+              jsonEncode(receipt),
+            );
+          }
+        },
       );
-      await _persistProductPriceHistoryRows(histories);
-      if (changedProducts.isNotEmpty) {
-        await _upsertSqliteBusinessRows(
-          AppStore._productsKey,
-          changedProducts.map((item) => item.toJson()),
-        );
+      if (!committed) {
+        final replayedReceipt = receiptFromTransaction ?? await readReceipt();
+        if (replayedReceipt == null) {
+          throw StateError('Bulk price adjustment transaction was skipped.');
+        }
+        return replayedReceipt;
       }
-    });
+    } else {
+      await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+        await _upsertSqliteBusinessRows(
+          AppStore._productPricesKey,
+          changedPrices.map((item) => item.toJson()),
+        );
+        await _persistProductPriceHistoryRows(histories);
+        if (changedProducts.isNotEmpty) {
+          await _upsertSqliteBusinessRows(
+            AppStore._productsKey,
+            changedProducts.map((item) => item.toJson()),
+          );
+        }
+      });
+    }
 
     for (final next in changedPrices) {
       final index = _productPrices.indexWhere((item) => item.id == next.id);
@@ -547,13 +665,13 @@ extension _AppStoreSplitPricingCosting on AppStore {
       createdAt: index == -1 ? now : _productPriceOverrides[index].createdAt,
       updatedAt: now,
     );
+    await _upsertSqliteBusinessRows(AppStore._productPriceOverridesKey,
+        <Map<String, dynamic>>[override.toJson()]);
     if (index == -1) {
       _productPriceOverrides.add(override);
     } else {
       _productPriceOverrides[index] = override;
     }
-    await _upsertSqliteBusinessRows(AppStore._productPriceOverridesKey,
-        <Map<String, dynamic>>[override.toJson()]);
     _touchDataRevisions(products: true);
     _invalidateDerivedDataCaches();
     notifyListeners();
@@ -571,9 +689,9 @@ extension _AppStoreSplitPricingCosting on AppStore {
     if (index == -1) return;
     final override = _productPriceOverrides[index]
         .copyWith(isActive: false, updatedAt: DateTime.now());
-    _productPriceOverrides[index] = override;
     await _upsertSqliteBusinessRows(AppStore._productPriceOverridesKey,
         <Map<String, dynamic>>[override.toJson()]);
+    _productPriceOverrides[index] = override;
     _touchDataRevisions(products: true);
     _invalidateDerivedDataCaches();
     notifyListeners();

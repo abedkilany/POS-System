@@ -18,12 +18,6 @@ extension _AppStorePurchasesReceipt on AppStore {
       purchase,
       settleInitialPayment: settleInitialPayment,
     );
-    await AccountingService.validatePurchasePayment(
-      paymentMethod: purchase.paymentMethod,
-      paidAmount: plannedPayment,
-      deviceId: purchase.deviceId,
-      branchId: purchase.branchId,
-    );
     final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
       final now = DateTime.now();
@@ -57,6 +51,7 @@ extension _AppStorePurchasesReceipt on AppStore {
       final receiptMovements = <StockMovement>[];
       final productCostPreviews = <String, ProductCost>{};
       final productPreviews = <String, Product>{};
+      var receiptAlreadyCompleted = false;
       for (var lineIndex = 0;
           lineIndex < received.items.length;
           lineIndex += 1) {
@@ -93,6 +88,23 @@ extension _AppStorePurchasesReceipt on AppStore {
         );
       }
       await sqliteDb.transaction(() async {
+        final authoritativePurchase =
+            (await BusinessSqliteStore.readPurchases(sqliteDb))
+                .singleWhere((item) => item.id == id);
+        if (authoritativePurchase.isReceived ||
+            authoritativePurchase.isCancelled) {
+          received = authoritativePurchase;
+          receiptAlreadyCompleted = true;
+          return;
+        }
+        // Validate cash availability only after this transaction confirms the
+        // draft is still receivable, so overlapping retries observe completion.
+        await AccountingService.validatePurchasePayment(
+          paymentMethod: authoritativePurchase.paymentMethod,
+          paidAmount: plannedPayment,
+          deviceId: authoritativePurchase.deviceId,
+          branchId: authoritativePurchase.branchId,
+        );
         final ensuredUnifiedCutovers = <String>{};
         await BusinessSqliteStore.upsertEntityPayloads(
           sqliteDb,
@@ -268,6 +280,21 @@ extension _AppStorePurchasesReceipt on AppStore {
           }
         }
       });
+      if (receiptAlreadyCompleted) {
+        final currentIndex = _purchaseIndexForId(id);
+        _putPurchaseAtIndex(
+          received,
+          currentIndex < 0 ? _purchases.length : currentIndex,
+        );
+        await refreshAfterDatabaseChange(AppStore._productsKey);
+        await refreshAfterDatabaseChange(AppStore._productCostsKey);
+        await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
+        await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
+        if (postAccounting) await _refreshAccountTransactionsFromSqlite();
+        _touchPurchasesData();
+        notifyListeners();
+        return;
+      }
       if (index == -1) {
         _putPurchaseAtIndex(received, _purchases.length);
       } else {
@@ -279,6 +306,7 @@ extension _AppStorePurchasesReceipt on AppStore {
         operation: 'receive',
         payload: received.toJson(),
       );
+      await _saveDirty(sync: true);
       await refreshAfterDatabaseChange(AppStore._productsKey);
       await refreshAfterDatabaseChange(AppStore._productCostsKey);
       await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
@@ -298,6 +326,12 @@ extension _AppStorePurchasesReceipt on AppStore {
       notifyListeners();
       return;
     }
+    await AccountingService.validatePurchasePayment(
+      paymentMethod: purchase.paymentMethod,
+      paidAmount: plannedPayment,
+      deviceId: purchase.deviceId,
+      branchId: purchase.branchId,
+    );
     final now = DateTime.now();
     final received = _withSyncMeta<Purchase>(
       purchase.copyWith(status: 'Received'),

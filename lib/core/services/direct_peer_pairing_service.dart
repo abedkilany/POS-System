@@ -156,6 +156,13 @@ class DirectPeerPairingService {
         message: 'Direct API URL is required.',
       );
     }
+    final pairingCode = code.trim();
+    if (pairingCode.isEmpty) {
+      return const DirectPairingClaimResult(
+        ok: false,
+        message: 'Direct pairing code is required.',
+      );
+    }
     var registered = false;
     onProgress?.call(0.08, 'Connecting to Direct pairing service...');
     try {
@@ -165,7 +172,7 @@ class DirectPeerPairingService {
             _endpoint(settings, '/api/sync/pairing/claim'),
             headers: _headers(),
             body: jsonEncode({
-              'code': code.trim(),
+              'code': pairingCode,
               'deviceId': store.sync.deviceId,
               'deviceName': current.deviceName,
               'platform': current.platform.name,

@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
+
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/app_identity.dart';
 import '../../models/app_user.dart';
@@ -9,15 +11,39 @@ import '../repositories/business_repositories.dart';
 import '../services/local_database_service.dart';
 import '../services/password_hashing.dart';
 import '../storage/sqlite/business_sqlite_store.dart';
+import '../storage/sqlite/sqlite_migration_manager.dart';
 
 class StoreBootstrapService {
   StoreBootstrapService._();
+
+  static const _setupReceiptPrefix = 'initial_admin_setup_receipt_v1_';
+
+  static String _setupReceiptKey(String requestId) =>
+      '$_setupReceiptPrefix${sha256.convert(utf8.encode(requestId))}';
+
+  static Future<AppUser?> _findUserById(
+    ApplicationSession store,
+    String userId,
+  ) async {
+    for (final user in store.security.users) {
+      if (user.id == userId) return user;
+    }
+    final activeUser = store.security.activeUser;
+    if (activeUser?.id == userId) return activeUser;
+    final database = SqliteMigrationManager.database;
+    if (database == null) return null;
+    for (final user in await BusinessSqliteStore.readUsers(database)) {
+      if (user.id == userId) return user;
+    }
+    return null;
+  }
 
   static Future<void> completeInitialAdminSetup(
     ApplicationSession store, {
     required String fullName,
     required String username,
     required String password,
+    required String requestId,
   }) async {
     final cleanName = fullName.trim().isEmpty ? 'Admin' : fullName.trim();
     final cleanUsername = username.trim().toLowerCase();
@@ -29,7 +55,52 @@ class StoreBootstrapService {
       throw ArgumentError('Password must be at least 6 characters.');
     }
 
-    final existingUsers = store.security.users;
+    final normalizedRequestId = requestId.trim();
+    if (normalizedRequestId.isEmpty || normalizedRequestId.length > 128) {
+      throw ArgumentError('Setup request ID must contain 1 to 128 characters.');
+    }
+
+    final receiptRaw =
+        LocalDatabaseService.getString(_setupReceiptKey(normalizedRequestId));
+    if (receiptRaw != null && receiptRaw.isNotEmpty) {
+      final receipt = jsonDecode(receiptRaw) as Map<String, dynamic>;
+      final receiptName = (receipt['fullName'] ?? '').toString();
+      final receiptUsername = (receipt['username'] ?? '').toString();
+      final userId = (receipt['userId'] ?? '').toString();
+      final user = await _findUserById(store, userId);
+      if (receiptName != cleanName ||
+          receiptUsername != cleanUsername ||
+          user == null ||
+          !user.isActive ||
+          user.fullName != cleanName ||
+          user.username.trim().toLowerCase() != cleanUsername ||
+          !await PasswordHashing.verifyPassword(
+            cleanPassword,
+            user.passwordHash,
+          )) {
+        throw StateError(
+          'Setup request ID was already used for another result.',
+        );
+      }
+      if (store.security.activeUser?.id != user.id) {
+        await store.security.applySessionUser(
+          activeUser: user,
+          currentRole: 'Admin',
+          permissions: Set<String>.from(AppPermission.all),
+          rememberLogin: true,
+        );
+      }
+      return;
+    }
+
+    final existingUsers = <AppUser>[
+      ...store.security.users,
+      if (store.security.activeUser != null &&
+          !store.security.users.any(
+            (user) => user.id == store.security.activeUser!.id,
+          ))
+        store.security.activeUser!,
+    ];
     final activeUsers = existingUsers.where((user) => user.isActive).toList();
     final legacyPassword = String.fromCharCodes(const [
       97,
@@ -69,8 +140,7 @@ class StoreBootstrapService {
       hostDeviceId: '',
       updatedAt: now,
     );
-    await store.runtime.updateIdentityDuringSetup(hostIdentity);
-
+    final identityBeforeSetup = store.runtime.identity;
     final passwordHash = await PasswordHashing.hashPassword(cleanPassword);
     final adminUser = onlyLegacyAdmin
         ? activeUsers.first.copyWith(
@@ -93,38 +163,59 @@ class StoreBootstrapService {
             updatedAt: now,
             lastLoginAt: now,
           );
-    await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
-      final existingRoles = store.security.roles;
-      if (existingRoles.indexWhere((role) => role.id == 'admin') == -1) {
-        await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
-          BusinessSqliteStore.rolesKey,
-          <Map<String, dynamic>>[
-            ...existingRoles
-                .where((role) => role.id != 'admin')
-                .map((item) => item.toJson()),
-            UserRole(
-              id: 'admin',
-              name: 'Admin',
-              permissions: Set<String>.from(AppPermission.all),
-              isSystem: true,
-            ).toJson(),
-          ],
-        );
-      }
+    try {
+      await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+        await store.runtime.updateIdentityDuringSetup(hostIdentity);
 
-      final existingUsers = store.security.users;
-      final users = <Map<String, dynamic>>[
-        ...existingUsers
-            .where((user) => user.id != adminUser.id)
-            .map((item) => item.toJson()),
-        adminUser.toJson(),
-      ];
-      await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
-        BusinessSqliteStore.usersKey,
-        users,
-      );
-      await _seedCatalogDefaultsIfMissing(store);
-    });
+        final existingRoles = store.security.roles;
+        if (existingRoles.indexWhere((role) => role.id == 'admin') == -1) {
+          await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+            BusinessSqliteStore.rolesKey,
+            <Map<String, dynamic>>[
+              ...existingRoles
+                  .where((role) => role.id != 'admin')
+                  .map((item) => item.toJson()),
+              UserRole(
+                id: 'admin',
+                name: 'Admin',
+                permissions: Set<String>.from(AppPermission.all),
+                isSystem: true,
+              ).toJson(),
+            ],
+          );
+        }
+
+        final existingUsers = store.security.users;
+        final users = <Map<String, dynamic>>[
+          ...existingUsers
+              .where((user) => user.id != adminUser.id)
+              .map((item) => item.toJson()),
+          adminUser.toJson(),
+        ];
+        await LocalDatabaseService.replaceBusinessEntityJsonListImmediate(
+          BusinessSqliteStore.usersKey,
+          users,
+        );
+        await LocalDatabaseService.setString(
+          _setupReceiptKey(normalizedRequestId),
+          jsonEncode(<String, String>{
+            'fullName': cleanName,
+            'username': cleanUsername,
+            'userId': adminUser.id,
+          }),
+        );
+        await _seedCatalogDefaultsIfMissing(store);
+      });
+    } catch (_) {
+      // Identity and transport writes participate in the same SQLite
+      // transaction as the admin role/user/catalog setup. Rehydrate the
+      // scalar mirror after rollback, then restore the in-memory projection
+      // without staging a new sync event.
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      await store.runtime.updateIdentityDuringSetup(identityBeforeSetup);
+      rethrow;
+    }
+    await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.usersKey);
     await store.security.applySessionUser(
       activeUser: adminUser,
       currentRole: 'Admin',

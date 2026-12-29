@@ -208,6 +208,7 @@ extension _SalesPageCreditNotesReturns on _SalesPageState {
       _selectedCartIndex = index;
       _pendingDeleteCartIndex = null;
     });
+    _queueActiveSaleDraftSave();
     if (willNeedCorrection) {
       unawaited(BarcodeFeedbackService.playError(force: true));
     }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
@@ -65,6 +66,8 @@ class LocalAutoBackupService {
   static const String _weeklyCountKey = 'local_auto_backup_weekly_count_v1';
   static const String _monthlyCountKey = 'local_auto_backup_monthly_count_v1';
   static const String _lastSuccessKey = 'local_auto_backup_last_success_v1';
+  static const String _manualOperationKey =
+      'local_auto_backup_manual_operation_v1';
   static const int defaultDailyCount = 7;
   static const int defaultWeeklyCount = 4;
   static const int defaultMonthlyCount = 3;
@@ -90,6 +93,16 @@ class LocalAutoBackupService {
         LocalDatabaseService.getString(_lastSuccessKey) ?? '');
   }
 
+  static Future<String> prepareManualBackupOperationId() async {
+    final existing = LocalDatabaseService.getString(_manualOperationKey)?.trim();
+    if (existing != null && existing.isNotEmpty) return existing;
+    final random = Random.secure();
+    final bytes = List<int>.generate(24, (_) => random.nextInt(256));
+    final operationId = base64UrlEncode(bytes).replaceAll('=', '');
+    await LocalDatabaseService.setString(_manualOperationKey, operationId);
+    return operationId;
+  }
+
   static Future<void> saveSettings(LocalAutoBackupSettings settings) async {
     await LocalDatabaseService.setScalarStringsAtomically({
       _enabledKey: settings.enabled ? 'true' : 'false',
@@ -113,7 +126,7 @@ class LocalAutoBackupService {
     return '${support.path}${Platform.pathSeparator}Backup';
   }
 
-  static Future<void> runDueBackup(BackupSession store) async {
+  static Future<void> runDueBackup(BackupSession store, {DateTime? now}) async {
     if (_isRunning || kIsWeb) {
       return;
     }
@@ -124,21 +137,25 @@ class LocalAutoBackupService {
     if (!settings.enabled) {
       return;
     }
-    final now = DateTime.now();
-    final scheduled = DateTime(now.year, now.month, now.day, 2);
-    if (await _hasDailyForDate(settings, now)) {
+    final dueAt = now ?? DateTime.now();
+    final scheduled = DateTime(dueAt.year, dueAt.month, dueAt.day, 2);
+    if (await _hasDailyForDate(settings, dueAt)) {
       return;
     }
-    if (now.isBefore(scheduled)) {
+    if (dueAt.isBefore(scheduled)) {
       return;
     }
-    await createBackupNow(store, settings: settings, reason: 'auto');
+    // The preceding filesystem/settings checks await; exclude overlap before starting.
+    if (_isRunning) return;
+    await createBackupNow(store, settings: settings, reason: 'auto', now: dueAt);
   }
 
   static Future<File> createBackupNow(
     BackupSession store, {
     LocalAutoBackupSettings? settings,
     String reason = 'manual',
+    String? operationId,
+    DateTime? now,
   }) async {
     if (_isRunning) {
       throw StateError('Backup is already running.');
@@ -173,23 +190,40 @@ class LocalAutoBackupService {
       await manualDir.create(recursive: true);
       await recoveryDir.create(recursive: true);
 
-      final now = DateTime.now();
-      status.value = const LocalAutoBackupStatus(
-          isRunning: true, message: 'Compressing backup...');
+      final timestamp = now ?? DateTime.now();
       final recoverySecret = store.runtime.identity.recoveryKey.trim();
       if (recoverySecret.length < 8) {
         throw StateError(
           'A valid Store Recovery Key is required before encrypted automatic backups can run.',
         );
       }
+      final stableOperationId = reason == 'manual'
+          ? (operationId ?? await prepareManualBackupOperationId())
+          : null;
+      if (stableOperationId != null) {
+        final existing = await _findVerifiedManualOperation(
+            manualDir, stableOperationId, store, recoverySecret);
+        if (existing != null) {
+          await LocalDatabaseService.setString(
+              _lastSuccessKey, timestamp.toIso8601String());
+          await LocalDatabaseService.setString(_manualOperationKey, '');
+          status.value = LocalAutoBackupStatus(
+              lastSuccessAt: timestamp,
+              message: 'Manual local backup completed.');
+          return existing;
+        }
+      }
+      status.value = const LocalAutoBackupStatus(
+          isRunning: true, message: 'Compressing backup...');
       final encryptedBackup =
           await store.recovery.exportEncryptedBackupJson(recoverySecret);
       final bytes = await compute(
         _buildZipBytesInIsolate,
         <String, String>{
           'backupJson': encryptedBackup,
-          'generatedAt': now.toIso8601String(),
+          'generatedAt': timestamp.toIso8601String(),
           'reason': reason,
+          if (stableOperationId != null) 'operationId': stableOperationId,
         },
       );
 
@@ -198,7 +232,7 @@ class LocalAutoBackupService {
         final destination = isRecovery ? recoveryDir : manualDir;
         final prefix =
             isRecovery ? 'ventio_recovery_checkpoint' : 'ventio_manual';
-        final baseName = '${prefix}_${_dateTimeStamp(now)}';
+        final baseName = '${prefix}_${_dateTimeStamp(timestamp)}';
         var file = File(
             '${destination.path}${Platform.pathSeparator}$baseName.vtb');
         var collision = 1;
@@ -225,12 +259,15 @@ class LocalAutoBackupService {
         // A complete verified encrypted archive is a recovery asset even if
         // success metadata fails. Preserve it, report failure, and do not trim.
         await LocalDatabaseService.setString(
-            _lastSuccessKey, now.toIso8601String());
+            _lastSuccessKey, timestamp.toIso8601String());
+        if (stableOperationId != null) {
+          await LocalDatabaseService.setString(_manualOperationKey, '');
+        }
         if (isRecovery) {
           await _trimBackups(recoveryDir, 5);
         }
         status.value = LocalAutoBackupStatus(
-            lastSuccessAt: now,
+            lastSuccessAt: timestamp,
             message: isRecovery
                 ? 'Disaster-recovery checkpoint completed.'
                 : 'Manual local backup completed.');
@@ -238,12 +275,12 @@ class LocalAutoBackupService {
       }
 
       final dailyFile = File(
-          '${dailyDir.path}${Platform.pathSeparator}ventio_daily_${_dateStamp(now)}.vtb');
+          '${dailyDir.path}${Platform.pathSeparator}ventio_daily_${_dateStamp(timestamp)}.vtb');
       if (!await dailyFile.exists()) {
         await dailyFile.writeAsBytes(bytes, flush: true);
       }
 
-      final weekStamp = _weekStamp(now);
+      final weekStamp = _weekStamp(timestamp);
       final weeklyFile = File(
           '${weeklyDir.path}${Platform.pathSeparator}ventio_weekly_$weekStamp.vtb');
       if (!await weeklyFile.exists()) {
@@ -251,7 +288,7 @@ class LocalAutoBackupService {
       }
 
       final monthStamp =
-          '${now.year.toString().padLeft(4, '0')}_${now.month.toString().padLeft(2, '0')}';
+          '${timestamp.year.toString().padLeft(4, '0')}_${timestamp.month.toString().padLeft(2, '0')}';
       final monthlyFile = File(
           '${monthlyDir.path}${Platform.pathSeparator}ventio_monthly_$monthStamp.vtb');
       if (!await monthlyFile.exists()) {
@@ -263,9 +300,9 @@ class LocalAutoBackupService {
       await _trimBackups(monthlyDir, resolved.monthlyCount);
 
       await LocalDatabaseService.setString(
-          _lastSuccessKey, now.toIso8601String());
+          _lastSuccessKey, timestamp.toIso8601String());
       status.value = LocalAutoBackupStatus(
-          lastSuccessAt: now, message: 'Local backup completed.');
+          lastSuccessAt: timestamp, message: 'Local backup completed.');
       return dailyFile;
     } catch (error) {
       status.value = LocalAutoBackupStatus(
@@ -346,6 +383,39 @@ class LocalAutoBackupService {
       } catch (_) {}
     }
   }
+
+  static Future<File?> _findVerifiedManualOperation(Directory directory,
+      String operationId, BackupSession store, String recoverySecret) async {
+    await for (final entity in directory.list(followLinks: false)) {
+      if (entity is! File || !entity.path.toLowerCase().endsWith('.vtb')) {
+        continue;
+      }
+      try {
+        final bytes = await entity.readAsBytes();
+        if (bytes.isEmpty) continue;
+        final archive = ZipDecoder().decodeBytes(bytes);
+        final manifestFile = archive.findFile('manifest.json');
+        if (manifestFile == null) continue;
+        final manifest = jsonDecode(utf8.decode(
+            manifestFile.content as List<int>)) as Map<String, dynamic>;
+        if (manifest['reason'] == 'manual' &&
+            manifest['operationId'] == operationId &&
+            manifest['encrypted'] == true &&
+            archive.findFile('backup.json') != null) {
+          final encrypted = store.recovery
+              .extractBackupJsonFromLocalBackupArchiveBytes(bytes);
+          if (!store.recovery.isEncryptedBackupJson(encrypted)) continue;
+          final decrypted =
+              store.recovery.decryptBackupJson(encrypted, recoverySecret);
+          if (!store.recovery.validateBackupJson(decrypted).isValid) continue;
+          return entity;
+        }
+      } catch (_) {
+        // A corrupt or unreadable archive is not evidence of a completed intent.
+      }
+    }
+    return null;
+  }
 }
 
 List<int> _buildZipBytesInIsolate(Map<String, String> input) {
@@ -360,6 +430,7 @@ List<int> _buildZipBytesInIsolate(Map<String, String> input) {
     'encrypted': true,
     'cipher': 'aes-256-gcm',
     'keySource': 'store-recovery-key',
+    if (input['operationId'] != null) 'operationId': input['operationId'],
   });
   final manifestBytes = utf8.encode(manifest);
   final archive = Archive()

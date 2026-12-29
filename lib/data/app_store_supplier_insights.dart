@@ -212,6 +212,21 @@ SupplierProductPrice? supplierProductPriceFor({
 Future<void> addOrUpdateSupplierProductPrice(
     SupplierProductPrice price,
   ) async {
+    final catalogState = _appStoreState.catalog;
+    final previousWrite = catalogState.supplierPriceWriteTail;
+    final completedWrite = Completer<void>();
+    catalogState.supplierPriceWriteTail = completedWrite.future;
+    await previousWrite;
+    try {
+      await _addOrUpdateSupplierProductPriceSerialized(price);
+    } finally {
+      completedWrite.complete();
+    }
+  }
+
+Future<void> _addOrUpdateSupplierProductPriceSerialized(
+    SupplierProductPrice price,
+  ) async {
     requirePermission(AppPermission.suppliersManage);
     final cleanProductId = price.productId.trim();
     final cleanSupplierId = price.supplierId.trim();
@@ -224,10 +239,11 @@ Future<void> addOrUpdateSupplierProductPrice(
       throw ArgumentError('Supplier price cannot be negative.');
     }
     final now = DateTime.now();
-    final existingIndex = _supplierProductPrices.indexWhere(
+    final stagedPrices = List<SupplierProductPrice>.from(_supplierProductPrices);
+    final existingIndex = stagedPrices.indexWhere(
       (item) => item.id == price.id,
     );
-    final duplicateIndex = _supplierProductPrices.indexWhere(
+    final duplicateIndex = stagedPrices.indexWhere(
       (item) =>
           item.id != price.id &&
           !item.isDeleted &&
@@ -238,13 +254,13 @@ Future<void> addOrUpdateSupplierProductPrice(
         ? price.id.trim()
         : 'spp_${cleanProductId}_${cleanSupplierId}_${now.microsecondsSinceEpoch}';
     final previous = existingIndex != -1
-        ? _supplierProductPrices[existingIndex]
+        ? stagedPrices[existingIndex]
         : (duplicateIndex != -1
-            ? _supplierProductPrices[duplicateIndex]
+            ? stagedPrices[duplicateIndex]
             : null);
     final nextCurrency = price.currency.toUpperCase() == 'LBP' ? 'LBP' : 'USD';
     final history = List<SupplierProductPriceHistoryEntry>.from(
-      price.priceHistory,
+      previous?.priceHistory ?? price.priceHistory,
     );
     if (previous != null &&
         ((previous.cost - price.cost).abs() > 0.0001 ||
@@ -285,8 +301,8 @@ Future<void> addOrUpdateSupplierProductPrice(
     );
     final changedPreferredRows = <SupplierProductPrice>[];
     if (normalized.isPreferred) {
-      for (var i = 0; i < _supplierProductPrices.length; i++) {
-        final item = _supplierProductPrices[i];
+      for (var i = 0; i < stagedPrices.length; i++) {
+        final item = stagedPrices[i];
         if (!item.isDeleted &&
             item.productId == cleanProductId &&
             item.id != normalized.id &&
@@ -297,38 +313,81 @@ Future<void> addOrUpdateSupplierProductPrice(
             syncStatus: 'pending',
             lastModifiedByDeviceId: _deviceId,
           );
-          _supplierProductPrices[i] = updated;
+          stagedPrices[i] = updated;
           changedPreferredRows.add(updated);
         }
       }
     }
     final isCreate = existingIndex == -1 && duplicateIndex == -1;
     if (existingIndex != -1) {
-      _supplierProductPrices[existingIndex] = normalized;
+      stagedPrices[existingIndex] = normalized;
     } else if (duplicateIndex != -1) {
       normalized = normalized.copyWith(
-        id: _supplierProductPrices[duplicateIndex].id,
-        createdAt: _supplierProductPrices[duplicateIndex].createdAt,
+        id: stagedPrices[duplicateIndex].id,
+        createdAt: stagedPrices[duplicateIndex].createdAt,
       );
-      _supplierProductPrices[duplicateIndex] = normalized;
+      stagedPrices[duplicateIndex] = normalized;
     } else {
-      _supplierProductPrices.add(normalized);
+      stagedPrices.add(normalized);
     }
-    for (final changed in changedPreferredRows) {
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Supplier price database is unavailable.');
+      final changes = <({
+        String entityType,
+        String entityId,
+        String operation,
+        Map<String, dynamic> payload,
+      })>[
+        for (final changed in changedPreferredRows)
+          (
+            entityType: 'supplier_product_price',
+            entityId: changed.id,
+            operation: 'update',
+            payload: changed.toJson(),
+          ),
+        (
+          entityType: 'supplier_product_price',
+          entityId: normalized.id,
+          operation: isCreate ? 'create' : 'update',
+          payload: normalized.toJson(),
+        ),
+      ];
+      await _persistBusinessChangesAndSync(
+        db,
+        changes: changes,
+        writeBusiness: () => _upsertSqliteBusinessRows(
+          AppStore._supplierProductPricesKey,
+          <Map<String, dynamic>>[
+            ...changedPreferredRows.map((item) => item.toJson()),
+            normalized.toJson(),
+          ],
+        ),
+      );
+      _supplierProductPrices
+        ..clear()
+        ..addAll(stagedPrices);
+      _touchDataRevisions(supplierProductPrices: true);
+    } else {
+      _supplierProductPrices
+        ..clear()
+        ..addAll(stagedPrices);
+      for (final changed in changedPreferredRows) {
+        _recordSyncChange(
+          entityType: 'supplier_product_price',
+          entityId: changed.id,
+          operation: 'update',
+          payload: changed.toJson(),
+        );
+      }
       _recordSyncChange(
         entityType: 'supplier_product_price',
-        entityId: changed.id,
-        operation: 'update',
-        payload: changed.toJson(),
+        entityId: normalized.id,
+        operation: isCreate ? 'create' : 'update',
+        payload: normalized.toJson(),
       );
+      await _saveDirty(supplierProductPrices: true, sync: true);
     }
-    _recordSyncChange(
-      entityType: 'supplier_product_price',
-      entityId: normalized.id,
-      operation: isCreate ? 'create' : 'update',
-      payload: normalized.toJson(),
-    );
-    await _saveDirty(supplierProductPrices: true, sync: true);
     notifyListeners();
   }
 
@@ -336,16 +395,39 @@ Future<void> deleteSupplierProductPrice(String id) async {
     requirePermission(AppPermission.suppliersManage);
     final index = _supplierProductPrices.indexWhere((item) => item.id == id);
     if (index == -1) return;
-    _supplierProductPrices[index] = _supplierProductPrices[index].copyWith(
+    final updated = _supplierProductPrices[index].copyWith(
       deletedAt: DateTime.now(),
       syncStatus: 'pending',
       lastModifiedByDeviceId: _deviceId,
     );
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) {
+        throw StateError('Supplier price database is unavailable.');
+      }
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'supplier_product_price',
+        entityId: id,
+        operation: 'delete',
+        payload: updated.toJson(),
+        writeBusiness: () => BusinessSqliteStore.upsertEntityPayload(
+          db,
+          AppStore._supplierProductPricesKey,
+          updated.toJson(),
+        ),
+      );
+      _supplierProductPrices[index] = updated;
+      _touchDataRevisions(supplierProductPrices: true);
+      notifyListeners();
+      return;
+    }
+    _supplierProductPrices[index] = updated;
     _recordSyncChange(
       entityType: 'supplier_product_price',
       entityId: id,
       operation: 'delete',
-      payload: _supplierProductPrices[index].toJson(),
+      payload: updated.toJson(),
     );
     await _saveDirty(supplierProductPrices: true, sync: true);
     notifyListeners();

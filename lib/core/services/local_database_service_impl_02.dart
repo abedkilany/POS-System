@@ -147,8 +147,11 @@ extension _LocalDatabaseServiceImplPart2
       'receipt_vouchers',
       'payment_vouchers',
       'cash_drawer_sessions',
+      'cheques',
       'payment_accounts',
       'cash_locations',
+      'fixed_asset_depreciation',
+      'fixed_assets',
       'journal_entries',
       'cost_centers',
       'accounting_branches',
@@ -206,10 +209,21 @@ extension _LocalDatabaseServiceImplPart2
                   'SELECT * FROM accounting_audit_log WHERE created_at >= ?',
                   variables: <Variable<Object>>[Variable<String>(threshold)],
                 ).get()
-              : await db.customSelect(
-                  'SELECT * FROM ${entry.value} WHERE updated_at >= ?',
-                  variables: <Variable<Object>>[Variable<String>(threshold)],
-                ).get();
+              : entry.value == 'fixed_asset_depreciation'
+                  ? await db.customSelect(
+                      '''
+                        SELECT * FROM fixed_asset_depreciation
+                        WHERE created_at >= ? OR deleted_at >= ?
+                        ''',
+                      variables: <Variable<Object>>[
+                        Variable<String>(threshold),
+                        Variable<String>(threshold),
+                      ],
+                    ).get()
+                  : await db.customSelect(
+                      'SELECT * FROM ${entry.value} WHERE updated_at >= ?',
+                      variables: <Variable<Object>>[Variable<String>(threshold)],
+                    ).get();
       if (rows.isEmpty) continue;
       result[entry.key] = rows
           .map((row) => Map<String, dynamic>.from(row.data))
@@ -231,9 +245,12 @@ extension _LocalDatabaseServiceImplPart2
       'accounting_periods',
       'cost_centers',
       'accounting_branches',
+      'fixed_assets',
       'journal_entries',
+      'fixed_asset_depreciation',
       'cash_locations',
       'payment_accounts',
+      'cheques',
       'cash_drawer_sessions',
       'receipt_vouchers',
       'payment_vouchers',

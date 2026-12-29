@@ -9,6 +9,7 @@ import 'package:file_picker/file_picker.dart';
 
 import '../../core/localization/app_localizations.dart';
 import '../../core/services/local_database_service.dart';
+import '../../core/services/product_barcode_generator.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/currency_utils.dart';
 import 'package:ventio/core/contracts/application_session.dart';

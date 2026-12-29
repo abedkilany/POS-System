@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/services/customer_receivables_pdf_service.dart';
 import '../../core/services/local_database_service.dart';
+import '../../core/services/print_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/revision_cache.dart';
 import 'package:ventio/core/contracts/application_session.dart';
@@ -32,6 +33,7 @@ class CustomersPage extends StatefulWidget {
 class _CustomersPageState extends State<CustomersPage> {
   String query = '';
   bool _printingReceivables = false;
+  bool _acceptedReceivablesReport = false;
   Timer? _customerRevealTimer;
   int _visibleCustomerCount = 100;
   int _customerRevealTargetCount = 0;
@@ -232,6 +234,15 @@ class _CustomersPageState extends State<CustomersPage> {
     if (_printingReceivables) return;
     setState(() => _printingReceivables = true);
     try {
+      if (_acceptedReceivablesReport &&
+          !await _confirmReceivablesPrint(
+            title: 'Reprint unpaid accounts?',
+            message:
+                'This report was already accepted by the print service. Reprinting will send it again.',
+            acceptLabel: 'Reprint',
+          )) {
+        return;
+      }
       var allCustomers = widget.store.commerce.customers;
       if (LocalDatabaseService.canQueryBusinessSqlite) {
         final queriedCustomers = <Customer>[];
@@ -252,7 +263,7 @@ class _CustomersPageState extends State<CustomersPage> {
           allCustomers = queriedCustomers;
         }
       }
-      final customers = allCustomers
+      final report = CustomerReceivablesReport.fromRows(allCustomers
           .where((customer) =>
               customer.id != CommerceDefaults.walkInCustomerId &&
               customer.name.trim().toLowerCase() !=
@@ -262,16 +273,44 @@ class _CustomersPageState extends State<CustomersPage> {
                 phone: customer.phone,
                 balance: widget.store.accounting.accountBalance('customer', customer.id),
               ))
-          .where((customer) => customer.balance > 0.0001)
-          .toList(growable: false)
-        ..sort((a, b) => b.balance.compareTo(a.balance));
+          );
       if (!mounted) return;
-      await CustomerReceivablesPdfService.print(
+      final outcome = await CustomerReceivablesPdfService.print(
         context: context,
-        customers: customers,
+        report: report,
         profile: widget.store.runtime.profile,
         locale: Localizations.localeOf(context),
       );
+      if (!mounted) return;
+      if (outcome == PrintDispatchOutcome.accepted) {
+        setState(() => _acceptedReceivablesReport = true);
+      } else {
+        final retry = await _confirmReceivablesPrint(
+          title: 'Print status unknown',
+          message:
+              'The printer may have accepted this report. Check the printer before printing again to avoid a duplicate.',
+          acceptLabel: 'Print again',
+        );
+        if (!retry || !mounted) return;
+        final retryOutcome = await CustomerReceivablesPdfService.print(
+          context: context,
+          report: report,
+          profile: widget.store.runtime.profile,
+          locale: Localizations.localeOf(context),
+        );
+        if (!mounted) return;
+        if (retryOutcome == PrintDispatchOutcome.accepted) {
+          setState(() => _acceptedReceivablesReport = true);
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Print outcome is still unknown. Check the printer before another reprint.',
+              ),
+            ),
+          );
+        }
+      }
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -282,6 +321,31 @@ class _CustomersPageState extends State<CustomersPage> {
     } finally {
       if (mounted) setState(() => _printingReceivables = false);
     }
+  }
+
+  Future<bool> _confirmReceivablesPrint({
+    required String title,
+    required String message,
+    required String acceptLabel,
+  }) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(acceptLabel),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
   }
 
   Widget _buildCustomersView(
@@ -326,7 +390,9 @@ class _CustomersPageState extends State<CustomersPage> {
                             ),
                           )
                         : const Icon(Icons.print_outlined),
-                    label: Text(tr.text('print_unpaid_customer_accounts')),
+                    label: Text(_acceptedReceivablesReport
+                        ? 'Reprint unpaid customer accounts'
+                        : tr.text('print_unpaid_customer_accounts')),
                   ),
                 FilledButton.icon(
                   onPressed: widget.store.security.canManageCustomers

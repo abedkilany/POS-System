@@ -227,12 +227,71 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     notifyListeners();
   }
 
-  Future<void> addOrUpdateBrand(CatalogItem item) async {
+  Future<void> addOrUpdateBrand(CatalogItem item, {String? requestId}) async {
     requirePermission(AppPermission.catalogManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    final createIntentKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null &&
+            requestId != null
+        ? _createIntentKey('brand', requestId)
+        : null;
+    final createIntentFingerprint = _createIntentFingerprint(item.toJson());
+    if (createIntentKey != null &&
+        await _isCommittedCreateIntent(
+          sqliteDb!,
+          createIntentKey,
+          createIntentFingerprint,
+        )) {
+      await runtime.refreshAfterDatabaseChange(AppStore._brandsKey);
+      if (!_brands.any((existing) => existing.id == item.id)) {
+        throw StateError('Committed brand create intent has no brand row.');
+      }
+      return;
+    }
     final previousItem = _brands
         .where((existing) => existing.id == item.id)
         .cast<CatalogItem?>()
         .firstOrNull;
+    if (createIntentKey != null) {
+      final db = sqliteDb!;
+      if (previousItem != null) {
+        throw StateError('A brand create intent cannot update an existing brand.');
+      }
+      final preparedBrands = List<CatalogItem>.from(_brands);
+      final syncedItem = _addOrUpdateCatalogItem(preparedBrands, item);
+      final committed = await _persistBusinessAndSync(
+        db,
+        entityType: 'brand',
+        entityId: syncedItem.id,
+        operation: 'create',
+        payload: syncedItem.toJson(),
+        writeBusiness: () async {
+          await BusinessSqliteStore.upsertEntityPayloads(
+            db,
+            AppStore._brandsKey,
+            <Map<String, dynamic>>[syncedItem.toJson()],
+          );
+          await _saveCreateIntent(
+            db,
+            createIntentKey,
+            createIntentFingerprint,
+          );
+        },
+        preparePayload: () async => await _isCommittedCreateIntent(
+                  db,
+                  createIntentKey,
+                  createIntentFingerprint,
+                )
+            ? null
+            : syncedItem.toJson(),
+      );
+      await runtime.refreshAfterDatabaseChange(AppStore._brandsKey);
+      if (!committed && !_brands.any((existing) => existing.id == item.id)) {
+        throw StateError('Committed brand create intent has no brand row.');
+      }
+      notifyListeners();
+      return;
+    }
     final syncedItem = _addOrUpdateCatalogItem(_brands, item);
     final productsChanged =
         _propagateCatalogRename('brand', previousItem, syncedItem);
@@ -404,7 +463,7 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     }
 
     final now = DateTime.now();
-    var productsChanged = false;
+    final replacementProducts = <Product>[];
     if (usageCount > 0) {
       final replacementValue = _catalogReferenceValue(replacement!);
       if (replacementValue.trim().isEmpty) {
@@ -422,14 +481,7 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
               : product.copyWith(unit: replacementValue),
           now,
         );
-        _products[i] = updatedProduct;
-        _recordSyncChange(
-          entityType: 'product',
-          entityId: updatedProduct.id,
-          operation: 'update',
-          payload: updatedProduct.toJson(),
-        );
-        productsChanged = true;
+        replacementProducts.add(updatedProduct);
       }
     }
 
@@ -438,20 +490,80 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
       now,
       clearDeletedAt: false,
     );
-    list[index] = deletedItem;
-    _recordSyncChange(
-      entityType: type,
-      entityId: deletedItem.id,
-      operation: 'delete',
-      payload: deletedItem.toJson(),
-    );
-
-    await _saveDirty(
-      products: productsChanged,
-      categories: type == 'category',
-      units: type == 'unit',
-      sync: true,
-    );
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Catalog database is unavailable.');
+      final catalogKey =
+          type == 'category' ? AppStore._categoriesKey : AppStore._unitsKey;
+      final changes = <({
+        String entityType,
+        String entityId,
+        String operation,
+        Map<String, dynamic> payload,
+      })>[
+        for (final product in replacementProducts)
+          (
+            entityType: 'product',
+            entityId: product.id,
+            operation: 'update',
+            payload: product.toJson(),
+          ),
+        (
+          entityType: type,
+          entityId: deletedItem.id,
+          operation: 'delete',
+          payload: deletedItem.toJson(),
+        ),
+      ];
+      final committed = await _persistBusinessChangesAndSync(
+        db,
+        changes: changes,
+        writeBusiness: () async {
+          if (replacementProducts.isNotEmpty) {
+            await BusinessSqliteStore.upsertEntityPayloads(
+              db,
+              AppStore._productsKey,
+              replacementProducts.map((product) => product.toJson()).toList(),
+            );
+          }
+          await BusinessSqliteStore.upsertEntityPayloads(
+            db,
+            catalogKey,
+            <Map<String, dynamic>>[deletedItem.toJson()],
+          );
+        },
+      );
+      if (!committed) return;
+      if (replacementProducts.isNotEmpty) {
+        await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
+      }
+      await runtime.refreshAfterDatabaseChange(catalogKey);
+    } else {
+      for (final updatedProduct in replacementProducts) {
+        final productIndex = _productIndexById[updatedProduct.id];
+        if (productIndex == null) continue;
+        _products[productIndex] = updatedProduct;
+        _recordSyncChange(
+          entityType: 'product',
+          entityId: updatedProduct.id,
+          operation: 'update',
+          payload: updatedProduct.toJson(),
+        );
+      }
+      list[index] = deletedItem;
+      _recordSyncChange(
+        entityType: type,
+        entityId: deletedItem.id,
+        operation: 'delete',
+        payload: deletedItem.toJson(),
+      );
+      await _saveDirty(
+        products: replacementProducts.isNotEmpty,
+        categories: type == 'category',
+        units: type == 'unit',
+        sync: true,
+      );
+    }
     notifyListeners();
   }
 }

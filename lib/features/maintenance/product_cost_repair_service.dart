@@ -154,6 +154,22 @@ class ProductCostRepairService {
       rebuiltProducts = productUpdates.length;
     });
 
+    // These outbox records are durable, but happen after the repair's business
+    // transaction. If recording an event fails here, the repair remains
+    // committed and a later maintenance retry may not rediscover that delta.
+    // Keep the audit result PARTIAL until the outbox can share the transaction.
+    for (final payload in productUpdates) {
+      final productId = payload['id']?.toString() ?? '';
+      if (productId.isEmpty) continue;
+      await store.sync.recordBusinessChange(
+        entityType: 'product',
+        entityId: productId,
+        operation: 'update',
+        payload: payload,
+      );
+    }
+    await store.sync.recordPhase8AccountingMutationForSync();
+
     await store.runtime.refreshAfterDatabaseChange('products_v4');
     await store.runtime.refreshAfterDatabaseChange('product_costs_v1');
     await store.runtime.refreshAfterDatabaseChange('account_transactions_v1');

@@ -2,6 +2,61 @@ part of 'payment_voucher_service.dart';
 
 extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
 
+  String _purchaseReturnRefundReceiptKey(String refundIdempotencyKey) =>
+      'purchase_return_refund_intent_v1_${sha256.convert(utf8.encode(refundIdempotencyKey))}';
+
+  String _purchaseReturnRefundFingerprint({
+    required String purchaseReturnId,
+    required double? requestedAmount,
+    required String currency,
+    required String notes,
+    required DateTime? date,
+  }) =>
+      sha256
+          .convert(utf8.encode(jsonEncode(<Object?>[
+            purchaseReturnId.trim(),
+            requestedAmount == null || !requestedAmount.isFinite
+                ? null
+                : requestedAmount,
+            _currency(currency),
+            notes.trim(),
+            date?.toUtc().toIso8601String(),
+          ])))
+          .toString();
+
+  Future<double?> readPurchaseReturnCashRefundReceipt({
+    required String purchaseReturnId,
+    required double? requestedAmount,
+    required String currency,
+    required String notes,
+    required String refundKey,
+    DateTime? date,
+  }) async {
+    final cleanKey = refundKey.trim();
+    if (cleanKey.isEmpty) return null;
+    final idempotencyKey =
+        'purchase_return_refund:${purchaseReturnId.trim()}:$cleanKey';
+    final receipt = await _db.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(_purchaseReturnRefundReceiptKey(idempotencyKey)),
+      ],
+    ).getSingleOrNull();
+    if (receipt == null) return null;
+    final decoded = jsonDecode(receipt.read<String>('value'));
+    final fingerprint = _purchaseReturnRefundFingerprint(
+      purchaseReturnId: purchaseReturnId,
+      requestedAmount: requestedAmount,
+      currency: currency,
+      notes: notes,
+      date: date,
+    );
+    if (decoded is! Map || decoded['fingerprint'] != fingerprint) {
+      throw StateError('Purchase return refund key already used for different data.');
+    }
+    return _number(decoded['amount']);
+  }
+
   Future<double> refundSaleCash({
     required String saleId,
     required String invoiceNo,
@@ -504,6 +559,32 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
     if (cleanReturnId.isEmpty) {
       throw ArgumentError('Purchase return is required.');
     }
+    final cleanKey = refundKey.trim().isEmpty
+        ? 'manual:${DateTime.now().microsecondsSinceEpoch}:$deviceId'
+        : refundKey.trim();
+    final refundReferenceId = '$cleanReturnId:$cleanKey';
+    final refundIdempotencyKey = 'purchase_return_refund:$refundReferenceId';
+    final fingerprint = _purchaseReturnRefundFingerprint(
+      purchaseReturnId: cleanReturnId,
+      requestedAmount: requestedAmount,
+      currency: currency,
+      notes: notes,
+      date: date,
+    );
+    final storedReceipt = await readPurchaseReturnCashRefundReceipt(
+      purchaseReturnId: cleanReturnId,
+      requestedAmount: requestedAmount,
+      currency: currency,
+      notes: notes,
+      refundKey: cleanKey,
+      date: date,
+    );
+    if (storedReceipt != null) return storedReceipt;
+    final existingByKey = await _db.customSelect(
+      "SELECT amount FROM cash_ledger_transactions WHERE idempotency_key = ? AND deleted_at = '' LIMIT 1",
+      variables: <Variable<Object>>[Variable<String>(refundIdempotencyKey)],
+    ).getSingleOrNull();
+    if (existingByKey != null) return _number(existingByKey.data['amount']);
     final refundable = await refundableCashForPurchaseReturn(cleanReturnId);
     if (refundable <= 0.000001) return 0;
     final requested = requestedAmount == null || !requestedAmount.isFinite
@@ -514,19 +595,33 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
     }
     final amount = _money(min(requested, refundable));
     if (amount <= 0) return 0;
-    final cleanKey = refundKey.trim().isEmpty
-        ? 'manual:${DateTime.now().microsecondsSinceEpoch}:$deviceId'
-        : refundKey.trim();
-    final refundReferenceId = '$cleanReturnId:$cleanKey';
-    final refundIdempotencyKey = 'purchase_return_refund:$refundReferenceId';
-    final existingByKey = await _db.customSelect(
-      "SELECT amount FROM cash_ledger_transactions WHERE idempotency_key = ? AND deleted_at = '' LIMIT 1",
-      variables: <Variable<Object>>[Variable<String>(refundIdempotencyKey)],
-    ).getSingleOrNull();
-    if (existingByKey != null) return _number(existingByKey.data['amount']);
 
     final when = (date ?? DateTime.now()).toUtc();
     final result = await _db.transaction(() async {
+      final receiptInTransaction =
+          await readPurchaseReturnCashRefundReceipt(
+        purchaseReturnId: cleanReturnId,
+        requestedAmount: requestedAmount,
+        currency: currency,
+        notes: notes,
+        refundKey: cleanKey,
+        date: date,
+      );
+      if (receiptInTransaction != null) return receiptInTransaction;
+      final committedWithKey = await _db.customSelect(
+        "SELECT amount FROM cash_ledger_transactions WHERE idempotency_key = ? AND deleted_at = '' LIMIT 1",
+        variables: <Variable<Object>>[
+          Variable<String>(refundIdempotencyKey),
+        ],
+      ).getSingleOrNull();
+      if (committedWithKey != null) {
+        return _number(committedWithKey.data['amount']);
+      }
+      final refundableInTransaction =
+          await refundableCashForPurchaseReturn(cleanReturnId);
+      if (refundableInTransaction <= 0.000001) return 0.0;
+      final amountInTransaction = _money(min(requested, refundableInTransaction));
+      if (amountInTransaction <= 0) return 0.0;
       final session = await _db.customSelect(
         "SELECT id FROM cash_drawer_sessions WHERE id = ? AND cash_location_id = ? AND status = 'open' LIMIT 1",
         variables: <Variable<Object>>[
@@ -567,7 +662,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
           lines: <JournalLineDraft>[
             JournalLineDraft(
               accountId: cashAccount,
-              debit: amount,
+              debit: amountInTransaction,
               credit: 0,
               memo: 'Cash received from supplier for purchase return',
               partyType: 'supplier',
@@ -577,7 +672,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
             JournalLineDraft(
               accountId: suppliersAccount,
               debit: 0,
-              credit: amount,
+              credit: amountInTransaction,
               memo: 'Settlement of purchase return credit',
               partyType: 'supplier',
               partyId: supplierId.trim(),
@@ -598,7 +693,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
         id: ledgerId,
         type: 'supplier_refund',
         direction: 'in',
-        amount: amount,
+        amount: amountInTransaction,
         currency: _currency(currency),
         cashLocationId: cashLocationId.trim(),
         cashDrawerSessionId: cashDrawerSessionId.trim(),
@@ -653,7 +748,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
           Variable<String>(isoWhen),
           Variable<String>(cleanReturnId),
           Variable<String>(purchaseReturnNo.trim()),
-          Variable<double>(amount),
+          Variable<double>(amountInTransaction),
           Variable<String>(_currency(currency)),
           Variable<String>(notes.trim().isEmpty
               ? 'Cash refund for purchase return ${purchaseReturnNo.trim()}'
@@ -665,8 +760,22 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
         throw StateError(
             'Purchase return refund account movement was not created.');
       }
-      await _moveCashLocation(cashLocationId.trim(), amount, now);
-      return amount;
+      await _moveCashLocation(cashLocationId.trim(), amountInTransaction, now);
+      await _db.customInsert(
+        '''
+        INSERT OR REPLACE INTO settings (key, value, updated_at)
+        VALUES (?, ?, ?)
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(_purchaseReturnRefundReceiptKey(refundIdempotencyKey)),
+          Variable<String>(jsonEncode(<String, Object?>{
+            'fingerprint': fingerprint,
+            'amount': amountInTransaction,
+          })),
+          Variable<String>(DateTime.now().toUtc().toIso8601String()),
+        ],
+      );
+      return amountInTransaction;
     });
     AccountingService.notifyCommittedMutation();
     return result;

@@ -353,6 +353,7 @@ void main() {
           unitCost: 1000,
         ),
       ],
+      requestId: 'w13-bom-update-replay-1',
     );
 
     // Five units from the seeded $4 catalog snapshot cost $20; spread over
@@ -396,6 +397,7 @@ void main() {
           unitCost: 999,
         ),
       ],
+      requestId: 'w13-bom-update-replay-1',
     );
     expect(replay.id, bom.id);
     expect(restarted.inventory.billsOfMaterials.where((item) => item.id == bom.id), hasLength(1));
@@ -796,6 +798,7 @@ void main() {
       finishedGoodsWarehouseId: finished.id,
       finishedGoodsWarehouseName: finished.name,
       notes: 'changed work order',
+      requestId: 'w13-open-order-edit-replay-1',
     );
     expect(updated.bomId, otherBom.id);
     expect(updated.quantity, 5);
@@ -830,6 +833,7 @@ void main() {
       finishedGoodsWarehouseId: finished.id,
       finishedGoodsWarehouseName: finished.name,
       notes: 'changed work order',
+      requestId: 'w13-open-order-edit-replay-1',
     );
     expect(retry.id, order.id);
     expect(restarted.inventory.manufacturingOrders.where((item) => item.id == order.id), hasLength(1));
@@ -879,7 +883,7 @@ void main() {
         "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
         <Variable<Object>>[Variable<String>(order.id)],
       ),
-      4,
+      3,
     );
   });
 

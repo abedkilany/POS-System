@@ -20,9 +20,10 @@ abstract class CatalogDomainPort {
   Future<void> ensureProductsLoaded();
   Future<void> ensureProductCostsLoaded();
   Future<void> ensureProductPricesLoaded();
-  Future<void> addOrUpdateProduct(Product product);
+  Future<void> addOrUpdateProduct(Product product, {String? requestId});
+  Future<void> updateProductBarcodesAtomically(Map<String, String> barcodes);
   Future<void> addOrUpdateCategory(CatalogItem item);
-  Future<void> addOrUpdateBrand(CatalogItem item);
+  Future<void> addOrUpdateBrand(CatalogItem item, {String? requestId});
   Future<void> addOrUpdateUnit(CatalogItem item);
   int productsUsingCatalogItem(String type, CatalogItem item);
   Future<void> replaceAndDeleteCatalogItem({
@@ -71,6 +72,7 @@ abstract class CatalogDomainPort {
     required double percentage,
     required bool increase,
     String unitId = 'base',
+    String? requestId,
   });
   Future<void> setProductPriceOverride({
     required String productPriceId,

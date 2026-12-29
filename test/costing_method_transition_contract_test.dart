@@ -22,6 +22,36 @@ void main() {
     expect(integrity, contains('inventory_costing_not_unified_batch'));
   });
 
+  test(
+    'AUD-T01C-R17-INV003-BOUNDARY production port rejects non-batch methods before loading or mutation',
+    () {
+      final setter = extractDartMethod(
+        store,
+        'Future<void> setInventoryCostingMethod(',
+      );
+      final guardIndex =
+          setter.indexOf('method != InventoryCostingMethod.batch');
+      expect(guardIndex, greaterThanOrEqualTo(0));
+      expect(
+        setter,
+        contains('throw StateError('),
+      );
+      expect(
+        guardIndex,
+        lessThan(setter.indexOf('final effectiveMethod =')),
+      );
+      expect(
+        guardIndex,
+        lessThan(setter.indexOf('await _ensureProductCostsLoaded()')),
+      );
+
+      final settings =
+          File('lib/features/settings/settings_page_sections.dart')
+              .readAsStringSync();
+      expect(settings, contains('trailing: const Icon(Icons.lock_outline)'));
+    },
+  );
+
   test('legacy costing codes remain readable for historical documents', () {
     expect(model, contains("case 'fifo':"));
     expect(model, contains("case 'weighted_average':"));

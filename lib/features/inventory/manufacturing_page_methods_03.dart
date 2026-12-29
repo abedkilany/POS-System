@@ -208,16 +208,19 @@ extension _ManufacturingPageStatePart3 on _ManufacturingPageState {
           warehouses.firstWhere((item) => item.id == rawWarehouseId);
       final finishedWarehouse =
           warehouses.firstWhere((item) => item.id == finishedWarehouseId);
-      await widget.store.inventory.updateManufacturingOrder(
-        id: order.id,
-        bomId: bomId,
-        quantity: double.tryParse(qtyController.text.trim()) ?? 0,
-        rawMaterialsWarehouseId: rawWarehouse.id,
-        rawMaterialsWarehouseName: rawWarehouse.name,
-        finishedGoodsWarehouseId: finishedWarehouse.id,
-        finishedGoodsWarehouseName: finishedWarehouse.name,
-        notes: notesController.text,
-      );
+      await _submitManufacturingIntent((requestId) async {
+        await widget.store.inventory.updateManufacturingOrder(
+          id: order.id,
+          bomId: bomId,
+          quantity: double.tryParse(qtyController.text.trim()) ?? 0,
+          rawMaterialsWarehouseId: rawWarehouse.id,
+          rawMaterialsWarehouseName: rawWarehouse.name,
+          finishedGoodsWarehouseId: finishedWarehouse.id,
+          finishedGoodsWarehouseName: finishedWarehouse.name,
+          notes: notesController.text,
+          requestId: requestId,
+        );
+      });
     } catch (error) {
       if (mounted)
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
