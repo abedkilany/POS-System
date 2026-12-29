@@ -483,6 +483,18 @@ class AccountingService {
           deviceId: deviceId,
           storeId: storeId,
           branchId: branchId);
+  static Future<bool> reverseFixedAssetAcquisition(
+          {required String assetId,
+          required String reason,
+          String createdBy = '',
+          String createdByUserId = '',
+          String deviceId = ''}) =>
+      impl.reverseFixedAssetAcquisition(
+          assetId: assetId,
+          reason: reason,
+          createdBy: createdBy,
+          createdByUserId: createdByUserId,
+          deviceId: deviceId);
   static Future<int> runDepreciationForAsset(
           {required String assetId,
           DateTime? throughDate,

@@ -257,6 +257,207 @@ Future<void> createFixedAsset({
   _notifyMutation();
 }
 
+Future<bool> reverseFixedAssetAcquisition({
+  required String assetId,
+  required String reason,
+  String createdBy = '',
+  String createdByUserId = '',
+  String deviceId = '',
+}) async {
+  if (!isAvailable) return false;
+  final cleanAssetId = assetId.trim();
+  final cleanReason = reason.trim();
+  if (cleanAssetId.isEmpty || cleanReason.isEmpty) {
+    throw ArgumentError('An asset and reversal reason are required.');
+  }
+  final nowDate = DateTime.now().toUtc();
+  final now = nowDate.toIso8601String();
+  var didReverse = false;
+
+  await _db.transaction(() async {
+    final asset = await _db.customSelect(
+      '''
+        SELECT id, status, store_id, branch_id
+        FROM fixed_assets
+        WHERE id = ? AND deleted_at = ''
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(cleanAssetId)],
+    ).getSingleOrNull();
+    if (asset == null) throw StateError('Fixed asset does not exist.');
+
+    final original = await _db.customSelect(
+      '''
+        SELECT id, status FROM journal_entries
+        WHERE reference_type = 'fixed_asset' AND reference_id = ?
+          AND deleted_at = ''
+        ORDER BY created_at DESC
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(cleanAssetId)],
+    ).getSingleOrNull();
+    if (original == null) {
+      throw StateError('Fixed asset acquisition journal is missing.');
+    }
+    final originalEntryId = original.data['id']?.toString() ?? '';
+    final reversal = await _db.customSelect(
+      '''
+        SELECT id FROM journal_entries
+        WHERE reversed_entry_id = ? AND deleted_at = '' AND status = 'posted'
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(originalEntryId)],
+    ).getSingleOrNull();
+    final assetStatus = asset.data['status']?.toString() ?? '';
+    if (assetStatus == 'inactive' &&
+        original.data['status']?.toString() == 'reversed' &&
+        reversal != null) {
+      final priorCashOperation = await _db.customSelect(
+        '''
+          SELECT status FROM cash_operations
+          WHERE journal_entry_id = ? AND deleted_at = ''
+          LIMIT 1
+          ''',
+        variables: <Variable<Object>>[Variable<String>(originalEntryId)],
+      ).getSingleOrNull();
+      if (priorCashOperation == null ||
+          priorCashOperation.data['status']?.toString() == 'reversed') {
+        return;
+      }
+      throw StateError('Fixed asset reversal is only partially recorded.');
+    }
+    if (assetStatus != 'active' ||
+        original.data['status']?.toString() != 'posted' ||
+        reversal != null) {
+      throw StateError('Only an active, unreversed acquisition can be reversed.');
+    }
+
+    final depreciation = await _db.customSelect(
+      '''
+        SELECT id FROM fixed_asset_depreciation
+        WHERE asset_id = ? AND deleted_at = ''
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(cleanAssetId)],
+    ).getSingleOrNull();
+    if (depreciation != null) {
+      throw StateError(
+        'Reverse the asset depreciation entries before reversing its acquisition.',
+      );
+    }
+
+    final branchId = asset.data['branch_id']?.toString() ?? '';
+    await _assertDateNotInClosedPeriod(nowDate, branchId, database: _db);
+    final cashOperation = await _db.customSelect(
+      '''
+        SELECT id, status FROM cash_operations
+        WHERE journal_entry_id = ? AND deleted_at = ''
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(originalEntryId)],
+    ).getSingleOrNull();
+    final cashRows = await CashLedgerService(_db).list(
+      referenceType: 'fixed_asset',
+      referenceId: cleanAssetId,
+      limit: 500,
+    );
+    final originalCashRows = cashRows
+        .where((row) => row.reversalOfId.isEmpty)
+        .toList(growable: false);
+    if (cashOperation == null && originalCashRows.isNotEmpty) {
+      throw StateError('Fixed asset cash operation record is missing.');
+    }
+    if (cashOperation != null) {
+      if (cashOperation.data['status']?.toString() != 'posted' ||
+          originalCashRows.isEmpty) {
+        throw StateError('Fixed asset cash operation is not reversible.');
+      }
+      final ledger = CashLedgerService(_db);
+      for (final cashRow in originalCashRows) {
+        await ledger.reverseTransactionInExistingTransaction(
+          cashRow,
+          reason: cleanReason,
+          createdBy: createdBy,
+          createdByUserId: createdByUserId,
+          deviceId: deviceId,
+          occurredAt: nowDate,
+        );
+      }
+    }
+
+    await reverseEntryForReference(
+      referenceType: 'fixed_asset',
+      referenceId: cleanAssetId,
+      reason: cleanReason,
+      createdBy: createdBy,
+      adjustCashLocationBalance: false,
+      notifyChange: false,
+      withinExistingTransaction: true,
+    );
+    final savedReversal = await _db.customSelect(
+      '''
+        SELECT id FROM journal_entries
+        WHERE reversed_entry_id = ? AND deleted_at = '' AND status = 'posted'
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(originalEntryId)],
+    ).getSingleOrNull();
+    if (savedReversal == null) {
+      throw StateError('Fixed asset compensating journal was not persisted.');
+    }
+    if (cashOperation != null) {
+      final updatedOperation = await _db.customUpdate(
+        '''
+          UPDATE cash_operations
+          SET status = 'reversed', reversed_at = ?, reversal_reason = ?,
+              reversed_by = ?, reversed_by_user_id = ?, updated_at = ?
+          WHERE id = ? AND status = 'posted' AND deleted_at = ''
+          ''',
+        variables: <Variable<Object>>[
+          Variable<String>(now),
+          Variable<String>(cleanReason),
+          Variable<String>(createdBy.trim()),
+          Variable<String>(createdByUserId.trim()),
+          Variable<String>(now),
+          Variable<String>(cashOperation.data['id'].toString()),
+        ],
+      );
+      if (updatedOperation != 1) {
+        throw StateError('Fixed asset cash operation changed during reversal.');
+      }
+    }
+    final updatedAsset = await _db.customUpdate(
+      '''
+        UPDATE fixed_assets SET status = 'inactive', updated_at = ?
+        WHERE id = ? AND status = 'active' AND deleted_at = ''
+        ''',
+      variables: <Variable<Object>>[
+        Variable<String>(now),
+        Variable<String>(cleanAssetId),
+      ],
+    );
+    if (updatedAsset != 1) {
+      throw StateError('Fixed asset changed during reversal.');
+    }
+    await _writeAuditLogInTransaction(
+      _db,
+      action: 'reverse_fixed_asset_acquisition',
+      entityType: 'fixed_asset',
+      entityId: cleanAssetId,
+      referenceType: 'fixed_asset',
+      referenceId: cleanAssetId,
+      details: cleanReason,
+      createdBy: createdBy,
+      storeId: asset.data['store_id']?.toString() ?? '',
+      branchId: branchId,
+      createdAt: now,
+    );
+    didReverse = true;
+  });
+  if (didReverse) _notifyMutation();
+  return didReverse;
+}
+
 Future<int> runDepreciationForAsset({
   required String assetId,
   DateTime? throughDate,
