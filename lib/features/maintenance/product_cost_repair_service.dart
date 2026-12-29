@@ -154,6 +154,10 @@ class ProductCostRepairService {
       rebuiltProducts = productUpdates.length;
     });
 
+    // These outbox records are durable, but happen after the repair's business
+    // transaction. If recording an event fails here, the repair remains
+    // committed and a later maintenance retry may not rediscover that delta.
+    // Keep the audit result PARTIAL until the outbox can share the transaction.
     for (final payload in productUpdates) {
       final productId = payload['id']?.toString() ?? '';
       if (productId.isEmpty) continue;

@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/features/maintenance/product_cost_repair_service.dart';
 import 'package:ventio/models/product.dart';
 import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/sync_change.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -16,6 +18,7 @@ void main() {
     'AUD-T01C-R17-A02-AUX015-REVERSAL: repair posts a batch-linked balancing revaluation',
     () async {
       final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
       await store.catalog.addOrUpdateProduct(
         support.phase5Product(
           id: 'r17-a02-aux015-product',
@@ -96,7 +99,8 @@ void main() {
 
       final syncEvent = await db.customSelect(
         '''
-        SELECT operation, payload_json
+        SELECT id, entity_type, entity_id, operation, device_id, store_id,
+               branch_id, sequence, created_at, store_epoch, payload_json
         FROM sync_events
         WHERE entity_type = 'product' AND entity_id = ?
         ORDER BY sequence DESC, created_at DESC
@@ -111,6 +115,68 @@ void main() {
       expect(syncEvent.read<String>('operation'), 'update');
       expect(syncPayload['usdCost'], closeTo(4, 0.000001));
       expect(syncPayload['syncStatus'], 'pending');
+
+      final sourceIdentity = store.runtime.identity;
+      final incoming = SyncChange(
+        id: syncEvent.read<String>('id'),
+        entityType: syncEvent.read<String>('entity_type'),
+        entityId: syncEvent.read<String>('entity_id'),
+        operation: syncEvent.read<String>('operation'),
+        deviceId: syncEvent.read<String>('device_id'),
+        storeId: syncEvent.read<String>('store_id'),
+        branchId: syncEvent.read<String>('branch_id'),
+        sequence: syncEvent.read<int>('sequence'),
+        storeEpoch: syncEvent.read<int>('store_epoch'),
+        createdAt: DateTime.parse(syncEvent.read<String>('created_at')),
+        payload: syncPayload,
+      );
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final receiver = await support.readyPhase5SqliteStore();
+      await receiver.sync.updateAppIdentityLocalOnly(
+        receiver.runtime.identity.copyWith(
+          storeId: sourceIdentity.storeId,
+          branchId: sourceIdentity.branchId,
+          storeEpoch: sourceIdentity.storeEpoch,
+          deviceId: 'r17-a02-aux015-receiver',
+          deviceRole: DeviceRole.client,
+          hostDeviceId: sourceIdentity.deviceId,
+        ),
+        source: 'AUX-015 sync receiver witness',
+      );
+      await receiver.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'r17-a02-aux015-product',
+          code: 'R17-A02-AUX015',
+          stock: 0,
+          cost: 4,
+        ),
+      );
+      await receiver.sync.applyRemoteChanges(
+        <SyncChange>[incoming],
+        markAppliedAsSynced: true,
+      );
+      await receiver.sync.assertRemoteChangesApplied(<SyncChange>[incoming]);
+      final received = receiver.catalog.products.singleWhere(
+        (product) => product.id == 'r17-a02-aux015-product',
+      );
+      final receivedAck = receiver.sync.changes.singleWhere(
+        (change) => change.id == incoming.id,
+      );
+      expect(received.usdCost, closeTo(4, 0.000001));
+      expect(received.version, syncPayload['version']);
+      expect(receivedAck.isSynced, isTrue);
+      expect(receivedAck.syncedAt, isNotNull);
+      expect(
+        (await SqliteMigrationManager.database!.customSelect(
+          'SELECT usd_cost, version FROM products WHERE id = ?',
+          variables: const <Variable<Object>>[
+            Variable<String>('r17-a02-aux015-product'),
+          ],
+        ).getSingle())
+            .read<double>('usd_cost'),
+        closeTo(4, 0.000001),
+      );
     },
   );
 }
