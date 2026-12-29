@@ -115,8 +115,15 @@ void main() {
         expect(row.read<double>('cost'), expected.$2);
         expect(row.read<int>('version'), expected.$3);
         final history = jsonDecode(row.read<String>('price_history_json')) as List;
-        expect(history, hasLength(expected.$1 == first.id ? 2 : 0));
+        expect(history, hasLength(expected.$1 == first.id ? 2 : 1));
+        if (expected.$1 == independent.id) {
+          expect((history.single as Map)['oldCost'], 30);
+          expect((history.single as Map)['newCost'], 33);
+        }
       }
+      expect(cachedIndependent.priceHistory, hasLength(1));
+      expect(cachedIndependent.priceHistory.single.oldCost, 30);
+      expect(cachedIndependent.priceHistory.single.newCost, 33);
       expect(
         await _count(
           "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'supplier_product_price' AND entity_id = ? AND operation = 'update'",
