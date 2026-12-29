@@ -10,15 +10,29 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       Map<String, dynamic> payload,
     })> changes,
     required Future<void> Function() writeBusiness,
+    Future<List<({
+      String entityType,
+      String entityId,
+      String operation,
+      Map<String, dynamic> payload,
+    })>?> Function()? prepareChanges,
   }) async {
     if (changes.isEmpty) return true;
     await _ensureSyncDataLoaded();
     final staged = <({SyncChange change, SyncQueueItem? queue})>[];
     final sequenceBefore = _syncSequence;
+    var shouldCommit = true;
     try {
       await db.transaction(() async {
+        final effectiveChanges = prepareChanges == null
+            ? changes
+            : await prepareChanges();
+        if (effectiveChanges == null) {
+          shouldCommit = false;
+          return;
+        }
         await writeBusiness();
-        for (final change in changes) {
+        for (final change in effectiveChanges) {
           final prepared = _prepareSyncChange(
             entityType: change.entityType,
             entityId: change.entityId,
@@ -47,7 +61,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       _syncChanges.add(item.change);
       if (item.queue != null) _syncQueue.add(item.queue!);
     }
-    return true;
+    return shouldCommit;
   }
 
   Future<void> recordBusinessChange({

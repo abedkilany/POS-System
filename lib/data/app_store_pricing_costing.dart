@@ -501,9 +501,14 @@ extension _AppStoreSplitPricingCosting on AppStore {
     if (LocalDatabaseService.isSqliteAuthoritative) {
       final db = sqliteDb;
       if (db == null) throw StateError('Product pricing database is unavailable.');
-      await _persistBusinessChangesAndSync(
+      BulkPriceAdjustmentResult? receiptFromTransaction;
+      final committed = await _persistBusinessChangesAndSync(
         db,
         changes: changes,
+        prepareChanges: () async {
+          receiptFromTransaction = await readReceipt();
+          return receiptFromTransaction == null ? changes : null;
+        },
         writeBusiness: () async {
           await _upsertSqliteBusinessRows(
             AppStore._productPricesKey,
@@ -525,6 +530,13 @@ extension _AppStoreSplitPricingCosting on AppStore {
           }
         },
       );
+      if (!committed) {
+        final replayedReceipt = receiptFromTransaction ?? await readReceipt();
+        if (replayedReceipt == null) {
+          throw StateError('Bulk price adjustment transaction was skipped.');
+        }
+        return replayedReceipt;
+      }
     } else {
       await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
         await _upsertSqliteBusinessRows(
