@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
@@ -73,6 +74,77 @@ Future<Map<String, int>> _purchaseEffectCounts(String purchaseId) async {
   };
 }
 
+Future<Map<String, int>> _initialPaymentEffectCounts(String purchaseId) async {
+  final db = SqliteMigrationManager.database!;
+  final paymentKey = '$purchaseId:initial-payment:v1';
+  Future<int> count(String sql, List<Variable<Object>> variables) async {
+    final row = await db.customSelect(sql, variables: variables).getSingle();
+    return (row.data['n'] as num).toInt();
+  }
+
+  final voucherVariables = <Variable<Object>>[Variable<String>(paymentKey)];
+  return <String, int>{
+    'vouchers': await count(
+      'SELECT COUNT(*) AS n FROM payment_vouchers WHERE idempotency_key = ?',
+      voucherVariables,
+    ),
+    'allocations': await count(
+      "SELECT COUNT(*) AS n FROM payment_allocations WHERE voucher_type = 'payment' AND voucher_id IN (SELECT id FROM payment_vouchers WHERE idempotency_key = ?) AND reference_type = 'purchase' AND reference_id = ? AND allocation_kind = 'allocation' AND status = 'active' AND deleted_at = ''",
+      <Variable<Object>>[
+        ...voucherVariables,
+        Variable<String>(purchaseId),
+      ],
+    ),
+    'paymentJournals': await count(
+      "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type = 'payment_voucher' AND reference_id IN (SELECT id FROM payment_vouchers WHERE idempotency_key = ?) AND status = 'posted' AND deleted_at = ''",
+      voucherVariables,
+    ),
+    'cashLedger': await count(
+      "SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE idempotency_key = ? AND deleted_at = ''",
+      voucherVariables,
+    ),
+    'accountLedger': await count(
+      "SELECT COUNT(*) AS n FROM account_transactions WHERE reference_id = ? AND transaction_type = 'payment' AND deleted_at = ''",
+      <Variable<Object>>[Variable<String>(purchaseId)],
+    ),
+    'paymentCacheEvents': await count(
+      "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'payment_cache_update'",
+      <Variable<Object>>[Variable<String>(purchaseId)],
+    ),
+  };
+}
+
+Future<void> _openPurchaseCashDrawer(AppStore store) async {
+  final storeId = store.runtime.identity.storeId;
+  final branchId = store.runtime.identity.branchId;
+  final deviceId = store.sync.deviceId;
+  await AccountingService.createCashLocation(
+    name: 'R17 purchase payment drawer',
+    type: 'cash_drawer',
+    code: 'R17-PURCHASE-PAYMENT-DRAWER',
+    isDefault: true,
+    storeId: storeId,
+    branchId: branchId,
+    deviceId: deviceId,
+    createdBy: 'R17 Purchase Editor',
+  );
+  final row = await SqliteMigrationManager.database!.customSelect(
+    "SELECT id FROM cash_locations WHERE code = 'R17-PURCHASE-PAYMENT-DRAWER' AND deleted_at = ''",
+  ).getSingle();
+  final drawerId = row.read<String>('id');
+  await AccountingService.openCashDrawer(
+    authorization: store,
+    drawerNo: 'R17-PURCHASE-PAYMENT-DRAWER',
+    openingBalance: 0,
+    cashLocationId: drawerId,
+    openedBy: 'R17 Purchase Editor',
+    openedByUserId: 'r17-purchase-editor',
+    storeId: storeId,
+    branchId: branchId,
+    deviceId: deviceId,
+  );
+}
+
 Future<AppStore> _reopenPurchaseStore() async {
   await support.shutdownPhase5SqliteStoreForTesting();
   final reopened =
@@ -105,12 +177,16 @@ Future<void> _grantPurchaseAccess(AppStore store) =>
         extraPermissions: <String>{
           AppPermission.purchasesManage,
           AppPermission.suppliersManage,
+          AppPermission.suppliersPaymentManage,
+          AppPermission.cashBoxManage,
         },
       ),
       currentRole: 'r17-purchase-editor-role',
       permissions: const <String>{
         AppPermission.purchasesManage,
         AppPermission.suppliersManage,
+        AppPermission.suppliersPaymentManage,
+        AppPermission.cashBoxManage,
       },
       rememberLogin: false,
     );
@@ -315,6 +391,149 @@ void main() {
       expect(
         writerSource,
         contains('_saveCreateIntent(sqliteDb, intentKey, intentFingerprint)'),
+      );
+    },
+  );
+
+  test(
+    'cash and partial initial settlements replay without duplicate payment effects',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _grantPurchaseAccess(store);
+      await _openPurchaseCashDrawer(store);
+      await store.commerce.addOrUpdateSupplier(const Supplier(
+        id: 'r17-purchase-settlement-supplier',
+        name: 'R17 Settlement Supplier',
+        phone: '',
+        address: '',
+        notes: '',
+      ));
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'r17-purchase-settlement-product',
+        code: 'R17-PURCHASE-SETTLEMENT-P',
+        name: 'R17 Settlement Product',
+        stock: 0,
+        cost: 3,
+      ));
+      const items = <PurchaseItem>[
+        PurchaseItem(
+          productId: 'r17-purchase-settlement-product',
+          productName: 'R17 Settlement Product',
+          quantity: 2,
+          unitCost: 3,
+        ),
+      ];
+      Future<Purchase> createCash(AppStore target) =>
+          target.commerce.createPurchase(
+            supplierId: 'r17-purchase-settlement-supplier',
+            supplierName: 'R17 Settlement Supplier',
+            items: items,
+            receiveNow: true,
+            paymentStatus: 'paid',
+            paymentMethod: 'Cash',
+            requestId: 'r17-pur004-cash-intent',
+          );
+      Future<Purchase> createPartial(AppStore target) =>
+          target.commerce.createPurchase(
+            supplierId: 'r17-purchase-settlement-supplier',
+            supplierName: 'R17 Settlement Supplier',
+            items: items,
+            receiveNow: true,
+            paymentStatus: 'partial',
+            paymentMethod: 'Bank transfer',
+            paidAmount: 2,
+            requestId: 'r17-pur004-partial-intent',
+          );
+
+      final cash = await createCash(store);
+      expect(cash.paymentStatus, 'paid');
+      final cashPaymentEffects = await _initialPaymentEffectCounts(cash.id);
+      expect(cashPaymentEffects, <String, int>{
+        'vouchers': 1,
+        'allocations': 1,
+        'paymentJournals': 1,
+        'cashLedger': 1,
+        'accountLedger': 1,
+        'paymentCacheEvents': 1,
+      });
+
+      final db = SqliteMigrationManager.database!;
+      await db.customStatement('''
+        CREATE TEMP TRIGGER r17_partial_initial_payment_failure
+        BEFORE INSERT ON payment_vouchers
+        WHEN NEW.amount = 2 AND NEW.payment_method = 'Bank transfer'
+        BEGIN SELECT RAISE(ABORT, 'R17 partial initial payment failure'); END
+      ''');
+      await expectLater(
+        createPartial(store),
+        throwsA(predicate<Object>((error) => error
+            .toString()
+            .contains('R17 partial initial payment failure'))),
+      );
+      final partialRow = await db.customSelect(
+        "SELECT id FROM purchases WHERE supplier_id = ? AND id <> ? AND deleted_at = ''",
+        variables: <Variable<Object>>[
+          const Variable<String>('r17-purchase-settlement-supplier'),
+          Variable<String>(cash.id),
+        ],
+      ).getSingle();
+      final partialId = partialRow.read<String>('id');
+      expect(await _initialPaymentEffectCounts(partialId), <String, int>{
+        'vouchers': 0,
+        'allocations': 0,
+        'paymentJournals': 0,
+        'cashLedger': 0,
+        'accountLedger': 0,
+        'paymentCacheEvents': 0,
+      });
+      await db.customStatement(
+        'DROP TRIGGER r17_partial_initial_payment_failure',
+      );
+
+      final restarted = await _reopenPurchaseStore();
+      await _grantPurchaseAccess(restarted);
+      final cashReplay = await createCash(restarted);
+      expect(cashReplay.id, cash.id);
+      expect(await _initialPaymentEffectCounts(cash.id), cashPaymentEffects);
+      final partial = await createPartial(restarted);
+      expect(partial.id, partialId);
+      expect(partial.paymentStatus, 'partial');
+      expect(partial.paidAmount, 2);
+      final partialPaymentEffects =
+          await _initialPaymentEffectCounts(partial.id);
+      expect(partialPaymentEffects, <String, int>{
+        'vouchers': 1,
+        'allocations': 1,
+        'paymentJournals': 1,
+        'cashLedger': 0,
+        'accountLedger': 1,
+        'paymentCacheEvents': 1,
+      });
+      final partialReplay = await createPartial(restarted);
+      expect(partialReplay.id, partial.id);
+      expect(
+        await _initialPaymentEffectCounts(partial.id),
+        partialPaymentEffects,
+      );
+      expect(partial.id, isNot(cash.id));
+      expect(
+        (await SqliteMigrationManager.database!.customSelect(
+          'SELECT COUNT(*) AS n FROM payment_vouchers WHERE idempotency_key IN (?, ?)',
+          variables: <Variable<Object>>[
+            Variable<String>('${cash.id}:initial-payment:v1'),
+            Variable<String>('${partial.id}:initial-payment:v1'),
+          ],
+        ).getSingle())
+            .read<int>('n'),
+        2,
+      );
+      expect(
+        _source('lib/features/purchases/purchase_workstation_page.dart'),
+        contains('requestId: requestId,'),
+      );
+      expect(
+        _source('lib/features/purchases/purchases_page_dialog_actions_02.dart'),
+        contains('requestId: requestId'),
       );
     },
   );
