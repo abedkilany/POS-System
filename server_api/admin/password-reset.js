@@ -87,10 +87,17 @@ export default async function handler(req, res) {
 
     const code = resetCode();
     const grantId = `rst_${crypto.randomBytes(16).toString('hex')}`;
-    await sql`update password_reset_grants set used_at = now() where account_id = ${accountId} and used_at is null`;
     await sql`
-      insert into password_reset_grants(id, account_id, code_hash, reason, created_by, expires_at)
-      values (${grantId}, ${accountId}, ${hashCode(code)}, ${reason}, 'platform_admin', now() + interval '15 minutes')
+      with created_grant as (
+        insert into password_reset_grants(id, account_id, code_hash, reason, created_by, expires_at)
+        values (${grantId}, ${accountId}, ${hashCode(code)}, ${reason}, 'platform_admin', now() + interval '15 minutes')
+        returning id
+      )
+      update password_reset_grants
+      set used_at = now()
+      where account_id = ${accountId}
+        and used_at is null
+        and id <> (select id from created_grant)
     `;
     return res.status(200).json({
       ok: true,
