@@ -77,6 +77,25 @@ report model that the PDF renderer consumes.
 The work does not change ledger balance ownership or print delivery. Test
 evidence will remain `NOT_RUN`.
 
+## R17-A01-W2-10 — CUS-008.retry_idempotency (Print unpaid customer accounts)
+
+The shared ownership manifest assigns `lib/data/app_store_domains_security.dart`
+to A03-W2; W2 will not edit it. W2 proposes carrying the existing dispatch
+outcome contract into this report's print service and UI caller. The UI will
+preserve its in-flight guard, ask before retrying an unknown dispatch, and ask
+before a later explicit reprint after acceptance. Accepted-state memory is
+limited to this CustomersPage widget lifetime; a fresh process starts a new
+user-initiated print intent.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/core/services/customer_receivables_pdf_service.dart` | Return `PrintDispatchOutcome` using `PrintService.printPdfWithOutcome`, retaining the same report and PDF construction. | A01 service path; no exclusive cross-architect owner listed. |
+| `lib/features/customers/customers_page.dart` | Add outcome-aware unknown/reprint confirmations and accepted state while keeping overlapping-tap suppression. | A01 indexed UI route; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r17_a01_w2_cus008_retry_idempotency_test.dart` | Add a focused source witness for dispatch outcome propagation, confirmations, and in-flight suppression. | W2 witness; no test execution. |
+
+No customer/account data, permissions, security-domain behavior, or printer
+transport is changed. Test evidence will remain `NOT_RUN`.
+
 ## R17-A01-W2-07 — CSH-012.calculation (Print cash transaction receipt)
 
 The R17 shared-file ownership manifest does not assign these paths to another

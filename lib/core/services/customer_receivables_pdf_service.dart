@@ -124,13 +124,13 @@ class CustomerReceivablesPdfService {
     return pdf.save();
   }
 
-  static Future<void> print({
+  static Future<PrintDispatchOutcome> print({
     required BuildContext context,
     required CustomerReceivablesReport report,
     required StoreProfile profile,
     required Locale locale,
   }) async {
-    await PrintService.printPdf(
+    return PrintService.printPdfWithOutcome(
       context: context,
       profile: profile,
       documentKey: PrintDocumentKeys.customerReceivables,
