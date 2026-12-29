@@ -40,29 +40,57 @@ Future<String?> _requestBackupPassword(BuildContext context) async {
   }
 }
 
+final Map<ApplicationSession, Future<void>> _inFlightHostSnapshotPublication =
+    <ApplicationSession, Future<void>>{};
+
 Future<void> _publishImportedSnapshotToDirectIfNeeded(
-  ApplicationSession store,
-) async {
+  ApplicationSession store, {
+  Future<UnifiedSyncResult> Function()? runActiveSync,
+}) async {
   final identity = store.runtime.identity;
-  final direct = VpsControlPlaneSettings.load();
-  if (!identity.isHost || !identity.isDirectEnabled || !direct.isConfigured) {
+  final direct = DirectSyncSettings.load();
+  if (!identity.isHost ||
+      !identity.isDirectEnabled ||
+      identity.activeSyncTransportNormalized != 'direct' ||
+      !direct.isConfigured) {
     return;
   }
 
-  final settings = direct.copyWith(enabled: true, clearLastPullCursor: true);
+  final active = _inFlightHostSnapshotPublication[store];
+  if (active != null) {
+    await active;
+    return;
+  }
+
+  final operation = () async {
+    SyncDiagnosticsLog.add(
+      '[SYNC_TRACE] backupImport:activeDirectHostSyncInvoked store=${identity.storeId} branch=${identity.branchId}',
+    );
+    try {
+      final result = await (runActiveSync ??
+          () => UnifiedSyncFactory.activeEngine(store).syncNow())();
+      if (!result.ok) {
+        throw StateError(result.message);
+      }
+      // Direct Host snapshots are served to peers; the Host does not push as a
+      // Client. The adapter currently returns before listener startup resolves,
+      // so this records only that syncNow returned, not listener readiness or
+      // remote peer readback/acknowledgement.
+      SyncDiagnosticsLog.add(
+        '[SYNC_TRACE] backupImport:activeDirectHostSyncReturned store=${identity.storeId} branch=${identity.branchId}',
+      );
+    } catch (error) {
+      SyncDiagnosticsLog.add(
+        '[SYNC_TRACE] backupImport:activeDirectHostFailed error=$error',
+      );
+    }
+  }();
+  _inFlightHostSnapshotPublication[store] = operation;
   try {
-    SyncDiagnosticsLog.add(
-      '[SYNC_TRACE] backupImport:publishHostSnapshot store=${identity.storeId} branch=${identity.branchId}',
-    );
-    final service = DirectControlPlaneService(store);
-    // Snapshot data remains on the Host and is served through the relay.
-    await service.pushPendingForUnifiedEngine(settings);
-    SyncDiagnosticsLog.add(
-      '[SYNC_TRACE] backupImport:publishHostSnapshotDone store=${identity.storeId} branch=${identity.branchId}',
-    );
-  } catch (error) {
-    SyncDiagnosticsLog.add(
-      '[SYNC_TRACE] backupImport:publishHostSnapshotFailed error=$error',
-    );
+    await operation;
+  } finally {
+    if (identical(_inFlightHostSnapshotPublication[store], operation)) {
+      _inFlightHostSnapshotPublication.remove(store);
+    }
   }
 }

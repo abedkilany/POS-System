@@ -1,6 +1,15 @@
 part of 'settings_page.dart';
 
 class SettingsBackupActions {
+  static Future<void> publishImportedSnapshotToActiveTransport(
+    ApplicationSession store, {
+    Future<UnifiedSyncResult> Function()? runActiveSync,
+  }) =>
+      _publishImportedSnapshotToDirectIfNeeded(
+        store,
+        runActiveSync: runActiveSync,
+      );
+
   static Future<void> downloadBackupFile(
     BuildContext context,
     ApplicationSession store,
@@ -97,7 +106,7 @@ class SettingsBackupActions {
 
       await store.recovery
           .importBackupJson(rawJson, selectedSectionIds: selectedSections);
-      await _publishImportedSnapshotToDirectIfNeeded(store);
+      await publishImportedSnapshotToActiveTransport(store);
       final postRestoreHealth =
           await Phase10HealthService(store).run(deep: true);
       if (!context.mounted) return;
