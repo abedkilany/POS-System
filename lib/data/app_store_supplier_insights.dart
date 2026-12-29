@@ -212,6 +212,21 @@ SupplierProductPrice? supplierProductPriceFor({
 Future<void> addOrUpdateSupplierProductPrice(
     SupplierProductPrice price,
   ) async {
+    final catalogState = _appStoreState.catalog;
+    final previousWrite = catalogState.supplierPriceWriteTail;
+    final completedWrite = Completer<void>();
+    catalogState.supplierPriceWriteTail = completedWrite.future;
+    await previousWrite;
+    try {
+      await _addOrUpdateSupplierProductPriceSerialized(price);
+    } finally {
+      completedWrite.complete();
+    }
+  }
+
+Future<void> _addOrUpdateSupplierProductPriceSerialized(
+    SupplierProductPrice price,
+  ) async {
     requirePermission(AppPermission.suppliersManage);
     final cleanProductId = price.productId.trim();
     final cleanSupplierId = price.supplierId.trim();
@@ -244,7 +259,7 @@ Future<void> addOrUpdateSupplierProductPrice(
             : null);
     final nextCurrency = price.currency.toUpperCase() == 'LBP' ? 'LBP' : 'USD';
     final history = List<SupplierProductPriceHistoryEntry>.from(
-      price.priceHistory,
+      previous?.priceHistory ?? price.priceHistory,
     );
     if (previous != null &&
         ((previous.cost - price.cost).abs() > 0.0001 ||

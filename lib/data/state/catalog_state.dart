@@ -7,6 +7,7 @@ import 'dart:collection';
 
 /// Session-local cache state. SQLite remains authoritative.
 class CatalogState {
+  Future<void> supplierPriceWriteTail = Future<void>.value();
   final List<Product> products = [];
   final List<SupplierProductPrice> supplierProductPrices = [];
   final List<PriceList> priceLists = [];
