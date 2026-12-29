@@ -20,7 +20,7 @@ abstract class CatalogDomainPort {
   Future<void> ensureProductsLoaded();
   Future<void> ensureProductCostsLoaded();
   Future<void> ensureProductPricesLoaded();
-  Future<void> addOrUpdateProduct(Product product);
+  Future<void> addOrUpdateProduct(Product product, {String? requestId});
   Future<void> addOrUpdateCategory(CatalogItem item);
   Future<void> addOrUpdateBrand(CatalogItem item);
   Future<void> addOrUpdateUnit(CatalogItem item);

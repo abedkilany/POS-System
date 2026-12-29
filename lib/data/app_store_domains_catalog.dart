@@ -47,8 +47,9 @@ final class _CatalogDomain implements CatalogDomainPort {
   Future<void> ensureProductPricesLoaded() =>
       _store._ensureProductPricesLoadedImpl();
   @override
-  Future<void> addOrUpdateProduct(Product product) =>
-      _AppStoreSplitCatalogPartiesExpenses(_store).addOrUpdateProduct(product);
+  Future<void> addOrUpdateProduct(Product product, {String? requestId}) =>
+      _AppStoreSplitCatalogPartiesExpenses(_store)
+          .addOrUpdateProduct(product, requestId: requestId);
   @override
   Future<void> addOrUpdateCategory(CatalogItem item) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store)

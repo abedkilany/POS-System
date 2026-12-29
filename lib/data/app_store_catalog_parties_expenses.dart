@@ -75,14 +75,33 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
     }
   }
 
-  Future<void> addOrUpdateProduct(Product product) async {
+  Future<void> addOrUpdateProduct(Product product, {String? requestId}) async {
     final section = 'product.addOrUpdate';
+    final sqliteDb = SqliteMigrationManager.database;
+    final createIntentKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null &&
+            requestId != null
+        ? _createIntentKey('product', requestId)
+        : null;
+    final createIntentFingerprint = _createIntentFingerprint(product.toJson());
     final index = _productIndexById[product.id];
     final exists = index != null;
     _requireAnyPermission(<String>{
       AppPermission.productsManage,
       exists ? AppPermission.productsEdit : AppPermission.productsCreate,
     });
+    if (createIntentKey != null &&
+        await _isCommittedCreateIntent(
+          sqliteDb!,
+          createIntentKey,
+          createIntentFingerprint,
+        )) {
+      await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
+      if (!_products.any((item) => item.id == product.id)) {
+        throw StateError('Committed product create intent has no product row.');
+      }
+      return;
+    }
     // Product saves also flush product-derived data. Load costing history from
     // its authoritative source first so an unloaded cache can never be
     // mistaken for an empty history and seeded with a bogus Initial row.
@@ -138,23 +157,45 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
         'isCreate': isCreate
       },
     );
-    final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative) {
       if (sqliteDb == null) {
         throw StateError('Product database is unavailable.');
       }
-      await _persistBusinessAndSync(
+      final committed = await _persistBusinessAndSync(
         sqliteDb,
         entityType: 'product',
         entityId: syncedProduct.id,
         operation: isCreate ? 'create' : 'update',
         payload: syncedProduct.toJson(),
-        writeBusiness: () => BusinessSqliteStore.upsertEntityPayloads(
-          sqliteDb,
-          AppStore._productsKey,
-          <Map<String, dynamic>>[syncedProduct.toJson()],
-        ),
+        writeBusiness: () async {
+          await BusinessSqliteStore.upsertEntityPayloads(
+            sqliteDb,
+            AppStore._productsKey,
+            <Map<String, dynamic>>[syncedProduct.toJson()],
+          );
+          if (isCreate && createIntentKey != null) {
+            await _saveCreateIntent(
+              sqliteDb,
+              createIntentKey,
+              createIntentFingerprint,
+            );
+          }
+        },
+        preparePayload: () async => await _isCommittedCreateIntent(
+                  sqliteDb,
+                  createIntentKey,
+                  createIntentFingerprint,
+                )
+            ? null
+            : syncedProduct.toJson(),
       );
+      if (!committed) {
+        await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
+        if (!_products.any((item) => item.id == product.id)) {
+          throw StateError('Committed product create intent has no product row.');
+        }
+        return;
+      }
     }
     if (isCreate) {
       _products.add(syncedProduct);

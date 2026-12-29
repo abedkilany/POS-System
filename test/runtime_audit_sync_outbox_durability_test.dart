@@ -293,4 +293,66 @@ void main() {
       expect(await store.inventory.totalStockFromSqlite(first.id), 0);
     },
   );
+
+  test(
+    'AUD-T01C-R17-A02-PRD001-RI-01 stable create request replays once and a separate update remains intentional',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final db = SqliteMigrationManager.database!;
+      final product = support.phase5Product(
+        id: 'audit-product-create-intent',
+        code: 'AUD-PRODUCT-INTENT',
+        stock: 0,
+      );
+      const requestId = 'audit-product-create-intent-request';
+
+      await store.catalog.addOrUpdateProduct(product, requestId: requestId);
+      final committed = store.catalog.products.singleWhere(
+        (item) => item.id == product.id,
+      );
+      final initialEvents = await _productEvents(product.id);
+      expect(initialEvents, hasLength(1));
+      expect(initialEvents.single.read<String>('operation'), 'create');
+
+      await store.catalog.addOrUpdateProduct(product, requestId: requestId);
+      final replayed = store.catalog.products.singleWhere(
+        (item) => item.id == product.id,
+      );
+      expect(replayed.version, committed.version);
+      expect(await _productEvents(product.id), hasLength(1));
+
+      await expectLater(
+        store.catalog.addOrUpdateProduct(
+          product.copyWith(name: 'Changed payload under same request'),
+          requestId: requestId,
+        ),
+        throwsStateError,
+      );
+      expect(
+        store.catalog.products.singleWhere((item) => item.id == product.id).name,
+        product.name,
+      );
+      expect(await _productEvents(product.id), hasLength(1));
+
+      await store.catalog.addOrUpdateProduct(
+        product.copyWith(name: 'Intentional product edit'),
+      );
+      final updated = store.catalog.products.singleWhere(
+        (item) => item.id == product.id,
+      );
+      final events = await _productEvents(product.id);
+      expect(updated.name, 'Intentional product edit');
+      expect(updated.version, committed.version + 1);
+      expect(events, hasLength(2));
+      expect(events.map((row) => row.read<String>('operation')).toList(),
+          ['create', 'update']);
+      final row = await db.customSelect(
+        'SELECT name, version FROM products WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(product.id)],
+      ).getSingle();
+      expect(row.read<String>('name'), 'Intentional product edit');
+      expect(row.read<int>('version'), updated.version);
+    },
+  );
 }

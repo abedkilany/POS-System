@@ -238,7 +238,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
   // Opt-in for authoritative business writes that must commit their outbox
   // alongside the business row. Do not publish dirty rows or queue entries
   // until the entire SQLite transaction succeeds.
-  Future<void> _persistBusinessAndSync(
+  Future<bool> _persistBusinessAndSync(
     VentioDriftDatabase db, {
     required String entityType,
     required String entityId,
@@ -285,10 +285,11 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       rethrow;
     }
     final committed = staged;
-    if (committed == null) return;
+    if (committed == null) return false;
     _syncChanges.add(committed.change);
     final queued = committed.queue;
     if (queued != null) _syncQueue.add(queued);
+    return true;
   }
 
   DateTime? _loadPhase8AccountingSyncCursor() {

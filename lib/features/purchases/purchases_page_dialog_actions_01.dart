@@ -324,7 +324,10 @@ extension _PurchaseDialogSessionActions1 on _PurchaseDialogSession {
     barcodeQuickController.dispose();
     if (created == null) return;
     try {
-      await widget.store.catalog.addOrUpdateProduct(created);
+      await widget.store.catalog.addOrUpdateProduct(
+        created,
+        requestId: created.id,
+      );
       selectedProduct = created;
       selectedUnit = created.effectivePurchaseUnits.first;
       selectedExpiryDate =
