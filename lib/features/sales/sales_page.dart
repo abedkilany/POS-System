@@ -21,6 +21,7 @@ import '../../core/services/local_database_service.dart';
 import '../../core/utils/currency_utils.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/revision_cache.dart';
+import 'serialized_quick_product_pages_writer.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/app_user.dart';
 import '../../models/customer.dart';
@@ -68,9 +69,17 @@ enum _BarcodeAddResult {
 enum _SalesExitChoice { clearCart, holdCart, cancel }
 
 class SalesPage extends StatefulWidget {
-  const SalesPage({super.key, required this.store, this.onExitGuardChanged});
+  const SalesPage({
+    super.key,
+    required this.store,
+    this.onExitGuardChanged,
+    this.quickProductPagesWriter,
+  });
+
   final ApplicationSession store;
   final ValueChanged<Future<bool> Function()?>? onExitGuardChanged;
+  final SerializedQuickProductPagesWriter? quickProductPagesWriter;
+
   @override
   State<SalesPage> createState() => _SalesPageState();
 }
@@ -111,6 +120,15 @@ class _SalesPageState extends State<SalesPage> {
   final Map<int, GlobalKey> _cartItemKeys = <int, GlobalKey>{};
 
   static const String _quickPagesStorageKey = 'sale_quick_product_pages_v1';
+
+  static final SerializedQuickProductPagesWriter _quickPagesWriter =
+      SerializedQuickProductPagesWriter(
+    (snapshot) =>
+        LocalDatabaseService.setString(_quickPagesStorageKey, snapshot),
+  );
+
+  SerializedQuickProductPagesWriter get quickPagesWriter =>
+      widget.quickProductPagesWriter ?? _quickPagesWriter;
 
   static const String _quickTileSizeStorageKey =
       'sale_quick_product_tile_size_v1';

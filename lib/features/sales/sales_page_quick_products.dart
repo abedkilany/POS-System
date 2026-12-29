@@ -335,9 +335,10 @@ extension _SalesPageQuickProducts on _SalesPageState {
     if (changed) unawaited(_saveQuickProductPages());
   }
 
-  Future<void> _saveQuickProductPages() => LocalDatabaseService.setString(
-      _SalesPageState._quickPagesStorageKey,
-      jsonEncode(_quickPages.map((page) => page.toJson()).toList()));
+  Future<void> _saveQuickProductPages() =>
+      quickPagesWriter.save(
+        jsonEncode(_quickPages.map((page) => page.toJson()).toList()),
+      );
 
   Product? _productById(String id) {
     final product = widget.store.catalog.productById(id);
