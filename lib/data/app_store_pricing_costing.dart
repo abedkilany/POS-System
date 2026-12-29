@@ -547,13 +547,13 @@ extension _AppStoreSplitPricingCosting on AppStore {
       createdAt: index == -1 ? now : _productPriceOverrides[index].createdAt,
       updatedAt: now,
     );
+    await _upsertSqliteBusinessRows(AppStore._productPriceOverridesKey,
+        <Map<String, dynamic>>[override.toJson()]);
     if (index == -1) {
       _productPriceOverrides.add(override);
     } else {
       _productPriceOverrides[index] = override;
     }
-    await _upsertSqliteBusinessRows(AppStore._productPriceOverridesKey,
-        <Map<String, dynamic>>[override.toJson()]);
     _touchDataRevisions(products: true);
     _invalidateDerivedDataCaches();
     notifyListeners();
