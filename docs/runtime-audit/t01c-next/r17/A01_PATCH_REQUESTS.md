@@ -45,3 +45,21 @@ accounting transport carries the exact cheque row changed by `settleCheque`:
 No transport, company identity, permission, or dataset behavior outside cheque
 row delivery is in scope. The receiving route's existing store-id check remains
 the company-isolation guard. Test evidence will remain `NOT_RUN`.
+
+## R17-A01-W2-05 — ACC-014.reversal (Close accounting period)
+
+No source implementation patch is proposed for this key. The indexed close
+route sets a period to `closed`, stores `closed_at` and `closed_by`, and appends
+a `close_period` audit row. The service exposes no reopen or same-period
+compensation method, and the accounting-period UI offers close only. Existing
+behavior also uses the closed status to block journal reversal. Reopening would
+remove that guard, so it cannot be inferred as a safe implementation detail.
+
+The only planned artifact is
+`test/runtime_audit_r17_a01_w2_acc014_reversal_test.dart`, which records the
+closed status, closure metadata and original audit row, then checks that a
+repeated close does not duplicate or erase them. This is a bounded source/state
+witness, not reversal coverage. The exact owner decision remains whether a
+closed period may be reopened while preserving closure history, or must be
+corrected only through forward postings in a later/open period. Test evidence
+will remain `NOT_RUN`.
