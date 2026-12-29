@@ -1,3 +1,14 @@
+# CURRENT RESUME — R16 / batch 22 (2026-12-29)
+
+**3428 indexed pairs / 3139 ACCEPTED_NOT_RUN (91.5694% original; 91.5961% applicable) / 1 owner-approved non-applicable / 288 open (177 PARTIAL, 111 MISSING, 0 BLOCKED).** T01c remains OPEN. All execution NOT_RUN.
+
+- [Batch 22](CENTRAL_ACCEPTANCE_BATCH_22_2026-12-29.json), [owner decisions](OWNER_DECISIONS_R16_2026-12-29.md), [current routing](R16_OPEN_ROUTING_BATCH22.csv).
+- Source: `11e8914ea8ed0c54324f5c2834ee58470755f24e`; six bounded static acceptances and one owner-approved exclusion. All 18 original blocked rows have received dispositions; this is not full T01c closure.
+- Selected customer merge domain only (no new UI or general inventory/accounting merge); quotation settlement separate; backup recovery offline; no runtime verification.
+- Next: resolve remaining PARTIAL/MISSING rows from current routing and gaps, then independent execution gate when authorized. No Tests/Analyzer/Build/application/Actions, PR or main merge.
+
+---
+
 # CURRENT RESUME — R15 / batch 21 (2026-12-29)
 
 **Current ledger: 3428 mandatory / 3133 ACCEPTED_NOT_RUN (91.3944%) / 295 open (177 PARTIAL, 111 MISSING, 7 BLOCKED).** T01c OPEN. All execution NOT_RUN.

@@ -1,0 +1,118 @@
+{
+  "source_revision": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+  "execution": "NOT_RUN",
+  "accepted": [
+    {
+      "manager": "M02",
+      "head": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "witness_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "requirement_id": "SET-001.retry_idempotency",
+      "test_path": "test/runtime_audit_r16_identity_user_replay_test.dart",
+      "selector": "SET-001 same setup intent retains exact identity and transport plus repairs interrupted transport write",
+      "reason": "Setup replay uses durable identity comparison, serial state update and transport repair; authored witness compares exact identity and transport across replay and missing transport repair. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R16 batch 22; scoped static acceptance only; not executed.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 9,
+      "end_line": 38,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "02d943e0e043b25960ee51fcbd76ac4a5f8535ba01e5d758d2efe6f5b927e259"
+    },
+    {
+      "manager": "M02",
+      "head": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "witness_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "requirement_id": "SEC-004.retry_idempotency",
+      "test_path": "test/runtime_audit_r16_identity_user_replay_test.dart",
+      "selector": "SEC-004 same user create request is durable once with salted credential and rollback on audit failure",
+      "reason": "Native creation uses stable request identity, salted credential verification, durable user/audit/outbox/receipt transaction; authored witness covers same intent replay, reload, intentional new request and late audit failure. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R16 batch 22; scoped static acceptance only; not executed.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 40,
+      "end_line": 78,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "02d943e0e043b25960ee51fcbd76ac4a5f8535ba01e5d758d2efe6f5b927e259"
+    },
+    {
+      "manager": "M01",
+      "head": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "witness_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "requirement_id": "QUO-002.failure_atomicity",
+      "test_path": "test/runtime_audit_quotation_conversion_recovery_test.dart",
+      "selector": "QUO-002 late quotation link or outbox failure rolls back invoice stock journal and link; retry posts once",
+      "reason": "Quotation conversion persists invoice, quotation link and outgoing events within posting transaction. Authored late link/outbox faults compare durable preimages and retry; optional settlement remains separate with already-linked invoice recovery. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R16 batch 22; scoped static acceptance only; not executed.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 204,
+      "end_line": 271,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7af829ffc2ce4343f81de0f66f40f32ad366b8d2f23c640c230cd0e7a0b88ef6"
+    },
+    {
+      "manager": "M03",
+      "head": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "witness_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "requirement_id": "SYS-003.normal",
+      "test_path": "test/runtime_audit_r16_selected_merge_test.dart",
+      "selector": "SYS-003 explicit selected customer merge preserves local newer records, adds missing records and survives reload",
+      "reason": "Owner approved existing domain route without new UI. Explicit customer section merge preserves newer local rows, appends missing rows, retains other domains and survives reload in authored witness. Scope is baseline selected customer success only, not general merge of inventory or accounting. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R16 batch 22; scoped static acceptance only; not executed.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 49,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "34f8c456724e4b5f4453fb86ccb3f8455defd1bc0d7da5044e203c9a73dcec3a"
+    },
+    {
+      "manager": "M02",
+      "head": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "witness_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "requirement_id": "AUX-064.sync",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "selector": "AUX-064 startup reclassification produces accounting delta and same-company receiver has exact journal",
+      "reason": "Authoritative startup records accounting delta after reclassification; authored same-company receiver witness covers applied journal and replay, with no claim of live transport execution. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R16 batch 22; scoped static acceptance only; not executed.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 182,
+      "end_line": 278,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "84900238d3e516bfbefd6b43f19167f72aa1106318dae5fbac7531cb07416ba4"
+    },
+    {
+      "manager": "M02",
+      "head": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "witness_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "requirement_id": "AUX-072.reversal",
+      "test_path": "test/runtime_audit_w12_migrations_test.dart",
+      "selector": "AUX-072 verified pre-retirement file can restore exact legacy stock in isolated database",
+      "reason": "Native migration creates verified pre-retirement SQLite artifact before destructive schema change; authored witness opens isolated recovered file and compares legacy stock and related tables. Offline recovery only, not live downgrade or reversal after new business writes. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R16 batch 22; scoped static acceptance only; not executed.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 156,
+      "end_line": 190,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "354cc7e27d04613fb396dce60f6f68174f5c9513c9a8cc9e684c40f098b60f39"
+    }
+  ],
+  "owner_decisions": [
+    {
+      "requirement_id": "SYS-043.failure_atomicity",
+      "status": "NOT_APPLICABLE_OWNER_APPROVED",
+      "reason": "Owner approved non-applicability of durable failure atomicity for existing process-local diagnostic trace clearing on 2026-12-29. No database transaction or durable trace is introduced. Not an accepted test; execution NOT_RUN.",
+      "decision_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e:docs/runtime-audit/t01c-next/OWNER_DECISIONS_R16_2026-12-29.md",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "after": {
+    "ACCEPTED_NOT_RUN": 3139,
+    "PARTIAL": 177,
+    "MISSING": 111,
+    "NOT_APPLICABLE_OWNER_APPROVED": 1
+  },
+  "open_mandatory": 288
+}

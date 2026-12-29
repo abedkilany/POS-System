@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ACCEPTED = "ACCEPTED_NOT_RUN"
+NOT_APPLICABLE = "NOT_APPLICABLE_OWNER_APPROVED"
 
 
 def read_csv(name):
@@ -39,7 +40,18 @@ def main():
     require(all(row["execution"] == "NOT_RUN" for row in requirements),
             "The ledger contains an unexpected execution status.")
 
-    gaps = [row for row in requirements if row["after_status"] != ACCEPTED]
+    excluded = [row for row in requirements if row["after_status"] == NOT_APPLICABLE]
+    decisions = summary.get("owner_approved_non_applicable", [])
+    require({row["requirement_id"] for row in excluded} == {d["requirement_id"] for d in decisions},
+            "Non-applicable owner decisions do not reconcile.")
+    require(all(d.get("decision_ref") and d.get("status") == NOT_APPLICABLE for d in decisions),
+            "Missing owner decision reference.")
+    require(summary.get("applicable_mandatory_keys", len(requirements)) == len(requirements) - len(excluded),
+            "Applicable denominator does not reconcile.")
+    if excluded:
+        require(round(summary["after"][ACCEPTED] * 100 / (len(requirements) - len(excluded)), 4) == summary["accepted_percent_applicable"],
+                "Applicable acceptance percentage does not reconcile.")
+    gaps = [row for row in requirements if row["after_status"] not in (ACCEPTED, NOT_APPLICABLE)]
     gaps.sort(key=lambda row: row["requirement_id"])
     published_gaps = sorted(read_csv("gaps.csv"), key=lambda row: row["requirement_id"])
     require(gaps == published_gaps, "Published gaps differ from the full ledger.")

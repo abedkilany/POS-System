@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3133,
-    "BLOCKED": 7,
+    "ACCEPTED_NOT_RUN": 3139,
     "PARTIAL": 177,
-    "MISSING": 111
+    "MISSING": 111,
+    "NOT_APPLICABLE_OWNER_APPROVED": 1
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 91.3944,
-  "newly_accepted": 2962,
+  "accepted_percent_after": 91.5694,
+  "newly_accepted": 1818,
   "reopened_or_unanchored": 2,
-  "net_change": 1810,
-  "open_mandatory": 295,
-  "open_historical_planning": 59,
+  "net_change": 1816,
+  "open_mandatory": 288,
+  "open_historical_planning": 55,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -38,65 +38,61 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 830,
-    "M02": 488,
-    "M03": 496
+    "M01": 831,
+    "M02": 492,
+    "M03": 497
   },
   "remaining_by_responsibility": {
-    "M02": 86,
-    "M01": 69,
-    "M03": 140
+    "M02": 82,
+    "M01": 68,
+    "M03": 138
   },
-  "accepted_distinct_witnesses_now": 1971,
+  "accepted_distinct_witnesses_now": 1977,
   "accepted_distinct_witnesses_before": 625,
-  "blocked_reason_counts": {
-    "W14-PROFILE-REPLAY-CONTRACT": 1,
-    "NO_WORKER_CLAIM": 1,
-    "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF": 2,
-    "AXIS_NOT_INDEPENDENTLY_CERTIFIED": 1,
-    "W12-RECLASSIFICATION-SYNC": 1,
-    "W12-BACKFILL-COMPENSATION": 1
-  },
+  "blocked_reason_counts": {},
   "managers": {
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 830,
+      "ACCEPTED_NOT_RUN": 831,
       "PARTIAL": 21,
       "MISSING": 47,
-      "BLOCKED": 1,
-      "open": 69,
+      "BLOCKED": 0,
+      "open": 68,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
-      "actual_model_settings": "UNVERIFIED"
+      "actual_model_settings": "UNVERIFIED",
+      "NOT_APPLICABLE_OWNER_APPROVED": 0
     },
     "m02": {
       "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
       "total": 644,
-      "ACCEPTED_NOT_RUN": 558,
+      "ACCEPTED_NOT_RUN": 562,
       "PARTIAL": 56,
       "MISSING": 26,
-      "BLOCKED": 4,
-      "open": 86,
+      "BLOCKED": 0,
+      "open": 82,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
-      "actual_model_settings": "UNVERIFIED"
+      "actual_model_settings": "UNVERIFIED",
+      "NOT_APPLICABLE_OWNER_APPROVED": 0
     },
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 496,
+      "ACCEPTED_NOT_RUN": 497,
       "PARTIAL": 100,
       "MISSING": 38,
-      "BLOCKED": 2,
-      "open": 140,
+      "BLOCKED": 0,
+      "open": 138,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
-      "actual_model_settings": "UNVERIFIED"
+      "actual_model_settings": "UNVERIFIED",
+      "NOT_APPLICABLE_OWNER_APPROVED": 1
     }
   },
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / R15 batch 21; all execution NOT_RUN",
-  "final_checkpoint": "R15 batch 21: additional scoped static merge authorization acceptance, 7 blocked remain.",
+  "round_status": "OPEN / R16 batch 22; all execution NOT_RUN",
+  "final_checkpoint": "R16 batch 22: six scoped static acceptances plus one owner-approved non-applicable durable failure axis; zero BLOCKED.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -107,11 +103,12 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 558,
+        "ACCEPTED_NOT_RUN": 562,
         "PARTIAL": 56,
         "MISSING": 26,
-        "BLOCKED": 4,
-        "open": 86
+        "BLOCKED": 0,
+        "open": 82,
+        "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "CENTRAL_UNASSIGNED": {
         "total": 1249,
@@ -119,26 +116,29 @@
         "PARTIAL": 0,
         "MISSING": 0,
         "BLOCKED": 0,
-        "open": 0
+        "open": 0,
+        "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 830,
+        "ACCEPTED_NOT_RUN": 831,
         "PARTIAL": 21,
         "MISSING": 47,
-        "BLOCKED": 1,
-        "open": 69
+        "BLOCKED": 0,
+        "open": 68,
+        "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 496,
+        "ACCEPTED_NOT_RUN": 497,
         "PARTIAL": 100,
         "MISSING": 38,
-        "BLOCKED": 2,
-        "open": 140
+        "BLOCKED": 0,
+        "open": 138,
+        "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
-    "net_additional_accepted_vs_central": 998,
+    "net_additional_accepted_vs_central": 1004,
     "m02_reference_repairs": [
       {
         "requirement_id": "PRD-023.restart",
@@ -187,10 +187,10 @@
       }
     ],
     "triage_counts": {
-      "FUNCTIONAL_DECISION": 15,
-      "UNRESOLVED": 220,
-      "IMPLEMENTATION_DEFECT": 33,
+      "UNRESOLVED": 218,
+      "IMPLEMENTATION_DEFECT": 32,
       "TEST_ONLY": 19,
+      "FUNCTIONAL_DECISION": 11,
       "ENVIRONMENT": 8
     },
     "triage_is_provisional": true,
@@ -201,7 +201,7 @@
       "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
     },
     "distinct_witness_definition": "Unique revision + path + selector; not test execution count.",
-    "follow_on_acceptances": 106,
+    "follow_on_acceptances": 112,
     "m03_reference_reverification": {
       "count": 22,
       "artifact": "CENTRAL_ACCEPTANCE_BATCH_07_2026-12-27.json",
@@ -375,6 +375,32 @@
         "AUX-064.sync",
         "AUX-072.reversal"
       ]
+    },
+    "r16_batch22": {
+      "source_revision": "11e8914ea8ed0c54324f5c2834ee58470755f24e",
+      "accepted_ids": [
+        "SET-001.retry_idempotency",
+        "SEC-004.retry_idempotency",
+        "QUO-002.failure_atomicity",
+        "SYS-003.normal",
+        "AUX-064.sync",
+        "AUX-072.reversal"
+      ],
+      "owner_approved_non_applicable": [
+        "SYS-043.failure_atomicity"
+      ],
+      "remaining_blocked": []
     }
-  }
+  },
+  "owner_approved_non_applicable": [
+    {
+      "requirement_id": "SYS-043.failure_atomicity",
+      "status": "NOT_APPLICABLE_OWNER_APPROVED",
+      "reason": "Owner approved non-applicability of durable failure atomicity for existing process-local diagnostic trace clearing on 2026-12-29. No database transaction or durable trace is introduced. Not an accepted test; execution NOT_RUN.",
+      "decision_ref": "11e8914ea8ed0c54324f5c2834ee58470755f24e:docs/runtime-audit/t01c-next/OWNER_DECISIONS_R16_2026-12-29.md",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "applicable_mandatory_keys": 3427,
+  "accepted_percent_applicable": 91.5961
 }
