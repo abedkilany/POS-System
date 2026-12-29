@@ -692,6 +692,38 @@ class LocalDatabaseService {
         sourceModule: sourceModule,
       );
 
+  /// Deletes or resets a local key with its audit row in one SQLite commit.
+  static Future<void> deleteStringWithAudit({
+    required String key,
+    required String entityId,
+    required String action,
+    required String summary,
+    required String details,
+    required String userId,
+    required String userName,
+    required String storeId,
+    required String branchId,
+    required String sessionId,
+    required String traceId,
+    required String deviceId,
+    required String sourceModule,
+  }) =>
+      _localDatabaseServiceImplementation.deleteStringWithAudit(
+        key: key,
+        entityId: entityId,
+        action: action,
+        summary: summary,
+        details: details,
+        userId: userId,
+        userName: userName,
+        storeId: storeId,
+        branchId: branchId,
+        sessionId: sessionId,
+        traceId: traceId,
+        deviceId: deviceId,
+        sourceModule: sourceModule,
+      );
+
   /// Publish only the already committed SQLite store-profile scalar. The
   /// business row and its outbox were written in one external transaction.
   /// Do not call before commit, and do not flush or clear unrelated mirrors.

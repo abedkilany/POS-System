@@ -300,6 +300,84 @@ extension _LocalDatabaseServiceImplPart3
     return;
   }
 
+  Future<void> deleteStringWithAudit({
+    required String key,
+    required String entityId,
+    required String action,
+    required String summary,
+    required String details,
+    required String userId,
+    required String userName,
+    required String storeId,
+    required String branchId,
+    required String sessionId,
+    required String traceId,
+    required String deviceId,
+    required String sourceModule,
+  }) async {
+    final db = SqliteMigrationManager.database;
+    if (_memoryStore == null && _webStore == null && _sqliteReady &&
+        key != _appIdentityKey) {
+      if (db == null) {
+        throw StateError('SQLite settings database is unavailable.');
+      }
+      await db.transaction(() async {
+        if (SyncSqliteStore.isSqliteBackedKey(key)) {
+          await SyncSqliteStore.saveKeyJson(
+            db,
+            key,
+            key == SyncSqliteStore.syncSequenceKey ? '0' : '[]',
+          );
+        } else {
+          await BusinessSqliteStore.deleteKey(db, key);
+        }
+        await AuditLogger.record(
+          entityType: 'database',
+          entityId: entityId,
+          action: action,
+          summary: summary,
+          details: details,
+          userId: userId,
+          userName: userName,
+          storeId: storeId,
+          branchId: branchId,
+          sessionId: sessionId,
+          traceId: traceId,
+          deviceId: deviceId,
+          sourceModule: sourceModule,
+          isImportant: true,
+          transactionDatabase: db,
+        );
+      });
+      if (SyncSqliteStore.isSqliteBackedKey(key)) {
+        _sqliteMirror[key] = key == SyncSqliteStore.syncSequenceKey ? '0' : '[]';
+      } else {
+        _sqliteMirror.remove(key);
+      }
+      return;
+    }
+
+    // Memory/web and secure identity storage cannot join the SQLite audit
+    // transaction; retain their existing behavior without claiming atomicity.
+    await deleteString(key);
+    await AuditLogger.record(
+      entityType: 'database',
+      entityId: entityId,
+      action: action,
+      summary: summary,
+      details: details,
+      userId: userId,
+      userName: userName,
+      storeId: storeId,
+      branchId: branchId,
+      sessionId: sessionId,
+      traceId: traceId,
+      deviceId: deviceId,
+      sourceModule: sourceModule,
+      isImportant: true,
+    );
+  }
+
   Future<void> clearAll() async {
     _flushTimer?.cancel();
     _flushTimer = null;
