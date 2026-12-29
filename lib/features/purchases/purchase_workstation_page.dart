@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/localization/app_localizations.dart';
 import '../../core/services/page_timing_scope.dart';
+import '../../core/services/local_database_service.dart';
 import '../../core/utils/currency_utils.dart';
 import '../../core/utils/responsive.dart';
 import 'package:ventio/core/contracts/application_session.dart';
@@ -41,6 +43,8 @@ class _PurchaseWorkstationPageState extends State<PurchaseWorkstationPage> {
   String _paymentStatus = 'paid';
   bool _receiveNow = true;
   bool _saving = false;
+  String _pendingPurchaseRequestId = '';
+  String _pendingPurchaseFingerprint = '';
 
   @override
   void initState() {
@@ -258,6 +262,53 @@ class _PurchaseWorkstationPageState extends State<PurchaseWorkstationPage> {
     try {
       final items =
           _cart.map((line) => line.toPurchaseItem(widget.store)).toList();
+      final identity = widget.store.runtime.identity;
+      final actorId = widget.store.security.activeUser?.id ?? '';
+      final storageKey = 'pending_purchase_create_v1_workstation_${identity.storeId}_'
+          '${identity.branchId}_${identity.deviceId}_$actorId';
+      final fingerprint = jsonEncode(<Object?>[
+        supplier.id,
+        supplier.name.trim(),
+        <Object?>[
+          for (final item in items)
+            Map<String, dynamic>.from(item.toJson())
+              ..remove('lineId')
+              ..remove('sourceLineId'),
+        ],
+        _receiveNow,
+        _paymentMethod,
+        _paymentStatus,
+        _warehouse.id,
+        _warehouse.name.trim(),
+      ]);
+      final storedRaw = LocalDatabaseService.getString(storageKey);
+      Map<String, dynamic>? stored;
+      if (storedRaw != null && storedRaw.trim().isNotEmpty) {
+        try {
+          stored = Map<String, dynamic>.from(jsonDecode(storedRaw) as Map);
+        } on Object {
+          stored = null;
+        }
+      }
+      final storedId = stored?['requestId']?.toString() ?? '';
+      final storedFingerprint = stored?['fingerprint']?.toString() ?? '';
+      final sameCurrentIntent = _pendingPurchaseRequestId.isNotEmpty &&
+          _pendingPurchaseFingerprint == fingerprint;
+      final requestId = sameCurrentIntent
+          ? _pendingPurchaseRequestId
+          : storedId.isNotEmpty && storedFingerprint == fingerprint
+              ? storedId
+              : 'purchase-${identity.deviceId}-'
+                  '${DateTime.now().microsecondsSinceEpoch}';
+      _pendingPurchaseRequestId = requestId;
+      _pendingPurchaseFingerprint = fingerprint;
+      await LocalDatabaseService.setString(
+        storageKey,
+        jsonEncode(<String, String>{
+          'requestId': requestId,
+          'fingerprint': fingerprint,
+        }),
+      );
       await widget.store.commerce.createPurchase(
         supplierId: supplier.id,
         supplierName: supplier.name,
@@ -267,7 +318,11 @@ class _PurchaseWorkstationPageState extends State<PurchaseWorkstationPage> {
         paymentStatus: _paymentStatus,
         warehouseId: _warehouse.id,
         warehouseName: _warehouse.name,
+        requestId: requestId,
       );
+      await LocalDatabaseService.deleteString(storageKey);
+      _pendingPurchaseRequestId = '';
+      _pendingPurchaseFingerprint = '';
       if (!mounted) return;
       setState(() {
         _cart.clear();

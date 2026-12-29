@@ -12,7 +12,8 @@ extension _AppStorePurchasesCreate on AppStore {
     double? paidAmount,
     String warehouseId = '',
     String warehouseName = '',
-  }) async {
+    String? requestId,
+  }) => _serializeDraftBusinessMutation(() async {
     requirePermission(AppPermission.purchasesManage);
     _traceSync('purchases.createPurchase', 'validate_input', () {
       const PurchaseDraftService().validateItems(
@@ -26,11 +27,25 @@ extension _AppStorePurchasesCreate on AppStore {
         'Purchase posting requires the SQLite authoritative store.',
       );
     }
-    // A recently created/edited product may still have a debounced derived-data
-    // write pending. Flush that snapshot before the authoritative transaction so
-    // it cannot overwrite the newer purchase cost after the transaction commits.
-    await _flushProductDerivedData();
-    if (LocalDatabaseService.isSqliteAuthoritative) {
+    final intentKey = _createIntentKey('purchase', requestId);
+    final intentFingerprint = _createIntentFingerprint(<Object?>[
+      supplierId,
+      supplierName.trim(),
+      <Object?>[
+        for (final item in items)
+          Map<String, dynamic>.from(item.toJson())
+            ..remove('lineId')
+            ..remove('sourceLineId'),
+      ],
+      receiveNow,
+      note.trim(),
+      paymentStatus.trim(),
+      paymentMethod.trim(),
+      paidAmount,
+      warehouseId.trim(),
+      warehouseName.trim(),
+    ]);
+    if (intentKey == null && LocalDatabaseService.isSqliteAuthoritative) {
       final purchaseNoPrefix = 'PO-$_purchaseDevicePrefix-';
       final purchaseIdPrefix = 'purchase_${_purchaseDevicePrefix}_';
       final row = await sqliteDb.customSelect(
@@ -58,7 +73,7 @@ extension _AppStorePurchasesCreate on AppStore {
         _purchaseCounter = persistedMax;
       }
     }
-    _purchaseCounter += 1;
+    if (intentKey == null) _purchaseCounter += 1;
     final now = DateTime.now();
     final purchaseTotal = items.fold<double>(
       0,
@@ -74,6 +89,77 @@ extension _AppStorePurchasesCreate on AppStore {
         : normalizedPaymentStatus == 'credit'
             ? 0.0
             : (paidAmount ?? 0).clamp(0, purchaseTotal).toDouble();
+    final intentSuffix = intentKey?.substring('create_intent_v1_'.length);
+    final purchaseId = intentSuffix == null
+        ? 'purchase_${_purchaseDevicePrefix}_${_purchaseCounter.toString().padLeft(6, '0')}'
+        : 'purchase_${_purchaseDevicePrefix}_intent_${intentSuffix.substring(0, 24)}';
+    final purchaseNo = intentSuffix == null
+        ? 'PO-$_purchaseDevicePrefix-${_purchaseCounter.toString().padLeft(6, '0')}'
+        : 'PO-$_purchaseDevicePrefix-R${intentSuffix.substring(0, 16).toUpperCase()}';
+
+    Future<Purchase> replayCommittedPurchase() async {
+      var committed = (await BusinessSqliteStore.readPurchases(sqliteDb))
+          .singleWhere((item) => item.id == purchaseId);
+      if (receiveNow) {
+        await refreshAfterDatabaseChange(AppStore._productsKey);
+        await refreshAfterDatabaseChange(AppStore._productCostsKey);
+        await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
+        await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
+        if (normalizedPaidAmount > 0) {
+          final paymentKey = '${committed.id}:initial-payment:v1';
+          final paymentReceipt = await sqliteDb.customSelect(
+            "SELECT id FROM payment_vouchers WHERE idempotency_key = ? AND deleted_at = ''",
+            variables: <Variable<Object>>[Variable<String>(paymentKey)],
+          ).getSingleOrNull();
+          if (paymentReceipt == null) {
+            committed = await _settlePurchasePayment(
+              purchaseId: committed.id,
+              amount: normalizedPaidAmount,
+              paymentMethod: normalizedPaymentMethod,
+              notes: 'Initial payment for ${committed.purchaseNo}',
+              idempotencyKey: paymentKey,
+            );
+          } else {
+            committed = (await BusinessSqliteStore.readPurchases(sqliteDb))
+                .singleWhere((item) => item.id == committed.id);
+            final existingIndex = _purchaseIndexForId(committed.id);
+            if (existingIndex >= 0) {
+              _putPurchaseAtIndex(committed, existingIndex);
+            }
+          }
+        }
+      }
+      await _ensureSyncDataLoaded();
+      final hasCreateEvent = _syncChanges.any((change) =>
+          change.entityType == 'purchase' &&
+          change.entityId == committed.id &&
+          change.operation == 'create');
+      if (!hasCreateEvent) {
+        _recordSyncChange(
+          entityType: 'purchase',
+          entityId: committed.id,
+          operation: 'create',
+          payload: committed.toJson(),
+        );
+      }
+      final existingIndex = _purchaseIndexForId(committed.id);
+      _putPurchaseAtIndex(
+        committed,
+        existingIndex < 0 ? _purchases.length : existingIndex,
+      );
+      await _saveDirty(
+        productDerivedData: false,
+        purchaseCounter: true,
+        sync: true,
+      );
+      _touchPurchasesData();
+      notifyListeners();
+      return committed;
+    }
+
+    if (await _isCommittedCreateIntent(sqliteDb, intentKey, intentFingerprint)) {
+      return replayCommittedPurchase();
+    }
     await AccountingService.validatePurchasePayment(
       paymentMethod: normalizedPaymentMethod,
       paidAmount: normalizedPaidAmount,
@@ -86,10 +172,13 @@ extension _AppStorePurchasesCreate on AppStore {
     final normalizedWarehouseName = warehouseName.trim().isEmpty
         ? resolvedWarehouse.name
         : warehouseName.trim();
+    // A recently created/edited product may still have a debounced derived-data
+    // write pending. Flush that snapshot before the authoritative transaction so
+    // it cannot overwrite the newer purchase cost after the transaction commits.
+    await _flushProductDerivedData();
     var purchase = draftService.createPurchase(
-      id: 'purchase_${_purchaseDevicePrefix}_${_purchaseCounter.toString().padLeft(6, '0')}',
-      purchaseNo:
-          'PO-$_purchaseDevicePrefix-${_purchaseCounter.toString().padLeft(6, '0')}',
+      id: purchaseId,
+      purchaseNo: purchaseNo,
       supplierId: supplierId,
       supplierName: supplierName,
       items: items,
@@ -110,6 +199,7 @@ extension _AppStorePurchasesCreate on AppStore {
     final taxProfileIdByProductId = <String, String>{
       for (final product in _products) product.id: product.taxProfileId,
     };
+    var replayedDuringTransaction = false;
     if (LocalDatabaseService.isSqliteAuthoritative) {
       final stockService = StockTransactionService(
         sqliteDb,
@@ -164,6 +254,14 @@ extension _AppStorePurchasesCreate on AppStore {
       await _traceAsync<void>('purchases.createPurchase', 'sqlite_transaction',
           () async {
         await sqliteDb.transaction(() async {
+          if (await _isCommittedCreateIntent(
+            sqliteDb,
+            intentKey,
+            intentFingerprint,
+          )) {
+            replayedDuringTransaction = true;
+            return;
+          }
           final ensuredUnifiedCutovers = <String>{};
           await BusinessSqliteStore.upsertEntityPayloads(
             sqliteDb,
@@ -331,8 +429,10 @@ extension _AppStorePurchasesCreate on AppStore {
               ),
             );
           }
+          await _saveCreateIntent(sqliteDb, intentKey, intentFingerprint);
         });
       });
+      if (replayedDuringTransaction) return replayCommittedPurchase();
       if (receiveNow) {
         await refreshAfterDatabaseChange(AppStore._productsKey);
         await refreshAfterDatabaseChange(AppStore._productCostsKey);
@@ -443,5 +543,5 @@ extension _AppStorePurchasesCreate on AppStore {
     _touchPurchasesData();
     notifyListeners();
     return purchase;
-  }
+  });
 }

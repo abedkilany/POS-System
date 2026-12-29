@@ -485,6 +485,7 @@ final class _CommerceDomain implements CommerceDomainPort {
     double? paidAmount,
     String warehouseId = '',
     String warehouseName = '',
+    String? requestId,
   }) =>
       _AppStorePurchasesCreate(_store).createPurchase(
         supplierId: supplierId,
@@ -497,6 +498,7 @@ final class _CommerceDomain implements CommerceDomainPort {
         paidAmount: paidAmount,
         warehouseId: warehouseId,
         warehouseName: warehouseName,
+        requestId: requestId,
       );
 
   @override

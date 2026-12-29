@@ -213,6 +213,7 @@ abstract class CommerceDomainPort {
     double? paidAmount,
     String warehouseId = '',
     String warehouseName = '',
+    String? requestId,
   });
   Future<Purchase> createPurchaseReturn({
     required String sourcePurchaseId,
