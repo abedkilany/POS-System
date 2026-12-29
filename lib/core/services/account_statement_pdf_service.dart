@@ -226,20 +226,69 @@ class AccountStatementPdfService {
     PdfPageFormat pageFormat = PdfPageFormat.a4,
   }) async {
     final labels = _StatementLabels(locale.languageCode);
-    final rows = _expenseRows(expenses, from, to, labels);
+    final calculation = calculateExpenseStatement(
+      expenses: expenses,
+      from: from,
+      to: to,
+      locale: locale,
+    );
     return _buildPdf(
       title: labels.expenseStatement,
       englishTitle: 'EXPENSE STATEMENT',
       partyName: accountName.trim().isEmpty ? profile.name : accountName,
       from: from,
       to: to,
-      rows: rows,
+      rows: calculation.lines
+          .map((row) => _StatementRow(
+                date: row.date,
+                type: row.type,
+                reference: row.reference,
+                description: row.description,
+                debit: row.debit,
+                credit: row.credit,
+                balance: row.balance,
+              ))
+          .toList(growable: false),
       profile: profile,
       locale: locale,
       labels: labels,
       openingBalance: 0,
       showBalance: false,
       pageFormat: pageFormat,
+    );
+  }
+
+  static AccountStatementCalculation calculateExpenseStatement({
+    required List<Expense> expenses,
+    required DateTime from,
+    required DateTime to,
+    Locale locale = const Locale('en'),
+  }) {
+    final rows = _expenseRows(
+      expenses,
+      from,
+      to,
+      _StatementLabels(locale.languageCode),
+    );
+    final lines = rows
+        .map((row) => AccountStatementLine(
+              date: row.date,
+              type: row.type,
+              reference: row.reference,
+              description: row.description,
+              debit: row.debit,
+              credit: row.credit,
+              balance: row.balance,
+            ))
+        .toList(growable: false);
+    final totalDebit = lines.fold<double>(0, (sum, row) => sum + row.debit);
+    final totalCredit = lines.fold<double>(0, (sum, row) => sum + row.credit);
+    return AccountStatementCalculation(
+      lines: lines,
+      openingBalance: 0,
+      totalDebit: totalDebit,
+      totalCredit: totalCredit,
+      closingBalance: totalDebit - totalCredit,
     );
   }
 
@@ -323,7 +372,10 @@ class AccountStatementPdfService {
             !_isBefore(expense.date, from) &&
             !_isAfter(expense.date, to))
         .toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+      ..sort((a, b) {
+        final byDate = a.date.compareTo(b.date);
+        return byDate != 0 ? byDate : a.id.compareTo(b.id);
+      });
     var running = 0.0;
     return filtered.map((expense) {
       final isCancelled = expense.isCancelled;
