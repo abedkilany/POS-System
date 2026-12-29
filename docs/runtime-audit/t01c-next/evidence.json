@@ -61441,6 +61441,22 @@
       "end_line": 382,
       "execution": "NOT_RUN",
       "witness_source_sha256": "a8d4bbd3b9d5ef14f8735bbfbd09271106b333915afcd72e419e4769f7b1b103"
+    },
+    {
+      "manager": "M03",
+      "head": "6320f0a417be7b54f0df0b7ae3356a74ad0a2279",
+      "witness_ref": "6320f0a417be7b54f0df0b7ae3356a74ad0a2279",
+      "requirement_id": "SYS-003.permissions",
+      "test_path": "test/runtime_audit_r15_merge_permission_test.dart",
+      "selector": "SYS-003 merge API denies missing restore permission before parsing and before state mutation",
+      "reason": "Existing public RecoveryDomainPort merge call now checks backupRestore and the same sensitive-action gate as import, before parsing or mutating state. Native fixture asserts a denied actor cannot merge or reach parser, exact customer/user/role/queue/event preimages, and authorized actor reaches parsing. Prior workflow test documents authorized merge behavior in memory. Test fixture bypasses interactive sensitive challenge as existing test design; production source gate is inspected. Scoped direct API authorization only; no separate UI entry point or durable merge success is asserted (SYS-003.normal remains blocked under D06). Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R15 batch 21; scoped authorization source acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 44,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "406e609f4000b515081ae7fc458ea852456d496b2b5847ae34ac14dcd35f4741"
     }
   ],
   "architect_decisions": {
@@ -114033,6 +114049,26 @@
         "end_line": 382,
         "execution": "NOT_RUN",
         "witness_source_sha256": "a8d4bbd3b9d5ef14f8735bbfbd09271106b333915afcd72e419e4769f7b1b103"
+      }
+    },
+    "SYS-003.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Existing public RecoveryDomainPort merge call now checks backupRestore and the same sensitive-action gate as import, before parsing or mutating state. Native fixture asserts a denied actor cannot merge or reach parser, exact customer/user/role/queue/event preimages, and authorized actor reaches parsing. Prior workflow test documents authorized merge behavior in memory. Test fixture bypasses interactive sensitive challenge as existing test design; production source gate is inspected. Scoped direct API authorization only; no separate UI entry point or durable merge success is asserted (SYS-003.normal remains blocked under D06). Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "6320f0a417be7b54f0df0b7ae3356a74ad0a2279",
+        "witness_ref": "6320f0a417be7b54f0df0b7ae3356a74ad0a2279",
+        "requirement_id": "SYS-003.permissions",
+        "test_path": "test/runtime_audit_r15_merge_permission_test.dart",
+        "selector": "SYS-003 merge API denies missing restore permission before parsing and before state mutation",
+        "reason": "Existing public RecoveryDomainPort merge call now checks backupRestore and the same sensitive-action gate as import, before parsing or mutating state. Native fixture asserts a denied actor cannot merge or reach parser, exact customer/user/role/queue/event preimages, and authorized actor reaches parsing. Prior workflow test documents authorized merge behavior in memory. Test fixture bypasses interactive sensitive challenge as existing test design; production source gate is inspected. Scoped direct API authorization only; no separate UI entry point or durable merge success is asserted (SYS-003.normal remains blocked under D06). Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 21; scoped authorization source acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 44,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "406e609f4000b515081ae7fc458ea852456d496b2b5847ae34ac14dcd35f4741"
       }
     }
   },

@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3132,
-    "BLOCKED": 8,
+    "ACCEPTED_NOT_RUN": 3133,
+    "BLOCKED": 7,
     "PARTIAL": 177,
     "MISSING": 111
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 91.3652,
-  "newly_accepted": 2961,
+  "accepted_percent_after": 91.3944,
+  "newly_accepted": 2962,
   "reopened_or_unanchored": 2,
-  "net_change": 1809,
-  "open_mandatory": 296,
+  "net_change": 1810,
+  "open_mandatory": 295,
   "open_historical_planning": 59,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1165,
+    "ACCEPTED_NOT_RUN": 1166,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -40,18 +40,18 @@
   "manager_or_architect_newly_accepted": {
     "M01": 830,
     "M02": 488,
-    "M03": 495
+    "M03": 496
   },
   "remaining_by_responsibility": {
     "M02": 86,
     "M01": 69,
-    "M03": 141
+    "M03": 140
   },
-  "accepted_distinct_witnesses_now": 1970,
+  "accepted_distinct_witnesses_now": 1971,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {
     "W14-PROFILE-REPLAY-CONTRACT": 1,
-    "NO_WORKER_CLAIM": 2,
+    "NO_WORKER_CLAIM": 1,
     "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF": 2,
     "AXIS_NOT_INDEPENDENTLY_CERTIFIED": 1,
     "W12-RECLASSIFICATION-SYNC": 1,
@@ -83,11 +83,11 @@
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 495,
+      "ACCEPTED_NOT_RUN": 496,
       "PARTIAL": 100,
       "MISSING": 38,
-      "BLOCKED": 3,
-      "open": 141,
+      "BLOCKED": 2,
+      "open": 140,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     }
@@ -95,8 +95,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / R15 batch 20; all execution NOT_RUN",
-  "final_checkpoint": "R15 batch 20: 3 additional scoped static acceptances, 8 blocked remain.",
+  "round_status": "OPEN / R15 batch 21; all execution NOT_RUN",
+  "final_checkpoint": "R15 batch 21: additional scoped static merge authorization acceptance, 7 blocked remain.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -131,14 +131,14 @@
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 495,
+        "ACCEPTED_NOT_RUN": 496,
         "PARTIAL": 100,
         "MISSING": 38,
-        "BLOCKED": 3,
-        "open": 141
+        "BLOCKED": 2,
+        "open": 140
       }
     },
-    "net_additional_accepted_vs_central": 997,
+    "net_additional_accepted_vs_central": 998,
     "m02_reference_repairs": [
       {
         "requirement_id": "PRD-023.restart",
@@ -188,7 +188,7 @@
     ],
     "triage_counts": {
       "FUNCTIONAL_DECISION": 15,
-      "UNRESOLVED": 221,
+      "UNRESOLVED": 220,
       "IMPLEMENTATION_DEFECT": 33,
       "TEST_ONLY": 19,
       "ENVIRONMENT": 8
@@ -201,7 +201,7 @@
       "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
     },
     "distinct_witness_definition": "Unique revision + path + selector; not test execution count.",
-    "follow_on_acceptances": 105,
+    "follow_on_acceptances": 106,
     "m03_reference_reverification": {
       "count": 22,
       "artifact": "CENTRAL_ACCEPTANCE_BATCH_07_2026-12-27.json",
@@ -356,6 +356,21 @@
         "QUO-002.failure_atomicity",
         "SYS-003.normal",
         "SYS-003.permissions",
+        "SYS-043.failure_atomicity",
+        "AUX-064.sync",
+        "AUX-072.reversal"
+      ]
+    },
+    "r15_batch21": {
+      "source_revision": "6320f0a417be7b54f0df0b7ae3356a74ad0a2279",
+      "accepted_ids": [
+        "SYS-003.permissions"
+      ],
+      "remaining_blocked": [
+        "SET-001.retry_idempotency",
+        "SEC-004.retry_idempotency",
+        "QUO-002.failure_atomicity",
+        "SYS-003.normal",
         "SYS-043.failure_atomicity",
         "AUX-064.sync",
         "AUX-072.reversal"

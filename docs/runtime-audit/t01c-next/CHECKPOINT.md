@@ -1,3 +1,14 @@
+# CURRENT RESUME — R15 / batch 21 (2026-12-29)
+
+**Current ledger: 3428 mandatory / 3133 ACCEPTED_NOT_RUN (91.3944%) / 295 open (177 PARTIAL, 111 MISSING, 7 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+- [Batch 21 decisions](CENTRAL_ACCEPTANCE_BATCH_21_2026-12-29.json), [batch 20](CENTRAL_ACCEPTANCE_BATCH_20_2026-12-29.json), [batch 19](CENTRAL_ACCEPTANCE_BATCH_19_2026-12-29.json), [R15 review](R15_CENTRAL_REMEDIATION.md), [current routing](R15_OPEN_ROUTING_BATCH21.csv).
+- Source: `6320f0a417be7b54f0df0b7ae3356a74ad0a2279`; merge permission gate on existing API only. 11 of original 18 blocked addressed.
+- Remaining 7: SET-001.retry_idempotency, SEC-004.retry_idempotency, QUO-002.failure_atomicity, SYS-003.normal, SYS-043.failure_atomicity, AUX-064.sync, AUX-072.reversal. SYS-003.normal still needs durable merge semantics and D06 decision on whether to expose a separate action. No new merge UI.
+- No Tests/Analyzer/Build/application/Actions, PR, or main merge. All execution NOT_RUN.
+
+---
+
 # CURRENT RESUME — R15 / batch 20 (2026-12-29)
 
 **Current ledger: 3428 mandatory / 3132 ACCEPTED_NOT_RUN (91.3652%) / 296 open (177 PARTIAL, 111 MISSING, 8 BLOCKED).** T01c OPEN. All execution NOT_RUN.

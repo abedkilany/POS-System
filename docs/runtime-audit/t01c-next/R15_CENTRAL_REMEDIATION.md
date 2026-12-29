@@ -1,3 +1,13 @@
+# R15 batch 21 merge authorization
+
+**Current ledger: 3428 mandatory / 3133 ACCEPTED_NOT_RUN (91.3944%) / 295 open (177 PARTIAL, 111 MISSING, 7 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+Source `6320f0a417be7b54f0df0b7ae3356a74ad0a2279`: Existing public RecoveryDomainPort merge call now checks backupRestore and the same sensitive-action gate as import, before parsing or mutating state. Native fixture asserts a denied actor cannot merge or reach parser, exact customer/user/role/queue/event preimages, and authorized actor reaches parsing. Prior workflow test documents authorized merge behavior in memory. Test fixture bypasses interactive sensitive challenge as existing test design; production source gate is inspected. Scoped direct API authorization only; no separate UI entry point or durable merge success is asserted (SYS-003.normal remains blocked under D06). Execution NOT_RUN.
+
+Remaining 7: SET-001.retry_idempotency, SEC-004.retry_idempotency, QUO-002.failure_atomicity, SYS-003.normal, SYS-043.failure_atomicity, AUX-064.sync, AUX-072.reversal.
+
+---
+
 # R15 batch 20 accounting master sync
 
 **Current ledger: 3428 mandatory / 3132 ACCEPTED_NOT_RUN (91.3652%) / 296 open (177 PARTIAL, 111 MISSING, 8 BLOCKED).** T01c OPEN. All execution NOT_RUN.
