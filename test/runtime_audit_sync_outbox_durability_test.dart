@@ -4,10 +4,12 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/tax_profile.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -306,6 +308,19 @@ void main() {
         stock: 0,
       );
       const requestId = 'audit-product-create-intent-request';
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'audit-product-creator',
+          fullName: 'Audit product creator',
+          username: 'audit-product-creator',
+          passwordHash: '',
+          roleId: 'audit-create-only',
+          extraPermissions: <String>{AppPermission.productsCreate},
+        ),
+        currentRole: 'audit-create-only',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
 
       await store.catalog.addOrUpdateProduct(product, requestId: requestId);
       final committed = store.catalog.products.singleWhere(
@@ -335,6 +350,27 @@ void main() {
       );
       expect(await _productEvents(product.id), hasLength(1));
 
+      await expectLater(
+        store.catalog.addOrUpdateProduct(
+          product.copyWith(name: 'Edit without edit permission'),
+        ),
+        throwsStateError,
+      );
+      expect(await _productEvents(product.id), hasLength(1));
+
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'audit-product-editor',
+          fullName: 'Audit product editor',
+          username: 'audit-product-editor',
+          passwordHash: '',
+          roleId: 'audit-edit-only',
+          extraPermissions: <String>{AppPermission.productsEdit},
+        ),
+        currentRole: 'audit-edit-only',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
       await store.catalog.addOrUpdateProduct(
         product.copyWith(name: 'Intentional product edit'),
       );

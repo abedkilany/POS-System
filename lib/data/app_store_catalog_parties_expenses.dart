@@ -84,24 +84,31 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
         ? _createIntentKey('product', requestId)
         : null;
     final createIntentFingerprint = _createIntentFingerprint(product.toJson());
+    if (createIntentKey != null) {
+      // A matching receipt is the same actor's already-authorized create
+      // command. It requires create permission, not edit permission.
+      _requireAnyPermission(<String>{
+        AppPermission.productsManage,
+        AppPermission.productsCreate,
+      });
+      if (await _isCommittedCreateIntent(
+        sqliteDb!,
+        createIntentKey,
+        createIntentFingerprint,
+      )) {
+        await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
+        if (!_products.any((item) => item.id == product.id)) {
+          throw StateError('Committed product create intent has no product row.');
+        }
+        return;
+      }
+    }
     final index = _productIndexById[product.id];
     final exists = index != null;
     _requireAnyPermission(<String>{
       AppPermission.productsManage,
       exists ? AppPermission.productsEdit : AppPermission.productsCreate,
     });
-    if (createIntentKey != null &&
-        await _isCommittedCreateIntent(
-          sqliteDb!,
-          createIntentKey,
-          createIntentFingerprint,
-        )) {
-      await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
-      if (!_products.any((item) => item.id == product.id)) {
-        throw StateError('Committed product create intent has no product row.');
-      }
-      return;
-    }
     // Product saves also flush product-derived data. Load costing history from
     // its authoritative source first so an unloaded cache can never be
     // mistaken for an empty history and seeded with a bogus Initial row.
