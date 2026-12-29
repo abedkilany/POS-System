@@ -1,5 +1,73 @@
 part of 'purchases_page.dart';
 
+String _pendingPurchaseCreateKey(_PurchaseDialogSession session) {
+  final identity = session.widget.store.runtime.identity;
+  final actorId = session.widget.store.security.activeUser?.id.trim() ?? '';
+  return 'pending_purchase_create_v1_${identity.storeId}_'
+      '${identity.branchId}_${identity.deviceId}_$actorId';
+}
+
+String _purchaseCreateFingerprint({
+  required String supplierId,
+  required String supplierName,
+  required List<PurchaseItem> items,
+  required bool receiveNow,
+  required String note,
+  required String paymentStatus,
+  required String paymentMethod,
+  required double? paidAmount,
+  required String warehouseId,
+  required String warehouseName,
+}) {
+  final itemPayload = items.map((item) {
+    final values = <String>[
+      item.productId,
+      item.productName,
+      item.quantity.toString(),
+      item.unitCost.toString(),
+      item.purchaseUnitId,
+      item.purchaseUnitName,
+      item.conversionToBase.toString(),
+      (item.originalUnitCost ?? item.unitCost).toString(),
+      item.unitCostCurrency,
+      item.exchangeRateAtEntry.toString(),
+      ...item.batchAllocations.map((allocation) {
+        final allocationValues = <String>[
+          allocation.batchId,
+          allocation.quantity.toString(),
+          allocation.supplierBatchNumber,
+          allocation.manufacturingDate?.toIso8601String() ?? '<null>',
+          allocation.expirationDate?.toIso8601String() ?? '<null>',
+          allocation.unitCost.toString(),
+        ];
+        return allocationValues
+            .map((value) => '${value.length}:$value')
+            .join('|');
+      }),
+    ];
+    return values.map((value) => '${value.length}:$value').join('|');
+  }).toList();
+  final values = <String>[
+    supplierId,
+    supplierName,
+    ...itemPayload,
+    receiveNow.toString(),
+    note,
+    paymentStatus,
+    paymentMethod,
+    paidAmount?.toString() ?? '<null>',
+    warehouseId,
+    warehouseName,
+  ];
+  return values.map((value) => '${value.length}:$value').join('|');
+}
+
+String _purchaseCreateRequestId() =>
+    'purchase-${DateTime.now().microsecondsSinceEpoch}';
+
+final Expando<bool> _purchaseDialogSaveInFlight =
+    Expando<bool>('purchase dialog save in flight');
+
 extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
   Future<void> updateSupplierPricesFromItemsIfNeeded(
       BuildContext promptContext, List<PurchaseItem> purchaseItems) async {
@@ -431,6 +499,8 @@ extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
   Future<void> savePurchaseFromDialog(BuildContext dialogContext) async {
     if (items.isEmpty) return;
     if (!(formKey.currentState?.validate() ?? false)) return;
+    if (_purchaseDialogSaveInFlight[this] == true) return;
+    _purchaseDialogSaveInFlight[this] = true;
     try {
       var purchaseItems = List<PurchaseItem>.of(items);
       if (receiveNow) {
@@ -451,6 +521,7 @@ extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
             SnackBar(content: Text(tr.text('invalid_paid_amount'))));
         return;
       }
+      String? pendingCreateStorageKey;
       if (editPurchase != null) {
         if (editingReturnedPurchase) {
           await widget.store.commerce.editPurchaseReturn(
@@ -477,20 +548,54 @@ extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
           );
         }
       } else {
+        const note = '';
+        final storageKey = _pendingPurchaseCreateKey(this);
+        final fingerprint = _purchaseCreateFingerprint(
+          supplierId: supplierId,
+          supplierName: supplierName,
+          items: purchaseItems,
+          receiveNow: receiveNow,
+          note: note,
+          paymentStatus: paymentStatus,
+          paymentMethod: paymentMethod,
+          paidAmount: paidAmount,
+          warehouseId: selectedWarehouseId,
+          warehouseName: selectedWarehouseName,
+        );
+        final persisted = LocalDatabaseService.getString(storageKey) ?? '';
+        final separator = persisted.indexOf('\n');
+        final persistedId = separator < 0 ? '' : persisted.substring(0, separator);
+        final persistedFingerprint =
+            separator < 0 ? '' : persisted.substring(separator + 1);
+        final requestId = persistedId.isNotEmpty &&
+                persistedFingerprint == fingerprint
+            ? persistedId
+            : _purchaseCreateRequestId();
+        await LocalDatabaseService.setString(
+          storageKey,
+          '$requestId\n$fingerprint',
+        );
+        pendingCreateStorageKey = storageKey;
         await widget.store.commerce.createPurchase(
             supplierId: supplierId,
             supplierName: supplierName,
             items: purchaseItems,
             receiveNow: receiveNow,
+            note: note,
             paymentStatus: paymentStatus,
             paymentMethod: paymentMethod,
             paidAmount: paidAmount,
             warehouseId: selectedWarehouseId,
-            warehouseName: selectedWarehouseName);
+            warehouseName: selectedWarehouseName,
+            requestId: requestId);
       }
       if (dialogContext.mounted) {
         await updateSupplierPricesFromItemsIfNeeded(
             dialogContext, purchaseItems);
+      }
+      final pendingKey = pendingCreateStorageKey;
+      if (pendingKey != null) {
+        await LocalDatabaseService.deleteString(pendingKey);
       }
       if (dialogContext.mounted) Navigator.pop(dialogContext);
       if (!mounted) return;
@@ -510,6 +615,8 @@ extension _PurchaseDialogSessionActions2 on _PurchaseDialogSession {
             content:
                 Text(localizedErrorText(AppLocalizations.of(context), error))));
       }
+    } finally {
+      _purchaseDialogSaveInFlight[this] = false;
     }
   }
 
