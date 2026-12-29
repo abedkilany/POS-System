@@ -186,12 +186,21 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   }
 
   Future<void> _saveCatalog() async {
-    await LocalDatabaseService.setString(_categoriesKey,
-        jsonEncode(_categories.map((item) => item.toJson()).toList()));
-    await LocalDatabaseService.setString(
-        _typesKey,
-        jsonEncode(_typesByCategory.map((key, value) =>
-            MapEntry(key, value.map((item) => item.toJson()).toList()))));
+    final categoriesJson =
+        jsonEncode(_categories.map((item) => item.toJson()).toList());
+    final typesJson = jsonEncode(_typesByCategory.map((key, value) =>
+        MapEntry(key, value.map((item) => item.toJson()).toList())));
+    try {
+      await LocalDatabaseService.setScalarStringsAtomically(
+        <String, String>{
+          _categoriesKey: categoriesJson,
+          _typesKey: typesJson,
+        },
+      );
+    } catch (_) {
+      _loadCatalog();
+      rethrow;
+    }
   }
 
   List<_ExpenseCatalogItem> get _activeCategories =>
@@ -401,62 +410,83 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   }
 
   Future<void> _openCategoryManager(BuildContext context) async {
-    final changed = await _catalogMutations.run<void, bool>(
-      load: () => _loadCatalog(),
-      edit: (_) async {
-        if (!mounted) return false;
-        return _showCatalogManager(
-          context: context,
-          title:
-              AppLocalizations.of(context).text('manage_expense_categories'),
-          items: _categories,
-          isUsed: (name) => widget.existingExpenses.any((expense) =>
-              expense.category.trim().toLowerCase() == name.toLowerCase()),
-          onRenamed: (oldName, newName) {
-            final existingTypes =
-                _typesByCategory.remove(oldName) ?? <_ExpenseCatalogItem>[];
-            _typesByCategory[newName] = existingTypes;
-            if (selectedCategory == oldName) selectedCategory = newName;
-          },
-        );
-      },
-      save: (_, result) async {
-        if (result) await _saveCatalog();
-      },
-    );
+    final categoryBeforeEdit = selectedCategory;
+    final typeBeforeEdit = selectedExpenseType;
+    late final bool changed;
+    try {
+      changed = await _catalogMutations.run<void, bool>(
+        load: () => _loadCatalog(),
+        edit: (_) async {
+          if (!mounted) return false;
+          return _showCatalogManager(
+            context: context,
+            title:
+                AppLocalizations.of(context).text('manage_expense_categories'),
+            items: _categories,
+            isUsed: (name) => widget.existingExpenses.any((expense) =>
+                expense.category.trim().toLowerCase() == name.toLowerCase()),
+            onRenamed: (oldName, newName) {
+              final existingTypes =
+                  _typesByCategory.remove(oldName) ?? <_ExpenseCatalogItem>[];
+              _typesByCategory[newName] = existingTypes;
+              if (selectedCategory == oldName) selectedCategory = newName;
+            },
+          );
+        },
+        save: (_, result) async {
+          if (result) await _saveCatalog();
+        },
+      );
+    } catch (_) {
+      _loadCatalog();
+      selectedCategory = categoryBeforeEdit;
+      selectedExpenseType = typeBeforeEdit;
+      rethrow;
+    }
     if (changed && mounted) setState(() {});
   }
 
   Future<void> _openTypeManager(BuildContext context) async {
-    final changed = await _catalogMutations.run<void, bool>(
-      load: () => _loadCatalog(),
-      edit: (_) async {
-        if (!mounted) return false;
-        final category = selectedCategory;
-        if (category == null ||
-            !_categories
-                .any((item) => item.en == category && !item.archived)) {
-          return false;
-        }
-        final items = _typesByCategory.putIfAbsent(
-            category, () => <_ExpenseCatalogItem>[]);
-        return _showCatalogManager(
-          context: context,
-          title:
-              '${AppLocalizations.of(context).text('manage_expense_types')} - $category',
-          items: items,
-          isUsed: (name) => widget.existingExpenses.any((expense) =>
-              expense.category.trim().toLowerCase() == category.toLowerCase() &&
-              expense.title.trim().toLowerCase() == name.toLowerCase()),
-          onRenamed: (oldName, newName) {
-            if (selectedExpenseType == oldName) selectedExpenseType = newName;
-          },
-        );
-      },
-      save: (_, result) async {
-        if (result) await _saveCatalog();
-      },
-    );
+    final typeBeforeEdit = selectedExpenseType;
+    late final bool changed;
+    try {
+      changed = await _catalogMutations.run<void, bool>(
+        load: () => _loadCatalog(),
+        edit: (_) async {
+          if (!mounted) return false;
+          final category = selectedCategory;
+          if (category == null ||
+              !_categories
+                  .any((item) => item.en == category && !item.archived)) {
+            return false;
+          }
+          final items = _typesByCategory.putIfAbsent(
+              category, () => <_ExpenseCatalogItem>[]);
+          return _showCatalogManager(
+            context: context,
+            title:
+                '${AppLocalizations.of(context).text('manage_expense_types')} - $category',
+            items: items,
+            isUsed: (name) => widget.existingExpenses.any((expense) =>
+                expense.category.trim().toLowerCase() ==
+                    category.toLowerCase() &&
+                expense.title.trim().toLowerCase() == name.toLowerCase()),
+            onRenamed: (oldName, newName) {
+              if (selectedExpenseType == oldName) {
+                selectedExpenseType = newName;
+              }
+            },
+          );
+        },
+        save: (_, result) async {
+          if (result) await _saveCatalog();
+        },
+      );
+    } catch (_) {
+      _loadCatalog();
+      selectedExpenseType = typeBeforeEdit;
+      rethrow;
+    }
     if (changed && mounted) setState(() {});
   }
 
