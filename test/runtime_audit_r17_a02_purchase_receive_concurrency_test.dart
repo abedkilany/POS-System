@@ -58,11 +58,20 @@ Future<void> _openCashDrawer(AppStore store) async {
   final row = await SqliteMigrationManager.database!.customSelect(
     "SELECT id FROM cash_locations WHERE code = 'R17-PUR005-CASH-DRAWER' AND deleted_at = ''",
   ).getSingle();
+  final drawerId = row.read<String>('id');
+  await AccountingService.recordOpeningCashLocationBalance(
+    cashLocationId: drawerId,
+    amount: 100,
+    storeId: storeId,
+    branchId: branchId,
+    createdBy: 'R17 Purchase Receiver',
+    notes: 'R17 concurrent receipt cash fixture',
+  );
   await AccountingService.openCashDrawer(
     authorization: store,
     drawerNo: 'R17-PUR005-CASH-DRAWER',
-    openingBalance: 0,
-    cashLocationId: row.read<String>('id'),
+    openingBalance: 100,
+    cashLocationId: drawerId,
     openedBy: 'R17 Purchase Receiver',
     openedByUserId: 'r17-purchase-receiver',
     storeId: storeId,

@@ -132,10 +132,18 @@ Future<void> _openPurchaseCashDrawer(AppStore store) async {
     "SELECT id FROM cash_locations WHERE code = 'R17-PURCHASE-PAYMENT-DRAWER' AND deleted_at = ''",
   ).getSingle();
   final drawerId = row.read<String>('id');
+  await AccountingService.recordOpeningCashLocationBalance(
+    cashLocationId: drawerId,
+    amount: 100,
+    storeId: storeId,
+    branchId: branchId,
+    createdBy: 'R17 Purchase Editor',
+    notes: 'R17 initial purchase payment fixture',
+  );
   await AccountingService.openCashDrawer(
     authorization: store,
     drawerNo: 'R17-PURCHASE-PAYMENT-DRAWER',
-    openingBalance: 0,
+    openingBalance: 100,
     cashLocationId: drawerId,
     openedBy: 'R17 Purchase Editor',
     openedByUserId: 'r17-purchase-editor',
