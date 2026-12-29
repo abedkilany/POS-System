@@ -31,6 +31,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
   final _quantityControllers = <String, TextEditingController>{};
   String _query = '';
   bool _generating = false;
+  bool _printing = false;
 
   @override
   void dispose() {
@@ -184,6 +185,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
   }
 
   Future<void> _print() async {
+    if (_printing) return;
     final selected = _products
         .where(_isSelected)
         .map((target) => BarcodeLabelItem(
@@ -196,27 +198,32 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
             ))
         .toList(growable: false);
     if (selected.isEmpty) return;
-    final lastOptions = await _loadLastPrintOptions();
-    if (!mounted) return;
-    final options = await showDialog<BarcodeLabelPrintOptions>(
-      context: context,
-      builder: (dialogContext) => _BarcodePrintOptionsDialog(
-        initial: lastOptions,
-        previewItem: selected.first,
+    setState(() => _printing = true);
+    try {
+      final lastOptions = await _loadLastPrintOptions();
+      if (!mounted) return;
+      final options = await showDialog<BarcodeLabelPrintOptions>(
+        context: context,
+        builder: (dialogContext) => _BarcodePrintOptionsDialog(
+          initial: lastOptions,
+          previewItem: selected.first,
+          profile: widget.store.runtime.profile,
+        ),
+      );
+      if (!mounted || options == null) return;
+      final locale = Localizations.localeOf(context);
+      await _saveLastPrintOptions(options);
+      if (!mounted) return;
+      await BarcodeLabelPdfService.printLabels(
+        context: context,
+        items: selected,
         profile: widget.store.runtime.profile,
-      ),
-    );
-    if (!mounted || options == null) return;
-    final locale = Localizations.localeOf(context);
-    await _saveLastPrintOptions(options);
-    if (!mounted) return;
-    await BarcodeLabelPdfService.printLabels(
-      context: context,
-      items: selected,
-      profile: widget.store.runtime.profile,
-      locale: locale,
-      options: options,
-    );
+        locale: locale,
+        options: options,
+      );
+    } finally {
+      if (mounted) setState(() => _printing = false);
+    }
   }
 
   Future<BarcodeLabelPrintOptions> _loadLastPrintOptions() async {
@@ -336,7 +343,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
                   label: Text(tr.text('generate_missing_barcodes')),
                 ),
                 FilledButton.icon(
-                  onPressed: selectedCount == 0 ? null : _print,
+                  onPressed: selectedCount == 0 || _printing ? null : _print,
                   icon: const Icon(Icons.print_outlined),
                   label: Text('${tr.text('print_barcodes')} ($selectedCount)'),
                 ),
