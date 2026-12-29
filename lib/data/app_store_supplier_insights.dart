@@ -336,16 +336,39 @@ Future<void> deleteSupplierProductPrice(String id) async {
     requirePermission(AppPermission.suppliersManage);
     final index = _supplierProductPrices.indexWhere((item) => item.id == id);
     if (index == -1) return;
-    _supplierProductPrices[index] = _supplierProductPrices[index].copyWith(
+    final updated = _supplierProductPrices[index].copyWith(
       deletedAt: DateTime.now(),
       syncStatus: 'pending',
       lastModifiedByDeviceId: _deviceId,
     );
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) {
+        throw StateError('Supplier price database is unavailable.');
+      }
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'supplier_product_price',
+        entityId: id,
+        operation: 'delete',
+        payload: updated.toJson(),
+        writeBusiness: () => BusinessSqliteStore.upsertEntityPayload(
+          db,
+          AppStore._supplierProductPricesKey,
+          updated.toJson(),
+        ),
+      );
+      _supplierProductPrices[index] = updated;
+      _touchDataRevisions(supplierProductPrices: true);
+      notifyListeners();
+      return;
+    }
+    _supplierProductPrices[index] = updated;
     _recordSyncChange(
       entityType: 'supplier_product_price',
       entityId: id,
       operation: 'delete',
-      payload: _supplierProductPrices[index].toJson(),
+      payload: updated.toJson(),
     );
     await _saveDirty(supplierProductPrices: true, sync: true);
     notifyListeners();
