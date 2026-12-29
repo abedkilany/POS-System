@@ -1756,6 +1756,139 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS007-FA-01 failed product persistence exposes reset identity and runtime preimage split',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys007-reset-failure-',
+      );
+      final db = VentioDriftDatabase(
+        NativeDatabase(
+          File('${directory.path}${Platform.pathSeparator}reset.sqlite'),
+        ),
+      );
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-RESET',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-RESET',
+        branchId: 'BR-R17-A05-RESET',
+        deviceId: 'DV-R17-A05-W2-RESET',
+        deviceName: 'R17 A05 reset fixture',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.setString(
+        'direct_last_pull_cursor',
+        '2026-02-06T07:08:09.000Z',
+      );
+      await LocalDatabaseService.setString(
+        'lan_sync_settings_v2',
+        '{"host":"previous-lan-host"}',
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      final store = AppStore();
+      await store.runtime.initialize();
+      try {
+        final product = Product(
+          id: 'R17-A05-SYS007-RESET-PRODUCT',
+          name: 'Durable product before reset',
+          code: 'R17-A05-SYS007',
+          price: 31,
+          cost: 14,
+          stock: 9,
+          category: 'R17 reset witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        await LocalDatabaseService.flushPendingWrites();
+        final identityBefore = jsonDecode(
+          (await db.customSelect(
+            "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+          ).getSingle()).read<String>('value'),
+        ) as Map<String, dynamic>;
+        final productBeforeRows = await db.customSelect(
+          'SELECT * FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).get();
+        expect(productBeforeRows, hasLength(1));
+        final productBefore = productBeforeRows.single.data;
+        final productMirrorBefore = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'products_v4'",
+        ).getSingle();
+        expect(
+          LocalDatabaseService.getString('direct_last_pull_cursor'),
+          '2026-02-06T07:08:09.000Z',
+        );
+        expect(LocalDatabaseService.getString('lan_sync_settings_v2'),
+            '{"host":"previous-lan-host"}');
+        const trigger = 'r17_a05_sys007_abort_reset_product_write';
+        await db.customStatement('''
+          CREATE TRIGGER $trigger BEFORE UPDATE ON products
+          WHEN OLD.id = '${product.id}'
+          BEGIN SELECT RAISE(ABORT, 'injected reset products_v4 write failure'); END
+        ''');
+
+        Object? failure;
+        try {
+          await store.recovery.factoryResetLocalDevice(enforcePermission: false);
+        } catch (error) {
+          failure = error;
+        }
+        await LocalDatabaseService.flushPendingWrites();
+
+        final identityAfter = jsonDecode(
+          (await db.customSelect(
+            "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+          ).getSingle()).read<String>('value'),
+        ) as Map<String, dynamic>;
+        final productAfterRows = await db.customSelect(
+          'SELECT * FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).get();
+        final productMirrorAfter = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'products_v4'",
+        ).getSingle();
+        final deviceIdAfterRows = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'sync_device_id_v1'",
+        ).get();
+        final pullCursorAfterRows = await db.customSelect(
+          "SELECT key FROM settings WHERE key = 'direct_last_pull_cursor'",
+        ).get();
+        final lanSettingsAfterRows = await db.customSelect(
+          "SELECT key FROM settings WHERE key = 'lan_sync_settings_v2'",
+        ).get();
+        expect(failure, isNotNull);
+        expect(failure.toString(), contains('injected reset products_v4 write failure'));
+        expect(store.catalog.products, isEmpty);
+        expect(store.runtime.identity.deviceId, isNot(identity['deviceId']));
+        expect(store.runtime.identity.deviceRole, DeviceRole.standalone);
+        expect(identityAfter['deviceId'], store.runtime.identity.deviceId);
+        expect(identityAfter['deviceId'], isNot(identityBefore['deviceId']));
+        expect(productAfterRows, hasLength(1));
+        expect(productAfterRows.single.data, productBefore);
+        expect(
+          productMirrorAfter.read<String>('value'),
+          productMirrorBefore.read<String>('value'),
+        );
+        expect(deviceIdAfterRows, hasLength(1));
+        expect(deviceIdAfterRows.single.read<String>('value'),
+            store.runtime.identity.deviceId);
+        expect(pullCursorAfterRows, isEmpty);
+        expect(lanSettingsAfterRows, isEmpty);
+        expect(identityAfter['deviceRole'], DeviceRole.standalone.name);
+      } finally {
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
+      }
+    },
+  );
 }
 
 class _RejectFirstSnapshotChunkPeer implements SecurePeerSession {
