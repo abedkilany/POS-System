@@ -366,30 +366,38 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
                           localError = null;
                         });
                         final cache = AccountAuthCache.load();
-                        final result = await _service.updateAdminSubscriber(
-                          adminToken: _platformAccessToken(cache),
-                          subscriber: subscriber,
-                          username: username,
-                          fullName: fullNameController.text,
-                          storeName: storeName,
-                          storeSlug: storeSlug,
-                          accountStatus: accountStatus,
-                          plan: plan,
-                          subscriptionStatus: subscriptionStatus,
-                          devicesLimit: limit,
-                          directSyncEnabled: directSyncEnabled,
-                          trialEndsAt: trialEndsAt,
-                        );
-                        if (!context.mounted) return;
-                        if (!result.ok) {
+                        try {
+                          final result = await _service.updateAdminSubscriber(
+                            adminToken: _platformAccessToken(cache),
+                            subscriber: subscriber,
+                            username: username,
+                            fullName: fullNameController.text,
+                            storeName: storeName,
+                            storeSlug: storeSlug,
+                            accountStatus: accountStatus,
+                            plan: plan,
+                            subscriptionStatus: subscriptionStatus,
+                            devicesLimit: limit,
+                            directSyncEnabled: directSyncEnabled,
+                            trialEndsAt: trialEndsAt,
+                          );
+                          if (!context.mounted) return;
+                          if (!result.ok) {
+                            setDialogState(() {
+                              saving = false;
+                              localError = result.message;
+                            });
+                            return;
+                          }
+                          Navigator.of(dialogContext).pop(true);
+                        } catch (error) {
+                          if (!context.mounted) return;
                           setDialogState(() {
                             saving = false;
-                            localError = result.message;
+                            localError = error.toString();
                           });
-                          return;
                         }
-                        Navigator.of(dialogContext).pop(true);
-                    },
+                      },
                 ),
               ],
             );
