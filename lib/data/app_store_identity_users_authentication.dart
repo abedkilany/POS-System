@@ -218,23 +218,29 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
 
   Future<void> logout() async {
     final user = _activeUser;
-    _clearSensitiveActionAuthorization();
     final authCache = AccountAuthCache.load();
     if (authCache != null) {
-      try {
-        await AccountAuthService().logout(
-          accountToken: authCache.accountToken,
-          refreshToken: authCache.refreshToken,
-        );
-      } catch (_) {
-        // Local logout must still complete when the control plane is offline.
+      if (authCache.accountToken.trim().isNotEmpty ||
+          authCache.refreshToken.trim().isNotEmpty) {
+        try {
+          await AccountAuthService().logout(
+            accountToken: authCache.accountToken,
+            refreshToken: authCache.refreshToken,
+          );
+        } catch (_) {
+          // Local logout must still complete when the control plane is offline.
+        }
       }
-      await AccountAuthCache.clear();
     }
+    await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+      AppStore._activeUserKey: '',
+      AppStore._rememberLoginKey: 'false',
+    });
+    if (authCache != null) await AccountAuthCache.clear();
+    // Publish the local session only after both durable logout markers commit.
+    _clearSensitiveActionAuthorization();
     _activeUser = null;
     _rememberLogin = false;
-    await LocalDatabaseService.setString(AppStore._activeUserKey, '');
-    await LocalDatabaseService.setString(AppStore._rememberLoginKey, 'false');
     unawaited(
       AppLogger.info(
         area: 'login',
@@ -346,7 +352,16 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
       passwordHash: await _hashPasswordAsync(cleanPassword),
       updatedAt: DateTime.now(),
     );
-    await _saveRolesAndUsers();
+    try {
+      await _saveRolesAndUsers();
+    } catch (_) {
+      // A failed durable write must not leave the in-memory credential ahead
+      // of the stored owner row. The remote reset is already complete at this
+      // point; callers still receive the write error so they can report that
+      // local reconciliation failed without implying remote compensation.
+      _users[index] = current;
+      rethrow;
+    }
     notifyListeners();
     return true;
   }
@@ -389,7 +404,20 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     return false;
   }
 
-  Future<void> addOrUpdateRole(UserRole role) async {
+  Future<void> addOrUpdateRole(
+      UserRole role, {String? createRequestId, String? updateRequestId}) async {
+    if (role.id.trim().isEmpty && createRequestId != null &&
+        LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null) {
+      await _createRoleWithRequest(role, createRequestId);
+      return;
+    }
+    if (role.id.trim().isNotEmpty && updateRequestId != null &&
+        LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null) {
+      await _updateRoleWithRequest(role, updateRequestId);
+      return;
+    }
     requirePermission(AppPermission.rolesManage);
     _requireSensitiveActionAuthorization(SensitiveAction.rolesManage);
     if (role.name.trim().isEmpty) throw ArgumentError('Role name is required.');
@@ -448,7 +476,183 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     notifyListeners();
   }
 
+  Future<void> _updateRoleWithRequest(UserRole role, String requestId) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.rolesManage);
+    _requireSensitiveActionAuthorization(SensitiveAction.rolesManage);
+    if (role.id.trim().isEmpty || role.name.trim().isEmpty) {
+      throw ArgumentError('An existing role and name are required.');
+    }
+    if (role.id == 'admin') {
+      throw StateError('The built-in Admin role cannot be edited.');
+    }
+    final db = SqliteMigrationManager.database!;
+    final key = _createIntentKey('role_update', requestId)!;
+    final permissions = role.permissions.intersection(
+      Set<String>.from(AppPermission.all),
+    );
+    final fingerprint = _createIntentFingerprint([
+      role.id.trim(), role.name.trim(), permissions.toList()..sort(),
+    ]);
+    UserRole? saved;
+    List<UserRole>? updatedRoles;
+    await _persistBusinessAndSync(
+      db,
+      entityType: 'role',
+      entityId: role.id.trim(),
+      operation: 'update',
+      payload: const {},
+      preparePayload: () async {
+        final raw = await BusinessSqliteStore.readEntityListJsonByKey(
+            db, AppStore._rolesKey);
+        final durableRoles = (jsonDecode(raw ?? '[]') as List)
+            .map((item) => UserRole.fromJson(
+                Map<String, dynamic>.from(item as Map)))
+            .toList();
+        final index = durableRoles.indexWhere((item) => item.id == role.id);
+        if (index == -1) throw StateError('Role no longer exists.');
+        if (await _isCommittedCreateIntent(db, key, fingerprint)) {
+          saved = durableRoles[index];
+          return null;
+        }
+        if (durableRoles[index].isSystem) {
+          throw StateError('System roles cannot be edited.');
+        }
+        final now = DateTime.now();
+        saved = UserRole(
+          id: durableRoles[index].id,
+          name: role.name.trim(),
+          permissions: permissions,
+          isSystem: false,
+          createdAt: durableRoles[index].createdAt,
+          updatedAt: now,
+        );
+        updatedRoles = List<UserRole>.from(durableRoles)..[index] = saved!;
+        return saved!.toJson();
+      },
+      writeBusiness: () async {
+        await BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._rolesKey,
+          jsonEncode(updatedRoles!.map((item) => item.toJson()).toList()),
+        );
+        await AuditLogger.record(
+          entityType: 'role', entityId: role.id, action: 'update',
+          summary: 'Role updated',
+          details: jsonEncode(<String, Object?>{
+            'name': saved!.name,
+            'permissions': saved!.permissions.toList()..sort(),
+          }),
+          userId: _activeUser?.id ?? '', userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+          sessionId: _deviceId, traceId: _deviceId, deviceId: _deviceId,
+          sourceModule: 'security', isImportant: true,
+          transactionDatabase: db,
+        );
+        await _saveCreateIntent(db, key, fingerprint);
+      },
+    );
+    final row = saved!;
+    final index = _roles.indexWhere((item) => item.id == row.id);
+    if (index == -1) {
+      _roles.add(row);
+    } else {
+      _roles[index] = row;
+    }
+    notifyListeners();
+  });
+
+  Future<void> _createRoleWithRequest(UserRole role, String requestId) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.rolesManage);
+    _requireSensitiveActionAuthorization(SensitiveAction.rolesManage);
+    if (role.name.trim().isEmpty) throw ArgumentError('Role name is required.');
+    if (role.id.trim().isNotEmpty) {
+      throw ArgumentError('A create request must not contain a role ID.');
+    }
+    final db = SqliteMigrationManager.database!;
+    final key = _createIntentKey('role', requestId)!;
+    final permissions = role.permissions.intersection(
+      Set<String>.from(AppPermission.all),
+    );
+    final fingerprint = _createIntentFingerprint([
+      role.name.trim(), permissions.toList()..sort(),
+    ]);
+    final id = 'role_${key.substring('create_intent_v1_'.length)}';
+    UserRole? saved;
+    await _persistBusinessAndSync(
+      db,
+      entityType: 'role',
+      entityId: id,
+      operation: 'create',
+      payload: const {},
+      preparePayload: () async {
+        final raw = await BusinessSqliteStore.readEntityListJsonByKey(
+            db, AppStore._rolesKey);
+        final durableRoles = (jsonDecode(raw ?? '[]') as List)
+            .map((item) => UserRole.fromJson(
+                Map<String, dynamic>.from(item as Map)))
+            .toList();
+        final existing = durableRoles.where((item) => item.id == id).firstOrNull;
+        if (await _isCommittedCreateIntent(db, key, fingerprint)) {
+          if (existing == null) {
+            throw StateError('Created role is missing after committed request.');
+          }
+          saved = existing;
+          return null;
+        }
+        if (existing != null) throw StateError('Role ID already exists.');
+        final now = DateTime.now();
+        saved = UserRole(
+          id: id, name: role.name.trim(), permissions: permissions,
+          isSystem: false, createdAt: now, updatedAt: now,
+        );
+        return saved!.toJson();
+      },
+      writeBusiness: () async {
+        final roleList = (jsonDecode(
+                await BusinessSqliteStore.readEntityListJsonByKey(
+                    db, AppStore._rolesKey) ?? '[]') as List)
+            .map((item) => UserRole.fromJson(
+                Map<String, dynamic>.from(item as Map)))
+            .toList();
+        roleList.add(saved!);
+        await BusinessSqliteStore.saveKeyJson(
+          db, AppStore._rolesKey,
+          jsonEncode(roleList.map((item) => item.toJson()).toList()),
+        );
+        await AuditLogger.record(
+          entityType: 'role', entityId: id, action: 'create',
+          summary: 'Role created',
+          details: jsonEncode(<String, Object?>{
+            'name': saved!.name,
+            'permissions': saved!.permissions.toList()..sort(),
+          }),
+          userId: _activeUser?.id ?? '', userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+          sessionId: _deviceId, traceId: _deviceId, deviceId: _deviceId,
+          sourceModule: 'security', isImportant: true,
+          transactionDatabase: db,
+        );
+        await _saveCreateIntent(db, key, fingerprint);
+      },
+    );
+    final row = saved!;
+    final index = _roles.indexWhere((item) => item.id == row.id);
+    if (index == -1) {
+      _roles.add(row);
+    } else {
+      _roles[index] = row;
+    }
+    notifyListeners();
+  });
+
   Future<void> deleteRole(String id) async {
+    if (LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null) {
+      await _deleteRoleWithTransaction(id);
+      return;
+    }
     requirePermission(AppPermission.rolesManage);
     _requireSensitiveActionAuthorization(SensitiveAction.rolesManage);
     if (id == 'admin') throw StateError('The Admin role cannot be deleted.');
@@ -488,6 +692,64 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     );
     notifyListeners();
   }
+
+  Future<void> _deleteRoleWithTransaction(String id) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.rolesManage);
+    _requireSensitiveActionAuthorization(SensitiveAction.rolesManage);
+    if (id == 'admin') throw StateError('The Admin role cannot be deleted.');
+    final db = SqliteMigrationManager.database!;
+    UserRole? removed;
+    List<UserRole>? remaining;
+    await _persistBusinessAndSync(
+      db,
+      entityType: 'role',
+      entityId: id,
+      operation: 'delete',
+      payload: const {},
+      preparePayload: () async {
+        final raw = await BusinessSqliteStore.readEntityListJsonByKey(
+            db, AppStore._rolesKey);
+        final durableRoles = (jsonDecode(raw ?? '[]') as List)
+            .map((item) => UserRole.fromJson(
+                Map<String, dynamic>.from(item as Map)))
+            .toList();
+        final target = durableRoles.where((role) => role.id == id).firstOrNull;
+        if (target == null || target.isSystem) {
+          throw StateError('Role not found or protected.');
+        }
+        final durableUsers = await BusinessSqliteStore.readUsers(db);
+        if (durableUsers.any((user) => user.roleId == id)) {
+          throw StateError('Move users to another role before deleting this role.');
+        }
+        removed = target;
+        remaining = durableRoles.where((role) => role.id != id).toList();
+        return target.toJson();
+      },
+      writeBusiness: () async {
+        await BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._rolesKey,
+          jsonEncode(remaining!.map((role) => role.toJson()).toList()),
+        );
+        await AuditLogger.record(
+          entityType: 'role', entityId: id, action: 'delete',
+          summary: 'Role deleted',
+          details: jsonEncode(<String, Object?>{
+            'name': removed!.name,
+            'permissions': removed!.permissions.toList()..sort(),
+          }),
+          userId: _activeUser?.id ?? '', userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+          sessionId: _deviceId, traceId: _deviceId, deviceId: _deviceId,
+          sourceModule: 'security', isImportant: true,
+          transactionDatabase: db,
+        );
+      },
+    );
+    _roles.removeWhere((role) => role.id == id);
+    notifyListeners();
+  });
 
   bool _isStoreOwnerUser(AppUser user) {
     return user.isSystem && user.roleId == 'admin';

@@ -1,0 +1,9 @@
+# R17-A03-W2-06 — SEC-010.failure_atomicity
+
+Before: a successful remote support-password reset was followed by an in-memory local user update before SQLite persistence. If `_saveRolesAndUsers()` threw, cache held the new password hash while the durable owner row retained the old hash. Prior witness `AUD-T01C-M02-W1-SEC-010-FA-02` confirmed that split and showed a later local retry could converge; retry did not make the failed first write atomic.
+
+Change: `lib/data/app_store_identity_users_authentication.dart`, `applySupportPasswordResetToLocalUser()` now restores the previous cached `AppUser` and rethrows when local persistence fails. Listener notification remains after successful persistence. This repairs the local cache/SQLite split and keeps failure visible to the caller. It does not roll back the already successful remote reset or provide a remote/local reconciliation receipt.
+
+Witness: `test/runtime_audit_t01c_r17_a03_w2_sec010_remote_success_local_failure_test.dart`; selector `R17-A03-W2 SEC-010 remote reset success and local write failure preserve local preimage`. The test uses a controlled successful `AccountAuthService` response, injects a SQLite user-row write failure with a trigger, and matches the thrown error text `injected local support reset write failure` before checking that the local cache, durable row, and reload all retain the prior local credential. It also checks the mock remote request was made once. This is a controlled service/store witness only; it does not exercise the LoginGate UI or establish remote-side reconciliation. Execution: `NOT_RUN`.
+
+Remaining boundary: remote success and local persistence failure still leave remote credentials changed while the local owner credential remains at its preimage. No compensation is claimed. A durable recovery receipt or reconcilable remote operation would require a defined support-reset recovery policy and controlled remote/idempotency seam.

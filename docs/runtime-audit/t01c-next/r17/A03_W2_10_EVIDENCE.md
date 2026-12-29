@@ -1,0 +1,11 @@
+# R17-A03-W2-10 — SEC-013.failure_atomicity
+
+Execution: `NOT_RUN`.
+
+Source trace: LoginGate `_completeInitialSetup()` in `lib/features/security/login_gate_page_methods_02.dart` validates the draft, awaits `AccountAuthService.register()`, then persists the returned account/session in `AccountAuthCache` before calling `widget.store.security.recoverOnlineStoreOwnerIdentity()` to provision the local owner. It logs out only after local provisioning succeeds. If remote registration succeeds and local provisioning throws, the remote store/account already exists and the returned token is cached; the UI displays the local error and leaves that earlier remote/cache state in place.
+
+The local owner method in `lib/data/app_store_access_auth.dart` updates in-memory identity and persists it first, then updates profile state, hashes the local password, updates the user list/active user, writes the active-user setting, saves roles/users and calls `_saveAll()`. The sequence is not one transaction and has no full rollback. A failure after an early write can leave identity, user and cache projections at different points. Prior routing evidence for R12-C2-11 records an injected `app_identity_v1` persistence failure after mocked remote registration: settings/mirror remained at preimages and no owner row was written, while the in-memory identity and returned remote token cache had changed. That evidence is a split, not remote compensation or local atomicity.
+
+Patch request for W3: add a transaction-bound `provisionRegisteredOwner` entry point to `StoreBootstrapService` (or an equivalent owned coordinator) that stages the local identity/profile/role/user/session writes as one local transaction, restores in-memory projections and SQLite mirrors on local failure, and lets LoginGate call it instead of the sequential security method. Preserve the cached remote registration result as the only available local recovery context; do not claim that local rollback undoes remote account/store creation. A full retry/reconciliation receipt is a separate SEC-013 retry contract.
+
+Blocker: the transaction coordinator is in W3-owned `lib/core/services/store_bootstrap_service.dart` and shared APIs are active work; no ownership handoff is available. No source edit or test was made for this key. The source sequence was inspected only; execution remains `NOT_RUN`.

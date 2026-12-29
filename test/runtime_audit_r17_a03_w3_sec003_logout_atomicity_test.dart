@@ -1,0 +1,119 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<String?> _sqliteLocalValue(String key) async {
+  final rows = await SqliteMigrationManager.database!.customSelect(
+    'SELECT value FROM local_key_values WHERE key = ?',
+    variables: <Variable<Object>>[Variable<String>(key)],
+  ).get();
+  return rows.isEmpty ? null : rows.single.data['value'] as String?;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'AUD-T01C-R17-A03-W3-SEC-003-FA-01 failed marker pair keeps session published',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final database = SqliteMigrationManager.database!;
+      // Seed only the locally cached admin token: this checks local cache
+      // cleanup without dispatching a control-plane logout request.
+      await AccountAuthCache.save(
+        const AccountAuthCache(
+          mode: 'registered_local',
+          accountId: 'acct-r17-logout',
+          storeId: 'ST-R17LOGOUT',
+          branchId: 'BR-R17LOGOUT',
+          subscriptionStatus: 'trial',
+          adminToken: 'local-admin-token-r17',
+        ),
+      );
+      final userBefore = store.security.activeUser;
+      final activeMarkerBefore =
+          LocalDatabaseService.getString('active_user_v1');
+      final rememberMarkerBefore =
+          LocalDatabaseService.getString('remember_login_v1');
+      final durableActiveMarkerBefore =
+          await _sqliteLocalValue('active_user_v1');
+      final durableRememberMarkerBefore =
+          await _sqliteLocalValue('remember_login_v1');
+      var notificationCount = 0;
+      void listener() => notificationCount++;
+      store.addListener(listener);
+      addTearDown(() async {
+        store.removeListener(listener);
+        await support.shutdownPhase5SqliteStoreForTesting();
+      });
+
+      await database.customStatement('''
+        CREATE TEMP TRIGGER r17_a03_w3_reject_logout_remember_marker
+        BEFORE INSERT ON local_key_values
+        WHEN NEW.key = 'remember_login_v1' AND NEW.value = 'false'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected R17 A03 W3 logout marker failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.logout(),
+          throwsA(
+            predicate<Object>(
+              (error) => error
+                  .toString()
+                  .contains('injected R17 A03 W3 logout marker failure'),
+            ),
+          ),
+        );
+
+        expect(store.security.activeUser?.id, userBefore?.id);
+        expect(store.security.rememberLogin, isTrue);
+        expect(
+          LocalDatabaseService.getString('active_user_v1'),
+          activeMarkerBefore,
+        );
+        expect(
+          LocalDatabaseService.getString('remember_login_v1'),
+          rememberMarkerBefore,
+        );
+        expect(
+          await _sqliteLocalValue('active_user_v1'),
+          durableActiveMarkerBefore,
+        );
+        expect(
+          await _sqliteLocalValue('remember_login_v1'),
+          durableRememberMarkerBefore,
+        );
+        expect(AccountAuthCache.load()?.adminToken, 'local-admin-token-r17');
+        expect(
+          LocalDatabaseService.getSecureString('account_auth_admin_token_v1'),
+          'local-admin-token-r17',
+        );
+        expect(notificationCount, 0);
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS r17_a03_w3_reject_logout_remember_marker',
+        );
+      }
+
+      await store.security.logout();
+      expect(store.security.activeUser, isNull);
+      expect(store.security.rememberLogin, isFalse);
+      expect(LocalDatabaseService.getString('active_user_v1'), '');
+      expect(LocalDatabaseService.getString('remember_login_v1'), 'false');
+      expect(await _sqliteLocalValue('active_user_v1'), '');
+      expect(await _sqliteLocalValue('remember_login_v1'), 'false');
+      expect(AccountAuthCache.load(), isNull);
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_admin_token_v1'),
+        isNull,
+      );
+      expect(notificationCount, 1);
+    },
+  );
+}

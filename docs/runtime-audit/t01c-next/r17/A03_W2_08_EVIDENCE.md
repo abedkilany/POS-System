@@ -1,0 +1,15 @@
+# R17-A03-W2-08 — SEC-011.failure_atomicity
+
+Execution: `NOT_RUN`.
+
+Route trace: LoginGate `_recoverStoreIdentity()` in `lib/features/security/login_gate_page_methods_01.dart` first persists Direct recovery settings, then calls `DirectControlPlaneService.recoverExistingStoreIdentityFromDirect()`. That service POSTs `/api/sync/recovery/claim`; after a successful claim it calls `store.runtime.recoverExistingStoreIdentity()`, saves Direct settings and clears the saved pull cursor. LoginGate then calls `widget.store.security.recoverOnlineStoreOwnerIdentity()` to provision/update local owner state and finally saves the updated `AccountAuthCache`. A failure after the claim or after any local step leaves the earlier remote/local steps in place; the outer UI only displays the error and does not roll them back.
+
+The local AppStore implementation in `lib/data/app_store_access_auth.dart` applies `_appIdentity` and persists it first, then updates the in-memory profile, hashes the password, changes the user projection, writes active-user state, saves roles/users and calls `_saveAll()`. These are sequential writes without a transaction or compensating restore around the complete recovery. A failure during owner provisioning can therefore leave identity, profile, user, active-session and auth-cache projections at different points. The direct service also catches local errors and returns `ok: false` after its preceding recovery-claim request; no remote compensation is visible in this route.
+
+The Settings backup recovery route in `lib/features/settings/settings_page_backup.dart` calls the Direct service and surfaces its result. It is A05-owned and does not run the LoginGate owner-provisioning sequence. `StoreBootstrapService.recoverOnlineStoreOwnerIdentity()` in `lib/core/services/store_bootstrap_service.dart` is W3-owned and is also sequential; neither shared file was edited here.
+
+Patch request for W3: provide one transaction-bound local owner-recovery operation that stages identity/profile/role/user/active-session writes, commits them together, and restores the in-memory projections plus SQLite mirrors on failure. LoginGate should call that shared operation instead of the independent multi-write sequence. Keep Direct claim/remote effects explicitly outside the local transaction and report local failure without claiming remote rollback.
+
+Patch request for A05: reconcile the Settings recovery route with the same owner-recovery coordinator after a successful Direct claim, or document why that route intentionally performs identity-only recovery. Preserve the existing permission/credential prompts and avoid introducing a cached plaintext password. The route's recovery input/credential policy needs owner review before any new local owner-provisioning step.
+
+Blocker: both relevant implementation surfaces are actively owned by W3/A05, and a correct repair spans their boundaries. No ownership handoff or owner-approved Settings credential flow is present. No source edit or test was made for this key; no remote or local runtime behavior was executed.

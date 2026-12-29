@@ -75,18 +75,34 @@ Future<void> updateDeviceName(String deviceName) async {
     final normalized = _normalizedLocalIdentity(
       current.copyWith(deviceName: cleanName),
     );
+    final db = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'app_identity',
+        entityId: _deviceId,
+        operation: 'update',
+        payload: normalized.toJson(),
+        writeBusiness: () => LocalDatabaseService.setString(
+          AppStore._appIdentityKey,
+          jsonEncode(normalized.toJson()),
+        ),
+      );
+    } else {
+      await LocalDatabaseService.setString(
+        AppStore._appIdentityKey,
+        jsonEncode(normalized.toJson()),
+      );
+      _recordSyncChange(
+        entityType: 'app_identity',
+        entityId: _deviceId,
+        operation: 'update',
+        payload: normalized.toJson(),
+      );
+      await _saveSyncStateOnly();
+    }
+    // Publish only after the durable identity and outbox commit succeeds.
     _appIdentity = normalized;
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(normalized.toJson()),
-    );
-    _recordSyncChange(
-      entityType: 'app_identity',
-      entityId: _deviceId,
-      operation: 'update',
-      payload: normalized.toJson(),
-    );
-    await _saveSyncStateOnly();
     notifyListeners();
   }
 

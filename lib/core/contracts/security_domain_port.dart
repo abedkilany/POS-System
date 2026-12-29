@@ -56,9 +56,9 @@ abstract class SecurityDomainPort {
     required bool rememberLogin,
   });
   Future<void> clearSessionUser();
-  Future<void> addOrUpdateRole(UserRole role);
+  Future<void> addOrUpdateRole(UserRole role, {String? createRequestId, String? updateRequestId});
   Future<void> deleteRole(String id);
-  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId});
+  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId, String? updateRequestId});
   Future<void> deleteUser(String id);
   Future<bool> verifyAdminPassword(String password);
   Future<void> applyStoreOwnerCredentials({
@@ -70,6 +70,7 @@ abstract class SecurityDomainPort {
     required String fullName,
     required String username,
     required String password,
+    String? requestId,
   });
   void requirePermission(String permission);
   void requireAnyPermission(Iterable<String> permissions);

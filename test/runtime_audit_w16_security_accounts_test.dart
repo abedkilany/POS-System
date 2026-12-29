@@ -60,6 +60,7 @@ void main() {
           fullName: 'Second Admin',
           username: 'second_admin',
           password: 'SecondAdminPass123',
+          requestId: 'AUD-T01C-W16-SEC-001-REPEAT-01',
         ),
         throwsStateError,
       );

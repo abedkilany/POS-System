@@ -1,0 +1,11 @@
+# R17-A03-W2-09 — SEC-011.retry_idempotency
+
+Execution: `NOT_RUN`.
+
+The LoginGate and Settings recovery paths call `DirectControlPlaneService.recoverExistingStoreIdentityFromDirect()`. Its `/api/sync/recovery/claim` POST carries mode, store/branch/device metadata and account bearer token, but no stable request ID. The server handler `server_api/sync/recovery/claim.js` also reads no request identity: every valid call generates a fresh random `deviceToken`, updates other host rows, and upserts the requesting device with that new token. A repeated identical request can therefore rotate the durable device token even though the device row remains one row. No replay receipt or return of the original result is present.
+
+After a successful claim, the service locally persists recovered runtime identity and Direct settings and clears the saved pull cursor. LoginGate then invokes `recoverOnlineStoreOwnerIdentity()` without a request ID and saves the account cache. That local method recomputes a salted password hash and timestamps on each call and has no replay receipt. A failure after a successful remote claim can be retried, but the retry is not tied to the original remote result/token.
+
+Required D01 contract: allocate one stable ID for a recovery intent and keep it across retries; the client must pass it to the claim endpoint and local reconciliation. The server must atomically store an idempotency receipt/fingerprint with the device transition and return the original claim result/token for a repeated ID, while distinct intentional recoveries use new IDs. The local recovery path needs a durable reconciliation record or transactional replay-safe apply keyed to that same ID, so a retry after remote success/local failure does not rotate the remote token or silently become a second recovery intent.
+
+Blocker: current client/server contract has no request identity or replay receipt, and the two surfaces requiring coordinated implementation are in this architect scope but have active W3/A05 ownership at the route/local transaction boundaries. No request was replayed against a live or controlled server; no server side effect is claimed as executed. No source edit or test was made for this key.
