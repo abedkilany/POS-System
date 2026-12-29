@@ -311,3 +311,15 @@ No printer dispatch or external delivery claim is made. Test evidence remains
   - `test/runtime_audit_r17_a01_w3_exp011_retry_test.dart`: controlled output checks overlap suppression, accepted replay, rejection/retry, unknown replay suppression, confirmation/fresh ID, and pre-dispatch failure without output. Selector: `EXP-011 same expense intent suppresses replay and controls retry`. Execution remains `NOT_RUN`.
 - **Boundary:** No page/UI edits, expense record changes, or print transport changes. Accepted/unknown suppression is in-memory and limited to the 256 most recent completed intents; older IDs and process restarts have no replay guarantee.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
+
+## R17-A01-W3-04 — ACC-017.reversal
+
+- **Owner:** A01 W3. Do not edit W1-owned `lib/features/accounting/accounting_page_advanced_journal.dart`.
+- **Scope:** Provide safe attributable compensation for fixed-asset acquisition before depreciation begins. The operation is allowed only for an active asset with no depreciation schedule rows and an original posted acquisition journal; if cash-funded, its original cash operation and ledger movement must still be posted. The reversal must satisfy open accounting-period rules.
+- **Files and exact changes:**
+  - `lib/core/services/accounting_service_fixed_assets.dart`: add an atomic acquisition reversal that preserves the original asset, journal, cash operation, cash ledger row and audits; append a linked inverse journal and (when cash-funded) linked inverse cash ledger row, mark the cash operation reversed and asset inactive, and make same-ID replay a no-op.
+  - `lib/core/services/accounting_service.dart`: expose the reversal service method.
+  - `lib/features/accounting/accounting_page_advanced.dart` and `lib/features/accounting/accounting_page_advanced_assets.dart`: expose a fixed-asset action and confirmation/reason flow without using the W1-owned advanced journal page.
+  - `test/runtime_audit_r17_a01_w3_acc017_reversal_test.dart`: cover noncash linked inverse/history preservation, cash ledger/drawer compensation and idempotency, and refusal after depreciation or in a closed period. Selectors: `ACC-017 noncash acquisition reversal preserves linked journal history`; `ACC-017 cash acquisition reversal compensates ledger and drawer once`; `ACC-017 reversal blocks depreciation and closed accounting periods`. Execution remains `NOT_RUN`.
+- **Boundary:** Reversal applies before the first depreciation row and only when the original operation is still posted and its reversal date passes the open-period check. It compensates by adding linked inverse records; it does not delete or rewrite original accounting/cash history. No acquisition reversal after depreciation.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
