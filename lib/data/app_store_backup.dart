@@ -96,6 +96,7 @@ extension _AppStoreBackupExtensions on AppStore {
       String label,
       bool available, {
       int? count,
+      String? warning,
     }) =>
         BackupImportSection(
           id: id,
@@ -104,6 +105,7 @@ extension _AppStoreBackupExtensions on AppStore {
           available: available,
           selectedByDefault: available,
           count: count,
+          warning: warning,
         );
 
     BackupImportSection system(
@@ -155,7 +157,8 @@ extension _AppStoreBackupExtensions on AppStore {
         business('purchases', 'Purchases', hasList('purchases'),
             count: listCount('purchases')),
         business('stockMovements', 'Stock movements', hasList('stockMovements'),
-            count: listCount('stockMovements')),
+            count: listCount('stockMovements'),
+            warning: 'Includes inventory batches, batch balances, warehouse inventory, stock operations, reconciliations and migration adjustments.'),
         business(
             'inventoryCounts', 'Inventory counts', hasList('inventoryCounts'),
             count: listCount('inventoryCounts')),

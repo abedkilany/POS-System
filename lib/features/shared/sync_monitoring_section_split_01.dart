@@ -371,7 +371,7 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
               onRefresh: _refresh,
             ),
           const SizedBox(height: 12),
-          const _SyncTraceDiagnosticsPanel(),
+          _SyncTraceDiagnosticsPanel(store: store),
         ],
       ),
     );
@@ -615,7 +615,9 @@ int _pendingChangesCountForHostPeer({
 }
 
 class _SyncTraceDiagnosticsPanel extends StatefulWidget {
-  const _SyncTraceDiagnosticsPanel();
+  const _SyncTraceDiagnosticsPanel({required this.store});
+
+  final ApplicationSession store;
 
   @override
   State<_SyncTraceDiagnosticsPanel> createState() =>
@@ -684,9 +686,12 @@ class _SyncTraceDiagnosticsPanelState
                     ),
                     IconButton(
                       tooltip: tr.text('clear_sync_trace'),
-                      onPressed: text.isEmpty
+                      onPressed: text.isEmpty || !widget.store.security.hasPermission(AppPermission.syncManage)
                           ? null
-                          : SyncDiagnosticsLog.clearSyncTrace,
+                          : () {
+                              if (!widget.store.security.hasPermission(AppPermission.syncManage)) return;
+                              SyncDiagnosticsLog.clearSyncTrace();
+                            },
                       icon: const Icon(Icons.delete_sweep_outlined),
                     ),
                   ],

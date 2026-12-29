@@ -38,10 +38,12 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
       decoded,
       useIncomingStoreProfile: wants('storeProfile'),
     );
-    _assertNegativeStockPolicy(
-      decoded,
-      allowNegativeStock: effectiveStoreProfile.allowNegativeStock,
-    );
+    if (wants('stockMovements') || wants('storeProfile')) {
+      _assertNegativeStockPolicy(
+        decoded,
+        allowNegativeStock: effectiveStoreProfile.allowNegativeStock,
+      );
+    }
     final preservePairedHostIdentity = currentIdentityBeforeImport.isHost;
     final liveHostConnectionEntries = preservePairedHostIdentity
         ? Map<String, String>.fromEntries(
@@ -120,10 +122,12 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
           }
 
           await replaceSection('products', AppStore._productsKey, 'products');
-          await LocalDatabaseService.replaceInventoryBatchRowsImmediate(
-            batches: _snapshotListMaps(decoded, 'inventoryBatches'),
-            balances: _snapshotListMaps(decoded, 'inventoryBatchBalances'),
-          );
+          if (wants('stockMovements')) {
+            await LocalDatabaseService.replaceInventoryBatchRowsImmediate(
+              batches: _snapshotListMaps(decoded, 'inventoryBatches'),
+              balances: _snapshotListMaps(decoded, 'inventoryBatchBalances'),
+            );
+          }
           await replaceSection(
               'customers', AppStore._customersKey, 'customers');
           await replaceSection('sales', AppStore._salesKey, 'sales');
@@ -199,25 +203,27 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
             AppStore._stockMovementsKey,
             'stockMovements',
           );
-          await LocalDatabaseService.replaceWarehouseInventoryRowsImmediate(
-            _snapshotListMaps(decoded, 'warehouseInventory',
-                aliases: <String>['warehouse_inventory']),
-            allowNegativeStock: effectiveStoreProfile.allowNegativeStock,
-          );
-          await LocalDatabaseService.replaceStockOperationsRowsImmediate(
-            _snapshotListMaps(decoded, 'stockOperations',
-                aliases: <String>['stock_operations']),
-          );
-          await LocalDatabaseService
-              .replaceInventoryReconciliationsRowsImmediate(
-            _snapshotListMaps(decoded, 'inventoryReconciliations',
-                aliases: <String>['inventory_reconciliations']),
-          );
-          await LocalDatabaseService
-              .replaceInventoryMigrationAdjustmentsRowsImmediate(
-            _snapshotListMaps(decoded, 'inventoryMigrationAdjustments',
-                aliases: <String>['inventory_migration_adjustments']),
-          );
+          if (wants('stockMovements')) {
+            await LocalDatabaseService.replaceWarehouseInventoryRowsImmediate(
+              _snapshotListMaps(decoded, 'warehouseInventory',
+                  aliases: <String>['warehouse_inventory']),
+              allowNegativeStock: effectiveStoreProfile.allowNegativeStock,
+            );
+            await LocalDatabaseService.replaceStockOperationsRowsImmediate(
+              _snapshotListMaps(decoded, 'stockOperations',
+                  aliases: <String>['stock_operations']),
+            );
+            await LocalDatabaseService
+                .replaceInventoryReconciliationsRowsImmediate(
+              _snapshotListMaps(decoded, 'inventoryReconciliations',
+                  aliases: <String>['inventory_reconciliations']),
+            );
+            await LocalDatabaseService
+                .replaceInventoryMigrationAdjustmentsRowsImmediate(
+              _snapshotListMaps(decoded, 'inventoryMigrationAdjustments',
+                  aliases: <String>['inventory_migration_adjustments']),
+            );
+          }
           await replaceSection(
             'inventoryCounts',
             AppStore._inventoryCountsKey,
@@ -230,6 +236,15 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
             AppStore._accountTransactionsKey,
             'accountTransactions',
           );
+          if (wants('cashAccounting') &&
+              LocalDatabaseService.phase8AccountingSnapshotTables.keys.any(decoded.containsKey)) {
+            await LocalDatabaseService.replacePhase8AccountingSnapshotRowsImmediate(
+              <String, List<Map<String, dynamic>>>{
+                for (final key in LocalDatabaseService.phase8AccountingSnapshotTables.keys)
+                  if (decoded.containsKey(key)) key: _snapshotListMaps(decoded, key),
+              },
+            );
+          }
           if (wants('usersAndRoles')) {
             await replaceRows(
               AppStore._rolesKey,
@@ -325,17 +340,20 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
                 updatedAt: DateTime.now(),
               );
             }
-          } else {
+          } else if (wants('deviceId') &&
+              store._deviceId != currentIdentityBeforeImport.deviceId) {
             store._appIdentity = currentIdentityBeforeImport.copyWith(
               deviceId: store._deviceId,
               platform: store._detectPlatform(),
               updatedAt: DateTime.now(),
             );
           }
-          await LocalDatabaseService.setString(
-            AppStore._appIdentityKey,
-            jsonEncode(store._appIdentity!.toJson()),
-          );
+          if (wants('appIdentity') || (wants('deviceId') &&
+              store._deviceId != currentIdentityBeforeImport.deviceId)) {
+            await LocalDatabaseService.setString(
+              AppStore._appIdentityKey, jsonEncode(store._appIdentity!.toJson()),
+            );
+          }
 
           if (wants('syncChanges') ||
               wants('syncQueue') ||
