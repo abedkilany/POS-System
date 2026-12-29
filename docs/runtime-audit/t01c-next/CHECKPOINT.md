@@ -1,3 +1,13 @@
+# CURRENT RESUME — R14 / batch 18 (2026-12-29)
+
+**Current ledger: 3428 mandatory / 3122 ACCEPTED_NOT_RUN (91.0735%) / 306 open (177 PARTIAL, 111 MISSING, 18 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+- [Batch 18 decisions](CENTRAL_ACCEPTANCE_BATCH_18_2026-12-29.json), [batch 17 decisions](CENTRAL_ACCEPTANCE_BATCH_17_2026-12-29.json), and [R14 batch 18 source review](R14_CENTRAL_REMEDIATION_BATCH18.md).
+- [Current open routing](R14_OPEN_ROUTING.csv); prior R13 and earlier routing historical.
+- Source 3fecfad83851560c2bb47a24193b15df8657ed75; 9 additional static acceptances after targeted remediation; 23 total in R14. Nine R13 candidates remain unaccepted. No tests, Analyzer, Build, app, Actions, PR or main merge.
+
+## Historical checkpoints (not current counters)
+
 # CURRENT RESUME — R14 / batch 17 (2026-12-29)
 
 **Current ledger: 3428 mandatory / 3113 ACCEPTED_NOT_RUN (90.811%) / 315 open (184 PARTIAL, 111 MISSING, 20 BLOCKED).** T01c OPEN. All execution NOT_RUN.

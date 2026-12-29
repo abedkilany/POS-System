@@ -61137,6 +61137,150 @@
           "selector": "SYS-029.failure ambiguous secure rollback blocks use until explicit disconnected recovery"
         }
       ]
+    },
+    {
+      "manager": "M03",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "AUX-027.normal",
+      "test_path": "test/runtime_audit_r12_a05_w2_aux027_due_restart_test.dart",
+      "selector": "due Drive backup uploads one daily artifact and restart rechecks provider state",
+      "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 208,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "798d3c484de774d6d8cf8cd4d011728600350dd0a158d913303f56ebfdb10616"
+    },
+    {
+      "manager": "M03",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "AUX-027.cross_module",
+      "test_path": "test/runtime_audit_r12_a05_w2_aux027_due_restart_test.dart",
+      "selector": "due Drive backup uploads one daily artifact and restart rechecks provider state",
+      "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 208,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "798d3c484de774d6d8cf8cd4d011728600350dd0a158d913303f56ebfdb10616"
+    },
+    {
+      "manager": "M03",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "AUX-027.restart",
+      "test_path": "test/runtime_audit_r12_a05_w2_aux027_due_restart_test.dart",
+      "selector": "due Drive backup uploads one daily artifact and restart rechecks provider state",
+      "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 208,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "798d3c484de774d6d8cf8cd4d011728600350dd0a158d913303f56ebfdb10616"
+    },
+    {
+      "manager": "M03",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "AUX-027.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a05_w2_aux027_retry_atomicity_test.dart",
+      "selector": "auto due retry reconciles a lost daily ACK and completes each cadence once",
+      "reason": "Actual scheduled due service with deterministic local time reconciles each cadence via successful provider lookup instead of assuming absent on error; controlled provider accepts daily upload then loses response, preserves no-success marker, subsequent late SQLite checkpoint fault leaves all three remote artifacts, and retry reconciles without duplicate uploads; next day creates only new daily. Known provider state, not eventual consistency or cross-device exactly-once guarantee. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 34,
+      "end_line": 221,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "374529257ee8f8457cbd5a4d8c7e53258f601bf84002c331dcd70b92c860044b"
+    },
+    {
+      "manager": "M03",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "AUX-027.failure_atomicity",
+      "test_path": "test/runtime_audit_r12_a05_w2_aux027_retry_atomicity_test.dart",
+      "selector": "auto due retry reconciles a lost daily ACK and completes each cadence once",
+      "reason": "Actual scheduled due service with deterministic local time reconciles each cadence via successful provider lookup instead of assuming absent on error; controlled provider accepts daily upload then loses response, preserves no-success marker, subsequent late SQLite checkpoint fault leaves all three remote artifacts, and retry reconciles without duplicate uploads; next day creates only new daily. Known provider state, not eventual consistency or cross-device exactly-once guarantee. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 34,
+      "end_line": 221,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "374529257ee8f8457cbd5a4d8c7e53258f601bf84002c331dcd70b92c860044b"
+    },
+    {
+      "manager": "M02",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "INV-031.invalid_boundary",
+      "test_path": "test/runtime_audit_r14_inv031_draft_removal_test.dart",
+      "selector": "INV-031 stale draft callback removes only its own row, is a no-op on replay, and re-add does not post",
+      "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 86,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "e9261c5f3d577afb4f785acf1897480d28ce81b163b2bcd5e0e36c833d4549b6"
+    },
+    {
+      "manager": "M02",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "INV-031.physical_reads_writes",
+      "test_path": "test/runtime_audit_r14_inv031_draft_removal_test.dart",
+      "selector": "INV-031 stale draft callback removes only its own row, is a no-op on replay, and re-add does not post",
+      "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 86,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "e9261c5f3d577afb4f785acf1897480d28ce81b163b2bcd5e0e36c833d4549b6"
+    },
+    {
+      "manager": "M02",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "INV-031.reversal",
+      "test_path": "test/runtime_audit_r14_inv031_draft_removal_test.dart",
+      "selector": "INV-031 stale draft callback removes only its own row, is a no-op on replay, and re-add does not post",
+      "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 86,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "e9261c5f3d577afb4f785acf1897480d28ce81b163b2bcd5e0e36c833d4549b6"
+    },
+    {
+      "manager": "M03",
+      "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "requirement_id": "SYS-028.failure_atomicity",
+      "test_path": "test/runtime_audit_r12_a05_w2_sys028_failure_behavior_test.dart",
+      "selector": "SYS-028.failure retained archive decrypts, earlier checkpoint survives and subsequent explicit backup succeeds",
+      "reason": "Existing actual Settings backup-now UI failure witness plus direct same-service controlled late metadata fault: previous verified archive and success marker preserved, new retained archive manifest confirms encrypted AES-256-GCM; actual extraction, decryption and validation confirm recoverable content, no staging file, subsequent explicit backup succeeds while both prior artifacts remain byte-exact. Not stable manual request identity or live restore claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 18; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 33,
+      "end_line": 178,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "ce549aa230f6d0d2ddf65b376f9a804de3732b998964959fdec1bc03693de8c0"
     }
   ],
   "architect_decisions": {
@@ -113350,6 +113494,186 @@
           }
         ]
       }
+    },
+    "AUX-027.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "AUX-027.normal",
+        "test_path": "test/runtime_audit_r12_a05_w2_aux027_due_restart_test.dart",
+        "selector": "due Drive backup uploads one daily artifact and restart rechecks provider state",
+        "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 208,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "798d3c484de774d6d8cf8cd4d011728600350dd0a158d913303f56ebfdb10616"
+      }
+    },
+    "AUX-027.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "AUX-027.cross_module",
+        "test_path": "test/runtime_audit_r12_a05_w2_aux027_due_restart_test.dart",
+        "selector": "due Drive backup uploads one daily artifact and restart rechecks provider state",
+        "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 208,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "798d3c484de774d6d8cf8cd4d011728600350dd0a158d913303f56ebfdb10616"
+      }
+    },
+    "AUX-027.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "AUX-027.restart",
+        "test_path": "test/runtime_audit_r12_a05_w2_aux027_due_restart_test.dart",
+        "selector": "due Drive backup uploads one daily artifact and restart rechecks provider state",
+        "reason": "The actual after-login route is independently source-asserted (local then Drive with session gates); deterministic runDueBackup clock seam rejects a pre-02:15 invocation without provider calls, exercises real due service and controlled HTTP provider with daily/weekly/monthly artifacts and durable success marker; file-backed reopen rechecks provider and does not upload duplicates. Controlled provider only; no live OAuth or cross-device exactly-once claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 208,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "798d3c484de774d6d8cf8cd4d011728600350dd0a158d913303f56ebfdb10616"
+      }
+    },
+    "AUX-027.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual scheduled due service with deterministic local time reconciles each cadence via successful provider lookup instead of assuming absent on error; controlled provider accepts daily upload then loses response, preserves no-success marker, subsequent late SQLite checkpoint fault leaves all three remote artifacts, and retry reconciles without duplicate uploads; next day creates only new daily. Known provider state, not eventual consistency or cross-device exactly-once guarantee. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "AUX-027.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a05_w2_aux027_retry_atomicity_test.dart",
+        "selector": "auto due retry reconciles a lost daily ACK and completes each cadence once",
+        "reason": "Actual scheduled due service with deterministic local time reconciles each cadence via successful provider lookup instead of assuming absent on error; controlled provider accepts daily upload then loses response, preserves no-success marker, subsequent late SQLite checkpoint fault leaves all three remote artifacts, and retry reconciles without duplicate uploads; next day creates only new daily. Known provider state, not eventual consistency or cross-device exactly-once guarantee. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 34,
+        "end_line": 221,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "374529257ee8f8457cbd5a4d8c7e53258f601bf84002c331dcd70b92c860044b"
+      }
+    },
+    "AUX-027.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual scheduled due service with deterministic local time reconciles each cadence via successful provider lookup instead of assuming absent on error; controlled provider accepts daily upload then loses response, preserves no-success marker, subsequent late SQLite checkpoint fault leaves all three remote artifacts, and retry reconciles without duplicate uploads; next day creates only new daily. Known provider state, not eventual consistency or cross-device exactly-once guarantee. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "AUX-027.failure_atomicity",
+        "test_path": "test/runtime_audit_r12_a05_w2_aux027_retry_atomicity_test.dart",
+        "selector": "auto due retry reconciles a lost daily ACK and completes each cadence once",
+        "reason": "Actual scheduled due service with deterministic local time reconciles each cadence via successful provider lookup instead of assuming absent on error; controlled provider accepts daily upload then loses response, preserves no-success marker, subsequent late SQLite checkpoint fault leaves all three remote artifacts, and retry reconciles without duplicate uploads; next day creates only new daily. Known provider state, not eventual consistency or cross-device exactly-once guarantee. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 34,
+        "end_line": 221,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "374529257ee8f8457cbd5a4d8c7e53258f601bf84002c331dcd70b92c860044b"
+      }
+    },
+    "INV-031.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "INV-031.invalid_boundary",
+        "test_path": "test/runtime_audit_r14_inv031_draft_removal_test.dart",
+        "selector": "INV-031 stale draft callback removes only its own row, is a no-op on replay, and re-add does not post",
+        "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 86,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "e9261c5f3d577afb4f785acf1897480d28ce81b163b2bcd5e0e36c833d4549b6"
+      }
+    },
+    "INV-031.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "INV-031.physical_reads_writes",
+        "test_path": "test/runtime_audit_r14_inv031_draft_removal_test.dart",
+        "selector": "INV-031 stale draft callback removes only its own row, is a no-op on replay, and re-add does not post",
+        "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 86,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "e9261c5f3d577afb4f785acf1897480d28ce81b163b2bcd5e0e36c833d4549b6"
+      }
+    },
+    "INV-031.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "INV-031.reversal",
+        "test_path": "test/runtime_audit_r14_inv031_draft_removal_test.dart",
+        "selector": "INV-031 stale draft callback removes only its own row, is a no-op on replay, and re-add does not post",
+        "reason": "D04: exact actual WarehouseTransferPage callback now captures the draft object rather than mutable list index and refuses a stale or saving-state removal. Widget witness captures A callback, inserts B at index zero, invokes stale A twice, observes only A removed, re-adds A with quantity 1; independent SQLite preimages across product, stock, transfer, journal, sync and queue prove no posted mutation or compensation history needed for transient draft inverse. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 86,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "e9261c5f3d577afb4f785acf1897480d28ce81b163b2bcd5e0e36c833d4549b6"
+      }
+    },
+    "SYS-028.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Existing actual Settings backup-now UI failure witness plus direct same-service controlled late metadata fault: previous verified archive and success marker preserved, new retained archive manifest confirms encrypted AES-256-GCM; actual extraction, decryption and validation confirm recoverable content, no staging file, subsequent explicit backup succeeds while both prior artifacts remain byte-exact. Not stable manual request identity or live restore claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "witness_ref": "3fecfad83851560c2bb47a24193b15df8657ed75",
+        "requirement_id": "SYS-028.failure_atomicity",
+        "test_path": "test/runtime_audit_r12_a05_w2_sys028_failure_behavior_test.dart",
+        "selector": "SYS-028.failure retained archive decrypts, earlier checkpoint survives and subsequent explicit backup succeeds",
+        "reason": "Existing actual Settings backup-now UI failure witness plus direct same-service controlled late metadata fault: previous verified archive and success marker preserved, new retained archive manifest confirms encrypted AES-256-GCM; actual extraction, decryption and validation confirm recoverable content, no staging file, subsequent explicit backup succeeds while both prior artifacts remain byte-exact. Not stable manual request identity or live restore claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 18; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 33,
+        "end_line": 178,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "ce549aa230f6d0d2ddf65b376f9a804de3732b998964959fdec1bc03693de8c0"
+      }
     }
   },
   "reopened": {
@@ -118706,6 +119030,22 @@
       ],
       "execution": "NOT_RUN",
       "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_17_2026-12-29.json"
+    },
+    "r14_batch18": {
+      "source_revision": "3fecfad83851560c2bb47a24193b15df8657ed75",
+      "ids": [
+        "AUX-027.normal",
+        "AUX-027.cross_module",
+        "AUX-027.restart",
+        "AUX-027.retry_idempotency",
+        "AUX-027.failure_atomicity",
+        "INV-031.invalid_boundary",
+        "INV-031.physical_reads_writes",
+        "INV-031.reversal",
+        "SYS-028.failure_atomicity"
+      ],
+      "execution": "NOT_RUN",
+      "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_18_2026-12-29.json"
     }
   }
 }
