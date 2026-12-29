@@ -76,10 +76,14 @@ class LocalAutoBackupService {
 
   static Future<void> runDueBackup(BackupSession store, {DateTime? now}) async {}
 
+  static Future<String> prepareManualBackupOperationId() async =>
+      throw UnsupportedError('Local automatic backup is not supported on Web.');
+
   static Future<Object> createBackupNow(
     BackupSession store, {
     LocalAutoBackupSettings? settings,
     String reason = 'manual',
+    String? operationId,
     DateTime? now,
   }) async {
     throw UnsupportedError('Local automatic backup is not supported on Web.');

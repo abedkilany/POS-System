@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
@@ -65,6 +66,8 @@ class LocalAutoBackupService {
   static const String _weeklyCountKey = 'local_auto_backup_weekly_count_v1';
   static const String _monthlyCountKey = 'local_auto_backup_monthly_count_v1';
   static const String _lastSuccessKey = 'local_auto_backup_last_success_v1';
+  static const String _manualOperationKey =
+      'local_auto_backup_manual_operation_v1';
   static const int defaultDailyCount = 7;
   static const int defaultWeeklyCount = 4;
   static const int defaultMonthlyCount = 3;
@@ -88,6 +91,16 @@ class LocalAutoBackupService {
   static DateTime? lastSuccessAt() {
     return DateTime.tryParse(
         LocalDatabaseService.getString(_lastSuccessKey) ?? '');
+  }
+
+  static Future<String> prepareManualBackupOperationId() async {
+    final existing = LocalDatabaseService.getString(_manualOperationKey)?.trim();
+    if (existing != null && existing.isNotEmpty) return existing;
+    final random = Random.secure();
+    final bytes = List<int>.generate(24, (_) => random.nextInt(256));
+    final operationId = base64UrlEncode(bytes).replaceAll('=', '');
+    await LocalDatabaseService.setString(_manualOperationKey, operationId);
+    return operationId;
   }
 
   static Future<void> saveSettings(LocalAutoBackupSettings settings) async {
@@ -139,6 +152,7 @@ class LocalAutoBackupService {
     BackupSession store, {
     LocalAutoBackupSettings? settings,
     String reason = 'manual',
+    String? operationId,
     DateTime? now,
   }) async {
     if (_isRunning) {
@@ -175,14 +189,30 @@ class LocalAutoBackupService {
       await recoveryDir.create(recursive: true);
 
       final timestamp = now ?? DateTime.now();
-      status.value = const LocalAutoBackupStatus(
-          isRunning: true, message: 'Compressing backup...');
       final recoverySecret = store.runtime.identity.recoveryKey.trim();
       if (recoverySecret.length < 8) {
         throw StateError(
           'A valid Store Recovery Key is required before encrypted automatic backups can run.',
         );
       }
+      final stableOperationId = reason == 'manual'
+          ? (operationId ?? await prepareManualBackupOperationId())
+          : null;
+      if (stableOperationId != null) {
+        final existing = await _findVerifiedManualOperation(
+            manualDir, stableOperationId, store, recoverySecret);
+        if (existing != null) {
+          await LocalDatabaseService.setString(
+              _lastSuccessKey, timestamp.toIso8601String());
+          await LocalDatabaseService.setString(_manualOperationKey, '');
+          status.value = LocalAutoBackupStatus(
+              lastSuccessAt: timestamp,
+              message: 'Manual local backup completed.');
+          return existing;
+        }
+      }
+      status.value = const LocalAutoBackupStatus(
+          isRunning: true, message: 'Compressing backup...');
       final encryptedBackup =
           await store.recovery.exportEncryptedBackupJson(recoverySecret);
       final bytes = await compute(
@@ -191,6 +221,7 @@ class LocalAutoBackupService {
           'backupJson': encryptedBackup,
           'generatedAt': timestamp.toIso8601String(),
           'reason': reason,
+          if (stableOperationId != null) 'operationId': stableOperationId,
         },
       );
 
@@ -227,6 +258,9 @@ class LocalAutoBackupService {
         // success metadata fails. Preserve it, report failure, and do not trim.
         await LocalDatabaseService.setString(
             _lastSuccessKey, timestamp.toIso8601String());
+        if (stableOperationId != null) {
+          await LocalDatabaseService.setString(_manualOperationKey, '');
+        }
         if (isRecovery) {
           await _trimBackups(recoveryDir, 5);
         }
@@ -347,6 +381,39 @@ class LocalAutoBackupService {
       } catch (_) {}
     }
   }
+
+  static Future<File?> _findVerifiedManualOperation(Directory directory,
+      String operationId, BackupSession store, String recoverySecret) async {
+    await for (final entity in directory.list(followLinks: false)) {
+      if (entity is! File || !entity.path.toLowerCase().endsWith('.vtb')) {
+        continue;
+      }
+      try {
+        final bytes = await entity.readAsBytes();
+        if (bytes.isEmpty) continue;
+        final archive = ZipDecoder().decodeBytes(bytes);
+        final manifestFile = archive.findFile('manifest.json');
+        if (manifestFile == null) continue;
+        final manifest = jsonDecode(utf8.decode(
+            manifestFile.content as List<int>)) as Map<String, dynamic>;
+        if (manifest['reason'] == 'manual' &&
+            manifest['operationId'] == operationId &&
+            manifest['encrypted'] == true &&
+            archive.findFile('backup.json') != null) {
+          final encrypted = store.recovery
+              .extractBackupJsonFromLocalBackupArchiveBytes(bytes);
+          if (!store.recovery.isEncryptedBackupJson(encrypted)) continue;
+          final decrypted =
+              store.recovery.decryptBackupJson(encrypted, recoverySecret);
+          if (!store.recovery.validateBackupJson(decrypted).isValid) continue;
+          return entity;
+        }
+      } catch (_) {
+        // A corrupt or unreadable archive is not evidence of a completed intent.
+      }
+    }
+    return null;
+  }
 }
 
 List<int> _buildZipBytesInIsolate(Map<String, String> input) {
@@ -361,6 +428,7 @@ List<int> _buildZipBytesInIsolate(Map<String, String> input) {
     'encrypted': true,
     'cipher': 'aes-256-gcm',
     'keySource': 'store-recovery-key',
+    if (input['operationId'] != null) 'operationId': input['operationId'],
   });
   final manifestBytes = utf8.encode(manifest);
   final archive = Archive()

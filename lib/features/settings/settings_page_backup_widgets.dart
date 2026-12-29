@@ -207,8 +207,10 @@ class _AutoLocalBackupSettingsCardState
         if (!mounted || _hasChanges) return;
       }
       final settings = await LocalAutoBackupService.loadSettings();
+      final operationId =
+          await LocalAutoBackupService.prepareManualBackupOperationId();
       await LocalAutoBackupService.createBackupNow(widget.store,
-          settings: settings, reason: 'manual');
+          settings: settings, reason: 'manual', operationId: operationId);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(tr.text('local_backup_completed'))));
