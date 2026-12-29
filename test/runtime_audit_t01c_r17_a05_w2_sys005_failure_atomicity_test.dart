@@ -1889,6 +1889,116 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS007-RETRY-01 repeated factory reset creates two new device identities and two audit records',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys007-reset-retry-',
+      );
+      final db = VentioDriftDatabase(
+        NativeDatabase(
+          File('${directory.path}${Platform.pathSeparator}reset.sqlite'),
+        ),
+      );
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-RESET-RETRY',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-RESET-RETRY',
+        branchId: 'BR-R17-A05-RESET-RETRY',
+        deviceId: 'DV-R17-A05-W2-RESET-RETRY',
+        deviceName: 'R17 A05 reset replay fixture',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      final store = AppStore();
+      await store.runtime.initialize();
+      try {
+        final product = Product(
+          id: 'R17-A05-SYS007-REPLAY-PRODUCT',
+          name: 'Product removed by reset',
+          code: 'R17-A05-RESET-REPLAY',
+          price: 22,
+          cost: 8,
+          stock: 5,
+          category: 'R17 reset replay witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        await LocalDatabaseService.flushPendingWrites();
+        final auditCountBefore = (await db.customSelect(
+          "SELECT COUNT(*) AS total FROM audit_logs WHERE action = 'factory_reset_started'",
+        ).getSingle()).read<int>('total');
+
+        await store.recovery.factoryResetLocalDevice(enforcePermission: false);
+        final firstDeviceId = store.runtime.identity.deviceId;
+        final firstResetIdentity = store.runtime.identity.toJson();
+        final productAfterFirstRows = await db.customSelect(
+          'SELECT * FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).get();
+        final auditRowsAfterFirst = await db.customSelect(
+          "SELECT id FROM audit_logs WHERE action = 'factory_reset_started' ORDER BY rowid",
+        ).get();
+
+        await store.recovery.factoryResetLocalDevice(enforcePermission: false);
+        await LocalDatabaseService.flushPendingWrites();
+        final secondDeviceId = store.runtime.identity.deviceId;
+        final resetIdentityRows = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        final deviceIdRows = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'sync_device_id_v1'",
+        ).getSingle();
+        final productAfterSecondRows = await db.customSelect(
+          'SELECT * FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).get();
+        final auditRowsAfterSecond = await db.customSelect(
+          "SELECT id, entity_id FROM audit_logs WHERE action = 'factory_reset_started' ORDER BY rowid",
+        ).get();
+        final auditCountAfter = (await db.customSelect(
+          "SELECT COUNT(*) AS total FROM audit_logs WHERE action = 'factory_reset_started'",
+        ).getSingle()).read<int>('total');
+
+        expect(firstDeviceId, isNot(identity.deviceId));
+        expect(secondDeviceId, isNot(firstDeviceId));
+        expect(firstResetIdentity['deviceId'], firstDeviceId);
+        expect(store.runtime.identity.deviceId, secondDeviceId);
+        expect(store.runtime.identity.deviceRole, DeviceRole.standalone);
+        expect(store.catalog.products, isEmpty);
+        expect(productAfterFirstRows, hasLength(1));
+        expect(productAfterSecondRows, hasLength(1));
+        expect(
+          productAfterSecondRows.single.read<String>('deleted_at'),
+          isNotEmpty,
+        );
+        expect(auditRowsAfterFirst.length - auditCountBefore, 1);
+        expect(auditRowsAfterSecond.length, auditCountAfter);
+        expect(auditCountAfter - auditCountBefore, 2);
+        expect(auditRowsAfterSecond, hasLength(auditCountAfter));
+        expect(
+          auditRowsAfterSecond.last.read<String>('id'),
+          isNot(auditRowsAfterSecond.first.read<String>('id')),
+        );
+        final durableIdentity = jsonDecode(
+          resetIdentityRows.read<String>('value'),
+        ) as Map<String, dynamic>;
+        expect(durableIdentity['deviceId'], secondDeviceId);
+        expect(deviceIdRows.read<String>('value'), secondDeviceId);
+      } finally {
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
+      }
+    },
+  );
 }
 
 class _RejectFirstSnapshotChunkPeer implements SecurePeerSession {
