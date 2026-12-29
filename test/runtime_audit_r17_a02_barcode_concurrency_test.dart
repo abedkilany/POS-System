@@ -69,6 +69,55 @@ class _RejectingPrintingPlatform extends PrintingPlatform {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _SequencedPrintingPlatform extends PrintingPlatform {
+  final List<bool> results = <bool>[false, true, true];
+  final List<Uint8List> documents = <Uint8List>[];
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    documents.add(await onLayout(format));
+    return results[documents.length - 1];
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _ErrorOncePrintingPlatform extends PrintingPlatform {
+  int attempts = 0;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    await onLayout(format);
+    attempts++;
+    if (attempts == 1) throw StateError('spooler connection was interrupted');
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -401,6 +450,137 @@ void main() {
         '12 kg',
       );
       expect(platform.dispatchCount, 1);
+    },
+  );
+
+  testWidgets(
+    'barcode print cancellation allows a new explicit print action',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final previous = PrintingPlatform.instance;
+      final platform = _SequencedPrintingPlatform();
+      PrintingPlatform.instance = platform;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'r17-a02-barcode-reprint',
+        code: 'R17-A02-BARCODE-REPRINT',
+        name: 'R17 A02 Barcode Reprint',
+        stock: 0,
+      ).copyWith(barcode: 'R17A02REPRINT');
+      await store.catalog.addOrUpdateProduct(product);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(body: BarcodeLabelsPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      Future<void> explicitPrintAction() async {
+        await tester.tap(find.text('Print barcodes (1)'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        final dialog = find.byType(AlertDialog).last;
+        await tester.tap(
+          find.descendant(of: dialog, matching: find.text('Print')),
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      await explicitPrintAction();
+      expect(platform.documents, hasLength(1));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(platform.documents, hasLength(1));
+
+      // The canceled platform request does not trigger an automatic replay.
+      // A later complete button-and-confirm sequence is a separate user action.
+      await explicitPrintAction();
+      expect(platform.documents, hasLength(2));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(platform.documents, hasLength(2));
+
+      // A new complete user action is an explicit reprint intent.
+      await explicitPrintAction();
+      expect(platform.documents, hasLength(3));
+    },
+  );
+
+  testWidgets(
+    'unknown barcode print outcome asks before another dispatch',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final previous = PrintingPlatform.instance;
+      final platform = _ErrorOncePrintingPlatform();
+      PrintingPlatform.instance = platform;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'r17-a02-barcode-unknown-outcome',
+        code: 'R17-A02-BARCODE-UNKNOWN',
+        name: 'R17 A02 Barcode Unknown Outcome',
+        stock: 0,
+      ).copyWith(barcode: 'R17A02UNKNOWN');
+      await store.catalog.addOrUpdateProduct(product);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(body: BarcodeLabelsPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      Future<void> confirmPrint() async {
+        await tester.tap(find.text('Print barcodes (1)'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        final dialog = find.byType(AlertDialog).last;
+        await tester.tap(
+          find.descendant(of: dialog, matching: find.text('Print')),
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      await confirmPrint();
+      expect(platform.attempts, 1);
+      final tr = AppLocalizations.of(tester.element(find.byType(AlertDialog).last));
+      expect(find.text(tr.text('barcode_print_outcome_unknown')), findsOneWidget);
+      expect(platform.attempts, 1);
+
+      await tester.tap(find.text(tr.text('cancel')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(platform.attempts, 1);
+
+      // A later, complete print action is explicit; no hidden replay follows
+      // the unknown outcome or the user's choice to close its warning.
+      await confirmPrint();
+      expect(platform.attempts, 2);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(platform.attempts, 2);
     },
   );
 }

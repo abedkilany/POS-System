@@ -214,15 +214,53 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
       final locale = Localizations.localeOf(context);
       await _saveLastPrintOptions(options);
       if (!mounted) return;
-      await BarcodeLabelPdfService.printLabels(
-        context: context,
+      await _dispatchLabelsWithOutcomeChoice(
         items: selected,
-        profile: widget.store.runtime.profile,
         locale: locale,
         options: options,
       );
     } finally {
       if (mounted) setState(() => _printing = false);
+    }
+  }
+
+  Future<void> _dispatchLabelsWithOutcomeChoice({
+    required List<BarcodeLabelItem> items,
+    required Locale locale,
+    required BarcodeLabelPrintOptions options,
+  }) async {
+    while (mounted) {
+      try {
+        await BarcodeLabelPdfService.printLabels(
+          context: context,
+          items: items,
+          profile: widget.store.runtime.profile,
+          locale: locale,
+          options: options,
+        );
+        return;
+      } catch (_) {
+        if (!mounted) return;
+        final tr = AppLocalizations.of(context);
+        final retry = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(tr.text('barcode_print_outcome_unknown')),
+            content: Text(tr.text('barcode_print_outcome_unknown_desc')),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('barcode_print_again')),
+              ),
+            ],
+          ),
+        );
+        if (!mounted || retry != true) return;
+      }
     }
   }
 

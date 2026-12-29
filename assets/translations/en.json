@@ -1,5 +1,8 @@
 {
   "barcode_print_settings": "Barcode label settings",
+  "barcode_print_outcome_unknown": "Print status is unknown",
+  "barcode_print_outcome_unknown_desc": "The printer may have received these labels. Check the printer before sending them again.",
+  "barcode_print_again": "Print again",
   "barcode_label_size": "Label size is fixed at 58 × 40 mm",
   "barcode_optional_logo": "Optional black and white logo",
   "barcode_choose_logo": "Choose logo",

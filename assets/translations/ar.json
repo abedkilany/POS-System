@@ -1,5 +1,8 @@
 {
   "barcode_print_settings": "إعدادات ملصق الباركود",
+  "barcode_print_outcome_unknown": "حالة الطباعة غير معروفة",
+  "barcode_print_outcome_unknown_desc": "قد تكون الطابعة استلمت هذه الملصقات. تحقق من الطابعة قبل إرسالها مرة أخرى.",
+  "barcode_print_again": "اطبع مرة أخرى",
   "barcode_label_size": "مقاس الملصق مضبوط على 58 × 40 mm",
   "barcode_optional_logo": "شعار اختياري أبيض وأسود",
   "barcode_choose_logo": "اختيار الشعار",
