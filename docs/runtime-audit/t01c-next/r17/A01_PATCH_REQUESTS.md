@@ -236,3 +236,19 @@ the durable preimage and expose a retry action.
 Scope is the authoritative SQLite settings transaction. No LocalDatabaseService
 implementation or non-SQLite fallback behavior is changed or claimed. Test
 evidence remains `NOT_RUN`.
+
+## R17-A01-W2-13 — RPT-017.invalid_boundary (View operational summary)
+
+The indexed Reports page calls `ReportsSnapshotService.summaryFor` for its
+operational summary. There is no user-selected date range or selection field;
+the page supplies local current time and the snapshot derives day/month
+half-open windows. W2 proposes a focused SQL-backed snapshot witness using the
+first day of the month following a seeded sale as the boundary reference.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `test/runtime_audit_r17_a01_w2_rpt017_invalid_boundary_test.dart` | Call the ReportsPage snapshot service with the next-month reference; assert prior-month sale is excluded from current day/month and cash totals while the sale row and daily metric remain unchanged. | W2 witness; no test execution. |
+
+No source change is proposed because the half-open date behavior is already
+defined in the indexed snapshot query. This witnesses that boundary, not a
+user-facing date picker. Test evidence remains `NOT_RUN`.
