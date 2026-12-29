@@ -53,6 +53,10 @@ class AccountStatementCalculation {
 /// used by the on-screen ledger. This keeps the printed statement consistent
 /// with the balance shown in the application.
 class AccountStatementPdfService {
+  static final Map<String, _StatementPrintIntent> _printIntents =
+      <String, _StatementPrintIntent>{};
+  static const int _retainedCompletedPrintIntents = 256;
+
   static AccountStatementCalculation calculateAccountStatement({
     required List<AccountTransaction> transactions,
     required DateTime from,
@@ -133,8 +137,9 @@ class AccountStatementPdfService {
     );
   }
 
-  static Future<void> printAccountStatement({
+  static Future<PrintDispatchOutcome> printAccountStatement({
     BuildContext? context,
+    required String requestId,
     required String accountType,
     required String accountName,
     required List<AccountTransaction> transactions,
@@ -143,26 +148,72 @@ class AccountStatementPdfService {
     required StoreProfile profile,
     Locale locale = const Locale('en'),
   }) async {
-    await PrintService.printPdf(
-      context: context,
-      profile: profile,
-      documentKey: PrintDocumentKeys.accountStatement,
-      bytesBuilder: (selection) => buildAccountStatementPdf(
-        accountType: accountType,
-        accountName: accountName,
-        transactions: transactions,
-        from: from,
-        to: to,
+    final cleanRequestId = requestId.trim();
+    if (cleanRequestId.isEmpty) {
+      throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
+    }
+    final previous = _printIntents[cleanRequestId];
+    if (previous != null) {
+      final pending = previous.pending;
+      if (pending != null) return pending;
+      return previous.outcome!;
+    }
+
+    final pending = PrintService.printPdfWithOutcome(
+        context: context,
         profile: profile,
-        locale: locale,
-        pageFormat: PrintService.pageFormatFor(
-          selection.format,
-          fallback: PdfPageFormat.a4,
-        ),
-      ),
-      name: 'account-statement-$accountName',
-      defaultFormat: PdfPageFormat.a4,
-    );
+        documentKey: PrintDocumentKeys.accountStatement,
+        bytesBuilder: (selection) => buildAccountStatementPdf(
+              accountType: accountType,
+              accountName: accountName,
+              transactions: transactions,
+              from: from,
+              to: to,
+              profile: profile,
+              locale: locale,
+              pageFormat: PrintService.pageFormatFor(
+                selection.format,
+                fallback: PdfPageFormat.a4,
+              ),
+            ),
+        name: 'account-statement-$accountName',
+        defaultFormat: PdfPageFormat.a4,
+      );
+    _printIntents[cleanRequestId] = _StatementPrintIntent.pending(pending);
+    try {
+      final outcome = await pending;
+      if (outcome == PrintDispatchOutcome.rejected) {
+        _printIntents.remove(cleanRequestId);
+      } else {
+        _printIntents[cleanRequestId] =
+            _StatementPrintIntent.completed(outcome);
+        _trimCompletedPrintIntents();
+      }
+      return outcome;
+    } on PrintDispatchUnknown {
+      _printIntents[cleanRequestId] =
+          _StatementPrintIntent.completed(PrintDispatchOutcome.unknown);
+      _trimCompletedPrintIntents();
+      return PrintDispatchOutcome.unknown;
+    } catch (_) {
+      // Selection/PDF construction can fail before the print transport starts.
+      // In that definite no-output case the caller may retry with this ID.
+      _printIntents.remove(cleanRequestId);
+      rethrow;
+    }
+  }
+
+  static void _trimCompletedPrintIntents() {
+    var completed = _printIntents.values
+        .where((intent) => intent.pending == null)
+        .length;
+    if (completed <= _retainedCompletedPrintIntents) return;
+    for (final key in _printIntents.keys.toList(growable: false)) {
+      if (completed <= _retainedCompletedPrintIntents) break;
+      if (_printIntents[key]?.pending != null) continue;
+      _printIntents.remove(key);
+      completed--;
+    }
   }
 
   static Future<Uint8List> buildExpenseStatementPdf({
@@ -526,6 +577,20 @@ class _StatementRow {
   final DateTime date;
   final String type, reference, description;
   final double debit, credit, balance;
+}
+
+class _StatementPrintIntent {
+  const _StatementPrintIntent._({this.pending, this.outcome});
+
+  const _StatementPrintIntent.pending(
+    Future<PrintDispatchOutcome> pending,
+  ) : this._(pending: pending);
+
+  const _StatementPrintIntent.completed(PrintDispatchOutcome outcome)
+      : this._(outcome: outcome);
+
+  final Future<PrintDispatchOutcome>? pending;
+  final PrintDispatchOutcome? outcome;
 }
 
 class _StatementLabels {

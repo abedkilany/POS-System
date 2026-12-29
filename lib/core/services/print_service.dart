@@ -22,7 +22,16 @@ class PrintSelection {
   final int copies;
 }
 
-enum PrintDispatchOutcome { accepted, unknown }
+enum PrintDispatchOutcome { accepted, rejected, unknown }
+
+class PrintDispatchUnknown implements Exception {
+  const PrintDispatchUnknown(this.cause);
+
+  final Object cause;
+
+  @override
+  String toString() => 'Print outcome is unknown: $cause';
+}
 
 /// Centralizes the print preference behavior used by every non-barcode print
 /// action. Barcode labels intentionally keep their own specialized workflow.
@@ -60,7 +69,7 @@ class PrintService {
     return selected ?? initial;
   }
 
-  static Future<void> printPdf({
+  static Future<PrintDispatchOutcome> printPdf({
     required BuildContext? context,
     required StoreProfile profile,
     required String documentKey,
@@ -69,19 +78,18 @@ class PrintService {
     required String name,
     required PdfPageFormat defaultFormat,
     List<String>? allowedFormats,
-  }) async {
-    await _printPdfWithOutcome(
-      context: context,
-      profile: profile,
-      documentKey: documentKey,
-      bytes: bytes,
-      bytesBuilder: bytesBuilder,
-      name: name,
-      defaultFormat: defaultFormat,
-      allowedFormats: allowedFormats,
-      mapPlatformExceptionsToUnknown: false,
-    );
-  }
+  }) =>
+      _printPdfWithOutcome(
+        context: context,
+        profile: profile,
+        documentKey: documentKey,
+        bytes: bytes,
+        bytesBuilder: bytesBuilder,
+        name: name,
+        defaultFormat: defaultFormat,
+        allowedFormats: allowedFormats,
+        mapPlatformExceptionsToUnknown: false,
+      );
 
   static Future<PrintDispatchOutcome> printPdfWithOutcome({
     required BuildContext? context,
@@ -143,6 +151,7 @@ class PrintService {
       );
       final info = await Printing.info();
       if (info.directPrint) {
+        var acceptedCopies = 0;
         try {
           for (var copy = 0; copy < selection.copies; copy++) {
             final accepted = await Printing.directPrintPdf(
@@ -153,13 +162,23 @@ class PrintService {
               usePrinterSettings: false,
               forceCustomPrintPaper: true,
             );
-            if (!accepted) return PrintDispatchOutcome.unknown;
+            if (!accepted) {
+              if (acceptedCopies == 0) return PrintDispatchOutcome.rejected;
+              throw const PrintDispatchUnknown(
+                'A later direct-print copy was not accepted.',
+              );
+            }
+            acceptedCopies++;
           }
-        } catch (_) {
-          if (!mapPlatformExceptionsToUnknown) rethrow;
-          return PrintDispatchOutcome.unknown;
+          return PrintDispatchOutcome.accepted;
+        } on PrintDispatchUnknown {
+          rethrow;
+        } catch (error) {
+          if (mapPlatformExceptionsToUnknown) {
+            throw PrintDispatchUnknown(error);
+          }
+          rethrow;
         }
-        return PrintDispatchOutcome.accepted;
       }
     }
 
@@ -172,10 +191,12 @@ class PrintService {
       );
       return accepted
           ? PrintDispatchOutcome.accepted
-          : PrintDispatchOutcome.unknown;
-    } catch (_) {
-      if (!mapPlatformExceptionsToUnknown) rethrow;
-      return PrintDispatchOutcome.unknown;
+          : PrintDispatchOutcome.rejected;
+    } catch (error) {
+      if (mapPlatformExceptionsToUnknown) {
+        throw PrintDispatchUnknown(error);
+      }
+      rethrow;
     }
   }
 
