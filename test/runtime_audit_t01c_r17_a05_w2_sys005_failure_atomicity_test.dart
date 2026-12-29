@@ -1622,6 +1622,140 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS006-REV-01 failed Host ACK leaves the Client snapshot and local cursor applied without peer acknowledgement',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys006-ack-failure-',
+      );
+      final db = VentioDriftDatabase(
+        NativeDatabase(
+          File('${directory.path}${Platform.pathSeparator}client.sqlite'),
+        ),
+      );
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-ACK-FAILURE',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-CLIENT',
+        branchId: 'BR-R17-A05-CLIENT',
+        deviceId: 'DV-R17-A05-W2-ACK-FAILURE',
+        hostDeviceId: 'DV-R17-A05-HOST',
+        deviceName: 'R17 A05 ACK failure client',
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        deviceToken: 'r17-a05-ack-client-token',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      final store = AppStore();
+      await store.runtime.initialize();
+      final cursor = DateTime.utc(2026, 2, 5, 6, 7, 8);
+      final stateBefore = await SyncDeviceStateStore.save(
+        store.runtime.identity,
+        SyncDeviceStateStore.load(store.runtime.identity).copyWith(
+          activeTransport: 'direct',
+          lastAppliedSequence: 3,
+          lastAckSequence: 3,
+          directLastAppliedHostCursor: cursor,
+          directLastAckCursor: cursor,
+          directLastAppliedSequence: 3,
+          directLastAckSequence: 3,
+          lastSyncTransport: 'direct',
+        ),
+      );
+      DirectPeerRequestSession? session;
+      try {
+        final product = Product(
+          id: 'R17-A05-SYS006-ACK-PRODUCT',
+          name: 'Client value before ACK failure',
+          code: 'R17-A05-SYS006-ACK',
+          price: 47,
+          cost: 16,
+          stock: 10,
+          category: 'R17 ACK reversal witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        final remoteProduct =
+            product.copyWith(name: 'Host value applied before ACK');
+        await store.catalog.addOrUpdateProduct(remoteProduct);
+        final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+        expect(chunks, isNotEmpty);
+        final snapshotPayload = store.sync.snapshotPayloadFromChunks(chunks);
+        final expectedCursor = store.sync.snapshotGeneratedAtFromJson(
+          jsonEncode(snapshotPayload),
+        );
+        final snapshotSequence = store.sync.snapshotGeneratedSequenceFromJson(
+          jsonEncode(snapshotPayload),
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        await LocalDatabaseService.flushPendingWrites();
+        final peer = _FailAfterSnapshotAckPeer(chunks);
+        final ackSession = DirectPeerRequestSession(peer);
+        session = ackSession;
+
+        final productBefore = jsonDecode(
+          (await db.customSelect(
+            'SELECT payload_json FROM products WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(product.id)],
+          ).getSingle()).read<String>('payload_json'),
+        ) as Map<String, dynamic>;
+        final stateBeforeRows = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+        final hostAckHistoryBefore = List<String>.of(peer.hostAckHistory);
+
+        final result = await DirectClientSyncService(store, ackSession)
+            .rebuildFromHostSnapshot();
+        await LocalDatabaseService.flushPendingWrites();
+
+        final productAfter = jsonDecode(
+          (await db.customSelect(
+            'SELECT payload_json FROM products WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(product.id)],
+          ).getSingle()).read<String>('payload_json'),
+        ) as Map<String, dynamic>;
+        final stateAfter = SyncDeviceStateStore.load(store.runtime.identity);
+        final stateAfterRow = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'host_authoritative_sync_device_state_v1'",
+        ).getSingle();
+        expect(result.ok, isFalse);
+        expect(result.message, contains('injected Host ACK transport failure'));
+        expect(result.error.code, UnifiedSyncErrorCode.snapshotUnavailable);
+        expect(peer.requests.map((item) => item['requestKind']).last,
+            'direct_client_ack');
+        expect(peer.ackAttemptPayloads, hasLength(1));
+        expect(peer.hostAckHistory, hostAckHistoryBefore);
+        expect(productBefore['name'], 'Client value before ACK failure');
+        expect(productAfter['name'], 'Host value applied before ACK');
+        expect(store.catalog.productById(product.id)?.name,
+            'Host value applied before ACK');
+        expect(stateAfterRow.read<String>('value'), isNot(stateBeforeRows.read<String>('value')));
+        expect(stateAfter.directLastAppliedHostCursor, expectedCursor);
+        expect(stateAfter.directLastAppliedSequence,
+            snapshotSequence > 3 ? snapshotSequence : 3);
+        expect(stateAfter.directLastAckCursor, expectedCursor);
+        expect(stateAfter.directLastAckSequence,
+            snapshotSequence > 3 ? snapshotSequence : 3);
+        expect(stateBefore.directLastAckSequence, 3);
+        expect(peer.ackAttemptPayloads.single['ackSequence'],
+            stateAfter.directLastAckSequence);
+      } finally {
+        await session?.close();
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
+      }
+    },
+  );
 }
 
 class _RejectFirstSnapshotChunkPeer implements SecurePeerSession {
@@ -1699,6 +1833,50 @@ class _ProvideSnapshotChunksPeer implements SecurePeerSession {
       response['chunk'] = _chunks[index];
     } else if (kind == 'direct_client_ack') {
       response['acknowledged'] = true;
+    }
+    _messages.add(response);
+  }
+
+  @override
+  Future<void> close() => _messages.close();
+}
+
+class _FailAfterSnapshotAckPeer implements SecurePeerSession {
+  _FailAfterSnapshotAckPeer(this._chunks);
+
+  final StreamController<Map<String, dynamic>> _messages =
+      StreamController<Map<String, dynamic>>.broadcast();
+  final List<Map<String, dynamic>> _chunks;
+  final requests = <Map<String, dynamic>>[];
+  final ackAttemptPayloads = <Map<String, dynamic>>[];
+  final hostAckHistory = <String>['preexisting-host-ack'];
+
+  @override
+  String get transportType => 'direct';
+
+  @override
+  Stream<Map<String, dynamic>> get messages => _messages.stream;
+
+  @override
+  Future<void> send(String type, Map<String, dynamic> payload) async {
+    if (type != 'direct_request') return;
+    final request = Map<String, dynamic>.from(payload);
+    requests.add(request);
+    final kind = (payload['requestKind'] ?? '').toString();
+    if (kind == 'direct_client_ack') {
+      ackAttemptPayloads.add(request);
+      throw StateError('injected Host ACK transport failure');
+    }
+    final response = <String, dynamic>{
+      'type': 'direct_response',
+      'requestId': payload['requestId'],
+      'ok': true,
+    };
+    if (kind == 'direct_client_snapshot_manifest') {
+      response['totalChunks'] = _chunks.length;
+    } else if (kind == 'direct_client_snapshot_chunk') {
+      final index = (payload['index'] as num).toInt();
+      response['chunk'] = _chunks[index];
     }
     _messages.add(response);
   }
