@@ -228,18 +228,178 @@ Future<void> printExpenseStatementForPeriod({
             .where((expense) =>
                 selection.accountIds!.contains(accountIds[expense.id]))
             .toList(growable: false);
-    await AccountStatementPdfService.printExpenseStatement(
+    await _dispatchExpenseStatementIntent(
       context: context,
+      requestId: _newAccountStatementRequestId('expense:$storeId'),
       expenses: selectedExpenses,
       from: _startOfDay(range.start),
       to: _endOfDay(range.end),
-      profile: store.runtime.profile,
       accountName: selection.label,
+      store: store,
       locale: Localizations.localeOf(context),
     );
   } catch (error) {
     if (!context.mounted) return;
     _showPrintError(context, error);
+  } finally {
+    _printingExpenseStatementStoreIds.remove(storeId);
+  }
+}
+
+Future<void> _dispatchExpenseStatementIntent({
+  required BuildContext context,
+  required String requestId,
+  required List<Expense> expenses,
+  required DateTime from,
+  required DateTime to,
+  required String accountName,
+  required ApplicationSession store,
+  required Locale locale,
+}) async {
+  if (!context.mounted) return;
+  PrintDispatchOutcome outcome;
+  try {
+    outcome = await AccountStatementPdfService.printExpenseStatement(
+      context: context,
+      requestId: requestId,
+      expenses: expenses,
+      from: from,
+      to: to,
+      profile: store.runtime.profile,
+      accountName: accountName,
+      locale: locale,
+    );
+  } catch (error) {
+    if (!context.mounted) return;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(languageCode == 'ar'
+          ? 'لم يبدأ الإرسال. يمكنك إعادة المحاولة. ($error)'
+          : languageCode == 'fr'
+              ? 'L’envoi n’a pas commencé. Vous pouvez réessayer. ($error)'
+              : 'The print did not start. You can retry. ($error)'),
+      action: SnackBarAction(
+        label: languageCode == 'ar'
+            ? 'إعادة المحاولة'
+            : languageCode == 'fr'
+                ? 'Réessayer'
+                : 'Retry',
+        onPressed: () => unawaited(_retryExpenseStatementIntent(
+          context: context,
+          requestId: requestId,
+          expenses: expenses,
+          from: from,
+          to: to,
+          accountName: accountName,
+          store: store,
+          locale: locale,
+        )),
+      ),
+    ));
+    return;
+  }
+
+  if (!context.mounted || outcome == PrintDispatchOutcome.accepted) return;
+  final languageCode = Localizations.localeOf(context).languageCode;
+  if (outcome == PrintDispatchOutcome.rejected) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(languageCode == 'ar'
+          ? 'لم يقبل نظام الطباعة الطلب.'
+          : languageCode == 'fr'
+              ? 'Le système d’impression a refusé la demande.'
+              : 'The print system did not accept the request.'),
+      action: SnackBarAction(
+        label: languageCode == 'ar'
+            ? 'إعادة المحاولة'
+            : languageCode == 'fr'
+                ? 'Réessayer'
+                : 'Retry',
+        onPressed: () => unawaited(_retryExpenseStatementIntent(
+          context: context,
+          requestId: requestId,
+          expenses: expenses,
+          from: from,
+          to: to,
+          accountName: accountName,
+          store: store,
+          locale: locale,
+        )),
+      ),
+    ));
+    return;
+  }
+
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(languageCode == 'ar'
+          ? 'حالة الطباعة غير مؤكدة'
+          : languageCode == 'fr'
+              ? 'État d’impression incertain'
+              : 'Print status is uncertain'),
+      content: Text(languageCode == 'ar'
+          ? 'قد يكون الكشف قد طُبع بالفعل. هل تريد بدء طباعة جديدة؟'
+          : languageCode == 'fr'
+              ? 'Le relevé a peut-être déjà été imprimé. Démarrer une nouvelle impression ?'
+              : 'The statement may already have printed. Start a new print?'),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(languageCode == 'ar'
+              ? 'إلغاء'
+              : languageCode == 'fr'
+                  ? 'Annuler'
+                  : 'Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(languageCode == 'ar'
+              ? 'طباعة نسخة أخرى'
+              : languageCode == 'fr'
+                  ? 'Imprimer une autre copie'
+                  : 'Print another copy'),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true || !context.mounted) return;
+  await _dispatchExpenseStatementIntent(
+    context: context,
+    requestId: _newAccountStatementRequestId(
+      'expense:${store.runtime.identity.storeId.trim().toLowerCase()}',
+    ),
+    expenses: expenses,
+    from: from,
+    to: to,
+    accountName: accountName,
+    store: store,
+    locale: locale,
+  );
+}
+
+Future<void> _retryExpenseStatementIntent({
+  required BuildContext context,
+  required String requestId,
+  required List<Expense> expenses,
+  required DateTime from,
+  required DateTime to,
+  required String accountName,
+  required ApplicationSession store,
+  required Locale locale,
+}) async {
+  final storeId = store.runtime.identity.storeId.trim().toLowerCase();
+  if (!_printingExpenseStatementStoreIds.add(storeId)) return;
+  try {
+    await _dispatchExpenseStatementIntent(
+      context: context,
+      requestId: requestId,
+      expenses: expenses,
+      from: from,
+      to: to,
+      accountName: accountName,
+      store: store,
+      locale: locale,
+    );
   } finally {
     _printingExpenseStatementStoreIds.remove(storeId);
   }

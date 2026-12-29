@@ -148,6 +148,68 @@ class AccountStatementPdfService {
     required StoreProfile profile,
     Locale locale = const Locale('en'),
   }) async {
+    return _dispatchPrintIntent(
+      requestId,
+      () => PrintService.printPdfWithOutcome(
+          context: context,
+          profile: profile,
+          documentKey: PrintDocumentKeys.accountStatement,
+          bytesBuilder: (selection) => buildAccountStatementPdf(
+                accountType: accountType,
+                accountName: accountName,
+                transactions: transactions,
+                from: from,
+                to: to,
+                profile: profile,
+                locale: locale,
+                pageFormat: PrintService.pageFormatFor(
+                  selection.format,
+                  fallback: PdfPageFormat.a4,
+                ),
+              ),
+          name: 'account-statement-$accountName',
+          defaultFormat: PdfPageFormat.a4,
+        ),
+    );
+  }
+
+  static Future<PrintDispatchOutcome> printExpenseStatement({
+    BuildContext? context,
+    required String requestId,
+    required List<Expense> expenses,
+    required DateTime from,
+    required DateTime to,
+    required StoreProfile profile,
+    String accountName = '',
+    Locale locale = const Locale('en'),
+  }) =>
+      _dispatchPrintIntent(
+        requestId,
+        () => PrintService.printPdfWithOutcome(
+          context: context,
+          profile: profile,
+          documentKey: PrintDocumentKeys.expenseStatement,
+          bytesBuilder: (selection) => buildExpenseStatementPdf(
+            expenses: expenses,
+            from: from,
+            to: to,
+            profile: profile,
+            accountName: accountName,
+            locale: locale,
+            pageFormat: PrintService.pageFormatFor(
+              selection.format,
+              fallback: PdfPageFormat.a4,
+            ),
+          ),
+          name: 'expense-statement',
+          defaultFormat: PdfPageFormat.a4,
+        ),
+      );
+
+  static Future<PrintDispatchOutcome> _dispatchPrintIntent(
+    String requestId,
+    Future<PrintDispatchOutcome> Function() dispatch,
+  ) async {
     final cleanRequestId = requestId.trim();
     if (cleanRequestId.isEmpty) {
       throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
@@ -159,26 +221,7 @@ class AccountStatementPdfService {
       return previous.outcome!;
     }
 
-    final pending = PrintService.printPdfWithOutcome(
-        context: context,
-        profile: profile,
-        documentKey: PrintDocumentKeys.accountStatement,
-        bytesBuilder: (selection) => buildAccountStatementPdf(
-              accountType: accountType,
-              accountName: accountName,
-              transactions: transactions,
-              from: from,
-              to: to,
-              profile: profile,
-              locale: locale,
-              pageFormat: PrintService.pageFormatFor(
-                selection.format,
-                fallback: PdfPageFormat.a4,
-              ),
-            ),
-        name: 'account-statement-$accountName',
-        defaultFormat: PdfPageFormat.a4,
-      );
+    final pending = dispatch();
     _printIntents[cleanRequestId] = _StatementPrintIntent.pending(pending);
     try {
       final outcome = await pending;
@@ -289,36 +332,6 @@ class AccountStatementPdfService {
       totalDebit: totalDebit,
       totalCredit: totalCredit,
       closingBalance: totalDebit - totalCredit,
-    );
-  }
-
-  static Future<void> printExpenseStatement({
-    BuildContext? context,
-    required List<Expense> expenses,
-    required DateTime from,
-    required DateTime to,
-    required StoreProfile profile,
-    String accountName = '',
-    Locale locale = const Locale('en'),
-  }) async {
-    await PrintService.printPdf(
-      context: context,
-      profile: profile,
-      documentKey: PrintDocumentKeys.expenseStatement,
-      bytesBuilder: (selection) => buildExpenseStatementPdf(
-        expenses: expenses,
-        from: from,
-        to: to,
-        profile: profile,
-        accountName: accountName,
-        locale: locale,
-        pageFormat: PrintService.pageFormatFor(
-          selection.format,
-          fallback: PdfPageFormat.a4,
-        ),
-      ),
-      name: 'expense-statement',
-      defaultFormat: PdfPageFormat.a4,
     );
   }
 

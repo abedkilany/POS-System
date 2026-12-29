@@ -36,6 +36,33 @@ class PrintDispatchUnknown implements Exception {
 /// Centralizes the print preference behavior used by every non-barcode print
 /// action. Barcode labels intentionally keep their own specialized workflow.
 class PrintService {
+  static Future<void> printPdf({
+    required BuildContext? context,
+    required StoreProfile profile,
+    required String documentKey,
+    Uint8List? bytes,
+    Future<Uint8List> Function(PrintSelection selection)? bytesBuilder,
+    required String name,
+    required PdfPageFormat defaultFormat,
+    List<String>? allowedFormats,
+  }) async {
+    final outcome = await printPdfWithOutcome(
+      context: context,
+      profile: profile,
+      documentKey: documentKey,
+      bytes: bytes,
+      bytesBuilder: bytesBuilder,
+      name: name,
+      defaultFormat: defaultFormat,
+      allowedFormats: allowedFormats,
+    );
+    if (outcome == PrintDispatchOutcome.unknown) {
+      throw const PrintDispatchUnknown(
+        'The print transport outcome is unknown.',
+      );
+    }
+  }
+
   static Future<PrintSelection> resolveSelection({
     required BuildContext? context,
     required StoreProfile profile,
@@ -69,7 +96,7 @@ class PrintService {
     return selected ?? initial;
   }
 
-  static Future<PrintDispatchOutcome> printPdf({
+  static Future<PrintDispatchOutcome> printPdfWithOutcome({
     required BuildContext? context,
     required StoreProfile profile,
     required String documentKey,
