@@ -1,0 +1,91 @@
+{
+  "source_revision": "7711b2feea0472863bdf0ff9e036f6d6ada92389",
+  "prior_ledger": "401f0d2612217e2bf49a2d78884f4a340daca839",
+  "execution": "NOT_RUN",
+  "accepted": [
+    {
+      "requirement_id": "ACC-015.sync",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M01",
+        "head": "7711b2feea0472863bdf0ff9e036f6d6ada92389",
+        "witness_ref": "7711b2feea0472863bdf0ff9e036f6d6ada92389",
+        "requirement_id": "ACC-015.sync",
+        "test_path": "test/runtime_audit_w03_accounting_sync_test.dart",
+        "selector": "ACC-015 ACC-021 ACC-022 same company receives master snapshot and later delta; foreign delta rejected",
+        "reason": "Actual master create route checks accountingManage before dialog and before dispatch, commits with audit and notifies the existing accounting delta capture hook. Cost-center and branch maps now included in snapshot catalog, delta capture and native receiving upsert, with exact company checks. Witness asserts both dataset types from real same-company snapshot and later delta, denial of a different-company delta, and replay. Existing pinned widget witness beb5efd7140c6a46b83bfaec94a0fac63dced8f7:test/runtime_audit_t01c_m01_accounting_permissions_test.dart separately covers both actual creation controls with manager/read-only actors and unchanged rows. Scoped local/native authorized device pipeline; no live LAN/Direct transport or cross-device exactly-once result. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 20; source and scoped static witnesses, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 334,
+        "end_line": 382,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "a8d4bbd3b9d5ef14f8735bbfbd09271106b333915afcd72e419e4769f7b1b103"
+      }
+    },
+    {
+      "requirement_id": "ACC-021.sync",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M01",
+        "head": "7711b2feea0472863bdf0ff9e036f6d6ada92389",
+        "witness_ref": "7711b2feea0472863bdf0ff9e036f6d6ada92389",
+        "requirement_id": "ACC-021.sync",
+        "test_path": "test/runtime_audit_w03_accounting_sync_test.dart",
+        "selector": "ACC-015 ACC-021 ACC-022 same company receives master snapshot and later delta; foreign delta rejected",
+        "reason": "Actual master create route checks accountingManage before dialog and before dispatch, commits with audit and notifies the existing accounting delta capture hook. Cost-center and branch maps now included in snapshot catalog, delta capture and native receiving upsert, with exact company checks. Witness asserts both dataset types from real same-company snapshot and later delta, denial of a different-company delta, and replay. Existing pinned widget witness beb5efd7140c6a46b83bfaec94a0fac63dced8f7:test/runtime_audit_t01c_m01_accounting_permissions_test.dart separately covers both actual creation controls with manager/read-only actors and unchanged rows. Scoped local/native authorized device pipeline; no live LAN/Direct transport or cross-device exactly-once result. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 20; source and scoped static witnesses, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 334,
+        "end_line": 382,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "a8d4bbd3b9d5ef14f8735bbfbd09271106b333915afcd72e419e4769f7b1b103"
+      }
+    },
+    {
+      "requirement_id": "ACC-022.sync",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M01",
+        "head": "7711b2feea0472863bdf0ff9e036f6d6ada92389",
+        "witness_ref": "7711b2feea0472863bdf0ff9e036f6d6ada92389",
+        "requirement_id": "ACC-022.sync",
+        "test_path": "test/runtime_audit_w03_accounting_sync_test.dart",
+        "selector": "ACC-015 ACC-021 ACC-022 same company receives master snapshot and later delta; foreign delta rejected",
+        "reason": "Actual master create route checks accountingManage before dialog and before dispatch, commits with audit and notifies the existing accounting delta capture hook. Cost-center and branch maps now included in snapshot catalog, delta capture and native receiving upsert, with exact company checks. Witness asserts both dataset types from real same-company snapshot and later delta, denial of a different-company delta, and replay. Existing pinned widget witness beb5efd7140c6a46b83bfaec94a0fac63dced8f7:test/runtime_audit_t01c_m01_accounting_permissions_test.dart separately covers both actual creation controls with manager/read-only actors and unchanged rows. Scoped local/native authorized device pipeline; no live LAN/Direct transport or cross-device exactly-once result. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 20; source and scoped static witnesses, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 334,
+        "end_line": 382,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "a8d4bbd3b9d5ef14f8735bbfbd09271106b333915afcd72e419e4769f7b1b103"
+      }
+    }
+  ],
+  "after": {
+    "ACCEPTED_NOT_RUN": 3132,
+    "BLOCKED": 8,
+    "PARTIAL": 177,
+    "MISSING": 111
+  },
+  "accepted_percent": 91.3652,
+  "open_count": 296,
+  "remaining_blocked": [
+    "SET-001.retry_idempotency",
+    "SEC-004.retry_idempotency",
+    "QUO-002.failure_atomicity",
+    "SYS-003.normal",
+    "SYS-003.permissions",
+    "SYS-043.failure_atomicity",
+    "AUX-064.sync",
+    "AUX-072.reversal"
+  ]
+}

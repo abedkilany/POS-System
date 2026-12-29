@@ -1,3 +1,13 @@
+# R15 batch 20 accounting master sync
+
+**Current ledger: 3428 mandatory / 3132 ACCEPTED_NOT_RUN (91.3652%) / 296 open (177 PARTIAL, 111 MISSING, 8 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+Source `7711b2feea0472863bdf0ff9e036f6d6ada92389`: snapshot/delta maps and actual native receive path, company scope check, recheck permission at dispatch. Witness: `test/runtime_audit_w03_accounting_sync_test.dart:334`. Three static acceptances ACC-015/021/022.sync; existing pinned widget permissions witness complements the scoped dataset test. No live transport execution. All NOT_RUN.
+
+Remaining 8: SET-001.retry_idempotency, SEC-004.retry_idempotency, QUO-002.failure_atomicity, SYS-003.normal, SYS-003.permissions, SYS-043.failure_atomicity, AUX-064.sync, AUX-072.reversal.
+
+---
+
 # R15 central blocked-case remediation — 2026-12-29
 
 **Current ledger: 3428 mandatory / 3129 ACCEPTED_NOT_RUN (91.2777%) / 299 open (177 PARTIAL, 111 MISSING, 11 BLOCKED).** T01c OPEN. All execution NOT_RUN.
