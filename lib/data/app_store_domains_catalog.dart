@@ -55,8 +55,9 @@ final class _CatalogDomain implements CatalogDomainPort {
       _AppStoreCatalogPartiesExpensesCatalogParties(_store)
           .addOrUpdateCategory(item);
   @override
-  Future<void> addOrUpdateBrand(CatalogItem item) =>
-      _AppStoreCatalogPartiesExpensesCatalogParties(_store).addOrUpdateBrand(item);
+  Future<void> addOrUpdateBrand(CatalogItem item, {String? requestId}) =>
+      _AppStoreCatalogPartiesExpensesCatalogParties(_store)
+          .addOrUpdateBrand(item, requestId: requestId);
   @override
   Future<void> addOrUpdateUnit(CatalogItem item) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store).addOrUpdateUnit(item);

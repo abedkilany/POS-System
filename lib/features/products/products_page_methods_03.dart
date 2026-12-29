@@ -285,7 +285,7 @@ extension _ProductDialogStatePart3 on _ProductDialogState {
           ? item.nameEn.trim()
           : item.nameAr.trim());
     } else if (type == 'brand') {
-      await widget.store.catalog.addOrUpdateBrand(item);
+      await widget.store.catalog.addOrUpdateBrand(item, requestId: item.id);
       setState(() => brand = item.nameEn.trim().isNotEmpty
           ? item.nameEn.trim()
           : item.nameAr.trim());

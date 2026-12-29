@@ -227,12 +227,71 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     notifyListeners();
   }
 
-  Future<void> addOrUpdateBrand(CatalogItem item) async {
+  Future<void> addOrUpdateBrand(CatalogItem item, {String? requestId}) async {
     requirePermission(AppPermission.catalogManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    final createIntentKey = LocalDatabaseService.isSqliteAuthoritative &&
+            sqliteDb != null &&
+            requestId != null
+        ? _createIntentKey('brand', requestId)
+        : null;
+    final createIntentFingerprint = _createIntentFingerprint(item.toJson());
+    if (createIntentKey != null &&
+        await _isCommittedCreateIntent(
+          sqliteDb!,
+          createIntentKey,
+          createIntentFingerprint,
+        )) {
+      await runtime.refreshAfterDatabaseChange(AppStore._brandsKey);
+      if (!_brands.any((existing) => existing.id == item.id)) {
+        throw StateError('Committed brand create intent has no brand row.');
+      }
+      return;
+    }
     final previousItem = _brands
         .where((existing) => existing.id == item.id)
         .cast<CatalogItem?>()
         .firstOrNull;
+    if (createIntentKey != null) {
+      final db = sqliteDb!;
+      if (previousItem != null) {
+        throw StateError('A brand create intent cannot update an existing brand.');
+      }
+      final preparedBrands = List<CatalogItem>.from(_brands);
+      final syncedItem = _addOrUpdateCatalogItem(preparedBrands, item);
+      final committed = await _persistBusinessAndSync(
+        db,
+        entityType: 'brand',
+        entityId: syncedItem.id,
+        operation: 'create',
+        payload: syncedItem.toJson(),
+        writeBusiness: () async {
+          await BusinessSqliteStore.upsertEntityPayloads(
+            db,
+            AppStore._brandsKey,
+            <Map<String, dynamic>>[syncedItem.toJson()],
+          );
+          await _saveCreateIntent(
+            db,
+            createIntentKey,
+            createIntentFingerprint,
+          );
+        },
+        preparePayload: () async => await _isCommittedCreateIntent(
+                  db,
+                  createIntentKey,
+                  createIntentFingerprint,
+                )
+            ? null
+            : syncedItem.toJson(),
+      );
+      await runtime.refreshAfterDatabaseChange(AppStore._brandsKey);
+      if (!committed && !_brands.any((existing) => existing.id == item.id)) {
+        throw StateError('Committed brand create intent has no brand row.');
+      }
+      notifyListeners();
+      return;
+    }
     final syncedItem = _addOrUpdateCatalogItem(_brands, item);
     final productsChanged =
         _propagateCatalogRename('brand', previousItem, syncedItem);

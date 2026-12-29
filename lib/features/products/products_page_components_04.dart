@@ -539,11 +539,14 @@ class _CatalogManagerDialogState extends State<_CatalogManagerDialog> {
     return widget.store.catalog.units;
   }
 
-  Future<void> _saveItem(CatalogItem item) async {
+  Future<void> _saveItem(CatalogItem item, {String? requestId}) async {
     if (widget.type == 'category') {
       await widget.store.catalog.addOrUpdateCategory(item);
     } else if (widget.type == 'brand') {
-      await widget.store.catalog.addOrUpdateBrand(item);
+      await widget.store.catalog.addOrUpdateBrand(
+        item,
+        requestId: requestId,
+      );
     } else {
       await widget.store.catalog.addOrUpdateUnit(item);
     }
@@ -555,7 +558,10 @@ class _CatalogManagerDialogState extends State<_CatalogManagerDialog> {
         context: context,
         builder: (_) => _CatalogItemDialog(type: widget.type));
     if (result == null) return;
-    await _saveItem(result);
+    await _saveItem(
+      result,
+      requestId: widget.type == 'brand' ? result.id : null,
+    );
   }
 
   Future<void> _edit(BuildContext context, CatalogItem item) async {
