@@ -1,3 +1,14 @@
+# CURRENT RESUME — R17 / batch 23 (2026-12-30)
+
+**3428 indexed pairs / 3173 ACCEPTED_NOT_RUN (92.5613% original; 92.6153% applicable) / 2 owner-approved non-applicable / 253 open (151 PARTIAL, 102 MISSING, 0 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+- Merge `19c2ded86dae2848a14add9ce4f2227ea1ab8fc7` contains seven architect deliveries. R17 plan, task/worker assignments and original gaps match exactly (288/288).
+- [Batch 23](CENTRAL_ACCEPTANCE_BATCH_23_2026-12-30.json), [central per-key review](r17/R17_CENTRAL_REVIEW_BATCH23.csv), [review notes](R17_CENTRAL_REVIEW_BATCH23.md), [remaining routing](R17_OPEN_ROUTING_BATCH23.csv).
+- 34 scoped static acceptances, one D09 device-only exclusion. Remaining candidate references and substantive gaps require resolution before execution authorization.
+- No Tests/Analyzer/Build/application/Actions, PR, or main merge. Static ledger IDs, counts, gaps, witness shape, historical links, group/routing totals checked.
+
+---
+
 # R17 EXECUTION PLAN — 2026-12-29
 
 R17 planned, not yet executed. Central ledger remains 3139 ACCEPTED_NOT_RUN, 177 PARTIAL, 111 MISSING, 1 owner-approved non-applicable, 0 BLOCKED. Seven architect queues, 21 workers planned, 288 unique assigned keys. Read [execution plan](r17/R17_EXECUTION_PLAN.md), [assignments](r17/R17_ASSIGNMENTS.csv), [shared-file ownership](r17/R17_SHARED_FILE_OWNERSHIP.csv). Start each architect from the plan commit, not the prior base. No workers claimed active by this planning commit, no Tests/Analyzer/Build/application/Actions or main merge.
