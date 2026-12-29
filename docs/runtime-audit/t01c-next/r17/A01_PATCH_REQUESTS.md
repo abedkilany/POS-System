@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # A01 cross-owner patch requests
 
 ## R17-A01-W1-01 — ACC-016 retry idempotency
@@ -97,8 +96,7 @@ through the embedded Arabic-font loader.
 
 The work does not derive or post a new amount and does not assert external
 printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
-=======
-# A01 patch requests and shared-file plan
+
 
 ## R17-A01-W3-05 — ACC-017.sync
 
@@ -112,4 +110,3 @@ printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
 - **Existing mappings reused:** `journalEntries` and `accountingAuditLog` remain the authoritative synchronized representations of the acquisition posting and its create audit event; no second journal or audit mapping is introduced.
 - **Coordination:** W2-02 separately adds `cheques` to the same Phase 8 registry/catalog/order files. Integrate both non-overlapping collection additions together; preserve both mappings and their tests.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence is authored and remains `NOT_RUN` pending central review.
->>>>>>> fcda488 ([skip ci] Record ACC-017 sync patch plan)
