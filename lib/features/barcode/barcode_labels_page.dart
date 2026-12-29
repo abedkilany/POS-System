@@ -118,11 +118,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     }
   }
 
-  String _newBarcode() {
-    final used = widget.store.catalog.products
-        .map((item) => item.barcode.trim())
-        .where((item) => item.isNotEmpty)
-        .toSet();
+  String _newBarcode(Set<String> used) {
     var seed = DateTime.now().microsecondsSinceEpoch % 1000000000000;
     while (true) {
       final body = seed.toString().padLeft(12, '0');
@@ -147,12 +143,20 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     if (!confirmed || !mounted) return;
     setState(() => _generating = true);
     try {
-      for (final product in widget.store.catalog.products) {
-        if (!product.isDeleted && product.barcode.trim().isEmpty) {
-          await widget.store.catalog.addOrUpdateProduct(
-            product.copyWith(barcode: _newBarcode()),
-          );
-        }
+      final products = widget.store.catalog.products;
+      final used = products
+          .map((item) => item.barcode.trim().toLowerCase())
+          .where((item) => item.isNotEmpty)
+          .toSet();
+      final updates = <String, String>{};
+      for (final product in products) {
+        if (product.isDeleted || product.barcode.trim().isNotEmpty) continue;
+        final barcode = _newBarcode(used);
+        updates[product.id] = barcode;
+        used.add(barcode.toLowerCase());
+      }
+      if (updates.isNotEmpty) {
+        await widget.store.catalog.updateProductBarcodesAtomically(updates);
       }
       if (mounted) setState(() {});
     } finally {

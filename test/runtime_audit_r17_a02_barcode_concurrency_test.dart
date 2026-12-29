@@ -765,6 +765,78 @@ void main() {
                 as Map<String, dynamic>)['barcode']),
         everyElement(isEmpty),
       );
+
+      await db.customStatement('DROP TRIGGER IF EXISTS $triggerName');
+      await tester.tap(find.text('Generate Missing Automatically'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Confirm'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final firstBarcode = store.catalog.productById(first.id)?.barcode ?? '';
+      final secondBarcode = store.catalog.productById(second.id)?.barcode ?? '';
+      expect(firstBarcode, isNotEmpty);
+      expect(secondBarcode, isNotEmpty);
+      expect(firstBarcode, isNot(secondBarcode));
+      final retriedDurable = await BusinessSqliteStore.readProducts(db);
+      expect(
+        retriedDurable.singleWhere((item) => item.id == first.id).barcode,
+        firstBarcode,
+      );
+      expect(
+        retriedDurable.singleWhere((item) => item.id == second.id).barcode,
+        secondBarcode,
+      );
+      final eventsAfterRetry = await readEvents();
+      expect(eventsAfterRetry, hasLength(eventsBefore.length + 2));
+      expect(
+        eventsAfterRetry.where((event) => event.contains('|update|')),
+        hasLength(2),
+      );
+      expect(
+        eventsAfterRetry.where(
+          (event) => event.contains('|${first.id}|update|'),
+        ),
+        hasLength(1),
+      );
+      expect(
+        eventsAfterRetry.where(
+          (event) => event.contains('|${second.id}|update|'),
+        ),
+        hasLength(1),
+      );
+      expect(
+        eventsAfterRetry.where((event) => event.contains('|create|')),
+        hasLength(2),
+      );
+      final queuedAfterRetry = await db.customSelect(
+        '''
+        SELECT entity_id, operation, payload_json
+        FROM pending_sync_changes
+        WHERE entity_type = 'product' AND entity_id IN (?, ?)
+        ORDER BY entity_id, sequence, id
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(first.id),
+          Variable<String>(second.id),
+        ],
+      ).get();
+      expect(queuedAfterRetry, hasLength(4));
+      expect(
+        queuedAfterRetry.where((row) => row.read<String>('operation') == 'update'),
+        hasLength(2),
+      );
+      expect(
+        queuedAfterRetry.where((row) =>
+            row.read<String>('entity_id') == first.id &&
+            row.read<String>('operation') == 'update'),
+        hasLength(1),
+      );
+      expect(
+        queuedAfterRetry.where((row) =>
+            row.read<String>('entity_id') == second.id &&
+            row.read<String>('operation') == 'update'),
+        hasLength(1),
+      );
     },
   );
 }

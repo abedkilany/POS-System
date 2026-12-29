@@ -51,6 +51,10 @@ final class _CatalogDomain implements CatalogDomainPort {
       _AppStoreSplitCatalogPartiesExpenses(_store)
           .addOrUpdateProduct(product, requestId: requestId);
   @override
+  Future<void> updateProductBarcodesAtomically(Map<String, String> barcodes) =>
+      _AppStoreSplitCatalogPartiesExpenses(_store)
+          .updateProductBarcodesAtomically(barcodes);
+  @override
   Future<void> addOrUpdateCategory(CatalogItem item) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store)
           .addOrUpdateCategory(item);
