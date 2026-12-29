@@ -1,6 +1,40 @@
 part of 'app_store.dart';
 
 extension _AppStorePersistenceSyncCoreOutbox on AppStore {
+  // Local, authoritative receipt for a confirmed create command. The key
+  // is scoped to store/device/actor; only a digest of non-secret input is stored.
+  String? _createIntentKey(String kind, String? requestId) {
+    if (requestId == null) return null;
+    if (requestId.trim().isEmpty || requestId.length > 128) {
+      throw ArgumentError('Invalid create request ID.');
+    }
+    final scope = jsonEncode([kind, appIdentity.storeId, _deviceId,
+      _activeUser?.id ?? '', requestId]);
+    return 'create_intent_v1_${sha256.convert(utf8.encode(scope))}';
+  }
+
+  String _createIntentFingerprint(Object input) =>
+      sha256.convert(utf8.encode(jsonEncode(input))).toString();
+
+  Future<bool> _isCommittedCreateIntent(
+      VentioDriftDatabase db, String? key, String fingerprint) async {
+    if (key == null) return false;
+    final row = await db.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: [Variable<String>(key)],
+    ).getSingleOrNull();
+    if (row == null) return false;
+    if (row.read<String>('value') != fingerprint) {
+      throw StateError('Create request ID already used for different data.');
+    }
+    return true;
+  }
+
+  Future<void> _saveCreateIntent(
+      VentioDriftDatabase db, String? key, String fingerprint) async {
+    if (key != null) await BusinessSqliteStore.saveKeyJson(db, key, fingerprint);
+  }
+
   String? _sqliteKeyForEntityType(String entityType) {
     switch (entityType) {
       case 'product':

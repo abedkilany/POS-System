@@ -75,6 +75,7 @@ abstract class InventoryDomainPort {
     required String reason,
     String adjustmentCategory = 'other',
     String notes = '',
+    String? requestId,
   });
   Future<void> deleteWasteLoss(String movementId);
   Future<void> adjustStock({
@@ -114,6 +115,7 @@ abstract class InventoryDomainPort {
     String finishedGoodsWarehouseId = '',
     String finishedGoodsWarehouseName = '',
     String notes = '',
+    String? requestId,
   });
   Future<ManufacturingOrder> completeManufacturingOrder({
     required String bomId,
@@ -147,6 +149,7 @@ abstract class InventoryDomainPort {
     required double outputQuantity,
     required List<BillOfMaterialsLine> components,
     String notes = '',
+    String? requestId,
   });
   Future<BillOfMaterials> updateBillOfMaterials({
     required String id,

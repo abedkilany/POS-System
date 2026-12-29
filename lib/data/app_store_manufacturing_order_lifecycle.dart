@@ -125,8 +125,21 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
     String finishedGoodsWarehouseId = '',
     String finishedGoodsWarehouseName = '',
     String notes = '',
-  }) async {
+    String? requestId,
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.inventoryManufacturingManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    final key = LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null
+        ? _createIntentKey('manufacturing_order', requestId) : null;
+    final fingerprint = _createIntentFingerprint([bomId, quantity,
+      rawMaterialsWarehouseId, rawMaterialsWarehouseName.trim(),
+      finishedGoodsWarehouseId, finishedGoodsWarehouseName.trim(), notes.trim()]);
+    final intentId = key == null ? null : '$key-mfg';
+    if (sqliteDb != null && LocalDatabaseService.isSqliteAuthoritative &&
+        await _isCommittedCreateIntent(sqliteDb, key, fingerprint)) {
+      return (await BusinessSqliteStore.readManufacturingOrders(sqliteDb))
+          .singleWhere((item) => item.id == intentId);
+    }
     if (quantity <= 0) {
       throw ArgumentError('Manufacturing quantity must be greater than zero.');
     }
@@ -145,7 +158,7 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
     );
     final order = _withSyncMeta<ManufacturingOrder>(
       ManufacturingOrder(
-        id: '${now.microsecondsSinceEpoch}-mfg',
+        id: intentId ?? '${now.microsecondsSinceEpoch}-mfg',
         orderNo: 'MFG-${now.microsecondsSinceEpoch.toString().substring(6)}',
         bomId: bom.id,
         bomName: bom.name,
@@ -168,9 +181,14 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
       isCreate: true,
     );
 
-    final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
-      await sqliteDb.transaction(() async {
+      await _persistBusinessAndSync(
+        sqliteDb, entityType: 'manufacturing_order', entityId: order.id,
+        operation: 'create', payload: order.toJson(),
+        preparePayload: () async =>
+            await _isCommittedCreateIntent(sqliteDb, key, fingerprint)
+                ? null : order.toJson(),
+        writeBusiness: () async {
         await BusinessSqliteStore.upsertManufacturingOrderPayloadInTransaction(
           sqliteDb,
           order.toJson(),
@@ -181,16 +199,15 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
           deletedAt: '',
           sortIndex: 0,
         );
+        await _saveCreateIntent(sqliteDb, key, fingerprint);
       });
-      _manufacturingOrders.add(order);
-      _recordSyncChange(
-        entityType: 'manufacturing_order',
-        entityId: order.id,
-        operation: 'create',
-        payload: order.toJson(),
-      );
+      final committed = (await BusinessSqliteStore.readManufacturingOrders(sqliteDb))
+          .singleWhere((item) => item.id == order.id);
+      if (_manufacturingOrders.every((item) => item.id != committed.id)) {
+        _manufacturingOrders.add(committed);
+      }
       notifyListeners();
-      return order;
+      return committed;
     }
 
     _manufacturingOrders.add(order);
@@ -203,7 +220,7 @@ extension _AppStoreManufacturingOrderLifecycle on AppStore {
     await _saveDirty(manufacturingOrders: true, sync: true);
     notifyListeners();
     return order;
-  }
+  });
 
   Future<ManufacturingOrder> finishManufacturingOrder({
     required String orderId,

@@ -351,8 +351,21 @@ extension _AppStoreSplitManufacturing on AppStore {
     required double outputQuantity,
     required List<BillOfMaterialsLine> components,
     String notes = '',
-  }) async {
+    String? requestId,
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.inventoryManufacturingManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    final key = LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null
+        ? _createIntentKey('bom', requestId) : null;
+    final fingerprint = _createIntentFingerprint([name.trim(), outputProductId,
+      outputQuantity, components.map((line) => [line.productId, line.quantity]).toList(),
+      notes.trim()]);
+    final intentId = key == null ? null : '$key-bom';
+    if (sqliteDb != null && LocalDatabaseService.isSqliteAuthoritative &&
+        await _isCommittedCreateIntent(sqliteDb, key, fingerprint)) {
+      return (await BusinessSqliteStore.readBillOfMaterials(sqliteDb))
+          .singleWhere((item) => item.id == intentId);
+    }
     if (name.trim().isEmpty) throw ArgumentError('BOM name is required.');
     if (outputQuantity <= 0) {
       throw ArgumentError('Output quantity must be greater than zero.');
@@ -386,7 +399,7 @@ extension _AppStoreSplitManufacturing on AppStore {
     final now = DateTime.now();
     final bom = _withSyncMeta<BillOfMaterials>(
       BillOfMaterials(
-        id: '${now.microsecondsSinceEpoch}-bom',
+        id: intentId ?? '${now.microsecondsSinceEpoch}-bom',
         name: name.trim(),
         outputProductId: output.id,
         outputProductName: output.name,
@@ -397,10 +410,15 @@ extension _AppStoreSplitManufacturing on AppStore {
       now,
       isCreate: true,
     );
-    final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
       try {
-        await sqliteDb.transaction(() async {
+        await _persistBusinessAndSync(
+          sqliteDb, entityType: 'bill_of_materials', entityId: bom.id,
+          operation: 'create', payload: bom.toJson(),
+          preparePayload: () async =>
+              await _isCommittedCreateIntent(sqliteDb, key, fingerprint)
+                  ? null : bom.toJson(),
+          writeBusiness: () async {
           await BusinessSqliteStore.upsertBillOfMaterialsPayloadInTransaction(
             sqliteDb,
             bom.toJson(),
@@ -416,20 +434,21 @@ extension _AppStoreSplitManufacturing on AppStore {
             database: sqliteDb,
             withinExistingTransaction: true,
           );
+          await _saveCreateIntent(sqliteDb, key, fingerprint);
         });
       } catch (_) {
         _forgetSqliteDirtyBusinessRow(AppStore._billsOfMaterialsKey, bom.id);
         rethrow;
       }
       _forgetSqliteDirtyBusinessRow(AppStore._billsOfMaterialsKey, bom.id);
-      _billsOfMaterials.add(bom);
-      _recordSyncChange(
-        entityType: 'bill_of_materials',
-        entityId: bom.id,
-        operation: 'create',
-        payload: bom.toJson(),
-      );
-      await _saveDirty(sync: true);
+      final committed = (await BusinessSqliteStore.readBillOfMaterials(sqliteDb))
+          .singleWhere((item) => item.id == bom.id);
+      if (_billsOfMaterials.every((item) => item.id != committed.id)) {
+        _billsOfMaterials.add(committed);
+      }
+      _invalidateDerivedDataCaches();
+      notifyListeners();
+      return committed;
     } else {
       _billsOfMaterials.add(bom);
       _recordSyncChange(
@@ -443,7 +462,7 @@ extension _AppStoreSplitManufacturing on AppStore {
     _invalidateDerivedDataCaches();
     notifyListeners();
     return bom;
-  }
+  });
 
   Future<BillOfMaterials> updateBillOfMaterials({
     required String id,

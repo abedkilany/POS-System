@@ -1,5 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
+import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../core/localization/app_localizations.dart';
@@ -28,6 +29,38 @@ class _ManufacturingPageState extends State<ManufacturingPage> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   final Set<String> _selectedOrderIds = <String>{};
+
+  Future<void> _submitManufacturingIntent(
+      Future<void> Function(String requestId) operation) async {
+    final random = Random.secure();
+    final id = List.generate(16, (_) => random.nextInt(256))
+        .map((value) => value.toRadixString(16).padLeft(2, '0')).join();
+    final actor = widget.store.security.activeUser?.id;
+    final storeId = widget.store.runtime.identity.storeId;
+    while (mounted && widget.store.security.activeUser?.id == actor &&
+        widget.store.runtime.identity.storeId == storeId) {
+      try {
+        await operation(id);
+        return;
+      } catch (error) {
+        if (!mounted) rethrow;
+        final tr = AppLocalizations.of(context);
+        final retry = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            content: Text(localizedErrorText(tr, error)),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(dialogContext, false),
+                  child: Text(tr.text('cancel'))),
+              TextButton(onPressed: () => Navigator.pop(dialogContext, true),
+                  child: Text(tr.text('retry'))),
+            ],
+          ),
+        );
+        if (retry != true) return;
+      }
+    }
+  }
 
   @override
   void dispose() {

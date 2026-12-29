@@ -351,7 +351,8 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
     required String reason,
     String adjustmentCategory = 'other',
     String notes = '',
-  }) async {
+    String? requestId,
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.inventoryWasteManage);
     if (!quantity.isFinite || quantity <= 0) {
       throw ArgumentError('يجب أن تكون كمية الهدر أكبر من صفر.');
@@ -366,8 +367,15 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
       throw StateError(
           'Inventory waste requires the authoritative SQLite store.');
     }
+    final key = _createIntentKey('inventory_waste', requestId);
+    final fingerprint = _createIntentFingerprint([productId, warehouseId,
+      quantity, reason.trim(), adjustmentCategory, notes.trim()]);
+    if (await _isCommittedCreateIntent(db, key, fingerprint)) {
+      await _refreshProductStockCompatibilityCache(<String>{productId});
+      return;
+    }
     final now = DateTime.now();
-    final operationId = '${now.microsecondsSinceEpoch}-$productId-waste';
+    final operationId = key == null ? '${now.microsecondsSinceEpoch}-$productId-waste' : '$key-waste';
     final warehouse = _resolveWarehouseForSale(warehouseId: warehouseId);
     var movement = StockMovement(
       id: '$operationId-movement',
@@ -410,7 +418,9 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
     var movements = <StockMovement>[movement];
     final batchService = BatchInventoryService(db);
     var wasteValue = 0.0;
+    var committed = false;
     await db.transaction(() async {
+      if (await _isCommittedCreateIntent(db, key, fingerprint)) return;
       await _ensureUnifiedBatchCutoverForProductInTransaction(
         db,
         product: product,
@@ -482,7 +492,13 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
         batchService,
         movements,
       );
+      await _saveCreateIntent(db, key, fingerprint);
+      committed = true;
     });
+    if (!committed) {
+      await _refreshProductStockCompatibilityCache(<String>{productId});
+      return;
+    }
     _mirrorAuthoritativeStockMovements(movements);
     await _refreshProductStockCompatibilityCache(<String>{product.id});
     _inventoryCostLayers
@@ -498,7 +514,7 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
       );
     }
     notifyListeners();
-  }
+  });
 
   Future<void> reverseWasteLossGroup(String movementId) async {
     requirePermission(AppPermission.inventoryWasteManage);

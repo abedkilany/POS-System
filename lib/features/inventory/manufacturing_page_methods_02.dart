@@ -288,12 +288,15 @@ extension _ManufacturingPageStatePart2 on _ManufacturingPageState {
         ));
       }
       if (bom == null) {
-        await widget.store.inventory.createBillOfMaterials(
+        await _submitManufacturingIntent((requestId) async {
+          await widget.store.inventory.createBillOfMaterials(
+            requestId: requestId,
           name: nameController.text,
           outputProductId: selectedOutput.id,
           outputQuantity: double.tryParse(outputQtyController.text) ?? 1,
           components: components,
-        );
+          );
+        });
       } else {
         await widget.store.inventory.updateBillOfMaterials(
           id: bom.id,
@@ -490,7 +493,9 @@ extension _ManufacturingPageStatePart2 on _ManufacturingPageState {
     if (!mounted) return;
     try {
       final quantity = double.tryParse(qtyController.text) ?? 0;
-      await widget.store.inventory.startManufacturingOrder(
+      await _submitManufacturingIntent((requestId) async {
+        await widget.store.inventory.startManufacturingOrder(
+          requestId: requestId,
         bomId: bom.id,
         quantity: quantity,
         rawMaterialsWarehouseId: rawWarehouseId,
@@ -503,7 +508,8 @@ extension _ManufacturingPageStatePart2 on _ManufacturingPageState {
             .firstWhere((item) => item.id == finishedWarehouseId,
                 orElse: () => warehouses.first)
             .name,
-      );
+        );
+      });
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(

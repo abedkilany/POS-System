@@ -134,6 +134,12 @@ Future<void> _openWasteLossDialog(BuildContext context, ApplicationSession store
   var productId = products.first.id;
   var warehouseId = store.inventory.resolveWarehouseForPurchase().id;
   var category = 'damage';
+  final random = math.Random.secure();
+  final requestId = List.generate(16, (_) => random.nextInt(256))
+      .map((value) => value.toRadixString(16).padLeft(2, '0')).join();
+  final actor = store.security.activeUser?.id;
+  final storeId = store.runtime.identity.storeId;
+  var saving = false;
   final categories = <String, String>{
     'damage': tr.text('adjustment_damage'),
     'expired': tr.text('adjustment_expired'),
@@ -217,16 +223,20 @@ Future<void> _openWasteLossDialog(BuildContext context, ApplicationSession store
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
+            onPressed: saving ? null : () => Navigator.pop(dialogContext),
             child: Text(tr.text('cancel')),
           ),
           FilledButton(
-            onPressed: () async {
+            onPressed: saving ? null : () async {
+              if (saving || store.security.activeUser?.id != actor ||
+                  store.runtime.identity.storeId != storeId) return;
               final quantity =
                   double.tryParse(quantityController.text.trim()) ?? 0;
               if (quantity <= 0) return;
+              setDialogState(() => saving = true);
               try {
                 await store.inventory.recordWasteLoss(
+                  requestId: requestId,
                   productId: productId,
                   warehouseId: warehouseId,
                   quantity: quantity,
@@ -246,6 +256,8 @@ Future<void> _openWasteLossDialog(BuildContext context, ApplicationSession store
                     ),
                   );
                 }
+              } finally {
+                if (dialogContext.mounted) setDialogState(() => saving = false);
               }
             },
             child: Text(tr.text('save')),

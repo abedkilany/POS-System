@@ -167,6 +167,7 @@ final class _InventoryDomain implements InventoryDomainPort {
     required String reason,
     String adjustmentCategory = 'other',
     String notes = '',
+    String? requestId,
   }) =>
       _AppStoreInventoryAdjustmentsWaste(_store).recordWasteLoss(
         productId: productId,
@@ -175,6 +176,7 @@ final class _InventoryDomain implements InventoryDomainPort {
         reason: reason,
         adjustmentCategory: adjustmentCategory,
         notes: notes,
+        requestId: requestId,
       );
   @override
   Future<void> deleteWasteLoss(String movementId) =>
@@ -254,6 +256,7 @@ final class _InventoryDomain implements InventoryDomainPort {
     String finishedGoodsWarehouseId = '',
     String finishedGoodsWarehouseName = '',
     String notes = '',
+    String? requestId,
   }) =>
       _AppStoreManufacturingOrderLifecycle(_store).startManufacturingOrder(
         bomId: bomId,
@@ -263,6 +266,7 @@ final class _InventoryDomain implements InventoryDomainPort {
         finishedGoodsWarehouseId: finishedGoodsWarehouseId,
         finishedGoodsWarehouseName: finishedGoodsWarehouseName,
         notes: notes,
+        requestId: requestId,
       );
   @override
   Future<ManufacturingOrder> completeManufacturingOrder({
@@ -324,6 +328,7 @@ final class _InventoryDomain implements InventoryDomainPort {
     required double outputQuantity,
     required List<BillOfMaterialsLine> components,
     String notes = '',
+    String? requestId,
   }) =>
       _AppStoreSplitManufacturing(_store).createBillOfMaterials(
         name: name,
@@ -331,6 +336,7 @@ final class _InventoryDomain implements InventoryDomainPort {
         outputQuantity: outputQuantity,
         components: components,
         notes: notes,
+        requestId: requestId,
       );
 
   @override
