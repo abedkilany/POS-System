@@ -252,3 +252,15 @@ first day of the month following a seeded sale as the boundary reference.
 No source change is proposed because the half-open date behavior is already
 defined in the indexed snapshot query. This witnesses that boundary, not a
 user-facing date picker. Test evidence remains `NOT_RUN`.
+
+## R17-A01-W3-11 — EXP-010.calculation (Print expense statement)
+
+- **Owner:** A01 W3. Avoid W2-owned `lib/features/expenses/expenses_page_split_01.dart`; keep the calculation and witness in the PDF service boundary.
+- **Scope:** Expose a fixture-readable immutable expense statement calculation consumed by PDF generation; verify date/status filters, same-date ID ordering, debit/credit direction for cancellation, raw totals and two-decimal currency display, plus embedded-font PDF output.
+- **Files and exact changes:**
+  - `lib/core/services/account_statement_pdf_service.dart`: add `calculateExpenseStatement` over the existing PDF row rules; sort equal-date rows by ID for deterministic output; keep raw amount values and derive debit, credit, and net totals without early rounding; make the PDF builder consume those calculation lines.
+  - `test/runtime_audit_r17_a01_w3_exp010_calculation_test.dart`: fixed USD fixtures with prior, in-range, exact inclusive end-of-day, just-after-end, draft, deleted, posted and cancelled expenses. Assert exact raw line/totals, displayed two-decimal values, PDF header and `/FontFile2`. Selector: `EXP-010 expense statement applies date, status, sign and rounding rules`. Execution remains `NOT_RUN`.
+- **Fixture oracle:** Date range 2037-02-01 through 2037-02-28 23:59:59.999999 UTC. Include cancelled `a-cancelled` 3.256 and posted `z-posted` 15.126 on Feb 1; posted boundary `m-boundary` 4.004 at `to`; just-after, draft, deleted, and prior rows are excluded. Equal-date rows sort by ID. Expected raw debit 19.13, credit 3.256, net 15.874; display `$19.13`, `$3.26`, `$15.87` with default USD precision two.
+- **Delivery status:** `SOURCE_READY` in `13fe56b4cdd224c673521de593fbbd68be32f3f2`; the selector above remains `NOT_RUN`.
+- **Boundary:** No expense persistence or W2-owned UI changes. No business amount rounding before display formatting.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
