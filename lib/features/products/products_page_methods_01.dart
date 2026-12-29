@@ -437,6 +437,7 @@ extension _ProductsPageStatePart1 on _ProductsPageState {
     if (!context.mounted) return;
     var priceListId = 'retail';
     var increase = true;
+    final requestId = 'bulk-price-${DateTime.now().microsecondsSinceEpoch}';
     final percentController = TextEditingController(text: '3');
     var submitting = false;
 
@@ -641,6 +642,7 @@ extension _ProductsPageStatePart1 on _ProductsPageState {
                             priceListId: priceListId,
                             percentage: percentage,
                             increase: increase,
+                            requestId: requestId,
                           );
                           if (!dialogContext.mounted) return;
                           Navigator.pop(dialogContext, true);

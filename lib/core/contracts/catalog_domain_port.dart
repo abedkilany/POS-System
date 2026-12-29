@@ -71,6 +71,7 @@ abstract class CatalogDomainPort {
     required double percentage,
     required bool increase,
     String unitId = 'base',
+    String? requestId,
   });
   Future<void> setProductPriceOverride({
     required String productPriceId,

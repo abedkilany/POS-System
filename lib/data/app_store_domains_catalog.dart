@@ -159,6 +159,7 @@ final class _CatalogDomain implements CatalogDomainPort {
     required double percentage,
     required bool increase,
     String unitId = 'base',
+    String? requestId,
   }) =>
       _AppStoreSplitPricingCosting(_store).bulkAdjustProductPrices(
         productIds: productIds,
@@ -166,6 +167,7 @@ final class _CatalogDomain implements CatalogDomainPort {
         percentage: percentage,
         increase: increase,
         unitId: unitId,
+        requestId: requestId,
       );
   @override
   Future<void> setProductPriceOverride({
