@@ -152,6 +152,76 @@ extension _LocalDatabaseServiceImplPart3
     await _writeRawScalarValueImmediate(key, value);
   }
 
+  Future<void> setStringWithAudit({
+    required String key,
+    required String value,
+    required String entityId,
+    required String action,
+    required String summary,
+    required String details,
+    required String userId,
+    required String userName,
+    required String storeId,
+    required String branchId,
+    required String sessionId,
+    required String traceId,
+    required String deviceId,
+    required String sourceModule,
+  }) async {
+    final db = SqliteMigrationManager.database;
+    if (_memoryStore == null && _webStore == null && _sqliteReady) {
+      if (db == null) {
+        throw StateError('SQLite settings database is unavailable.');
+      }
+      await db.transaction(() async {
+        if (SyncSqliteStore.isSqliteBackedKey(key)) {
+          await SyncSqliteStore.saveKeyJson(db, key, value);
+        } else {
+          await BusinessSqliteStore.saveKeyJson(db, key, value);
+        }
+        await AuditLogger.record(
+          entityType: 'database',
+          entityId: entityId,
+          action: action,
+          summary: summary,
+          details: details,
+          userId: userId,
+          userName: userName,
+          storeId: storeId,
+          branchId: branchId,
+          sessionId: sessionId,
+          traceId: traceId,
+          deviceId: deviceId,
+          sourceModule: sourceModule,
+          isImportant: true,
+          transactionDatabase: db,
+        );
+      });
+      _sqliteMirror[key] = value;
+      return;
+    }
+
+    // Non-SQLite stores cannot share an SQLite transaction. Preserve their
+    // existing write and audit behavior without claiming atomicity there.
+    await setString(key, value);
+    await AuditLogger.record(
+      entityType: 'database',
+      entityId: entityId,
+      action: action,
+      summary: summary,
+      details: details,
+      userId: userId,
+      userName: userName,
+      storeId: storeId,
+      branchId: branchId,
+      sessionId: sessionId,
+      traceId: traceId,
+      deviceId: deviceId,
+      sourceModule: sourceModule,
+      isImportant: true,
+    );
+  }
+
   void publishCommittedStoreProfile(String value) {
     if (_memoryStore == null && _webStore == null && _sqliteReady) {
       _sqliteMirror['store_profile_v5'] = value;

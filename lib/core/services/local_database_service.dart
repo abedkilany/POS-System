@@ -33,6 +33,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../repositories/business_repositories.dart';
 import '../repositories/inventory_reconciliation_repository.dart';
 import 'startup_timing_service.dart';
+import 'app_logging_service.dart';
 import 'web_indexed_store.dart';
 import '../../models/sale_summary.dart';
 
@@ -655,6 +656,41 @@ class LocalDatabaseService {
 
   static Future<void> setString(String key, String value) =>
       _localDatabaseServiceImplementation.setString(key, value);
+
+  /// Commits a local settings value and its audit record together when SQLite
+  /// is the active store. The caller remains responsible for refreshing views.
+  static Future<void> setStringWithAudit({
+    required String key,
+    required String value,
+    required String entityId,
+    required String action,
+    required String summary,
+    required String details,
+    required String userId,
+    required String userName,
+    required String storeId,
+    required String branchId,
+    required String sessionId,
+    required String traceId,
+    required String deviceId,
+    required String sourceModule,
+  }) =>
+      _localDatabaseServiceImplementation.setStringWithAudit(
+        key: key,
+        value: value,
+        entityId: entityId,
+        action: action,
+        summary: summary,
+        details: details,
+        userId: userId,
+        userName: userName,
+        storeId: storeId,
+        branchId: branchId,
+        sessionId: sessionId,
+        traceId: traceId,
+        deviceId: deviceId,
+        sourceModule: sourceModule,
+      );
 
   /// Publish only the already committed SQLite store-profile scalar. The
   /// business row and its outbox were written in one external transaction.
