@@ -341,6 +341,8 @@ class _QuotationDialogState extends State<_QuotationDialog> {
   Map<String, Product> _productById = const <String, Product>{};
   List<DropdownMenuItem<String>> _productItems =
       const <DropdownMenuItem<String>>[];
+  final Set<String> _appliedAddProductIntentIds = <String>{};
+  int _addProductIntentSequence = 0;
 
   @override
   void initState() {
@@ -395,7 +397,8 @@ class _QuotationDialogState extends State<_QuotationDialog> {
     super.dispose();
   }
 
-  void _addProduct(Product product) {
+  void _addProduct(Product product, {required String operationId}) {
+    if (!_appliedAddProductIntentIds.add(operationId)) return;
     final existingIndex =
         _items.indexWhere((item) => item.productId == product.id);
     setState(() {
@@ -476,6 +479,8 @@ class _QuotationDialogState extends State<_QuotationDialog> {
   }
 
   Widget _buildFormContent(BuildContext context, AppLocalizations tr) {
+    final addProductOperationId =
+        'quotation-add-${++_addProductIntentSequence}';
     return SizedBox(
       width: 720,
       child: SingleChildScrollView(
@@ -507,7 +512,9 @@ class _QuotationDialogState extends State<_QuotationDialog> {
               items: _productItems,
               onChanged: (value) {
                 final product = value == null ? null : _productById[value];
-                if (product != null) _addProduct(product);
+                if (product != null) {
+                  _addProduct(product, operationId: addProductOperationId);
+                }
               },
             ),
             const SizedBox(height: 12),
