@@ -12,7 +12,44 @@ import 'print_service.dart';
 
 final Set<String> _printingExpenseKeys = <String>{};
 
+class ExpensePdfAmounts {
+  const ExpensePdfAmounts({
+    required this.originalAmount,
+    required this.originalCurrency,
+    required this.usdReferenceAmount,
+    required this.formattedOriginalAmount,
+    required this.formattedReferenceAmount,
+  });
+
+  final double originalAmount;
+  final String originalCurrency;
+  final double usdReferenceAmount;
+  final String formattedOriginalAmount;
+  final String formattedReferenceAmount;
+}
+
 class ExpensePdfService {
+  static ExpensePdfAmounts calculateAmounts({
+    required Expense expense,
+    required StoreProfile profile,
+  }) {
+    final originalAmount = expense.originalAmount ?? expense.amount;
+    return ExpensePdfAmounts(
+      originalAmount: originalAmount,
+      originalCurrency: expense.originalCurrency,
+      usdReferenceAmount: expense.amount,
+      formattedOriginalAmount: formatCurrency(
+        originalAmount,
+        currency: expense.originalCurrency,
+        profile: profile,
+      ),
+      formattedReferenceAmount: formatUsdReferenceAmount(
+        expense.amount,
+        profile,
+      ),
+    );
+  }
+
   static Future<Uint8List> buildExpensePdf({
     required Expense expense,
     required StoreProfile profile,
@@ -24,11 +61,7 @@ class ExpensePdfService {
     final theme = await ProfessionalPdfTheme.loadTheme();
     final pdf = pw.Document(theme: theme);
 
-    final originalAmount = formatCurrency(
-      expense.originalAmount ?? expense.amount,
-      currency: expense.originalCurrency,
-    );
-    final referenceAmount = formatUsdReferenceAmount(expense.amount, profile);
+    final amounts = calculateAmounts(expense: expense, profile: profile);
     final status = _statusLabel(labels, expense);
 
     pdf.addPage(
@@ -66,8 +99,8 @@ class ExpensePdfService {
             isArabic: isArabic,
             highlightIndex: 0,
             rows: [
-              MapEntry(labels.amount, originalAmount),
-              MapEntry(labels.referenceAmount, referenceAmount),
+              MapEntry(labels.amount, amounts.formattedOriginalAmount),
+              MapEntry(labels.referenceAmount, amounts.formattedReferenceAmount),
             ],
           ),
           if (expense.notes.trim().isNotEmpty) ...[

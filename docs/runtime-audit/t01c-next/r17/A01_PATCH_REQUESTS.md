@@ -289,3 +289,14 @@ No printer dispatch or external delivery claim is made. Test evidence remains
   - `test/runtime_audit_r17_a01_w3_exp010_retry_test.dart`: controlled print outcomes cover overlap/store guard, accepted replay, definite rejection/retry, unknown replay suppression and confirmed fresh ID, plus pre-dispatch failure with zero output calls. Selector: `EXP-010 same intent suppresses accepted replay and retries rejection`. Execution remains `NOT_RUN`.
 - **Boundary:** No expense page UI, expense persistence, or printer transport changes. Same-ID accepted/unknown suppression is in-memory and limited to the 256 newest completed intents; older IDs and process restarts have no replay guarantee.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
+
+## R17-A01-W3-13 — EXP-011.calculation
+
+- **Owner:** A01 W3. Do not edit W2-owned `lib/features/expenses/expenses_page_split_01.dart`.
+- **Scope:** Make single-expense PDF amounts fixture-readable and verify original currency precision and USD-reference precision in the rendered output.
+- **Files and exact changes:**
+  - `lib/core/services/expense_pdf_service.dart`: add an immutable amount calculation consumed by PDF generation. Pass the store profile to `formatCurrency` for the original amount so the configured currency decimal precision applies.
+  - `test/runtime_audit_r17_a01_w3_exp011_calculation_test.dart`: use a posted expense with original 1,000,000 LBP and USD reference amount 11.1734; assert raw currency/amount and exact formatted strings; build the PDF and inspect its content/font markers. Selector: `EXP-011 individual expense PDF formats original and reference amounts`. Execution remains `NOT_RUN`.
+- **Fixture oracle:** With the default profile currency definitions, original amount is `LBP 1,000,000` (zero decimals) and reference value is `$11.17` (two decimals). PDF summary rows consume these exact calculated strings.
+- **Boundary:** No expense persistence or W2-owned page changes; do not round stored amounts, only format for display.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
