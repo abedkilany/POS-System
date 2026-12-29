@@ -78,6 +78,8 @@ extension _AppStoreBackupRecoveryMerge on AppStore {
     String rawJson, {
     bool markSynced = false,
   }) async {
+    requirePermission(AppPermission.backupRestore);
+    _requireSensitiveActionAuthorization(SensitiveAction.backupRestore);
     final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
     final products = (decoded['products'] as List<dynamic>? ?? [])
         .map((item) => Product.fromJson(Map<String, dynamic>.from(item as Map)))
