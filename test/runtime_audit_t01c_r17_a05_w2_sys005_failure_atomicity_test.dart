@@ -529,4 +529,196 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS005-RESTART-01 recovered identity and product survive reopening the same SQLite file',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys005-restart-',
+      );
+      final databasePath =
+          '${directory.path}${Platform.pathSeparator}recovery.sqlite';
+      var db = VentioDriftDatabase(NativeDatabase(File(databasePath)));
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-RESTART',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-OLD',
+        branchId: 'BR-R17-A05-OLD',
+        deviceId: 'DV-R17-A05-W2-RESTART',
+        deviceName: 'R17 A05 restart recovery host',
+        deviceRole: DeviceRole.host,
+        syncMode: SyncMode.localOnly,
+        activeSyncTransport: 'local',
+      );
+      await LocalDatabaseService.setString(
+        'account_auth_cache_v1',
+        jsonEncode(<String, Object?>{
+          'accountToken': 'r17-a05-restart-account-token',
+        }),
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      var store = AppStore();
+      await store.runtime.initialize();
+      HttpServer? relayServer;
+      final sockets = <WebSocket>[];
+      try {
+        final recovered = store.runtime.identity.copyWith(
+          storeId: 'ST-R17-A05-RESTART',
+          branchId: 'BR-R17-A05-RESTART',
+          hostDeviceId: store.sync.deviceId,
+          deviceToken: 'r17-a05-restart-device-token',
+          deviceRole: DeviceRole.host,
+          syncMode: SyncMode.directConnected,
+          activeSyncTransport: 'direct',
+        );
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: recovered.storeId,
+          branchId: recovered.branchId,
+          hostDeviceId: recovered.hostDeviceId,
+          deviceToken: recovered.deviceToken,
+          deviceRole: recovered.deviceRole,
+          syncMode: recovered.syncMode,
+        );
+        final product = Product(
+          id: 'R17-A05-SYS005-RESTART-PRODUCT',
+          name: 'Restart snapshot product',
+          code: 'R17-A05-RESTART',
+          price: 21,
+          cost: 8,
+          stock: 14,
+          category: 'R17 restart witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+        expect(chunks, isNotEmpty);
+        final manifest = Map<String, dynamic>.from(
+          chunks.first['snapshotManifest'] as Map,
+        );
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: identity.storeId,
+          branchId: identity.branchId,
+          hostDeviceId: identity.hostDeviceId,
+          deviceToken: identity.deviceToken,
+          deviceRole: identity.deviceRole,
+          syncMode: identity.syncMode,
+        );
+        await store.catalog.addOrUpdateProduct(
+          product.copyWith(name: 'Restart local preimage'),
+        );
+        await LocalDatabaseService.flushPendingWrites();
+
+        relayServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        relayServer.listen((request) async {
+          if (WebSocketTransformer.isUpgradeRequest(request)) {
+            final socket = await WebSocketTransformer.upgrade(request);
+            sockets.add(socket);
+            socket.listen((raw) {
+              final packet = jsonDecode(raw.toString()) as Map<String, dynamic>;
+              final kind = (packet['requestKind'] ?? '').toString();
+              if (kind.isEmpty) return;
+              final response = <String, Object?>{
+                'type': 'relay_response',
+                'requestId': packet['requestId'],
+                'ok': true,
+              };
+              if (kind == 'direct_snapshot_manifest') {
+                response.addAll(<String, Object?>{
+                  'jobId': chunks.first['jobId'],
+                  'snapshotManifest': manifest,
+                  'totalChunks': chunks.length,
+                  'snapshotFormat': chunks.first['snapshotFormat'],
+                  'snapshotVersion': chunks.first['snapshotVersion'],
+                  'snapshotKind': 'full_store',
+                  'syncGeneratedAt': chunks.first['generatedAt'],
+                  'syncGeneratedSequence': 1,
+                  'hostSnapshotGeneration': 'r17-a05-restart-generation',
+                  'snapshotGeneration': 'r17-a05-restart-generation',
+                });
+              } else if (kind == 'direct_snapshot_chunk') {
+                final ordinal = (packet['ordinal'] as num).toInt();
+                response.addAll(<String, Object?>{
+                  'ordinal': ordinal,
+                  'totalChunks': chunks.length,
+                  'chunk': chunks[ordinal],
+                });
+              }
+              socket.add(jsonEncode(response));
+            });
+          } else {
+            request.response.statusCode = HttpStatus.ok;
+            request.response.write('{"ticket":"r17-a05-restart-ticket"}');
+            await request.response.close();
+          }
+        });
+        final service = DirectControlPlaneService(
+          store,
+          client: MockClient((request) async => request.url.path ==
+                  '/api/sync/realtime-ticket'
+              ? http.Response('{"ticket":"r17-a05-restart-ticket"}', 200)
+              : http.Response('{"ok":true}', 200)),
+        );
+        final result = await service.recoverExistingStoreFromDirect(
+          VpsControlPlaneSettings(
+            enabled: true,
+            apiBaseUrl: 'http://127.0.0.1:${relayServer.port}',
+          ),
+          storeId: 'ST-R17-A05-RESTART',
+          branchId: 'BR-R17-A05-RESTART',
+        );
+        expect(result.ok, isTrue);
+        expect(result.restoredSnapshot, isTrue);
+        expect(store.runtime.identity.storeId, 'ST-R17-A05-RESTART');
+        expect(store.catalog.productById(product.id)?.name,
+            'Restart snapshot product');
+        await LocalDatabaseService.flushPendingWrites();
+
+        store.dispose();
+        await LocalDatabaseService.resetForTesting();
+        db = VentioDriftDatabase(NativeDatabase(File(databasePath)));
+        await db.initializeFoundation();
+        await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+        store = AppStore();
+        await store.runtime.initialize();
+        final reopenedIdentityRows = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).get();
+        final reopenedProductRows = await db.customSelect(
+          'SELECT payload_json FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).get();
+        expect(reopenedIdentityRows, hasLength(1));
+        expect(reopenedProductRows, hasLength(1));
+        final reopenedIdentity = jsonDecode(
+          reopenedIdentityRows.single.read<String>('value'),
+        ) as Map<String, dynamic>;
+        final reopenedProduct = jsonDecode(
+          reopenedProductRows.single.read<String>('payload_json'),
+        ) as Map<String, dynamic>;
+        expect(reopenedIdentity['storeId'], 'ST-R17-A05-RESTART');
+        expect(reopenedIdentity['branchId'], 'BR-R17-A05-RESTART');
+        expect(reopenedIdentity['deviceToken'], 'r17-a05-restart-device-token');
+        expect(store.runtime.identity.storeId, 'ST-R17-A05-RESTART');
+        expect(store.runtime.identity.branchId, 'BR-R17-A05-RESTART');
+        expect(reopenedProduct['name'], 'Restart snapshot product');
+        expect(store.catalog.productById(product.id)?.name,
+            'Restart snapshot product');
+      } finally {
+        for (final socket in sockets) {
+          await socket.close();
+        }
+        await relayServer?.close(force: true);
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
+      }
+    },
+  );
 }
