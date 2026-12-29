@@ -264,3 +264,15 @@ user-facing date picker. Test evidence remains `NOT_RUN`.
 - **Delivery status:** `SOURCE_READY` in `13fe56b4cdd224c673521de593fbbd68be32f3f2`; the selector above remains `NOT_RUN`.
 - **Boundary:** No expense persistence or W2-owned UI changes. No business amount rounding before display formatting.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
+## R17-A01-W2-14 — SUP-006.calculation (Print supplier account statement)
+
+W2 adds a supplier-focused numeric and renderer witness against the public
+`AccountStatementPdfService` calculation and supplier PDF builder. The shared
+statement service remains unchanged in this key.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `test/runtime_audit_r17_a01_w2_sup006_calculation_test.dart` | Assert fixture-derived supplier opening/running/closing balances, signed debit/credit totals, inclusive end-date row, deleted/future exclusion, currency rounding, and semantic values extracted from the production themed PDF. | W2 witness; no test execution. |
+
+No printer dispatch or external delivery claim is made. Test evidence remains
+`NOT_RUN`.
