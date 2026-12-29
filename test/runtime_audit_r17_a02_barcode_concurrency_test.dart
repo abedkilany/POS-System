@@ -711,7 +711,7 @@ void main() {
       await db.customStatement('''
         CREATE TEMP TRIGGER $triggerName
         BEFORE INSERT ON products
-        WHEN OLD.id = '${second.id}' AND NEW.barcode <> ''
+        WHEN NEW.id = '${second.id}' AND NEW.barcode <> ''
         BEGIN SELECT RAISE(ABORT, 'R17 injected second barcode write failure'); END
         ''');
       addTearDown(() => db.customStatement('DROP TRIGGER IF EXISTS $triggerName'));
