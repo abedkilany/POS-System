@@ -5,7 +5,7 @@
 ## Source trace and existing evidence
 
 - `lib/data/app_store_inventory_count_reversal_batches.dart:363-389` accepts product, warehouse, batch, delta, reason and category, but no request ID. It creates `operationId` from the current microsecond timestamp, so repeating the same input creates a new movement ID and idempotency key.
-- The writer uses that new ID for its stock movement and the accounting reference inside the adjustment transaction (`lib/data/app_store_inventory_count_reversal_batches.dart:395-505`). After commit it publishes the cache refresh and records the movement sync change (`lib/data/app_store_inventory_count_reversal_batches.dart:538-555`). Thus identical payloads on separate calls are not replay identity.
+- The writer uses that new ID for its stock movement and the accounting reference inside the adjustment transaction (`lib/data/app_store_inventory_count_reversal_batches.dart:395-505`). After commit it publishes the cache refresh and records the movement sync change (`lib/data/app_store_inventory_count_reversal_batches.dart:530-541`). Thus identical payloads on separate calls are not replay identity.
 - `lib/features/inventory/inventory_page_split_01.dart:128-173` computes a delta from a dialog and calls the writer without a retained operation ID. The dialog and caller expose no retry token or durable receipt.
 - The prior W11 expiry race witness exercises concurrent requests and checks one successful stock decrease where the second is rejected by available quantity. It does not replay the same identified intent. The R17 assignment explicitly says repeated same-input calls create distinct movements and sync events because the key is timestamp-derived.
 
