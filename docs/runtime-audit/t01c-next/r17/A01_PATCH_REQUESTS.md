@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # A01 cross-owner patch requests
 
 ## R17-A01-W1-01 — ACC-016 retry idempotency
@@ -96,3 +97,19 @@ through the embedded Arabic-font loader.
 
 The work does not derive or post a new amount and does not assert external
 printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
+=======
+# A01 patch requests and shared-file plan
+
+## R17-A01-W3-05 — ACC-017.sync
+
+- **Owner:** A01 W3, coordinated by the A01 architect. Keep the change on the A01 branch; do not modify the central ledger.
+- **Scope:** Synchronize fixed-asset creation state for authorized devices in the same company. The `fixed_assets` row and its already-mapped acquisition journal and accounting audit rows are in scope. Depreciation schedule serialization remains a separate operation and is not claimed here.
+- **Files and exact changes:**
+  - `lib/core/services/local_database_service.dart`: add `fixedAssets: fixed_assets` to both the top-level Phase 8 table registry and the public `LocalDatabaseService.phase8AccountingSnapshotTables` registry.
+  - `lib/core/services/local_database_service_impl_02.dart`: include `fixed_assets` in full snapshot replacement deletion order and Phase 8 delta upsert order. Use the existing `updated_at` delta selector and generic primary-key upsert.
+  - `lib/core/snapshot/unified_snapshot.dart`: include `fixedAssets` in the `cash_accounting` unified snapshot section.
+  - `test/runtime_audit_r17_a01_w3_acc017_sync_test.dart`: exercise create-asset full snapshot serialization, later delta capture, same-company receiver readback, foreign-store rejection, and successful delta application. Execution remains `NOT_RUN`.
+- **Existing mappings reused:** `journalEntries` and `accountingAuditLog` remain the authoritative synchronized representations of the acquisition posting and its create audit event; no second journal or audit mapping is introduced.
+- **Coordination:** W2-02 separately adds `cheques` to the same Phase 8 registry/catalog/order files. Integrate both non-overlapping collection additions together; preserve both mappings and their tests.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence is authored and remains `NOT_RUN` pending central review.
+>>>>>>> fcda488 ([skip ci] Record ACC-017 sync patch plan)
