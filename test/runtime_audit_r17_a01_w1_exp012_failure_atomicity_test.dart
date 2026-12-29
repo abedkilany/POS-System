@@ -229,4 +229,121 @@ void main() {
       expect(LocalDatabaseService.getString(typeKey), after[typeKey]);
     },
   );
+
+  test(
+    'used-category archive and unused-category removal each roll back and retry atomically',
+    () async {
+      final fixture = await M03Fixture.open();
+      addTearDown(fixture.close);
+      const categoryKey = 'expense_categories_master_v1';
+      const typeKey = 'expense_types_master_v1';
+      const keys = <String>[categoryKey, typeKey];
+      const initial = <String, String>{
+        categoryKey:
+            '[{"en":"Used","ar":"","archived":false},{"en":"Unused","ar":"","archived":false}]',
+        typeKey:
+            '{"Used":[{"en":"Travel","ar":"","archived":false}],"Unused":[{"en":"Other","ar":"","archived":false}]}',
+      };
+      await LocalDatabaseService.setScalarStringsAtomically(initial);
+      final manager = SerializedCatalogMutationStore();
+
+      Future<void> updateCatalog({
+        required void Function(Map<String, String> catalog) edit,
+      }) => manager.run<Map<String, String>, void>(
+            load: () => <String, String>{
+              categoryKey: LocalDatabaseService.getString(categoryKey)!,
+              typeKey: LocalDatabaseService.getString(typeKey)!,
+            },
+            edit: edit,
+            save: (_, catalog) =>
+                LocalDatabaseService.setScalarStringsAtomically(catalog),
+          );
+
+      void archiveUsed(Map<String, String> catalog) {
+        final categories = (jsonDecode(catalog[categoryKey]!) as List)
+            .cast<Map<String, dynamic>>();
+        categories.singleWhere((item) => item['en'] == 'Used')['archived'] =
+            true;
+        catalog[categoryKey] = jsonEncode(categories);
+      }
+
+      void deleteUnused(Map<String, String> catalog) {
+        final categories = (jsonDecode(catalog[categoryKey]!) as List)
+            .cast<Map<String, dynamic>>();
+        categories.removeWhere((item) => item['en'] == 'Unused');
+        final types = jsonDecode(catalog[typeKey]!) as Map<String, dynamic>;
+        types.remove('Unused');
+        catalog[categoryKey] = jsonEncode(categories);
+        catalog[typeKey] = jsonEncode(types);
+      }
+
+      Future<void> failOnSecondMirror(String triggerName) async {
+        await fixture.database.customStatement('''
+          CREATE TEMP TRIGGER $triggerName
+          BEFORE INSERT ON local_key_values
+          WHEN NEW.key = '$typeKey'
+          BEGIN SELECT RAISE(ABORT, 'injected category archive/remove write failure'); END
+        ''');
+      }
+
+      Future<void> dropTrigger(String triggerName) =>
+          fixture.database.customStatement('DROP TRIGGER $triggerName');
+
+      final initialSettings = await _values(fixture, 'settings', keys);
+      final initialMirror = await _values(fixture, 'local_key_values', keys);
+      await failOnSecondMirror('r17_exp015_archive_failure');
+      try {
+        await expectLater(
+          updateCatalog(edit: archiveUsed),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('injected category archive/remove write failure'))),
+        );
+        expect(await _values(fixture, 'settings', keys), initialSettings);
+        expect(await _values(fixture, 'local_key_values', keys), initialMirror);
+        expect(LocalDatabaseService.getString(categoryKey), initial[categoryKey]);
+        expect(LocalDatabaseService.getString(typeKey), initial[typeKey]);
+      } finally {
+        await dropTrigger('r17_exp015_archive_failure');
+      }
+
+      await updateCatalog(edit: archiveUsed);
+      const afterArchive = <String, String>{
+        categoryKey:
+            '[{"en":"Used","ar":"","archived":true},{"en":"Unused","ar":"","archived":false}]',
+        typeKey:
+            '{"Used":[{"en":"Travel","ar":"","archived":false}],"Unused":[{"en":"Other","ar":"","archived":false}]}',
+      };
+      expect(await _values(fixture, 'settings', keys), afterArchive);
+      expect(await _values(fixture, 'local_key_values', keys), afterArchive);
+
+      final archivedSettings = await _values(fixture, 'settings', keys);
+      final archivedMirror = await _values(fixture, 'local_key_values', keys);
+      await failOnSecondMirror('r17_exp015_remove_failure');
+      try {
+        await expectLater(
+          updateCatalog(edit: deleteUnused),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('injected category archive/remove write failure'))),
+        );
+        expect(await _values(fixture, 'settings', keys), archivedSettings);
+        expect(await _values(fixture, 'local_key_values', keys), archivedMirror);
+        expect(
+            LocalDatabaseService.getString(categoryKey), afterArchive[categoryKey]);
+        expect(LocalDatabaseService.getString(typeKey), afterArchive[typeKey]);
+      } finally {
+        await dropTrigger('r17_exp015_remove_failure');
+      }
+
+      await updateCatalog(edit: deleteUnused);
+      const afterRemoval = <String, String>{
+        categoryKey: '[{"en":"Used","ar":"","archived":true}]',
+        typeKey:
+            '{"Used":[{"en":"Travel","ar":"","archived":false}]}',
+      };
+      expect(await _values(fixture, 'settings', keys), afterRemoval);
+      expect(await _values(fixture, 'local_key_values', keys), afterRemoval);
+      expect(LocalDatabaseService.getString(categoryKey), afterRemoval[categoryKey]);
+      expect(LocalDatabaseService.getString(typeKey), afterRemoval[typeKey]);
+    },
+  );
 }
