@@ -18,6 +18,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 class _InventoryPrintPlatform extends PrintingPlatform {
   bool throwBeforeLayout = false;
   bool throwAfterFirstLayout = false;
+  bool accepted = true;
   int dispatches = 0;
 
   @override
@@ -38,7 +39,7 @@ class _InventoryPrintPlatform extends PrintingPlatform {
     if (throwAfterFirstLayout && dispatches == 1) {
       throw StateError('post-layout uncertain failure');
     }
-    return true;
+    return accepted;
   }
 
   @override
@@ -124,6 +125,27 @@ void main() {
 
       expect(layoutProduced, isFalse);
       expect(platform.dispatches, 0);
+    },
+  );
+
+  testWidgets(
+    'false platform result is reported without an automatic retry',
+    (tester) async {
+      final store = await _readyInventoryPrintStore();
+      final previousPlatform = PrintingPlatform.instance;
+      final platform = _InventoryPrintPlatform()..accepted = false;
+      PrintingPlatform.instance = platform;
+      addTearDown(() {
+        PrintingPlatform.instance = previousPlatform;
+      });
+
+      await _openWarehouseTab(tester, store);
+      await tester.tap(find.byTooltip('Print warehouse inventory'));
+      await tester.pumpAndSettle();
+
+      expect(platform.dispatches, 1);
+      expect(find.text('Print was canceled or not accepted.'), findsOneWidget);
+      expect(find.text('Print status unknown'), findsNothing);
     },
   );
 

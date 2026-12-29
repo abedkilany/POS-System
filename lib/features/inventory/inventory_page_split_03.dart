@@ -134,6 +134,7 @@ class _WarehousesTabState extends State<_WarehousesTab> {
     try {
       while (true) {
         var layoutProduced = false;
+        bool? accepted;
         try {
           await WarehouseInventoryPdfService.printWarehouseInventory(
             warehouse: warehouse,
@@ -149,7 +150,13 @@ class _WarehousesTabState extends State<_WarehousesTab> {
             context: context,
             locale: Localizations.localeOf(context),
             onLayoutProduced: () => layoutProduced = true,
+            onPrintResult: (result) => accepted = result,
           );
+          if (accepted == false && mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Print was canceled or not accepted.')),
+            );
+          }
           return;
         } catch (error) {
           if (!mounted) return;

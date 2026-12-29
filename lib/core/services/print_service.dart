@@ -68,6 +68,7 @@ class PrintService {
     required PdfPageFormat defaultFormat,
     List<String>? allowedFormats,
     void Function()? onLayoutProduced,
+    void Function(bool accepted)? onPrintResult,
   }) async {
     final formats =
         allowedFormats ?? PrintDocumentKeys.allowedFormatsFor(documentKey);
@@ -100,7 +101,7 @@ class PrintService {
       final info = await Printing.info();
       if (info.directPrint) {
         for (var copy = 0; copy < selection.copies; copy++) {
-          await Printing.directPrintPdf(
+          final accepted = await Printing.directPrintPdf(
             printer: printer,
             onLayout: onLayout,
             name: name,
@@ -108,17 +109,20 @@ class PrintService {
             usePrinterSettings: false,
             forceCustomPrintPaper: true,
           );
+          onPrintResult?.call(accepted);
+          if (!accepted) return;
         }
         return;
       }
     }
 
-    await Printing.layoutPdf(
+    final accepted = await Printing.layoutPdf(
       onLayout: onLayout,
       name: name,
       format: format,
       dynamicLayout: false,
     );
+    onPrintResult?.call(accepted);
   }
 
   static PdfPageFormat pageFormatFor(
