@@ -59,7 +59,83 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
     notifyListeners();
   }
 
-  Future<void> addOrUpdateUser(AppUser user, {String? password}) async {
+  // Request-scoped native creation uses the same authoritative commit as the
+  // audit/outbox. No password or unsalted password digest enters a receipt.
+  Future<void> _createUserWithRequest(AppUser user, String password, String requestId) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.usersManage);
+    _requireSensitiveActionAuthorization(SensitiveAction.usersManage);
+    final db = SqliteMigrationManager.database!;
+    if (user.fullName.trim().isEmpty || user.username.trim().isEmpty ||
+        password.trim().length < 6 || user.isSystem) {
+      throw ArgumentError('Valid name, username and password are required.');
+    }
+    if (_roleById(user.roleId) == null) throw ArgumentError('Role not found.');
+    final key = _createIntentKey('user', requestId)!;
+    final id = user.id.trim().isEmpty ? 'user_' + key.substring('create_intent_v1_'.length) : user.id.trim();
+    final extra = user.extraPermissions.intersection(AppPermission.all.toSet());
+    final denied = user.deniedPermissions.intersection(AppPermission.all.toSet());
+    final fingerprint = _createIntentFingerprint([
+      id, user.fullName.trim(), user.username.trim().toLowerCase(),
+      user.roleId, extra.toList()..sort(), denied.toList()..sort(), user.isActive,
+    ]);
+    AppUser? saved;
+    await _persistBusinessAndSync(db,
+      entityType: 'user', entityId: id, operation: 'create', payload: const {},
+      preparePayload: () async {
+        final raw = await BusinessSqliteStore.readEntityListJsonByKey(db, AppStore._usersKey);
+        final durableUsers = (jsonDecode(raw ?? '[]') as List)
+            .map((item) => AppUser.fromJson(Map<String, dynamic>.from(item as Map))).toList();
+        final existing = durableUsers.where((item) => item.id == id).firstOrNull;
+        if (await _isCommittedCreateIntent(db, key, fingerprint)) {
+          if (existing == null ||
+              !await _verifyPasswordAsync(password.trim(), existing.passwordHash)) {
+            throw StateError('Create request no longer matches the committed user.');
+          }
+          saved = existing;
+          return null;
+        }
+        final username = user.username.trim().toLowerCase();
+        if (existing != null ||
+            durableUsers.any((item) => item.username.trim().toLowerCase() == username)) {
+          throw ArgumentError('User ID or username already exists.');
+        }
+        final now = DateTime.now();
+        saved = AppUser(id: id, fullName: user.fullName.trim(), username: username,
+          passwordHash: await _hashPasswordAsync(password.trim()), roleId: user.roleId,
+          extraPermissions: extra, deniedPermissions: denied, isActive: user.isActive,
+          createdAt: now, updatedAt: now);
+        return saved!.toJson();
+      },
+      writeBusiness: () async {
+        final row = saved!;
+        await BusinessSqliteStore.upsertEntityPayloads(
+            db, AppStore._usersKey, [row.toJson()]);
+        await AuditLogger.record(entityType: 'user', entityId: id, action: 'create',
+          summary: 'User created', details: jsonEncode({
+            'username': row.username, 'roleId': row.roleId, 'passwordChanged': true,
+          }), userId: _activeUser?.id ?? '', userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+          sessionId: _deviceId, traceId: _deviceId, deviceId: _deviceId,
+          sourceModule: 'security', isImportant: true, transactionDatabase: db);
+        await _saveCreateIntent(db, key, fingerprint);
+      });
+    final row = saved!;
+    final index = _users.indexWhere((item) => item.id == row.id);
+    if (index == -1) {
+      _users.add(row);
+    } else {
+      _users[index] = row;
+    }
+    notifyListeners();
+  });
+
+  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId}) async {
+    if (createRequestId != null && LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null) {
+      await _createUserWithRequest(user, password ?? '', createRequestId);
+      return;
+    }
     requirePermission(AppPermission.usersManage);
     _requireSensitiveActionAuthorization(SensitiveAction.usersManage);
     if (user.fullName.trim().isEmpty || user.username.trim().isEmpty) {

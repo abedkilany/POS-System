@@ -153,4 +153,40 @@ void main() {
     expect(await _rowCount(db, 'inventory_reconciliations'), 0);
     expect(await WarehouseInventoryRepository.listBalances(db), isEmpty);
   });
+  test('AUX-072 verified pre-retirement file can restore exact legacy stock in isolated database', () async {
+    final directory = await Directory.systemTemp.createTemp('r16-legacy-recovery-');
+    final file = File('${directory.path}/legacy.sqlite');
+    final db = await _openLegacyDatabase(file: file);
+    await _insertLegacyProduct(db, id: 'r16-legacy', stock: 9);
+    final backupBefore = await db.customSelect("SELECT * FROM products WHERE id = 'r16-legacy'").getSingle();
+    final warehouseBefore = (await db.customSelect('SELECT * FROM warehouse_inventory').get()).map((row) => row.data).toList();
+    final movementsBefore = (await db.customSelect('SELECT * FROM stock_movements').get()).map((row) => row.data).toList();
+    final backup = await InventoryReconciliationRepository.retireLegacyStockWithRecovery(db);
+    expect(backup, isNotNull);
+    final backupPath = backup!;
+    expect(await File(backupPath).exists(), isTrue);
+    expect((await db.customSelect('PRAGMA table_info(products)').get()).any((row) => row.data['name'] == 'stock'), isFalse);
+    expect((await WarehouseInventoryRepository.getByIdentity(db,
+      storeId: 'w12-legacy-store', warehouseId: 'main', productId: 'r16-legacy'))?.quantity, 9);
+    expect(await InventoryReconciliationRepository.retireLegacyStockWithRecovery(db), isNull);
+    final preserved = await db.customSelect(
+      "SELECT value FROM migration_meta WHERE key = '${InventoryReconciliationRepository.legacyStockRecoveryKey}'").getSingle();
+    expect(preserved.data['value'], backup);
+    await db.close();
+    // Recovery uses a separate file, not a destructive replacement of production.
+    final restoredFile = await File(backupPath).copy('${directory.path}/restored.sqlite');
+    final restored = VentioDriftDatabase(NativeDatabase(restoredFile));
+    try {
+      final integrity = await restored.customSelect('PRAGMA quick_check').getSingle();
+      expect(integrity.data.values.single, 'ok');
+      expect((await restored.customSelect("SELECT * FROM products WHERE id = 'r16-legacy'").getSingle()).data, backupBefore.data);
+      expect((await restored.customSelect('SELECT * FROM warehouse_inventory').get()).map((row) => row.data).toList(), warehouseBefore);
+      expect((await restored.customSelect('SELECT * FROM stock_movements').get()).map((row) => row.data).toList(), movementsBefore);
+      expect(await _rowCount(restored, 'inventory_migration_adjustments'), 0);
+    } finally {
+      await restored.close();
+      await directory.delete(recursive: true);
+    }
+  });
+
 }

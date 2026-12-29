@@ -20,6 +20,8 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
     double? cashReceivedAmountInPaymentCurrency,
     String warehouseId = '',
     String warehouseName = '',
+    Future<void> Function(Sale)? beforePostingCommit,
+    void Function()? afterPostingCommit,
   }) async {
     requirePermission(AppPermission.salesCreate);
     const saleWorkflow = SaleWorkflowService();
@@ -229,8 +231,10 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
                 customer.id == sale.customerId && !customer.isDeleted)
             .firstOrNull,
         role: _currentUserRole,
+        beforeCommit: beforePostingCommit,
       );
       sale = result.sale;
+      afterPostingCommit?.call();
       stockMovements.addAll(result.stockMovements);
       _mirrorAuthoritativeStockMovements(stockMovements);
       await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
@@ -285,7 +289,7 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
     if (!saleCreateWasAtomic) {
       await _recordSaleLedger(sale, now);
     }
-    _traceSync('sales.createSale', 'record_sync_change', () {
+    if (beforePostingCommit == null) _traceSync('sales.createSale', 'record_sync_change', () {
       _recordSyncChange(
         entityType: 'sale',
         entityId: sale.id,

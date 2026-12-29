@@ -169,6 +169,78 @@ class InventoryReconciliationRepository {
         .toList(growable: false);
   }
 
+  static const legacyStockRecoveryKey = 'legacy_stock_pre_retirement_backup_v1';
+
+  /// A verified, local, pre-retirement SQLite snapshot is the explicit offline
+  /// recovery path. Never put a retired stock balance back into a live typed
+  /// inventory database, and never overwrite the recovery artifact.
+  static Future<String?> retireLegacyStockWithRecovery(VentioDriftDatabase db) async {
+    final columns = await db.customSelect('PRAGMA table_info(products)').get();
+    if (!columns.any((row) => row.data['name'] == 'stock')) {
+      await backfillFromLegacyData(db);
+      return null;
+    }
+    final files = await db.customSelect('PRAGMA database_list').get();
+    final main = files.where((row) => row.data['name'] == 'main').firstOrNull;
+    final mainPath = main?.data['file']?.toString() ?? '';
+    if (mainPath.isEmpty) {
+      throw StateError('Legacy stock retirement requires a file-backed recovery snapshot.');
+    }
+    final existing = await _metaValue(db, legacyStockRecoveryKey);
+    final isNew = existing == null || existing.isEmpty;
+    final backup = isNew
+        ? '$mainPath.pre-legacy-stock-${DateTime.now().toUtc().microsecondsSinceEpoch}.sqlite'
+        : existing!;
+    if (!backup.startsWith('$mainPath.pre-legacy-stock-') || !backup.endsWith('.sqlite')) {
+      throw StateError('Invalid legacy stock recovery location.');
+    }
+    if (isNew) {
+      // VACUUM INTO takes a consistent snapshot including committed WAL data.
+      // SQLite refuses to overwrite a nonempty destination.
+      await db.customStatement('VACUUM INTO ?', [backup]);
+    }
+    await db.customStatement('ATTACH DATABASE ? AS legacy_stock_recovery', [backup]);
+    try {
+      final integrity = await db.customSelect('PRAGMA legacy_stock_recovery.quick_check').get();
+      if (integrity.length != 1 || integrity.single.data.values.single != 'ok') {
+        throw StateError('Legacy stock recovery database failed integrity verification.');
+      }
+      final oldColumns = await db.customSelect(
+        'PRAGMA legacy_stock_recovery.table_info(products)').get();
+      if (!oldColumns.any((row) => row.data['name'] == 'stock')) {
+        throw StateError('Legacy stock recovery database has no legacy stock column.');
+      }
+      // A new preimage must exactly match the affected business data before
+      // backfill. On a resumed migration authoritative rows may have changed
+      // already, but the old stock column itself must still match.
+      final tables = isNew
+          ? ['products', 'warehouse_inventory', 'stock_movements',
+             'inventory_migration_adjustments', 'inventory_reconciliations']
+          : ['products'];
+      for (final table in tables) {
+        final fields = !isNew && table == 'products' ? 'id, stock' : '*';
+        final forward = await db.customSelect(
+          'SELECT $fields FROM main.$table EXCEPT SELECT $fields FROM legacy_stock_recovery.$table').get();
+        final backward = await db.customSelect(
+          'SELECT $fields FROM legacy_stock_recovery.$table EXCEPT SELECT $fields FROM main.$table').get();
+        if (forward.isNotEmpty || backward.isNotEmpty) {
+          throw StateError('Legacy stock recovery preimage mismatch: $table.');
+        }
+      }
+    } finally {
+      await db.customStatement('DETACH DATABASE legacy_stock_recovery');
+    }
+    if (isNew) {
+      await db.customStatement(
+        'INSERT INTO migration_meta(key,value,updated_at) VALUES (?,?,?) '
+        'ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at',
+        [legacyStockRecoveryKey, backup, DateTime.now().toUtc().toIso8601String()]);
+    }
+    await backfillFromLegacyData(db);
+    await db.dropLegacyProductStockColumn();
+    return backup;
+  }
+
   static Future<void> backfillFromLegacyData(
     VentioDriftDatabase db, {
     String? forceMarkerKey,

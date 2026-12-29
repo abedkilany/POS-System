@@ -74,13 +74,95 @@ extension _AppStoreBackupRecoveryMerge on AppStore {
     }
   }
 
+  // New explicitly selected native merge supports customer master data.
+  // Preserve the existing unselected legacy entry point without claiming
+  // it has transaction-aware stock/accounting merge semantics.
+  Future<void> _mergeSelectedCustomers(Map<String, dynamic> decoded) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.backupRestore);
+    _requireSensitiveActionAuthorization(SensitiveAction.backupRestore);
+    if (appIdentity.isClient) {
+      throw StateError('Backup merge is available on the Host device.');
+    }
+    final sourceIdentity = decoded['appIdentity'];
+    if (sourceIdentity is Map && (sourceIdentity['storeId'] ?? '').toString() != appIdentity.storeId) {
+      throw StateError('Cannot merge customers from another company.');
+    }
+    final raw = decoded['customers'];
+    if (raw is! List) throw FormatException('Customer collection is missing.');
+    final incoming = raw.map((item) =>
+      Customer.fromJson(Map<String, dynamic>.from(item as Map))).toList();
+    final seen = <String>{};
+    for (final customer in incoming) {
+      if (customer.id.trim().isEmpty || !seen.add(customer.id) ||
+          (customer.storeId.isNotEmpty && customer.storeId != appIdentity.storeId)) {
+        throw StateError('Invalid or foreign customer identity in merge.');
+      }
+    }
+    final db = SqliteMigrationManager.database!;
+    await _ensureSyncDataLoaded();
+    final staged = <({SyncChange change, SyncQueueItem? queue})>[];
+    final sequenceBefore = _syncSequence;
+    try {
+      await db.transaction(() async {
+        final durable = {for (final row in await BusinessSqliteStore.readCustomers(db)) row.id: row};
+        for (final candidate in incoming) {
+          if (candidate.id == AppStore.walkInCustomerId) continue;
+          final previous = durable[candidate.id];
+          if (previous != null && !candidate.updatedAt.isAfter(previous.updatedAt)) continue;
+          final now = DateTime.now();
+          final next = candidate.copyWith(
+            updatedAt: candidate.updatedAt.isAfter(now) ? candidate.updatedAt : now,
+            deviceId: _deviceId, lastModifiedByDeviceId: _deviceId,
+            syncStatus: 'pending', storeId: appIdentity.storeId,
+            branchId: appIdentity.branchId,
+            version: previous == null ? candidate.version :
+              (candidate.version > previous.version ? candidate.version : previous.version + 1));
+          await BusinessSqliteStore.upsertEntityPayloads(db, AppStore._customersKey, [next.toJson()]);
+          final event = _prepareSyncChange(entityType: 'customer', entityId: next.id,
+            operation: previous == null ? 'create' : 'update', payload: next.toJson());
+          staged.add(event);
+          await SyncSqliteStore.upsertSyncChange(db, event.change);
+          if (event.queue != null) await SyncSqliteStore.upsertSyncQueueItem(db, event.queue!);
+        }
+        if (staged.isNotEmpty) {
+          await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+        }
+      });
+    } catch (_) {
+      if (staged.isNotEmpty && _syncSequence > 0 &&
+          _syncSequence == staged.last.change.sequence) _syncSequence = sequenceBefore;
+      rethrow;
+    }
+    for (final event in staged) {
+      _syncChanges.add(event.change);
+      if (event.queue != null) _syncQueue.add(event.queue!);
+    }
+    _customers
+      ..clear()
+      ..addAll(await BusinessSqliteStore.readCustomers(db));
+    _normalizeCustomers();
+    notifyListeners();
+  });
+
   Future<void> mergeBackupJson(
     String rawJson, {
     bool markSynced = false,
+    Set<String>? selectedSectionIds,
   }) async {
     requirePermission(AppPermission.backupRestore);
     _requireSensitiveActionAuthorization(SensitiveAction.backupRestore);
     final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    if (selectedSectionIds != null && LocalDatabaseService.isSqliteAuthoritative && SqliteMigrationManager.database != null) {
+      if (markSynced || selectedSectionIds.length != 1 || !selectedSectionIds.contains('customers')) {
+        throw StateError('Native merge requires explicit customers selection; transactional sections use restore.');
+      }
+      await _mergeSelectedCustomers(decoded);
+      return;
+    }
+    if (selectedSectionIds != null) {
+      throw StateError('Selected customer merge requires authoritative SQLite.');
+    }
     final products = (decoded['products'] as List<dynamic>? ?? [])
         .map((item) => Product.fromJson(Map<String, dynamic>.from(item as Map)))
         .toList();

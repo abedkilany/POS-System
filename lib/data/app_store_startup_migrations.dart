@@ -111,8 +111,14 @@ extension _AppStoreSplitStartupMigrations on AppStore {
     if (!kIsWeb &&
         LocalDatabaseService.isSqliteAuthoritative &&
         AccountingService.isAvailable &&
+        !appIdentity.isClient &&
         !unifiedBatchPhase4Blocked) {
       try {
+        // Establish/recover the durable accounting outbox cursor before the
+        // startup mutation. A first boot must not baseline past a new journal.
+        // Clients consume the authoritative Host's reclassification instead
+        // of independently posting a second company journal.
+        await recoverPhase8AccountingSyncAfterStartup();
         await AccountingService.ensureInventoryAccountClassificationMigration();
         final reconciled =
             await AccountingService.reconcileInventoryAccountClassification(
@@ -123,6 +129,7 @@ extension _AppStoreSplitStartupMigrations on AppStore {
             'Inventory account classification reconciliation is blocked by a valuation mismatch.',
           );
         }
+        await recordPhase8AccountingMutationForSync();
       } catch (error, stackTrace) {
         // Reclassification is deliberately conservative. A genuine
         // inventory/GL discrepancy must never be hidden by an automatic

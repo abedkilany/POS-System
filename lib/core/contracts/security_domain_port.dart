@@ -58,7 +58,7 @@ abstract class SecurityDomainPort {
   Future<void> clearSessionUser();
   Future<void> addOrUpdateRole(UserRole role);
   Future<void> deleteRole(String id);
-  Future<void> addOrUpdateUser(AppUser user, {String? password});
+  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId});
   Future<void> deleteUser(String id);
   Future<bool> verifyAdminPassword(String password);
   Future<void> applyStoreOwnerCredentials({

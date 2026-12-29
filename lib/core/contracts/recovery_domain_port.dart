@@ -13,6 +13,7 @@ abstract class RecoveryDomainPort {
   Future<void> mergeBackupJson(
     String rawJson, {
     bool markSynced = false,
+    Set<String>? selectedSectionIds,
   });
   Future<void> importBackupJson(
     String rawJson, {

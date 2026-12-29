@@ -47,8 +47,9 @@ final class _RecoveryDomain implements RecoveryDomainPort {
   Future<void> mergeBackupJson(
     String rawJson, {
     bool markSynced = false,
+    Set<String>? selectedSectionIds,
   }) =>
-      _store._mergeBackupJson(rawJson, markSynced: markSynced);
+      _store._mergeBackupJson(rawJson, markSynced: markSynced, selectedSectionIds: selectedSectionIds);
   @override
   Future<void> importBackupJson(
     String rawJson, {

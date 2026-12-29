@@ -48,6 +48,7 @@ class SalePostingService {
     required double legacyDefaultVatRatePercent,
     Customer? customer,
     UserRole? role,
+    Future<void> Function(Sale committedDraft)? beforeCommit,
   }) async {
     var sale = draft;
     final now = draft.date;
@@ -244,6 +245,7 @@ class SalePostingService {
           ),
         );
       }
+      await beforeCommit?.call(sale);
     });
     return SalePostingResult(sale, List.unmodifiable(stockMovements));
   }

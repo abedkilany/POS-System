@@ -71,49 +71,100 @@ extension _AppStoreSplitSalesReturns on AppStore {
     String quotationId, {
     String paymentMethod = 'Cash',
     String paymentStatus = 'paid',
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     _requireAllPermissions(<String>{
-      AppPermission.quotationsManage,
-      AppPermission.salesCreate,
+      AppPermission.quotationsManage, AppPermission.salesCreate,
     });
-    final index = _saleQuotations.indexWhere((item) => item.id == quotationId);
-    if (index == -1) throw ArgumentError('Quotation not found.');
-    final quotation = _saleQuotations[index];
-    if (quotation.isDeleted) throw StateError('Quotation is deleted.');
-    if (quotation.isConverted) {
-      throw StateError('Quotation is already converted.');
+    final db = SqliteMigrationManager.database;
+    if (db == null || !LocalDatabaseService.isSqliteAuthoritative) {
+      throw StateError('Quotation conversion requires authoritative SQLite.');
     }
-    final sale = await _createSale(
-      customerName: quotation.customerName,
-      customerId: quotation.customerId,
-      items: quotation.items,
-      discount: quotation.discount,
-      originalDiscount: quotation.discount,
-      invoiceCurrency: quotation.invoiceCurrency,
-      paymentCurrency: quotation.invoiceCurrency,
-      paymentMethod: paymentMethod,
-      paymentStatus: paymentStatus,
-    );
-    final now = DateTime.now();
-    final updated = _withSyncMeta<SaleQuotation>(
-      quotation.copyWith(
-        status: 'Converted',
-        convertedSaleId: sale.id,
-        updatedAt: now,
-      ),
-      now,
-    );
-    _saleQuotations[index] = updated;
-    _recordSyncChange(
-      entityType: 'sale_quotation',
-      entityId: updated.id,
-      operation: 'convert',
-      payload: updated.toJson(),
-    );
-    await _saveDirty(saleQuotations: true, sync: true);
-    notifyListeners();
-    return sale;
-  }
+    final quotation = (await BusinessSqliteStore.readSaleQuotations(db))
+        .where((item) => item.id == quotationId).firstOrNull;
+    if (quotation == null) throw ArgumentError('Quotation not found.');
+    if (quotation.isDeleted) throw StateError('Quotation is deleted.');
+    if (quotation.isConverted) throw StateError('Quotation is already converted.');
+    await _ensureSyncDataLoaded();
+    final invoiceCounterBefore = _invoiceCounter;
+    int? sequenceBefore;
+    final staged = <({SyncChange change, SyncQueueItem? queue})>[];
+    SaleQuotation? updated;
+    var committed = false;
+    try {
+      return await _AppStoreSalesReturnsCreateSale(this).createSale(
+        customerName: quotation.customerName,
+        customerId: quotation.customerId,
+        items: quotation.items,
+        discount: quotation.discount,
+        originalDiscount: quotation.discount,
+        invoiceCurrency: quotation.invoiceCurrency,
+        paymentCurrency: quotation.invoiceCurrency,
+        paymentMethod: paymentMethod, paymentStatus: paymentStatus,
+        beforePostingCommit: (sale) async {
+          // The quote linkage, stock, journal, invoice and both outgoing
+          // business events commit together, before any optional payment.
+          final current = (await BusinessSqliteStore.readSaleQuotations(db))
+              .where((item) => item.id == quotationId).firstOrNull;
+          if (current == null || current.isDeleted || current.isConverted ||
+              current.version != quotation.version) {
+            throw StateError('Quotation changed during conversion.');
+          }
+          final now = DateTime.now();
+          final next = current.copyWith(status: 'Converted', convertedSaleId: sale.id,
+            updatedAt: now, deviceId: _deviceId, syncStatus: 'pending',
+            storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+            version: current.version + 1, lastModifiedByDeviceId: _deviceId);
+          updated = next;
+          await BusinessSqliteStore.upsertEntityPayloads(
+            db, AppStore._saleQuotationsKey, [next.toJson()]);
+          sequenceBefore = _syncSequence;
+          staged.add(_prepareSyncChange(entityType: 'sale', entityId: sale.id,
+              operation: 'create', payload: sale.toJson()));
+          staged.add(_prepareSyncChange(entityType: 'sale_quotation', entityId: next.id,
+              operation: 'convert', payload: next.toJson()));
+          for (final event in staged) {
+            await SyncSqliteStore.upsertSyncChange(db, event.change);
+            if (event.queue != null) {
+              await SyncSqliteStore.upsertSyncQueueItem(db, event.queue!);
+            }
+          }
+          await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+        },
+        afterPostingCommit: () {
+          committed = true;
+          final next = updated!;
+          final index = _saleQuotations.indexWhere((item) => item.id == quotationId);
+          if (index == -1) {
+            _saleQuotations.add(next);
+          } else {
+            _saleQuotations[index] = next;
+          }
+          for (final event in staged) {
+            _syncChanges.add(event.change);
+            if (event.queue != null) _syncQueue.add(event.queue!);
+          }
+        },
+      );
+    } catch (error) {
+      if (!committed) {
+        if (_invoiceCounter == invoiceCounterBefore + 1) {
+          _invoiceCounter = invoiceCounterBefore;
+        }
+        if (staged.isNotEmpty && sequenceBefore != null &&
+            _syncSequence == staged.last.change.sequence && _syncSequence > 0) {
+          _syncSequence = sequenceBefore!;
+        }
+      }
+      if (committed) {
+        // Post-commit payment/cache failures must not leave a draft quote
+        // or invite a second conversion. Recover the invoice from SQLite.
+        await refreshAfterDatabaseChange(AppStore._salesKey);
+        notifyListeners();
+        throw StateError('Quotation already converted; invoice ${updated!.convertedSaleId} exists. Verify payment and sync before retrying: $error');
+      }
+      rethrow;
+    }
+  });
 
   Future<void> deleteSaleQuotation(String id) async {
     requirePermission(AppPermission.quotationsManage);

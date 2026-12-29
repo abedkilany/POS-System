@@ -260,9 +260,9 @@ final class _SecurityDomain implements SecurityDomainPort {
       _AppStoreIdentityUsersAuthentication(_store).deleteRole(id);
 
   @override
-  Future<void> addOrUpdateUser(AppUser user, {String? password}) =>
+  Future<void> addOrUpdateUser(AppUser user, {String? password, String? createRequestId}) =>
       _AppStoreIdentityUsersCredentialsPersistence(_store)
-          .addOrUpdateUser(user, password: password);
+          .addOrUpdateUser(user, password: password, createRequestId: createRequestId);
 
   @override
   Future<void> deleteUser(String id) =>

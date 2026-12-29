@@ -201,13 +201,24 @@ void main() {
   });
 
   test(
-    'quotation link write failure can recover from SQLite without a second sale',
+    'QUO-002 late quotation link or outbox failure rolls back invoice stock journal and link; retry posts once',
     () async {
       final fixture = await _fixture();
       final db = SqliteMigrationManager.database!;
       final id = fixture.quotation.id;
       expect(await _customerInvoices(), isEmpty);
 
+      Future<Map<String, List<Map<String, Object?>>>> preimages() async {
+        final result = <String, List<Map<String, Object?>>>{};
+        for (final table in ['sales', 'sale_quotations', 'stock_movements', 'stock_operations',
+          'warehouse_inventory', 'inventory_batch_balances', 'journal_entries', 'journal_lines',
+          'account_transactions', 'sync_events', 'sync_queue']) {
+          result[table] = (await db.customSelect('SELECT * FROM $table').get()).map((row) => row.data).toList();
+        }
+        return result;
+      }
+      final before = await preimages();
+      final memorySales = fixture.store.commerce.sales.length;
       // Block the conversion link on either a direct update or an upsert.
       // The fixture database is local and the trigger is removed before retry.
       for (final operation in ['INSERT', 'UPDATE']) {
@@ -231,8 +242,22 @@ void main() {
         await db.customStatement('DROP TRIGGER audit_quote_link_UPDATE');
       }
 
-      final interrupted = await _customerInvoices();
-      expect(interrupted.length, lessThanOrEqualTo(1));
+      expect(await _customerInvoices(), isEmpty);
+      expect(await preimages(), before);
+      expect(fixture.store.commerce.sales.length, memorySales);
+      await db.customStatement("""
+        CREATE TEMP TRIGGER r16_quote_outbox BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type = 'sale_quotation' AND NEW.operation = 'convert'
+        BEGIN SELECT RAISE(ABORT, 'r16 quote outbox fault'); END
+        """);
+      try {
+        await expectLater(_convert(fixture.store, id), throwsA(predicate<Object>((error) =>
+          error.toString().contains('r16 quote outbox fault'))));
+      } finally {
+        await db.customStatement('DROP TRIGGER r16_quote_outbox');
+      }
+      expect(await preimages(), before);
+      expect(fixture.store.commerce.sales.length, memorySales);
       expect((await _persistedQuotation(id)).data, {
         'status': 'Draft',
         'converted_sale_id': '',
@@ -242,9 +267,6 @@ void main() {
       );
       final retry = await _convertOrAlreadyConverted(fixture.store, id);
       final invoiceId = await _expectOneConversion(id);
-      if (interrupted.isNotEmpty) {
-        expect(invoiceId, interrupted.single.read<String>('id'));
-      }
       if (retry != null) expect(retry.id, invoiceId);
     },
   );

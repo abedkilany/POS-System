@@ -208,9 +208,7 @@ extension _LocalDatabaseServiceImplPart1
         await StartupTimingService.measure(
           'retire_legacy_product_stock',
           () async {
-            await InventoryReconciliationRepository.backfillFromLegacyData(
-                activeDb);
-            await activeDb.dropLegacyProductStockColumn();
+            await InventoryReconciliationRepository.retireLegacyStockWithRecovery(activeDb);
           },
           category: 'database',
         );

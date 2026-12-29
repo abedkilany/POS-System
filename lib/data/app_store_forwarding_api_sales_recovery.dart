@@ -142,9 +142,10 @@ mixin _AppStoreForwardingApiSalesRecovery
   Future<void> _mergeBackupJson(
     String rawJson, {
     bool markSynced = false,
+    Set<String>? selectedSectionIds,
   }) =>
       _AppStoreBackupRecoveryMerge(this as AppStore)
-          .mergeBackupJson(rawJson, markSynced: markSynced);
+          .mergeBackupJson(rawJson, markSynced: markSynced, selectedSectionIds: selectedSectionIds);
 
   List<DataConflict> _detectDataConflicts() =>
       _AppStoreSyncApplyRemoteChanges(this as AppStore)._detectDataConflicts();

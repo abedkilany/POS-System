@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../core/localization/app_localizations.dart';
@@ -326,6 +327,9 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
 
   Future<void> _editUser({AppUser? user}) async {
     final tr = AppLocalizations.of(context);
+    final createRequestId = user == null
+        ? '${DateTime.now().microsecondsSinceEpoch}-${Random.secure().nextInt(1 << 32)}'
+        : null;
     final isStoreOwner = user?.isSystem == true && user?.roleId == 'admin';
     final nameController = TextEditingController(text: user?.fullName ?? '');
     final usernameController =
@@ -483,6 +487,7 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
                 Navigator.pop(
                   dialogContext,
                   _UserEditResult(
+                    createRequestId: createRequestId,
                     user: AppUser(
                       id: user?.id ?? '',
                       fullName: nameController.text,
@@ -534,7 +539,8 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
       return;
     }
     try {
-      await widget.store.security.addOrUpdateUser(result.user, password: result.password);
+      await widget.store.security.addOrUpdateUser(result.user, password: result.password,
+          createRequestId: result.createRequestId);
       if (mounted) {
         setState(() {});
         ScaffoldMessenger.of(context).showSnackBar(
@@ -560,7 +566,10 @@ class _UsersPermissionsPageState extends State<UsersPermissionsPage> {
       }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(_friendlyErrorMessage(e))),
+          SnackBar(content: Text(_friendlyErrorMessage(e)),
+            action: result.createRequestId == null ? null : SnackBarAction(
+              label: 'Retry', onPressed: () => _saveUserEditResult(
+                result, isStoreOwner: isStoreOwner))),
         );
       }
     }
@@ -764,7 +773,8 @@ class _PermissionGroup {
 }
 
 class _UserEditResult {
-  const _UserEditResult({required this.user, this.password});
+  const _UserEditResult({required this.user, this.password, this.createRequestId});
+  final String? createRequestId;
   final AppUser user;
   final String? password;
 }
