@@ -38,8 +38,9 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
 
   String get _pendingTransferStorageKey {
     final identity = widget.store.runtime.identity;
+    final actorId = widget.store.security.activeUser?.id.trim() ?? '';
     return 'pending_warehouse_transfer_v1_${identity.storeId}_'
-        '${identity.branchId}_${identity.deviceId}';
+        '${identity.branchId}_${identity.deviceId}_$actorId';
   }
 
   List<Warehouse> get _warehouses => widget.store.inventory.warehouses

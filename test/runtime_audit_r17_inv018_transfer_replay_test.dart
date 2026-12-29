@@ -104,20 +104,23 @@ void main() {
         operationReferenceId: 'AUD-T01C-R17-INV018-OPEN',
       );
 
-      Future<void> grantTransferPermission(AppStore target) =>
+      Future<void> grantTransferPermission(
+        AppStore target, {
+        String userId = 'r17-transfer-manager',
+      }) =>
           target.security.applySessionUser(
-            activeUser: const AppUser(
-              id: 'r17-transfer-manager',
+            activeUser: AppUser(
+              id: userId,
               fullName: 'R17 Transfer Manager',
-              username: 'r17-transfer-manager',
+              username: userId,
               passwordHash: '',
-              roleId: 'r17-transfer-manager-role',
+              roleId: '$userId-role',
               extraPermissions: <String>{
                 AppPermission.inventoryWarehousesManage,
                 AppPermission.inventoryCorrectionsManage,
               },
             ),
-            currentRole: 'r17-transfer-manager-role',
+            currentRole: '$userId-role',
             permissions: const <String>{
               AppPermission.inventoryWarehousesManage,
               AppPermission.inventoryCorrectionsManage,
@@ -145,7 +148,7 @@ void main() {
       const requestId = 'r17-transfer-request-1';
       final identity = store.runtime.identity;
       final pendingKey = 'pending_warehouse_transfer_v1_${identity.storeId}_'
-          '${identity.branchId}_${identity.deviceId}';
+          '${identity.branchId}_${identity.deviceId}_r17-transfer-manager';
       final pendingFingerprint = jsonEncode(<Object?>[
         source.id,
         destination.id,
@@ -247,6 +250,43 @@ void main() {
             ],
           ),
           2,
+        );
+
+        await grantTransferPermission(
+          reopened,
+          userId: 'r17-transfer-other-manager',
+        );
+        final otherActorPendingKey =
+            'pending_warehouse_transfer_v1_${identity.storeId}_'
+            '${identity.branchId}_${identity.deviceId}_'
+            'r17-transfer-other-manager';
+        expect(LocalDatabaseService.getString(otherActorPendingKey), isNull);
+        final otherActorOrder =
+            await transfer(reopened, 'r17-transfer-other-request');
+        expect(otherActorOrder.id, isNot(first.id));
+        expect(otherActorOrder.id, isNot(distinct.id));
+        expect(
+          await _warehouseQuantity('r17-transfer-replay-product', source.id),
+          4,
+        );
+        expect(
+          await _warehouseQuantity(
+            'r17-transfer-replay-product',
+            destination.id,
+          ),
+          6,
+        );
+        expect(
+          await _count(
+            'warehouse_transfer_orders',
+            "from_warehouse_id = ? AND to_warehouse_id = ? AND deleted_at = ?",
+            <Variable<Object>>[
+              Variable<String>(source.id),
+              Variable<String>(destination.id),
+              const Variable<String>(''),
+            ],
+          ),
+          3,
         );
         return true;
       });
