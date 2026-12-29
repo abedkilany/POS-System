@@ -16,7 +16,7 @@ import '../../core/services/expense_pdf_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/currency_utils.dart';
 import '../../core/utils/revision_cache.dart';
-import '../../core/utils/serialized_mutation_queue.dart';
+import '../../core/utils/serialized_catalog_mutation_store.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/expense.dart';
 import '../../models/store_profile.dart';
