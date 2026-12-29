@@ -21,10 +21,11 @@ and asking the operator before repeating an ambiguous spooler request.
 
 | Path | Planned change | Ownership / boundary |
 | --- | --- | --- |
-| `lib/core/services/print_service.dart` | Add a result-returning dispatch entry point while retaining the current `Future<void>` API for other print callers. Platform false/exception after dispatch becomes `unknown`; successful response becomes `accepted`. | A01 implementation; no exclusive cross-architect owner listed. |
+| `lib/core/services/print_service.dart` | Add a result-returning receipt path while retaining legacy exception propagation for existing print callers. The receipt path maps a false/exception after dispatch to `unknown`; successful response becomes `accepted`. | A01 implementation; no exclusive cross-architect owner listed. |
 | `lib/core/services/cash_receipt_pdf_service.dart` | Return the receipt dispatch result to the indexed UI caller. | A01 implementation; no exclusive cross-architect owner listed. |
-| `lib/features/cash/cash_history_panel.dart` | Keep overlapping-tap suppression; after unknown outcome, show uncertainty and require an explicit user choice before reprinting. | A01 indexed UI route; no exclusive cross-architect owner listed. |
+| `lib/features/cash/cash_history_panel.dart` | Keep overlapping-tap suppression; after unknown outcome, show uncertainty and require an explicit user choice before retrying; after accepted outcome, label future action Reprint and require confirmation before a separate dispatch. | A01 indexed UI route; no exclusive cross-architect owner listed. |
 | `test/runtime_audit_r12_a06_w3_csh012_retry_concurrency_test.dart` | Extend the prior route witness to exercise unknown outcome, explicit retry choice, known acceptance, later explicit reprint, and overlapping-tap suppression with a fake printer. | W2 witness update; no test execution. |
 
-No automatic retry follows an accepted result. An explicit later Reprint remains
-a new intent. Test evidence will remain `NOT_RUN`.
+No automatic retry follows an accepted result. A later same-receipt dispatch is
+a new intent only after an explicit Reprint confirmation. Test evidence will
+remain `NOT_RUN`.

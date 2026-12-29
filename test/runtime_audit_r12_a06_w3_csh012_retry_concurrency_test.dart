@@ -12,11 +12,14 @@ import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/services/print_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_history_panel.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/customer.dart';
+import 'package:ventio/models/print_settings.dart';
+import 'package:ventio/models/store_profile.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -26,6 +29,7 @@ class _R12ReceiptPrintObserver extends PrintingPlatform {
   final outputs = <Uint8List>[];
   final outcomes = <bool>[];
   Completer<void>? barrier;
+  Object? failure;
 
   @override
   Future<bool> layoutPdf(
@@ -40,6 +44,7 @@ class _R12ReceiptPrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     calls += 1;
+    if (failure != null) throw failure!;
     final held = barrier;
     if (held != null) await held.future;
     outputs.add(await onLayout(format));
@@ -74,6 +79,27 @@ Future<void> _setReceiptActor(AppStore store) async {
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test('legacy printPdf propagates platform dispatch exceptions', () async {
+    final observer = _R12ReceiptPrintObserver()
+      ..failure = StateError('R17 legacy print failure');
+    final previous = PrintingPlatform.instance;
+    PrintingPlatform.instance = observer;
+    addTearDown(() => PrintingPlatform.instance = previous);
+
+    await expectLater(
+      PrintService.printPdf(
+        context: null,
+        profile: StoreProfile.defaults,
+        documentKey: PrintDocumentKeys.cashReceipt,
+        bytes: Uint8List.fromList(<int>[37, 80, 68, 70]),
+        name: 'R17 legacy print',
+        defaultFormat: PdfPageFormat.a4,
+      ),
+      throwsStateError,
+    );
+    expect(observer.calls, 1);
+  });
 
   testWidgets(
     'AUD-T01C-R17-A01-W2-CSH012-RETRY unknown dispatch asks before retry; explicit reprints remain separate',
@@ -185,9 +211,13 @@ void main() {
       expect(find.text('Print status unknown'), findsNothing);
 
       final explicitReprint =
-          find.widgetWithText(TextButton, 'Print receipt');
+          find.widgetWithText(TextButton, 'Reprint receipt');
       expect(explicitReprint, findsOneWidget);
       await tester.tap(explicitReprint);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 2);
+      expect(find.text('Reprint receipt?'), findsOneWidget);
+      await tester.tap(find.text('Reprint'));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(observer.calls, 3);
       expect(observer.outputs, hasLength(3));

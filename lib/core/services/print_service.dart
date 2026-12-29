@@ -70,7 +70,7 @@ class PrintService {
     required PdfPageFormat defaultFormat,
     List<String>? allowedFormats,
   }) async {
-    await printPdfWithOutcome(
+    await _printPdfWithOutcome(
       context: context,
       profile: profile,
       documentKey: documentKey,
@@ -79,6 +79,7 @@ class PrintService {
       name: name,
       defaultFormat: defaultFormat,
       allowedFormats: allowedFormats,
+      mapPlatformExceptionsToUnknown: false,
     );
   }
 
@@ -91,6 +92,29 @@ class PrintService {
     required String name,
     required PdfPageFormat defaultFormat,
     List<String>? allowedFormats,
+  }) =>
+      _printPdfWithOutcome(
+        context: context,
+        profile: profile,
+        documentKey: documentKey,
+        bytes: bytes,
+        bytesBuilder: bytesBuilder,
+        name: name,
+        defaultFormat: defaultFormat,
+        allowedFormats: allowedFormats,
+        mapPlatformExceptionsToUnknown: true,
+      );
+
+  static Future<PrintDispatchOutcome> _printPdfWithOutcome({
+    required BuildContext? context,
+    required StoreProfile profile,
+    required String documentKey,
+    Uint8List? bytes,
+    Future<Uint8List> Function(PrintSelection selection)? bytesBuilder,
+    required String name,
+    required PdfPageFormat defaultFormat,
+    List<String>? allowedFormats,
+    required bool mapPlatformExceptionsToUnknown,
   }) async {
     final formats =
         allowedFormats ?? PrintDocumentKeys.allowedFormatsFor(documentKey);
@@ -132,6 +156,7 @@ class PrintService {
             if (!accepted) return PrintDispatchOutcome.unknown;
           }
         } catch (_) {
+          if (!mapPlatformExceptionsToUnknown) rethrow;
           return PrintDispatchOutcome.unknown;
         }
         return PrintDispatchOutcome.accepted;
@@ -149,6 +174,7 @@ class PrintService {
           ? PrintDispatchOutcome.accepted
           : PrintDispatchOutcome.unknown;
     } catch (_) {
+      if (!mapPlatformExceptionsToUnknown) rethrow;
       return PrintDispatchOutcome.unknown;
     }
   }
