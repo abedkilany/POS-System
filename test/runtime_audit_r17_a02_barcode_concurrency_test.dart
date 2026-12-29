@@ -706,7 +706,32 @@ void main() {
             .toList(growable: false);
       }
 
+      Future<List<String>> readQueue() async {
+        final rows = await db.customSelect(
+          '''
+          SELECT e.entity_id, e.operation, q.change_id, q.target, q.status
+          FROM sync_queue q
+          JOIN sync_events e ON e.id = q.change_id
+          WHERE e.entity_type = 'product' AND e.entity_id IN (?, ?)
+          ORDER BY e.entity_id, e.sequence, q.target
+          ''',
+          variables: <Variable<Object>>[
+            Variable<String>(first.id),
+            Variable<String>(second.id),
+          ],
+        ).get();
+        return rows
+            .map((row) =>
+                '${row.read<String>('entity_id')}|'
+                '${row.read<String>('operation')}|'
+                '${row.read<String>('change_id')}|'
+                '${row.read<String>('target')}|'
+                '${row.read<String>('status')}')
+            .toList(growable: false);
+      }
+
       final eventsBefore = await readEvents();
+      final queueBefore = await readQueue();
       final triggerName = 'r17_a02_second_barcode_write_failure';
       await db.customStatement('''
         CREATE TEMP TRIGGER $triggerName
@@ -742,6 +767,7 @@ void main() {
       expect(durable.singleWhere((item) => item.id == first.id).barcode, isEmpty);
       expect(durable.singleWhere((item) => item.id == second.id).barcode, isEmpty);
       expect(await readEvents(), eventsBefore);
+      expect(await readQueue(), queueBefore);
       final queued = await db.customSelect(
         '''
         SELECT entity_id, operation, payload_json
@@ -837,6 +863,29 @@ void main() {
             row.read<String>('operation') == 'update'),
         hasLength(1),
       );
+      final queuedUpdates = await db.customSelect(
+        '''
+        SELECT e.id, e.entity_id, e.is_synced, COUNT(q.id) AS queue_count
+        FROM sync_events e
+        LEFT JOIN sync_queue q ON q.change_id = e.id
+        WHERE e.entity_type = 'product'
+          AND e.operation = 'update'
+          AND e.entity_id IN (?, ?)
+        GROUP BY e.id, e.entity_id, e.is_synced
+        ORDER BY e.entity_id, e.sequence
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(first.id),
+          Variable<String>(second.id),
+        ],
+      ).get();
+      expect(queuedUpdates, hasLength(2));
+      for (final row in queuedUpdates) {
+        expect(
+          row.read<int>('queue_count'),
+          row.read<int>('is_synced') == 1 ? 0 : 1,
+        );
+      }
     },
   );
 }
