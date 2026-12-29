@@ -154,6 +154,18 @@ class ProductCostRepairService {
       rebuiltProducts = productUpdates.length;
     });
 
+    for (final payload in productUpdates) {
+      final productId = payload['id']?.toString() ?? '';
+      if (productId.isEmpty) continue;
+      await store.sync.recordBusinessChange(
+        entityType: 'product',
+        entityId: productId,
+        operation: 'update',
+        payload: payload,
+      );
+    }
+    await store.sync.recordPhase8AccountingMutationForSync();
+
     await store.runtime.refreshAfterDatabaseChange('products_v4');
     await store.runtime.refreshAfterDatabaseChange('product_costs_v1');
     await store.runtime.refreshAfterDatabaseChange('account_transactions_v1');

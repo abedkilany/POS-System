@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -8,6 +10,8 @@ import 'package:ventio/models/purchase_item.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
 void main() {
+  // Assigned case IDs: AUD-T01C-R17-A02-AUX015-REVERSAL
+  // Assigned case IDs: AUD-T01C-R17-A02-AUX015-SYNC
   test(
     'AUD-T01C-R17-A02-AUX015-REVERSAL: repair posts a batch-linked balancing revaluation',
     () async {
@@ -89,6 +93,24 @@ void main() {
       expect(debit, closeTo(25, 0.000001));
       expect(credit, closeTo(25, 0.000001));
       expect(lines, hasLength(2));
+
+      final syncEvent = await db.customSelect(
+        '''
+        SELECT operation, payload_json
+        FROM sync_events
+        WHERE entity_type = 'product' AND entity_id = ?
+        ORDER BY sequence DESC, created_at DESC
+        LIMIT 1
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>('r17-a02-aux015-product'),
+        ],
+      ).getSingle();
+      final syncPayload = jsonDecode(syncEvent.read<String>('payload_json'))
+          as Map<String, dynamic>;
+      expect(syncEvent.read<String>('operation'), 'update');
+      expect(syncPayload['usdCost'], closeTo(4, 0.000001));
+      expect(syncPayload['syncStatus'], 'pending');
     },
   );
 }

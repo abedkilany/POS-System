@@ -1,6 +1,24 @@
 part of 'app_store.dart';
 
 extension _AppStorePersistenceSyncCoreOutbox on AppStore {
+  Future<void> recordBusinessChange({
+    required String entityType,
+    required String entityId,
+    required String operation,
+    required Map<String, dynamic> payload,
+  }) async {
+    final db = SqliteMigrationManager.database;
+    if (db == null) throw StateError('SQLite database is not initialized.');
+    await _persistBusinessAndSync(
+      db,
+      entityType: entityType,
+      entityId: entityId,
+      operation: operation,
+      payload: payload,
+      writeBusiness: () async {},
+    );
+  }
+
   // Local, authoritative receipt for a confirmed create command. The key
   // is scoped to store/device/actor; only a digest of non-secret input is stored.
   String? _createIntentKey(String kind, String? requestId) {
