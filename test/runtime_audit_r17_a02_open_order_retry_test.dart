@@ -57,11 +57,13 @@ void main() {
           roleId: 'r17-order-editor-role',
           extraPermissions: <String>{
             AppPermission.inventoryManufacturingManage,
+            AppPermission.productsCreate,
           },
         ),
         currentRole: 'r17-order-editor-role',
         permissions: const <String>{
           AppPermission.inventoryManufacturingManage,
+          AppPermission.productsCreate,
         },
         rememberLogin: false,
       );

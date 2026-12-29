@@ -90,7 +90,8 @@ void main() {
       expect(persisted.read<String>('value'), after);
       final decoded = jsonDecode(persisted.read<String>('value')) as List;
       final slots = (decoded.single as Map<String, dynamic>)['slots'] as List;
-      expect((slots.single as Map<String, dynamic>)['productId'],
+      expect(slots, hasLength(12));
+      expect((slots.first as Map<String, dynamic>)['productId'],
           'r17-prd024-product');
       final durableAfterRetry = await snapshot();
       for (final table in <String>[

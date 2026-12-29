@@ -7,6 +7,7 @@ import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/supplier.dart';
 import 'package:ventio/models/user_role.dart';
@@ -184,6 +185,7 @@ Future<void> _grantPurchaseAccess(AppStore store) =>
         roleId: 'r17-purchase-editor-role',
         extraPermissions: <String>{
           AppPermission.purchasesManage,
+          AppPermission.productsCreate,
           AppPermission.suppliersManage,
           AppPermission.suppliersPaymentManage,
           AppPermission.cashBoxManage,
@@ -192,6 +194,7 @@ Future<void> _grantPurchaseAccess(AppStore store) =>
       currentRole: 'r17-purchase-editor-role',
       permissions: const <String>{
         AppPermission.purchasesManage,
+        AppPermission.productsCreate,
         AppPermission.suppliersManage,
         AppPermission.suppliersPaymentManage,
         AppPermission.cashBoxManage,

@@ -40,11 +40,13 @@ void main() {
           roleId: 'r17-bom-editor-role',
           extraPermissions: <String>{
             AppPermission.inventoryManufacturingManage,
+            AppPermission.productsCreate,
           },
         ),
         currentRole: 'r17-bom-editor-role',
         permissions: const <String>{
           AppPermission.inventoryManufacturingManage,
+          AppPermission.productsCreate,
         },
         rememberLogin: false,
       );

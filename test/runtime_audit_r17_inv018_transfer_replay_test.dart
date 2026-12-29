@@ -71,12 +71,14 @@ void main() {
           roleId: 'r17-transfer-manager-role',
           extraPermissions: <String>{
             AppPermission.inventoryWarehousesManage,
+            AppPermission.productsCreate,
             AppPermission.inventoryCorrectionsManage,
           },
         ),
         currentRole: 'r17-transfer-manager-role',
         permissions: const <String>{
           AppPermission.inventoryWarehousesManage,
+          AppPermission.productsCreate,
           AppPermission.inventoryCorrectionsManage,
         },
         rememberLogin: false,
@@ -117,12 +119,14 @@ void main() {
               roleId: '$userId-role',
               extraPermissions: <String>{
                 AppPermission.inventoryWarehousesManage,
+                AppPermission.productsCreate,
                 AppPermission.inventoryCorrectionsManage,
               },
             ),
             currentRole: '$userId-role',
             permissions: const <String>{
               AppPermission.inventoryWarehousesManage,
+              AppPermission.productsCreate,
               AppPermission.inventoryCorrectionsManage,
             },
             rememberLogin: false,

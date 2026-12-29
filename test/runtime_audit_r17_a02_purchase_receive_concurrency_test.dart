@@ -26,6 +26,7 @@ Future<void> _grantPurchaseAccess(AppStore store) =>
         roleId: 'r17-purchase-receiver-role',
         extraPermissions: <String>{
           AppPermission.purchasesManage,
+          AppPermission.productsCreate,
           AppPermission.suppliersManage,
           AppPermission.suppliersPaymentManage,
           AppPermission.cashBoxManage,
@@ -34,6 +35,7 @@ Future<void> _grantPurchaseAccess(AppStore store) =>
       currentRole: 'r17-purchase-receiver-role',
       permissions: const <String>{
         AppPermission.purchasesManage,
+        AppPermission.productsCreate,
         AppPermission.suppliersManage,
         AppPermission.suppliersPaymentManage,
         AppPermission.cashBoxManage,
