@@ -187,3 +187,23 @@ separate distinct-edit witness. Execution remains NOT_RUN by plan.
 - **Existing mappings reused:** `fixedAssets`, `journalEntries`, and `accountingAuditLog` remain the existing source/transport for the asset, depreciation posting, and associated audit entries. No separate depreciation journal mapping is introduced.
 - **Boundary:** This witness covers one-asset depreciation rows. It does not claim broader all-assets depreciation behavior or replace source write authorization.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence remains `NOT_RUN` pending central review.
+
+## R17-A01-W3-08 — ACC-019.sync
+
+- **Owner:** A01 W3, coordinated by the A01 architect. No source changes are planned for the W1-owned advanced journal page.
+- **Scope:** Prove that the existing all-assets depreciation operation's schedule rows synchronize across authorized same-company devices for more than one active asset. Include each linked depreciation journal and posting audit, then verify foreign-store rejection and receiver state. This is an all-assets sync witness; source serialization is already supplied by the W3-07 Phase 8 mapping.
+- **Files and exact changes:**
+  - `test/runtime_audit_r17_a01_w3_acc019_sync_test.dart`: create two depreciable assets, call `runDepreciationForAllAssets` through a deterministic period, verify both schedules and linked journals/audits in the full snapshot, create a later all-assets period delta, and verify same-company receiver application plus foreign-store rejection. Execution remains `NOT_RUN`.
+- **Existing mappings reused:** W3-07's `fixedAssetDepreciation` registry/catalog, full snapshot delete/upsert ordering, and `created_at OR deleted_at` delta selection cover all schedule rows irrespective of whether the service is called for one asset or all assets. Existing `fixedAssets`, `journalEntries`, and `accountingAuditLog` mappings remain reused.
+- **Boundary:** Do not change accounting execution policy, source write authorization, or all-assets depreciation behavior. No application UI or W1-owned file changes.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
+
+## R17-A01-W3-09 — CUS-007.calculation
+
+- **Owner:** A01 W3. Do not change account ledger widget dispatch or PDF/print transport for this numeric calculation key.
+- **Scope:** Provide a fixture-derived numeric oracle for a customer account statement's date-bounded movements, opening balance, running balances, debit/credit totals, and closing balance. Verify the customer statement PDF still renders through the bundled/validated font path.
+- **Files and exact changes:**
+  - `lib/core/services/account_statement_pdf_service.dart`: expose a small immutable calculation result used by the PDF builder, carrying ordered statement lines and opening/debit/credit/closing totals. Preserve the existing filter (exclude deleted/out-of-range rows), stable date/id order, signed running balance, and profile-specific amount formatting. Correct `_money` so negative opening/running/closing balances retain their minus sign; the prior `.abs()` discarded the customer balance direction in the PDF.
+  - `test/runtime_audit_r17_a01_w3_cus007_calculation_test.dart`: use fixed customer transaction fixtures for prior, in-range, boundary, future, and deleted rows; assert exact numeric line/sign/total values and build a PDF with an embedded theme font, asserting valid PDF output. Execution remains `NOT_RUN`.
+- **Boundary:** No changes to transaction persistence, customer ledger balance policy, print dispatch, unrelated report calculations, or shared UI. The negative-sign formatting correction is limited to account statement balance values; debit and credit columns remain nonnegative amounts.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
