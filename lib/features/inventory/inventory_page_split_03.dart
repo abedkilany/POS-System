@@ -132,25 +132,56 @@ class _WarehousesTabState extends State<_WarehousesTab> {
     if (!_printingWarehouseIds.add(warehouse.id)) return;
     if (mounted) setState(() {});
     try {
-      await WarehouseInventoryPdfService.printWarehouseInventory(
-        warehouse: warehouse,
-        rows: rows
-            .map(
-              (row) => WarehouseInventoryPdfRow(
-                product: row.product,
-                stock: row.stock,
+      while (true) {
+        var layoutProduced = false;
+        try {
+          await WarehouseInventoryPdfService.printWarehouseInventory(
+            warehouse: warehouse,
+            rows: rows
+                .map(
+                  (row) => WarehouseInventoryPdfRow(
+                    product: row.product,
+                    stock: row.stock,
+                  ),
+                )
+                .toList(growable: false),
+            profile: widget.store.runtime.profile,
+            context: context,
+            locale: Localizations.localeOf(context),
+            onLayoutProduced: () => layoutProduced = true,
+          );
+          return;
+        } catch (error) {
+          if (!mounted) return;
+          if (!layoutProduced) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Print failed before sending: $error')),
+            );
+            return;
+          }
+          final retry = await showDialog<bool>(
+            context: context,
+            builder: (dialogContext) => AlertDialog(
+              title: const Text('Print status unknown'),
+              content: Text(
+                'The PDF reached the print service, but it did not confirm '
+                'the outcome. Print this warehouse inventory again?',
               ),
-            )
-            .toList(growable: false),
-        profile: widget.store.runtime.profile,
-        context: context,
-        locale: Localizations.localeOf(context),
-      );
-    } catch (error) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.toString())),
-      );
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(true),
+                  child: const Text('Print again'),
+                ),
+              ],
+            ),
+          );
+          if (!mounted || retry != true) return;
+        }
+      }
     } finally {
       _printingWarehouseIds.remove(warehouse.id);
       if (mounted) setState(() {});

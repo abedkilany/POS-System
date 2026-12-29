@@ -67,6 +67,7 @@ class PrintService {
     required String name,
     required PdfPageFormat defaultFormat,
     List<String>? allowedFormats,
+    void Function()? onLayoutProduced,
   }) async {
     final formats =
         allowedFormats ?? PrintDocumentKeys.allowedFormatsFor(documentKey);
@@ -86,7 +87,10 @@ class PrintService {
       throw ArgumentError('Print content is missing.');
     }
 
-    Future<Uint8List> onLayout(PdfPageFormat _) async => outputBytes;
+    Future<Uint8List> onLayout(PdfPageFormat _) async {
+      onLayoutProduced?.call();
+      return outputBytes;
+    }
 
     if (selection.directPrint && configuredPrinter != null) {
       final printer = Printer(

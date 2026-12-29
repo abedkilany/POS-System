@@ -110,6 +110,7 @@ class WarehouseInventoryPdfService {
     required StoreProfile profile,
     BuildContext? context,
     Locale locale = const Locale('en'),
+    void Function()? onLayoutProduced,
   }) async {
     final safeName = warehouse.code.trim().isNotEmpty
         ? warehouse.code.trim()
@@ -130,6 +131,7 @@ class WarehouseInventoryPdfService {
       ),
       name: safeName.isEmpty ? 'warehouse-inventory' : 'inventory-$safeName',
       defaultFormat: PdfPageFormat.a4,
+      onLayoutProduced: onLayoutProduced,
     );
   }
 
