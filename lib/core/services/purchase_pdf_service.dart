@@ -14,6 +14,7 @@ import 'posted_document_snapshot_service.dart';
 import 'print_service.dart';
 
 class PurchasePdfService {
+  static final Set<String> _activePurchasePrints = <String>{};
   static const PdfColor _navy = PdfColor(0.035, 0.13, 0.25);
   static const PdfColor _gold = PdfColor(0.84, 0.61, 0.10);
   static const PdfColor _ink = PdfColor(0.08, 0.11, 0.17);
@@ -130,6 +131,8 @@ class PurchasePdfService {
     required Purchase purchase,
     required StoreProfile profile,
     Locale locale = const Locale('en'),
+    void Function()? onLayoutProduced,
+    void Function(bool accepted)? onPrintResult,
   }) async {
     await PrintService.printPdf(
       context: context,
@@ -146,7 +149,23 @@ class PurchasePdfService {
       ),
       name: purchase.purchaseNo,
       defaultFormat: PdfPageFormat.a4,
+      onLayoutProduced: onLayoutProduced,
+      onPrintResult: onPrintResult,
     );
+  }
+
+  static Future<bool> dispatchPurchasePrint({
+    required String purchaseId,
+    required Future<void> Function() dispatch,
+  }) async {
+    final key = purchaseId.trim();
+    if (key.isEmpty || !_activePurchasePrints.add(key)) return false;
+    try {
+      await dispatch();
+      return true;
+    } finally {
+      _activePurchasePrints.remove(key);
+    }
   }
 
   static pw.Widget _buildHeroHeader({

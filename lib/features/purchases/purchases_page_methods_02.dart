@@ -552,19 +552,61 @@ extension _PurchasesPageStateMethods2 on _PurchasesPageState {
 
   Future<void> _printPurchase(BuildContext context, Purchase purchase) async {
     final tr = AppLocalizations.of(context);
-    try {
-      await PurchasePdfService.printPurchase(
-        context: context,
-        purchase: purchase,
-        profile: widget.store.runtime.profile,
-        locale: tr.locale,
-      );
-    } catch (_) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr.text('pdf_action_failed'))),
-      );
-    }
+    var layoutProduced = false;
+    var printAccepted = false;
+    var printResultKnown = false;
+    var requestExplicitReprint = false;
+    final started = await PurchasePdfService.dispatchPurchasePrint(
+      purchaseId: purchase.id,
+      dispatch: () async {
+        try {
+          await PurchasePdfService.printPurchase(
+            context: context,
+            purchase: purchase,
+            profile: widget.store.runtime.profile,
+            locale: tr.locale,
+            onLayoutProduced: () => layoutProduced = true,
+            onPrintResult: (accepted) {
+              printResultKnown = true;
+              printAccepted = accepted;
+            },
+          );
+          if (printResultKnown && !printAccepted && context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(tr.text('print_failed_before_dispatch'))),
+            );
+          }
+        } catch (_) {
+          if (!context.mounted) return;
+          if (!layoutProduced || (printResultKnown && !printAccepted)) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(tr.text('print_failed_before_dispatch'))),
+            );
+            return;
+          }
+          requestExplicitReprint = await showDialog<bool>(
+                context: context,
+                builder: (dialogContext) => AlertDialog(
+                  title: Text(tr.text('print_outcome_unknown')),
+                  content: Text(tr.text('print_outcome_unknown_desc')),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(false),
+                      child: Text(tr.text('cancel')),
+                    ),
+                    FilledButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(true),
+                      child: Text(tr.text('print_again')),
+                    ),
+                  ],
+                ),
+              ) ??
+              false;
+        }
+      },
+    );
+    if (!started || !requestExplicitReprint || !context.mounted) return;
+    await _printPurchase(context, purchase);
   }
 
   Future<void> _openPurchaseDialog(BuildContext context,
