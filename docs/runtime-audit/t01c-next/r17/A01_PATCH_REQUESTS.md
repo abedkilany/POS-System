@@ -220,3 +220,19 @@ separate distinct-edit witness. Execution remains NOT_RUN by plan.
   - `test/runtime_audit_r17_a01_w3_cus007_retry_test.dart`: with a controlled `PrintingPlatform`, assert overlapping suppression, accepted replay suppression, a definite failure followed by same-ID Retry, unknown-outcome same-ID suppression and surfaced ambiguity, and a user-confirmed fresh-ID print. Execution remains `NOT_RUN`.
 - **Boundary:** No changes to transaction persistence, customer ledger state, printer behavior, or unrelated print operations. Accepted/unknown tracking is in-memory for the current service/widget lifetime; a process restart cannot prove or suppress delivery from a prior unknown outcome.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. The witness remains `NOT_RUN` pending central review.
+## R17-A01-W2-12 — EXP-017.failure_atomicity (Edit expense type)
+
+This correction retains W1's `_catalogMutations` serialization coordinator and
+its indexed catalog operations. The existing `_saveCatalog` atomic two-key
+SQLite transaction remains the commit boundary. W2 adds an actual type-manager
+fault/retry witness and makes failed legacy merge/type/category writes reload
+the durable preimage and expose a retry action.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/features/expenses/expenses_page_split_03.dart` | Preserve `_catalogMutations`; on persistence errors restore the durable category/type preimage and show a Retry action, including the legacy merge path. | A01 shared indexed catalog route; W1 serialized behavior preserved. |
+| `test/runtime_audit_r17_a01_w2_exp017_failure_atomicity_test.dart` | Drive the actual type manager; trigger failure on the second settings insert, check both preimages and visible state, invoke the UI Retry action, then check successful persisted/visible state and unchanged sync counters. | W2 witness; no test execution. |
+
+Scope is the authoritative SQLite settings transaction. No LocalDatabaseService
+implementation or non-SQLite fallback behavior is changed or claimed. Test
+evidence remains `NOT_RUN`.

@@ -155,34 +155,45 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   }
 
   Future<void> _mergeLegacyExpensesIntoCatalog() async {
-    await _catalogMutations.run<void, bool>(
-        load: () => _loadCatalog(),
-        edit: (_) async {
-          var changed = false;
-          for (final expense in widget.existingExpenses) {
-            final category = expense.category.trim();
-            final type = expense.title.trim();
-            if (category.isEmpty) continue;
-            if (!_categories.any(
-                (item) => item.en.toLowerCase() == category.toLowerCase())) {
-              _categories.add(_ExpenseCatalogItem(en: category, ar: ''));
-              changed = true;
+    try {
+      await _catalogMutations.run<void, bool>(
+          load: () => _loadCatalog(),
+          edit: (_) async {
+            var changed = false;
+            for (final expense in widget.existingExpenses) {
+              final category = expense.category.trim();
+              final type = expense.title.trim();
+              if (category.isEmpty) continue;
+              if (!_categories.any(
+                  (item) => item.en.toLowerCase() == category.toLowerCase())) {
+                _categories.add(_ExpenseCatalogItem(en: category, ar: ''));
+                changed = true;
+              }
+              final types = _typesByCategory.putIfAbsent(
+                  category, () => <_ExpenseCatalogItem>[]);
+              if (type.isNotEmpty &&
+                  !types
+                      .any((item) => item.en.toLowerCase() == type.toLowerCase())) {
+                types.add(_ExpenseCatalogItem(en: type, ar: ''));
+                changed = true;
+              }
             }
-            final types = _typesByCategory.putIfAbsent(
-                category, () => <_ExpenseCatalogItem>[]);
-            if (type.isNotEmpty &&
-                !types
-                    .any((item) => item.en.toLowerCase() == type.toLowerCase())) {
-              types.add(_ExpenseCatalogItem(en: type, ar: ''));
-              changed = true;
-            }
-          }
-          return changed;
-        },
-        save: (_, changed) async {
-          if (changed) await _saveCatalog();
-        },
-      );
+            return changed;
+          },
+          save: (_, changed) async {
+            if (changed) await _saveCatalog();
+          },
+        );
+    } catch (error) {
+      _loadCatalog();
+      if (mounted) {
+        _showCatalogSaveFailure(
+          context,
+          error,
+          onRetry: () => unawaited(_mergeLegacyExpensesIntoCatalog()),
+        );
+      }
+    }
   }
 
   Future<void> _saveCatalog() async {
@@ -437,11 +448,18 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
           if (result) await _saveCatalog();
         },
       );
-    } catch (_) {
+    } catch (error) {
       _loadCatalog();
       selectedCategory = categoryBeforeEdit;
       selectedExpenseType = typeBeforeEdit;
-      rethrow;
+      if (mounted) {
+        _showCatalogSaveFailure(
+          context,
+          error,
+          onRetry: () => unawaited(_openCategoryManager(context)),
+        );
+      }
+      return;
     }
     if (changed && mounted) setState(() {});
   }
@@ -482,12 +500,32 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
           if (result) await _saveCatalog();
         },
       );
-    } catch (_) {
+    } catch (error) {
       _loadCatalog();
       selectedExpenseType = typeBeforeEdit;
-      rethrow;
+      if (mounted) {
+        _showCatalogSaveFailure(
+          context,
+          error,
+          onRetry: () => unawaited(_openTypeManager(context)),
+        );
+      }
+      return;
     }
     if (changed && mounted) setState(() {});
+  }
+
+  void _showCatalogSaveFailure(
+    BuildContext context,
+    Object error, {
+    required VoidCallback onRetry,
+  }) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Expense catalog save failed: $error'),
+        action: SnackBarAction(label: 'Retry', onPressed: onRetry),
+      ),
+    );
   }
 
   Future<bool> _showCatalogManager({
