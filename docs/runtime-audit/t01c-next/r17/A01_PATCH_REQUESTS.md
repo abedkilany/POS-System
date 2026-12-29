@@ -134,3 +134,16 @@ selector `replaying the same supplier edit preserves one update and its sync/aud
 It snapshots the supplier row (including `updated_at` and version), sync event
 count, and flushed audit count before and after an identical replay, then has a
 separate distinct-edit witness. Execution remains NOT_RUN by plan.
+
+## R17-A01-W3-07 — ACC-018.sync
+
+- **Owner:** A01 W3, coordinated by the A01 architect. Preserve the previously recorded W2-02 cheque mapping and W3-05 fixed-asset mapping in the same Phase 8 files.
+- **Scope:** Synchronize the fixed-asset depreciation schedule rows created by one-asset depreciation, their already-mapped journal entries/audits, and later soft-deletion state when those rows are reversed. Do not claim schedule coverage through the fixed-assets row alone.
+- **Files and exact changes:**
+  - `lib/core/services/local_database_service.dart`: add `fixedAssetDepreciation: fixed_asset_depreciation` to both Phase 8 table registries.
+  - `lib/core/services/local_database_service_impl_02.dart`: delete schedule rows before journal/assets on full snapshot replacement; upsert schedule rows after `journal_entries`; capture deltas where `created_at >= cursor OR deleted_at >= cursor`, because this table has no `updated_at` column.
+  - `lib/core/snapshot/unified_snapshot.dart`: include `fixedAssetDepreciation` in the cash/accounting section after fixed assets/journals.
+  - `test/runtime_audit_r17_a01_w3_acc018_sync_test.dart`: assert one-asset schedule+journal in a full snapshot, a later schedule+journal delta, same-company receiver state, foreign-store rejection, and valid delta readback. Execution remains `NOT_RUN`.
+- **Existing mappings reused:** `fixedAssets`, `journalEntries`, and `accountingAuditLog` remain the existing source/transport for the asset, depreciation posting, and associated audit entries. No separate depreciation journal mapping is introduced.
+- **Boundary:** This witness covers one-asset depreciation rows. It does not claim broader all-assets depreciation behavior or replace source write authorization.
+- **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence remains `NOT_RUN` pending central review.
