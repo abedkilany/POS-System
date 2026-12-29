@@ -1,3 +1,14 @@
+# CURRENT RESUME — R15 / batch 19 (2026-12-29)
+
+**Current ledger: 3428 mandatory / 3129 ACCEPTED_NOT_RUN (91.2777%) / 299 open (177 PARTIAL, 111 MISSING, 11 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+- [Batch 19 decisions](CENTRAL_ACCEPTANCE_BATCH_19_2026-12-29.json), [R15 source review](R15_CENTRAL_REMEDIATION.md), [current routing](R15_OPEN_ROUTING.csv).
+- Source commits: `c36e36110d9bd623735d736033eb51af23a2596c`, `8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363`. 7 blocked rows statically accepted; 11 remain.
+- Remaining blocked: SET-001.retry_idempotency, SEC-004.retry_idempotency, QUO-002.failure_atomicity, ACC-015.sync, ACC-021.sync, ACC-022.sync, SYS-003.normal, SYS-003.permissions, SYS-043.failure_atomicity, AUX-064.sync, AUX-072.reversal.
+- No Tests/Analyzer/Build/application/Actions, PR, or main merge. All execution NOT_RUN.
+
+---
+
 # CURRENT RESUME — R14 / batch 18 (2026-12-29)
 
 **Current ledger: 3428 mandatory / 3122 ACCEPTED_NOT_RUN (91.0735%) / 306 open (177 PARTIAL, 111 MISSING, 18 BLOCKED).** T01c OPEN. All execution NOT_RUN.

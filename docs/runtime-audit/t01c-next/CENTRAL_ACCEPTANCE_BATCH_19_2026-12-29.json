@@ -1,0 +1,185 @@
+{
+  "source_revisions": [
+    "c36e36110d9bd623735d736033eb51af23a2596c",
+    "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363"
+  ],
+  "prior_ledger": "ecfbf1bdd39845f015927b8ac21f3f5f9093fe2f",
+  "execution": "NOT_RUN",
+  "accepted": [
+    {
+      "requirement_id": "MFG-001.retry_idempotency",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M02",
+        "head": "c36e36110d9bd623735d736033eb51af23a2596c",
+        "witness_ref": "c36e36110d9bd623735d736033eb51af23a2596c",
+        "requirement_id": "MFG-001.retry_idempotency",
+        "test_path": "test/runtime_audit_r15_create_intents_test.dart",
+        "selector": "MFG-001 and MFG-005 same create intent returns durable row once, distinct intent creates another",
+        "reason": "Stable request identity in the actual BOM create dialog and SQLite receipt saved with row/outbox; late outbox failure, concurrent replay, conflicting payload, reload and separate equal-valued intent are covered. Local authorized scope only, not remote exactly-once or recovery of UI token after process death. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 19; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 83,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3b8f384aef8f7d8a4b9b1c4b257a8321e647f181f34d4fd7a3b0b8cfcb0275ce"
+      }
+    },
+    {
+      "requirement_id": "MFG-005.retry_idempotency",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M02",
+        "head": "c36e36110d9bd623735d736033eb51af23a2596c",
+        "witness_ref": "c36e36110d9bd623735d736033eb51af23a2596c",
+        "requirement_id": "MFG-005.retry_idempotency",
+        "test_path": "test/runtime_audit_r15_create_intents_test.dart",
+        "selector": "MFG-001 and MFG-005 same create intent returns durable row once, distinct intent creates another",
+        "reason": "Stable request identity in actual manufacturing start dialog and SQLite receipt saved with row/outbox; late outbox failure, concurrent replay, conflicting payload, reload, distinct intent and exact create events covered. Local authorized scope only, not remote exactly-once or recovery of UI token after process death. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 19; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 83,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3b8f384aef8f7d8a4b9b1c4b257a8321e647f181f34d4fd7a3b0b8cfcb0275ce"
+      }
+    },
+    {
+      "requirement_id": "INV-006.retry_idempotency",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M02",
+        "head": "c36e36110d9bd623735d736033eb51af23a2596c",
+        "witness_ref": "c36e36110d9bd623735d736033eb51af23a2596c",
+        "requirement_id": "INV-006.retry_idempotency",
+        "test_path": "test/runtime_audit_r15_create_intents_test.dart",
+        "selector": "INV-006 same waste intent posts quantity and journal once, independent intent posts again",
+        "reason": "Actual waste dialog retains request ID for retry; SQLite receipt is in stock and journal transaction. Late receipt failure, concurrent replay, conflicting payload, reload, exact movements/journals/outbox and separate intent are asserted. Local authorized scope only. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 19; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 85,
+        "end_line": 128,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3b8f384aef8f7d8a4b9b1c4b257a8321e647f181f34d4fd7a3b0b8cfcb0275ce"
+      }
+    },
+    {
+      "requirement_id": "SYS-002.cross_module",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M03",
+        "head": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "witness_ref": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "requirement_id": "SYS-002.cross_module",
+        "test_path": "test/runtime_audit_r15_selected_restore_scope_test.dart",
+        "selector": "SYS-002 selected restore changes customers only and selected preimage restores prior state without reversing inventory",
+        "reason": "Selected customer import exercises real native restore, preserves inventory batches/balances/operations, journals, product rows and identity, and publishes restore snapshot boundary; stock replacement now gated by selection and preview identifies stock group. Bounded customer selection, not every advanced-section combination. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 19; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "end_line": 58,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7229e2a8c44779f0d9c0af27ad7aaa83c61aa7f4b8dfc0384b28a5604b8262e8"
+      }
+    },
+    {
+      "requirement_id": "SYS-002.reversal",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M03",
+        "head": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "witness_ref": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "requirement_id": "SYS-002.reversal",
+        "test_path": "test/runtime_audit_r15_selected_restore_scope_test.dart",
+        "selector": "SYS-002 selected restore changes customers only and selected preimage restores prior state without reversing inventory",
+        "reason": "Explicit recovery through exported current preimage and same selected customer restore, with exact durable customer and inventory/financial state assertions. This is selected recovery, not ledger inversion or automated universal rollback. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 19; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "end_line": 58,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7229e2a8c44779f0d9c0af27ad7aaa83c61aa7f4b8dfc0384b28a5604b8262e8"
+      }
+    },
+    {
+      "requirement_id": "SYS-043.physical_reads_writes",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M03",
+        "head": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "witness_ref": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "requirement_id": "SYS-043.physical_reads_writes",
+        "test_path": "test/runtime_audit_r15_trace_scope_test.dart",
+        "selector": "SYS-043 physical clear is trace-only and authorization is rechecked on the actual control",
+        "reason": "Actual diagnostics control filters process-local trace only; preserves nontrace lines, exact settings/local KV/events/queue/pending preimages and rejects stale callback after permission revocation. No new persistence or transport is claimed. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 19; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 69,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "39cddb698d01936f1f8f7e8ca3a2197147b4013223669ce5addba0895e5dd7a2"
+      }
+    },
+    {
+      "requirement_id": "SYS-043.restart",
+      "prior_status": "BLOCKED",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "witness": {
+        "manager": "M03",
+        "head": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "witness_ref": "8a6d521cc9829d6a22ab2b9e2ebc7a4d5a23d363",
+        "requirement_id": "SYS-043.restart",
+        "test_path": "test/runtime_audit_r15_trace_scope_test.dart",
+        "selector": "SYS-043 restart preserves durable settings and initializes an empty process-local trace",
+        "reason": "D08 retains process-local trace scope; fresh isolate initializes empty diagnostics and file-backed database reopen preserves identity and durable sentinel. No newly invented persistent trace or full process-launch execution is claimed. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R15 batch 19; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 71,
+        "end_line": 97,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "39cddb698d01936f1f8f7e8ca3a2197147b4013223669ce5addba0895e5dd7a2"
+      }
+    }
+  ],
+  "after": {
+    "ACCEPTED_NOT_RUN": 3129,
+    "BLOCKED": 11,
+    "PARTIAL": 177,
+    "MISSING": 111
+  },
+  "accepted_percent": 91.2777,
+  "open_count": 299,
+  "remaining_blocked": [
+    "SET-001.retry_idempotency",
+    "SEC-004.retry_idempotency",
+    "QUO-002.failure_atomicity",
+    "ACC-015.sync",
+    "ACC-021.sync",
+    "ACC-022.sync",
+    "SYS-003.normal",
+    "SYS-003.permissions",
+    "SYS-043.failure_atomicity",
+    "AUX-064.sync",
+    "AUX-072.reversal"
+  ]
+}
