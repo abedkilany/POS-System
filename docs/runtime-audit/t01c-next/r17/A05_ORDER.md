@@ -1,0 +1,5 @@
+# A05 — T01c R17 execution order
+
+You are the A05 architect. Scope: Backup, recovery, data actions and sync settings. 41 assigned keys, with W1=14, W2=14, W3=13.
+
+Read R17_EXECUTION_PLAN.md, A05_ASSIGNMENTS.csv and R17_SHARED_FILE_OWNERSHIP.csv in this directory at the exact central R17 plan commit. Create branch `audit/t01c/next/r17-a05` from that commit. Execute the master rules without restating the plan or asking routine clarifications. Launch three real workers, assign one key at a time per worker, review and correct every delivery before assigning its next key. Continue until all keys have concrete reviewed source/witness deliveries or precise hard blockers. Use available Luna 6 High if supported, report actual settings. Push small reviewed batches with [skip ci]. No Tests/Analyzer/Build/application/Actions or PR/main/force push. Do not modify central ledger. Publish A05_PROGRESS.csv and A05_HANDOVER.md under this directory and report exact remote head. No unverified pass claims; all execution NOT_RUN.

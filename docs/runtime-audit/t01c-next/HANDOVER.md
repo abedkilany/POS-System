@@ -1,3 +1,9 @@
+# R17 EXECUTION PLAN — 2026-12-29
+
+R17 planned, not yet executed. Central ledger remains 3139 ACCEPTED_NOT_RUN, 177 PARTIAL, 111 MISSING, 1 owner-approved non-applicable, 0 BLOCKED. Seven architect queues, 21 workers planned, 288 unique assigned keys. Read [execution plan](r17/R17_EXECUTION_PLAN.md), [assignments](r17/R17_ASSIGNMENTS.csv), [shared-file ownership](r17/R17_SHARED_FILE_OWNERSHIP.csv). Start each architect from the plan commit, not the prior base. No workers claimed active by this planning commit, no Tests/Analyzer/Build/application/Actions or main merge.
+
+---
+
 # CURRENT RESUME — R16 / batch 22 (2026-12-29)
 
 **3428 indexed pairs / 3139 ACCEPTED_NOT_RUN (91.5694% original; 91.5961% applicable) / 1 owner-approved non-applicable / 288 open (177 PARTIAL, 111 MISSING, 0 BLOCKED).** T01c remains OPEN. All execution NOT_RUN.

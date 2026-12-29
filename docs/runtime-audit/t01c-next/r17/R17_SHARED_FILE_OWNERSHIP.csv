@@ -1,0 +1,4 @@
+path,primary_editor,other_architects,rule
+lib/data/app_store_domains_security.dart,A01,A02,Other architects provide a separate exact patch request and test; do not overwrite primary editor's implementation. Central integrates requests before acceptance.
+lib/features/settings/settings_page_backup.dart,A05,A03,Other architects provide a separate exact patch request and test; do not overwrite primary editor's implementation. Central integrates requests before acceptance.
+lib/features/settings/settings_page_sections.dart,A05,A03,Other architects provide a separate exact patch request and test; do not overwrite primary editor's implementation. Central integrates requests before acceptance.
