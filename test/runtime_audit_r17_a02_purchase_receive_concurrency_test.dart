@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
@@ -26,15 +27,49 @@ Future<void> _grantPurchaseAccess(AppStore store) =>
         extraPermissions: <String>{
           AppPermission.purchasesManage,
           AppPermission.suppliersManage,
+          AppPermission.suppliersPaymentManage,
+          AppPermission.cashBoxManage,
         },
       ),
       currentRole: 'r17-purchase-receiver-role',
       permissions: const <String>{
         AppPermission.purchasesManage,
         AppPermission.suppliersManage,
+        AppPermission.suppliersPaymentManage,
+        AppPermission.cashBoxManage,
       },
       rememberLogin: false,
     );
+
+Future<void> _openCashDrawer(AppStore store) async {
+  final storeId = store.runtime.identity.storeId;
+  final branchId = store.runtime.identity.branchId;
+  final deviceId = store.sync.deviceId;
+  await AccountingService.createCashLocation(
+    name: 'R17 concurrent receipt drawer',
+    type: 'cash_drawer',
+    code: 'R17-PUR005-CASH-DRAWER',
+    isDefault: true,
+    storeId: storeId,
+    branchId: branchId,
+    deviceId: deviceId,
+    createdBy: 'R17 Purchase Receiver',
+  );
+  final row = await SqliteMigrationManager.database!.customSelect(
+    "SELECT id FROM cash_locations WHERE code = 'R17-PUR005-CASH-DRAWER' AND deleted_at = ''",
+  ).getSingle();
+  await AccountingService.openCashDrawer(
+    authorization: store,
+    drawerNo: 'R17-PUR005-CASH-DRAWER',
+    openingBalance: 0,
+    cashLocationId: row.read<String>('id'),
+    openedBy: 'R17 Purchase Receiver',
+    openedByUserId: 'r17-purchase-receiver',
+    storeId: storeId,
+    branchId: branchId,
+    deviceId: deviceId,
+  );
+}
 
 Future<Purchase> _draft(AppStore store, String suffix) =>
     store.commerce.createPurchase(
@@ -89,6 +124,9 @@ Future<Map<String, int>> _receiptCounts(String purchaseId) async {
     'receiveQueue': await count(
       "SELECT COUNT(*) AS n FROM sync_queue q JOIN sync_events e ON e.id = q.change_id WHERE e.entity_type = 'purchase' AND e.entity_id = ? AND e.operation = 'receive'",
     ),
+    'paymentCacheEvents': await count(
+      "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'payment_cache_update'",
+    ),
   };
 }
 
@@ -98,6 +136,7 @@ void main() {
   test('overlapping receipt commits one complete receipt per purchase', () async {
     final store = await support.readyPhase5SqliteStore();
     await _grantPurchaseAccess(store);
+    await _openCashDrawer(store);
     await store.commerce.addOrUpdateSupplier(const Supplier(
       id: 'r17-purchase-receive-supplier',
       name: 'R17 Receive Supplier',
@@ -112,7 +151,17 @@ void main() {
       stock: 0,
       cost: 3,
     ));
-    final first = await _draft(store, 'same');
+    var first = await _draft(store, 'same');
+    first = await store.commerce.updatePurchaseDraft(
+      purchaseId: first.id,
+      expectedVersion: first.version,
+      supplierId: 'r17-purchase-receive-supplier',
+      supplierName: 'R17 Receive Supplier',
+      items: first.items,
+      paymentStatus: 'paid',
+      paymentMethod: 'Cash',
+      paidAmount: 0,
+    );
     final independent = await _draft(store, 'independent');
 
     await Future.wait(<Future<void>>[
@@ -129,6 +178,7 @@ void main() {
       'supplierLedger': 1,
       'receiveEvents': 1,
       'receiveQueue': 1,
+      'paymentCacheEvents': 1,
     });
     expect(
       await store.inventory.totalStockFromSqlite('r17-purchase-receive-product'),
@@ -145,6 +195,7 @@ void main() {
       'supplierLedger': 1,
       'receiveEvents': 1,
       'receiveQueue': 1,
+      'paymentCacheEvents': 0,
     });
     expect(
       await store.inventory.totalStockFromSqlite('r17-purchase-receive-product'),
@@ -156,5 +207,9 @@ void main() {
     expect(source, contains('await BusinessSqliteStore.readPurchases(sqliteDb)'));
     expect(source, contains('if (authoritativePurchase.isReceived ||'));
     expect(source, contains('await _saveDirty(sync: true);'));
+    expect(
+      source.indexOf('if (authoritativePurchase.isReceived ||'),
+      lessThan(source.indexOf('await AccountingService.validatePurchasePayment(')),
+    );
   });
 }

@@ -18,12 +18,6 @@ extension _AppStorePurchasesReceipt on AppStore {
       purchase,
       settleInitialPayment: settleInitialPayment,
     );
-    await AccountingService.validatePurchasePayment(
-      paymentMethod: purchase.paymentMethod,
-      paidAmount: plannedPayment,
-      deviceId: purchase.deviceId,
-      branchId: purchase.branchId,
-    );
     final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
       final now = DateTime.now();
@@ -103,6 +97,14 @@ extension _AppStorePurchasesReceipt on AppStore {
           receiptAlreadyCompleted = true;
           return;
         }
+        // Validate cash availability only after this transaction confirms the
+        // draft is still receivable, so overlapping retries observe completion.
+        await AccountingService.validatePurchasePayment(
+          paymentMethod: authoritativePurchase.paymentMethod,
+          paidAmount: plannedPayment,
+          deviceId: authoritativePurchase.deviceId,
+          branchId: authoritativePurchase.branchId,
+        );
         final ensuredUnifiedCutovers = <String>{};
         await BusinessSqliteStore.upsertEntityPayloads(
           sqliteDb,
@@ -324,6 +326,12 @@ extension _AppStorePurchasesReceipt on AppStore {
       notifyListeners();
       return;
     }
+    await AccountingService.validatePurchasePayment(
+      paymentMethod: purchase.paymentMethod,
+      paidAmount: plannedPayment,
+      deviceId: purchase.deviceId,
+      branchId: purchase.branchId,
+    );
     final now = DateTime.now();
     final received = _withSyncMeta<Purchase>(
       purchase.copyWith(status: 'Received'),
