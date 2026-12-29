@@ -230,18 +230,14 @@ void main() {
   );
 
   test(
-    'a failed product event write is rolled back or recovered by the next dirty save',
+    'AUD-T01C-R17-A02-PRD001-FA-01 product create rolls back cache, SQLite, and outbox on event failure and retries once',
     () async {
       final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
       final db = SqliteMigrationManager.database!;
       final first = support.phase5Product(
         id: 'audit-outbox-failed-product',
         code: 'AUD-OUTBOX-FAILED',
-        stock: 0,
-      );
-      final second = support.phase5Product(
-        id: 'audit-outbox-later-product',
-        code: 'AUD-OUTBOX-LATER',
         stock: 0,
       );
 
@@ -267,39 +263,34 @@ void main() {
           ).getSingleOrNull();
 
       expect(await _productEvents(first.id), isEmpty);
-      final firstProductAfterFailure = await persistedProduct(first.id);
-      await store.catalog.addOrUpdateProduct(second);
-      final laterEvents = await _productEvents(second.id);
-      expect(laterEvents, hasLength(1));
-      expect(laterEvents.single.read<String>('operation'), 'create');
+      expect(await persistedProduct(first.id), isNull);
+      expect(store.catalog.products.any((item) => item.id == first.id), isFalse);
 
-      final firstProductAfterNextSave = await persistedProduct(first.id);
-      final recoveredEvents = await _productEvents(first.id);
-      if (firstProductAfterFailure == null && firstProductAfterNextSave == null) {
-        expect(
-          recoveredEvents,
-          isEmpty,
-          reason: 'Both product and event rolled back.',
-        );
-      } else {
-        expect(firstProductAfterNextSave?.data, {
-          'name': first.name,
-          'code': first.code,
-        });
-        expect(recoveredEvents, hasLength(1));
-        expect(recoveredEvents.single.read<String>('operation'), 'create');
-        final payload = jsonDecode(
-          recoveredEvents.single.read<String>('payload_json'),
-        ) as Map<String, dynamic>;
-        expect((payload['id'], payload['name'], payload['code']),
-            (first.id, first.name, first.code));
-        expect(
-          recoveredEvents.single.read<int>('sequence'),
-          lessThan(laterEvents.single.read<int>('sequence')),
-        );
-      }
+      await store.catalog.addOrUpdateProduct(first);
+      final retriedProduct = await persistedProduct(first.id);
+      expect(retriedProduct?.data, {'name': first.name, 'code': first.code});
+      final retriedEvents = await _productEvents(first.id);
+      expect(retriedEvents, hasLength(1));
+      expect(retriedEvents.single.read<String>('operation'), 'create');
+      final pendingRow = await db.customSelect(
+        'SELECT COUNT(*) AS count FROM pending_sync_changes WHERE event_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(retriedEvents.single.read<String>('id')),
+        ],
+      ).getSingle();
+      expect(
+        pendingRow.read<int>('count'),
+        retriedEvents.single.read<int>('is_synced') == 1 ? 0 : 1,
+      );
+      final payload = jsonDecode(
+        retriedEvents.single.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      expect((payload['id'], payload['name'], payload['code']),
+          (first.id, first.name, first.code));
+      expect(store.catalog.products.singleWhere((item) => item.id == first.id).code,
+          first.code);
+      expect(await _productEvents(first.id), hasLength(1));
       expect(await store.inventory.totalStockFromSqlite(first.id), 0);
-      expect(await store.inventory.totalStockFromSqlite(second.id), 0);
     },
   );
 }

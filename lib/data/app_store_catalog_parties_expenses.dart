@@ -138,6 +138,24 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
         'isCreate': isCreate
       },
     );
+    final sqliteDb = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      if (sqliteDb == null) {
+        throw StateError('Product database is unavailable.');
+      }
+      await _persistBusinessAndSync(
+        sqliteDb,
+        entityType: 'product',
+        entityId: syncedProduct.id,
+        operation: isCreate ? 'create' : 'update',
+        payload: syncedProduct.toJson(),
+        writeBusiness: () => BusinessSqliteStore.upsertEntityPayloads(
+          sqliteDb,
+          AppStore._productsKey,
+          <Map<String, dynamic>>[syncedProduct.toJson()],
+        ),
+      );
+    }
     if (isCreate) {
       _products.add(syncedProduct);
       _indexProductAt(_products.length - 1, syncedProduct);
@@ -157,23 +175,35 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
       _ensureProductCostEntries(product: syncedProduct);
     }, metadata: <String, Object?>{'productId': syncedProduct.id});
     _traceSync(section, 'ensure_costing_history', _ensureCostingMethodHistory);
-    _traceSync(section, 'record_sync_change', () {
-      _recordSyncChange(
-        entityType: 'product',
-        entityId: syncedProduct.id,
-        operation: isCreate ? 'create' : 'update',
-        payload: syncedProduct.toJson(),
-      );
-    }, metadata: <String, Object?>{
-      'productId': syncedProduct.id,
-      'isCreate': isCreate
-    });
-    await _traceAsync(
-        section, 'save_dirty', () => _saveDirty(products: true, sync: true),
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      await _traceAsync(
+        section,
+        'save_derived_dirty',
+        () => _saveDirty(products: false, sync: false),
         metadata: <String, Object?>{
           'productId': syncedProduct.id,
-          'isCreate': isCreate
-        });
+          'isCreate': isCreate,
+        },
+      );
+    } else {
+      _traceSync(section, 'record_sync_change', () {
+        _recordSyncChange(
+          entityType: 'product',
+          entityId: syncedProduct.id,
+          operation: isCreate ? 'create' : 'update',
+          payload: syncedProduct.toJson(),
+        );
+      }, metadata: <String, Object?>{
+        'productId': syncedProduct.id,
+        'isCreate': isCreate
+      });
+      await _traceAsync(
+          section, 'save_dirty', () => _saveDirty(products: true, sync: true),
+          metadata: <String, Object?>{
+            'productId': syncedProduct.id,
+            'isCreate': isCreate
+          });
+    }
     if (isCreate && requestedInitialStock > 0.000001) {
       await _createOpeningStockForNewProduct(
         syncedProduct,
