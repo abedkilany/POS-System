@@ -105,13 +105,13 @@ class CashReceiptPdfService {
     return pdf.save();
   }
 
-  static Future<void> printReceipt({
+  static Future<PrintDispatchOutcome> printReceipt({
     BuildContext? context,
     required CashLedgerTransaction transaction,
     required StoreProfile profile,
     Locale locale = const Locale('en'),
   }) async {
-    await PrintService.printPdf(
+    return PrintService.printPdfWithOutcome(
       context: context,
       profile: profile,
       documentKey: PrintDocumentKeys.cashReceipt,

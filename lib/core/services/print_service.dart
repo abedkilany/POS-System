@@ -22,6 +22,8 @@ class PrintSelection {
   final int copies;
 }
 
+enum PrintDispatchOutcome { accepted, unknown }
+
 /// Centralizes the print preference behavior used by every non-barcode print
 /// action. Barcode labels intentionally keep their own specialized workflow.
 class PrintService {
@@ -68,6 +70,28 @@ class PrintService {
     required PdfPageFormat defaultFormat,
     List<String>? allowedFormats,
   }) async {
+    await printPdfWithOutcome(
+      context: context,
+      profile: profile,
+      documentKey: documentKey,
+      bytes: bytes,
+      bytesBuilder: bytesBuilder,
+      name: name,
+      defaultFormat: defaultFormat,
+      allowedFormats: allowedFormats,
+    );
+  }
+
+  static Future<PrintDispatchOutcome> printPdfWithOutcome({
+    required BuildContext? context,
+    required StoreProfile profile,
+    required String documentKey,
+    Uint8List? bytes,
+    Future<Uint8List> Function(PrintSelection selection)? bytesBuilder,
+    required String name,
+    required PdfPageFormat defaultFormat,
+    List<String>? allowedFormats,
+  }) async {
     final formats =
         allowedFormats ?? PrintDocumentKeys.allowedFormatsFor(documentKey);
     final selection = await resolveSelection(
@@ -95,26 +119,38 @@ class PrintService {
       );
       final info = await Printing.info();
       if (info.directPrint) {
-        for (var copy = 0; copy < selection.copies; copy++) {
-          await Printing.directPrintPdf(
-            printer: printer,
-            onLayout: onLayout,
-            name: name,
-            format: format,
-            usePrinterSettings: false,
-            forceCustomPrintPaper: true,
-          );
+        try {
+          for (var copy = 0; copy < selection.copies; copy++) {
+            final accepted = await Printing.directPrintPdf(
+              printer: printer,
+              onLayout: onLayout,
+              name: name,
+              format: format,
+              usePrinterSettings: false,
+              forceCustomPrintPaper: true,
+            );
+            if (!accepted) return PrintDispatchOutcome.unknown;
+          }
+        } catch (_) {
+          return PrintDispatchOutcome.unknown;
         }
-        return;
+        return PrintDispatchOutcome.accepted;
       }
     }
 
-    await Printing.layoutPdf(
-      onLayout: onLayout,
-      name: name,
-      format: format,
-      dynamicLayout: false,
-    );
+    try {
+      final accepted = await Printing.layoutPdf(
+        onLayout: onLayout,
+        name: name,
+        format: format,
+        dynamicLayout: false,
+      );
+      return accepted
+          ? PrintDispatchOutcome.accepted
+          : PrintDispatchOutcome.unknown;
+    } catch (_) {
+      return PrintDispatchOutcome.unknown;
+    }
   }
 
   static PdfPageFormat pageFormatFor(

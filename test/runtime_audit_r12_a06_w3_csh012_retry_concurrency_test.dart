@@ -24,6 +24,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 class _R12ReceiptPrintObserver extends PrintingPlatform {
   int calls = 0;
   final outputs = <Uint8List>[];
+  final outcomes = <bool>[];
   Completer<void>? barrier;
 
   @override
@@ -42,7 +43,7 @@ class _R12ReceiptPrintObserver extends PrintingPlatform {
     final held = barrier;
     if (held != null) await held.future;
     outputs.add(await onLayout(format));
-    return true;
+    return outcomes.isEmpty ? true : outcomes.removeAt(0);
   }
 
   @override
@@ -75,7 +76,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'CSH-012 receipt suppresses overlapping taps and allows a later explicit reprint',
+    'AUD-T01C-R17-A01-W2-CSH012-RETRY unknown dispatch asks before retry; explicit reprints remain separate',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -136,7 +137,8 @@ void main() {
       }))!;
 
       final observer = _R12ReceiptPrintObserver()
-        ..barrier = Completer<void>();
+        ..barrier = Completer<void>()
+        ..outcomes.addAll(<bool>[false, true, true]);
       final previous = PrintingPlatform.instance;
       PrintingPlatform.instance = observer;
       addTearDown(() => PrintingPlatform.instance = previous);
@@ -175,13 +177,20 @@ void main() {
       observer.barrier!.complete();
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(observer.calls, 1);
+      expect(find.text('Print status unknown'), findsOneWidget);
+      expect(find.text('Print again'), findsOneWidget);
+      await tester.tap(find.text('Print again'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 2);
+      expect(find.text('Print status unknown'), findsNothing);
+
       final explicitReprint =
           find.widgetWithText(TextButton, 'Print receipt');
       expect(explicitReprint, findsOneWidget);
       await tester.tap(explicitReprint);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      expect(observer.calls, 2);
-      expect(observer.outputs, hasLength(2));
+      expect(observer.calls, 3);
+      expect(observer.outputs, hasLength(3));
       expect(observer.outputs.every((bytes) =>
           String.fromCharCodes(bytes.take(5)) == '%PDF-'), isTrue);
 

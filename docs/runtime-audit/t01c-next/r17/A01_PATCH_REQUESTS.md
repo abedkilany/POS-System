@@ -1,102 +1,3 @@
-# A01 cross-owner patch requests
-
-## R17-A01-W1-01 — ACC-016 retry idempotency
-
-Primary owner: A03 (`lib/data/app_store_persistence_sync_core_maintenance.dart`).
-
-`_AccountingSettingsTabState._updateDefaultTaxProfile` in
-`lib/features/accounting/accounting_page_settings.dart:70-83` sends the full
-current profile list and selected default through
-`AccountingDomainPort.updateTaxConfiguration`. Replaying an unchanged
-selection currently rebuilds the profile snapshot, records another
-`store_profile` sync change, calls `_saveDirty(storeProfile: true, sync: true)`,
-and for the standard profile writes the same legacy VAT setting again.
-
-Please add a semantic no-op guard inside
-`_AppStorePersistenceSyncCoreMaintenance.updateTaxConfiguration`, after input
-normalization and requested-default validation but before assigning
-`_storeProfile`, `_recordSyncChange`, `_saveDirty`, or
-`AccountingService.updateDefaultVatRatePercent`. Return only when normalized
-profile fields and the selected default match the persisted profile and the
-tax configuration is already at its current configured version. Keep the
-initial migration from an unconfigured legacy profile active. This avoids
-repeated sync/audit/persistence side effects while preserving legitimate
-changes.
-
-Witness proposal: `test/runtime_audit_r17_a01_w1_acc016_retry_test.dart`,
-selector `replaying the selected default tax profile preserves state without a second sync event`.
-It calls the same domain method used by the indexed UI route twice with the
-same three profiles/default selection, then compares the profile JSON and
-durable `store_profile` sync event count. Execution remains NOT_RUN by plan.
-
-## R17-A01-W2-02 — ACC-012.sync (Settle cheque)
-
-The R17 shared-file ownership manifest does not assign these paths to another
-architect. W2 proposes these narrowly scoped edits so the existing Phase 8
-accounting transport carries the exact cheque row changed by `settleCheque`:
-
-| Path | Planned change | Ownership / boundary |
-| --- | --- | --- |
-| `lib/core/services/local_database_service.dart` | Add the `cheques` collection to both Phase 8 snapshot table maps. | A01 implementation; no exclusive cross-architect owner listed. |
-| `lib/core/snapshot/unified_snapshot.dart` | Include `cheques` in the existing cash/accounting snapshot section. | A01 implementation; no exclusive cross-architect owner listed. |
-| `lib/core/services/local_database_service_impl_02.dart` | Add `cheques` to full-snapshot delete/insert order and receiver insert order; retain generic updated-at delta capture and upsert behavior. | A01 implementation; no exclusive cross-architect owner listed. |
-| `test/runtime_audit_r17_a01_w2_acc012_sync_test.dart` | Add a source-to-same-company-receiver settlement-status delta witness and a foreign-company rejection assertion. | W2 witness; no test execution. |
-
-No transport, company identity, permission, or dataset behavior outside cheque
-row delivery is in scope. The receiving route's existing store-id check remains
-the company-isolation guard. Test evidence will remain `NOT_RUN`.
-
-## R17-A01-W2-05 — ACC-014.reversal (Close accounting period)
-
-No source implementation patch is proposed for this key. The indexed close
-route sets a period to `closed`, stores `closed_at` and `closed_by`, and appends
-a `close_period` audit row. The service exposes no reopen or same-period
-compensation method, and the accounting-period UI offers close only. Existing
-behavior also uses the closed status to block journal reversal. Reopening would
-remove that guard, so it cannot be inferred as a safe implementation detail.
-
-The only planned artifact is
-`test/runtime_audit_r17_a01_w2_acc014_reversal_test.dart`, which records the
-closed status, closure metadata and original audit row, then checks that a
-repeated close does not duplicate or erase them. This is a bounded source/state
-witness, not reversal coverage. The exact owner decision remains whether a
-closed period may be reopened while preserving closure history, or must be
-corrected only through forward postings in a later/open period. Test evidence
-will remain `NOT_RUN`.
-
-## R17-A01-W2-06 — CSH-011.calculation (Print shift report)
-
-The R17 shared-file ownership manifest does not assign these paths to another
-architect. W2 proposes extracting the exact cash-in/cash-out aggregation used
-by the cash-shift PDF table into a small typed value object. The focused test
-will derive expected totals directly from its fixture and call the production
-PDF builder, which loads the embedded font theme.
-
-| Path | Planned change | Ownership / boundary |
-| --- | --- | --- |
-| `lib/core/services/cash_shift_report_pdf_service.dart` | Route the summary-table totals through a deterministic `CashShiftReportTotals` value computed from movements. | A01 implementation; no exclusive cross-architect owner listed. |
-| `test/runtime_audit_r17_a01_w2_csh011_calculation_test.dart` | Assert exact fixture-derived amounts and build the production summary/detail PDFs. | W2 witness; no test execution. |
-
-The work is limited to report calculation and rendering inputs; print dispatch
-and external delivery remain outside the value oracle. Test evidence will
-remain `NOT_RUN`.
-
-## R17-A01-W2-07 — CSH-012.calculation (Print cash transaction receipt)
-
-The R17 shared-file ownership manifest does not assign these paths to another
-architect. W2 proposes a small typed receipt field projection for the existing
-persisted transaction amount, currency, reference and direction. The focused
-test will assert exact fixture values and build the production receipt PDF
-through the embedded Arabic-font loader.
-
-| Path | Planned change | Ownership / boundary |
-| --- | --- | --- |
-| `lib/core/services/cash_receipt_pdf_service.dart` | Route amount/currency, reference and direction rendering through `CashReceiptPdfFields.fromTransaction`. | A01 implementation; no exclusive cross-architect owner listed. |
-| `test/runtime_audit_r17_a01_w2_csh012_calculation_test.dart` | Assert exact persisted receipt fields and build the production PDF artifact. | W2 witness; no test execution. |
-
-The work does not derive or post a new amount and does not assert external
-printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
-
 
 ## R17-A01-W3-05 — ACC-017.sync
 
@@ -110,3 +11,20 @@ printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.
 - **Existing mappings reused:** `journalEntries` and `accountingAuditLog` remain the authoritative synchronized representations of the acquisition posting and its create audit event; no second journal or audit mapping is introduced.
 - **Coordination:** W2-02 separately adds `cheques` to the same Phase 8 registry/catalog/order files. Integrate both non-overlapping collection additions together; preserve both mappings and their tests.
 - **Verification restriction:** No test, analyzer, build, application, or Actions execution. Source/test evidence is authored and remains `NOT_RUN` pending central review.
+
+## R17-A01-W2-08 — CSH-012.retry_idempotency (Print cash transaction receipt)
+
+The R17 shared-file ownership manifest does not assign these paths to another
+architect. W2 proposes preserving the in-flight per-receipt guard and explicit
+later reprint behavior, adding a dispatch result only for the receipt caller,
+and asking the operator before repeating an ambiguous spooler request.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/core/services/print_service.dart` | Add a result-returning dispatch entry point while retaining the current `Future<void>` API for other print callers. Platform false/exception after dispatch becomes `unknown`; successful response becomes `accepted`. | A01 implementation; no exclusive cross-architect owner listed. |
+| `lib/core/services/cash_receipt_pdf_service.dart` | Return the receipt dispatch result to the indexed UI caller. | A01 implementation; no exclusive cross-architect owner listed. |
+| `lib/features/cash/cash_history_panel.dart` | Keep overlapping-tap suppression; after unknown outcome, show uncertainty and require an explicit user choice before reprinting. | A01 indexed UI route; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r12_a06_w3_csh012_retry_concurrency_test.dart` | Extend the prior route witness to exercise unknown outcome, explicit retry choice, known acceptance, later explicit reprint, and overlapping-tap suppression with a fake printer. | W2 witness update; no test execution. |
+
+No automatic retry follows an accepted result. An explicit later Reprint remains
+a new intent. Test evidence will remain `NOT_RUN`.
