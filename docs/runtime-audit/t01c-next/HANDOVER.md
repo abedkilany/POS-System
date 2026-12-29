@@ -475,3 +475,7 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 ## Batch 23 locator follow-up — 2026-12-30
 
 See [R17_CENTRAL_REVIEW_BATCH23_LOCATOR_FOLLOWUP.md](R17_CENTRAL_REVIEW_BATCH23_LOCATOR_FOLLOWUP.md). Seven existing test titles located, one test-only import corrected, one embedded Node import false alarm resolved; one legacy witness still missing. Nine candidates routed back to independent semantic review. Ledger unchanged: 3173 accepted, 253 open, 2 owner-approved N/A; all NOT_RUN.
+
+## R17 batch 24 — 2026-12-30
+
+3191 static accepted / 3426 applicable (93.1407%); 235 open (135 PARTIAL, 100 MISSING); 2 owner-approved N/A. Added 18 acceptances; repaired seven test-only files; historical acceptance for INV-018 reanchored to corrected exact revision `55aec0b7f5acd9e98df800644667d5f71453e679`. See [batch 24 review](R17_CENTRAL_REVIEW_BATCH24.md), [remaining routing](R17_OPEN_ROUTING_BATCH24.csv), [review CSV](r17/R17_CENTRAL_REVIEW_BATCH24.csv). Retain all phase and execution gates OPEN/NOT_RUN; no main merge. Next: review remaining candidate semantics and remedy identified defects, with source changes only under explicitly authorized ownership.

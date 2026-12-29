@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3173,
-    "PARTIAL": 151,
-    "MISSING": 102,
+    "ACCEPTED_NOT_RUN": 3191,
+    "PARTIAL": 135,
+    "MISSING": 100,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 92.5613,
-  "newly_accepted": 1852,
-  "reopened_or_unanchored": 2,
-  "net_change": 1850,
-  "open_mandatory": 253,
-  "open_historical_planning": 42,
+  "accepted_percent_after": 93.0863,
+  "newly_accepted": 1868,
+  "reopened_or_unanchored": 0,
+  "net_change": 1868,
+  "open_mandatory": 235,
+  "open_historical_planning": 36,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1206,
+    "ACCEPTED_NOT_RUN": 1224,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -38,27 +38,27 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 834,
-    "M02": 580,
-    "M03": 510
+    "M01": 839,
+    "M02": 592,
+    "M03": 511
   },
   "remaining_by_responsibility": {
-    "M02": 63,
-    "M01": 65,
-    "M03": 125
+    "M02": 51,
+    "M01": 60,
+    "M03": 124
   },
-  "accepted_distinct_witnesses_now": 2011,
+  "accepted_distinct_witnesses_now": 2028,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 834,
-      "PARTIAL": 19,
-      "MISSING": 46,
+      "ACCEPTED_NOT_RUN": 839,
+      "PARTIAL": 15,
+      "MISSING": 45,
       "BLOCKED": 0,
-      "open": 65,
+      "open": 60,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 0
@@ -66,11 +66,11 @@
     "m02": {
       "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
       "total": 644,
-      "ACCEPTED_NOT_RUN": 580,
-      "PARTIAL": 39,
-      "MISSING": 24,
+      "ACCEPTED_NOT_RUN": 592,
+      "PARTIAL": 28,
+      "MISSING": 23,
       "BLOCKED": 0,
-      "open": 63,
+      "open": 51,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 1
@@ -78,11 +78,11 @@
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 510,
-      "PARTIAL": 93,
+      "ACCEPTED_NOT_RUN": 511,
+      "PARTIAL": 92,
       "MISSING": 32,
       "BLOCKED": 0,
-      "open": 125,
+      "open": 124,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 1
@@ -91,8 +91,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / R17 batch 23; all execution NOT_RUN",
-  "final_checkpoint": "R17 batch 23: 34 scoped static acceptances and one D09 device-local exclusion; 253 open. Remaining semantic review and remediation incomplete.",
+  "round_status": "OPEN / R17 batch 24; all execution NOT_RUN",
+  "final_checkpoint": "R17 batch 24: 18 additional scoped static acceptances, seven test-only file corrections and one prior accepted witness reanchor; 235 open. Further semantic review and remediation incomplete.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -103,11 +103,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 580,
-        "PARTIAL": 39,
-        "MISSING": 24,
+        "ACCEPTED_NOT_RUN": 592,
+        "PARTIAL": 28,
+        "MISSING": 23,
         "BLOCKED": 0,
-        "open": 63,
+        "open": 51,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       },
       "CENTRAL_UNASSIGNED": {
@@ -121,20 +121,20 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 834,
-        "PARTIAL": 19,
-        "MISSING": 46,
+        "ACCEPTED_NOT_RUN": 839,
+        "PARTIAL": 15,
+        "MISSING": 45,
         "BLOCKED": 0,
-        "open": 65,
+        "open": 60,
         "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 510,
-        "PARTIAL": 93,
+        "ACCEPTED_NOT_RUN": 511,
+        "PARTIAL": 92,
         "MISSING": 32,
         "BLOCKED": 0,
-        "open": 125,
+        "open": 124,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
@@ -187,9 +187,9 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 173,
+      "UNRESOLVED": 159,
       "IMPLEMENTATION_DEFECT": 27,
-      "TEST_ONLY": 25,
+      "TEST_ONLY": 21,
       "FUNCTIONAL_DECISION": 12,
       "ENVIRONMENT": 16
     },
@@ -455,6 +455,64 @@
       },
       "remaining_open": 253,
       "review_artifact": "r17/R17_CENTRAL_REVIEW_BATCH23.csv"
+    },
+    "r17_batch24": {
+      "source_revision": "55aec0b7f5acd9e98df800644667d5f71453e679",
+      "accepted_ids": [
+        "MFG-002.retry_idempotency",
+        "MFG-006.retry_idempotency",
+        "PUR-004.retry_idempotency",
+        "PUR-005.concurrency",
+        "INV-019.retry_idempotency",
+        "INV-025.retry_idempotency",
+        "PUR-012.retry_idempotency",
+        "BAR-002.concurrency",
+        "BAR-002.physical_reads_writes",
+        "BAR-002.restart",
+        "BAR-002.retry_idempotency",
+        "BAR-003.failure_atomicity",
+        "PUR-014.calculation",
+        "PUR-014.retry_idempotency",
+        "PRD-001.retry_idempotency",
+        "PRD-024.failure_atomicity",
+        "AUX-015.reversal",
+        "AUX-023.failure_atomicity"
+      ],
+      "witness_reanchor": {
+        "requirement_id": "INV-018.retry_idempotency",
+        "previous_revision": "19c2ded86dae2848a14add9ce4f2227ea1ab8fc7",
+        "previous_witness_sha256": "6234c886cdb499402d309c7b9dad46f78fe252e084a4698b5632e4a5435b5c77",
+        "corrected_revision": "55aec0b7f5acd9e98df800644667d5f71453e679",
+        "path": "test/runtime_audit_r17_inv018_transfer_replay_test.dart",
+        "selector": "AUD-T01C-R17-INV018-RI-01 stable transfer request replays once while a new request transfers separately",
+        "line": 62,
+        "source_sha256": "e800db5b8f11a002e3d104e6c872aafb19b63b8f75a3e8a05bc929db8b012017",
+        "reason": "Previous witness setup lacked product-create permission after switching to restricted transfer actor. Corrected fixture grant; original operation assertions unchanged. Reanchored without changing acceptance; NOT_RUN."
+      },
+      "fixture_repairs": [
+        "test/runtime_audit_r17_a02_bom_update_retry_test.dart",
+        "test/runtime_audit_r17_a02_open_order_retry_test.dart",
+        "test/runtime_audit_r17_a02_purchase_receive_concurrency_test.dart",
+        "test/runtime_audit_r17_a02_purchase_create_retry_test.dart",
+        "test/runtime_audit_r17_inv018_transfer_replay_test.dart",
+        "test/runtime_audit_r17_prd024_quick_grid_failure_atomicity_test.dart",
+        "test/runtime_audit_r17_a02_aux015_reversal_test.dart"
+      ],
+      "review_counts": {
+        "OPEN_REPORTED_GAP": 197,
+        "ACCEPTED_NOT_RUN": 52,
+        "OPEN_INCOMPLETE_WITNESS": 2,
+        "OPEN_IMPLEMENTATION_RACE": 1,
+        "OPEN_SEMANTIC_REVIEW": 26,
+        "OPEN_SCOPE_LIMIT": 3,
+        "OPEN_TEST_DEFECT": 1,
+        "OPEN_AXIS_MISMATCH": 3,
+        "OPEN_NEGATIVE_WITNESS": 1,
+        "NOT_APPLICABLE_OWNER_APPROVED": 1,
+        "OPEN_REFERENCE_OR_IMPORT": 1
+      },
+      "remaining_open": 235,
+      "review_artifact": "r17/R17_CENTRAL_REVIEW_BATCH24.csv"
     }
   },
   "owner_approved_non_applicable": [
@@ -474,5 +532,5 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 92.6153
+  "accepted_percent_applicable": 93.1407
 }
