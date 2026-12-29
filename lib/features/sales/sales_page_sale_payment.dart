@@ -178,6 +178,7 @@ extension _SalesPageSalePayment on _SalesPageState {
         result = _BarcodeAddResult.autoCorrected;
       }
     });
+    _queueActiveSaleDraftSave();
     if (showBarcodeFeedback) {
       _showBarcodeAddFeedback(result);
     } else if (result == _BarcodeAddResult.autoCorrected) {

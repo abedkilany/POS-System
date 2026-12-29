@@ -47,6 +47,49 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
         jsonEncode(_heldCarts.map((cart) => cart.toJson()).toList()));
   }
 
+  void _restoreActiveSaleDraft() {
+    final raw = LocalDatabaseService.getString(
+        _SalesPageState._activeSaleDraftStorageKey);
+    if (raw == null || raw.trim().isEmpty) return;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic> || decoded['version'] != 1) return;
+      final rawItems = decoded['items'];
+      if (rawItems is! List) return;
+      final savedItems = rawItems
+          .whereType<Map>()
+          .map((item) => _HeldSaleItem.fromJson(
+              Map<String, dynamic>.from(item)))
+          .toList(growable: false);
+      final restored = <SaleCartItem>[];
+      for (final item in savedItems) {
+        final product = widget.store.catalog.productById(item.productId);
+        if (product == null || !product.isActive) return;
+        restored.add(SaleCartItem(
+            product: product,
+            quantity: item.quantity,
+            saleUnit: item.saleUnit));
+      }
+      _saleCart.replaceAll(restored);
+      _selectedCartIndex = restored.isEmpty ? null : 0;
+      _pendingDeleteCartIndex = null;
+    } catch (_) {}
+  }
+
+  Future<void> _persistActiveSaleDraft() {
+    final snapshot = jsonEncode(<String, Object?>{
+      'version': 1,
+      'items': _cart.map(_HeldSaleItem.fromDraft).map((item) => item.toJson()).toList(),
+    });
+    return _SalesPageState._activeSaleDraftWriter.save(snapshot);
+  }
+
+  void _queueActiveSaleDraftSave() {
+    unawaited(_persistActiveSaleDraft().catchError((Object error, StackTrace stackTrace) {
+      debugPrint('Active sale draft persistence failed: $error\n$stackTrace');
+    }));
+  }
+
   String _defaultHeldCartName() {
     final now = DateTime.now();
     final hour = now.hour.toString().padLeft(2, '0');
@@ -90,6 +133,7 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
             _selectedCartIndex = null;
             _pendingDeleteCartIndex = null;
           });
+          await _persistActiveSaleDraft();
           _restoreScannerMode();
           return true;
         case _SalesExitChoice.holdCart:
@@ -144,6 +188,7 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
       _pendingDeleteCartIndex = null;
     });
     await _saveHeldSaleCarts();
+    await _persistActiveSaleDraft();
     if (!mounted) return false;
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(tr.text('cart_held_successfully'))));
@@ -195,6 +240,7 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
       _heldCarts.removeWhere((cart) => cart.id == heldCart.id);
     });
     await _saveHeldSaleCarts();
+    await _persistActiveSaleDraft();
     if (!mounted) return;
     Navigator.of(context).maybePop();
     final tr = AppLocalizations.of(context);

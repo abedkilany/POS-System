@@ -153,6 +153,7 @@ extension _SalesPageShortcutsCart on _SalesPageState {
           _selectedCartIndex = index.clamp(0, _cart.length - 1).toInt();
         }
       });
+      _queueActiveSaleDraftSave();
       return;
     }
     setState(() {
@@ -173,6 +174,7 @@ extension _SalesPageShortcutsCart on _SalesPageState {
         _selectedCartIndex = index.clamp(0, _cart.length - 1).toInt();
       }
     });
+    _queueActiveSaleDraftSave();
   }
 
   Future<void> _executeSaleShortcut(
@@ -319,6 +321,7 @@ extension _SalesPageShortcutsCart on _SalesPageState {
         _selectedCartIndex = null;
         _pendingDeleteCartIndex = null;
       });
+      _queueActiveSaleDraftSave();
       _restoreScannerMode();
     }
   }

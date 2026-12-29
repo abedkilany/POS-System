@@ -137,6 +137,13 @@ class _SalesPageState extends State<SalesPage> {
       'sale_quick_product_panel_fraction_v1';
 
   static const String _heldSalesStorageKey = 'sale_held_carts_v1';
+  static const String _activeSaleDraftStorageKey = 'sale_active_draft_v1';
+
+  static final SerializedQuickProductPagesWriter _activeSaleDraftWriter =
+      SerializedQuickProductPagesWriter(
+    (snapshot) => LocalDatabaseService.setString(
+        _SalesPageState._activeSaleDraftStorageKey, snapshot),
+  );
 
   final SaleCart _saleCart = SaleCart();
   List<SaleCartItem> get _cart => _saleCart.items;
@@ -261,9 +268,9 @@ class _SalesPageState extends State<SalesPage> {
     _loadQuickProductPreferences();
     _loadQuickProductPages();
     _loadHeldSaleCarts();
-    _dataFuture = widget.store.commerce.ensureSalesLoaded();
-    _dataFuture.then((_) {
+    _dataFuture = widget.store.commerce.ensureSalesLoaded().then((_) {
       if (!mounted) return;
+      _restoreActiveSaleDraft();
       setState(() {
         _selectedWarehouseId = widget.store.inventory
             .resolveWarehouseForSale(

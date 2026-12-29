@@ -309,6 +309,7 @@ extension _SalesPageSaleReturnSave on _SalesPageState {
       _barcodeController.clear();
       _search = '';
     });
+    await _persistActiveSaleDraft();
     _restoreScannerMode();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(AppLocalizations.of(context)
