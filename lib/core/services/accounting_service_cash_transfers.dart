@@ -20,20 +20,49 @@ Future<void> createCashLocation({
   final now = DateTime.now().toUtc().toIso8601String();
   final locationId = _newId('cashloc');
   final normalizedCode = code.trim().isEmpty
-      ? 'CASH-${DateTime.now().millisecondsSinceEpoch}'
+      ? 'CASH-${DateTime.now().microsecondsSinceEpoch}'
       : code.trim().toUpperCase();
-  final resolvedAccountId = accountId.trim().isEmpty
-      ? await _createCashLocationAccount(
-          locationId: locationId,
-          name: normalizedName,
-          type: normalizedType,
-          code: normalizedCode,
-          storeId: storeId,
-          branchId: branchId,
-        )
-      : accountId.trim();
-  await _accountSnapshot(_db, resolvedAccountId);
+  var created = false;
   await _db.transaction(() async {
+    final existing = await _db.customSelect(
+      '''
+        SELECT id, name, type, account_id, payment_account_id, is_default,
+               notes, store_id, branch_id, device_id
+        FROM cash_locations
+        WHERE code = ? AND deleted_at = ''
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(normalizedCode)],
+    ).getSingleOrNull();
+    if (existing != null) {
+      final row = existing.data;
+      final sameRequest =
+          row['name']?.toString() == normalizedName &&
+          row['type']?.toString() == normalizedType &&
+          (accountId.trim().isEmpty ||
+              row['account_id']?.toString() == accountId.trim()) &&
+          row['payment_account_id']?.toString() == paymentAccountId.trim() &&
+          (row['is_default'] as int? ?? 0) == (isDefault ? 1 : 0) &&
+          row['notes']?.toString() == notes.trim() &&
+          row['store_id']?.toString() == storeId &&
+          row['branch_id']?.toString() == branchId &&
+          row['device_id']?.toString() == deviceId.trim();
+      if (!sameRequest) {
+        throw StateError('Cash location code is already in use.');
+      }
+      return;
+    }
+    final resolvedAccountId = accountId.trim().isEmpty
+        ? await _createCashLocationAccount(
+            locationId: locationId,
+            name: normalizedName,
+            type: normalizedType,
+            code: normalizedCode,
+            storeId: storeId,
+            branchId: branchId,
+          )
+        : accountId.trim();
+    await _accountSnapshot(_db, resolvedAccountId);
     if (isDefault) {
       await _db.customUpdate(
         "UPDATE cash_locations SET is_default = 0, updated_at = ? WHERE type = ? AND deleted_at = ''",
@@ -68,7 +97,9 @@ Future<void> createCashLocation({
         Variable<String>(deviceId.trim()),
       ],
     );
+    created = true;
   });
+  if (!created) return;
   _notifyMutation();
   await _writeAuditLog(
     action: 'create_cash_location',

@@ -13,6 +13,7 @@ class _AdvancedAccountingTab extends StatefulWidget {
 class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
   late Future<_AdvancedAccountingData> _future;
   int _lastSeenRevision = -1;
+  _PendingCashLocationRequest? _pendingCashLocationRequest;
 
   @override
   void initState() {
@@ -375,6 +376,24 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
       },
     );
   }
+}
+
+class _PendingCashLocationRequest {
+  const _PendingCashLocationRequest({
+    required this.code,
+    required this.name,
+    required this.type,
+    required this.notes,
+    required this.isDefault,
+    required this.bindToCurrentDevice,
+  });
+
+  final String code;
+  final String name;
+  final String type;
+  final String notes;
+  final bool isDefault;
+  final bool bindToCurrentDevice;
 }
 
 class _AdvancedAccountingData {

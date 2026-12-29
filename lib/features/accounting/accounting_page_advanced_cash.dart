@@ -5,8 +5,12 @@ extension _AdvancedCash on _AdvancedAccountingTabState {
       {String initialType = 'cash_drawer'}) async {
     widget.store.security.requirePermission(AppPermission.accountingManage);
     final tr = AppLocalizations.of(context);
-    final name = TextEditingController();
-    final notes = TextEditingController();
+    final pending = _pendingCashLocationRequest;
+    final code = TextEditingController(
+      text: pending?.code ?? 'CASH-${DateTime.now().microsecondsSinceEpoch}',
+    );
+    final name = TextEditingController(text: pending?.name ?? '');
+    final notes = TextEditingController(text: pending?.notes ?? '');
     if (!mounted) return;
     final types = <String>[
       'main_vault',
@@ -16,9 +20,10 @@ extension _AdvancedCash on _AdvancedAccountingTabState {
       'wallet',
       'other'
     ];
-    String selectedType = initialType;
-    bool isDefault = false;
-    bool bindToCurrentDevice = initialType == 'cash_drawer';
+    String selectedType = pending?.type ?? initialType;
+    bool isDefault = pending?.isDefault ?? false;
+    bool bindToCurrentDevice =
+        pending?.bindToCurrentDevice ?? initialType == 'cash_drawer';
     final currentDeviceId = widget.store.runtime.identity.deviceId.trim();
     final currentBranchId = widget.store.runtime.identity.branchId.trim();
     final confirmed = await showDialog<bool>(
@@ -30,6 +35,10 @@ extension _AdvancedCash on _AdvancedAccountingTabState {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                TextField(
+                    controller: code,
+                    decoration: const InputDecoration(labelText: 'Code')),
+                const SizedBox(height: 8),
                 TextField(
                     controller: name,
                     decoration: InputDecoration(labelText: tr.text('name'))),
@@ -86,9 +95,19 @@ extension _AdvancedCash on _AdvancedAccountingTabState {
       ),
     );
     if (confirmed == true) {
+      final request = _PendingCashLocationRequest(
+        code: code.text.trim(),
+        name: name.text,
+        type: selectedType,
+        notes: notes.text,
+        isDefault: isDefault,
+        bindToCurrentDevice: bindToCurrentDevice,
+      );
+      _pendingCashLocationRequest = request;
       await AccountingService.createCashLocation(
         name: name.text,
         type: selectedType,
+        code: request.code,
         isDefault: isDefault,
         notes: notes.text,
         storeId: widget.store.runtime.identity.storeId,
@@ -97,7 +116,12 @@ extension _AdvancedCash on _AdvancedAccountingTabState {
             ? currentDeviceId
             : '',
       );
+      if (identical(_pendingCashLocationRequest, request)) {
+        _pendingCashLocationRequest = null;
+      }
       if (mounted) _refresh();
+    } else if (confirmed == false) {
+      _pendingCashLocationRequest = null;
     }
   }
 
