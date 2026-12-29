@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/features/assistant/assistant_chat_history_store.dart';
@@ -10,9 +12,10 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   for (final grants in <Set<String>>[
     <String>{}, <String>{'reports.export'}, <String>{'sales.view'},
+    <String>{'reports.export', 'sales.view'},
   ]) {
   testWidgets(
-    'AUX-050.permissions rejects saved sales export with grants $grants',
+    'AUX-050.permissions saved sales export requires both grants $grants',
     (tester) async {
       m03UseWideView(tester);
       final fixture = await m03OpenWidgetFixture(tester);
@@ -54,7 +57,11 @@ void main() {
         ],
       );
 
-      final picker = M03SavePicker(null);
+      final allowed = grants.containsAll({'reports.export', 'sales.view'});
+      final directory = Directory.systemTemp.createTempSync('r14-aux050-');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final output = File('${directory.path}/report.xlsx');
+      final picker = M03SavePicker(output.path);
       m03UsePicker(picker);
       await tester.pumpWidget(m03App(AssistantChatPage(store: fixture.store)));
       await tester.pumpAndSettle();
@@ -70,8 +77,29 @@ void main() {
 
       final exportButton =
           find.widgetWithText(TextButton, tr.text('assistant_export_excel'));
-      expect(exportButton, findsNothing);
-      expect(picker.requests, isEmpty);
+      final pdfButton = find.widgetWithText(TextButton, tr.text('assistant_export_pdf'));
+      if (!allowed) {
+        expect(exportButton, findsNothing);
+        expect(pdfButton, findsNothing);
+        expect(picker.requests, isEmpty);
+        expect(output.existsSync(), isFalse);
+      } else {
+        expect(exportButton, findsOneWidget);
+        await tester.tap(exportButton);
+        await tester.pumpAndSettle();
+        await tester.runAsync(() async {
+          final timer = Stopwatch()..start();
+          while (timer.elapsed < const Duration(seconds: 5)) {
+            if (output.existsSync() && output.lengthSync() > 100) break;
+            await Future<void>.delayed(const Duration(milliseconds: 10));
+          }
+        });
+        expect(picker.requests, hasLength(1));
+        expect(output.existsSync(), isTrue);
+        final bytes = output.readAsBytesSync();
+        expect(bytes.length, greaterThan(100));
+        expect(bytes.take(4), [0x50, 0x4b, 0x03, 0x04]);
+      }
     },
   );
   }

@@ -196,7 +196,7 @@ extension _SettingsPrinterSection on SettingsPage {
     );
 
     if (result != null) {
-      await store.runtime.updateStoreProfile(
+      await _saveProfileIntent(context, 
         store.runtime.profile.copyWith(printSettings: result),
       );
     }

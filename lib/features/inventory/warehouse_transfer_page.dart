@@ -141,8 +141,8 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
     if (mounted) setState(() {});
   }
 
-  void _removeItem(int index) {
-    final item = _cart.removeAt(index);
+  void _removeItem(_TransferDraftItem item) {
+    if (_saving || !mounted || !_cart.remove(item)) return;
     item.dispose();
     setState(() {});
   }
@@ -619,7 +619,7 @@ class _WarehouseTransferPageState extends State<WarehouseTransferPage> {
           ),
           IconButton(
             tooltip: AppLocalizations.of(context).text('remove'),
-            onPressed: () => _removeItem(index),
+            onPressed: _saving ? null : () => _removeItem(item),
             icon: const Icon(Icons.delete_outline),
           ),
         ],

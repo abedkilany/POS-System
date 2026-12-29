@@ -789,6 +789,7 @@
   "customer_label": "العميل",
   "customer_name": "اسم العميل",
   "customer_receivables": "ذمم العملاء المدينة",
+  "save_failed": "تعذر حفظ الإعدادات. يمكنك إعادة المحاولة.",
   "customer_save_failed": "تعذر حفظ العميل.",
   "customer_saved": "تم حفظ العميل",
   "customer_updated": "تم تحديث العميل",

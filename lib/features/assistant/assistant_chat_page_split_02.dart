@@ -520,6 +520,10 @@ class _AssistantChatPageState extends State<AssistantChatPage> {
 
   Future<void> _exportPdf(AssistantChatTurn turn) async {
     final tr = AppLocalizations.of(context);
+    if (!_canExportAssistantTurn(turn)) {
+      _showMessage(tr.text('assistant_no_report_access'));
+      return;
+    }
     try {
       await AssistantReportExportService.exportPdf(
         turn: turn,
@@ -759,7 +763,7 @@ class _AssistantChatPageState extends State<AssistantChatPage> {
                           ? null
                           : () => _exportExcel(turn),
                       onExportPdf:
-                          turn.reports.isEmpty ? null : () => _exportPdf(turn),
+                          !_canExportAssistantTurn(turn) ? null : () => _exportPdf(turn),
                     );
                   },
                 ),

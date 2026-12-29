@@ -186,7 +186,7 @@ extension _Sections on SettingsPage {
           value: profile.allowNegativeStock,
           onChanged: store.security.hasPermission(AppPermission.settingsManage)
               ? (value) async {
-                  await store.runtime.updateStoreProfile(
+                  await _saveProfileIntent(context, 
                     profile.copyWith(allowNegativeStock: value),
                   );
                 }
@@ -204,7 +204,7 @@ extension _Sections on SettingsPage {
           value: profile.allowNegativeCashBalance,
           onChanged: store.security.hasPermission(AppPermission.settingsManage)
               ? (value) async {
-                  await store.runtime.updateStoreProfile(
+                  await _saveProfileIntent(context, 
                     profile.copyWith(allowNegativeCashBalance: value),
                   );
                 }

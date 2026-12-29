@@ -110,7 +110,7 @@ void main() {
       final beforeQueue = await snapshot('sync_queue');
       try {
         await expectLater(
-          store.runtime.updateStoreProfile(proposed),
+          store.runtime.updateStoreProfile(proposed, requestId: 'r14-profile-intent'),
           throwsA(predicate<Object>(
             (error) => error.toString().contains('injected profile outbox failure'),
           )),
@@ -160,7 +160,7 @@ void main() {
       expect(await snapshot('sync_queue'), beforeQueue);
 
       // Prove the failure was recoverable and not an earlier validation error.
-      await store.runtime.updateStoreProfile(proposed);
+      await store.runtime.updateStoreProfile(proposed, requestId: 'r14-profile-intent');
       final savedRaw = (await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle()).read<String>('value');
@@ -183,6 +183,24 @@ void main() {
           beforeDurableEvents.length + 1);
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.toJson(), jsonDecode(savedRaw));
+      await store.runtime.updateStoreProfile(proposed, requestId: 'r14-profile-intent');
+      await store.runtime.updateStoreProfile(proposed, requestId: 'r14-identical-edit');
+      expect(await snapshot('sync_events'), hasLength(beforeDurableEvents.length + 1));
+      expect(await snapshot('settings'), contains(predicate<Map<String, Object?>>(
+        (row) => row['key'].toString().startsWith('store_profile_receipt_v1_'),
+      )));
+      await expectLater(
+        store.runtime.updateStoreProfile(proposed.copyWith(name: 'conflicting reuse'),
+            requestId: 'r14-profile-intent'),
+        throwsStateError,
+      );
+      final distinct = store.runtime.profile.copyWith(name: 'R14 distinct profile edit');
+      await store.runtime.updateStoreProfile(distinct, requestId: 'r14-distinct-edit');
+      await store.runtime.updateStoreProfile(proposed, requestId: 'r14-profile-intent');
+      expect(store.runtime.profile.name, distinct.name);
+      expect(await snapshot('sync_events'), hasLength(beforeDurableEvents.length + 2));
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(store.runtime.profile.name, distinct.name);
     },
   );
 }

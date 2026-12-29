@@ -236,7 +236,7 @@ extension _FinancialActions on SettingsPage {
     );
 
     if (result != null) {
-      await store.runtime.updateStoreProfile(result);
+      if (!await _saveProfileIntent(context, result)) return;
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(tr.text('financial_settings_updated'))));
@@ -434,7 +434,7 @@ extension _FinancialActions on SettingsPage {
     final normalizedCurrencies = nextCurrencies
         .map((item) => item.copyWith(isBase: item.code == nextBase))
         .toList(growable: false);
-    await store.runtime.updateStoreProfile(profile.copyWith(
+    await _saveProfileIntent(context, profile.copyWith(
       baseCurrency: nextBase,
       currency: nextBase,
       currencies: normalizedCurrencies,
@@ -565,7 +565,7 @@ extension _FinancialActions on SettingsPage {
         result.fromCurrency == 'USD' && result.toCurrency == 'LBP'
             ? result.rate
             : profile.usdToLbpRate;
-    await store.runtime.updateStoreProfile(profile.copyWith(
+    await _saveProfileIntent(context, profile.copyWith(
       exchangeRates: nextRates,
       usdToLbpRate: legacyUsdLbp,
     ));

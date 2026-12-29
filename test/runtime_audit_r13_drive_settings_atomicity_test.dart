@@ -51,6 +51,52 @@ void main() {
     }
   });
 
+  test('SYS-029.failure secure write fault preserves scalar mirrors and secrets, then permits retry', () async {
+    final secure = <String, String>{};
+    final fixture = await M03Fixture.open(secureStorageValues: secure);
+    await GoogleDriveBackupService.saveSettings(input('initial'));
+    final before = Map<String, String>.of(secure);
+    Future<List<Map<String, Object?>>> scalars(String table) async =>
+        (await fixture.database.customSelect(
+          "SELECT key, value FROM $table WHERE key LIKE 'google_drive_backup_%' ORDER BY key",
+        ).get()).map((row) => row.data).toList();
+    final settingsBefore = await scalars('settings');
+    final mirrorBefore = await scalars('local_key_values');
+    const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    var failOnce = true;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      final args = call.arguments as Map;
+      final key = args['key'];
+      if (failOnce && call.method == 'write' && key == 'google_drive_backup_access_token_v1') {
+        failOnce = false;
+        throw PlatformException(code: 'r14-test', message: 'secure write fault');
+      }
+      switch (call.method) {
+        case 'read': return secure[key];
+        case 'write': secure[key as String] = args['value'] as String; return null;
+        case 'delete': secure.remove(key); return null;
+        case 'readAll': return Map<String, String>.of(secure);
+        case 'containsKey': return secure.containsKey(key);
+      }
+      throw MissingPluginException(call.method);
+    });
+    await expectLater(GoogleDriveBackupService.saveSettings(input('next')),
+        throwsA(isA<PlatformException>()));
+    expect(failOnce, isFalse);
+    expect(secure, before);
+    expect(await scalars('settings'), settingsBefore);
+    expect(await scalars('local_key_values'), mirrorBefore);
+    expect((await GoogleDriveBackupService.loadSettings()).clientId, 'initial-client');
+    expect(GoogleDriveBackupService.requiresSettingsRecovery, isFalse);
+    await GoogleDriveBackupService.saveSettings(input('next'));
+    final saved = await GoogleDriveBackupService.loadSettings();
+    expect(saved.clientId, 'next-client');
+    expect(saved.clientSecret, 'next-secret');
+    expect(saved.refreshToken, 'next-refresh');
+    expect(saved.accessToken, 'next-access');
+  });
+
   test('SYS-031 secure delete fault is propagated without reporting disconnect', () async {
     final secure = <String, String>{};
     await M03Fixture.open(secureStorageValues: secure);

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -89,6 +90,47 @@ class SettingsPage extends StatelessWidget {
   final ThemeMode themeMode;
   final ApplicationSession store;
   final Future<void> Function()? onSyncSettingsChanged;
+
+  Future<bool> _saveProfileIntent(BuildContext context, StoreProfile profile) async {
+    if (!LocalDatabaseService.isSqliteAuthoritative) {
+      await store.runtime.updateStoreProfile(profile);
+      return true;
+    }
+    final random = Random.secure();
+    final requestId = List.generate(16, (_) => random.nextInt(256))
+        .map((value) => value.toRadixString(16).padLeft(2, '0')).join();
+    final tr = AppLocalizations.of(context);
+    final actor = store.security.activeUser?.id;
+    final storeId = store.runtime.identity.storeId;
+    while (true) {
+      if (store.security.activeUser?.id != actor ||
+          store.runtime.identity.storeId != storeId) return false;
+      try {
+        await store.runtime.updateStoreProfile(profile, requestId: requestId);
+        return true;
+      } catch (_) {
+        if (!context.mounted) rethrow;
+        final retry = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            content: Text(tr.text('save_failed')),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('retry')),
+              ),
+            ],
+          ),
+        );
+        if (retry != true) return false;
+        if (!context.mounted) return false;
+      }
+    }
+  }
 
   bool get _supportsKeyboardShortcuts =>
       kIsWeb ||

@@ -22,7 +22,7 @@ abstract class AppRuntimeDomainPort {
   Future<void> updateIdentityDuringSetup(AppIdentity identity);
   Future<void> updateIdentity(AppIdentity identity);
   Future<void> updateDeviceName(String deviceName);
-  Future<void> updateStoreProfile(StoreProfile profile);
+  Future<void> updateStoreProfile(StoreProfile profile, {String? requestId});
   Future<void> refreshAfterDatabaseChange(String key);
   Future<void> refreshSalesProductData();
   Future<void> reloadAllAfterDatabaseChange();

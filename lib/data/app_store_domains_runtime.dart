@@ -78,9 +78,9 @@ final class _AppRuntimeDomain implements AppRuntimeDomainPort {
       _AppStoreSplitIdentityUsers(_store).updateDeviceName(deviceName);
 
   @override
-  Future<void> updateStoreProfile(StoreProfile profile) =>
+  Future<void> updateStoreProfile(StoreProfile profile, {String? requestId}) =>
       _AppStorePersistenceSyncCoreMaintenance(_store)
-          .updateStoreProfile(profile);
+          .updateStoreProfile(profile, requestId: requestId);
 
   @override
   Future<void> refreshAfterDatabaseChange(String key) =>

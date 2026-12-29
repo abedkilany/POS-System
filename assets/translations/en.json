@@ -753,6 +753,7 @@
   "customer_label": "Customer",
   "customer_name": "Customer Name",
   "customer_receivables": "Customer Receivables",
+  "save_failed": "Could not save settings. You can retry.",
   "customer_save_failed": "Could not save customer.",
   "customer_saved": "Customer saved",
   "customer_updated": "Customer updated",

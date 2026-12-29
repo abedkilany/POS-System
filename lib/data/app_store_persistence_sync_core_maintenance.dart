@@ -340,45 +340,97 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   }
 
 
-  Future<void> updateStoreProfile(StoreProfile profile) async {
+  Future<void> updateStoreProfile(StoreProfile profile, {String? requestId}) {
     requirePermission(AppPermission.settingsManage);
-    final normalizedProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
-    if (LocalDatabaseService.isSqliteAuthoritative && _wants('storeProfile')) {
-      final db = SqliteMigrationManager.database;
-      if (db == null) throw StateError('Store profile database is unavailable.');
-      await _persistBusinessAndSync(
-        db,
+    final actor = _activeUser?.id ?? '';
+    final storeId = appIdentity.storeId;
+    if (requestId != null &&
+        (requestId.trim().isEmpty || requestId.length > 128)) {
+      throw ArgumentError('Invalid store profile request ID.');
+    }
+    return _serializeSyncMaintenance(() async {
+      requirePermission(AppPermission.settingsManage);
+      if ((_activeUser?.id ?? '') != actor || appIdentity.storeId != storeId) {
+        throw StateError('Store profile session changed.');
+      }
+      if (LocalDatabaseService.isSqliteAuthoritative && _wants('storeProfile')) {
+        final db = SqliteMigrationManager.database;
+        if (db == null) throw StateError('Store profile database is unavailable.');
+        final normalizedProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
+        final raw = jsonEncode(normalizedProfile.toJson());
+        final fingerprint = sha256.convert(utf8.encode(jsonEncode(profile.toJson()))).toString();
+        final receiptKey = requestId == null ? null :
+            'store_profile_receipt_v1_${sha256.convert(utf8.encode(jsonEncode([storeId, actor, requestId])))}';
+        Future<String?> durableValue(String key) async {
+          final row = await db.customSelect(
+            'SELECT value FROM settings WHERE key = ?',
+            variables: [Variable<String>(key)],
+          ).getSingleOrNull();
+          return row?.read<String>('value');
+        }
+        Future<void> saveReceipt() async {
+          if (receiptKey != null) {
+            await BusinessSqliteStore.saveKeyJson(db, receiptKey, fingerprint);
+          }
+        }
+        var changed = false;
+        await _persistBusinessAndSync(
+          db,
+          entityType: 'store_profile',
+          entityId: 'store',
+          operation: 'update',
+          payload: normalizedProfile.toJson(),
+          preparePayload: () async {
+            requirePermission(AppPermission.settingsManage);
+            if ((_activeUser?.id ?? '') != actor || appIdentity.storeId != storeId) {
+              throw StateError('Store profile session changed.');
+            }
+            if (receiptKey != null) {
+              final prior = await durableValue(receiptKey);
+              if (prior != null) {
+                if (prior != fingerprint) {
+                  throw StateError('Store profile request ID already used for different data.');
+                }
+                return null;
+              }
+            }
+            if (await durableValue(AppStore._storeProfileKey) == raw) {
+              await saveReceipt();
+              return null;
+            }
+            return normalizedProfile.toJson();
+          },
+          writeBusiness: () async {
+            await BusinessSqliteStore.saveKeyJson(db, AppStore._storeProfileKey, raw);
+            await saveReceipt();
+            changed = true;
+          },
+        );
+        if (!changed) return;
+        LocalDatabaseService.publishCommittedStoreProfile(raw);
+        _storeProfile = normalizedProfile;
+        AccountingService.configureMoneyPolicy(_storeProfile);
+        _touchDataRevisions(storeProfile: true);
+        notifyListeners();
+        return;
+      }
+      if (requestId != null) {
+        throw StateError('Durable store profile replay requires SQLite.');
+      }
+      final normalizedProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
+      if (_wants('storeProfile')) {
+        _storeProfile = normalizedProfile;
+        AccountingService.configureMoneyPolicy(_storeProfile);
+      }
+      _recordSyncChange(
         entityType: 'store_profile',
         entityId: 'store',
         operation: 'update',
         payload: normalizedProfile.toJson(),
-        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
-          db,
-          AppStore._storeProfileKey,
-          jsonEncode(normalizedProfile.toJson()),
-        ),
       );
-      LocalDatabaseService.publishCommittedStoreProfile(
-        jsonEncode(normalizedProfile.toJson()),
-      );
-      _storeProfile = normalizedProfile;
-      AccountingService.configureMoneyPolicy(_storeProfile);
-      _touchDataRevisions(storeProfile: true);
+      await _saveDirty(storeProfile: true, sync: true);
       notifyListeners();
-      return;
-    }
-    if (_wants('storeProfile')) {
-      _storeProfile = normalizedProfile;
-      AccountingService.configureMoneyPolicy(_storeProfile);
-    }
-    _recordSyncChange(
-      entityType: 'store_profile',
-      entityId: 'store',
-      operation: 'update',
-      payload: normalizedProfile.toJson(),
-    );
-    await _saveDirty(storeProfile: true, sync: true);
-    notifyListeners();
+    });
   }
 
   Future<void> updateTaxConfiguration({
