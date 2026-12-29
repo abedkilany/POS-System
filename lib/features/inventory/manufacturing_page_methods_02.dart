@@ -298,13 +298,16 @@ extension _ManufacturingPageStatePart2 on _ManufacturingPageState {
           );
         });
       } else {
-        await widget.store.inventory.updateBillOfMaterials(
-          id: bom.id,
-          name: nameController.text,
-          outputProductId: selectedOutput.id,
-          outputQuantity: double.tryParse(outputQtyController.text) ?? 1,
-          components: components,
-        );
+        await _submitManufacturingIntent((requestId) async {
+          await widget.store.inventory.updateBillOfMaterials(
+            id: bom.id,
+            name: nameController.text,
+            outputProductId: selectedOutput.id,
+            outputQuantity: double.tryParse(outputQtyController.text) ?? 1,
+            components: components,
+            requestId: requestId,
+          );
+        });
       }
     } catch (error) {
       if (!mounted) return;

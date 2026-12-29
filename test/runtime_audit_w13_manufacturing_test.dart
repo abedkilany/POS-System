@@ -353,6 +353,7 @@ void main() {
           unitCost: 1000,
         ),
       ],
+      requestId: 'w13-bom-update-replay-1',
     );
 
     // Five units from the seeded $4 catalog snapshot cost $20; spread over
@@ -396,6 +397,7 @@ void main() {
           unitCost: 999,
         ),
       ],
+      requestId: 'w13-bom-update-replay-1',
     );
     expect(replay.id, bom.id);
     expect(restarted.inventory.billsOfMaterials.where((item) => item.id == bom.id), hasLength(1));
