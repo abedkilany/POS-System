@@ -1,5 +1,6 @@
 import 'package:archive/archive.dart';
 import 'dart:io';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +29,70 @@ Future<void> _grantBackupExport(M03Fixture fixture) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('SYS-028.failure retained archive decrypts, earlier checkpoint survives and subsequent explicit backup succeeds', () async {
+    final fixture = await M03Fixture.open();
+    final root = await Directory.systemTemp.createTemp('r14-local-backup-');
+    addTearDown(() => root.delete(recursive: true));
+    await _grantBackupExport(fixture);
+    final settings = LocalAutoBackupSettings(
+      enabled: false, locationPath: root.path, dailyCount: 7,
+      weeklyCount: 4, monthlyCount: 3,
+    );
+    await LocalAutoBackupService.saveSettings(settings);
+    final key = fixture.store.runtime.identity.recoveryKey;
+    expect(key.length, greaterThanOrEqualTo(8));
+    Future<void> verifyArchive(File file) async {
+      final bytes = await file.readAsBytes();
+      final archive = ZipDecoder().decodeBytes(bytes);
+      final manifest = jsonDecode(utf8.decode(
+        archive.findFile('manifest.json')!.content as List<int>,
+      )) as Map<String, dynamic>;
+      expect(manifest['encrypted'], isTrue);
+      expect(manifest['cipher'], 'aes-256-gcm');
+      expect(manifest['keySource'], 'store-recovery-key');
+      expect(manifest['reason'], 'manual');
+      final encrypted = fixture.store.recovery.extractBackupJsonFromLocalBackupArchiveBytes(bytes);
+      expect(fixture.store.recovery.isEncryptedBackupJson(encrypted), isTrue);
+      final decrypted = fixture.store.recovery.decryptBackupJson(encrypted, key);
+      expect(fixture.store.recovery.validateBackupJson(decrypted).isValid, isTrue);
+    }
+    final original = await LocalAutoBackupService.createBackupNow(fixture.store);
+    await verifyArchive(original);
+    final priorBytes = await original.readAsBytes();
+    final priorSuccess = LocalAutoBackupService.lastSuccessAt();
+    expect(priorSuccess, isNotNull);
+    final folder = original.parent;
+    await fixture.database.customStatement("""
+      CREATE TEMP TRIGGER r14_local_backup_marker_fault BEFORE INSERT ON settings
+      WHEN NEW.key = 'local_auto_backup_last_success_v1'
+      BEGIN SELECT RAISE(ABORT, 'r14 local marker fault'); END
+    """);
+    File? retained;
+    try {
+      await expectLater(
+        LocalAutoBackupService.createBackupNow(fixture.store),
+        throwsA(predicate<Object>((error) => error.toString().contains('r14 local marker fault'))),
+      );
+      expect(LocalAutoBackupService.lastSuccessAt(), priorSuccess);
+      expect(await original.readAsBytes(), priorBytes);
+      final artifacts = folder.listSync().whereType<File>().where((f) => f.path.endsWith('.vtb')).toList();
+      expect(artifacts, hasLength(2));
+      retained = artifacts.singleWhere((file) => file.path != original.path);
+      await verifyArchive(retained);
+      expect(folder.listSync().where((file) => file.path.contains('.ventio-staging-')), isEmpty);
+    } finally {
+      await fixture.database.customStatement('DROP TRIGGER r14_local_backup_marker_fault');
+    }
+    final retainedFile = retained!;
+    final retainedBytes = await retainedFile.readAsBytes();
+    final retry = await LocalAutoBackupService.createBackupNow(fixture.store);
+    await verifyArchive(retry);
+    expect(await retainedFile.readAsBytes(), retainedBytes);
+    expect(await original.readAsBytes(), priorBytes);
+    expect(LocalAutoBackupService.lastSuccessAt(), isNotNull);
+    expect(folder.listSync().whereType<File>().where((f) => f.path.endsWith('.vtb')), hasLength(3));
+  });
 
   testWidgets(
     'Backup now reports metadata failure but preserves the complete encrypted artifact',

@@ -430,28 +430,23 @@ class GoogleDriveBackupService {
     );
   }
 
-  static Future<void> runDueBackup(BackupSession store) async {
-    if (_isRunning || kIsWeb) return;
-    if (store.runtime.identity.isClient) return;
+  static Future<void> runDueBackup(BackupSession store, {DateTime? now}) async {
+    if (_isRunning || kIsWeb || store.runtime.identity.isClient) return;
+    final dueAt = now ?? DateTime.now();
+    final scheduled = DateTime(dueAt.year, dueAt.month, dueAt.day, 2, 15);
+    if (dueAt.isBefore(scheduled)) return;
     final settings = await loadSettings();
-    if (!settings.enabled || !settings.hasClient || !settings.isAuthorized) {
+    if (_isRunning || !settings.enabled || !settings.hasClient || !settings.isAuthorized) {
       return;
     }
-    final now = DateTime.now();
-    final scheduled = DateTime(now.year, now.month, now.day, 2, 15);
-    if (await _hasDailyForDate(settings, now)) {
-      return;
-    }
-    if (now.isBefore(scheduled)) {
-      return;
-    }
-    await createBackupNow(store, settings: settings, reason: 'auto');
+    await createBackupNow(store, settings: settings, reason: 'auto', now: dueAt);
   }
 
   static Future<String> createBackupNow(
     BackupSession store, {
     GoogleDriveBackupSettings? settings,
     String reason = 'manual',
+    DateTime? now,
   }) async {
     if (_isRunning) throw StateError('Google Drive backup is already running.');
     if (kIsWeb) {
@@ -482,61 +477,82 @@ class GoogleDriveBackupService {
         await saveSettings(resolved);
       }
 
-      final now = DateTime.now();
-      status.value = const GoogleDriveBackupStatus(
-          isRunning: true, message: 'Compressing backup...');
-      final recoverySecret = store.runtime.identity.recoveryKey.trim();
-      if (recoverySecret.length < 8) {
-        throw StateError(
-          'A valid Store Recovery Key is required before encrypted automatic backups can run.',
-        );
+      final backupAt = now ?? DateTime.now();
+      final automatic = reason != 'manual';
+      final fileName = automatic
+          ? 'ventio_daily_${_dateStamp(backupAt)}.vtb'
+          : 'ventio_manual_${_dateTimeStamp(backupAt)}.vtb';
+      final categoryFolderId = await _ensureFolder(
+          token, automatic ? 'Daily' : 'Backup now', parentId: folderId);
+      final weeklyId = automatic
+          ? await _ensureFolder(token, 'Weekly', parentId: folderId)
+          : null;
+      final monthlyId = automatic
+          ? await _ensureFolder(token, 'Monthly', parentId: folderId)
+          : null;
+      final weekName = 'ventio_weekly_${_weekStamp(backupAt)}.vtb';
+      final monthName =
+          'ventio_monthly_${backupAt.year.toString().padLeft(4, '0')}_${backupAt.month.toString().padLeft(2, '0')}.vtb';
+
+      // Reconcile every cadence before generating or dispatching a replacement.
+      // A provider lookup error is not evidence that an upload is absent.
+      final priorDaily = automatic
+          ? await _findFileId(token, categoryFolderId, fileName)
+          : null;
+      final priorWeekly = weeklyId == null
+          ? null : await _findFileId(token, weeklyId, weekName);
+      final priorMonthly = monthlyId == null
+          ? null : await _findFileId(token, monthlyId, monthName);
+      final allPresent = automatic && priorDaily != null &&
+          priorWeekly != null && priorMonthly != null;
+      final priorSuccess = lastSuccessAt();
+      if (allPresent && priorSuccess != null &&
+          _dateStamp(priorSuccess) == _dateStamp(backupAt)) {
+        status.value = GoogleDriveBackupStatus(
+            lastSuccessAt: priorSuccess, message: 'Google Drive backup completed.');
+        return priorDaily!;
       }
-      final encryptedBackup =
-          await store.recovery.exportEncryptedBackupJson(recoverySecret);
-      final bytes = await compute(
-        _buildZipBytesInIsolate,
-        <String, String>{
-          'backupJson': encryptedBackup,
-          'generatedAt': now.toIso8601String(),
-          'reason': reason,
-        },
-      );
-      final fileName = reason == 'manual'
-          ? 'ventio_manual_${_dateTimeStamp(now)}.vtb'
-          : 'ventio_daily_${_dateStamp(now)}.vtb';
-      final category = reason == 'manual' ? 'Backup now' : 'Daily';
-      final categoryFolderId =
-          await _ensureFolder(token, category, parentId: folderId);
 
-      status.value = const GoogleDriveBackupStatus(
-          isRunning: true, message: 'Uploading to Google Drive...');
-      final uploadedId =
-          await _uploadFile(token, categoryFolderId, fileName, bytes);
-
-      if (reason != 'manual') {
-        final weeklyId =
-            await _ensureFolder(token, 'Weekly', parentId: folderId);
-        final monthlyId =
-            await _ensureFolder(token, 'Monthly', parentId: folderId);
-        final weekName = 'ventio_weekly_${_weekStamp(now)}.vtb';
-        final monthName =
-            'ventio_monthly_${now.year.toString().padLeft(4, '0')}_${now.month.toString().padLeft(2, '0')}.vtb';
-        if (!await _fileExists(token, weeklyId, weekName)) {
+      var uploadedId = priorDaily;
+      if (!allPresent) {
+        status.value = const GoogleDriveBackupStatus(
+            isRunning: true, message: 'Compressing backup...');
+        final recoverySecret = store.runtime.identity.recoveryKey.trim();
+        if (recoverySecret.length < 8) {
+          throw StateError(
+            'A valid Store Recovery Key is required before encrypted automatic backups can run.',
+          );
+        }
+        final encryptedBackup =
+            await store.recovery.exportEncryptedBackupJson(recoverySecret);
+        final bytes = await compute(
+          _buildZipBytesInIsolate,
+          <String, String>{
+            'backupJson': encryptedBackup,
+            'generatedAt': backupAt.toIso8601String(),
+            'reason': reason,
+          },
+        );
+        status.value = const GoogleDriveBackupStatus(
+            isRunning: true, message: 'Uploading to Google Drive...');
+        uploadedId ??= await _uploadFile(token, categoryFolderId, fileName, bytes);
+        if (weeklyId != null && priorWeekly == null) {
           await _uploadFile(token, weeklyId, weekName, bytes);
         }
-        if (!await _fileExists(token, monthlyId, monthName)) {
+        if (monthlyId != null && priorMonthly == null) {
           await _uploadFile(token, monthlyId, monthName, bytes);
         }
+      }
+      if (weeklyId != null && monthlyId != null) {
         await _trimBackups(token, categoryFolderId, resolved.dailyCount);
         await _trimBackups(token, weeklyId, resolved.weeklyCount);
         await _trimBackups(token, monthlyId, resolved.monthlyCount);
       }
-
       await LocalDatabaseService.setString(
-          _lastSuccessKey, now.toIso8601String());
+          _lastSuccessKey, backupAt.toIso8601String());
       status.value = GoogleDriveBackupStatus(
-          lastSuccessAt: now, message: 'Google Drive backup completed.');
-      return uploadedId;
+          lastSuccessAt: backupAt, message: 'Google Drive backup completed.');
+      return uploadedId!;
     } catch (error) {
       status.value = GoogleDriveBackupStatus(
           lastError: error.toString(), message: 'Google Drive backup failed.');
@@ -781,7 +797,7 @@ class GoogleDriveBackupService {
     return null;
   }
 
-  static Future<bool> _fileExists(
+  static Future<String?> _findFileId(
       String token, String folderId, String name) async {
     final query =
         "name = '${_driveQueryEscape(name)}' and '$folderId' in parents and trashed = false";
@@ -790,23 +806,8 @@ class GoogleDriveBackupService {
       'fields': 'files(id)',
       'pageSize': '1',
     });
-    return ((list['files'] as List?) ?? const []).isNotEmpty;
-  }
-
-  static Future<bool> _hasDailyForDate(
-      GoogleDriveBackupSettings settings, DateTime date) async {
-    try {
-      final token = await _accessToken(settings);
-      final folderId = await _ensureRootFolder(token, settings);
-      if (folderId != settings.folderId.trim()) {
-        await saveSettings(settings.copyWith(folderId: folderId));
-      }
-      final dailyId = await _ensureFolder(token, 'Daily', parentId: folderId);
-      return _fileExists(
-          token, dailyId, 'ventio_daily_${_dateStamp(date)}.vtb');
-    } catch (_) {
-      return false;
-    }
+    final files = (list['files'] as List?) ?? const [];
+    return files.isEmpty ? null : (files.first as Map)['id'] as String;
   }
 
   static Future<String> _uploadFile(
