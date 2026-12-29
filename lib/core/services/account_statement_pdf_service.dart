@@ -11,12 +11,83 @@ import '../utils/currency_utils.dart';
 import 'professional_pdf_theme.dart';
 import 'print_service.dart';
 
+class AccountStatementLine {
+  const AccountStatementLine({
+    required this.date,
+    required this.type,
+    required this.reference,
+    required this.description,
+    required this.debit,
+    required this.credit,
+    required this.balance,
+  });
+
+  final DateTime date;
+  final String type;
+  final String reference;
+  final String description;
+  final double debit;
+  final double credit;
+  final double balance;
+}
+
+class AccountStatementCalculation {
+  AccountStatementCalculation({
+    required List<AccountStatementLine> lines,
+    required this.openingBalance,
+    required this.totalDebit,
+    required this.totalCredit,
+    required this.closingBalance,
+  }) : lines = List<AccountStatementLine>.unmodifiable(lines);
+
+  final List<AccountStatementLine> lines;
+  final double openingBalance;
+  final double totalDebit;
+  final double totalCredit;
+  final double closingBalance;
+}
+
 /// Builds printable, date-bounded account and expense statements.
 ///
 /// Account statements intentionally consume the same AccountTransaction rows
 /// used by the on-screen ledger. This keeps the printed statement consistent
 /// with the balance shown in the application.
 class AccountStatementPdfService {
+  static AccountStatementCalculation calculateAccountStatement({
+    required List<AccountTransaction> transactions,
+    required DateTime from,
+    required DateTime to,
+    Locale locale = const Locale('en'),
+  }) {
+    final statementRows = _accountRows(
+      transactions: transactions,
+      from: from,
+      to: to,
+      labels: _StatementLabels(locale.languageCode),
+    );
+    final lines = statementRows
+        .map((row) => AccountStatementLine(
+              date: row.date,
+              type: row.type,
+              reference: row.reference,
+              description: row.description,
+              debit: row.debit,
+              credit: row.credit,
+              balance: row.balance,
+            ))
+        .toList(growable: false);
+    final openingBalance = _openingBalance(transactions, from);
+    final totalDebit = lines.fold<double>(0, (sum, row) => sum + row.debit);
+    final totalCredit = lines.fold<double>(0, (sum, row) => sum + row.credit);
+    return AccountStatementCalculation(
+      lines: lines,
+      openingBalance: openingBalance,
+      totalDebit: totalDebit,
+      totalCredit: totalCredit,
+      closingBalance: openingBalance + totalDebit - totalCredit,
+    );
+  }
+
   static Future<Uint8List> buildAccountStatementPdf({
     required String accountType,
     required String accountName,
@@ -28,11 +99,11 @@ class AccountStatementPdfService {
     PdfPageFormat pageFormat = PdfPageFormat.a4,
   }) async {
     final labels = _StatementLabels(locale.languageCode);
-    final rows = _accountRows(
+    final calculation = calculateAccountStatement(
       transactions: transactions,
       from: from,
       to: to,
-      labels: labels,
+      locale: locale,
     );
     return _buildPdf(
       title: accountType.toLowerCase() == 'customer'
@@ -42,11 +113,21 @@ class AccountStatementPdfService {
       partyName: accountName,
       from: from,
       to: to,
-      rows: rows,
+      rows: calculation.lines
+          .map((row) => _StatementRow(
+                date: row.date,
+                type: row.type,
+                reference: row.reference,
+                description: row.description,
+                debit: row.debit,
+                credit: row.credit,
+                balance: row.balance,
+              ))
+          .toList(growable: false),
       profile: profile,
       locale: locale,
       labels: labels,
-      openingBalance: _openingBalance(transactions, from),
+      openingBalance: calculation.openingBalance,
       showBalance: true,
       pageFormat: pageFormat,
     );
@@ -423,7 +504,7 @@ class AccountStatementPdfService {
   }
 
   static String _money(double amount, StoreProfile profile) =>
-      formatUsdReferenceAmount(amount.abs(), profile);
+      formatUsdReferenceAmount(amount, profile);
 
   static String _formatDate(DateTime value) {
     final local = value.toLocal();
