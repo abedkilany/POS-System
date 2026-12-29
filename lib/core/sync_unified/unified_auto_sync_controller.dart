@@ -316,12 +316,18 @@ class UnifiedAutoLanSyncController {
   }
 
   void _syncBecauseOfTimer() {
+    unawaited(runScheduledSync());
+  }
+
+  @visibleForTesting
+  Future<void> runScheduledSync() async {
     final settings = LanSyncSettings.load();
     final signature = _settingsSignature(settings);
     if (signature != _lastSettingsSignature) {
       _lastSettingsSignature = signature;
-      unawaited(_applySettingsChange(settings));
       _restartPeriodicTimer(settings);
+      await _applySettingsChange(settings);
+      return;
     }
     if (!_lanAllowedForCurrentRole(settings)) {
       unawaited(UnifiedSyncFactory.lanEngine(store, settings: settings)
@@ -336,8 +342,8 @@ class UnifiedAutoLanSyncController {
     if (!settings.autoSyncEnabled) {
       return;
     }
-    unawaited(_recoverClientSyncQueue(store));
-    unawaited(runClientSync());
+    await _recoverClientSyncQueue(store);
+    await runClientSync();
   }
 
   Future<void> _applySettingsChange(LanSyncSettings settings) async {
