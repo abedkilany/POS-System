@@ -130,11 +130,14 @@ Future<void> recoverExistingStoreIdentity({
       updatedAt: DateTime.now(),
     );
     _assertLanDirectRoleRules(recoveredIdentity, source: 'store recovery');
-    _appIdentity = recoveredIdentity;
     await LocalDatabaseService.setString(
       AppStore._appIdentityKey,
-      jsonEncode(_appIdentity!.toJson()),
+      jsonEncode(recoveredIdentity.toJson()),
     );
+    // Publish the new runtime identity only after the durable write commits.
+    // A failed SQLite write must not leave the running store ahead of its
+    // persisted identity.
+    _appIdentity = recoveredIdentity;
     notifyListeners();
   }
 
