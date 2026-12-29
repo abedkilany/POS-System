@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -283,6 +284,248 @@ void main() {
         await relayServer?.close(force: true);
         store.dispose();
         await LocalDatabaseService.resetForTesting();
+      }
+    },
+  );
+
+  test(
+    'AUD-T01C-R17-A05-W2-SYS005-PHYS-01 Direct recovery writes identity and product rows visible through independent SQLite reads',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'audit-r17-a05-sys005-physical-',
+      );
+      final db = VentioDriftDatabase(
+        NativeDatabase(
+          File('${directory.path}${Platform.pathSeparator}recovery.sqlite'),
+        ),
+      );
+      await db.initializeFoundation();
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      final identity = AppIdentity.defaults(
+        deviceId: 'DV-R17-A05-W2-PHYS',
+        platform: AppPlatformType.windows,
+      ).copyWith(
+        storeId: 'ST-R17-A05-OLD',
+        branchId: 'BR-R17-A05-OLD',
+        deviceId: 'DV-R17-A05-W2-PHYS',
+        deviceName: 'R17 A05 physical recovery host',
+        deviceRole: DeviceRole.host,
+        syncMode: SyncMode.localOnly,
+        activeSyncTransport: 'local',
+      );
+      await LocalDatabaseService.setString(
+        'account_auth_cache_v1',
+        jsonEncode(<String, Object?>{
+          'accountToken': 'r17-a05-physical-account-token',
+        }),
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(identity.toJson()),
+      );
+      await LocalDatabaseService.flushPendingWrites();
+      final store = AppStore();
+      await store.runtime.initialize();
+      HttpServer? relayServer;
+      final sockets = <WebSocket>[];
+      try {
+        final recovered = store.runtime.identity.copyWith(
+          storeId: 'ST-R17-A05-PHYSICAL',
+          branchId: 'BR-R17-A05-PHYSICAL',
+          hostDeviceId: store.sync.deviceId,
+          deviceToken: 'r17-a05-physical-device-token',
+          deviceRole: DeviceRole.host,
+          syncMode: SyncMode.directConnected,
+          activeSyncTransport: 'direct',
+        );
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: recovered.storeId,
+          branchId: recovered.branchId,
+          hostDeviceId: recovered.hostDeviceId,
+          deviceToken: recovered.deviceToken,
+          deviceRole: recovered.deviceRole,
+          syncMode: recovered.syncMode,
+        );
+        final product = Product(
+          id: 'R17-A05-SYS005-PHYSICAL-PRODUCT',
+          name: 'Durable recovery snapshot product',
+          code: 'R17-A05-PHYSICAL',
+          price: 33,
+          cost: 11,
+          stock: 7,
+          category: 'R17 physical witness',
+        );
+        await store.catalog.addOrUpdateProduct(product);
+        final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+        expect(chunks, isNotEmpty);
+        final manifest = Map<String, dynamic>.from(
+          chunks.first['snapshotManifest'] as Map,
+        );
+
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: identity.storeId,
+          branchId: identity.branchId,
+          hostDeviceId: identity.hostDeviceId,
+          deviceToken: identity.deviceToken,
+          deviceRole: identity.deviceRole,
+          syncMode: identity.syncMode,
+        );
+        await store.catalog.addOrUpdateProduct(
+          product.copyWith(name: 'Physical pre-recovery product'),
+        );
+        await LocalDatabaseService.flushPendingWrites();
+
+        Future<Map<String, Object?>?> readSetting(String key) async {
+          final rows = await db.customSelect(
+            'SELECT value FROM settings WHERE key = ?',
+            variables: <Variable<Object>>[Variable<String>(key)],
+          ).get();
+          return rows.isEmpty
+              ? null
+              : <String, Object?>{'value': rows.single.read<String>('value')};
+        }
+
+        Future<Map<String, Object?>?> readProductRow() async {
+          final rows = await db.customSelect(
+            'SELECT id, payload_json FROM products WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(product.id)],
+          ).get();
+          return rows.isEmpty ? null : rows.single.data;
+        }
+
+        final identityBefore = await readSetting('app_identity_v1');
+        final productBefore = await readProductRow();
+        expect(identityBefore, isNotNull);
+        expect(productBefore, isNotNull);
+        final durableIdentityBefore = jsonDecode(
+          identityBefore!['value']! as String,
+        ) as Map<String, dynamic>;
+        expect(durableIdentityBefore['storeId'], 'ST-R17-A05-OLD');
+        expect(durableIdentityBefore['branchId'], 'BR-R17-A05-OLD');
+        expect(
+          (jsonDecode(productBefore!['payload_json']! as String)
+              as Map<String, dynamic>)['name'],
+          'Physical pre-recovery product',
+        );
+
+        relayServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        final requestKinds = <String>[];
+        relayServer.listen((request) async {
+          if (WebSocketTransformer.isUpgradeRequest(request)) {
+            final socket = await WebSocketTransformer.upgrade(request);
+            sockets.add(socket);
+            socket.listen((raw) {
+              final packet = jsonDecode(raw.toString()) as Map<String, dynamic>;
+              final kind = (packet['requestKind'] ?? '').toString();
+              if (kind.isEmpty) return;
+              requestKinds.add(kind);
+              final response = <String, Object?>{
+                'type': 'relay_response',
+                'requestId': packet['requestId'],
+                'ok': true,
+              };
+              if (kind == 'direct_snapshot_manifest') {
+                response.addAll(<String, Object?>{
+                  'jobId': chunks.first['jobId'],
+                  'snapshotManifest': manifest,
+                  'totalChunks': chunks.length,
+                  'snapshotFormat': chunks.first['snapshotFormat'],
+                  'snapshotVersion': chunks.first['snapshotVersion'],
+                  'snapshotKind': 'full_store',
+                  'syncGeneratedAt': chunks.first['generatedAt'],
+                  'syncGeneratedSequence': 1,
+                  'hostSnapshotGeneration': 'r17-a05-physical-generation',
+                  'snapshotGeneration': 'r17-a05-physical-generation',
+                });
+              } else if (kind == 'direct_snapshot_chunk') {
+                final ordinal = (packet['ordinal'] as num).toInt();
+                response.addAll(<String, Object?>{
+                  'ordinal': ordinal,
+                  'totalChunks': chunks.length,
+                  'chunk': chunks[ordinal],
+                });
+              }
+              socket.add(jsonEncode(response));
+            });
+          } else {
+            request.response.statusCode = HttpStatus.ok;
+            request.response.headers.contentType = ContentType.json;
+            request.response.write('{"ticket":"r17-a05-physical-ticket"}');
+            await request.response.close();
+          }
+        });
+
+        final service = DirectControlPlaneService(
+          store,
+          client: MockClient((request) async => request.url.path ==
+                  '/api/sync/realtime-ticket'
+              ? http.Response('{"ticket":"r17-a05-physical-ticket"}', 200)
+              : http.Response('{"ok":true}', 200)),
+        );
+        final result = await service.recoverExistingStoreFromDirect(
+          VpsControlPlaneSettings(
+            enabled: true,
+            apiBaseUrl: 'http://127.0.0.1:${relayServer.port}',
+          ),
+          storeId: 'ST-R17-A05-PHYSICAL',
+          branchId: 'BR-R17-A05-PHYSICAL',
+        );
+        await LocalDatabaseService.flushPendingWrites();
+
+        final identityAfter = await readSetting('app_identity_v1');
+        final mirrorRows = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+        ).get();
+        final apiBaseAfter = await readSetting('vps_api_base_url');
+        final cursorRows = await db.customSelect(
+          "SELECT key FROM settings WHERE key = 'direct_last_pull_cursor'",
+        ).get();
+        final cursorMirrorRows = await db.customSelect(
+          "SELECT key FROM local_key_values WHERE key = 'direct_last_pull_cursor'",
+        ).get();
+        final productAfter = await readProductRow();
+        expect(result.ok, isTrue);
+        expect(result.restoredSnapshot, isTrue);
+        expect(identityAfter, isNotNull);
+        expect(mirrorRows, hasLength(1));
+        expect(apiBaseAfter?['value'], 'http://127.0.0.1:${relayServer.port}');
+        expect(cursorRows, isEmpty);
+        expect(cursorMirrorRows, isEmpty);
+        expect(productAfter, isNotNull);
+
+        final durableIdentity = jsonDecode(
+          identityAfter!['value']! as String,
+        ) as Map<String, dynamic>;
+        final mirrorIdentity = jsonDecode(
+          mirrorRows.single.read<String>('value'),
+        ) as Map<String, dynamic>;
+        final durableProduct = jsonDecode(
+          productAfter!['payload_json']! as String,
+        ) as Map<String, dynamic>;
+        expect(durableIdentity['storeId'], result.identity?.storeId);
+        expect(durableIdentity['branchId'], result.identity?.branchId);
+        expect(durableIdentity['deviceToken'], result.identity?.deviceToken);
+        expect(durableIdentity['syncMode'], result.identity?.syncMode.name);
+        expect(mirrorIdentity['storeId'], durableIdentity['storeId']);
+        expect(durableProduct['name'], 'Durable recovery snapshot product');
+        expect(
+          durableProduct['name'],
+          store.catalog.productById(product.id)?.name,
+        );
+        expect(requestKinds, containsAll(<String>[
+          'direct_snapshot_manifest',
+          'direct_snapshot_chunk',
+          'direct_snapshot_release',
+        ]));
+      } finally {
+        for (final socket in sockets) {
+          await socket.close();
+        }
+        await relayServer?.close(force: true);
+        store.dispose();
+        await LocalDatabaseService.flushPendingWrites();
+        await LocalDatabaseService.resetForTesting();
+        await directory.delete(recursive: true);
       }
     },
   );
