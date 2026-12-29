@@ -40,6 +40,7 @@ void main() {
         ),
       );
       final snapshot = exported!;
+      final hostDeviceId = host.store.runtime.identity.deviceId;
       final chunks = snapshot['snapshotChunks'] as List<dynamic>;
       expect(chunks, isNotEmpty);
       await tester.runAsync(host.close);
@@ -113,7 +114,7 @@ void main() {
             'ok': true,
             'storeId': clientIdentityBefore.storeId,
             'branchId': clientIdentityBefore.branchId,
-            'hostDeviceId': 'r17-w3-aux069-snapshot-host',
+            'hostDeviceId': hostDeviceId,
             'deviceId': clientIdentityBefore.deviceId,
             'deviceToken': 'r17-w3-aux069-client-token',
             'transport': 'direct',
@@ -183,8 +184,7 @@ void main() {
       expect(fixture.store.runtime.identity.deviceId, clientIdentityBefore.deviceId);
       expect(fixture.store.runtime.identity.deviceToken,
           'r17-w3-aux069-client-token');
-      expect(fixture.store.runtime.identity.hostDeviceId,
-          'r17-w3-aux069-snapshot-host');
+      expect(fixture.store.runtime.identity.hostDeviceId, hostDeviceId);
       expect(fixture.store.runtime.identity.syncMode, SyncMode.directConnected);
       expect(fixture.store.runtime.identity.activeSyncTransportNormalized,
           'direct');
@@ -209,7 +209,7 @@ void main() {
       expect(persistedIdentity['deviceRole'], DeviceRole.client.name);
       expect(persistedIdentity['deviceToken'], 'r17-w3-aux069-client-token');
       expect(DirectSyncSettings.load().peerDeviceId,
-          'r17-w3-aux069-snapshot-host');
+          hostDeviceId);
       expect(DirectSyncSettings.load().setupComplete, isTrue);
     },
   );
