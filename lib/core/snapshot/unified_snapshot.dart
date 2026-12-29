@@ -148,6 +148,7 @@ class UnifiedSnapshotCatalog {
       'accountingSettings',
       'accountingPeriods',
       'paymentAccounts',
+      'cheques',
       'cashLocations',
       'cashDrawerSessions',
       'cashTransfers',
