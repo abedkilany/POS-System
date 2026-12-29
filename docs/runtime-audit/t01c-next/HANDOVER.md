@@ -471,3 +471,7 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - One M03 key accepted NOT_RUN: AUX-034.failure_atomicity. Authored Windows-only service test injects HTTP 503, hash rejection, later SQLite metadata fault, and retries with a valid artifact; no installer launch. Actual installation, filesystem crash recovery, cross-path concurrency, UI end-to-end and cleanup failure are not certified.
 - Canonical: 3059/3428 accepted (89.2357%); 369 open (220 PARTIAL, 120 MISSING, 29 BLOCKED). M01=85, M02=119, M03=165. 43 open rows provisionally classified implementation defects. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
 - See CENTRAL_ACCEPTANCE_BATCH_13_2026-12-27.json and R9_REMEDIATION_ROUTING_2026-12-27.csv. Continue central remediation before assigning new architects.
+
+## Batch 23 locator follow-up — 2026-12-30
+
+See [R17_CENTRAL_REVIEW_BATCH23_LOCATOR_FOLLOWUP.md](R17_CENTRAL_REVIEW_BATCH23_LOCATOR_FOLLOWUP.md). Seven existing test titles located, one test-only import corrected, one embedded Node import false alarm resolved; one legacy witness still missing. Nine candidates routed back to independent semantic review. Ledger unchanged: 3173 accepted, 253 open, 2 owner-approved N/A; all NOT_RUN.

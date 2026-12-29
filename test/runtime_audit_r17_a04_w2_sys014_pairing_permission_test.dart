@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
-import 'package:ventio/core/services/lan_sync_settings.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
