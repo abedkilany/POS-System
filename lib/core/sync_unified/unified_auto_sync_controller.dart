@@ -20,6 +20,7 @@ typedef AutoLanSyncRunner = Future<UnifiedSyncResult> Function(
   LanSyncSettings settings,
   void Function(double value, String label)? onProgress,
 );
+typedef AutoDirectSyncRunner = Future<UnifiedSyncResult> Function();
 
 typedef _SignalLoopWaitResult = ({
   bool changed,
@@ -418,9 +419,13 @@ class UnifiedAutoLanSyncController {
 /// the Direct loop: a Direct device must never wake or contact the Direct sync
 /// path just because it has Direct credentials.
 class UnifiedAutoDirectSyncController {
-  UnifiedAutoDirectSyncController(this.store);
+  UnifiedAutoDirectSyncController(
+    this.store, {
+    AutoDirectSyncRunner? syncRunner,
+  }) : _syncRunner = syncRunner;
 
   final SyncSession store;
+  final AutoDirectSyncRunner? _syncRunner;
   Timer? _timer;
   Timer? _localPushDebounce;
   bool _running = false;
@@ -432,9 +437,9 @@ class UnifiedAutoDirectSyncController {
     stop();
     _disposed = false;
     store.addListener(_onStoreChanged);
-    _timer = Timer.periodic(const Duration(seconds: 15), (_) => _tick());
+    _timer = Timer.periodic(const Duration(seconds: 15), (_) => tick());
     unawaited(_signalLoop());
-    await _tick();
+    await tick();
   }
 
   void stop() {
@@ -453,7 +458,7 @@ class UnifiedAutoDirectSyncController {
       return;
     }
     _localPushDebounce?.cancel();
-    _localPushDebounce = Timer(const Duration(milliseconds: 250), _tick);
+    _localPushDebounce = Timer(const Duration(milliseconds: 250), tick);
   }
 
   Future<void> _signalLoop() async {
@@ -469,7 +474,7 @@ class UnifiedAutoDirectSyncController {
         final changed = await UnifiedSyncFactory.directEngine(store)
             .waitForRealtimeSignal();
         if (changed && !_disposed) {
-          await _tick();
+          await tick();
         } else if (!_disposed) {
           await Future<void>.delayed(const Duration(seconds: 2));
         }
@@ -479,7 +484,8 @@ class UnifiedAutoDirectSyncController {
     }
   }
 
-  Future<void> _tick() async {
+  @visibleForTesting
+  Future<void> tick() async {
     if (_disposed ||
         store.runtime.identity.activeSyncTransportNormalized != 'direct') {
       return;
@@ -495,7 +501,9 @@ class UnifiedAutoDirectSyncController {
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] [DIRECT_RUN] start runId=$runId device=${store.sync.deviceId}');
     try {
-      final result = await UnifiedSyncFactory.directEngine(store).syncNow();
+      final result = _syncRunner == null
+          ? await UnifiedSyncFactory.directEngine(store).syncNow()
+          : await _syncRunner!();
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] autoDirect:tick result runId=$runId ok=${result.ok} '
           'pushed=${result.pushed} pulled=${result.pulled} message=${result.message}');
