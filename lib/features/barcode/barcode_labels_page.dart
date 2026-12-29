@@ -230,6 +230,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     required BarcodeLabelPrintOptions options,
   }) async {
     while (mounted) {
+      var layoutProduced = false;
       try {
         await BarcodeLabelPdfService.printLabels(
           context: context,
@@ -237,11 +238,20 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
           profile: widget.store.runtime.profile,
           locale: locale,
           options: options,
+          onLayoutProduced: () => layoutProduced = true,
         );
         return;
       } catch (_) {
         if (!mounted) return;
         final tr = AppLocalizations.of(context);
+        if (!layoutProduced) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(tr.text('barcode_print_failed_before_dispatch')),
+            ),
+          );
+          return;
+        }
         final retry = await showDialog<bool>(
           context: context,
           builder: (dialogContext) => AlertDialog(

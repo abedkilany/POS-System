@@ -3,6 +3,7 @@
   "barcode_print_outcome_unknown": "État de l’impression inconnu",
   "barcode_print_outcome_unknown_desc": "L’imprimante a peut-être reçu ces étiquettes. Vérifiez l’imprimante avant de les renvoyer.",
   "barcode_print_again": "Imprimer à nouveau",
+  "barcode_print_failed_before_dispatch": "L’impression n’a pas pu démarrer. Aucun document d’étiquettes n’a été envoyé.",
   "barcode_label_size": "Taille de l’étiquette fixée à 58 × 40 mm",
   "barcode_optional_logo": "Logo noir et blanc facultatif",
   "barcode_choose_logo": "Choisir le logo",

@@ -118,6 +118,29 @@ class _ErrorOncePrintingPlatform extends PrintingPlatform {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _BeforeLayoutFailurePrintingPlatform extends PrintingPlatform {
+  int attempts = 0;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    attempts++;
+    throw StateError('could not start print layout');
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -581,6 +604,60 @@ void main() {
       expect(platform.attempts, 2);
       await tester.pump(const Duration(milliseconds: 100));
       expect(platform.attempts, 2);
+    },
+  );
+
+  testWidgets(
+    'barcode layout failure reports no document sent without retry prompt',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final previous = PrintingPlatform.instance;
+      final platform = _BeforeLayoutFailurePrintingPlatform();
+      PrintingPlatform.instance = platform;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'r17-a02-barcode-before-layout-failure',
+        code: 'R17-A02-BARCODE-BEFORE-LAYOUT',
+        name: 'R17 A02 Barcode Before Layout',
+        stock: 0,
+      ).copyWith(barcode: 'R17A02BEFORELAYOUT');
+      await store.catalog.addOrUpdateProduct(product);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(body: BarcodeLabelsPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Print barcodes (1)'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final settings = find.byType(AlertDialog).last;
+      await tester.tap(
+        find.descendant(of: settings, matching: find.text('Print')),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final tr = AppLocalizations.of(tester.element(find.byType(Scaffold)));
+      expect(platform.attempts, 1);
+      expect(
+        find.text(tr.text('barcode_print_failed_before_dispatch')),
+        findsOneWidget,
+      );
+      expect(find.text(tr.text('barcode_print_outcome_unknown')), findsNothing);
     },
   );
 }

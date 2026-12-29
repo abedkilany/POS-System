@@ -122,14 +122,19 @@ class BarcodeLabelPdfService {
     required StoreProfile profile,
     Locale locale = const Locale('en'),
     BarcodeLabelPrintOptions options = const BarcodeLabelPrintOptions(),
+    void Function()? onLayoutProduced,
   }) async {
     await Printing.layoutPdf(
-      onLayout: (_) => buildPdf(
-        items: items,
-        profile: profile,
-        locale: locale,
-        options: options,
-      ),
+      onLayout: (_) async {
+        final bytes = await buildPdf(
+          items: items,
+          profile: profile,
+          locale: locale,
+          options: options,
+        );
+        onLayoutProduced?.call();
+        return bytes;
+      },
       name: 'barcode-labels',
       format: PdfPageFormat(
         options.labelWidthMm * PdfPageFormat.mm,
