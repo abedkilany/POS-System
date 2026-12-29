@@ -80,3 +80,19 @@ PDF builder, which loads the embedded font theme.
 The work is limited to report calculation and rendering inputs; print dispatch
 and external delivery remain outside the value oracle. Test evidence will
 remain `NOT_RUN`.
+
+## R17-A01-W2-07 — CSH-012.calculation (Print cash transaction receipt)
+
+The R17 shared-file ownership manifest does not assign these paths to another
+architect. W2 proposes a small typed receipt field projection for the existing
+persisted transaction amount, currency, reference and direction. The focused
+test will assert exact fixture values and build the production receipt PDF
+through the embedded Arabic-font loader.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/core/services/cash_receipt_pdf_service.dart` | Route amount/currency, reference and direction rendering through `CashReceiptPdfFields.fromTransaction`. | A01 implementation; no exclusive cross-architect owner listed. |
+| `test/runtime_audit_r17_a01_w2_csh012_calculation_test.dart` | Assert exact persisted receipt fields and build the production PDF artifact. | W2 witness; no test execution. |
+
+The work does not derive or post a new amount and does not assert external
+printer delivery or decoded PDF text. Test evidence will remain `NOT_RUN`.

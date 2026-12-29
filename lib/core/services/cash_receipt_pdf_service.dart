@@ -10,6 +10,33 @@ import '../../models/print_settings.dart';
 import 'pdf_font_loader.dart';
 import 'print_service.dart';
 
+class CashReceiptPdfFields {
+  const CashReceiptPdfFields({
+    required this.amountText,
+    required this.reference,
+    required this.isCashIn,
+  });
+
+  final String amountText;
+  final String reference;
+  final bool isCashIn;
+
+  factory CashReceiptPdfFields.fromTransaction(
+    CashLedgerTransaction transaction,
+  ) {
+    final reference = <String>[
+      transaction.referenceNumber,
+      transaction.referenceId,
+    ].where((value) => value.trim().isNotEmpty).join(' • ');
+    return CashReceiptPdfFields(
+      amountText:
+          '${transaction.amount.toStringAsFixed(2)} ${transaction.currency}',
+      reference: reference,
+      isCashIn: transaction.isCashIn,
+    );
+  }
+}
+
 class CashReceiptPdfService {
   static const PdfColor _navy = PdfColor(0.035, 0.13, 0.25);
   static const PdfColor _gold = PdfColor(0.84, 0.61, 0.10);
@@ -32,10 +59,7 @@ class CashReceiptPdfService {
     final boldFont = pdfFonts.bold;
     final ar = locale.languageCode == 'ar';
     final logoBytes = _logoBytes(profile.logoDataBase64);
-    final reference = [
-      transaction.referenceNumber,
-      transaction.referenceId,
-    ].where((value) => value.trim().isNotEmpty).join(' • ');
+    final fields = CashReceiptPdfFields.fromTransaction(transaction);
 
     final pdf = pw.Document(
       theme: pw.ThemeData.withFont(base: baseFont, bold: boldFont),
@@ -64,11 +88,11 @@ class CashReceiptPdfService {
             pw.SizedBox(height: 10),
             _partyCard(transaction: transaction, ar: ar),
             pw.SizedBox(height: 10),
-            _amountBlock(transaction: transaction, ar: ar),
+            _amountBlock(fields: fields, ar: ar),
             pw.SizedBox(height: 10),
             _detailsBlock(
               transaction: transaction,
-              reference: reference,
+              fields: fields,
               ar: ar,
             ),
             pw.Spacer(),
@@ -313,7 +337,7 @@ class CashReceiptPdfService {
   }
 
   static pw.Widget _amountBlock({
-    required CashLedgerTransaction transaction,
+    required CashReceiptPdfFields fields,
     required bool ar,
   }) {
     return pw.Container(
@@ -329,7 +353,7 @@ class CashReceiptPdfService {
               child: pw.Padding(
                 padding: const pw.EdgeInsets.fromLTRB(12, 10, 8, 10),
                 child: pw.Text(
-                  '${transaction.amount.toStringAsFixed(2)} ${transaction.currency}',
+                  fields.amountText,
                   textDirection: pw.TextDirection.ltr,
                   style: pw.TextStyle(
                     color: PdfColors.white,
@@ -364,7 +388,7 @@ class CashReceiptPdfService {
 
   static pw.Widget _detailsBlock({
     required CashLedgerTransaction transaction,
-    required String reference,
+    required CashReceiptPdfFields fields,
     required bool ar,
   }) {
     final rows = <pw.Widget>[
@@ -379,10 +403,10 @@ class CashReceiptPdfService {
         ar: ar,
         forceValueLtr: true,
       ),
-      if (reference.trim().isNotEmpty)
+      if (fields.reference.trim().isNotEmpty)
         _detailRow(
           ar ? 'المرجع' : 'Reference',
-          reference,
+          fields.reference,
           ar: ar,
         ),
       _detailRow(
@@ -392,7 +416,7 @@ class CashReceiptPdfService {
       ),
       _detailRow(
         ar ? 'الاتجاه' : 'Direction',
-        transaction.isCashIn ? (ar ? 'قبض' : 'In') : (ar ? 'دفع' : 'Out'),
+          fields.isCashIn ? (ar ? 'قبض' : 'In') : (ar ? 'دفع' : 'Out'),
         ar: ar,
       ),
       if (transaction.createdBy.trim().isNotEmpty)
