@@ -17,10 +17,11 @@ import 'unified_sync_orchestration.dart';
 /// Direct transport adapter. The coordination API is used only for pairing
 /// and signaling; sync requests are sent through the peer data channel.
 class DirectSyncTransportAdapter implements SyncTransportAdapter {
-  DirectSyncTransportAdapter(this.store, {DirectSyncSettings? settings})
+  DirectSyncTransportAdapter(this.store,
+      {DirectSyncSettings? settings, DirectPeerPairingService? pairingService})
       : _settings = settings ?? DirectSyncSettings.load(),
         _coordination = DirectPeerSignalingService(store),
-        _pairing = DirectPeerPairingService(store),
+        _pairing = pairingService ?? DirectPeerPairingService(store),
         _usesPersistedSettings = settings == null;
 
   final SyncSession store;
