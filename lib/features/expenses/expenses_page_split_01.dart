@@ -774,10 +774,14 @@ class _ExpensesPageState extends State<ExpensesPage> {
       ),
     );
     if (result != null) {
+      if (expense == null) {
+        await _saveNewExpenseDraft(context, result);
+        return;
+      }
       try {
-        if (expense?.isPosted == true) {
+        if (expense.isPosted) {
           await widget.store.commerce.editPostedExpense(
-            expenseId: expense!.id,
+            expenseId: expense.id,
             expectedVersion: expense.version,
             title: result.title,
             category: result.category,
@@ -793,9 +797,8 @@ class _ExpensesPageState extends State<ExpensesPage> {
         }
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(AppLocalizations.of(context).text(expense == null
-                  ? 'expense_saved_as_draft'
-                  : 'expense_updated'))));
+              content: Text(
+                  AppLocalizations.of(context).text('expense_updated'))));
         }
       } catch (error) {
         if (context.mounted) {
@@ -804,6 +807,31 @@ class _ExpensesPageState extends State<ExpensesPage> {
           );
         }
       }
+    }
+  }
+
+  Future<void> _saveNewExpenseDraft(
+    BuildContext context,
+    Expense draft,
+  ) async {
+    try {
+      await widget.store.commerce.addOrUpdateExpense(
+        draft,
+        requestId: draft.id,
+      );
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(AppLocalizations.of(context).text('expense_saved_as_draft')),
+      ));
+    } catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(error.toString()),
+        action: SnackBarAction(
+          label: 'Retry',
+          onPressed: () => _saveNewExpenseDraft(context, draft),
+        ),
+      ));
     }
   }
 }

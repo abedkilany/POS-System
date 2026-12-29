@@ -96,6 +96,27 @@ user-initiated print intent.
 No customer/account data, permissions, security-domain behavior, or printer
 transport is changed. Test evidence will remain `NOT_RUN`.
 
+## R17-A01-W2-11 — EXP-001.retry_idempotency (Create expense draft)
+
+W2 proposes a request-scoped receipt for the indexed draft-create path. The
+request identity and payload fingerprint will be persisted in the same
+authoritative SQLite transaction as the draft, audit and sync outbox. A replay
+of a committed create intent will return as a no-op even after the expense was
+subsequently edited; reusing the request ID for different content or a
+different preexisting entity will fail. The expense form's retry action will
+reuse the submitted entity ID as its request ID; a fresh form submission
+generates a new ID. No shared outbox helper changes are proposed.
+
+| Path | Planned change | Ownership / boundary |
+| --- | --- | --- |
+| `lib/data/app_store_catalog_parties_expenses_expense_posting.dart` | Add optional stable request identity for authoritative draft creation, store receipt atomically with draft/audit/outbox, and no-op matching committed replays before considering current draft state. | A01 expense writer path; no shared helper change. |
+| `lib/features/expenses/expenses_page_split_01.dart` | Retry a failed new draft save with the same request identity; keep ordinary edits separate. | A01 indexed create UI route. |
+| `test/runtime_audit_r17_a01_w2_exp001_retry_idempotency_test.dart` | Inject a late outbox failure then retry the same intent; verify replay after an intervening edit, request payload mismatch rejection, distinct new intent, and durable row/audit/sync counts. | W2 witness; no test execution. |
+
+The request receipt is only for explicit new-draft creation, not edit calls.
+Non-authoritative storage cannot claim durable replay support. Test evidence
+will remain `NOT_RUN`.
+
 ## R17-A01-W2-07 — CSH-012.calculation (Print cash transaction receipt)
 
 The R17 shared-file ownership manifest does not assign these paths to another
