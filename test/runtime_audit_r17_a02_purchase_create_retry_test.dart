@@ -287,6 +287,13 @@ void main() {
         'lib/features/purchases/purchases_page_dialog_actions_02.dart',
       );
       final writerSource = _source('lib/data/app_store_purchases_create.dart');
+      final replayStart =
+          writerSource.indexOf('Future<Purchase> replayCommittedPurchase()');
+      final replayEnd = writerSource.indexOf(
+        'if (await _isCommittedCreateIntent',
+        replayStart,
+      );
+      final replaySource = writerSource.substring(replayStart, replayEnd);
       expect(workstationSource, contains('requestId: requestId,'));
       expect(
         workstationSource,
@@ -300,6 +307,10 @@ void main() {
         contains('refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey)'),
       );
       expect(writerSource, contains('_refreshAccountTransactionsFromSqlite();'));
+      expect(
+        replaySource.lastIndexOf('_refreshAccountTransactionsFromSqlite();'),
+        greaterThan(replaySource.lastIndexOf('_settlePurchasePayment(')),
+      );
       expect(writerSource, contains('return replayCommittedPurchase();'));
       expect(
         writerSource,

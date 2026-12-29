@@ -129,6 +129,10 @@ extension _AppStorePurchasesCreate on AppStore {
             }
           }
         }
+        // Payment settlement can post additional supplier ledger rows. Refresh
+        // again after it completes so a recovered committed purchase cannot
+        // leave the accounting cache behind the durable ledger.
+        await _refreshAccountTransactionsFromSqlite();
       }
       await _ensureSyncDataLoaded();
       final hasCreateEvent = _syncChanges.any((change) =>
