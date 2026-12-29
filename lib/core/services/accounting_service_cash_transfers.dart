@@ -429,21 +429,55 @@ Future<void> createPaymentAccount({
   required String name,
   required String type,
   required String accountId,
+  String requestId = '',
   bool isDefault = false,
   String notes = '',
   String storeId = '',
   String branchId = '',
 }) async {
   if (!isAvailable) return;
-  await _accountSnapshot(_db, accountId);
+  final normalizedName = name.trim().isEmpty ? type.trim() : name.trim();
+  final normalizedType = type.trim().isEmpty ? 'other' : type.trim();
+  final normalizedAccountId = accountId.trim();
+  final normalizedRequestId = requestId.trim();
+  final paymentAccountId = normalizedRequestId.isEmpty
+      ? _newId('payacc')
+      : 'payacc_$normalizedRequestId';
   final now = DateTime.now().toUtc().toIso8601String();
+  var created = false;
   await _db.transaction(() async {
+    final existing = await _db.customSelect(
+      '''
+        SELECT name, type, account_id, notes, store_id, branch_id
+        FROM payment_accounts
+        WHERE id = ?
+        LIMIT 1
+        ''',
+      variables: <Variable<Object>>[Variable<String>(paymentAccountId)],
+    ).getSingleOrNull();
+    if (existing != null) {
+      final row = existing.data;
+      final sameRequest =
+          row['name']?.toString() == normalizedName &&
+          row['type']?.toString() == normalizedType &&
+          row['account_id']?.toString() == normalizedAccountId &&
+          row['notes']?.toString() == notes &&
+          row['store_id']?.toString() == storeId &&
+          row['branch_id']?.toString() == branchId;
+      if (!sameRequest) {
+        throw StateError('Payment account request identity is already in use.');
+      }
+      // is_default is mutable: an earlier create may have been superseded.
+      // Replaying its request must not make that older account default again.
+      return;
+    }
+    await _accountSnapshot(_db, normalizedAccountId);
     if (isDefault) {
       await _db.customUpdate(
         "UPDATE payment_accounts SET is_default = 0, updated_at = ? WHERE type = ? AND deleted_at = ''",
         variables: <Variable<Object>>[
           Variable<String>(now),
-          Variable<String>(type)
+          Variable<String>(normalizedType)
         ],
       );
     }
@@ -454,10 +488,10 @@ Future<void> createPaymentAccount({
         VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?)
         ''',
       variables: <Variable<Object>>[
-        Variable<String>(_newId('payacc')),
-        Variable<String>(name.trim().isEmpty ? type : name.trim()),
-        Variable<String>(type.trim().isEmpty ? 'other' : type.trim()),
-        Variable<String>(accountId),
+        Variable<String>(paymentAccountId),
+        Variable<String>(normalizedName),
+        Variable<String>(normalizedType),
+        Variable<String>(normalizedAccountId),
         Variable<int>(isDefault ? 1 : 0),
         Variable<String>(notes),
         Variable<String>(now),
@@ -466,12 +500,15 @@ Future<void> createPaymentAccount({
         Variable<String>(branchId),
       ],
     );
+    created = true;
   });
+  if (!created) return;
   _notifyMutation();
   await _writeAuditLog(
       action: 'create_payment_account',
       entityType: 'payment_account',
-      details: name,
+      entityId: paymentAccountId,
+      details: normalizedName,
       storeId: storeId,
       branchId: branchId);
 }

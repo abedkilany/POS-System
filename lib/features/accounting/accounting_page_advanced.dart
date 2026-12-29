@@ -14,6 +14,7 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
   late Future<_AdvancedAccountingData> _future;
   int _lastSeenRevision = -1;
   _PendingCashLocationRequest? _pendingCashLocationRequest;
+  _PendingPaymentAccountRequest? _pendingPaymentAccountRequest;
 
   @override
   void initState() {
@@ -394,6 +395,26 @@ class _PendingCashLocationRequest {
   final String notes;
   final bool isDefault;
   final bool bindToCurrentDevice;
+}
+
+class _PendingPaymentAccountRequest {
+  const _PendingPaymentAccountRequest({
+    required this.requestId,
+    required this.name,
+    required this.type,
+    required this.accountId,
+    required this.isDefault,
+    required this.storeId,
+    required this.branchId,
+  });
+
+  final String requestId;
+  final String name;
+  final String type;
+  final String accountId;
+  final bool isDefault;
+  final String storeId;
+  final String branchId;
 }
 
 class _AdvancedAccountingData {
