@@ -1,3 +1,13 @@
+# CURRENT RESUME — R14 / batch 17 (2026-12-29)
+
+**Current ledger: 3428 mandatory / 3113 ACCEPTED_NOT_RUN (90.811%) / 315 open (184 PARTIAL, 111 MISSING, 20 BLOCKED).** T01c OPEN. All execution NOT_RUN.
+
+- [Batch 17 decisions](CENTRAL_ACCEPTANCE_BATCH_17_2026-12-29.json) and [R14 source review](R14_CENTRAL_REMEDIATION.md).
+- [Current open routing](R14_OPEN_ROUTING.csv); prior R13 and earlier routing historical.
+- Source 67f307adcd43409e7118d74e786c4f188d74cac3; 14 static acceptances after targeted remediation. INV-031 source correction remains open for targeted widget witness; 10 R13 candidates remain unaccepted. No tests, Analyzer, Build, app, Actions, PR or main merge.
+
+## Historical checkpoints (not current counters)
+
 # CURRENT RESUME — R13 / batch 16 (2026-12-28)
 
 **Current ledger: 3428 mandatory / 3099 ACCEPTED_NOT_RUN (90.4026%) / 329 open (189 PARTIAL, 111 MISSING, 29 BLOCKED).** T01c OPEN. All execution NOT_RUN.

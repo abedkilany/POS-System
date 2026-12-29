@@ -60907,6 +60907,236 @@
       "end_line": 81,
       "execution": "NOT_RUN",
       "witness_source_sha256": "061438b0a1f6d4843af62f261f29b541327073538ac7c2941b55fc64daa11063"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-002.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-003.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-004.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-005.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-006.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-007.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-008.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-012.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-014.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-015.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-020.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M02",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SET-022.retry_idempotency",
+      "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+      "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+    },
+    {
+      "manager": "M03",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "AUX-050.permissions",
+      "test_path": "test/runtime_audit_r12_a06_w3_aux050_permissions_test.dart",
+      "selector": "AUX-050.permissions saved sales export requires both grants $grants",
+      "reason": "Actual saved-report Excel control requires reports.export and source sales.view; denial in three grant sets yields no picker or file, combined grants yield a workbook ZIP signature from actual export. PDF sibling also gated in source; Excel axis only accepted. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 106,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "3df8dd733483a45ba8103ad78105d730c48f9130e24692043247519f081d4c21"
+    },
+    {
+      "manager": "M03",
+      "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "requirement_id": "SYS-029.failure_atomicity",
+      "test_path": "test/runtime_audit_r13_drive_settings_atomicity_test.dart",
+      "selector": "SYS-029.failure secure write fault preserves scalar mirrors and secrets, then permits retry",
+      "reason": "Existing late SQLite scalar failure and secure delete witnesses plus focused secure write fault compare complete scoped scalar mirrors and secret preimage, allow retry; separate compensation fault leaves a durable recovery marker, blocks use and requires explicit disconnected recovery before reauthorization. Local settings only, not live OAuth or upload. Execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "R14 batch 17; central static acceptance, not executed result.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 54,
+      "end_line": 172,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7c4fe4a4c3385e19058b79614f37dcd6d89f99aa631049ab2069e8fd5ac3c846",
+      "companion_selectors": [
+        {
+          "line": 100,
+          "selector": "SYS-029.failure ambiguous secure rollback blocks use until explicit disconnected recovery"
+        }
+      ]
     }
   ],
   "architect_decisions": {
@@ -112834,6 +113064,292 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "061438b0a1f6d4843af62f261f29b541327073538ac7c2941b55fc64daa11063"
       }
+    },
+    "SET-002.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-002.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-003.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-003.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-004.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-004.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-005.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-005.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-006.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-006.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-007.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-007.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-008.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-008.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-012.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-012.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-014.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-014.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-015.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-015.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-020.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-020.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "SET-022.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SET-022.retry_idempotency",
+        "test_path": "test/runtime_audit_r12_a03_w1_set002_profile_atomicity_test.dart",
+        "selector": "AUD-T01C-R12-A03-W1-SET-002-FA-01 AUD-T01C-R12-A03-W1-SET-003-FA-01 AUD-T01C-R12-A03-W1-SET-004-FA-01 AUD-T01C-R12-A03-W1-SET-005-FA-01 AUD-T01C-R12-A03-W1-SET-006-FA-01 AUD-T01C-R12-A03-W1-SET-007-FA-01 AUD-T01C-R12-A03-W1-SET-008-FA-01 AUD-T01C-R12-A03-W1-SET-012-FA-01 AUD-T01C-R12-A03-W1-SET-014-FA-01 AUD-T01C-R12-A03-W1-SET-015-FA-01 AUD-T01C-R12-A03-W1-SET-020-FA-01 AUD-T01C-R12-A03-W1-SET-022-FA-01 profile and outbox roll back together",
+        "reason": "D01 resolved at the indexed native Settings save boundary: the UI retains the same request ID and submitted payload for an explicit retry, actor/store-scoped fingerprint receipt and profile/outbox commit in one SQLite transaction, no second event for identical changes, conflicting ID rejected, distinct edit and same-value separately identified branch retained; stale replay after a newer edit does not overwrite it. The combined field witness covers all 12 axes at the shared write boundary, with failure, replay, reload, event/pending/queue invariants. No remote, non-SQLite, or process-death-before-receipt UI retry claim. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "d1835bb313f5463dc656b216a9fbbaea2b9ce7d5028296c3009277cca9ec1bb1"
+      }
+    },
+    "AUX-050.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual saved-report Excel control requires reports.export and source sales.view; denial in three grant sets yields no picker or file, combined grants yield a workbook ZIP signature from actual export. PDF sibling also gated in source; Excel axis only accepted. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "AUX-050.permissions",
+        "test_path": "test/runtime_audit_r12_a06_w3_aux050_permissions_test.dart",
+        "selector": "AUX-050.permissions saved sales export requires both grants $grants",
+        "reason": "Actual saved-report Excel control requires reports.export and source sales.view; denial in three grant sets yields no picker or file, combined grants yield a workbook ZIP signature from actual export. PDF sibling also gated in source; Excel axis only accepted. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 106,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "3df8dd733483a45ba8103ad78105d730c48f9130e24692043247519f081d4c21"
+      }
+    },
+    "SYS-029.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Existing late SQLite scalar failure and secure delete witnesses plus focused secure write fault compare complete scoped scalar mirrors and secret preimage, allow retry; separate compensation fault leaves a durable recovery marker, blocks use and requires explicit disconnected recovery before reauthorization. Local settings only, not live OAuth or upload. Execution NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "witness_ref": "67f307adcd43409e7118d74e786c4f188d74cac3",
+        "requirement_id": "SYS-029.failure_atomicity",
+        "test_path": "test/runtime_audit_r13_drive_settings_atomicity_test.dart",
+        "selector": "SYS-029.failure secure write fault preserves scalar mirrors and secrets, then permits retry",
+        "reason": "Existing late SQLite scalar failure and secure delete witnesses plus focused secure write fault compare complete scoped scalar mirrors and secret preimage, allow retry; separate compensation fault leaves a durable recovery marker, blocks use and requires explicit disconnected recovery before reauthorization. Local settings only, not live OAuth or upload. Execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "R14 batch 17; central static acceptance, not executed result.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 54,
+        "end_line": 172,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7c4fe4a4c3385e19058b79614f37dcd6d89f99aa631049ab2069e8fd5ac3c846",
+        "companion_selectors": [
+          {
+            "line": 100,
+            "selector": "SYS-029.failure ambiguous secure rollback blocks use until explicit disconnected recovery"
+          }
+        ]
+      }
     }
   },
   "reopened": {
@@ -118169,6 +118685,27 @@
         "selector": "AUD-T01C-M01-SAL017-PERMISSION sales viewer cannot remove a cart line",
         "status": "ACCEPTED_NOT_RUN"
       }
-    ]
+    ],
+    "r14_batch17": {
+      "source_revision": "67f307adcd43409e7118d74e786c4f188d74cac3",
+      "ids": [
+        "SET-002.retry_idempotency",
+        "SET-003.retry_idempotency",
+        "SET-004.retry_idempotency",
+        "SET-005.retry_idempotency",
+        "SET-006.retry_idempotency",
+        "SET-007.retry_idempotency",
+        "SET-008.retry_idempotency",
+        "SET-012.retry_idempotency",
+        "SET-014.retry_idempotency",
+        "SET-015.retry_idempotency",
+        "SET-020.retry_idempotency",
+        "SET-022.retry_idempotency",
+        "AUX-050.permissions",
+        "SYS-029.failure_atomicity"
+      ],
+      "execution": "NOT_RUN",
+      "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_17_2026-12-29.json"
+    }
   }
 }
