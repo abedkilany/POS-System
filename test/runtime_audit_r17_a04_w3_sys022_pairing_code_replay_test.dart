@@ -1,0 +1,92 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:ventio/core/services/direct_peer_pairing_service.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
+import 'package:ventio/models/app_identity.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'R17-A04-W3-09 SYS-022 repeated Direct pairing creation sends two fresh codes',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.host,
+        syncMode: SyncMode.directConnected,
+      );
+      addTearDown(fixture.close);
+      final identity = fixture.store.runtime.identity;
+      final requests = <http.Request>[];
+      final pairingService = DirectPeerPairingService(
+        fixture.store,
+        client: MockClient((request) async {
+          requests.add(request);
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response(
+            jsonEncode(<String, Object?>{
+              'ok': true,
+              'code': body['code'],
+              'expiresAt': DateTime.utc(2032).toIso8601String(),
+              'storeId': identity.storeId,
+              'branchId': identity.branchId,
+              'hostDeviceId': identity.deviceId,
+            }),
+            200,
+            headers: const {'content-type': 'application/json'},
+          );
+        }),
+      );
+      addTearDown(pairingService.dispose);
+      const settings = DirectSyncSettings(
+        apiBaseUrl: 'https://sync.example.test',
+        peerDeviceId: '',
+        setupComplete: true,
+      );
+
+      final first = await pairingService.createPairingCode(settings);
+      final replay = await pairingService.createPairingCode(settings);
+
+      expect(first.ok, isTrue);
+      expect(replay.ok, isTrue);
+      expect(requests, hasLength(2));
+      expect(
+        requests.map((request) => request.url.path).toList(),
+        everyElement('/api/sync/pairing/create'),
+      );
+      final requestBodies = requests
+          .map((request) => jsonDecode(request.body) as Map<String, dynamic>)
+          .toList(growable: false);
+      expect(requestBodies.map((body) => body['code']).toSet(), hasLength(2));
+      expect(requestBodies.map((body) => body['storeId']).toSet(),
+          {identity.storeId});
+      expect(requestBodies.map((body) => body['branchId']).toSet(),
+          {identity.branchId});
+      expect(requestBodies.map((body) => body['hostDeviceId']).toSet(),
+          {identity.deviceId});
+      expect(requestBodies.every((body) => body['ttlMinutes'] == 5), isTrue);
+      expect(requestBodies.every((body) =>
+          !body.containsKey('idempotencyKey') &&
+          !body.containsKey('commandId')), isTrue);
+      expect(first.code, requestBodies.first['code']);
+      expect(replay.code, requestBodies.last['code']);
+
+      // Tie the service-boundary reproduction to the Settings action: each
+      // invocation reaches the Direct engine's createPairingCode operation.
+      final settingsActions = File(
+        'lib/features/settings/settings_page_sync_pairing_actions.dart',
+      ).readAsStringSync();
+      final createAction = settingsActions.substring(
+        settingsActions.indexOf('Future<void> _createDirectPairingCode()'),
+        settingsActions.indexOf('Future<void> _clearInvalidPendingChanges()'),
+      );
+      expect(createAction, contains('UnifiedSyncFactory.directEngine(widget.store)'));
+      expect(createAction, contains('.createPairingCode(ttlMinutes: _pairingCodeLifetime.inMinutes)'));
+    },
+  );
+}

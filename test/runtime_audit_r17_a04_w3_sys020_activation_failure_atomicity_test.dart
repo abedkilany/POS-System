@@ -1,0 +1,152 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:drift/drift.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:ventio/core/services/direct_control_plane_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/models/app_identity.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+Future<Map<String, Object?>> _durableTransferState(M03Fixture fixture) async {
+  await LocalDatabaseService.flushPendingWrites();
+  final result = <String, Object?>{};
+  for (final key in <String>[
+    'app_identity_v1',
+    'host_transfer_approved_device_v1',
+  ]) {
+    final settingsRow = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: <Variable<Object>>[Variable<String>(key)],
+    ).getSingleOrNull();
+    final mirrorRow = await fixture.database.customSelect(
+      'SELECT value FROM local_key_values WHERE key = ?',
+      variables: <Variable<Object>>[Variable<String>(key)],
+    ).getSingleOrNull();
+    result['settings:$key'] = settingsRow?.read<String>('value');
+    result['mirror:$key'] = mirrorRow?.read<String>('value');
+  }
+  for (final table in <String>[
+    'sync_events',
+    'pending_sync_changes',
+    'sync_queue',
+  ]) {
+    final rows = await fixture.database
+        .customSelect('SELECT * FROM $table ORDER BY id')
+        .get();
+    result[table] = rows.map((row) => row.data).toList();
+  }
+  return result;
+}
+
+Map<String, dynamic> _stableIdentity(AppIdentity identity) =>
+    Map<String, dynamic>.of(identity.toJson())..remove('updatedAt');
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'R17-A04-W3-08 SYS-020 Direct ACK plus identity write failure leaves runtime and durable split',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+      );
+      addTearDown(fixture.close);
+      final identityBefore = fixture.store.runtime.identity;
+      final deviceId = identityBefore.deviceId;
+      await LocalDatabaseService.setString(
+        'host_transfer_approved_device_v1',
+        deviceId,
+      );
+      final settings = VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://r17-sys020-transfer.invalid',
+      );
+      final requests = <http.Request>[];
+      final controlPlane = DirectControlPlaneService(
+        fixture.store,
+        client: MockClient((request) async {
+          requests.add(request);
+          if (request.method == 'POST' &&
+              request.url.path == '/api/sync/host-transfer/activate') {
+            return http.Response('{"ok":true}', 200);
+          }
+          return http.Response('unexpected request', 404);
+        }),
+      );
+      final remote = await controlPlane.activateHostTransfer(settings);
+      expect(remote.ok, isTrue);
+      expect(requests, hasLength(1));
+      expect(jsonDecode(requests.single.body), <String, Object?>{
+        'storeId': identityBefore.storeId,
+        'branchId': identityBefore.branchId,
+        'newHostDeviceId': deviceId,
+      });
+      final durableBefore = await _durableTransferState(fixture);
+
+      await fixture.database.customStatement('''
+        CREATE TRIGGER r17_sys020_abort_identity
+        BEFORE INSERT ON settings
+        WHEN NEW.key = 'app_identity_v1'
+        BEGIN SELECT RAISE(ABORT, 'R17 SYS-020 identity persistence fault'); END
+      ''');
+      try {
+        await expectLater(
+          fixture.store.sync.activateApprovedHostTransfer(),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('R17 SYS-020 identity persistence fault'))),
+        );
+
+        // The remote activation ACK succeeded, then the implementation changes
+        // its runtime identity before the first local write. The witness records
+        // the concrete split: in-memory Host, durable Client, retained marker,
+        // and unchanged durable outbox.
+        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
+        expect(
+          LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+          deviceId,
+        );
+        expect(await _durableTransferState(fixture), durableBefore);
+
+        final durableIdentityRow = await fixture.database.customSelect(
+          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        final durableIdentity = AppIdentity.fromJson(
+          jsonDecode(durableIdentityRow.read<String>('value'))
+              as Map<String, dynamic>,
+        );
+        expect(durableIdentity.deviceRole, DeviceRole.client);
+        expect(durableIdentity.hostDeviceId, identityBefore.hostDeviceId);
+        expect(_stableIdentity(durableIdentity), _stableIdentity(identityBefore));
+
+        final settingsActions = File(
+          'lib/features/settings/settings_page_sync_pairing_actions.dart',
+        ).readAsStringSync();
+        final activationAction = settingsActions.substring(
+          settingsActions.indexOf(
+            'Future<void> _activateApprovedHostTransferFromUi()',
+          ),
+          settingsActions.indexOf('String _normalizedPairingId('),
+        );
+        final remoteActivation = activationAction.indexOf(
+          'await _controlPlaneService().activateHostTransfer(direct)',
+        );
+        final localActivation = activationAction.indexOf(
+          'await widget.store.sync.activateApprovedHostTransfer()',
+        );
+        expect(remoteActivation, greaterThanOrEqualTo(0));
+        expect(localActivation, greaterThan(remoteActivation));
+        expect(activationAction, contains('if (direct.apiBaseUrl.trim().isNotEmpty)'));
+      } finally {
+        await fixture.database.customStatement(
+          'DROP TRIGGER IF EXISTS r17_sys020_abort_identity',
+        );
+        controlPlane.dispose();
+      }
+    },
+  );
+}
