@@ -1,12 +1,15 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 import 'package:printing/src/interface.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/data/app_store.dart';
@@ -43,6 +46,7 @@ class _HeldPrintingPlatform extends PrintingPlatform {
 
 class _RejectingPrintingPlatform extends PrintingPlatform {
   int dispatchCount = 0;
+  final List<Uint8List> documents = <Uint8List>[];
 
   @override
   Future<bool> layoutPdf(
@@ -56,7 +60,7 @@ class _RejectingPrintingPlatform extends PrintingPlatform {
     bool forceCustomPrintPaper,
     bool windowsModernDialog,
   ) async {
-    await onLayout(format);
+    documents.add(await onLayout(format));
     dispatchCount++;
     return false;
   }
@@ -152,6 +156,23 @@ void main() {
       ).copyWith(barcode: 'R17A02FAILURE');
       await store.catalog.addOrUpdateProduct(product);
 
+      final supportDirectory = await getApplicationSupportDirectory();
+      final logoFile = File('${supportDirectory.path}/barcode_label_logo.png');
+      final logoExisted = await logoFile.exists();
+      final oldLogo = logoExisted ? await logoFile.readAsBytes() : null;
+      addTearDown(() async {
+        if (oldLogo != null) {
+          await logoFile.writeAsBytes(oldLogo, flush: true);
+        } else if (await logoFile.exists()) {
+          await logoFile.delete();
+        }
+      });
+      final bundledLogo = (await rootBundle.load(
+        'assets/branding/ventio_symbol_transparent.png',
+      )).buffer.asUint8List();
+      await Directory(supportDirectory.path).create(recursive: true);
+      await logoFile.writeAsBytes(bundledLogo, flush: true);
+
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),
         localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -168,6 +189,9 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.text('Print barcodes (1)'));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(AlertDialog).last));
+      await tester.tap(find.byTooltip(tr.text('barcode_remove_logo')));
+      await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(find.byType(SwitchListTile));
       await tester.pump(const Duration(milliseconds: 100));
       final dialog = find.byType(AlertDialog).last;
@@ -175,7 +199,11 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       expect(platform.dispatchCount, 1);
+      expect(platform.documents, hasLength(1));
+      expect(String.fromCharCodes(platform.documents.single.take(5)), '%PDF-');
+      expect(await logoFile.exists(), isFalse);
       final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
       expect(
         prefs.getKeys(),
         containsAll(<String>{
@@ -196,6 +224,87 @@ void main() {
       expect(prefs.getString('barcode_label_weight'), '');
       expect(prefs.getBool('barcode_label_show_price'), true);
       expect(prefs.getDouble('barcode_label_font_size'), 8);
+      expect(prefs.getString('barcode_label_logo_base64'), isNull);
+    },
+  );
+
+  testWidgets(
+    'barcode label route reads logo and readbacks PDF and preferences',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final previous = PrintingPlatform.instance;
+      final platform = _RejectingPrintingPlatform();
+      PrintingPlatform.instance = platform;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'r17-a02-barcode-physical-io',
+        code: 'R17-A02-BARCODE-IO',
+        name: 'R17 A02 Barcode I O',
+        stock: 0,
+      ).copyWith(barcode: 'R17A02PHYSICAL');
+      await store.catalog.addOrUpdateProduct(product);
+
+      final supportDirectory = await getApplicationSupportDirectory();
+      final logoFile = File('${supportDirectory.path}/barcode_label_logo.png');
+      final logoExisted = await logoFile.exists();
+      final oldLogo = logoExisted ? await logoFile.readAsBytes() : null;
+      addTearDown(() async {
+        if (oldLogo != null) {
+          await logoFile.writeAsBytes(oldLogo, flush: true);
+        } else if (await logoFile.exists()) {
+          await logoFile.delete();
+        }
+      });
+      final logoData = await rootBundle.load(
+        'assets/branding/ventio_symbol_transparent.png',
+      );
+      await Directory(supportDirectory.path).create(recursive: true);
+      await logoFile.writeAsBytes(
+        Uint8List.view(
+          logoData.buffer,
+          logoData.offsetInBytes,
+          logoData.lengthInBytes,
+        ),
+        flush: true,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(body: BarcodeLabelsPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Print barcodes (1)'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(AlertDialog).last));
+      await tester.tap(find.byTooltip(tr.text('barcode_remove_logo')));
+      await tester.pump(const Duration(milliseconds: 100));
+      final dialog = find.byType(AlertDialog).last;
+      await tester.tap(find.descendant(of: dialog, matching: find.text('Print')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(platform.dispatchCount, 1);
+      expect(platform.documents, hasLength(1));
+      expect(String.fromCharCodes(platform.documents.single.take(5)), '%PDF-');
+      expect(await logoFile.exists(), isFalse);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      expect(prefs.getKeys(), contains('barcode_label_production_date'));
+      expect(prefs.getString('barcode_label_logo_base64'), isNull);
     },
   );
 }
