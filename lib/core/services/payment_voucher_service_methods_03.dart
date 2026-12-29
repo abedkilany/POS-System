@@ -527,6 +527,20 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
 
     final when = (date ?? DateTime.now()).toUtc();
     final result = await _db.transaction(() async {
+      final committedWithKey = await _db.customSelect(
+        "SELECT amount FROM cash_ledger_transactions WHERE idempotency_key = ? AND deleted_at = '' LIMIT 1",
+        variables: <Variable<Object>>[
+          Variable<String>(refundIdempotencyKey),
+        ],
+      ).getSingleOrNull();
+      if (committedWithKey != null) {
+        return _number(committedWithKey.data['amount']);
+      }
+      final refundableInTransaction =
+          await refundableCashForPurchaseReturn(cleanReturnId);
+      if (refundableInTransaction <= 0.000001) return 0.0;
+      final amountInTransaction = _money(min(requested, refundableInTransaction));
+      if (amountInTransaction <= 0) return 0.0;
       final session = await _db.customSelect(
         "SELECT id FROM cash_drawer_sessions WHERE id = ? AND cash_location_id = ? AND status = 'open' LIMIT 1",
         variables: <Variable<Object>>[
@@ -567,7 +581,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
           lines: <JournalLineDraft>[
             JournalLineDraft(
               accountId: cashAccount,
-              debit: amount,
+              debit: amountInTransaction,
               credit: 0,
               memo: 'Cash received from supplier for purchase return',
               partyType: 'supplier',
@@ -577,7 +591,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
             JournalLineDraft(
               accountId: suppliersAccount,
               debit: 0,
-              credit: amount,
+              credit: amountInTransaction,
               memo: 'Settlement of purchase return credit',
               partyType: 'supplier',
               partyId: supplierId.trim(),
@@ -598,7 +612,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
         id: ledgerId,
         type: 'supplier_refund',
         direction: 'in',
-        amount: amount,
+        amount: amountInTransaction,
         currency: _currency(currency),
         cashLocationId: cashLocationId.trim(),
         cashDrawerSessionId: cashDrawerSessionId.trim(),
@@ -653,7 +667,7 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
           Variable<String>(isoWhen),
           Variable<String>(cleanReturnId),
           Variable<String>(purchaseReturnNo.trim()),
-          Variable<double>(amount),
+          Variable<double>(amountInTransaction),
           Variable<String>(_currency(currency)),
           Variable<String>(notes.trim().isEmpty
               ? 'Cash refund for purchase return ${purchaseReturnNo.trim()}'
@@ -665,8 +679,8 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
         throw StateError(
             'Purchase return refund account movement was not created.');
       }
-      await _moveCashLocation(cashLocationId.trim(), amount, now);
-      return amount;
+      await _moveCashLocation(cashLocationId.trim(), amountInTransaction, now);
+      return amountInTransaction;
     });
     AccountingService.notifyCommittedMutation();
     return result;

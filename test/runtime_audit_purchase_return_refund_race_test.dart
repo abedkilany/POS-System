@@ -708,6 +708,110 @@ void main() {
   );
 
   test(
+    'same-key concurrent purchase-return refunds reconcile once and retain accounting/outbox cardinality',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _openRefundDrawer(store);
+      final returned = await _createPurchaseReturn(store);
+      final database = SqliteMigrationManager.database!;
+      const refundKey = 'r17-purchase-return-same-key-race';
+      final returnBefore = await database.customSelect(
+        'SELECT id, document_type, payment_status, paid_amount, version FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(returned.id)],
+      ).getSingle();
+      final cashContext = await database.customSelect(
+        '''
+        SELECT s.id AS session_id FROM cash_locations l
+        INNER JOIN cash_drawer_sessions s ON s.cash_location_id = l.id
+        WHERE l.code = ? AND l.deleted_at = '' AND l.is_active = 1
+          AND s.status = 'open' LIMIT 1
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>(_drawerCode),
+        ],
+      ).getSingle();
+
+      final sameIntent = await Future.wait<double>(<Future<double>>[
+        store.commerce.refundPurchaseReturnCash(
+          purchaseReturnId: returned.id,
+          amount: 40,
+          idempotencyKey: refundKey,
+          date: DateTime.utc(2026, 12, 20),
+        ),
+        store.commerce.refundPurchaseReturnCash(
+          purchaseReturnId: returned.id,
+          amount: 40,
+          idempotencyKey: refundKey,
+          date: DateTime.utc(2026, 12, 20),
+        ),
+      ]);
+      final distinctIntent = await store.commerce.refundPurchaseReturnCash(
+        purchaseReturnId: returned.id,
+        amount: 40,
+        idempotencyKey: 'r17-purchase-return-distinct-race',
+        date: DateTime.utc(2026, 12, 20),
+      );
+      expect(sameIntent, <double>[40, 40]);
+      expect(distinctIntent, 0);
+      expect(await _refundRows(returned.id), hasLength(1));
+      expect(await _refundTotal(returned.id), 40);
+      expect(await _refundJournalCount(returned.id), 1);
+      expect(
+        await AccountingService.calculateCashDrawerExpectedCash(
+          cashContext.read<String>('session_id'),
+        ),
+        140,
+      );
+      final accountRows = await database.customSelect(
+        "SELECT id FROM account_transactions WHERE reference_id = ? AND transaction_type = 'paymentReversal' AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(returned.id)],
+      ).get();
+      expect(accountRows, hasLength(1));
+      final returnAfter = await database.customSelect(
+        'SELECT id, document_type, payment_status, paid_amount, version FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(returned.id)],
+      ).getSingle();
+      for (final column in <String>[
+        'id',
+        'document_type',
+        'payment_status',
+        'paid_amount',
+        'version',
+      ]) {
+        expect(returnAfter.data[column], returnBefore.data[column]);
+      }
+
+      final eventCountBefore = await database.customSelect(
+        "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'cash_accounting_delta'",
+      ).getSingle();
+      await store.sync.recordPhase8AccountingMutationForSync();
+      final eventCountAfter = await database.customSelect(
+        "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'cash_accounting_delta'",
+      ).getSingle();
+      expect(
+        eventCountAfter.read<int>('count') - eventCountBefore.read<int>('count'),
+        1,
+      );
+      final deltaRows = await database.customSelect('''
+        SELECT e.id, e.is_synced,
+               (SELECT COUNT(*) FROM pending_sync_changes p WHERE p.event_id = e.id) AS pending_count,
+               (SELECT COUNT(*) FROM sync_queue q WHERE q.change_id = e.id) AS queue_count
+        FROM sync_events e
+        WHERE e.entity_type = 'cash_accounting_delta'
+        ORDER BY e.sequence DESC LIMIT 1
+        ''').get();
+      expect(deltaRows, hasLength(1));
+      if (deltaRows.single.read<int>('is_synced') == 1) {
+        expect(deltaRows.single.read<int>('pending_count'), 0);
+        expect(deltaRows.single.read<int>('queue_count'), 0);
+      } else {
+        expect(deltaRows.single.read<int>('pending_count'), 1);
+        expect(deltaRows.single.read<int>('queue_count'), greaterThan(0));
+      }
+    },
+  );
+
+  test(
     'concurrent ordinary supplier refunds cannot consume the same overpayment twice',
     () async {
       final store = await support.readyPhase5SqliteStore();
