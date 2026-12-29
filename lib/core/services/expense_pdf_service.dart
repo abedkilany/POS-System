@@ -194,6 +194,11 @@ class ExpensePdfService {
         _trimCompletedIntents();
       }
       return outcome;
+    } on PrintDispatchUnknown {
+      _expensePrintIntents[cleanRequestId] =
+          _ExpensePrintIntent.completed(PrintDispatchOutcome.unknown);
+      _trimCompletedIntents();
+      return PrintDispatchOutcome.unknown;
     } catch (_) {
       // Resolve failures and PDF-build failures occur before output dispatch.
       _expensePrintIntents.remove(cleanRequestId);
