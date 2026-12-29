@@ -346,4 +346,83 @@ void main() {
       expect(LocalDatabaseService.getString(typeKey), afterRemoval[typeKey]);
     },
   );
+
+  test(
+    'creating an expense type rolls back both catalog mirrors and retries successfully',
+    () async {
+      final fixture = await M03Fixture.open();
+      addTearDown(fixture.close);
+      const categoryKey = 'expense_categories_master_v1';
+      const typeKey = 'expense_types_master_v1';
+      const keys = <String>[categoryKey, typeKey];
+      const before = <String, String>{
+        categoryKey: '[{"en":"Facilities","ar":"","archived":false}]',
+        typeKey:
+            '{"Facilities":[{"en":"Repairs","ar":"","archived":false}]}',
+      };
+      const after = <String, String>{
+        categoryKey: '[{"en":"Facilities","ar":"","archived":false}]',
+        typeKey:
+            '{"Facilities":[{"en":"Repairs","ar":"","archived":false},{"en":"Emergency","ar":"","archived":false}]}',
+      };
+      await LocalDatabaseService.setScalarStringsAtomically(before);
+      final settingsBefore = await _values(fixture, 'settings', keys);
+      final mirrorBefore = await _values(fixture, 'local_key_values', keys);
+      final manager = SerializedCatalogMutationStore();
+
+      Future<void> createType() => manager.run<Map<String, String>, bool>(
+            load: () => <String, String>{
+              categoryKey: LocalDatabaseService.getString(categoryKey)!,
+              typeKey: LocalDatabaseService.getString(typeKey)!,
+            },
+            edit: (catalog) {
+              final types = jsonDecode(catalog[typeKey]!)
+                  as Map<String, dynamic>;
+              final items = (types['Facilities'] as List)
+                  .cast<Map<String, dynamic>>();
+              if (items.any((item) => item['en'] == 'Emergency')) return false;
+              items.add(<String, dynamic>{
+                'en': 'Emergency',
+                'ar': '',
+                'archived': false,
+              });
+              catalog[typeKey] = jsonEncode(types);
+              return true;
+            },
+            save: (catalog, changed) async {
+              if (changed) {
+                await LocalDatabaseService.setScalarStringsAtomically(catalog);
+              }
+            },
+          );
+
+      await fixture.database.customStatement('''
+        CREATE TEMP TRIGGER r17_exp016_type_mirror_failure
+        BEFORE INSERT ON local_key_values
+        WHEN NEW.key = '$typeKey'
+        BEGIN SELECT RAISE(ABORT, 'injected type create companion failure'); END
+      ''');
+      try {
+        await expectLater(
+          createType(),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('injected type create companion failure'))),
+        );
+        expect(await _values(fixture, 'settings', keys), settingsBefore);
+        expect(await _values(fixture, 'local_key_values', keys), mirrorBefore);
+        expect(LocalDatabaseService.getString(categoryKey), before[categoryKey]);
+        expect(LocalDatabaseService.getString(typeKey), before[typeKey]);
+      } finally {
+        await fixture.database.customStatement(
+          'DROP TRIGGER r17_exp016_type_mirror_failure',
+        );
+      }
+
+      await createType();
+      expect(await _values(fixture, 'settings', keys), after);
+      expect(await _values(fixture, 'local_key_values', keys), after);
+      expect(LocalDatabaseService.getString(categoryKey), after[categoryKey]);
+      expect(LocalDatabaseService.getString(typeKey), after[typeKey]);
+    },
+  );
 }
