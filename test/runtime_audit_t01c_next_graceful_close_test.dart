@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/app.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -45,9 +46,14 @@ void main() {
       final fixture = await tester.runAsync(M03Fixture.open);
       final readyToRelease = Completer<void>();
       final release = Completer<void>();
+      final writerEntered = Completer<void>();
+      final releaseWriter = Completer<void>();
+      var pendingWriterCompleted = false;
+      var writerCompletedAtAllowClose = false;
       var allowCloseCount = 0;
       addTearDown(() async {
         if (!release.isCompleted) release.complete();
+        if (!releaseWriter.isCompleted) releaseWriter.complete();
         await tester.pumpWidget(const SizedBox.shrink());
         await fixture!.close();
       });
@@ -65,6 +71,7 @@ void main() {
       messenger.setMockMethodCallHandler(_windowLifecycle, (call) async {
         if (call.method == 'allowClose') {
           allowCloseCount++;
+          writerCompletedAtAllowClose = pendingWriterCompleted;
           if (!readyToRelease.isCompleted) readyToRelease.complete();
           await release.future;
         }
@@ -76,10 +83,36 @@ void main() {
 
       await tester.pumpWidget(VentioApp(store: fixture!.store));
       await tester.pump();
+
+      // Hold the same Drift connection inside a controllable write boundary,
+      // then enqueue a real scalar write before asking the app to close. The
+      // close path must let that writer finish before its final checkpoint and
+      // native allowClose callback.
+      final transaction = fixture!.database.transaction(() async {
+        if (!writerEntered.isCompleted) writerEntered.complete();
+        await releaseWriter.future;
+      });
+      await writerEntered.future;
+      final pendingWrite = LocalDatabaseService.setString(
+        'r18_aux058_pending_writer',
+        'committed-before-close',
+      ).then((_) => pendingWriterCompleted = true);
       final first = _nativeCall('requestClose');
+      await tester.pump();
+      expect(allowCloseCount, 0);
+      expect(pendingWriterCompleted, isFalse);
+      releaseWriter.complete();
+      await transaction;
+      await pendingWrite;
       await readyToRelease.future;
       final second = _nativeCall('requestClose');
       expect(allowCloseCount, 1);
+      expect(writerCompletedAtAllowClose, isTrue);
+      final committedWriter = await fixture!.database.customSelect(
+        "SELECT value FROM local_key_values "
+        "WHERE key = 'r18_aux058_pending_writer'",
+      ).getSingle();
+      expect(committedWriter.read<String>('value'), 'committed-before-close');
       release.complete();
       await first;
       await second;

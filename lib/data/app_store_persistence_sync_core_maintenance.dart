@@ -1,16 +1,48 @@
 part of 'app_store.dart';
 
+const String _factoryResetReceiptKey = 'factory_reset_completed_operations_v1';
+
+List<String> _factoryResetReceiptIds() {
+  final raw = LocalDatabaseService.getString(_factoryResetReceiptKey) ?? '';
+  try {
+    final decoded = jsonDecode(raw);
+    if (decoded is List) {
+      return decoded.map((value) => value.toString()).toSet().toList();
+    }
+  } catch (_) {
+    // Ignore a malformed prior receipt mirror; a new transaction will replace
+    // it with a valid durable receipt set.
+  }
+  return const <String>[];
+}
+
+Future<void> _recordFactoryResetReceipt(String operationId) async {
+  final receipts = _factoryResetReceiptIds();
+  if (receipts.contains(operationId)) return;
+  receipts.add(operationId);
+  await LocalDatabaseService.setString(
+    _factoryResetReceiptKey,
+    jsonEncode(receipts),
+  );
+}
+
 extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<void> factoryResetLocalDevice({
     bool enforcePermission = true,
     bool preserveAdminUsers = false,
+    String? operationId,
     Future<void> Function()? persistCompletion,
   }) async {
     if (enforcePermission) {
       requirePermission(AppPermission.settingsManage);
       _requireSensitiveActionAuthorization(SensitiveAction.databaseDestructive);
     }
-    if (persistCompletion == null) {
+    final stableOperationId = operationId?.trim() ?? '';
+    if (stableOperationId.isNotEmpty &&
+        _factoryResetReceiptIds().contains(stableOperationId)) {
+      return;
+    }
+    if (persistCompletion == null && stableOperationId.isEmpty) {
       await _writeFactoryReset(
         enforcePermission: enforcePermission,
         preserveAdminUsers: preserveAdminUsers,
@@ -18,16 +50,25 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     } else {
       final previousDeviceId = _deviceId;
       final previousUser = _activeUser;
+      var replayedCompletedIntent = false;
       await LocalDatabaseService.flushPendingWrites();
       try {
         await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+          if (stableOperationId.isNotEmpty &&
+              _factoryResetReceiptIds().contains(stableOperationId)) {
+            replayedCompletedIntent = true;
+            return;
+          }
           await _writeFactoryReset(
             enforcePermission: enforcePermission,
             preserveAdminUsers: preserveAdminUsers,
             deferRecoveryKeyWrite: true,
           );
           await LocalDatabaseService.flushPendingWrites();
-          await persistCompletion();
+          await persistCompletion?.call();
+          if (stableOperationId.isNotEmpty) {
+            await _recordFactoryResetReceipt(stableOperationId);
+          }
         });
       } catch (_) {
         await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
@@ -36,6 +77,7 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
         await _reloadAllAfterDatabaseChange();
         rethrow;
       }
+      if (replayedCompletedIntent) return;
     }
     notifyListeners();
   }
