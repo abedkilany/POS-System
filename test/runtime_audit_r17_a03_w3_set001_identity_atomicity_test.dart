@@ -52,6 +52,8 @@ void main() {
       final rawTransportBefore =
           await _sqliteSettingValue('host_authoritative_sync_device_state_v1');
       final activeUserBefore = store.security.activeUser;
+      final activeRoleBefore = store.security.currentRole;
+      final rememberLoginBefore = store.security.rememberLogin;
       final usersBefore = await BusinessSqliteStore.readUsers(database);
       final rolesBefore = await BusinessSqliteStore.readRoles(database);
       final queueBefore = await SyncSqliteStore.readSyncQueueJson(database);
@@ -114,6 +116,8 @@ void main() {
         rawTransportBefore,
       );
       expect(store.security.activeUser?.id, activeUserBefore?.id);
+      expect(store.security.currentRole, activeRoleBefore);
+      expect(store.security.rememberLogin, rememberLoginBefore);
       expect(
         (await BusinessSqliteStore.readUsers(database))
             .map((user) => user.toJson())

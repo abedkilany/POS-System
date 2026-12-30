@@ -486,13 +486,11 @@ extension _AppStorePricingCostingPolicy on AppStore {
   Future<void> setInventoryCostingMethod(InventoryCostingMethod method,
       {String reason = ''}) async {
     requirePermission(AppPermission.productsEdit);
-    if (!LocalDatabaseService.isInMemoryStoreForTesting &&
-        !LocalDatabaseService.isSqliteDatabaseForTesting &&
-        method != InventoryCostingMethod.batch) {
-      throw StateError(
-        'Inventory costing is permanently locked to Unified Batch in Phase 4.',
-      );
-    }
+    enforceProductionInventoryCostingMethod(
+      method,
+      isTestStore: LocalDatabaseService.isInMemoryStoreForTesting ||
+          LocalDatabaseService.isSqliteDatabaseForTesting,
+    );
     final effectiveMethod = _runtimeInventoryCostingMethod(method);
     await _ensureProductCostsLoaded();
     await _ensureCostingMethodHistoryLoaded();

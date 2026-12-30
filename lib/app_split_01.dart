@@ -13,16 +13,28 @@ class _AutoSnapshotProgressState {
 }
 
 class VentioApp extends StatefulWidget {
-  const VentioApp({super.key});
+  const VentioApp({
+    super.key,
+    this.store,
+    this.localBackupAfterLoginDelay = const Duration(seconds: 15),
+    this.localBackupAfterLogin,
+  });
+
+  /// Optional startup dependencies used by focused lifecycle witnesses.
+  final AppStore? store;
+  final Duration localBackupAfterLoginDelay;
+  final Future<void> Function(AppStore store)? localBackupAfterLogin;
 
   @override
-  State<VentioApp> createState() => _VentioAppState();
+  State<VentioApp> createState() => _VentioAppState(store: store);
 }
 
 class _VentioAppState extends State<VentioApp> {
+  _VentioAppState({AppStore? store}) : _store = store ?? AppStore();
+
   Locale _locale = const Locale('en');
   ThemeMode _themeMode = ThemeMode.system;
-  final AppStore _store = AppStore();
+  final AppStore _store;
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final ValueNotifier<_AutoSnapshotProgressState> _autoSnapshotProgress =
       ValueNotifier<_AutoSnapshotProgressState>(
@@ -141,12 +153,19 @@ class _VentioAppState extends State<VentioApp> {
   }
 
   Future<void> _startBackupsAfterLogin() async {
-    await Future<void>.delayed(const Duration(seconds: 15));
+    await Future<void>.delayed(widget.localBackupAfterLoginDelay);
     if (!mounted || _store.security.activeUser == null) return;
     try {
       await StartupTimingService.measure(
         'ventio_app.run_local_backup_after_login',
-        () => LocalAutoBackupService.runDueBackup(_store),
+        () async {
+          final injectedRunner = widget.localBackupAfterLogin;
+          if (injectedRunner != null) {
+            await injectedRunner(_store);
+          } else {
+            await LocalAutoBackupService.runDueBackup(_store);
+          }
+        },
         category: 'app_store',
       );
     } catch (_) {

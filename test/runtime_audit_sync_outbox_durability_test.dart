@@ -243,6 +243,47 @@ void main() {
         stock: 0,
       );
 
+      Future<Map<String, int>> scopedDurableCounts() async {
+        Future<int> count(String sql) async => db.customSelect(
+              sql,
+              variables: <Variable<Object>>[
+                Variable<String>(first.id),
+              ],
+            ).getSingle().then((row) => row.read<int>('count'));
+        return <String, int>{
+          'product': await count(
+            "SELECT COUNT(*) AS count FROM products WHERE id = ? AND deleted_at = ''",
+          ),
+          'price': await count(
+            'SELECT COUNT(*) AS count FROM product_prices WHERE product_id = ?',
+          ),
+          'cost': await count(
+            'SELECT COUNT(*) AS count FROM product_costs WHERE product_id = ?',
+          ),
+          'event': await count(
+            "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'product' AND entity_id = ?",
+          ),
+          'pending': await count('''
+            SELECT COUNT(*) AS count FROM pending_sync_changes p
+            JOIN sync_events e ON e.id = p.event_id
+            WHERE e.entity_type = 'product' AND e.entity_id = ?
+          '''),
+          'queue': await count('''
+            SELECT COUNT(*) AS count FROM sync_queue q
+            JOIN sync_events e ON e.id = q.change_id
+            WHERE e.entity_type = 'product' AND e.entity_id = ?
+          '''),
+        };
+      }
+
+      final durableBefore = await scopedDurableCounts();
+      final cachedBefore = store.catalog.products
+          .where((item) => item.id == first.id)
+          .map((item) => item.toJson())
+          .toList(growable: false);
+      expect(durableBefore.values.every((count) => count == 0), isTrue);
+      expect(cachedBefore, isEmpty);
+
       await db.customStatement('''
         CREATE TEMP TRIGGER audit_product_event_failure
         BEFORE INSERT ON sync_events
@@ -265,6 +306,7 @@ void main() {
           ).getSingleOrNull();
 
       expect(await _productEvents(first.id), isEmpty);
+      expect(await scopedDurableCounts(), durableBefore);
       expect(await persistedProduct(first.id), isNull);
       expect(store.catalog.products.any((item) => item.id == first.id), isFalse);
 
@@ -293,6 +335,8 @@ void main() {
           first.code);
       expect(await _productEvents(first.id), hasLength(1));
       expect(await store.inventory.totalStockFromSqlite(first.id), 0);
+      expect((await scopedDurableCounts())['product'], 1);
+      expect((await scopedDurableCounts())['event'], 1);
     },
   );
 
