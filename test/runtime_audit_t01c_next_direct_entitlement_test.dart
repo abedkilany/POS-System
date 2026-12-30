@@ -353,13 +353,14 @@ void main() {
 
         SyncDiagnosticsLog.clear();
         await _enterSettings(tester, fixture);
-        await tester.runAsync(() => firstRequestEntered.future);
+        await _waitFor(tester, () => firstRequestEntered.isCompleted);
         final firstBody =
             jsonDecode(requests.single.body) as Map<String, dynamic>;
         final firstRequestId = firstBody['requestId'] as String;
 
         // A second mounted Settings entry for the same token shares the pending
         // refresh future and does not issue a duplicate server rotation.
+        await tester.pumpWidget(const SizedBox.shrink());
         await _enterSettings(tester, fixture);
         expect(requests, hasLength(1));
 
@@ -381,6 +382,7 @@ void main() {
             ),
           );
         });
+        await tester.pumpWidget(const SizedBox.shrink());
         await _enterSettings(tester, fixture);
         await _waitFor(
           tester,
