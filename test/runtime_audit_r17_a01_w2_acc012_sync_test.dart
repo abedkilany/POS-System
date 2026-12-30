@@ -105,6 +105,8 @@ void main() {
 
       await client.sync.applyRemoteChanges(<SyncChange>[delta],
           markAppliedAsSynced: true);
+      await client.sync.applyRemoteChanges(<SyncChange>[delta],
+          markAppliedAsSynced: true);
       expect(await chequeStatus(), 'cleared');
       final clearAudit = await clientDb.customSelect(
         """
