@@ -1,10 +1,9 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/product.dart';
 
-import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 const _eligibleId = 'r17-a05-w3-aux004-eligible-product';
 const _pendingId = 'r17-a05-w3-aux004-pending-product';
@@ -20,12 +19,13 @@ Future<List<Map<String, Object?>>> _rows(
 }
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+  TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
     'R17-A05-W3-02 AUX-004 traces physical tables and preserves pending tombstone',
     () async {
-      final store = await support.readyPhase5SqliteStore();
+      final fixture = await M03Fixture.open();
+      final store = fixture.store;
       Future<void> addAndDelete(String id, String code) async {
         await store.catalog.addOrUpdateProduct(
           Product(
@@ -45,7 +45,6 @@ void main() {
       await store.sync.markAllChangesSynced();
       await addAndDelete(_pendingId, 'R17-A05-W3-PENDING');
 
-      final db = SqliteMigrationManager.database!;
       const productVariables = <Variable<Object>>[
         Variable<String>(_eligibleId),
         Variable<String>(_pendingId),
@@ -58,7 +57,7 @@ void main() {
       expect(productPreimage.every((row) => row['deleted_at'] != ''), isTrue);
 
       final mirrorPreimage = await _rows(
-        "SELECT key FROM local_key_values WHERE key = 'products_v4'",
+        "SELECT key, value FROM local_key_values WHERE key = 'products_v4'",
       );
       final syncEventsPreimage = await _rows(
         "SELECT * FROM sync_events WHERE entity_type = 'product' "
@@ -96,11 +95,13 @@ void main() {
 
       expect(removed, 1);
       expect(
-        store.catalog.products.any((product) => product.id == _eligibleId),
+        store.catalog.allProductsForDiagnostics.any((product) => product.id == _eligibleId),
         isFalse,
       );
       expect(
-        store.catalog.products.any((product) => product.id == _pendingId),
+        store.catalog.allProductsForDiagnostics.any(
+          (product) => product.id == _pendingId && product.isDeleted,
+        ),
         isTrue,
       );
 
@@ -130,7 +131,7 @@ void main() {
       );
       expect(
         await _rows(
-          "SELECT key FROM local_key_values WHERE key = 'products_v4'",
+          "SELECT key, value FROM local_key_values WHERE key = 'products_v4'",
         ),
         equals(mirrorPreimage),
       );

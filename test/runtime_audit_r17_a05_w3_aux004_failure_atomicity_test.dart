@@ -1,20 +1,20 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/product.dart';
 
-import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 const _productId = 'r17-a05-w3-aux004-failure-product';
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+  TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
     'R17-A05-W3-01 AUX-004 cleanup failure restores preimage and permits retry',
     () async {
-      final store = await support.readyPhase5SqliteStore();
+      final fixture = await M03Fixture.open();
+      final store = fixture.store;
       await store.catalog.addOrUpdateProduct(
         Product(
           id: _productId,
@@ -53,6 +53,14 @@ void main() {
         "SELECT key, value FROM local_key_values WHERE key = 'products_v4'",
       ).get()).map((row) => row.data).toList();
 
+      Future<List<Map<String, Object?>>> backupRows() async =>
+          (await db.customSelect(
+            "SELECT * FROM settings WHERE key = 'tombstone_cleanup_verified_backup_v1'",
+          ).get()).map((row) => row.data).toList();
+      final receiptBefore = await backupRows();
+      var notifications = 0;
+      store.addListener(() => notifications++);
+
       await db.customStatement('''
         CREATE TRIGGER r17_a05_w3_abort_cleanup_delete
         AFTER DELETE ON products
@@ -75,9 +83,13 @@ void main() {
       );
 
       expect(
-        store.catalog.products.any((product) => product.id == _productId),
+        store.catalog.allProductsForDiagnostics.any(
+          (product) => product.id == _productId && product.isDeleted,
+        ),
         isTrue,
       );
+      expect(await backupRows(), receiptBefore);
+      expect(notifications, 0);
       final persisted = await db.customSelect(
         'SELECT id, deleted_at FROM products WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(_productId)],
@@ -119,9 +131,12 @@ void main() {
         1,
       );
       expect(
-        store.catalog.products.any((product) => product.id == _productId),
+        store.catalog.allProductsForDiagnostics.any(
+          (product) => product.id == _productId && product.isDeleted,
+        ),
         isFalse,
       );
+      expect(await backupRows(), hasLength(1));
       expect(
         await db.customSelect(
           'SELECT id FROM products WHERE id = ?',
