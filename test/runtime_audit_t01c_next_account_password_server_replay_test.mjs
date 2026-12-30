@@ -112,6 +112,19 @@ test('SEC-012 distinct concurrent intents select one password update, revoke pee
         id text primary key, account_id text not null, revoked_at timestamptz,
         expires_at timestamptz not null
       );
+      create table password_update_events (
+        event_id bigserial primary key, account_id text not null,
+        updated_at timestamptz not null default now()
+      );
+      create function audit_password_update() returns trigger language plpgsql as $$
+      begin
+        insert into password_update_events (account_id) values (new.id);
+        return new;
+      end;
+      $$;
+      create trigger count_owner_password_updates
+      after update of password_hash on app_accounts
+      for each row execute function audit_password_update();
     `);
     const initialPassword = 'OwnerBefore456';
     const salt = 'audit-salt';
@@ -160,6 +173,11 @@ test('SEC-012 distinct concurrent intents select one password update, revoke pee
       `select password_hash from app_accounts where id = $1`,
       ['audit-password-owner'],
     );
+    const writes = await scopedPool.query(
+      `select event_id from password_update_events where account_id = $1`,
+      ['audit-password-owner'],
+    );
+    assert.equal(writes.rows.length, 1, 'same-intent retries and competing intent do not write twice');
     const storedHash = account.rows[0].password_hash;
     assert.notEqual(storedHash, `pbkdf2_sha256$120000$${salt}$${hash}`);
     const [, iterations, newSalt, newHash] = storedHash.split('$');

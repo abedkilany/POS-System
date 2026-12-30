@@ -1,14 +1,77 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/direct_peer_protocol.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/secure_peer_session.dart';
+import 'package:ventio/core/sync_unified/direct_sync_transport_adapter.dart';
 import 'package:ventio/core/sync_unified/sync_transport_adapter.dart';
 import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/product.dart';
 import 'package:ventio/features/security/login_gate_page.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
+
+class _SuspendedLoginHostPeer implements SecurePeerSession {
+  _SuspendedLoginHostPeer(this.snapshot);
+
+  final Map<String, dynamic> snapshot;
+  final StreamController<Map<String, dynamic>> _messages =
+      StreamController<Map<String, dynamic>>.broadcast();
+  final requests = <Map<String, dynamic>>[];
+
+  @override
+  String get transportType => 'direct';
+
+  @override
+  Stream<Map<String, dynamic>> get messages => _messages.stream;
+
+  @override
+  Future<void> send(String type, Map<String, dynamic> payload) async {
+    if (type != 'direct_request') {
+      throw StateError('unexpected suspended-login frame: $type');
+    }
+    requests.add(Map<String, dynamic>.from(payload));
+    final chunks = snapshot['snapshotChunks'] as List<dynamic>;
+    final kind = payload['requestKind'].toString();
+    Map<String, dynamic> response;
+    if (kind == 'direct_client_snapshot_manifest') {
+      response = <String, dynamic>{
+        'ok': true,
+        'totalChunks': chunks.length,
+        'jobId': chunks.first['jobId'],
+        'generatedAt': snapshot['syncGeneratedAt'],
+        'generatedSequence': snapshot['syncGeneratedSequence'],
+        'snapshotKind': snapshot['snapshotKind'],
+      };
+    } else if (kind == 'direct_client_snapshot_chunk') {
+      final index = (payload['index'] as num).toInt();
+      response = <String, dynamic>{
+        'ok': true,
+        'chunk': chunks[index],
+        'index': index,
+        'totalChunks': chunks.length,
+      };
+    } else if (kind == 'direct_client_ack') {
+      response = const <String, dynamic>{'ok': true};
+    } else {
+      throw StateError('unexpected suspended-login peer request: $kind');
+    }
+    _messages.add(<String, dynamic>{
+      'type': 'direct_response',
+      'requestId': payload['requestId'],
+      ...response,
+    });
+  }
+
+  @override
+  Future<void> close() => _messages.close();
+}
 
 Future<M03Fixture> m03OpenClientFixture(WidgetTester tester) async =>
     (await tester.runAsync(() => M03Fixture.open(
@@ -33,6 +96,112 @@ void main() {
     await LocalDatabaseService.flushPendingWrites();
     await LocalDatabaseService.resetForTesting();
   });
+
+  testWidgets(
+    'SEC-014.sync and cross_module resume only after the Direct receiver applies a Host snapshot and ACKs it',
+    (tester) async {
+      final host = await M03Fixture.open(role: DeviceRole.host);
+      final hostIdentity = host.store.runtime.identity;
+      const productId = 'sec014-direct-resume-host-product';
+      await host.store.catalog.addOrUpdateProduct(Product(
+        id: productId,
+        name: 'SEC-014 Host receiver marker',
+        code: 'SEC014-RESUME-HOST',
+        price: 31,
+        cost: 12,
+        stock: 6,
+        category: 'SEC-014 controlled peer witness',
+        storeId: hostIdentity.storeId,
+        branchId: hostIdentity.branchId,
+      ));
+      final snapshot = await host.store.recovery
+          .exportUnifiedSnapshotEnvelope(kind: 'full_store');
+      expect(snapshot, isNotNull);
+      await host.close();
+
+      final client = await m03OpenDirectClientFixture(tester);
+      addTearDown(client.close);
+      await client.store.runtime.updateIdentityDuringSetup(
+        client.store.runtime.identity.copyWith(
+          storeId: hostIdentity.storeId,
+          branchId: hostIdentity.branchId,
+          hostDeviceId: hostIdentity.deviceId,
+          deviceToken: 'sec014-controlled-peer-grant',
+          activeSyncTransport: 'direct',
+        ),
+      );
+      await DirectSyncSettings(
+        apiBaseUrl: 'https://sec014-sync.example.test',
+        peerDeviceId: hostIdentity.deviceId,
+        setupComplete: true,
+      ).save();
+      await client.store.runtime.markSuspendedByHost(reason: 'Host review');
+
+      final peer = _SuspendedLoginHostPeer(snapshot!);
+      final adapter = DirectSyncTransportAdapter(
+        client.store,
+        clientSessionFactory: () async => DirectPeerRequestSession(peer),
+      );
+      addTearDown(adapter.stopHostIfSupported);
+      await tester.pumpWidget(m03App(LoginGatePage(
+        store: client.store,
+        child: const Text('resumed protected child route'),
+        onLocaleChanged: (_) {},
+        checkDeviceAccess: ({
+          required storeId,
+          required branchId,
+          required deviceId,
+          required deviceToken,
+        }) async {
+          expect(storeId, hostIdentity.storeId);
+          expect(branchId, hostIdentity.branchId);
+          expect(deviceId, client.store.sync.deviceId);
+          expect(deviceToken, isNotEmpty);
+          return const AccountDeviceAccessResult(ok: true, authorized: true);
+        },
+        resumeSync: (store) => adapter.rebuildFromHostSnapshot(),
+      )));
+
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+      expect(client.store.runtime.isSuspendedByHost, isFalse);
+      expect(peer.requests.map((request) => request['requestKind']).toList(), [
+        'direct_client_snapshot_manifest',
+        for (var index = 0;
+            index < (snapshot['snapshotChunks'] as List).length;
+            index++)
+          'direct_client_snapshot_chunk',
+        'direct_client_ack',
+      ]);
+      final ack = peer.requests.last;
+      expect(ack['deviceId'], client.store.sync.deviceId);
+      expect(ack['ackSequence'], ack['appliedSequence']);
+      expect(client.store.catalog.productById(productId)?.name,
+          'SEC-014 Host receiver marker');
+      final durableProduct = await client.database.customSelect(
+        'SELECT payload_json FROM products WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(productId)],
+      ).getSingleOrNull();
+      expect(durableProduct, isNotNull);
+      expect(
+        (jsonDecode(durableProduct!.read<String>('payload_json'))
+            as Map<String, dynamic>)['name'],
+        'SEC-014 Host receiver marker',
+      );
+      expect(
+        jsonDecode(LocalDatabaseService.getString('app_identity_v1')!)
+            ['hostDeviceId'],
+        hostIdentity.deviceId,
+      );
+
+      expect(
+        await client.store.security.login('owner', M03Fixture.ownerPassword),
+        isTrue,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('resumed protected child route'), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'SEC-014.normal and failure_atomicity authorized Direct status waits for peer ACK and retries a late local fault',
