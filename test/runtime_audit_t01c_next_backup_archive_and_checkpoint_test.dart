@@ -291,13 +291,13 @@ void main() {
       final checkpointDirectory = Directory(
         '${root.path}${Platform.pathSeparator}Recovery checkpoints',
       );
-      final firstArtifacts = await tester.runAsync(
+      final firstArtifacts = (await tester.runAsync(
         () => checkpointDirectory
             .list(followLinks: false)
             .where((entry) => entry is File && entry.path.endsWith('.vtb'))
             .cast<File>()
             .toList(),
-      )!;
+      ))!;
       expect(firstArtifacts, hasLength(1));
       final firstPath = firstArtifacts.single.path;
       final firstBytes =
@@ -331,13 +331,13 @@ void main() {
       await prepareAuthorizedMaintenanceSession();
       await tapCheckpoint();
 
-      final replayedArtifacts = await tester.runAsync(
+      final replayedArtifacts = (await tester.runAsync(
         () => checkpointDirectory
             .list(followLinks: false)
             .where((entry) => entry is File && entry.path.endsWith('.vtb'))
             .cast<File>()
             .toList(),
-      )!;
+      ))!;
       expect(replayedArtifacts, hasLength(1));
       expect(replayedArtifacts.single.path, firstPath);
       expect(
