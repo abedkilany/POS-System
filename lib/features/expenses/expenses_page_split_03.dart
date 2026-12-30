@@ -598,16 +598,18 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   }) async {
     var changed = false;
     var saving = false;
+    var published = false;
     final committed = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setDialogState) {
           Future<void> commit() async {
-            if (saving) return;
+            if (saving || published || !dialogContext.mounted) return;
             setDialogState(() => saving = true);
             try {
               if (changed) await onCommit();
+              published = true;
               if (dialogContext.mounted) {
                 Navigator.pop(dialogContext, true);
               }

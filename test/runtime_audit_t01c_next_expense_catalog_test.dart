@@ -115,6 +115,29 @@ Finder _activeCatalogDialogText(WidgetTester tester, String value) {
   );
 }
 
+VoidCallback _catalogSubmitAction(WidgetTester tester) =>
+    tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, _tr(tester).text('done')),
+    ).onPressed!;
+
+Future<void> _installCatalogWriteCounter(VentioDriftDatabase db) async {
+  await db.customStatement('CREATE TEMP TABLE audit_catalog_writes (key TEXT)');
+  for (final operation in ['INSERT', 'UPDATE']) {
+    await db.customStatement("""
+      CREATE TEMP TRIGGER audit_catalog_${operation.toLowerCase()}
+      AFTER $operation ON main.settings
+      WHEN NEW.key IN ('expense_categories_master_v1', 'expense_types_master_v1')
+      BEGIN
+        INSERT INTO audit_catalog_writes (key) VALUES (NEW.key);
+      END
+    """);
+  }
+}
+
+Future<int> _catalogWrites(VentioDriftDatabase db) async =>
+    (await db.customSelect('SELECT count(*) AS total FROM audit_catalog_writes')
+        .getSingle()).read<int>('total');
+
 Future<void> _settleCatalogFailureFeedback(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 6));
   await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -345,8 +368,8 @@ void main() {
       expect(
         (savedTypes['Used'] as List<dynamic>)
             .whereType<Map>()
-            .any((item) => item['en'] == 'NewType'),
-        isTrue,
+            .where((item) => item['en'] == 'NewType'),
+        hasLength(1),
       );
       final typesAfterCreate = await _setting('expense_types_master_v1');
       final categoriesAfterCreate =
@@ -374,6 +397,11 @@ void main() {
       await _settleCatalogFailureFeedback(tester);
       final typesAfterEdit = await _setting('expense_types_master_v1');
       expect(typesAfterEdit, isNot(typesAfterCreate));
+      expect(await _setting('expense_categories_master_v1'), categoriesAfterCreate);
+      final editedTypes = jsonDecode(typesAfterEdit!) as Map<String, dynamic>;
+      final editedNames = (editedTypes['Used'] as List<dynamic>)
+          .map((item) => (item as Map)['en']);
+      expect(editedNames, unorderedEquals(['UsedType', 'OtherType', 'RenamedType']));
 
       await _openTypeManager(tester, 'Used');
       final usedTypeTile = find.ancestor(
@@ -649,6 +677,7 @@ void main() {
         date: date,
         notes: 'History must remain',
       ));
+      await _installCatalogWriteCounter(db);
       await _pumpExpenses(tester, store);
       await _openExpenseDialog(tester);
 
@@ -680,7 +709,15 @@ void main() {
         matching: find.byTooltip(tr.text('delete')),
       ));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final typeRemoval = _catalogSubmitAction(tester);
       await _commitCatalogDialog(tester);
+      final typeWrites = await _catalogWrites(db);
+      expect(typeWrites, greaterThan(0));
+      final typesAfterRemoval = await _setting('expense_types_master_v1');
+      typeRemoval();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(await _catalogWrites(db), typeWrites);
+      expect(await _setting('expense_types_master_v1'), typesAfterRemoval);
 
       final savedTypes = jsonDecode(
         (await _setting('expense_types_master_v1'))!,
@@ -723,8 +760,15 @@ void main() {
       );
       expect(await _setting('expense_types_master_v1'), beforeTypesForArchive);
       await db.customStatement('DROP TRIGGER fail_expense_category_archive');
+      final categoryArchive = _catalogSubmitAction(tester);
+      final categoryArchivePreimage = await _catalogWrites(db);
       await _commitCatalogDialog(tester);
       await _settleCatalogFailureFeedback(tester);
+      final categoryArchiveWrites = await _catalogWrites(db);
+      expect(categoryArchiveWrites, greaterThan(categoryArchivePreimage));
+      categoryArchive();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(await _catalogWrites(db), categoryArchiveWrites);
       final archivedCategories = jsonDecode(
         (await _setting('expense_categories_master_v1'))!,
       ) as List<dynamic>;
@@ -772,8 +816,15 @@ void main() {
       );
       expect(await _setting('expense_types_master_v1'), beforeTypesForDelete);
       await db.customStatement('DROP TRIGGER fail_expense_category_delete');
+      final categoryRemoval = _catalogSubmitAction(tester);
+      final categoryRemovalPreimage = await _catalogWrites(db);
       await _commitCatalogDialog(tester);
       await _settleCatalogFailureFeedback(tester);
+      final categoryRemovalWrites = await _catalogWrites(db);
+      expect(categoryRemovalWrites, greaterThan(categoryRemovalPreimage));
+      categoryRemoval();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(await _catalogWrites(db), categoryRemovalWrites);
 
       final savedCategories = jsonDecode(
         (await _setting('expense_categories_master_v1'))!,
