@@ -618,6 +618,20 @@
     "remaining_open": 191,
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH28.csv",
-    "routing_artifact": "R18_OPEN_ROUTING_BATCH28.csv"
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH28.csv",
+    "reanchored_witnesses": [
+      {
+        "requirement_id": "AUX-004.physical_reads_writes",
+        "revision": "be277586858eb414416c8b5a2c4ec063d1f573d7",
+        "reason": "Use an actual pending Direct Host queue entry and durable acknowledgement for the eligible tombstone.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-004.restart",
+        "revision": "be277586858eb414416c8b5a2c4ec063d1f573d7",
+        "reason": "Use an actual pending Direct Host queue entry and durable acknowledgement for the eligible tombstone.",
+        "execution": "NOT_RUN"
+      }
+    ]
   }
 }
