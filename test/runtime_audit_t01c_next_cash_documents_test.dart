@@ -3,10 +3,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pdf/pdf.dart';
-import 'package:printing/src/callback.dart';
-import 'package:printing/src/output_type.dart';
-import 'package:printing/src/printer.dart';
 import 'package:printing/src/interface.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/cash_ledger_service.dart';
@@ -26,41 +22,6 @@ String _source(String path) => File(path).readAsStringSync();
 void _expectPdfArtifact(List<int> bytes) {
   expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
   expect(bytes.length, greaterThan(500));
-}
-
-class _ReceiptDispatchObserver extends RuntimeAuditPrintObserver {
-  int calls = 0;
-  bool reject = false;
-  bool loseResponse = false;
-
-  @override
-  Future<bool> layoutPdf(
-    Printer? printer,
-    LayoutCallback onLayout,
-    String name,
-    PdfPageFormat format,
-    bool dynamicLayout,
-    bool usePrinterSettings,
-    OutputType outputType,
-    bool forceCustomPrintPaper,
-    bool windowsModernDialog,
-  ) async {
-    calls++;
-    if (reject) return false;
-    await super.layoutPdf(
-      printer,
-      onLayout,
-      name,
-      format,
-      dynamicLayout,
-      usePrinterSettings,
-      outputType,
-      forceCustomPrintPaper,
-      windowsModernDialog,
-    );
-    if (loseResponse) throw StateError('Receipt dispatch response was lost');
-    return true;
-  }
 }
 
 void main() {
@@ -220,7 +181,7 @@ void main() {
           .map((row) => (jsonDecode(row) as Map)['state'])
           .toList();
 
-      final printObserver = _ReceiptDispatchObserver()..reject = true;
+      final printObserver = RuntimeAuditPrintObserver()..reject = true;
       final previous = PrintingPlatform.instance;
       PrintingPlatform.instance = printObserver;
       addTearDown(() => PrintingPlatform.instance = previous);

@@ -9,11 +9,13 @@ import 'package:flutter/rendering.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/services/customer_receivables_pdf_service.dart';
 import '../../core/services/local_database_service.dart';
+import '../../core/services/print_intent_receipt_service.dart';
 import '../../core/services/print_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/revision_cache.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/customer.dart';
+import '../../models/print_settings.dart';
 import '../../models/user_role.dart';
 import '../accounts/account_ledger_widgets.dart';
 import '../accounts/account_statement_actions.dart';
@@ -234,15 +236,6 @@ class _CustomersPageState extends State<CustomersPage> {
     if (_printingReceivables) return;
     setState(() => _printingReceivables = true);
     try {
-      if (_acceptedReceivablesReport &&
-          !await _confirmReceivablesPrint(
-            title: 'Reprint unpaid accounts?',
-            message:
-                'This report was already accepted by the print service. Reprinting will send it again.',
-            acceptLabel: 'Reprint',
-          )) {
-        return;
-      }
       var allCustomers = widget.store.commerce.customers;
       if (LocalDatabaseService.canQueryBusinessSqlite) {
         final queriedCustomers = <Customer>[];
@@ -275,16 +268,65 @@ class _CustomersPageState extends State<CustomersPage> {
               ))
           );
       if (!mounted) return;
-      final outcome = await CustomerReceivablesPdfService.print(
-        context: context,
-        report: report,
-        profile: widget.store.runtime.profile,
-        locale: Localizations.localeOf(context),
+      final identity = widget.store.runtime.identity;
+      final scope = <String, String>{
+        'storeId': identity.storeId.trim(),
+        'branchId': identity.branchId.trim(),
+        'deviceId': identity.deviceId.trim(),
+        'actorId': widget.store.security.activeUser?.id ?? '',
+        'documentKey': PrintDocumentKeys.customerReceivables,
+      };
+      final profile = widget.store.runtime.profile;
+      final locale = Localizations.localeOf(context);
+      final fingerprint = CustomerReceivablesPdfService.intentFingerprint(
+        report,
+        profile,
+        locale,
+      );
+      var requestId = await PrintIntentReceiptService.requestId(
+        scope: scope,
+        fingerprint: fingerprint,
       );
       if (!mounted) return;
-      if (outcome == PrintDispatchOutcome.accepted) {
-        setState(() => _acceptedReceivablesReport = true);
-      } else {
+      if (PrintIntentReceiptService.isAccepted(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+      )) {
+        final reprint = await _confirmReceivablesPrint(
+          title: 'Reprint unpaid accounts?',
+          message:
+              'This report was already accepted by the print service. Reprinting will send it again.',
+          acceptLabel: 'Reprint',
+        );
+        if (!reprint || !mounted) return;
+        requestId = await PrintIntentReceiptService.requestId(
+          scope: scope,
+          fingerprint: fingerprint,
+          freshIntent: true,
+        );
+      }
+      while (mounted) {
+        final outcome = await CustomerReceivablesPdfService.print(
+          context: context,
+          report: report,
+          profile: profile,
+          locale: locale,
+          intentScope: scope,
+          requestId: requestId,
+        );
+        if (!mounted) return;
+        if (outcome == PrintDispatchOutcome.accepted) {
+          setState(() => _acceptedReceivablesReport = true);
+          return;
+        }
+        if (outcome == PrintDispatchOutcome.rejected) {
+          final tr = AppLocalizations.of(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(tr.text('print_failed_before_dispatch'))),
+          );
+          return;
+        }
         final retry = await _confirmReceivablesPrint(
           title: 'Print status unknown',
           message:
@@ -292,24 +334,11 @@ class _CustomersPageState extends State<CustomersPage> {
           acceptLabel: 'Print again',
         );
         if (!retry || !mounted) return;
-        final retryOutcome = await CustomerReceivablesPdfService.print(
-          context: context,
-          report: report,
-          profile: widget.store.runtime.profile,
-          locale: Localizations.localeOf(context),
+        requestId = await PrintIntentReceiptService.requestId(
+          scope: scope,
+          fingerprint: fingerprint,
+          freshIntent: true,
         );
-        if (!mounted) return;
-        if (retryOutcome == PrintDispatchOutcome.accepted) {
-          setState(() => _acceptedReceivablesReport = true);
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Print outcome is still unknown. Check the printer before another reprint.',
-              ),
-            ),
-          );
-        }
       }
     } catch (_) {
       if (!mounted) return;

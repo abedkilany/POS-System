@@ -9,6 +9,9 @@ import 'package:printing/src/printer.dart';
 /// Captures the bytes handed to the print platform by the tested caller.
 class RuntimeAuditPrintObserver extends PrintingPlatform {
   final outputs = <Uint8List>[];
+  int calls = 0;
+  bool reject = false;
+  bool loseResponse = false;
 
   @override
   Future<bool> layoutPdf(
@@ -22,7 +25,10 @@ class RuntimeAuditPrintObserver extends PrintingPlatform {
     bool forceCustomPrintPaper,
     bool windowsModernDialog,
   ) async {
+    calls++;
+    if (reject) return false;
     outputs.add(await onLayout(format));
+    if (loseResponse) throw StateError('The print response was lost');
     return true;
   }
 

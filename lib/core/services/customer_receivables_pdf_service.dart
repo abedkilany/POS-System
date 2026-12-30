@@ -7,6 +7,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../models/print_settings.dart';
 import '../../models/store_profile.dart';
 import '../utils/currency_utils.dart';
+import 'print_intent_receipt_service.dart';
 import 'print_service.dart';
 import 'professional_pdf_theme.dart';
 
@@ -37,7 +38,12 @@ class CustomerReceivablesReport {
     final customers = rows
         .where((customer) => customer.balance > 0.0001)
         .toList(growable: false)
-      ..sort((left, right) => right.balance.compareTo(left.balance));
+      ..sort((left, right) {
+        final byBalance = right.balance.compareTo(left.balance);
+        if (byBalance != 0) return byBalance;
+        final byName = left.name.compareTo(right.name);
+        return byName != 0 ? byName : left.phone.compareTo(right.phone);
+      });
     final total =
         customers.fold<double>(0, (sum, customer) => sum + customer.balance);
     return CustomerReceivablesReport(
@@ -129,8 +135,15 @@ class CustomerReceivablesPdfService {
     required CustomerReceivablesReport report,
     required StoreProfile profile,
     required Locale locale,
-  }) async {
-    return PrintService.printPdfWithOutcome(
+    required Map<String, String> intentScope,
+    required String requestId,
+  }) =>
+    PrintIntentReceiptService.dispatch(
+      scope: intentScope,
+      requestId: requestId,
+      fingerprint: intentFingerprint(report, profile, locale),
+      classifySendExceptionsAsPreflight: true,
+      send: () => PrintService.printPdfWithOutcome(
       context: context,
       profile: profile,
       documentKey: PrintDocumentKeys.customerReceivables,
@@ -144,7 +157,19 @@ class CustomerReceivablesPdfService {
         ),
       ),
       name: 'unpaid-customer-accounts',
-      defaultFormat: PdfPageFormat.a4,
+        defaultFormat: PdfPageFormat.a4,
+      ),
     );
-  }
+
+  static String intentFingerprint(
+    CustomerReceivablesReport report,
+    StoreProfile profile,
+    Locale locale,
+  ) =>
+      PrintIntentReceiptService.fingerprintFor([
+        for (final row in report.customers) [row.name, row.phone, row.balance],
+        report.total,
+        profile.toJson(),
+        locale.toLanguageTag(),
+      ]);
 }
