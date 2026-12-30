@@ -349,7 +349,9 @@ extension _DataActions on SettingsPage {
     );
     if (finalConfirm != true) return;
 
-    await store.recovery.factoryResetLocalDevice();
+    final operationId = await FactoryResetIntentService.prepare();
+    await store.recovery.factoryResetLocalDevice(operationId: operationId);
+    await FactoryResetIntentService.complete(operationId);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(tr.text('host_reset_completed'))));

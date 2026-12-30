@@ -87,11 +87,13 @@ final class _RecoveryDomain implements RecoveryDomainPort {
   Future<void> factoryResetLocalDevice({
     bool enforcePermission = true,
     bool preserveAdminUsers = false,
+    String? operationId,
     Future<void> Function()? persistCompletion,
   }) =>
       _AppStorePersistenceSyncCoreMaintenance(_store).factoryResetLocalDevice(
         enforcePermission: enforcePermission,
         preserveAdminUsers: preserveAdminUsers,
+        operationId: operationId,
         persistCompletion: persistCompletion,
       );
 
