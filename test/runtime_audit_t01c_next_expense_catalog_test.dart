@@ -7,12 +7,15 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
-import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
 import 'package:ventio/models/expense.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart' as m03;
+
+VentioDriftDatabase? _expenseCatalogTestDb;
 
 Future<void> _pumpExpenses(WidgetTester tester, AppStore store) async {
   await tester.pumpWidget(MaterialApp(
@@ -103,6 +106,15 @@ Finder _hiddenPageAddButton(WidgetTester tester, int pageIndex) {
   );
 }
 
+Finder _activeCatalogDialogText(WidgetTester tester, String value) {
+  final dialog = find.byType(AlertDialog, skipOffstage: false).last;
+  return find.descendant(
+    of: dialog,
+    matching: find.text(value, skipOffstage: false),
+    skipOffstage: false,
+  );
+}
+
 Future<void> _pumpTwoExpensePages(WidgetTester tester, AppStore store) async {
   await tester.pumpWidget(MaterialApp(
     locale: const Locale('en'),
@@ -126,7 +138,7 @@ Future<void> _pumpTwoExpensePages(WidgetTester tester, AppStore store) async {
 }
 
 Future<String?> _setting(String key) async {
-  final row = await SqliteMigrationManager.database!.customSelect(
+  final row = await _expenseCatalogTestDb!.customSelect(
     'SELECT value FROM settings WHERE key = ?',
     variables: <Variable<Object>>[Variable<String>(key)],
   ).getSingleOrNull();
@@ -134,7 +146,10 @@ Future<String?> _setting(String key) async {
 }
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+  tearDown(() async {
+    await support.shutdownPhase5SqliteStoreForTesting();
+    _expenseCatalogTestDb = null;
+  });
 
   testWidgets(
     'EXP-012/013 mounted category save keeps the edit open and retries an atomic pair',
@@ -144,8 +159,10 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final store = await support.readyPhase5SqliteStore();
-      final db = SqliteMigrationManager.database!;
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final store = fixture.store;
+      final db = fixture.database;
+      _expenseCatalogTestDb = db;
       const oldCategories = '[{"en":"Office","ar":"Office ar"}]';
       const oldTypes = '{"Office":[{"en":"Rent","ar":"Rent ar"}]}';
       await LocalDatabaseService.setString(
@@ -170,6 +187,8 @@ void main() {
 
       expect(find.text(_tr(tester).text('manage_expense_categories')),
           findsOneWidget);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
       expect(LocalDatabaseService.getString('expense_categories_master_v1'),
@@ -183,8 +202,8 @@ void main() {
         (await _setting('expense_categories_master_v1'))!,
       ) as List<dynamic>;
       expect(
-        savedCategories.whereType<Map>().any((item) => item['en'] == 'Repairs'),
-        isTrue,
+        savedCategories.whereType<Map>().where((item) => item['en'] == 'Repairs'),
+        hasLength(1),
       );
       expect(await _setting('expense_types_master_v1'), oldTypes);
     },
@@ -198,8 +217,10 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final store = await support.readyPhase5SqliteStore();
-      final db = SqliteMigrationManager.database!;
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final store = fixture.store;
+      final db = fixture.database;
+      _expenseCatalogTestDb = db;
       const oldCategories = '[{"en":"Used","ar":""}]';
       const oldTypes = '{"Used":[{"en":"UsedType","ar":""}]}';
       await LocalDatabaseService.setString(
@@ -230,7 +251,11 @@ void main() {
       ''');
       await _commitCatalogDialog(tester);
 
-      expect(find.text('Facilities'), findsOneWidget);
+      // With an empty Arabic label, the tile title and English subtitle are
+      // both rendered as "Facilities".
+      expect(find.text('Facilities'), findsWidgets);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
       expect(LocalDatabaseService.getString('expense_categories_master_v1'),
@@ -263,8 +288,10 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final store = await support.readyPhase5SqliteStore();
-      final db = SqliteMigrationManager.database!;
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final store = fixture.store;
+      final db = fixture.database;
+      _expenseCatalogTestDb = db;
       const oldCategories = '[{"en":"Used","ar":""}]';
       const oldTypes =
           '{"Used":[{"en":"UsedType","ar":""},{"en":"OtherType","ar":""}]}';
@@ -294,7 +321,9 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced type create failure'); END;
       ''');
       await _commitCatalogDialog(tester);
-      expect(find.text('NewType'), findsOneWidget);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
+      expect(find.text('NewType'), findsWidgets);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
       expect(LocalDatabaseService.getString('expense_categories_master_v1'),
@@ -311,6 +340,9 @@ void main() {
             .any((item) => item['en'] == 'NewType'),
         isTrue,
       );
+      final typesAfterCreate = await _setting('expense_types_master_v1');
+      final categoriesAfterCreate =
+          await _setting('expense_categories_master_v1');
 
       await _openTypeManager(tester, 'Used');
       await _renameCatalogItem(tester, 'NewType', 'RenamedType');
@@ -321,14 +353,18 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced type edit failure'); END;
       ''');
       await _commitCatalogDialog(tester);
-      expect(find.text('RenamedType'), findsOneWidget);
-      expect((jsonDecode((await _setting('expense_types_master_v1'))!)
-              as Map<String, dynamic>)['Used']
-          .toString(), contains('NewType'));
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
+      expect(find.text('RenamedType'), findsWidgets);
+      expect(await _setting('expense_categories_master_v1'),
+          categoriesAfterCreate);
+      expect(await _setting('expense_types_master_v1'), typesAfterCreate);
       expect(LocalDatabaseService.getString('expense_types_master_v1'),
-          oldTypes);
+          typesAfterCreate);
       await db.customStatement('DROP TRIGGER fail_expense_type_edit');
       await _commitCatalogDialog(tester);
+      final typesAfterEdit = await _setting('expense_types_master_v1');
+      expect(typesAfterEdit, isNot(typesAfterCreate));
 
       await _openTypeManager(tester, 'Used');
       final usedTypeTile = find.ancestor(
@@ -346,7 +382,12 @@ void main() {
         WHEN NEW.key = 'expense_types_master_v1'
         BEGIN SELECT RAISE(ABORT, 'forced type archive failure'); END;
       ''');
+      final typesBeforeArchiveFailure = await _setting('expense_types_master_v1');
+      final categoriesBeforeArchiveFailure =
+          await _setting('expense_categories_master_v1');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('UsedType'), findsNothing);
       savedTypes = jsonDecode(
         (await _setting('expense_types_master_v1'))!,
@@ -355,6 +396,12 @@ void main() {
             (item) => item['en'] == 'UsedType',
           )['archived'],
           isNot(true));
+      expect(await _setting('expense_categories_master_v1'),
+          categoriesBeforeArchiveFailure);
+      expect(await _setting('expense_types_master_v1'),
+          typesBeforeArchiveFailure);
+      expect(LocalDatabaseService.getString('expense_types_master_v1'),
+          typesBeforeArchiveFailure);
       await db.customStatement('DROP TRIGGER fail_expense_type_archive');
       await _commitCatalogDialog(tester);
       savedTypes = jsonDecode(
@@ -388,8 +435,18 @@ void main() {
         WHEN NEW.key = 'expense_types_master_v1'
         BEGIN SELECT RAISE(ABORT, 'forced type delete failure'); END;
       ''');
+      final typesBeforeDeleteFailure = await _setting('expense_types_master_v1');
+      final categoriesBeforeDeleteFailure =
+          await _setting('expense_categories_master_v1');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('OtherType'), findsNothing);
+      expect(await _setting('expense_categories_master_v1'),
+          categoriesBeforeDeleteFailure);
+      expect(await _setting('expense_types_master_v1'), typesBeforeDeleteFailure);
+      expect(LocalDatabaseService.getString('expense_types_master_v1'),
+          typesBeforeDeleteFailure);
       await db.customStatement('DROP TRIGGER fail_expense_type_delete');
       await _commitCatalogDialog(tester);
       savedTypes = jsonDecode(
@@ -418,7 +475,10 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final store = await support.readyPhase5SqliteStore();
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final store = fixture.store;
+      final db = fixture.database;
+      _expenseCatalogTestDb = db;
       await LocalDatabaseService.setString(
         'expense_categories_master_v1',
         '[{"en":"Office","ar":""},{"en":"RemoveMe","ar":""}]',
@@ -496,7 +556,10 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final store = await support.readyPhase5SqliteStore();
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final store = fixture.store;
+      final db = fixture.database;
+      _expenseCatalogTestDb = db;
       await LocalDatabaseService.setString(
         'expense_categories_master_v1',
         '[{"en":"Office","ar":""}]',
@@ -537,7 +600,7 @@ void main() {
 
       expect(find.text(tr.text('manage_expense_types')), findsOneWidget);
       expect(find.text('Removable'), findsNothing);
-      expect(find.text('KeepType'), findsOneWidget);
+      expect(find.text('KeepType'), findsWidgets);
       await _commitCatalogDialog(tester);
       await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')).first);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -554,8 +617,10 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final store = await support.readyPhase5SqliteStore();
-      final db = SqliteMigrationManager.database!;
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final store = fixture.store;
+      final db = fixture.database;
+      _expenseCatalogTestDb = db;
       final date = DateTime.utc(2026, 12, 30, 12);
       await LocalDatabaseService.setString(
         'expense_categories_master_v1',
@@ -638,7 +703,9 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced category archive failure'); END;
       ''');
       await _commitCatalogDialog(tester);
-      expect(find.text('Used'), findsNothing);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
+      expect(_activeCatalogDialogText(tester, 'Used'), findsNothing);
       expect(
         await _setting('expense_categories_master_v1'),
         beforeCategoryArchive,
@@ -684,7 +751,9 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced category delete failure'); END;
       ''');
       await _commitCatalogDialog(tester);
-      expect(find.text('Unused'), findsNothing);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
+      expect(_activeCatalogDialogText(tester, 'Unused'), findsNothing);
       expect(
         await _setting('expense_categories_master_v1'),
         beforeUnusedDelete,
