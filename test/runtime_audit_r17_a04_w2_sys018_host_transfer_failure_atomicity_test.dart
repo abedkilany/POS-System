@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
 import 'package:ventio/models/app_identity.dart';
 
@@ -11,7 +12,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   test(
-    'R17 SYS-018 host transfer queue persistence failure exposes split',
+    'R17 SYS-018 host transfer queue persistence failure preserves preimage',
       () async {
     final fixture = await M03Fixture.open(
       role: DeviceRole.client,
@@ -56,7 +57,7 @@ void main() {
         Variable<String>('host_transfer_request_v1'),
       ],
           )
-          .getSingle();
+          .get();
       final durableEvents = await fixture.database
           .customSelect(
             "SELECT id FROM sync_events WHERE entity_type = 'host_transfer' AND operation = 'request'",
@@ -67,6 +68,10 @@ void main() {
           .get();
 
       expect(requestRows, isEmpty);
+      expect(
+        LocalDatabaseService.getString('host_transfer_request_v1'),
+        isNull,
+      );
       expect(durableEvents, isEmpty);
       expect(durableQueue, isEmpty);
       expect(

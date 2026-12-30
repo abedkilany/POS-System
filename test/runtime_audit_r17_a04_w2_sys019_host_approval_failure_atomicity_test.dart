@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
 import 'package:ventio/models/app_identity.dart';
 
@@ -12,7 +13,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'Host approval queue persistence failure leaves split transfer state',
+    'Host approval queue persistence failure preserves transfer preimage',
       () async {
     final fixture = await M03Fixture.open(role: DeviceRole.host);
     addTearDown(fixture.close);
@@ -68,6 +69,14 @@ void main() {
 
       expect(approvedDevice, isEmpty);
       expect(requestRows, isEmpty);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isNull,
+      );
+      expect(
+        LocalDatabaseService.getString('host_transfer_request_v1'),
+        isNull,
+      );
       expect(approvalChanges, isEmpty);
       expect(durableEvents, isEmpty);
       expect(fixture.store.sync.pendingQueue, isEmpty);

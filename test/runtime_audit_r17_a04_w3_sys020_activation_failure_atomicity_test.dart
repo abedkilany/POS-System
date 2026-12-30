@@ -53,7 +53,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'R17-A04-W3-08 SYS-020 Direct ACK plus identity write failure leaves runtime and durable split',
+    'R17-A04-W3-08 SYS-020 identity write failure preserves Client preimage after Direct ACK',
     () async {
       final fixture = await M03Fixture.open(
         role: DeviceRole.client,
