@@ -9,12 +9,14 @@ import '../../core/localization/app_localizations.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/services/direct_sync_settings.dart';
 import '../../core/services/lan_sync_service.dart';
+import '../../core/services/local_database_service.dart';
 import '../../core/sync_unified/sync_unified.dart';
 import '../../core/services/sync_diagnostics_log.dart';
 import '../../core/snapshot/unified_snapshot_progress.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../core/services/page_timing_scope.dart';
 import '../barcode/barcode_scanner_page.dart';
+import '../../models/app_identity.dart';
 
 part 'sync_setup_page_connection_state.dart';
 part 'sync_setup_page_pairing.dart';

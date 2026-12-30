@@ -25,6 +25,7 @@ Future<Map<String, Object?>> _durableState(M03Fixture fixture) async {
     'app_identity_v1',
     DirectSyncSettings.storageKey,
     'host_authoritative_sync_device_state_v1',
+    'direct_pairing_pending_bootstrap_v1',
   ]) {
     final row = await fixture.database.customSelect(
       'SELECT value FROM local_key_values WHERE key = ?',
@@ -52,12 +53,12 @@ Future<Map<String, Object?>> _durableState(M03Fixture fixture) async {
   return state;
 }
 
-Future<void> _waitForRollback(WidgetTester tester, Finder button) async {
+Future<void> _waitForPendingSnapshot(WidgetTester tester, Finder button) async {
   for (var i = 0; i < 400; i++) {
     await tester.pump(const Duration(milliseconds: 50));
     final rolledBack = SyncDiagnosticsLog.lines.value.any(
       (line) => line.contains(
-        'provisional bootstrap rolled back after failed snapshot',
+        'snapshot remains pending; retry will reuse provisional claim',
       ),
     );
     if (rolledBack && tester.widget<FilledButton>(button).onPressed != null) {
@@ -67,14 +68,28 @@ Future<void> _waitForRollback(WidgetTester tester, Finder button) async {
       () => Future<void>.delayed(const Duration(milliseconds: 10)),
     );
   }
-  fail('Late Direct snapshot failure did not finish its rollback');
+  fail('Late Direct snapshot failure did not retain the provisional claim');
+}
+
+Future<void> _waitForCompletion(
+  WidgetTester tester,
+  bool Function() completed,
+) async {
+  for (var i = 0; i < 400; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+    if (completed()) return;
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+  }
+  fail('Pending Direct snapshot retry did not complete');
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'R17-A04-W3-07 AUX-069 late manifest failure rolls back durable provisional identity and settings',
+    'AUD-T01C-NEXT-A04-AUX-069 late snapshot failure resumes one provisional claim',
     (tester) async {
       final host = (await tester.runAsync(
         () => M03Fixture.open(role: DeviceRole.host),
@@ -116,6 +131,7 @@ void main() {
       final servedOrdinals = <int>[];
       var manifestCount = 0;
       Map<String, dynamic>? firstImportedProduct;
+      var completedConnections = 0;
 
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
@@ -136,7 +152,7 @@ void main() {
             };
             if (requestKind == 'direct_snapshot_manifest') {
               manifestCount += 1;
-              if (manifestCount == 1) {
+              if (manifestCount != 2) {
                 response.addAll(<String, Object?>{
                   'jobId': 'r17-w3-aux069-first-successful-snapshot',
                   'snapshotManifest': snapshot['snapshotManifest'],
@@ -231,7 +247,9 @@ void main() {
         m03App(
           SyncSetupPage(
             store: fixture.store,
-            onDone: () async {},
+            onDone: () async {
+              completedConnections += 1;
+            },
           ),
         ),
       );
@@ -254,7 +272,7 @@ void main() {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(seconds: 5)),
       );
-      await _waitForRollback(tester, button);
+      await _waitForPendingSnapshot(tester, button);
 
       expect(manifestCount, greaterThanOrEqualTo(2));
       expect(relayRequests, containsAll(<String>[
@@ -273,19 +291,33 @@ void main() {
       );
       expect(claims, hasLength(1));
       expect(registeredDevices, hasLength(1));
-      expect(_stable(fixture.store.runtime.identity.toJson()),
-          _stable(identityBefore.toJson()));
-      expect(DirectSyncSettings.load().toJson(), previousDirectSettings.toJson());
+      expect(fixture.store.runtime.identity.isClient, isTrue);
+      expect(fixture.store.runtime.identity.deviceToken,
+          'r17-w3-aux069-provisional-token');
+      expect(fixture.store.runtime.identity.storeId, identityBefore.storeId);
+      expect(fixture.store.runtime.identity.branchId, identityBefore.branchId);
+      expect(fixture.store.runtime.identity.hostDeviceId, hostDeviceId);
+      expect(DirectSyncSettings.load().setupComplete, isFalse);
+      expect(DirectSyncSettings.load().peerDeviceId, hostDeviceId);
+      expect(
+        DirectSyncSettings.load().apiBaseUrl,
+        previousDirectSettings.apiBaseUrl,
+      );
+      final pendingScope = jsonDecode(
+        LocalDatabaseService.getString('direct_pairing_pending_bootstrap_v1')!,
+      ) as Map<String, dynamic>;
+      expect(pendingScope['apiBaseUrl'], previousDirectSettings.apiBaseUrl);
+      expect(pendingScope['storeId'], fixture.store.runtime.identity.storeId);
+      expect(pendingScope['branchId'], fixture.store.runtime.identity.branchId);
+      expect(pendingScope['peerDeviceId'], hostDeviceId);
+      expect(pendingScope['deviceId'], fixture.store.runtime.identity.deviceId);
+      expect(pendingScope['hostDeviceId'], hostDeviceId);
       final durableAfterFailure = await tester.runAsync(
         () => _durableState(fixture),
       );
-      final identityAndSettingsKeys = <String>{
-        'app_identity_v1',
-        DirectSyncSettings.storageKey,
-      };
-      for (final key in identityAndSettingsKeys) {
-        expect(durableAfterFailure?[key], durableBefore[key]);
-      }
+      expect(durableAfterFailure?['app_identity_v1'], isNot(durableBefore['app_identity_v1']));
+      expect(durableAfterFailure?[DirectSyncSettings.storageKey],
+          isNot(durableBefore[DirectSyncSettings.storageKey]));
       final importedProduct = await tester.runAsync(() => fixture.database
           .customSelect(
             'SELECT payload_json FROM products WHERE id = ?',
@@ -300,7 +332,27 @@ void main() {
         'First Host snapshot product',
       );
       expect(registeredDevices, hasLength(1),
-          reason: 'the successful remote claim has no compensation route');
+          reason: 'the resumed bootstrap must reuse the one remote claim');
+
+      // The partially applied Host snapshot and provisional identity are a
+      // recoverable generation. A retry resumes it without claiming again.
+      await tester.tap(button);
+      await tester.pump();
+      await _waitForCompletion(tester, () => completedConnections == 1);
+      expect(claims, hasLength(1));
+      expect(registeredDevices, hasLength(1));
+      expect(manifestCount, greaterThanOrEqualTo(3));
+      expect(completedConnections, 1);
+      expect(DirectSyncSettings.load().setupComplete, isTrue);
+      expect(
+        LocalDatabaseService.getString('direct_pairing_pending_bootstrap_v1'),
+        isNull,
+      );
+      expect(fixture.store.runtime.identity.hostDeviceId, hostDeviceId);
+      expect(
+        fixture.store.catalog.productById(productId)?.name,
+        'First Host snapshot product',
+      );
     },
   );
 }

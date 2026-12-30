@@ -17,6 +17,7 @@ Future<Map<String, Object?>> _durableTransferState(M03Fixture fixture) async {
   for (final key in <String>[
     'app_identity_v1',
     'host_transfer_approved_device_v1',
+    'host_transfer_request_v1',
   ]) {
     final settingsRow = await fixture.database
         .customSelect(
@@ -168,6 +169,40 @@ void main() {
           'DROP TRIGGER IF EXISTS r17_sys020_abort_identity',
         );
         controlPlane.dispose();
+      }
+
+      await fixture.database.customStatement('''
+        CREATE TRIGGER r18_sys020_abort_activation_outbox
+        BEFORE INSERT ON sync_queue
+        WHEN EXISTS (
+          SELECT 1 FROM pending_sync_changes p
+          WHERE p.id = NEW.change_id
+            AND p.entity_type = 'host_transfer'
+            AND p.operation = 'activate'
+        )
+        BEGIN SELECT RAISE(ABORT, 'R18 SYS-020 activation outbox fault'); END
+      ''');
+      try {
+        await expectLater(
+          fixture.store.sync.activateApprovedHostTransfer(),
+          throwsA(
+            predicate<Object>(
+              (error) => error.toString().contains(
+                'R18 SYS-020 activation outbox fault',
+              ),
+            ),
+          ),
+        );
+        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
+        expect(
+          LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+          deviceId,
+        );
+        expect(await _durableTransferState(fixture), durableBefore);
+      } finally {
+        await fixture.database.customStatement(
+          'DROP TRIGGER IF EXISTS r18_sys020_abort_activation_outbox',
+        );
       }
 
       await fixture.close();
