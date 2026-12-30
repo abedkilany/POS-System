@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 35
+
+**3,410 / 3,426 applicable accepted as static evidence (99.5330%). 16 open (10 PARTIAL, 6 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH35.csv), [open routing](R18_OPEN_ROUTING_BATCH35.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- Cheque settlement, Settings entitlement overlap and scoped Direct recovery
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 central resumption — Batch 34
 
 **3,405 / 3,426 applicable accepted as static evidence (99.3870%). 21 open (14 PARTIAL, 7 MISSING).** Execution remains `NOT_RUN`.
