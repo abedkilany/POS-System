@@ -108,17 +108,22 @@ void main() {
       );
       addTearDown(() => installerDirectory.delete(recursive: true));
       const payload = <int>[82, 49, 56, 45, 65, 85, 88, 48, 53, 54];
+      const nextPayload = <int>[82, 49, 56, 45, 65, 85, 88, 48, 53, 55];
       final digest = sha256.convert(payload).toString();
+      var releaseVersion = '99.8.0';
+      var releaseBuild = 9980;
+      var artifactPath = '/selected-installer.exe';
+      var selectedPayload = payload;
       final downloadServer =
           await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => downloadServer.close(force: true));
       var physicalDownloadRequests = 0;
       downloadServer.listen((request) async {
-        expect(request.uri.path, '/selected-installer.exe');
+        expect(request.uri.path, artifactPath);
         physicalDownloadRequests++;
         request.response.statusCode = HttpStatus.ok;
-        request.response.contentLength = payload.length;
-        request.response.add(payload);
+        request.response.contentLength = selectedPayload.length;
+        request.response.add(selectedPayload);
         await request.response.close();
       });
 
@@ -127,13 +132,12 @@ void main() {
         manifestRequests.add(request);
         return http.Response(
           jsonEncode(<String, Object?>{
-            'version': '99.8.0',
-            'build': 9980,
+            'version': releaseVersion,
+            'build': releaseBuild,
             'windows': <String, Object?>{
-              'url':
-                  'http://127.0.0.1:${downloadServer.port}/selected-installer.exe',
-              'sha256': digest,
-              'size': payload.length,
+              'url': 'http://127.0.0.1:${downloadServer.port}$artifactPath',
+              'sha256': sha256.convert(selectedPayload).toString(),
+              'size': selectedPayload.length,
             },
           }),
           HttpStatus.ok,
@@ -211,6 +215,36 @@ void main() {
       expect(records, hasLength(1));
       expect(jsonDecode(records.single.read<String>('value')),
           containsPair('installerPath', installerPath));
+
+      // A genuinely different release identity remains eligible after the
+      // completed first release has been read back on reopen.
+      releaseVersion = '99.9.0';
+      releaseBuild = 9990;
+      artifactPath = '/selected-installer-next.exe';
+      selectedPayload = nextPayload;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      AppUpdateService.status.value = const AppUpdateUiState();
+      await mountShell();
+      final nextUpdate = find.byTooltip(
+        tr.format('update_available_tooltip', {'version': '99.9.0+9990'}),
+      );
+      expect(manifestRequests, hasLength(3));
+      expect(nextUpdate, findsOneWidget);
+      await tester.tap(nextUpdate);
+      await tester.pumpAndSettle();
+      expect(physicalDownloadRequests, 2);
+      final nextInstallerPath =
+          AppUpdateService.status.value.downloadedInstallerPath;
+      expect(nextInstallerPath, isNot(installerPath));
+      expect(await File(nextInstallerPath!).readAsBytes(), nextPayload);
+      final nextRecord = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = "
+        "'ventio_update_download_record_v1'",
+      ).getSingle();
+      expect(jsonDecode(nextRecord.read<String>('value')),
+          containsPair('version', '99.9.0'));
+      expect(service.launches, isEmpty);
     },
     skip: !Platform.isWindows,
   );
