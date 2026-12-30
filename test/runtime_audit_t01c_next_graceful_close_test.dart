@@ -222,7 +222,7 @@ void main() {
         },
       ));
       await tester.pump();
-      await _nativeCall('requestClose');
+      await tester.runAsync(() => _nativeCall('requestClose'));
 
       expect(checkpointAttempts, 2);
       expect(injectedFailure, isTrue);
