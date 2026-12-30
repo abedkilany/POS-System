@@ -179,6 +179,7 @@ void main() {
       var fixture = await tester.runAsync(
         () => M03Fixture.open(file: file, secureStorageValues: secureValues),
       );
+      SqliteMigrationManager.useDatabaseForTesting(fixture!.database);
       var checkpointAttempts = 0;
       var injectedFailure = false;
       var allowCloseCount = 0;
