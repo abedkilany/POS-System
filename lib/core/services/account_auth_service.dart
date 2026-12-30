@@ -128,6 +128,7 @@ class AccountAuthCache {
   static const _accountTokenSecureKey = 'account_auth_account_token_v1';
   static const _refreshTokenSecureKey = 'account_auth_refresh_token_v1';
   static const _pendingRefreshRequestKey = 'account_auth_refresh_pending_v1';
+  static const _pendingPasswordChangeKey = 'account_password_change_pending_v1';
   static final Random _requestIdRandom = Random.secure();
   static final Map<String, Future<String>> _pendingRefreshRequestIds =
       <String, Future<String>>{};
@@ -756,6 +757,9 @@ class AccountAuthService {
     required String accountToken,
     required String currentPassword,
     required String newPassword,
+    required String accountId,
+    required String storeId,
+    required String branchId,
   }) async {
     if (accountToken.trim().isEmpty) {
       return const AccountAuthResult(
@@ -763,6 +767,10 @@ class AccountAuthService {
         message: 'Online account session is missing.',
       );
     }
+    final scopeKey = jsonEncode(<String>[
+      accountId.trim(), storeId.trim(), branchId.trim(),
+    ]);
+    final requestId = await _ensurePendingPasswordChangeRequestId(scopeKey);
     final response = await _client.post(
       _endpoint('/api/account/change-password'),
       headers: {
@@ -772,9 +780,63 @@ class AccountAuthService {
       body: jsonEncode({
         'currentPassword': currentPassword,
         'newPassword': newPassword,
+        'requestId': requestId,
+        'accountId': accountId.trim(),
+        'storeId': storeId.trim(),
+        'branchId': branchId.trim(),
       }),
     );
-    return _decode(response);
+    final result = _decode(response);
+    if (!result.ok && response.statusCode >= 400 && response.statusCode < 500) {
+      await _clearPendingPasswordChangeRequestId(requestId: requestId);
+    }
+    return result;
+  }
+
+  static Map<String, dynamic>? _readPendingPasswordChangeRequest() {
+    final raw = LocalDatabaseService.getString(
+      AccountAuthCache._pendingPasswordChangeKey,
+    );
+    if (raw == null || raw.trim().isEmpty) return null;
+    try {
+      final value = jsonDecode(raw);
+      return value is Map ? Map<String, dynamic>.from(value) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<String> _ensurePendingPasswordChangeRequestId(
+    String scopeKey,
+  ) async {
+    final stored = _readPendingPasswordChangeRequest();
+    if (stored?['scopeKey'] == scopeKey &&
+        (stored?['requestId'] ?? '').toString().trim().isNotEmpty) {
+      return stored!['requestId'].toString();
+    }
+    final requestId = 'owner-password-${DateTime.now().microsecondsSinceEpoch}-'
+        '${AccountAuthCache._requestIdRandom.nextInt(1 << 32).toRadixString(16)}';
+    await LocalDatabaseService.setString(
+      AccountAuthCache._pendingPasswordChangeKey,
+      jsonEncode(<String, String>{'scopeKey': scopeKey, 'requestId': requestId}),
+    );
+    return requestId;
+  }
+
+  static Future<void> clearPendingPasswordChangeRequestId() =>
+      _clearPendingPasswordChangeRequestId();
+
+  static Future<void> _clearPendingPasswordChangeRequestId({
+    String requestId = '',
+  }) async {
+    final stored = _readPendingPasswordChangeRequest();
+    if (stored == null) return;
+    if (requestId.isNotEmpty && stored['requestId'].toString() != requestId) {
+      return;
+    }
+    await LocalDatabaseService.deleteString(
+      AccountAuthCache._pendingPasswordChangeKey,
+    );
   }
 
   Future<AccountAuthResult> updateOwnerProfile({

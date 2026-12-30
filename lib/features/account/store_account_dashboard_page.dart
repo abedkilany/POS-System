@@ -92,6 +92,9 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
                 accountToken: cache.accountToken,
                 currentPassword: currentController.text,
                 newPassword: newController.text,
+                accountId: cache.accountId,
+                storeId: cache.storeId,
+                branchId: cache.branchId,
               );
               if (!dialogContext.mounted) return;
               setDialogState(() => saving = false);
@@ -117,6 +120,7 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
                       password: newController.text,
                     );
                   }
+                  await AccountAuthService.clearPendingPasswordChangeRequestId();
                 } catch (error) {
                   if (!dialogContext.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
