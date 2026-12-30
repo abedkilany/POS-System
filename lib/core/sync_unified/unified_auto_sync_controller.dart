@@ -205,13 +205,14 @@ class UnifiedAutoLanSyncController {
     final settings = LanSyncSettings.load();
     _lastSettingsSignature = _settingsSignature(settings);
 
-    // A LAN-only Host is the authority; it must not retain legacy queue rows
-    // that were incorrectly targeted back to the Host itself.
-    await store.sync.settleLegacyLanHostQueue();
-    // Reconcile Direct Host events that were already acknowledged before the
-    // current process started. This also repairs queues created by test runs
-    // without requiring a new data mutation.
-    await store.sync.settleHostQueueThroughPeerAck();
+    if (store.security.hasPermission(AppPermission.syncManage)) {
+      // A LAN-only Host must not retain legacy queue rows targeted at itself.
+      await store.sync.settleLegacyLanHostQueue();
+      if (store.security.hasPermission(AppPermission.syncManage)) {
+        // Reconcile Direct Host events acknowledged before this process started.
+        await store.sync.settleHostQueueThroughPeerAck();
+      }
+    }
 
     final allowed = _lanAllowedForCurrentRole(settings);
     SyncDiagnosticsLog.add(

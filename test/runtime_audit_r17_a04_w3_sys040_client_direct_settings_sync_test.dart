@@ -52,6 +52,12 @@ void main() {
       final fixture = openedFixture!;
       addTearDown(fixture.close);
       await tester.runAsync(() async {
+        await fixture.store.runtime.updateIdentityDuringSetup(
+          fixture.store.runtime.identity.copyWith(
+            hostDeviceId: 'R17-SYS040-HOST',
+            deviceToken: 'sys040-unchanged-device-grant',
+          ),
+        );
         await AccountAuthCache.save(
           const AccountAuthCache(
             mode: 'account',
@@ -163,6 +169,8 @@ void main() {
           jsonDecode(identityRaw) as Map<String, dynamic>,
         );
         expect(persistedIdentity.deviceRole, DeviceRole.client);
+        expect(persistedIdentity.hostDeviceId, 'R17-SYS040-HOST');
+        expect(persistedIdentity.deviceToken, 'sys040-unchanged-device-grant');
         expect(persistedIdentity.syncMode, SyncMode.directConnected);
         expect(persistedIdentity.activeSyncTransportNormalized, 'direct');
         expect(DirectSyncSettings.load().peerDeviceId, 'R17-SYS040-HOST');

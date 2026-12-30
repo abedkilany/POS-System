@@ -5,6 +5,10 @@ import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/sync_diagnostics_log.dart';
+import 'package:ventio/core/sync_unified/direct_sync_transport_adapter.dart';
+import 'package:ventio/core/sync_unified/sync_contracts.dart';
+import 'package:ventio/core/sync_unified/unified_sync_engine.dart';
 import 'package:ventio/core/sync_unified/unified_auto_sync_controller.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/sync_change.dart';
@@ -16,7 +20,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'R17-A04-W1-07 AUX-025.invalid_boundary rejects missing Direct peer identity before transport side effects',
+    'R18 AUX-025.invalid_boundary automatic controller reports missing peer through the production Direct engine',
     () async {
       final fixture = await M03Fixture.open(
         role: DeviceRole.client,
@@ -70,21 +74,75 @@ void main() {
         autoSyncEnabled: true,
       ).save();
 
-      final controller = UnifiedAutoDirectSyncController(fixture.store);
+      Future<Map<String, List<Map<String, Object?>>>> persistedRows() async => {
+        for (final table in [
+          'settings',
+          'sync_events',
+          'pending_sync_changes',
+          'sync_queue',
+        ])
+          table:
+              (await fixture.database
+                      .customSelect('SELECT * FROM $table ORDER BY rowid')
+                      .get())
+                  .map((row) => row.data)
+                  .toList(),
+      };
+      final before = await persistedRows();
+      final identityBefore = fixture.store.runtime.identity.toJson();
+      var handshakeAttempts = 0;
+      final adapter = DirectSyncTransportAdapter(
+        fixture.store,
+        clientSessionFactory: () async {
+          handshakeAttempts++;
+          throw StateError('Unconfigured peer reached handshake');
+        },
+      );
+      addTearDown(adapter.stopHostIfSupported);
+      final engine = UnifiedSyncEngine(adapter);
+      late UnifiedSyncResult result;
+      final controller = UnifiedAutoDirectSyncController(
+        fixture.store,
+        syncRunner: () async => result = await engine.syncNow(),
+      );
+      addTearDown(controller.stop);
+      SyncDiagnosticsLog.clearSyncTrace();
       await controller.tick();
+      expect(result.ok, isFalse);
+      expect(result.message, contains('Direct pairing is not configured'));
+      expect(
+        SyncDiagnosticsLog.syncTraceLines,
+        contains(
+          predicate<String>(
+            (line) =>
+                line.contains('autoDirect:tick result') &&
+                line.contains('ok=false') &&
+                line.contains('Direct pairing is not configured'),
+          ),
+        ),
+      );
+      expect(handshakeAttempts, 0);
+      expect(await persistedRows(), before);
+      expect(fixture.store.runtime.identity.toJson(), identityBefore);
 
-      final durableQueue = await fixture.database.customSelect(
-        'SELECT status FROM sync_queue WHERE change_id = ?',
-        variables: <Variable<Object>>[Variable<String>(changeId)],
-      ).getSingle();
-      final durableEvent = await fixture.database.customSelect(
-        'SELECT is_synced FROM sync_events WHERE id = ?',
-        variables: <Variable<Object>>[Variable<String>(changeId)],
-      ).getSingle();
+      final durableQueue = await fixture.database
+          .customSelect(
+            'SELECT status FROM sync_queue WHERE change_id = ?',
+            variables: <Variable<Object>>[Variable<String>(changeId)],
+          )
+          .getSingle();
+      final durableEvent = await fixture.database
+          .customSelect(
+            'SELECT is_synced FROM sync_events WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(changeId)],
+          )
+          .getSingle();
       expect(requests, 0);
       expect(durableQueue.read<String>('status'), 'pending');
       expect(
-        fixture.store.sync.queue.singleWhere((item) => item.changeId == changeId).status,
+        fixture.store.sync.queue
+            .singleWhere((item) => item.changeId == changeId)
+            .status,
         'pending',
       );
       expect(durableEvent.read<int>('is_synced'), 0);
