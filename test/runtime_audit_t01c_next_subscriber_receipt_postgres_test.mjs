@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHmac, randomBytes } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import test from 'node:test';
 import pg from 'pg';
 
@@ -11,9 +11,10 @@ const databaseUrl = String(
   process.env.R18_TEST_DATABASE_URL || process.env.R17_TEST_DATABASE_URL || '',
 ).trim();
 
-function scopedDatabaseUrl(schema) {
+function scopedDatabaseUrl(schema, applicationName = '') {
   const url = new URL(databaseUrl);
   url.searchParams.set('options', `-c search_path=${schema}`);
+  if (applicationName) url.searchParams.set('application_name', applicationName);
   return url.toString();
 }
 
@@ -62,6 +63,69 @@ function invokeAdminRoute(scopedUrl, routeFile, method, body, redactResetCode = 
   });
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);
+}
+
+function invokeAdminRouteAsync(scopedUrl, routeFile, method, body) {
+  const token = adminToken();
+  const script = `
+    const { default: handler } = await import(${JSON.stringify(routeFile)});
+    const response = {
+      statusCode: 0, body: null,
+      status(code) { this.statusCode = code; return this; },
+      json(value) { this.body = value; return this; },
+      setHeader() {},
+    };
+    await handler({
+      method: ${JSON.stringify(method)},
+      headers: { authorization: 'Bearer ' + ${JSON.stringify(token)} },
+      body: ${JSON.stringify(body)},
+    }, response);
+    process.stdout.write(JSON.stringify({ statusCode: response.statusCode, body: response.body }));
+    process.exit(0);
+  `;
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['--input-type=module', '-e', script], {
+      env: {
+        ...process.env,
+        DATABASE_URL: scopedUrl,
+        ADMIN_JWT_SECRET: 't01c-subscriber-receipt-secret',
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => { stdout += chunk; });
+    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    child.on('error', reject);
+    child.on('close', (code) => {
+      if (code !== 0) {
+        reject(new Error(`admin route child exited ${code}: ${stderr}`));
+        return;
+      }
+      try {
+        resolve(JSON.parse(stdout));
+      } catch (error) {
+        reject(new Error(`admin route child returned invalid JSON: ${error}; ${stderr}`));
+      }
+    });
+  });
+}
+
+async function waitForActiveRouteProcesses(pool, applicationName, expected) {
+  const deadline = Date.now() + 10000;
+  while (Date.now() < deadline) {
+    const result = await pool.query(
+      `select count(*)::int as active
+         from pg_stat_activity
+        where application_name = $1 and state = 'active'`,
+      [applicationName],
+    );
+    if (result.rows[0].active >= expected) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error(`expected ${expected} active admin route processes for ${applicationName}`);
 }
 
 function invokePatch(scopedUrl, body) {
@@ -272,6 +336,74 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
     );
     assert.equal(afterSuccessfulRetry.rows[0].full_name, 'Must roll back');
     assert.equal(afterSuccessfulRetry.rows[0].receipt_count, 1);
+
+    await scopedPool.query(`
+      create table route_write_counts (
+        table_name text primary key,
+        write_count integer not null default 0
+      );
+      insert into route_write_counts (table_name, write_count) values
+        ('app_accounts', 0), ('app_stores', 0), ('app_subscriptions', 0);
+      create function count_concurrent_admin_write() returns trigger language plpgsql as $$
+      begin
+        update route_write_counts set write_count = write_count + 1
+         where table_name = tg_table_name;
+        if tg_table_name = 'app_accounts'
+           and new.full_name = 'A06 concurrent owner edit' then
+          perform pg_sleep(0.75);
+        end if;
+        return new;
+      end;
+      $$;
+      create trigger count_concurrent_account before update on app_accounts
+      for each row execute function count_concurrent_admin_write();
+      create trigger count_concurrent_store before update on app_stores
+      for each row execute function count_concurrent_admin_write();
+      create trigger count_concurrent_subscription before update on app_subscriptions
+      for each row execute function count_concurrent_admin_write();
+    `);
+    const concurrentIntent = 't01c-a02-aux021-concurrent-edit';
+    const concurrentBody = editBody(concurrentIntent, 'A06 concurrent owner edit');
+    const applicationName = 't01c_aux021_concurrent_receipt';
+    const concurrentUrl = scopedDatabaseUrl(schema, applicationName);
+    const firstConcurrent = invokeAdminRouteAsync(
+      concurrentUrl,
+      './server_api/admin/subscribers.js',
+      'PATCH',
+      concurrentBody,
+    );
+    await waitForActiveRouteProcesses(scopedPool, applicationName, 1);
+    const secondConcurrent = invokeAdminRouteAsync(
+      concurrentUrl,
+      './server_api/admin/subscribers.js',
+      'PATCH',
+      concurrentBody,
+    );
+    await waitForActiveRouteProcesses(scopedPool, applicationName, 2);
+    const concurrentResults = await Promise.all([
+      firstConcurrent,
+      secondConcurrent,
+    ]);
+    assert.deepEqual(concurrentResults.map((result) => result.statusCode), [200, 200]);
+    assert.equal(
+      concurrentResults.filter((result) => result.body.replayed === true).length,
+      1,
+      'one concurrent identical route request uses the committed replay receipt',
+    );
+    const concurrentWrites = await scopedPool.query(
+      `select table_name, write_count from route_write_counts order by table_name`,
+    );
+    assert.deepEqual(concurrentWrites.rows, [
+      { table_name: 'app_accounts', write_count: 1 },
+      { table_name: 'app_stores', write_count: 1 },
+      { table_name: 'app_subscriptions', write_count: 1 },
+    ]);
+    const concurrentReceipt = await scopedPool.query(
+      `select count(*)::int as count from admin_mutation_receipts
+        where operation = 'subscriber_edit' and request_id = $1`,
+      [concurrentIntent],
+    );
+    assert.equal(concurrentReceipt.rows[0].count, 1);
   } finally {
     if (scopedPool) await scopedPool.end();
     await adminPool.query(`drop schema if exists "${schema}" cascade`);
@@ -375,6 +507,24 @@ test('AUX-022 delete receipt and AUX-023 reset grant survive route reopen', {
       requestId: 't01c-aux022-delete-intent',
       accountId: 't01c-aux022-delete-target',
     };
+    const deleteTargetReset = invokeAdminRoute(
+      scopedUrl,
+      './server_api/admin/password-reset.js',
+      'POST',
+      {
+        requestId: 't01c-aux022-delete-target-reset',
+        accountId: 't01c-aux022-delete-target',
+        reason: 'AUX-022 related grant cascade fixture',
+      },
+      true,
+    );
+    assert.equal(deleteTargetReset.statusCode, 200);
+    assert.equal(deleteTargetReset.resetCodePresent, true);
+    const beforeDeleteGrant = await scopedPool.query(
+      `select count(*)::int as count from password_reset_grants
+        where account_id = 't01c-aux022-delete-target'`,
+    );
+    assert.equal(beforeDeleteGrant.rows[0].count, 1);
     // Discard the first route response after the child process committed it.
     invokeAdminRoute(
       scopedUrl,
@@ -404,6 +554,8 @@ test('AUX-022 delete receipt and AUX-023 reset grant survive route reopen', {
          (select count(*)::int from store_host_heartbeats where store_id = 't01c-aux022-delete-store') as heartbeats,
          (select count(*)::int from store_recovery_keys where store_id = 't01c-aux022-delete-store') as recovery_keys,
          (select count(*)::int from unified_snapshot_chunks where store_id = 't01c-aux022-delete-store') as chunks,
+         (select count(*)::int from password_reset_grants
+           where account_id = 't01c-aux022-delete-target') as reset_grants,
          (select count(*)::int from admin_mutation_receipts
            where admin_account_id = 't01c-subscriber-receipt-admin'
              and operation = 'subscriber_delete'
@@ -422,6 +574,7 @@ test('AUX-022 delete receipt and AUX-023 reset grant survive route reopen', {
       heartbeats: 0,
       recovery_keys: 0,
       chunks: 0,
+      reset_grants: 0,
       receipts: 1,
     });
 
