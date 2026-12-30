@@ -425,23 +425,42 @@ extension _FinancialActions on SettingsPage {
 
     if (result == null) return;
     final code = result.code;
-    final existing = profile.currencies.where((item) => item.code != code);
     final nextCurrencies = [
-      ...existing,
+      ...profile.currencies.where((item) => item.code != code),
       result,
     ];
-    final nextBase = result.isBase ? result.code : profile.baseCurrency;
-    final normalizedCurrencies = nextCurrencies
-        .map((item) => item.copyWith(isBase: item.code == nextBase))
-        .toList(growable: false);
+    final activeCodes = nextCurrencies
+        .where((item) => item.isActive)
+        .map((item) => item.code)
+        .toSet();
+    if (activeCodes.isEmpty) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tr.text('save_failed'))),
+        );
+      }
+      return;
+    }
+
+    final nextBase = result.isBase && result.isActive
+        ? code
+        : activeCodes.contains(profile.baseCurrency)
+            ? profile.baseCurrency
+            : activeCodes.first;
+    String enabledOrBase(String value) =>
+        activeCodes.contains(value) ? value : nextBase;
+    final invoiceCurrency = enabledOrBase(profile.defaultSaleInvoiceCurrency);
+    final displayCurrencies =
+        profile.priceDisplayCurrencies.where(activeCodes.contains).toList();
     await _saveProfileIntent(context, profile.copyWith(
       baseCurrency: nextBase,
       currency: nextBase,
-      currencies: normalizedCurrencies,
-      defaultProductCurrency:
-          profile.defaultProductCurrency == code || result.isActive
-              ? profile.defaultProductCurrency
-              : nextBase,
+      currencies: nextCurrencies,
+      defaultProductCurrency: enabledOrBase(profile.defaultProductCurrency),
+      defaultSaleInvoiceCurrency: invoiceCurrency,
+      defaultSalePaymentCurrency: enabledOrBase(profile.defaultSalePaymentCurrency),
+      priceDisplayCurrencies:
+          displayCurrencies.isEmpty ? [invoiceCurrency] : displayCurrencies,
     ));
   }
 

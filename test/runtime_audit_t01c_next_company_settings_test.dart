@@ -715,6 +715,103 @@ void main() {
         store.runtime.profile.allowNegativeCashBalance);
   });
 
+  testWidgets(
+    'SET-022 mounted financial defaults overlap currency disabling and persist one valid snapshot',
+    (tester) async {
+      final editors = await _mountOverlappingEditors(tester, prepare: (fixture) async {
+        final profile = fixture.store.runtime.profile;
+        await fixture.store.runtime.updateStoreProfile(profile.copyWith(
+          baseCurrency: 'USD',
+          currency: 'USD',
+          currencies: [
+            for (final currency in profile.currencies)
+              currency.copyWith(
+                isBase: currency.code == 'USD',
+                isActive: ['USD', 'LBP'].contains(currency.code),
+              ),
+          ],
+          defaultProductCurrency: 'LBP',
+          defaultSaleInvoiceCurrency: 'LBP',
+          defaultSalePaymentCurrency: 'LBP',
+          priceDisplayMode: 'multiple',
+          priceDisplayCurrencies: ['LBP'],
+          priceStorageDecimals: 4,
+        ));
+      });
+      final original = editors.fixture.store.runtime.profile;
+      for (final scope in [editors.first, editors.second]) {
+        await _openSettingsSection(tester, scope, 'settings_currency_pricing');
+      }
+      final tr = AppLocalizations.of(tester.element(
+        _inside(editors.first, find.byType(SettingsPage)),
+      ));
+      await _editCard(tester, editors.first, tr.text('currencies_pricing'));
+      final financialDialog = _inside(editors.first, find.byType(AlertDialog));
+      final storageField = tester.widget<DropdownButtonFormField<int>>(
+        _inside(financialDialog, find.byType(DropdownButtonFormField<int>)),
+      );
+      final productField = tester.widget<DropdownButtonFormField<String>>(
+        _inside(financialDialog, find.byWidgetPredicate(
+          (widget) => widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText == tr.text('default_product_currency'),
+        )),
+      );
+      productField.onChanged!('USD');
+      storageField.onChanged!(6);
+      await tester.pump();
+
+      final currency = original.currencyByCode('LBP');
+      final target = _inside(editors.second, find.text('LBP · ${currency.name}'));
+      if (target.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(target, 320,
+          scrollable: _inside(editors.second, find.byType(Scrollable)).last);
+      }
+      final row = find.ancestor(of: target, matching: find.byType(ListTile)).first;
+      final edit = _inside(row, find.byType(IconButton));
+      await tester.ensureVisible(edit);
+      await tester.tap(edit);
+      await tester.pumpAndSettle();
+      final currencyDialog = _inside(editors.second, find.byType(AlertDialog));
+      final active = _inside(currencyDialog,
+        find.widgetWithText(SwitchListTile, tr.text('active')));
+      tester.widget<SwitchListTile>(active).onChanged!(false);
+      await tester.pump();
+
+      await _overlapWrites(tester, editors.database,
+        () => tester.tap(_settingsSave(editors.first)),
+        () => tester.tap(_settingsSave(editors.second)),
+        () => expect(editors.fixture.store.runtime.profile.toJson(), original.toJson()),
+      );
+      final rowAfter = await editors.database.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final raw = jsonDecode(rowAfter.read<String>('value')) as Map<String, dynamic>;
+      final currencies = (raw['currencies'] as List).cast<Map<String, dynamic>>();
+      expect(currencies.where((row) => row['isActive'] == true)
+        .map((row) => row['code']), ['USD']);
+      expect(currencies.where((row) => row['isBase'] == true)
+        .map((row) => row['code']), ['USD']);
+      for (final key in ['currency', 'baseCurrency', 'defaultProductCurrency',
+        'defaultSaleInvoiceCurrency', 'defaultSalePaymentCurrency']) {
+        expect(raw[key], 'USD', reason: key);
+      }
+      expect(raw['priceStorageDecimals'], 4);
+      expect(raw['priceDisplayMode'], 'multiple');
+      expect(raw['priceDisplayCurrencies'], ['USD']);
+      expect(editors.fixture.store.runtime.profile.toJson(), raw);
+      final events = await editors.database.customSelect(
+        "SELECT payload_json FROM sync_events WHERE entity_type = 'store_profile' "
+        "ORDER BY sequence DESC LIMIT 2",
+      ).get();
+      final profiles = events.map((event) => jsonDecode(
+        event.read<String>('payload_json'),
+      ) as Map).toList();
+      expect(profiles.map((event) => event['priceStorageDecimals']), [4, 6]);
+      expect(profiles.map((event) => event['defaultProductCurrency']), ['USD', 'USD']);
+      expect(profiles.map((event) => event['defaultSaleInvoiceCurrency']), ['USD', 'LBP']);
+    },
+  );
+
   test('SET-022 financial defaults and currencies remain one valid snapshot', () async {
     final store = await support.readyPhase5SqliteStore();
     addTearDown(support.shutdownPhase5SqliteStoreForTesting);
