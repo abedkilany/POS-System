@@ -123,6 +123,67 @@ Future<void> _fillProfileEditor(
 }
 
 
+Future<({M03Fixture fixture, _ProfileWriteGateDatabase database,
+    Finder first, Finder second})> _mountOverlappingEditors(
+  WidgetTester tester, {
+  Future<void> Function(M03Fixture)? prepare,
+}) async {
+  tester.view.physicalSize = const Size(2240, 1400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  final database = _ProfileWriteGateDatabase();
+  final fixture = (await tester.runAsync(
+    () => M03Fixture.open(databaseOverride: database),
+  ))!;
+  addTearDown(() {
+    if (!database.release.isCompleted) database.release.complete();
+  });
+  if (prepare != null) await tester.runAsync(() => prepare(fixture));
+  await tester.pumpWidget(Directionality(
+    textDirection: TextDirection.ltr,
+    child: Row(children: [
+      for (final label in ['first-settings', 'second-settings'])
+        Expanded(child: KeyedSubtree(
+          key: ValueKey(label),
+          child: _settingsHost(fixture.store),
+        )),
+    ]),
+  ));
+  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  return (
+    fixture: fixture,
+    database: database,
+    first: find.byKey(const ValueKey('first-settings')),
+    second: find.byKey(const ValueKey('second-settings')),
+  );
+}
+
+Future<void> _overlapWrites(
+  WidgetTester tester,
+  _ProfileWriteGateDatabase database,
+  Future<void> Function() first,
+  Future<void> Function() second,
+  VoidCallback assertPrior,
+) async {
+  database.holdNextTransaction = true;
+  await first();
+  for (var i = 0; i < 50 && !database.staged.isCompleted; i++) {
+    await tester.pump(const Duration(milliseconds: 20));
+  }
+  expect(database.staged.isCompleted, isTrue);
+  assertPrior();
+  await second();
+  await tester.pump(const Duration(milliseconds: 350));
+  assertPrior();
+  database.release.complete();
+  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+}
+
+Finder _settingsSave(Finder scope) =>
+    _inside(_inside(scope, find.byType(AlertDialog)),
+        find.widgetWithText(FilledButton, 'Save'));
+
 Future<StoreProfile> _durableProfile() async {
   final rows = await SqliteMigrationManager.database!.customSelect(
     "SELECT value FROM settings WHERE key = 'store_profile_v5'",
@@ -305,6 +366,135 @@ void main() {
         variables: [Variable<String>(issued.id)],
       ).getSingle();
       expect(row.read<String>('invoice_no'), issued.invoiceNo);
+    },
+  );
+
+  testWidgets(
+    'SET-008 overlapping mounted numbering saves converge on a complete later snapshot',
+    (tester) async {
+      final editors = await _mountOverlappingEditors(tester);
+      final original = editors.fixture.store.runtime.profile.documentNumbering.toJson();
+      const firstPrefixes = ['A-INV-', 'A-QUO-', 'A-PO-', 'A-DN-', 'A-RET-'];
+      const secondPrefixes = ['B-INV-', 'B-QUO-', 'B-PO-', 'B-DN-', 'B-RET-'];
+      for (final scope in [editors.first, editors.second]) {
+        await _openSettingsSection(tester, scope, 'settings_documents');
+        final settings = _inside(scope, find.byType(SettingsPage));
+        final tr = AppLocalizations.of(tester.element(settings));
+        await _editCard(tester, scope, tr.text('document_settings'));
+      }
+      await _fillProfileEditor(tester, editors.first, firstPrefixes);
+      await _fillProfileEditor(tester, editors.second, secondPrefixes);
+      await _overlapWrites(
+        tester, editors.database,
+        () => tester.tap(_settingsSave(editors.first)),
+        () => tester.tap(_settingsSave(editors.second)),
+        () => expect(editors.fixture.store.runtime.profile.documentNumbering.toJson(), original),
+      );
+      final persisted = (await _durableProfile()).documentNumbering;
+      expect(persisted.invoicePrefix, secondPrefixes[0]);
+      expect(persisted.quotePrefix, secondPrefixes[1]);
+      expect(persisted.purchasePrefix, secondPrefixes[2]);
+      expect(persisted.deliveryNotePrefix, secondPrefixes[3]);
+      expect(persisted.returnPrefix, secondPrefixes[4]);
+      expect(editors.fixture.store.runtime.profile.documentNumbering.toJson(), persisted.toJson());
+    },
+  );
+
+  testWidgets(
+    'SET-015 overlapping mounted cash policy saves update the authoritative cash guard',
+    (tester) async {
+      final editors = await _mountOverlappingEditors(tester);
+      final initial = editors.fixture.store.runtime.profile.allowNegativeCashBalance;
+      final switches = <SwitchListTile>[];
+      for (final scope in [editors.first, editors.second]) {
+        await _openSettingsSection(tester, scope, 'settings_general');
+        final settings = _inside(scope, find.byType(SettingsPage));
+        final tr = AppLocalizations.of(tester.element(settings));
+        final field = _inside(scope, find.widgetWithText(
+          SwitchListTile, tr.text('allow_negative_cash_balance'),
+        ));
+        if (field.evaluate().isEmpty) {
+          await tester.scrollUntilVisible(
+            field, 300, scrollable: _inside(scope, find.byType(Scrollable)).last,
+          );
+        }
+        switches.add(tester.widget<SwitchListTile>(field));
+      }
+      final firstValue = !initial;
+      await _overlapWrites(
+        tester, editors.database,
+        () async => switches.first.onChanged!(firstValue),
+        () async => switches.last.onChanged!(initial),
+        () => expect(CashBalancePolicyService.allowNegativeCashBalance, initial),
+      );
+      final durable = await _durableProfile();
+      expect(durable.allowNegativeCashBalance, initial);
+      expect(editors.fixture.store.runtime.profile.toJson(), durable.toJson());
+      expect(CashBalancePolicyService.allowNegativeCashBalance, initial);
+      final events = await editors.database.customSelect(
+        "SELECT payload_json FROM sync_events WHERE entity_type = 'store_profile' ORDER BY sequence",
+      ).get();
+      final policies = events.map((row) =>
+        (jsonDecode(row.read<String>('payload_json')) as Map)['allowNegativeCashBalance']);
+      expect(policies.toList().reversed.take(2), [initial, firstValue]);
+    },
+  );
+
+  testWidgets(
+    'SET-007 overlapping mounted edits of one rate persist the later exact conversion',
+    (tester) async {
+      final at = DateTime(2026, 1, 1);
+      final original = CurrencyExchangeRate(
+        id: 'mounted-rate-concurrency', fromCurrency: 'USD', toCurrency: 'LBP',
+        rate: 90000, effectiveAt: at, source: 'manual', note: 'Initial fixture',
+      );
+      final editors = await _mountOverlappingEditors(
+        tester,
+        prepare: (fixture) => fixture.store.runtime.updateStoreProfile(
+          fixture.store.runtime.profile.copyWith(
+            exchangeRates: [original],
+            usdToLbpRate: 90000,
+          ),
+        ),
+      );
+      for (final scope in [editors.first, editors.second]) {
+        await _openSettingsSection(tester, scope, 'settings_currency_pricing');
+        final tileName = _inside(scope, find.text('1 USD = 90000 LBP'));
+        if (tileName.evaluate().isEmpty) {
+          await tester.scrollUntilVisible(tileName, 360,
+            scrollable: _inside(scope, find.byType(Scrollable)).last);
+        }
+        final tile = find.ancestor(of: tileName, matching: find.byType(ListTile)).first;
+        final icon = _inside(tile, find.byType(IconButton));
+        await tester.ensureVisible(icon);
+        await tester.tap(icon);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      for (final (scope, value, note) in [
+        (editors.first, '91000', 'First update'),
+        (editors.second, '92000', 'Second update'),
+      ]) {
+        final fields = _inside(_inside(scope, find.byType(AlertDialog)), find.byType(TextFormField));
+        await tester.enterText(fields.at(0), value);
+        await tester.enterText(fields.at(1), note);
+      }
+
+      await _overlapWrites(
+        tester, editors.database,
+        () => tester.tap(_settingsSave(editors.first)),
+        () => tester.tap(_settingsSave(editors.second)),
+        () => expect(editors.fixture.store.runtime.profile.exchangeRates.single.rate, 90000),
+      );
+      final durable = await _durableProfile();
+      expect(durable.exchangeRates, hasLength(1));
+      expect(durable.exchangeRates.single.id, original.id);
+      expect(durable.exchangeRates.single.rate, 92000);
+      expect(durable.exchangeRates.single.note, 'Second update');
+      expect(durable.usdToLbpRate, 92000);
+      expect(editors.fixture.store.runtime.profile.exchangeRateForDate(
+        'USD', 'LBP', effectiveAt: DateTime.now(),
+      )?.rate, 92000);
     },
   );
 
