@@ -168,6 +168,11 @@ void main() {
     final rejectedApply = await syncAdapter.rebuildFromHostSnapshot();
     expect(rejectedApply.ok, isFalse);
     expect(client.store.catalog.productById(productId), isNull);
+    final durableProductAfterRejectedApply = await client.database.customSelect(
+      'SELECT id FROM products WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(productId)],
+    ).getSingleOrNull();
+    expect(durableProductAfterRejectedApply, isNull);
     expect(
       LocalDatabaseService.getString('direct_snapshot_pending_ack_v1'),
       isNull,
