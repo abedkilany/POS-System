@@ -9,6 +9,7 @@ import '../../models/store_profile.dart';
 import '../../models/print_settings.dart';
 import '../utils/currency_utils.dart';
 import 'professional_pdf_theme.dart';
+import 'print_intent_receipt_service.dart';
 import 'print_service.dart';
 
 class AccountStatementLine {
@@ -53,10 +54,6 @@ class AccountStatementCalculation {
 /// used by the on-screen ledger. This keeps the printed statement consistent
 /// with the balance shown in the application.
 class AccountStatementPdfService {
-  static final Map<String, _StatementPrintIntent> _printIntents =
-      <String, _StatementPrintIntent>{};
-  static const int _retainedCompletedPrintIntents = 256;
-
   static AccountStatementCalculation calculateAccountStatement({
     required List<AccountTransaction> transactions,
     required DateTime from,
@@ -147,10 +144,22 @@ class AccountStatementPdfService {
     required DateTime to,
     required StoreProfile profile,
     Locale locale = const Locale('en'),
-  }) async {
-    return _dispatchPrintIntent(
-      requestId,
-      () => PrintService.printPdfWithOutcome(
+    Map<String, String>? intentScope,
+  }) =>
+    PrintIntentReceiptService.dispatch(
+      scope: intentScope ?? {
+        'documentKey': PrintDocumentKeys.accountStatement,
+        'accountType': accountType,
+        'account': transactions.isEmpty ? accountName : transactions.first.accountId,
+        'from': from.toIso8601String(),
+        'to': to.toIso8601String(),
+      },
+      requestId: requestId,
+      fingerprint: accountIntentFingerprint(
+        accountType, accountName, transactions, from, to, profile, locale,
+      ),
+      classifySendExceptionsAsPreflight: true,
+      send: () => PrintService.printPdfWithOutcome(
           context: context,
           profile: profile,
           documentKey: PrintDocumentKeys.accountStatement,
@@ -171,7 +180,6 @@ class AccountStatementPdfService {
           defaultFormat: PdfPageFormat.a4,
         ),
     );
-  }
 
   static Future<PrintDispatchOutcome> printExpenseStatement({
     BuildContext? context,
@@ -182,10 +190,21 @@ class AccountStatementPdfService {
     required StoreProfile profile,
     String accountName = '',
     Locale locale = const Locale('en'),
+    Map<String, String>? intentScope,
   }) =>
-      _dispatchPrintIntent(
-        requestId,
-        () => PrintService.printPdfWithOutcome(
+      PrintIntentReceiptService.dispatch(
+        scope: intentScope ?? {
+          'documentKey': PrintDocumentKeys.expenseStatement,
+          'account': accountName,
+          'from': from.toIso8601String(),
+          'to': to.toIso8601String(),
+        },
+        requestId: requestId,
+        fingerprint: expenseIntentFingerprint(
+          accountName, expenses, from, to, profile, locale,
+        ),
+        classifySendExceptionsAsPreflight: true,
+        send: () => PrintService.printPdfWithOutcome(
           context: context,
           profile: profile,
           documentKey: PrintDocumentKeys.expenseStatement,
@@ -206,58 +225,41 @@ class AccountStatementPdfService {
         ),
       );
 
-  static Future<PrintDispatchOutcome> _dispatchPrintIntent(
-    String requestId,
-    Future<PrintDispatchOutcome> Function() dispatch,
-  ) async {
-    final cleanRequestId = requestId.trim();
-    if (cleanRequestId.isEmpty) {
-      throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
-    }
-    final previous = _printIntents[cleanRequestId];
-    if (previous != null) {
-      final pending = previous.pending;
-      if (pending != null) return pending;
-      return previous.outcome!;
-    }
+  static String accountIntentFingerprint(
+    String accountType,
+    String accountName,
+    List<AccountTransaction> transactions,
+    DateTime from,
+    DateTime to,
+    StoreProfile profile,
+    Locale locale,
+  ) =>
+      PrintIntentReceiptService.fingerprintFor([
+        accountType,
+        accountName,
+        transactions.map((row) => row.toJson()).toList(),
+        from.toIso8601String(),
+        to.toIso8601String(),
+        profile.toJson(),
+        locale.toLanguageTag(),
+      ]);
 
-    final pending = dispatch();
-    _printIntents[cleanRequestId] = _StatementPrintIntent.pending(pending);
-    try {
-      final outcome = await pending;
-      if (outcome == PrintDispatchOutcome.rejected) {
-        _printIntents.remove(cleanRequestId);
-      } else {
-        _printIntents[cleanRequestId] =
-            _StatementPrintIntent.completed(outcome);
-        _trimCompletedPrintIntents();
-      }
-      return outcome;
-    } on PrintDispatchUnknown {
-      _printIntents[cleanRequestId] =
-          _StatementPrintIntent.completed(PrintDispatchOutcome.unknown);
-      _trimCompletedPrintIntents();
-      return PrintDispatchOutcome.unknown;
-    } catch (_) {
-      // Selection/PDF construction can fail before the print transport starts.
-      // In that definite no-output case the caller may retry with this ID.
-      _printIntents.remove(cleanRequestId);
-      rethrow;
-    }
-  }
-
-  static void _trimCompletedPrintIntents() {
-    var completed = _printIntents.values
-        .where((intent) => intent.pending == null)
-        .length;
-    if (completed <= _retainedCompletedPrintIntents) return;
-    for (final key in _printIntents.keys.toList(growable: false)) {
-      if (completed <= _retainedCompletedPrintIntents) break;
-      if (_printIntents[key]?.pending != null) continue;
-      _printIntents.remove(key);
-      completed--;
-    }
-  }
+  static String expenseIntentFingerprint(
+    String accountName,
+    List<Expense> expenses,
+    DateTime from,
+    DateTime to,
+    StoreProfile profile,
+    Locale locale,
+  ) =>
+      PrintIntentReceiptService.fingerprintFor([
+        accountName,
+        expenses.map((row) => row.toJson()).toList(),
+        from.toIso8601String(),
+        to.toIso8601String(),
+        profile.toJson(),
+        locale.toLanguageTag(),
+      ]);
 
   static Future<Uint8List> buildExpenseStatementPdf({
     required List<Expense> expenses,
@@ -642,20 +644,6 @@ class _StatementRow {
   final DateTime date;
   final String type, reference, description;
   final double debit, credit, balance;
-}
-
-class _StatementPrintIntent {
-  const _StatementPrintIntent._({this.pending, this.outcome});
-
-  const _StatementPrintIntent.pending(
-    Future<PrintDispatchOutcome> pending,
-  ) : this._(pending: pending);
-
-  const _StatementPrintIntent.completed(PrintDispatchOutcome outcome)
-      : this._(outcome: outcome);
-
-  final Future<PrintDispatchOutcome>? pending;
-  final PrintDispatchOutcome? outcome;
 }
 
 class _StatementLabels {
