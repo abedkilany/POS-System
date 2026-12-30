@@ -133,6 +133,31 @@ Future<String> _localScalar(M03Fixture fixture, String key) async {
   return row.read<String>('value');
 }
 
+Future<({Map<String, dynamic> manifest, Map<String, dynamic> payload})>
+    _readHostSnapshot(
+  M03Fixture fixture,
+  DirectHostSyncEndpoint endpoint,
+  String deviceId,
+) async {
+  final manifest = await endpoint.handleRequest(
+    'direct_client_snapshot_manifest',
+    <String, dynamic>{'deviceId': deviceId},
+  );
+  final chunkCount = (manifest['totalChunks'] as num).toInt();
+  final chunks = <Map<String, dynamic>>[];
+  for (var index = 0; index < chunkCount; index++) {
+    final response = await endpoint.handleRequest(
+      'direct_client_snapshot_chunk',
+      <String, dynamic>{'deviceId': deviceId, 'index': index},
+    );
+    chunks.add(Map<String, dynamic>.from(response['chunk'] as Map));
+  }
+  return (
+    manifest: Map<String, dynamic>.from(manifest),
+    payload: fixture.store.sync.snapshotPayloadFromChunks(chunks),
+  );
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -164,18 +189,41 @@ void main() {
         'store._requireSensitiveActionAuthorization(SensitiveAction.backupRestore)',
       );
       final receiptRead = restoreBoundary.indexOf(
-        '_backupRestoreIntentReceipts()[stableRestoreIntentId]',
+        '_backupRestoreReceiptFromSqlite(',
       );
       expect(permissionRead, greaterThanOrEqualTo(0));
       expect(sensitiveRead, greaterThan(permissionRead));
       expect(receiptRead, greaterThan(sensitiveRead));
       expect(
+        restoreBoundary.indexOf('await db.transaction(() async {'),
+        lessThan(receiptRead),
+      );
+      expect(
         restoreBoundary,
         contains('LocalDatabaseService.runSqliteAuthoritativeTransaction'),
       );
+      expect(
+        restoreBoundary,
+        contains('_backupRestoreIntentReceiptsFromSqlite(db)'),
+      );
+      expect(restoreBoundary, contains('pending archive selection'));
       expect(restoreBoundary, contains('BackupRestoreIntentService.pendingKey'));
       expect(restoreBoundary, contains('_backupRestoreIntentReceiptsKey'));
       expect(restoreBoundary, contains('AppStore._hostSnapshotGenerationKey'));
+      final scopeValidator = extractDartMethodSource(
+        recoverySource,
+        'Future<void> _validateBackupRestoreReceiptScope(',
+      );
+      for (final field in <String>[
+        'storeId',
+        'branchId',
+        'deviceId',
+        'deviceRole',
+        'actorId',
+      ]) {
+        expect(scopeValidator, contains("'$field':"));
+      }
+      expect(scopeValidator, contains('Restore intent was superseded'));
       expect(importRoute, contains('BackupRestoreIntentService.prepare('));
       expect(importRoute, contains('restoreIntentId: restoreIntentId'));
       expect(importRoute, contains('BackupRestoreIntentService.complete(restoreIntentId)'));
@@ -404,6 +452,17 @@ void main() {
           category: 'R18 controlled receive witness',
         ),
       );
+      final prewarmedEndpoint = DirectHostSyncEndpoint(host.store);
+      final preRestoreSnapshot = await _readHostSnapshot(
+        host,
+        prewarmedEndpoint,
+        'r18-prewarmed-client',
+      );
+      expect(
+        ((preRestoreSnapshot.payload['products'] as List<dynamic>).single
+            as Map)['name'],
+        'Live pre-restore value',
+      );
       await _authorizeMerge(host);
       const selectedProducts = <String>{'products'};
       final restoreIntentId = await BackupRestoreIntentService.prepare(
@@ -475,6 +534,34 @@ void main() {
       expect(receipt['snapshotGeneration'], firstGeneration);
       expect(receipt['restoreCommandId'], firstCommandId);
       expect(receipt['publicationState'], 'local_ready');
+      expect(receipt['storeId'], host.store.runtime.identity.storeId);
+      expect(receipt['branchId'], host.store.runtime.identity.branchId);
+      expect(receipt['deviceId'], host.store.runtime.identity.deviceId);
+      expect(receipt['deviceRole'], DeviceRole.host.name);
+      expect(receipt['actorId'], host.store.security.activeUser?.id);
+
+      final originalIdentity = host.store.runtime.identity;
+      await host.store.runtime.updateIdentityDuringSetup(
+        originalIdentity.copyWith(branchId: 'BR-R18-RESTORE-MISMATCH'),
+      );
+      Object? scopeMismatch;
+      try {
+        await host.store.recovery.importBackupJson(
+          backup,
+          selectedSectionIds: selectedProducts,
+          restoreIntentId: restoreIntentId,
+        );
+      } catch (error) {
+        scopeMismatch = error;
+      }
+      expect(scopeMismatch, isNotNull);
+      expect(
+        scopeMismatch.toString(),
+        contains('Restore intent scope mismatch for branchId.'),
+      );
+      expect(await _restoreEventCount(host), firstEventCount);
+      await host.store.runtime.updateIdentityDuringSetup(originalIdentity);
+
       await BackupRestoreIntentService.complete(restoreIntentId);
       final nextIntentId = await BackupRestoreIntentService.prepare(
         backup,
@@ -493,16 +580,66 @@ void main() {
       );
       expect(secondGeneration, isNot(firstGeneration));
       expect(await _restoreEventCount(host), firstEventCount + 1);
-
-      final hostEndpoint = DirectHostSyncEndpoint(host.store);
-      final manifest = await hostEndpoint.handleRequest(
-        'direct_client_snapshot_manifest',
-        const <String, dynamic>{'deviceId': 'r18-controlled-client'},
+      await _authorizeMerge(host);
+      Object? supersededIntent;
+      try {
+        await host.store.recovery.importBackupJson(
+          backup,
+          selectedSectionIds: selectedProducts,
+          restoreIntentId: restoreIntentId,
+        );
+      } catch (error) {
+        supersededIntent = error;
+      }
+      expect(supersededIntent, isNotNull);
+      expect(
+        supersededIntent.toString(),
+        contains('Restore intent was superseded by a newer restore.'),
       );
-      final chunkCount = (manifest['totalChunks'] as num).toInt();
+      expect(await _restoreEventCount(host), firstEventCount + 1);
+      expect(
+        await _localScalar(host, 'host_snapshot_generation_v1'),
+        secondGeneration,
+      );
+
+      final prewarmedAfterRestore = await _readHostSnapshot(
+        host,
+        prewarmedEndpoint,
+        'r18-prewarmed-client',
+      );
+      expect(
+        prewarmedAfterRestore.manifest['jobId'],
+        preRestoreSnapshot.manifest['jobId'],
+      );
+      expect(
+        ((prewarmedAfterRestore.payload['products'] as List<dynamic>).single
+            as Map)['name'],
+        'Live pre-restore value',
+      );
+      final freshEndpoint = DirectHostSyncEndpoint(host.store);
+      final freshSnapshot = await _readHostSnapshot(
+        host,
+        freshEndpoint,
+        'r18-controlled-client',
+      );
+      expect(
+        freshSnapshot.manifest['jobId'],
+        isNot(preRestoreSnapshot.manifest['jobId']),
+      );
+      expect(
+        freshSnapshot.payload['snapshotGeneration'],
+        secondGeneration,
+      );
+      expect(
+        ((freshSnapshot.payload['products'] as List<dynamic>).single as Map)
+            ['name'],
+        'Archived restore value',
+      );
+      final manifest = freshSnapshot.manifest;
       final chunks = <Map<String, dynamic>>[];
+      final chunkCount = (manifest['totalChunks'] as num).toInt();
       for (var index = 0; index < chunkCount; index++) {
-        final response = await hostEndpoint.handleRequest(
+        final response = await freshEndpoint.handleRequest(
           'direct_client_snapshot_chunk',
           <String, dynamic>{
             'deviceId': 'r18-controlled-client',
