@@ -22,3 +22,14 @@ Three workers ran with `gpt-6-luna` at `high`. W1 handled account recovery, cred
 | AUX-074.reversal | The foundation startup routine seeds defaults and updates system labels and drawer/location links. A prospective archive would capture current values. Recovery of already-rewritten values requires the verified earlier database or attributable source values. [Foundation migrations](../../../lib/core/storage/sqlite/ventio_drift_database_methods_08.dart) |
 | SYS-036.retry_idempotency | The existing SQL editor transaction is not keyed to a stable operation or verified backup artifact. A verified pre-write image needs to cover the exact tables changed by supported write statements, and the durable receipt must commit with the authorized write. [SQL editor service](../../../lib/core/services/database_sql_editor_service.dart) |
 | AUX-034.reversal | The installed-version recovery contract needs the approved previous installer and a compatible verified pre-update backup. The Windows browser handoff receipt provides accepted dispatch metadata. [Recovery review](R18_A05_W2_PROGRESS.md) |
+
+## Historical artifact search
+
+The workspace and accessible Git history were searched for saved SQLite and backup artifacts. Two tracked historical database blobs were inspected in read-only SQLite mode. Both passed `PRAGMA quick_check`. No row contents were copied into this report.
+
+| Git artifact | Read-only findings |
+| --- | --- |
+| `2cf6ad7:_inspect/ventio.sqlite`, blob `96aaf15a` | 207 existing batch cutover rows. The active product-cost unique index is present and the duplicate-group count is zero. All 21 sampled configured system labels match the migrated labels. |
+| `fc20ced:_inspect/supplier_payables_corrected/ventio.sqlite`, blob `10834faa` | 276 existing batch cutover rows. The active product-cost unique index is present and the duplicate-group count is zero. 20 of the 21 sampled system labels match the migrated labels. |
+
+Neither artifact establishes the required pre-change state for AUX-063, AUX-073 or AUX-074. The [worker review](R18_A05_W2_PROGRESS.md) records how isolated synthetic fixtures could exercise a future verified recovery path. These fixtures cannot identify the original rows or values of historical changes. Recovery remains open under D09.

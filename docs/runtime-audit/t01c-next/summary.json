@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3397,
-    "MISSING": 10,
-    "PARTIAL": 19,
+    "ACCEPTED_NOT_RUN": 3405,
+    "MISSING": 7,
+    "PARTIAL": 14,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 99.0957,
-  "newly_accepted": 2074,
+  "accepted_percent_after": 99.3291,
+  "newly_accepted": 2082,
   "reopened_or_unanchored": 0,
-  "net_change": 2074,
-  "open_mandatory": 29,
+  "net_change": 2082,
+  "open_mandatory": 21,
   "open_historical_planning": 16,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -43,11 +43,11 @@
     "M03": 606
   },
   "remaining_by_responsibility": {
-    "M02": 9,
+    "M02": 5,
     "M01": 2,
-    "M03": 18
+    "M03": 14
   },
-  "accepted_distinct_witnesses_now": 2196,
+  "accepted_distinct_witnesses_now": 2202,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
@@ -90,9 +90,9 @@
   },
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
-  "activity_verification": "The architect reconciled the cost repair and Direct delivery witness. See the [resumption review](R18_RESUMPTION_REVIEW.md) for prior delivery verification and source-backed dependencies.",
-  "round_status": "OPEN / R18 central acceptance batch 33; execution NOT_RUN",
-  "final_checkpoint": "Batch 33 approved 1 scoped static evidence claims and reanchored 0 existing acceptances. 29 applicable gaps remain open. Execution NOT_RUN.",
+  "activity_verification": "The architect integrated pairing acknowledgement recovery and account reconciliation, and recorded the historical artifact search in the [resumption review](R18_RESUMPTION_REVIEW.md).",
+  "round_status": "OPEN / R18 central acceptance batch 34; execution NOT_RUN",
+  "final_checkpoint": "Batch 34 approved 8 scoped static evidence claims and reanchored 0 existing acceptances. 21 applicable gaps remain open. Execution NOT_RUN.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -103,11 +103,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 634,
-        "PARTIAL": 4,
-        "MISSING": 5,
+        "ACCEPTED_NOT_RUN": 638,
+        "PARTIAL": 2,
+        "MISSING": 3,
         "BLOCKED": 0,
-        "open": 9,
+        "open": 5,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       },
       "CENTRAL_UNASSIGNED": {
@@ -130,11 +130,11 @@
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 617,
-        "PARTIAL": 14,
-        "MISSING": 4,
+        "ACCEPTED_NOT_RUN": 621,
+        "PARTIAL": 11,
+        "MISSING": 3,
         "BLOCKED": 0,
-        "open": 18,
+        "open": 14,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
@@ -187,9 +187,9 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 22,
-      "IMPLEMENTATION_DEFECT": 3,
       "ENVIRONMENT": 1,
+      "UNRESOLVED": 16,
+      "IMPLEMENTATION_DEFECT": 1,
       "FUNCTIONAL_DECISION": 2,
       "TEST_ONLY": 1
     },
@@ -568,7 +568,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 99.1535,
+  "accepted_percent_applicable": 99.387,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -838,5 +838,24 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH33.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH33.csv"
+  },
+  "central_review_batch34": {
+    "acceptance_baseline": "2caa4fa89aab2dd38fbf7d9ca4566d404f4b38b6",
+    "accepted": 8,
+    "accepted_ids": [
+      "SEC-010.retry_idempotency",
+      "SEC-010.failure_atomicity",
+      "SEC-011.retry_idempotency",
+      "SEC-011.failure_atomicity",
+      "SYS-013.sync",
+      "SYS-006.reversal",
+      "AUX-075.cross_module",
+      "AUX-075.concurrency"
+    ],
+    "reanchored_ids": [],
+    "remaining_open": 21,
+    "execution": "NOT_RUN",
+    "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH34.csv",
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH34.csv"
   }
 }

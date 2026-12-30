@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 34
+
+**3,405 / 3,426 applicable accepted as static evidence (99.3870%). 21 open (14 PARTIAL, 7 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH34.csv), [open routing](R18_OPEN_ROUTING_BATCH34.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- The architect integrated pairing acknowledgement recovery and account reconciliation, and recorded the historical artifact search in the [resumption review](R18_RESUMPTION_REVIEW.md).
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 central resumption — Batch 33
 
 **3,397 / 3,426 applicable accepted as static evidence (99.1535%). 29 open (19 PARTIAL, 10 MISSING).** Execution remains `NOT_RUN`.
