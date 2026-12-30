@@ -105,5 +105,6 @@ abstract class SecurityDomainPort {
     DeviceRole? deviceRole,
     SyncMode? syncMode,
     bool activateUser = true,
+    String? recoveryRequestId,
   });
 }

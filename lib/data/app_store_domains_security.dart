@@ -218,6 +218,7 @@ final class _SecurityDomain implements SecurityDomainPort {
     DeviceRole? deviceRole,
     SyncMode? syncMode,
     bool activateUser = true,
+    String? recoveryRequestId,
   }) =>
       _AppStoreSplitAccessAuth(_store).recoverOnlineStoreOwnerIdentity(
         storeId: storeId,
@@ -231,6 +232,7 @@ final class _SecurityDomain implements SecurityDomainPort {
         deviceRole: deviceRole,
         syncMode: syncMode,
         activateUser: activateUser,
+        recoveryRequestId: recoveryRequestId,
       );
 
   @override

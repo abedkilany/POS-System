@@ -5,6 +5,8 @@ part of 'app_store.dart';
 
 
 extension _AppStoreSplitAccessAuth on AppStore {
+  static const _ownerRecoveryReceiptPrefix =
+      'owner_recovery_projection_receipt_v1_';
   static const PermissionService _permissionService = PermissionService();
 
   AppUser? get _activeUserReadImpl => _activeUser;
@@ -236,6 +238,7 @@ extension _AppStoreSplitAccessAuth on AppStore {
     DeviceRole? deviceRole,
     SyncMode? syncMode,
     bool activateUser = true,
+    String? recoveryRequestId,
   }) async {
     final cleanStoreId = storeId.trim().toUpperCase();
     final cleanBranchId = branchId.trim().toUpperCase();
@@ -262,7 +265,71 @@ extension _AppStoreSplitAccessAuth on AppStore {
       );
     }
 
+    final cleanRequestId = recoveryRequestId?.trim() ?? '';
+    if (cleanRequestId.length > 128) {
+      throw ArgumentError('Owner recovery request ID must be at most 128 characters.');
+    }
+    final receiptKey = cleanRequestId.isEmpty
+        ? null
+        : '$_ownerRecoveryReceiptPrefix${sha256.convert(utf8.encode(cleanRequestId))}';
+    if (receiptKey != null) {
+      final receiptRaw = LocalDatabaseService.getString(receiptKey);
+      if (receiptRaw != null && receiptRaw.isNotEmpty) {
+        final receipt = jsonDecode(receiptRaw) as Map<String, dynamic>;
+        final userId = (receipt['userId'] ?? '').toString();
+        final user = _users.cast<AppUser?>().firstWhere(
+              (candidate) => candidate?.id == userId,
+              orElse: () => null,
+            );
+        if ((receipt['storeId'] ?? '').toString() != cleanStoreId ||
+            (receipt['branchId'] ?? '').toString() != cleanBranchId ||
+            (receipt['storeName'] ?? '').toString() != storeName.trim() ||
+            (receipt['username'] ?? '').toString() != cleanUsername ||
+            user == null ||
+            !user.isActive ||
+            user.username.trim().toLowerCase() != cleanUsername ||
+            appIdentity.storeId != cleanStoreId ||
+            appIdentity.branchId != cleanBranchId ||
+            !await _verifyPasswordAsync(cleanPassword, user.passwordHash)) {
+          throw StateError(
+            'Owner recovery request ID was already used for another result.',
+          );
+        }
+        if (activateUser && _activeUser?.id != user.id) {
+          final activeUserBefore = _activeUser;
+          final currentRoleBefore = _currentRole;
+          try {
+            await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+              _activeUser = user;
+              _currentRole = 'Admin';
+              await LocalDatabaseService.setString(
+                AppStore._activeUserKey,
+                user.id,
+              );
+              await LocalDatabaseService.setString(
+                AppStore._currentRoleKey,
+                'Admin',
+              );
+            });
+          } catch (_) {
+            await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+            _activeUser = activeUserBefore;
+            _currentRole = currentRoleBefore;
+            rethrow;
+          }
+          notifyListeners();
+        }
+        return;
+      }
+    }
+
     final now = DateTime.now();
+    final identityBefore = appIdentity;
+    final profileBefore = _storeProfile;
+    final usersBefore = List<AppUser>.from(_users);
+    final rolesBefore = List<UserRole>.from(_roles);
+    final activeUserBefore = _activeUser;
+    final currentRoleBefore = _currentRole;
     final role = deviceRole ?? DeviceRole.host;
     final recoveredIdentity = _normalizedLocalIdentity(
       appIdentity.copyWith(
@@ -292,18 +359,7 @@ extension _AppStoreSplitAccessAuth on AppStore {
     );
     _assertLanDirectRoleRules(recoveredIdentity,
         source: 'online store recovery');
-    _appIdentity = recoveredIdentity;
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(recoveredIdentity.toJson()),
-    );
-
     final cleanStoreName = storeName.trim();
-    if (cleanStoreName.isNotEmpty) {
-      _storeProfile = _storeProfile.copyWith(name: cleanStoreName);
-      AccountingService.configureMoneyPolicy(_storeProfile);
-    }
-
     final passwordHash = await _hashPasswordAsync(cleanPassword);
     final existingIndex = _users.indexWhere(
       (user) => user.username.trim().toLowerCase() == cleanUsername,
@@ -326,18 +382,70 @@ extension _AppStoreSplitAccessAuth on AppStore {
             updatedAt: now,
             lastLoginAt: now,
           );
-    if (existingIndex == -1) {
-      _users.add(recoveredUser);
-    } else {
-      _users[existingIndex] = recoveredUser;
+    try {
+      await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+        _appIdentity = recoveredIdentity;
+        await LocalDatabaseService.setString(
+          AppStore._appIdentityKey,
+          jsonEncode(recoveredIdentity.toJson()),
+        );
+
+        if (cleanStoreName.isNotEmpty) {
+          _storeProfile = _storeProfile.copyWith(name: cleanStoreName);
+          AccountingService.configureMoneyPolicy(_storeProfile);
+          await LocalDatabaseService.setString(
+            AppStore._storeProfileKey,
+            jsonEncode(_storeProfile.toJson()),
+          );
+        }
+
+        if (existingIndex == -1) {
+          _users.add(recoveredUser);
+        } else {
+          _users[existingIndex] = recoveredUser;
+        }
+        _activeUser = activateUser ? recoveredUser : null;
+        _currentRole = activateUser ? 'Admin' : currentRoleBefore;
+        await LocalDatabaseService.setString(
+          AppStore._activeUserKey,
+          activateUser ? recoveredUser.id : '',
+        );
+        await LocalDatabaseService.setString(
+          AppStore._currentRoleKey,
+          _currentRole,
+        );
+        await _saveRolesAndUsers();
+        if (receiptKey != null) {
+          await LocalDatabaseService.setString(
+            receiptKey,
+            jsonEncode(<String, String>{
+              'storeId': cleanStoreId,
+              'branchId': cleanBranchId,
+              'storeName': cleanStoreName,
+              'username': cleanUsername,
+              'userId': recoveredUser.id,
+            }),
+          );
+        }
+      });
+    } catch (_) {
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+      _appIdentity = identityBefore;
+      _storeProfile = profileBefore;
+      _users
+        ..clear()
+        ..addAll(usersBefore);
+      _roles
+        ..clear()
+        ..addAll(rolesBefore);
+      _activeUser = activeUserBefore;
+      _currentRole = currentRoleBefore;
+      AccountingService.configureMoneyPolicy(profileBefore);
+      rethrow;
     }
-    _activeUser = activateUser ? recoveredUser : null;
-    await LocalDatabaseService.setString(
-      AppStore._activeUserKey,
-      activateUser ? recoveredUser.id : '',
-    );
-    await _saveRolesAndUsers();
-    await _saveAll();
+    if (cleanStoreName.isNotEmpty) {
+      AccountingService.configureMoneyPolicy(_storeProfile);
+    }
     notifyListeners();
   }
 

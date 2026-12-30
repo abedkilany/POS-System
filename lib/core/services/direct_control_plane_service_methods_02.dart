@@ -5,6 +5,24 @@ const String _directRecoveryIntentStorageKey =
 
 extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
 
+  String get pendingRecoveryIntentId =>
+      LocalDatabaseService.getString(_directRecoveryIntentStorageKey)?.trim() ?? '';
+
+  Future<void> clearPendingRecoveryIntent() =>
+      LocalDatabaseService.deleteString(_directRecoveryIntentStorageKey);
+
+  Future<String> _ensurePendingRecoveryIntentId() async {
+    var requestId = pendingRecoveryIntentId;
+    if (requestId.isEmpty) {
+      requestId = _newRelayRequestId();
+      await LocalDatabaseService.setString(
+        _directRecoveryIntentStorageKey,
+        requestId,
+      );
+    }
+    return requestId;
+  }
+
   Future<DirectPairingClaimResult> claimPairingCode(
       VpsControlPlaneSettings settings, String code,
       {DirectSyncProgressCallback? onProgress,
@@ -332,16 +350,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           message: 'Online account session is required. Please sign in again.');
     }
 
-    var recoveryIntentId =
-        LocalDatabaseService.getString(_directRecoveryIntentStorageKey)?.trim() ??
-            '';
-    if (recoveryIntentId.isEmpty) {
-      recoveryIntentId = _newRelayRequestId();
-      await LocalDatabaseService.setString(
-        _directRecoveryIntentStorageKey,
-        recoveryIntentId,
-      );
-    }
+    final recoveryIntentId = await _ensurePendingRecoveryIntentId();
 
     try {
       onProgress?.call(0.10, 'Verifying online account and Store access...');
@@ -514,6 +523,8 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           message: 'Online account session is required. Please sign in again.');
     }
 
+    final recoveryIntentId = await _ensurePendingRecoveryIntentId();
+
     try {
       onProgress?.call(0.10, 'Verifying online account and Store access...');
       final claimResponse = await _client
@@ -533,11 +544,15 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
               'deviceName': store.runtime.identity.deviceName,
               'platform': store.runtime.identity.platform.name,
               'appVersion': AppBrand.directAppVersion,
+              'requestId': recoveryIntentId,
             }),
           )
           .timeout(const Duration(seconds: 15));
 
       if (claimResponse.statusCode < 200 || claimResponse.statusCode >= 300) {
+        if (claimResponse.statusCode >= 400 && claimResponse.statusCode < 500) {
+          await clearPendingRecoveryIntent();
+        }
         return DirectStoreRecoveryResult(
             ok: false,
             message:
@@ -545,6 +560,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       }
       final claim = jsonDecode(claimResponse.body) as Map<String, dynamic>;
       if (claim['ok'] != true) {
+        await clearPendingRecoveryIntent();
         return DirectStoreRecoveryResult(
             ok: false,
             message: claim['error']?.toString() ??

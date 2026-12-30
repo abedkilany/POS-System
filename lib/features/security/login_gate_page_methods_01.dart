@@ -358,12 +358,13 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
       );
       await recoverySettings.save();
       final recoveryClient = http.Client();
+      final recoveryService = DirectControlPlaneService(
+        widget.store,
+        client: recoveryClient,
+      );
       late final DirectStoreRecoveryResult result;
       try {
-        result = await DirectControlPlaneService(
-          widget.store,
-          client: recoveryClient,
-        ).recoverExistingStoreIdentityFromDirect(
+        result = await recoveryService.recoverExistingStoreIdentityFromDirect(
           recoverySettings,
           storeId: storeId,
           branchId: branchId,
@@ -404,6 +405,7 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
             controlPlaneTenantId: result.identity?.controlPlaneTenantId ?? '',
             deviceRole: DeviceRole.host,
             syncMode: previousIdentity.syncMode,
+            recoveryRequestId: recoveryService.pendingRecoveryIntentId,
           );
           final updatedCache = recoveryCache.copyWith(
             mode: 'login',
@@ -435,6 +437,7 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
             branchId: result.identity?.branchId ?? branchId,
           );
         }
+        await recoveryService.clearPendingRecoveryIntent();
       }
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
