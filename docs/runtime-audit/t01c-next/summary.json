@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3392,
-    "PARTIAL": 21,
-    "MISSING": 13,
+    "ACCEPTED_NOT_RUN": 3396,
+    "MISSING": 11,
+    "PARTIAL": 19,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 98.9498,
-  "newly_accepted": 2069,
+  "accepted_percent_after": 99.0665,
+  "newly_accepted": 2073,
   "reopened_or_unanchored": 0,
-  "net_change": 2069,
-  "open_mandatory": 34,
+  "net_change": 2073,
+  "open_mandatory": 30,
   "open_historical_planning": 16,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -43,11 +43,11 @@
     "M03": 606
   },
   "remaining_by_responsibility": {
-    "M02": 11,
-    "M01": 4,
-    "M03": 19
+    "M02": 10,
+    "M01": 2,
+    "M03": 18
   },
-  "accepted_distinct_witnesses_now": 2191,
+  "accepted_distinct_witnesses_now": 2195,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
@@ -90,9 +90,9 @@
   },
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
-  "activity_verification": "Central implementation adds a linked forward correction for closed-period manual journals. Manufacturing-cost outbox changes are pending independent witness review.",
-  "round_status": "OPEN / R18 central acceptance batch 31; execution NOT_RUN",
-  "final_checkpoint": "Batch 31 approved 1 scoped static evidence claims and reanchored 0 existing acceptances. 34 applicable gaps remain open. Execution NOT_RUN.",
+  "activity_verification": "The architect integrated authorized drawer compensation and bounced-cheque re-presentation, then reviewed the scoped Direct pairing replay contract and the local-only setup boundary.",
+  "round_status": "OPEN / R18 central acceptance batch 32; execution NOT_RUN",
+  "final_checkpoint": "Batch 32 approved 4 scoped static evidence claims and reanchored 0 existing acceptances. 30 applicable gaps remain open. Execution NOT_RUN.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -103,11 +103,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 632,
-        "PARTIAL": 5,
+        "ACCEPTED_NOT_RUN": 633,
+        "PARTIAL": 4,
         "MISSING": 6,
         "BLOCKED": 0,
-        "open": 11,
+        "open": 10,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       },
       "CENTRAL_UNASSIGNED": {
@@ -121,20 +121,20 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 895,
+        "ACCEPTED_NOT_RUN": 897,
         "PARTIAL": 1,
-        "MISSING": 3,
+        "MISSING": 1,
         "BLOCKED": 0,
-        "open": 4,
+        "open": 2,
         "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 616,
-        "PARTIAL": 15,
+        "ACCEPTED_NOT_RUN": 617,
+        "PARTIAL": 14,
         "MISSING": 4,
         "BLOCKED": 0,
-        "open": 19,
+        "open": 18,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
@@ -187,10 +187,10 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 26,
+      "UNRESOLVED": 23,
       "IMPLEMENTATION_DEFECT": 3,
       "ENVIRONMENT": 1,
-      "FUNCTIONAL_DECISION": 3,
+      "FUNCTIONAL_DECISION": 2,
       "TEST_ONLY": 1
     },
     "triage_is_provisional": true,
@@ -568,7 +568,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 99.0076,
+  "accepted_percent_applicable": 99.1243,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -811,5 +811,20 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH31.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH31.csv"
+  },
+  "central_review_batch32": {
+    "acceptance_baseline": "f804be4e0fda6d1b570ef7456f6cb2a849cefd00",
+    "accepted": 4,
+    "accepted_ids": [
+      "SET-001.sync",
+      "CSH-002.reversal",
+      "ACC-013.reversal",
+      "SYS-022.retry_idempotency"
+    ],
+    "reanchored_ids": [],
+    "remaining_open": 30,
+    "execution": "NOT_RUN",
+    "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH32.csv",
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH32.csv"
   }
 }
