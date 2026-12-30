@@ -37,7 +37,7 @@ class DisasterRecoveryService {
         checks: <String, bool>{'platformSupported': false},
       );
 
-  Future<DisasterRecoveryVerificationResult> createVerifiedCheckpoint() async {
+  Future<DisasterRecoveryVerificationResult> createVerifiedCheckpoint({String? operationId}) async {
     throw UnsupportedError('Disaster recovery checkpoints are not supported on Web.');
   }
 

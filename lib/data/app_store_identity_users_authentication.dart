@@ -227,8 +227,27 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
             accountToken: authCache.accountToken,
             refreshToken: authCache.refreshToken,
           );
-        } catch (_) {
-          // Local logout must still complete when the control plane is offline.
+        } catch (error) {
+          // Report the remote best-effort failure without exposing credential
+          // material or preventing the local atomic logout from completing.
+          try {
+            await AppLogger.warning(
+              area: 'login',
+              action: 'remote_logout_failed_local_continued',
+              message:
+                  'Remote sign-out failed; local logout continued.',
+              details: 'errorType=${error.runtimeType}',
+              storeId: appIdentity.storeId,
+              branchId: appIdentity.branchId,
+              devicePlatform: appIdentity.platform.name,
+              deviceModel: appIdentity.deviceName.isNotEmpty
+                  ? appIdentity.deviceName
+                  : _deviceId,
+              isImportant: true,
+            );
+          } catch (_) {
+            // The diagnostic sink is also best-effort; local logout proceeds.
+          }
         }
       }
     }

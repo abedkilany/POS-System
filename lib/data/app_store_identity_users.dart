@@ -77,17 +77,24 @@ Future<void> updateDeviceName(String deviceName) async {
     );
     final db = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
-      await _persistBusinessAndSync(
-        db,
-        entityType: 'app_identity',
-        entityId: _deviceId,
-        operation: 'update',
-        payload: normalized.toJson(),
-        writeBusiness: () => LocalDatabaseService.setString(
-          AppStore._appIdentityKey,
-          jsonEncode(normalized.toJson()),
-        ),
-      );
+      try {
+        await _persistBusinessAndSync(
+          db,
+          entityType: 'app_identity',
+          entityId: _deviceId,
+          operation: 'update',
+          payload: normalized.toJson(),
+          writeBusiness: () => LocalDatabaseService.setString(
+            AppStore._appIdentityKey,
+            jsonEncode(normalized.toJson()),
+          ),
+        );
+      } catch (_) {
+        // The identity scalar mirror is updated during the transaction.
+        // Rehydrate it after a late outbox failure before exposing state.
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
+      }
     } else {
       await LocalDatabaseService.setString(
         AppStore._appIdentityKey,
