@@ -329,14 +329,15 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                         trailing: FilledButton.icon(
                           onPressed: () {
                             if (!_canDispatchWindowsRelease()) {
-                              ScaffoldMessenger.of(this.context).showSnackBar(
-                                SnackBar(
-                                  content: Text(tr.text('access_denied')),
-                                ),
-                              );
+                              _showWindowsReleaseAccessDenied(tr);
                               return;
                             }
-                            if (!_canDispatchWindowsRelease()) return;
+                            // Recheck at the handoff boundary before any
+                            // browser-facing dispatch can occur.
+                            if (!_canDispatchWindowsRelease()) {
+                              _showWindowsReleaseAccessDenied(tr);
+                              return;
+                            }
                             final dispatch = releaseCatalog.download(item);
                             if (dispatch != WindowsReleaseDispatch.accepted &&
                                 mounted) {
@@ -370,4 +371,11 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
   bool _canDispatchWindowsRelease() =>
       widget.store.security.activeUser != null &&
       widget.store.security.hasPermission(AppPermission.maintenanceManage);
+
+  void _showWindowsReleaseAccessDenied(AppLocalizations tr) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(tr.text('access_denied'))),
+    );
+  }
 }
