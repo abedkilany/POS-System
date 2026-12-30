@@ -1,6 +1,4 @@
-// Preserve the injected outbox failure witness under the T01 indexed path.
-import 'runtime_audit_r17_a06_w3_aux029_failure_atomicity_test.dart' as failure;
-
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -8,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/models/app_identity.dart';
 
+// Preserve the injected outbox failure witness under the T01 indexed path.
+import 'runtime_audit_r17_a06_w3_aux029_failure_atomicity_test.dart' as failure;
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 Future<int> _rowCount(M03Fixture fixture, String table) async =>
@@ -36,7 +36,8 @@ void main() {
         }
       });
 
-      final cursor = DateTime.utc(2026, 8, 19, 12);
+      final rowUpdatedAt = DateTime.now().toUtc();
+      final cursor = rowUpdatedAt.subtract(const Duration(hours: 1));
       await LocalDatabaseService.setString(
         'phase8_accounting_sync_cursor_v1',
         cursor.toIso8601String(),
@@ -50,8 +51,8 @@ void main() {
                 'cash_drawer', 'acc_cash', 125, ?, ?, ?, ?, ?)
         ''',
         variables: <Variable<Object>>[
-          Variable<String>(cursor.add(const Duration(minutes: 1)).toIso8601String()),
-          Variable<String>(cursor.add(const Duration(minutes: 1)).toIso8601String()),
+          Variable<String>(rowUpdatedAt.toIso8601String()),
+          Variable<String>(rowUpdatedAt.toIso8601String()),
           Variable<String>(fixture.store.runtime.identity.storeId),
           Variable<String>(fixture.store.runtime.identity.branchId),
           Variable<String>(fixture.store.runtime.identity.deviceId),
@@ -101,9 +102,18 @@ void main() {
 
       await fixture.store.sync.recoverPhase8AccountingSyncAfterStartup();
       final deltaRows = await fixture.database.customSelect(
-        "SELECT entity_type FROM pending_sync_changes WHERE entity_type = 'cash_accounting_delta'",
+        "SELECT entity_type, payload_json FROM pending_sync_changes WHERE entity_type = 'cash_accounting_delta'",
       ).get();
       expect(deltaRows, hasLength(1));
+      final payload = jsonDecode(
+        deltaRows.single.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      final collections = payload['collections'] as Map<String, dynamic>;
+      final cashLocations = collections['cashLocations'] as List<dynamic>;
+      expect(
+        cashLocations.map((row) => (row as Map<String, dynamic>)['id']),
+        contains('drawer-retry'),
+      );
       expect(
         fixture.store.sync.changes,
         hasLength(changesBefore.length + 1),

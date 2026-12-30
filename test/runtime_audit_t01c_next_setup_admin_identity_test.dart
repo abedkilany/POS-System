@@ -21,6 +21,14 @@ Future<int> _rowCount(String table) async {
   return rows.single.data['count'] as int;
 }
 
+Future<String?> _durableLocalValue(String key) async {
+  final rows = await SqliteMigrationManager.database!.customSelect(
+    'SELECT value FROM local_key_values WHERE key = ?',
+    variables: <Variable<Object>>[Variable<String>(key)],
+  ).get();
+  return rows.isEmpty ? null : rows.single.data['value'] as String?;
+}
+
 Future<void> _openFreshLocalDatabase() async {
   SharedPreferences.setMockInitialValues(const <String, Object>{});
   const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
