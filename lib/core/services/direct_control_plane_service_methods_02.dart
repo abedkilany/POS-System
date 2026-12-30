@@ -1,5 +1,8 @@
 part of 'direct_control_plane_service.dart';
 
+const String _directRecoveryIntentStorageKey =
+    'direct_recovery_claim_intent_v1';
+
 extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
 
   Future<DirectPairingClaimResult> claimPairingCode(
@@ -329,6 +332,17 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           message: 'Online account session is required. Please sign in again.');
     }
 
+    var recoveryIntentId =
+        LocalDatabaseService.getString(_directRecoveryIntentStorageKey)?.trim() ??
+            '';
+    if (recoveryIntentId.isEmpty) {
+      recoveryIntentId = _newRelayRequestId();
+      await LocalDatabaseService.setString(
+        _directRecoveryIntentStorageKey,
+        recoveryIntentId,
+      );
+    }
+
     try {
       onProgress?.call(0.10, 'Verifying online account and Store access...');
       final claimResponse = await _client
@@ -347,11 +361,17 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
               'deviceName': store.runtime.identity.deviceName,
               'platform': store.runtime.identity.platform.name,
               'appVersion': AppBrand.directAppVersion,
+              'requestId': recoveryIntentId,
             }),
           )
           .timeout(const Duration(seconds: 15));
 
       if (claimResponse.statusCode < 200 || claimResponse.statusCode >= 300) {
+        if (claimResponse.statusCode >= 400 && claimResponse.statusCode < 500) {
+          await LocalDatabaseService.deleteString(
+            _directRecoveryIntentStorageKey,
+          );
+        }
         return DirectStoreRecoveryResult(
             ok: false,
             message:
@@ -359,6 +379,9 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       }
       final claim = jsonDecode(claimResponse.body) as Map<String, dynamic>;
       if (claim['ok'] != true) {
+        await LocalDatabaseService.deleteString(
+          _directRecoveryIntentStorageKey,
+        );
         return DirectStoreRecoveryResult(
             ok: false,
             message: claim['error']?.toString() ?? 'Store recovery failed.');
@@ -442,6 +465,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       await sendHostHeartbeat(settings);
       onProgress?.call(1.0, 'Store recovered.');
       await _restorePreviousSyncMode(previousIdentity);
+      await LocalDatabaseService.deleteString(_directRecoveryIntentStorageKey);
       return DirectStoreRecoveryResult(
         ok: true,
         message: 'Current Store recovered successfully.',

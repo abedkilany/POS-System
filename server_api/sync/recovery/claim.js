@@ -1,6 +1,7 @@
-import { randomBytes } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import {
   sql,
+  withTransaction,
   accountTokenFromRequest,
   assertDirectSyncEnabled,
   assertStoreAllowed,
@@ -45,6 +46,22 @@ async function ensureDeviceTable() {
   `;
 }
 
+async function ensureRecoveryClaimTable() {
+  await sql`
+    create table if not exists store_recovery_claims (
+      account_id text not null,
+      store_id text not null,
+      branch_id text not null,
+      device_id text not null,
+      request_id text not null,
+      request_fingerprint text not null,
+      response_json text,
+      created_at timestamptz not null default now(),
+      primary key (account_id, store_id, branch_id, device_id, request_id)
+    )
+  `;
+}
+
 export default async function handler(req, res) {
   try {
     if (req.method !== 'POST') {
@@ -65,6 +82,8 @@ export default async function handler(req, res) {
     const deviceName = String(body.deviceName || body.device_name || '').trim();
     const platform = String(body.platform || '').trim();
     const appVersion = String(body.appVersion || body.app_version || '').trim();
+    const suppliedRequestId = String(body.requestId || body.request_id || '').trim();
+    const requestId = suppliedRequestId || randomBytes(24).toString('base64url');
     if (!storeId.startsWith('ST-')) {
       return res.status(400).json({ ok: false, error: 'A valid Store ID is required.' });
     }
@@ -98,70 +117,126 @@ export default async function handler(req, res) {
     const store = stores[0];
     const branchId = normalize(store.branch_id || requestedBranchId || 'main');
     await ensureDeviceTable();
-    const previousHosts = await sql`
-      select device_id from store_devices
-      where store_id = ${storeId} and branch_id = ${branchId}
-        and role = 'host' and device_id <> ${deviceId}
-      order by updated_at desc
-      limit 1
-    `;
-    const oldHostDeviceId = String(previousHosts[0]?.device_id || '');
-    const deviceToken = makeDeviceToken();
-
-    await sql`
-      update store_devices
-      set role = case when role = 'host' then 'client' else role end,
-          host_device_id = ${deviceId},
-          updated_at = now()
-      where store_id = ${storeId} and branch_id = ${branchId}
-        and device_id <> ${deviceId}
-    `;
-    await sql`
-      insert into store_devices (
-        store_id, branch_id, device_id, device_name, platform, app_version,
-        role, transport, active_transport, last_sync_transport, device_token,
-        host_device_id, revoked, suspended, wipe_pending, online, last_seen_at, updated_at
-      ) values (
-        ${storeId}, ${branchId}, ${deviceId}, ${deviceName}, ${platform}, ${appVersion},
-        'host', 'direct', 'direct', 'direct', ${deviceToken}, ${deviceId},
-        false, false, false, true, now(), now()
-      )
-      on conflict (store_id, branch_id, device_id) do update set
-        device_name = excluded.device_name,
-        platform = excluded.platform,
-        app_version = excluded.app_version,
-        role = 'host',
-        transport = 'direct',
-        active_transport = 'direct',
-        last_sync_transport = 'direct',
-        device_token = excluded.device_token,
-        host_device_id = excluded.host_device_id,
-        revoked = false,
-        suspended = false,
-        wipe_pending = false,
-        online = true,
-        last_seen_at = now(),
-        updated_at = now()
-    `;
-
+    await ensureRecoveryClaimTable();
     const username = String(store.username || account.username || '');
     const slug = String(store.slug || store.namespace_slug || account.namespace || '');
-    return res.status(200).json({
-      ok: true,
-      storeId,
-      branchId,
-      hostDeviceId: deviceId,
-      oldHostDeviceId,
-      deviceToken,
-      controlPlaneTenantId: '',
-      username,
-      storeSlug: slug,
-      storeName: String(store.name || ''),
-      loginName: `${username}@${slug}`,
-      directSyncEnabled: true,
-      deviceLimit: await getClientDeviceLimitStatus(storeId),
-      recoveredAt: new Date().toISOString(),
+    const requestFingerprint = createHash('sha256')
+      .update(JSON.stringify({
+        storeId,
+        branchId,
+        deviceId,
+        deviceName,
+        platform,
+        appVersion,
+        recoveryKey: normalize(body.recoveryKey || body.recovery_key),
+      }))
+      .digest('hex');
+    const claimResult = await withTransaction(async (client) => {
+      const inserted = await client.query(
+        `insert into store_recovery_claims (
+           account_id, store_id, branch_id, device_id, request_id,
+           request_fingerprint, response_json
+         ) values ($1, $2, $3, $4, $5, $6, null)
+         on conflict (account_id, store_id, branch_id, device_id, request_id)
+         do nothing returning request_id`,
+        [String(account.accountId || ''), storeId, branchId, deviceId,
+          requestId, requestFingerprint],
+      );
+      const receipts = await client.query(
+        `select request_fingerprint, response_json
+         from store_recovery_claims
+         where account_id = $1 and store_id = $2 and branch_id = $3
+           and device_id = $4 and request_id = $5
+         for update`,
+        [String(account.accountId || ''), storeId, branchId, deviceId, requestId],
+      );
+      const receipt = receipts.rows[0];
+      if (!receipt) throw new Error('Recovery claim receipt was not created.');
+      if (receipt.request_fingerprint !== requestFingerprint) {
+        return { conflict: true };
+      }
+      if (inserted.rowCount === 0) {
+        if (!receipt.response_json) return { conflict: true };
+        return { response: JSON.parse(receipt.response_json) };
+      }
+
+      const previousHosts = await client.query(
+        `select device_id from store_devices
+         where store_id = $1 and branch_id = $2
+           and role = 'host' and device_id <> $3
+         order by updated_at desc limit 1`,
+        [storeId, branchId, deviceId],
+      );
+      const oldHostDeviceId = String(previousHosts.rows[0]?.device_id || '');
+      const deviceToken = makeDeviceToken();
+      await client.query(
+        `update store_devices
+         set role = case when role = 'host' then 'client' else role end,
+             host_device_id = $3, updated_at = now()
+         where store_id = $1 and branch_id = $2 and device_id <> $3`,
+        [storeId, branchId, deviceId],
+      );
+      await client.query(
+        `insert into store_devices (
+           store_id, branch_id, device_id, device_name, platform, app_version,
+           role, transport, active_transport, last_sync_transport, device_token,
+           host_device_id, revoked, suspended, wipe_pending, online, last_seen_at, updated_at
+         ) values (
+           $1, $2, $3, $4, $5, $6,
+           'host', 'direct', 'direct', 'direct', $7, $3,
+           false, false, false, true, now(), now()
+         )
+         on conflict (store_id, branch_id, device_id) do update set
+           device_name = excluded.device_name,
+           platform = excluded.platform,
+           app_version = excluded.app_version,
+           role = 'host',
+           transport = 'direct',
+           active_transport = 'direct',
+           last_sync_transport = 'direct',
+           device_token = excluded.device_token,
+           host_device_id = excluded.host_device_id,
+           revoked = false,
+           suspended = false,
+           wipe_pending = false,
+           online = true,
+           last_seen_at = now(),
+           updated_at = now()`,
+        [storeId, branchId, deviceId, deviceName, platform, appVersion, deviceToken],
+      );
+      const response = {
+        ok: true,
+        storeId,
+        branchId,
+        hostDeviceId: deviceId,
+        oldHostDeviceId,
+        deviceToken,
+        controlPlaneTenantId: '',
+        username,
+        storeSlug: slug,
+        storeName: String(store.name || ''),
+        loginName: `${username}@${slug}`,
+        directSyncEnabled: true,
+        recoveredAt: new Date().toISOString(),
+      };
+      await client.query(
+        `update store_recovery_claims set response_json = $6
+         where account_id = $1 and store_id = $2 and branch_id = $3
+           and device_id = $4 and request_id = $5`,
+        [String(account.accountId || ''), storeId, branchId, deviceId,
+          requestId, JSON.stringify(response)],
+      );
+      return { response };
     });
+    if (claimResult.conflict) {
+      return res.status(409).json({
+        ok: false,
+        error: 'Recovery request ID was already used with a different or incomplete claim.',
+      });
+    }
+    const response = claimResult.response;
+    response.deviceLimit = await getClientDeviceLimitStatus(storeId);
+    return res.status(200).json(response);
   } catch (error) {
     return sendError(res, error);
   }
