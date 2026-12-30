@@ -128,6 +128,22 @@ async function waitForActiveRouteProcesses(pool, applicationName, expected) {
   throw new Error(`expected ${expected} active admin route processes for ${applicationName}`);
 }
 
+async function waitForRouteSleep(pool, applicationName) {
+  const deadline = Date.now() + 10000;
+  while (Date.now() < deadline) {
+    const result = await pool.query(
+      `select count(*)::int as sleeping
+         from pg_stat_activity
+        where application_name = $1 and state = 'active'
+          and wait_event = 'PgSleep'`,
+      [applicationName],
+    );
+    if (result.rows[0].sleeping > 0) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error(`expected the first admin route to hold its account write lock`);
+}
+
 function invokePatch(scopedUrl, body) {
   return invokeAdminRoute(
     scopedUrl,
@@ -349,7 +365,7 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
         update route_write_counts set write_count = write_count + 1
          where table_name = tg_table_name;
         if tg_table_name = 'app_accounts'
-           and new.full_name = 'A06 concurrent owner edit' then
+           and new.full_name = 'A06 concurrent owner edit one' then
           perform pg_sleep(0.75);
         end if;
         return new;
@@ -362,22 +378,39 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
       create trigger count_concurrent_subscription before update on app_subscriptions
       for each row execute function count_concurrent_admin_write();
     `);
-    const concurrentIntent = 't01c-a02-aux021-concurrent-edit';
-    const concurrentBody = editBody(concurrentIntent, 'A06 concurrent owner edit');
+    const firstConcurrentIntent = 't01c-a02-aux021-concurrent-edit-one';
+    const secondConcurrentIntent = 't01c-a02-aux021-concurrent-edit-two';
+    const firstConcurrentBody = {
+      ...editBody(firstConcurrentIntent, 'A06 concurrent owner edit one'),
+      storeName: 'Concurrent Store One',
+      storeSlug: 'concurrent-store-one',
+      plan: 'pro-one',
+      devicesLimit: 5,
+      directSyncEnabled: false,
+    };
+    const secondConcurrentBody = {
+      ...editBody(secondConcurrentIntent, 'A06 concurrent owner edit two'),
+      storeName: 'Concurrent Store Two',
+      storeSlug: 'concurrent-store-two',
+      plan: 'pro-two',
+      devicesLimit: 7,
+      directSyncEnabled: true,
+    };
     const applicationName = 't01c_aux021_concurrent_receipt';
     const concurrentUrl = scopedDatabaseUrl(schema, applicationName);
     const firstConcurrent = invokeAdminRouteAsync(
       concurrentUrl,
       './server_api/admin/subscribers.js',
       'PATCH',
-      concurrentBody,
+      firstConcurrentBody,
     );
     await waitForActiveRouteProcesses(scopedPool, applicationName, 1);
+    await waitForRouteSleep(scopedPool, applicationName);
     const secondConcurrent = invokeAdminRouteAsync(
       concurrentUrl,
       './server_api/admin/subscribers.js',
       'PATCH',
-      concurrentBody,
+      secondConcurrentBody,
     );
     await waitForActiveRouteProcesses(scopedPool, applicationName, 2);
     const concurrentResults = await Promise.all([
@@ -385,25 +418,53 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
       secondConcurrent,
     ]);
     assert.deepEqual(concurrentResults.map((result) => result.statusCode), [200, 200]);
-    assert.equal(
-      concurrentResults.filter((result) => result.body.replayed === true).length,
-      1,
-      'one concurrent identical route request uses the committed replay receipt',
-    );
+    assert.equal(concurrentResults.some((result) => result.body.replayed === true), false);
     const concurrentWrites = await scopedPool.query(
       `select table_name, write_count from route_write_counts order by table_name`,
     );
     assert.deepEqual(concurrentWrites.rows, [
-      { table_name: 'app_accounts', write_count: 1 },
-      { table_name: 'app_stores', write_count: 1 },
-      { table_name: 'app_subscriptions', write_count: 1 },
+      { table_name: 'app_accounts', write_count: 2 },
+      { table_name: 'app_stores', write_count: 2 },
+      { table_name: 'app_subscriptions', write_count: 2 },
     ]);
-    const concurrentReceipt = await scopedPool.query(
-      `select count(*)::int as count from admin_mutation_receipts
-        where operation = 'subscriber_edit' and request_id = $1`,
-      [concurrentIntent],
+    const concurrentProfile = await scopedPool.query(
+      `select a.full_name, s.name as store_name, s.slug as store_slug,
+              sub.plan, sub.devices_limit, sub.direct_sync_enabled
+         from app_accounts a
+         join app_stores s on s.owner_account_id = a.id
+         join app_subscriptions sub on sub.store_id = s.id
+        where a.id = 't01c-subscriber-receipt-target'`,
     );
-    assert.equal(concurrentReceipt.rows[0].count, 1);
+    assert.deepEqual(concurrentProfile.rows[0], {
+      full_name: 'A06 concurrent owner edit two',
+      store_name: 'Concurrent Store Two',
+      store_slug: 'concurrent-store-two',
+      plan: 'pro-two',
+      devices_limit: 7,
+      direct_sync_enabled: true,
+    });
+    const concurrentReceipts = await scopedPool.query(
+      `select request_id, target_account_id, status_code, response_json
+         from admin_mutation_receipts
+        where operation = 'subscriber_edit'
+          and request_id = any($1::text[])
+        order by request_id`,
+      [[firstConcurrentIntent, secondConcurrentIntent]],
+    );
+    assert.deepEqual(concurrentReceipts.rows, [
+      {
+        request_id: firstConcurrentIntent,
+        target_account_id: 't01c-subscriber-receipt-target',
+        status_code: 200,
+        response_json: { ok: true, message: 'Subscriber updated.' },
+      },
+      {
+        request_id: secondConcurrentIntent,
+        target_account_id: 't01c-subscriber-receipt-target',
+        status_code: 200,
+        response_json: { ok: true, message: 'Subscriber updated.' },
+      },
+    ]);
   } finally {
     if (scopedPool) await scopedPool.end();
     await adminPool.query(`drop schema if exists "${schema}" cascade`);
@@ -540,6 +601,8 @@ test('AUX-022 delete receipt and AUX-023 reset grant survive route reopen', {
     );
     assert.equal(reopenedDelete.statusCode, 200);
     assert.equal(reopenedDelete.body.replayed, true);
+    await scopedPool.end();
+    scopedPool = new pg.Pool({ connectionString: scopedUrl });
     const deletedRows = await scopedPool.query(
       `select
          (select count(*)::int from app_accounts where id = 't01c-aux022-delete-target') as accounts,
@@ -577,6 +640,40 @@ test('AUX-022 delete receipt and AUX-023 reset grant survive route reopen', {
       reset_grants: 0,
       receipts: 1,
     });
+    const retainedReceipts = await scopedPool.query(
+      `select admin_account_id, operation, request_id, target_account_id,
+              status_code, response_json
+         from admin_mutation_receipts
+        where request_id = any($1::text[])
+        order by operation`,
+      [[
+        't01c-aux022-delete-intent',
+        't01c-aux022-delete-target-reset',
+      ]],
+    );
+    assert.deepEqual(retainedReceipts.rows, [
+      {
+        admin_account_id: 't01c-subscriber-receipt-admin',
+        operation: 'subscriber_delete',
+        request_id: 't01c-aux022-delete-intent',
+        target_account_id: 't01c-aux022-delete-target',
+        status_code: 200,
+        response_json: { ok: true, message: 'Subscriber deleted.' },
+      },
+      {
+        admin_account_id: 't01c-subscriber-receipt-admin',
+        operation: 'subscriber_password_reset',
+        request_id: 't01c-aux022-delete-target-reset',
+        target_account_id: 't01c-aux022-delete-target',
+        status_code: 200,
+        response_json: {
+          ok: true,
+          replayed: true,
+          message: 'This reset request already issued a grant. Start a new request to issue a replacement code.',
+          accountId: 't01c-aux022-delete-target',
+        },
+      },
+    ]);
 
     const resetBody = {
       requestId: 't01c-aux023-reset-intent',

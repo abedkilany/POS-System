@@ -5,6 +5,8 @@ import 'dart:html' as html;
 
 import 'package:http/http.dart' as http;
 
+import 'windows_release_validation.dart';
+
 enum WindowsReleaseDispatch { accepted, rejected, unknown }
 
 typedef WindowsReleaseDispatchHandler = WindowsReleaseDispatch Function(
@@ -127,26 +129,8 @@ class WindowsReleaseCatalogService {
   /// cannot observe completion or failure of the external byte transfer.
   WindowsReleaseDispatch download(WindowsReleaseItem item) {
     final filename = item.name.trim();
-    if (filename.isEmpty ||
-        filename.contains('/') ||
-        filename.contains('\\') ||
-        filename == '.' ||
-        filename == '..' ||
-        !filename.toLowerCase().endsWith('.exe')) {
-      return WindowsReleaseDispatch.rejected;
-    }
-    final parsed = Uri.tryParse(item.url.trim());
-    if (parsed == null || item.url.trim().isEmpty) {
-      return WindowsReleaseDispatch.rejected;
-    }
-    final uri = Uri.base.resolveUri(parsed);
-    if (!const <String>{'http', 'https'}.contains(uri.scheme.toLowerCase()) ||
-        uri.host.isEmpty ||
-        uri.userInfo.isNotEmpty ||
-        uri.pathSegments.isEmpty ||
-        !uri.pathSegments.last.toLowerCase().endsWith('.exe')) {
-      return WindowsReleaseDispatch.rejected;
-    }
+    final uri = validatedWindowsReleaseUri(name: filename, url: item.url);
+    if (uri == null) return WindowsReleaseDispatch.rejected;
     final handler = dispatch;
     if (handler != null) {
       try {
