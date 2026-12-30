@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart';
+import 'package:ventio/core/services/app_logging_service.dart';
 
 import 'helpers/dart_library_source.dart';
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 String _source(String path) => readDartLibrarySource(path);
 
@@ -33,4 +36,63 @@ void main() {
       expect(clearAction, isNot(contains('undo')));
     },
   );
+
+  test('AUX-040/041 cleanup and confirmed clear preserve append-only audit history',
+      () async {
+    final fixture = await M03Fixture.open();
+    addTearDown(fixture.close);
+    final db = fixture.database;
+    await AppLogger.info(
+      area: 't01c-recovery',
+      action: 'recent-ordinary',
+      message: 'recent ordinary record',
+    );
+    await AppLogger.info(
+      area: 't01c-recovery',
+      action: 'expired-ordinary',
+      message: 'expired ordinary record',
+    );
+    await AppLogger.info(
+      area: 't01c-recovery',
+      action: 'expired-important',
+      message: 'expired important record',
+      isImportant: true,
+    );
+    await AppLogger.flushPending();
+    await AuditLogger.record(
+      entityType: 'audit_probe',
+      entityId: 'AUX-040-041',
+      action: 'append_only_probe',
+      summary: 'audit history must survive technical log cleanup',
+    );
+    await AuditLogger.flushPending();
+    const oldTime = '2000-01-01T00:00:00.000Z';
+    await db.customUpdate(
+      "UPDATE app_logs SET created_at = ? WHERE action IN ('expired-ordinary', 'expired-important')",
+      variables: const <Variable<Object>>[Variable<String>(oldTime)],
+    );
+
+    expect(await AppLogger.cleanup(), 1);
+    var rows = await db.customSelect(
+      'SELECT action, is_important FROM app_logs ORDER BY action',
+    ).get();
+    expect(rows.map((row) => row.data['action']),
+        unorderedEquals(<String>['expired-important', 'recent-ordinary']));
+    expect(rows.singleWhere((row) => row.data['action'] == 'expired-important')
+        .data['is_important'], 1);
+    var audits = await db.customSelect(
+      "SELECT COUNT(*) AS count FROM audit_logs WHERE entity_id = 'AUX-040-041'",
+    ).getSingle();
+    expect(audits.data['count'], 1);
+
+    expect(await AppLogger.deleteAll(includeImportant: false), 1);
+    rows = await db.customSelect('SELECT action FROM app_logs').get();
+    expect(rows.map((row) => row.data['action']), <String>['expired-important']);
+    expect(await AppLogger.deleteAll(includeImportant: true), 1);
+    expect(await db.customSelect('SELECT id FROM app_logs').get(), isEmpty);
+    audits = await db.customSelect(
+      "SELECT COUNT(*) AS count FROM audit_logs WHERE entity_id = 'AUX-040-041'",
+    ).getSingle();
+    expect(audits.data['count'], 1);
+  });
 }
