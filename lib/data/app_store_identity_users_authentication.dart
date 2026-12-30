@@ -251,11 +251,27 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
         }
       }
     }
+    final activeMarkerBefore =
+        LocalDatabaseService.getString(AppStore._activeUserKey) ?? '';
+    final rememberMarkerBefore = LocalDatabaseService.getString(
+          AppStore._rememberLoginKey,
+        ) ??
+        (_rememberLogin ? 'true' : 'false');
     await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
       AppStore._activeUserKey: '',
       AppStore._rememberLoginKey: 'false',
     });
-    if (authCache != null) await AccountAuthCache.clear();
+    if (authCache != null) {
+      try {
+        await AccountAuthCache.clearStrict();
+      } catch (error, stackTrace) {
+        await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+          AppStore._activeUserKey: activeMarkerBefore,
+          AppStore._rememberLoginKey: rememberMarkerBefore,
+        });
+        Error.throwWithStackTrace(error, stackTrace);
+      }
+    }
     // Publish the local session only after both durable logout markers commit.
     _clearSensitiveActionAuthorization();
     _activeUser = null;

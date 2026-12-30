@@ -303,6 +303,59 @@ class AccountAuthCache {
     ]);
     await LocalDatabaseService.deleteString(key);
   }
+
+  /// Clears authentication credentials without publishing a partial secure
+  /// storage deletion. Callers that also publish session state should use this
+  /// strict path and keep that state unchanged when it throws.
+  static Future<void> clearStrict() async {
+    const tokenKeys = <String>[
+      _adminTokenSecureKey,
+      _accountTokenSecureKey,
+      _refreshTokenSecureKey,
+    ];
+    final before = <String, String?>{};
+    for (final tokenKey in tokenKeys) {
+      before[tokenKey] =
+          await LocalDatabaseService.readSecureStringStrict(tokenKey);
+    }
+    final cacheBefore = LocalDatabaseService.getString(key);
+
+    try {
+      for (final tokenKey in tokenKeys) {
+        await LocalDatabaseService.setSecureStringStrict(tokenKey, '');
+      }
+      await LocalDatabaseService.deleteString(key);
+    } catch (error, stackTrace) {
+      Object? rollbackError;
+      for (final tokenKey in tokenKeys) {
+        try {
+          await LocalDatabaseService.setSecureStringStrict(
+            tokenKey,
+            before[tokenKey] ?? '',
+          );
+        } catch (error) {
+          rollbackError ??= error;
+        }
+      }
+      if (cacheBefore != null) {
+        try {
+          await LocalDatabaseService.setString(key, cacheBefore);
+        } catch (error) {
+          rollbackError ??= error;
+        }
+      }
+      if (rollbackError != null) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Authentication cleanup failed and its preimage could not be '
+            'fully restored (${rollbackError.runtimeType}).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
 }
 
 class AdminSubscribersResult {
