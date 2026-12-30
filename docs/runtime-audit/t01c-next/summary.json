@@ -938,5 +938,15 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH39.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH39.csv"
+  },
+  "central_review_batch40_candidate": {
+    "candidate_branch": "audit/t01c/next/r18-batch40-sys005-matching-ack",
+    "candidate_revision": "1bc6ad0278594f56e5f5754aaa2a83df6f51340d",
+    "requirement_id": "SYS-005.sync",
+    "disposition": "PENDING_INDEPENDENT_REVIEW",
+    "accepted": 0,
+    "remaining_open": 6,
+    "execution": "NOT_RUN",
+    "remaining_review": "Client identity/epoch fixture, pending ACK migration compatibility, and exact durable acknowledgment behavior."
   }
 }

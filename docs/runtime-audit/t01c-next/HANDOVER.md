@@ -1,3 +1,15 @@
+# R18 central resumption — Batch 40 candidate checkpoint
+
+**3,420 / 3,426 applicable accepted (99.8249%); 6 open (4 PARTIAL, 2 MISSING). NOT_RUN.** No new acceptance since Batch 39.
+
+- `SYS-005.sync`: proposed exact Host snapshot ACK repair and independent SQLite Client witness saved on `audit/t01c/next/r18-batch40-sys005-matching-ack` at `1bc6ad0278594f56e5f5754aaa2a83df6f51340d`. Review identity/epoch setup, compatibility with pre-existing pending ACK markers, and exact durable ACK before integrating or accepting. Controlled wire, not a real two-device run.
+- `SYS-036.retry_idempotency`: still requires explicit scoped write intent, durable atomic receipt and verified narrowly scoped backup, not arbitrary SQL replay or invented evidence.
+- `AUX-034.reversal`: trusted compatible older Windows artifact and rollback preimage not established.
+- `AUX-063.reversal`, `AUX-073.reversal`, `AUX-074.reversal`: verified historical SQLite preimages absent; do not invent or silently narrow requirements.
+- No tests, Analyzer, Build, application, Actions, or Main merge. Resume from the central branch and review candidate separately.
+
+---
+
 # R18 central resumption — Batch 39
 
 **3,420 / 3,426 applicable accepted as static evidence (99.8249%). 6 open (4 PARTIAL, 2 MISSING).** Execution remains `NOT_RUN`.
