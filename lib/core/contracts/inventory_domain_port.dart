@@ -44,7 +44,9 @@ abstract class InventoryDomainPort {
     String location = '',
   });
   Future<void> reviewAutoCorrection(String movementId, {String note = ''});
-  Future<void> setExpiryBatchStatus(String batchId, String status);
+  Future<void> setExpiryBatchStatus(
+    String batchId, String status, {String? requestId}
+  );
   Future<void> reverseExpiryBatchAdjustment(
     String movementId, {
     String reason = '',

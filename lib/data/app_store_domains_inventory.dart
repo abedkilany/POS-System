@@ -107,9 +107,10 @@ final class _InventoryDomain implements InventoryDomainPort {
       _AppStoreInventoryCountReversalBatches(_store)
           .reviewAutoCorrection(movementId, note: note);
   @override
-  Future<void> setExpiryBatchStatus(String batchId, String status) =>
-      _AppStoreInventoryCountReversalBatches(_store)
-          .setExpiryBatchStatus(batchId, status);
+  Future<void> setExpiryBatchStatus(
+    String batchId, String status, {String? requestId}
+  ) => _AppStoreInventoryCountReversalBatches(_store)
+      .setExpiryBatchStatus(batchId, status, requestId: requestId);
   @override
   Future<void> reverseExpiryBatchAdjustment(
     String movementId, {

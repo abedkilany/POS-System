@@ -647,14 +647,14 @@ void main() {
       variables: <Variable<Object>>[Variable<String>(batchId)],
     ).getSingle();
     expect(blocked.read<String>('status'), 'blocked');
-    expect(blocked.read<int>('version'), versionBefore + 2);
+    expect(blocked.read<int>('version'), versionBefore + 1);
     expect(
       await _count(
         'sync_events',
         "entity_type = 'inventory_batch' AND entity_id = ? AND operation = 'status'",
         <Variable<Object>>[Variable<String>(batchId)],
       ),
-      2,
+      1,
     );
     await store.inventory.setExpiryBatchStatus(batchId, 'active');
     final restored = await db.customSelect(

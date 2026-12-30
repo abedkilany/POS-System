@@ -116,9 +116,34 @@ class _InventoryBatchesTabState extends State<_InventoryBatchesTab> {
   String status = 'all';
 
   Future<void> _changeStatus(Map<String, dynamic> row, String value) async {
-    await widget.store.inventory
-        .setExpiryBatchStatus(row['batchId'].toString(), value);
-    if (mounted) setState(() {});
+    final random = math.Random.secure();
+    final requestId = List.generate(16, (_) => random.nextInt(256))
+        .map((byte) => byte.toRadixString(16).padLeft(2, '0')).join();
+    final identity = widget.store.runtime.identity;
+    final actor = widget.store.security.activeUser?.id;
+    final batchId = row['batchId'].toString();
+    Future<void> save() async {
+      final current = widget.store.runtime.identity;
+      if (!mounted || current.storeId != identity.storeId ||
+          current.branchId != identity.branchId ||
+          current.deviceId != identity.deviceId ||
+          current.storeEpoch != identity.storeEpoch ||
+          widget.store.security.activeUser?.id != actor) return;
+      try {
+        await widget.store.inventory.setExpiryBatchStatus(
+          batchId, value, requestId: requestId,
+        );
+        if (mounted) setState(() {});
+      } catch (_) {
+        if (!mounted) return;
+        final tr = AppLocalizations.of(context);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr.text('save_failed')),
+          action: SnackBarAction(label: tr.text('retry'), onPressed: save),
+        ));
+      }
+    }
+    await save();
   }
 
   Future<void> _adjustBatch(

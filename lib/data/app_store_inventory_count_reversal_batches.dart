@@ -302,33 +302,104 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
     notifyListeners();
   }
 
-  Future<void> setExpiryBatchStatus(String batchId, String status) async {
+  Future<void> setExpiryBatchStatus(
+    String batchId,
+    String status, {
+    String? requestId,
+  }) async {
     requirePermission(AppPermission.inventoryCorrectionsManage);
     final db = SqliteMigrationManager.database;
     if (!LocalDatabaseService.isSqliteAuthoritative || db == null) {
       throw const LocalizedDomainException('error_batch_database_required',
           fallback: 'Batch management requires the local database.');
     }
-    final now = DateTime.now();
-    await db.transaction(
-        () => BatchInventoryService(db).setBatchStatusInTransaction(
-              batchId: batchId,
-              status: status,
-              updatedAt: now,
-              storeId: appIdentity.storeId,
-              deviceId: _deviceId,
-            ));
-    _recordSyncChange(
+    final identity = appIdentity;
+    final actor = _activeUser?.id ?? '';
+    final id = requestId?.trim();
+    if (id != null && (id.isEmpty || id.length > 128)) {
+      throw ArgumentError('Invalid expiry batch status request ID.');
+    }
+    final fingerprint = jsonEncode([batchId, status]);
+    final receiptKey = id == null ? null : 'batch_status_receipt_v1_${sha256.convert(
+      utf8.encode(jsonEncode([identity.storeId, identity.branchId, identity.deviceId, identity.storeEpoch, actor, id])),
+    )}';
+    final now = DateTime.now().toUtc();
+    Future<void> saveReceipt() async {
+      if (receiptKey != null) {
+        await BusinessSqliteStore.saveKeyJson(db, receiptKey, fingerprint);
+      }
+    }
+
+    await _serializeSyncMaintenance(() async {
+    var replayed = false;
+    final changed = await _persistBusinessAndSync(
+      db,
       entityType: 'inventory_batch',
       entityId: batchId,
       operation: 'status',
-      payload: <String, dynamic>{
-        'id': batchId,
-        'status': status,
-        'updatedAt': now.toIso8601String(),
+      payload: const {},
+      preparePayload: () async {
+        requirePermission(AppPermission.inventoryCorrectionsManage);
+        if (appIdentity.storeId != identity.storeId ||
+            appIdentity.branchId != identity.branchId ||
+            appIdentity.deviceId != identity.deviceId ||
+            appIdentity.storeEpoch != identity.storeEpoch ||
+            (_activeUser?.id ?? '') != actor) {
+          throw StateError('Expiry batch status session changed.');
+        }
+        if (receiptKey != null) {
+          final receipt = await db.customSelect(
+            'SELECT value FROM settings WHERE key = ?',
+            variables: [Variable(receiptKey)],
+          ).getSingleOrNull();
+          if (receipt != null) {
+            if (receipt.read<String>('value') != fingerprint) {
+              throw StateError('Expiry batch request ID already used for other data.');
+            }
+            replayed = true;
+            return null;
+          }
+        }
+        if (!const {'active', 'blocked', 'depleted', 'disposed'}.contains(status)) {
+          throw const LocalizedDomainException('error_unsupported_batch_status',
+            fallback: 'Unsupported batch status.');
+        }
+        final row = await db.customSelect(
+          "SELECT status, version FROM inventory_batches "
+          "WHERE id = ? AND store_id = ? AND deleted_at = ''",
+          variables: [Variable(batchId), Variable(identity.storeId)],
+        ).getSingleOrNull();
+        if (row == null) {
+          throw const LocalizedDomainException('error_batch_not_found',
+            fallback: 'Batch not found.');
+        }
+        if (row.read<String>('status') == status) {
+          await saveReceipt();
+          return null;
+        }
+        return <String, dynamic>{
+          'id': batchId,
+          'status': status,
+          'updatedAt': now.toIso8601String(),
+          'version': row.read<int>('version') + 1,
+          if (id != null) 'requestId': id,
+        };
+      },
+      writeBusiness: () async {
+        await BatchInventoryService(db).setBatchStatusInTransaction(
+          batchId: batchId, status: status, updatedAt: now,
+          storeId: identity.storeId, deviceId: identity.deviceId,
+        );
+        await saveReceipt();
       },
     );
-    notifyListeners();
+    if (replayed) {
+      await refreshAfterDatabaseChange(AppStore._syncChangesKey);
+      await refreshAfterDatabaseChange(AppStore._syncQueueKey);
+    } else if (changed) {
+      notifyListeners();
+    }
+    });
   }
 
   void _recordInventoryBatchSyncChanges({
