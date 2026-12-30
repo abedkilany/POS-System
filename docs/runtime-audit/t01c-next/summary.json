@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3413,
-    "MISSING": 5,
-    "PARTIAL": 8,
-    "NOT_APPLICABLE_OWNER_APPROVED": 2
+    "ACCEPTED_NOT_RUN": 3417,
+    "PARTIAL": 7,
+    "NOT_APPLICABLE_OWNER_APPROVED": 2,
+    "MISSING": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 99.5624,
-  "newly_accepted": 2090,
+  "accepted_percent_after": 99.6791,
+  "newly_accepted": 2094,
   "reopened_or_unanchored": 0,
-  "net_change": 2090,
-  "open_mandatory": 13,
+  "net_change": 2094,
+  "open_mandatory": 9,
   "open_historical_planning": 16,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -43,11 +43,11 @@
     "M03": 606
   },
   "remaining_by_responsibility": {
-    "M02": 3,
-    "M03": 9,
+    "M03": 6,
+    "M02": 2,
     "M01": 1
   },
-  "accepted_distinct_witnesses_now": 2208,
+  "accepted_distinct_witnesses_now": 2211,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
@@ -90,9 +90,9 @@
   },
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
-  "activity_verification": "Registration authority receipts and atomic Host recovery",
-  "round_status": "OPEN / R18 central acceptance batch 36; execution NOT_RUN",
-  "final_checkpoint": "Batch 36 approved 3 scoped static evidence claims and reanchored 3 existing acceptances. 13 applicable gaps remain open. Execution NOT_RUN.",
+  "activity_verification": "Authenticated branch warehouse selection and mounted Direct witnesses",
+  "round_status": "OPEN / R18 central acceptance batch 37; execution NOT_RUN",
+  "final_checkpoint": "Batch 37 approved 4 scoped static evidence claims and reanchored 4 existing acceptances. 9 applicable gaps remain open. Execution NOT_RUN.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -103,11 +103,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 640,
+        "ACCEPTED_NOT_RUN": 641,
         "PARTIAL": 1,
-        "MISSING": 2,
+        "MISSING": 1,
         "BLOCKED": 0,
-        "open": 3,
+        "open": 2,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       },
       "CENTRAL_UNASSIGNED": {
@@ -130,11 +130,11 @@
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 626,
-        "PARTIAL": 6,
-        "MISSING": 3,
+        "ACCEPTED_NOT_RUN": 629,
+        "PARTIAL": 5,
+        "MISSING": 1,
         "BLOCKED": 0,
-        "open": 9,
+        "open": 6,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
@@ -187,7 +187,7 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 10,
+      "UNRESOLVED": 6,
       "FUNCTIONAL_DECISION": 2,
       "TEST_ONLY": 1
     },
@@ -566,7 +566,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 99.6205,
+  "accepted_percent_applicable": 99.7373,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -892,5 +892,25 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH36.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH36.csv"
+  },
+  "central_review_batch37": {
+    "acceptance_baseline": "f816a9d5dc1c6f39b3a5e90fe046406beae53db0",
+    "accepted": 4,
+    "accepted_ids": [
+      "INV-002.sync",
+      "AUX-067.sync",
+      "AUX-077.cross_module",
+      "SYS-005.normal"
+    ],
+    "reanchored_ids": [
+      "AUX-077.failure_atomicity",
+      "AUX-077.permissions",
+      "AUX-077.concurrency",
+      "AUX-077.sync"
+    ],
+    "remaining_open": 9,
+    "execution": "NOT_RUN",
+    "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH37.csv",
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH37.csv"
   }
 }

@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 37
+
+**3,417 / 3,426 applicable accepted as static evidence (99.7373%). 9 open (7 PARTIAL, 2 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH37.csv), [open routing](R18_OPEN_ROUTING_BATCH37.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- Authenticated branch warehouse selection and mounted Direct witnesses
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 central resumption — Batch 36
 
 **3,413 / 3,426 applicable accepted as static evidence (99.6205%). 13 open (8 PARTIAL, 5 MISSING).** Execution remains `NOT_RUN`.
