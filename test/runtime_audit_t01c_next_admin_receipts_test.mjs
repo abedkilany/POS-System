@@ -30,8 +30,7 @@ function responseRecorder() {
   };
 }
 
-function memoryPool({ failStatement = '' } = {}) {
-  const database = { receipts: new Map(), writes: [] };
+function memoryPool({ failStatement = '', database = { receipts: new Map(), writes: [] } } = {}) {
   const keyOf = (actor, operation, requestId) =>
     `${actor}\u0000${operation}\u0000${requestId}`;
   const originalQuery = pg.Pool.prototype.query;
@@ -243,5 +242,35 @@ test('subscriber deletion receipt suppresses repeated cascades after response lo
     assert.equal(stub.database.writes.filter((row) => row.startsWith('delete from ')).length, 9);
   } finally {
     stub.restore();
+  }
+});
+
+test('subscriber edit receipt survives a fresh fake pool over preserved backing state', async () => {
+  // This keeps the backing map while replacing the Pool hooks and importing a
+  // fresh handler module. It checks application replay across pool/handler
+  // reopen; the backing map is a test fake, not PostgreSQL restart evidence.
+  const persisted = { receipts: new Map(), writes: [] };
+  const firstPool = memoryPool({ database: persisted });
+  try {
+    const { default: firstHandler } = await import('../server_api/admin/subscribers.js?reopen-first');
+    const first = responseRecorder();
+    await firstHandler(adminRequest('PATCH', editBody('reopen-edit-1')), first);
+    assert.equal(first.statusCode, 200);
+    assert.equal(persisted.receipts.size, 1);
+    assert.equal(persisted.writes.filter((row) => row.startsWith('update ')).length, 3);
+  } finally {
+    firstPool.restore();
+  }
+
+  const reopenedPool = memoryPool({ database: persisted });
+  try {
+    const { default: reopenedHandler } = await import('../server_api/admin/subscribers.js?reopen-second');
+    const replay = responseRecorder();
+    await reopenedHandler(adminRequest('PATCH', editBody('reopen-edit-1')), replay);
+    assert.equal(replay.statusCode, 200);
+    assert.equal(replay.body.replayed, true);
+    assert.equal(persisted.writes.filter((row) => row.startsWith('update ')).length, 3);
+  } finally {
+    reopenedPool.restore();
   }
 });

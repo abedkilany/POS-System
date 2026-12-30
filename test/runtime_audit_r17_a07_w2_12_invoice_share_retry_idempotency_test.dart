@@ -147,6 +147,11 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await tester.pump();
     await tester.tap(shareButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('Share invoice again?'), findsOneWidget);
+    expect(sharedFiles, hasLength(1),
+        reason: 'the accepted same intent stays suppressed until explicit confirmation');
+    await tester.tap(find.text('Share again'));
     await waitForDispatchCount(2);
     expect(sharedFiles, hasLength(2));
     expect(sharedFiles.every((file) => file['name'] == '${sale.invoiceNo}.pdf'), isTrue);

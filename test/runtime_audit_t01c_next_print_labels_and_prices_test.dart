@@ -31,8 +31,16 @@ void main() {
 
     expect(saveOptions, greaterThanOrEqualTo(0));
     expect(dispatch, greaterThan(saveOptions));
+    final transaction = source.substring(
+      source.indexOf('Future<void> _saveLastPrintOptions('),
+      source.indexOf('\n  @override', source.indexOf('Future<void> _saveLastPrintOptions(')),
+    );
+    expect(transaction, contains('final previousValues'));
+    expect(transaction, contains('final previousLogo'));
+    expect(transaction, contains('catch (_)'));
+    expect(transaction, contains('await prefs.setString(entry.key, previous)'));
+    expect(transaction, contains('await logoFile.writeAsBytes(previousLogo, flush: true)'));
     expect(source, contains('await temporary.rename(logoFile.path)'));
-    expect(source, contains('await logoFile.writeAsBytes(previousLogo, flush: true)'));
     expect(source, contains('await logoFile.delete()'));
   });
 }

@@ -120,7 +120,7 @@ void main() {
     },
   );
 
-  testWidgets('selected sale values reach PDF export; artifact text remains NOT_RUN',
+  testWidgets('selected sale values reach decoded assistant PDF export',
       (tester) async {
     final output = File('${Directory.systemTemp.path}/t01c-a06-sales-summary.pdf');
     addTearDown(() async {
@@ -128,6 +128,21 @@ void main() {
     });
     m03UseWideView(tester);
     final fixture = await m03OpenWidgetFixture(tester);
+    await fixture.store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 't01c-a06-assistant-exporter',
+        fullName: 'A06 report exporter',
+        username: 't01c-a06-assistant-exporter',
+        passwordHash: '',
+        roleId: 't01c-a06-assistant-exporter',
+      ),
+      currentRole: 'A06 report exporter',
+      permissions: const <String>{
+        AppPermission.salesView,
+        AppPermission.reportsExport,
+      },
+      rememberLogin: false,
+    );
     await fixture.store.catalog.addOrUpdateProduct(
       Product(
         id: 't01c-a06-assistant-sales-product',
@@ -154,6 +169,27 @@ void main() {
       ],
     );
     final today = DateTime.now();
+    final unrelatedSale = await fixture.store.commerce.createSale(
+      customerName: 'Out of range report customer',
+      paymentMethod: 'Cash',
+      paymentStatus: 'paid',
+      items: const <SaleItem>[
+        SaleItem(
+          productId: 't01c-a06-assistant-sales-product',
+          productName: 'Excluded old report product',
+          quantity: 1,
+          unitPrice: 900,
+          unitCost: 500,
+        ),
+      ],
+    );
+    await fixture.database.customStatement(
+      'UPDATE sales SET document_date = ? WHERE id = ?',
+      <Object?>[
+        _dateText(today.subtract(const Duration(days: 3))),
+        unrelatedSale.id,
+      ],
+    );
     final report = await AssistantReadToolService.execute(
       store: fixture.store,
       name: 'sales_summary',
@@ -180,6 +216,10 @@ void main() {
     final invoiceData = invoiceDetailsReport['data'] as Map<String, Object?>;
     final invoiceRows = invoiceData['invoices'] as List<dynamic>;
     final selectedInvoice = invoiceRows.single as Map<String, Object?>;
+    expect(
+      invoiceRows.whereType<Map<String, Object?>>().map((row) => row['id']),
+      isNot(contains(unrelatedSale.id)),
+    );
     expect(selectedInvoice['id'], sourceSale.id);
     expect(selectedInvoice['invoiceTotal'], sourceSale.invoiceTotal);
     expect(selectedInvoice['baseAmount'], sourceSale.effectiveBaseAmount);
@@ -194,21 +234,6 @@ void main() {
       exchangeId: pending.exchangeId,
       assistantContent: 'Selected report total: 36 USD.',
       reports: <AssistantJsonMap>[report, invoiceDetailsReport],
-    );
-    await fixture.store.security.applySessionUser(
-      activeUser: const AppUser(
-        id: 't01c-a06-assistant-exporter',
-        fullName: 'A06 report exporter',
-        username: 't01c-a06-assistant-exporter',
-        passwordHash: '',
-        roleId: 't01c-a06-assistant-exporter',
-      ),
-      currentRole: 'A06 report exporter',
-      permissions: const <String>{
-        AppPermission.salesView,
-        AppPermission.reportsExport,
-      },
-      rememberLogin: false,
     );
     final previousPicker = FilePicker.platform;
     FilePicker.platform = _AssistantReportsPicker(output.path);
@@ -228,6 +253,8 @@ void main() {
     final exportedText = decodeRuntimeAuditPdfText(exportedBytes)
         .replaceAll(RegExp(r'\s+'), ' ');
     expect(exportedText, contains(sourceSale.id));
+    expect(exportedText, isNot(contains(unrelatedSale.id)));
+    expect(exportedText, isNot(contains('Excluded old report product')));
     expect(exportedText,
         contains('invoiceTotal ${sourceSale.invoiceTotal}'));
     expect(exportedText,
