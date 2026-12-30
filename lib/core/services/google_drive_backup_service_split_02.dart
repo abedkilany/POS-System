@@ -17,6 +17,11 @@ class GoogleDriveBackupService {
   static const String _lastSuccessKey = 'google_drive_backup_last_success_v1';
   static const String _pendingManualOperationKey =
       'google_drive_backup_pending_manual_operation_v1';
+  static const String _dispatchedManualOperationKey =
+      'google_drive_backup_dispatched_manual_operation_v1';
+  static const int _manualOperationVisibilityChecks = 8;
+  static const Duration _manualOperationVisibilityDelay =
+      Duration(milliseconds: 250);
   static const int defaultDailyCount = 7;
   static const int defaultWeeklyCount = 4;
   static const int defaultMonthlyCount = 3;
@@ -127,6 +132,21 @@ class GoogleDriveBackupService {
     final operationId =
         LocalDatabaseService.getString(_pendingManualOperationKey)?.trim();
     return operationId == null || operationId.isEmpty ? null : operationId;
+  }
+
+  static String? _dispatchedManualBackupOperationId() {
+    final operationId =
+        LocalDatabaseService.getString(_dispatchedManualOperationKey)?.trim();
+    return operationId == null || operationId.isEmpty ? null : operationId;
+  }
+
+  static Future<void> _clearManualBackupReceipt() async {
+    await LocalDatabaseService.setScalarStringsAtomically(
+      <String, String>{
+        _dispatchedManualOperationKey: '',
+        _pendingManualOperationKey: '',
+      },
+    );
   }
 
   static Future<String> prepareManualBackupOperationId(
@@ -517,20 +537,29 @@ class GoogleDriveBackupService {
 
       final token = await _accessToken(resolved);
       resolved = await loadSettings();
-      if (manualOperationId != null) {
-        final reconciledId =
-            await _findBackupByOperationId(token, manualOperationId);
+      if (manualOperationId != null &&
+          _dispatchedManualBackupOperationId() == manualOperationId) {
+        final reconciledId = await _findBackupByOperationIdEventually(
+          token,
+          manualOperationId,
+        );
         if (reconciledId != null) {
           final completedAt = now ?? DateTime.now();
           await LocalDatabaseService.setString(
               _lastSuccessKey, completedAt.toIso8601String());
-          await LocalDatabaseService.deleteString(_pendingManualOperationKey);
+          await _clearManualBackupReceipt();
           status.value = GoogleDriveBackupStatus(
             lastSuccessAt: completedAt,
             message: 'Google Drive backup completed.',
           );
           return reconciledId;
         }
+        // Dispatch may have succeeded even when provider search is temporarily
+        // empty. Keep the durable request unresolved; a same-intent retry may
+        // reconcile later, but must never issue a duplicate upload here.
+        throw StateError(
+          'Google Drive has not confirmed the previous backup operation yet. Its outcome remains uncertain; retry the same operation later to reconcile it.',
+        );
       }
       final folderId = await _ensureRootFolder(token, resolved);
       if (folderId != resolved.folderId.trim()) {
@@ -596,6 +625,15 @@ class GoogleDriveBackupService {
         );
         status.value = const GoogleDriveBackupStatus(
             isRunning: true, message: 'Uploading to Google Drive...');
+        if (manualOperationId != null) {
+          // Persist dispatch intent before crossing the provider boundary. If
+          // the response is lost or the process exits, a retry waits for the
+          // same provider receipt to become visible before considering upload.
+          await LocalDatabaseService.setString(
+            _dispatchedManualOperationKey,
+            manualOperationId,
+          );
+        }
         uploadedId ??= await _uploadFile(
           token,
           categoryFolderId,
@@ -618,7 +656,7 @@ class GoogleDriveBackupService {
       await LocalDatabaseService.setString(
           _lastSuccessKey, backupAt.toIso8601String());
       if (manualOperationId != null) {
-        await LocalDatabaseService.deleteString(_pendingManualOperationKey);
+        await _clearManualBackupReceipt();
       }
       status.value = GoogleDriveBackupStatus(
           lastSuccessAt: backupAt, message: 'Google Drive backup completed.');
@@ -947,6 +985,20 @@ class GoogleDriveBackupService {
     final files = (result['files'] as List?) ?? const [];
     if (files.isEmpty) return null;
     return (files.first as Map)['id']?.toString();
+  }
+
+  static Future<String?> _findBackupByOperationIdEventually(
+    String token,
+    String operationId,
+  ) async {
+    for (var check = 0; check < _manualOperationVisibilityChecks; check += 1) {
+      final fileId = await _findBackupByOperationId(token, operationId);
+      if (fileId != null) return fileId;
+      if (check + 1 < _manualOperationVisibilityChecks) {
+        await Future<void>.delayed(_manualOperationVisibilityDelay);
+      }
+    }
+    return null;
   }
 
   static Future<Map<String, dynamic>> _driveGet(

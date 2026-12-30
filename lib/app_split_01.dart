@@ -13,7 +13,30 @@ class _AutoSnapshotProgressState {
 }
 
 class VentioApp extends StatefulWidget {
-  const VentioApp({super.key});
+  const VentioApp({
+    super.key,
+    this.store,
+    this.afterLoginDelay = const Duration(milliseconds: 500),
+    this.backupDelay = const Duration(seconds: 15),
+    this.backupNow,
+    this.exitGuard,
+  });
+
+  /// Optional externally owned store. VentioApp never disposes this instance.
+  @visibleForTesting
+  final AppStore? store;
+
+  @visibleForTesting
+  final Duration afterLoginDelay;
+
+  @visibleForTesting
+  final Duration backupDelay;
+
+  @visibleForTesting
+  final DateTime? backupNow;
+
+  @visibleForTesting
+  final Future<bool> Function()? exitGuard;
 
   @override
   State<VentioApp> createState() => _VentioAppState();
@@ -22,7 +45,8 @@ class VentioApp extends StatefulWidget {
 class _VentioAppState extends State<VentioApp> {
   Locale _locale = const Locale('en');
   ThemeMode _themeMode = ThemeMode.system;
-  final AppStore _store = AppStore();
+  late final AppStore _store;
+  late final bool _ownsStore;
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final ValueNotifier<_AutoSnapshotProgressState> _autoSnapshotProgress =
       ValueNotifier<_AutoSnapshotProgressState>(
@@ -42,11 +66,14 @@ class _VentioAppState extends State<VentioApp> {
   static const MethodChannel _windowLifecycleChannel =
       MethodChannel('ventio/window_lifecycle');
   static const Duration _gracefulShutdownTimeout = Duration(seconds: 30);
-  bool _shutdownInProgress = false;
+  Future<void>? _shutdownFuture;
 
   @override
   void initState() {
     super.initState();
+    _ownsStore = widget.store == null;
+    _store = widget.store ?? AppStore();
+    _activeExitGuard = widget.exitGuard;
     _windowLifecycleChannel.setMethodCallHandler(_handleWindowLifecycleCall);
     _registerPageTimings();
     AccountingService.setMutationListener(() {
@@ -128,7 +155,7 @@ class _VentioAppState extends State<VentioApp> {
     await StartupTimingService.measure(
       'ventio_app.start_sync_after_login',
       () async {
-        await Future<void>.delayed(const Duration(milliseconds: 500));
+        await Future<void>.delayed(widget.afterLoginDelay);
         if (!mounted || _store.security.activeUser == null) return;
         await _store.sync.recoverPhase8AccountingSyncAfterStartup();
         if (!mounted || _store.security.activeUser == null) return;
@@ -141,12 +168,12 @@ class _VentioAppState extends State<VentioApp> {
   }
 
   Future<void> _startBackupsAfterLogin() async {
-    await Future<void>.delayed(const Duration(seconds: 15));
+    await Future<void>.delayed(widget.backupDelay);
     if (!mounted || _store.security.activeUser == null) return;
     try {
       await StartupTimingService.measure(
         'ventio_app.run_local_backup_after_login',
-        () => LocalAutoBackupService.runDueBackup(_store),
+        () => LocalAutoBackupService.runDueBackup(_store, now: widget.backupNow),
         category: 'app_store',
       );
     } catch (_) {
@@ -260,8 +287,14 @@ class _VentioAppState extends State<VentioApp> {
   }
 
   Future<void> _gracefulShutdownAndCloseWindow() async {
-    if (_shutdownInProgress) return;
-    _shutdownInProgress = true;
+    final pending = _shutdownFuture;
+    if (pending != null) return pending;
+    final shutdown = _performGracefulShutdownAndCloseWindow();
+    _shutdownFuture = shutdown;
+    return shutdown;
+  }
+
+  Future<void> _performGracefulShutdownAndCloseWindow() async {
     try {
       await _drainAndCloseStorage().timeout(_gracefulShutdownTimeout);
     } on TimeoutException catch (error, stackTrace) {
@@ -308,7 +341,7 @@ class _VentioAppState extends State<VentioApp> {
     unawaited(UnifiedSyncFactory.disposeDirect(_store));
     _autoSnapshotProgress.dispose();
     AccountingService.setMutationListener(null);
-    _store.dispose();
+    if (_ownsStore) _store.dispose();
     super.dispose();
   }
 

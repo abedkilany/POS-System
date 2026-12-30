@@ -98,6 +98,48 @@ export default async function handler(req, res) {
     const store = stores[0];
     const branchId = normalize(store.branch_id || requestedBranchId || 'main');
     await ensureDeviceTable();
+    // A recovery claim is scoped to one durable device identity. The same
+    // Store/branch/device tuple is the stable recovery intent across a lost
+    // response and process restart; reuse its accepted token rather than
+    // rotating credentials or replaying Host-demotion side effects.
+    const existingClaims = await sql`
+      select device_token, role, revoked, suspended, wipe_pending
+      from store_devices
+      where store_id = ${storeId} and branch_id = ${branchId}
+        and device_id = ${deviceId}
+      limit 1
+    `;
+    const existingClaim = existingClaims[0];
+    const acceptedReplay = Boolean(
+      existingClaim &&
+      String(existingClaim.role || '').toLowerCase() === 'host' &&
+      !existingClaim.revoked &&
+      !existingClaim.suspended &&
+      !existingClaim.wipe_pending &&
+      String(existingClaim.device_token || '').trim(),
+    );
+    if (acceptedReplay) {
+      const username = String(store.username || account.username || '');
+      const slug = String(store.slug || store.namespace_slug || account.namespace || '');
+      return res.status(200).json({
+        ok: true,
+        storeId,
+        branchId,
+        hostDeviceId: deviceId,
+        oldHostDeviceId: '',
+        deviceToken: String(existingClaim.device_token),
+        controlPlaneTenantId: '',
+        username,
+        storeSlug: slug,
+        storeName: String(store.name || ''),
+        loginName: `${username}@${slug}`,
+        directSyncEnabled: true,
+        deviceLimit: await getClientDeviceLimitStatus(storeId),
+        recoveredAt: new Date().toISOString(),
+        replayed: true,
+      });
+    }
+
     const previousHosts = await sql`
       select device_id from store_devices
       where store_id = ${storeId} and branch_id = ${branchId}

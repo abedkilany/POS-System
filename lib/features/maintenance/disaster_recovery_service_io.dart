@@ -52,6 +52,8 @@ class DisasterRecoveryService {
       'phase10_last_recovery_verification_v1';
   static const String _lastVerifiedPathKey =
       'phase10_last_recovery_verified_path_v1';
+  static const String _lastCheckpointOperationKey =
+      'phase10_last_recovery_checkpoint_operation_v1';
 
   Future<DisasterRecoveryReadiness> assessReadiness() async {
     store.security.requirePermission(AppPermission.maintenanceView);
@@ -79,7 +81,9 @@ class DisasterRecoveryService {
     );
   }
 
-  Future<DisasterRecoveryVerificationResult> createVerifiedCheckpoint() async {
+  Future<DisasterRecoveryVerificationResult> createVerifiedCheckpoint({
+    String? operationId,
+  }) async {
     store.security.requirePermission(AppPermission.maintenanceManage);
     store.security.requirePermission(AppPermission.backupExport);
     if (!store.runtime.identity.isHost) {
@@ -91,9 +95,12 @@ class DisasterRecoveryService {
       throw StateError('A valid Store Recovery Key is required.');
     }
 
+    final stableOperationId = operationId ??
+        await LocalAutoBackupService.prepareRecoveryCheckpointOperationId();
     final Object created = await LocalAutoBackupService.createBackupNow(
       store,
       reason: 'disaster_recovery_checkpoint',
+      operationId: stableOperationId,
     );
     if (created is! File) {
       throw StateError('Local recovery checkpoint did not return a file.');
@@ -103,6 +110,13 @@ class DisasterRecoveryService {
       throw StateError(
           'Recovery checkpoint verification failed: ${verified.message}');
     }
+    if (LocalDatabaseService.getString(_lastCheckpointOperationKey) ==
+        stableOperationId) {
+      await LocalAutoBackupService.completeRecoveryCheckpointOperation(
+        operationId: stableOperationId,
+      );
+      return verified;
+    }
     final now = DateTime.now().toUtc();
     await LocalDatabaseService.setString(
         _lastCheckpointKey, now.toIso8601String());
@@ -110,7 +124,14 @@ class DisasterRecoveryService {
     await _audit(
       action: 'recovery_checkpoint_created',
       summary: 'Verified disaster-recovery checkpoint created',
-      details: 'path=${created.path}; backupVersion=${verified.backupVersion}',
+      details:
+          'operationId=$stableOperationId; path=${created.path}; backupVersion=${verified.backupVersion}',
+      operationId: stableOperationId,
+    );
+    await LocalDatabaseService.setString(
+        _lastCheckpointOperationKey, stableOperationId);
+    await LocalAutoBackupService.completeRecoveryCheckpointOperation(
+      operationId: stableOperationId,
     );
     return verified;
   }
@@ -259,7 +280,27 @@ class DisasterRecoveryService {
     required String action,
     required String summary,
     required String details,
+    String? operationId,
   }) {
+    if (operationId != null) {
+      return AuditLogger.recordOnce(
+        idempotencyKey: operationId,
+        entityType: 'disaster_recovery',
+        entityId: store.runtime.identity.storeId,
+        action: action,
+        summary: summary,
+        details: details,
+        userId: store.security.activeUser?.id ?? '',
+        userName: store.security.activeUser?.username ?? '',
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+        sessionId: store.sync.deviceId,
+        traceId: store.sync.deviceId,
+        deviceId: store.sync.deviceId,
+        sourceModule: 'maintenance',
+        isImportant: true,
+      );
+    }
     return AuditLogger.record(
       entityType: 'disaster_recovery',
       entityId: store.runtime.identity.storeId,

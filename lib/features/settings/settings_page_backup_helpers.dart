@@ -40,10 +40,11 @@ Future<String?> _requestBackupPassword(BuildContext context) async {
   }
 }
 
-final Map<ApplicationSession, Future<void>> _inFlightHostSnapshotPublication =
-    <ApplicationSession, Future<void>>{};
+final Map<ApplicationSession, Future<UnifiedSyncResult?>>
+    _inFlightHostSnapshotPublication =
+    <ApplicationSession, Future<UnifiedSyncResult?>>{};
 
-Future<void> _publishImportedSnapshotToDirectIfNeeded(
+Future<UnifiedSyncResult?> _publishImportedSnapshotToDirectIfNeeded(
   ApplicationSession store, {
   Future<UnifiedSyncResult> Function()? runActiveSync,
 }) async {
@@ -53,13 +54,12 @@ Future<void> _publishImportedSnapshotToDirectIfNeeded(
       !identity.isDirectEnabled ||
       identity.activeSyncTransportNormalized != 'direct' ||
       !direct.isConfigured) {
-    return;
+    return null;
   }
 
   final active = _inFlightHostSnapshotPublication[store];
   if (active != null) {
-    await active;
-    return;
+    return active;
   }
 
   final operation = () async {
@@ -79,15 +79,17 @@ Future<void> _publishImportedSnapshotToDirectIfNeeded(
       SyncDiagnosticsLog.add(
         '[SYNC_TRACE] backupImport:activeDirectHostSyncReturned store=${identity.storeId} branch=${identity.branchId}',
       );
+      return result;
     } catch (error) {
       SyncDiagnosticsLog.add(
         '[SYNC_TRACE] backupImport:activeDirectHostFailed error=$error',
       );
+      return UnifiedSyncResult(ok: false, message: error.toString());
     }
   }();
   _inFlightHostSnapshotPublication[store] = operation;
   try {
-    await operation;
+    return await operation;
   } finally {
     if (identical(_inFlightHostSnapshotPublication[store], operation)) {
       _inFlightHostSnapshotPublication.remove(store);
