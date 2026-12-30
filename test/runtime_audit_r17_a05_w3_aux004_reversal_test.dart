@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' hide isNotNull;
@@ -11,6 +12,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 const _productId = 'r17-a05-w3-aux004-reload-product';
 const _liveProductId = 'r17-a05-w3-aux004-live-product';
+const _laterProductId = 'r18-aux004-post-cleanup-product';
 
 Future<List<Map<String, Object?>>> _rows(
   String sql, [
@@ -23,19 +25,27 @@ Future<List<Map<String, Object?>>> _rows(
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test(
-    'R17-A05-W3-04 AUX-004 reload recovers the persisted tombstone and history',
+    'AUX-004 verified pre-cleanup archive restores tombstone and history in isolation',
     () async {
-      final fixture = await M03Fixture.open(role: DeviceRole.host);
-      addTearDown(fixture.close);
+      final directory = await Directory.systemTemp.createTemp('t01c-aux004-reversal-');
+      addTearDown(() async => directory.delete(recursive: true));
+      final file = File('${directory.path}/origin.sqlite');
+      final secureValues = <String, String>{};
+      final fixture = await M03Fixture.open(file: file, secureStorageValues: secureValues);
       final store = fixture.store;
-      expect(
-        await store.security.authorizeSensitiveAction(
-          action: SensitiveAction.backupRestore,
-          password: M03Fixture.ownerPassword,
-        ),
-        isTrue,
-      );
+      Future<void> addProduct(String id) => store.catalog.addOrUpdateProduct(Product(
+        id: id,
+        code: id,
+        name: id,
+        price: 9,
+        cost: 3,
+        stock: 0,
+        category: 'Cleanup recovery fixture',
+      ));
+      await addProduct(_liveProductId);
       await store.catalog.addOrUpdateProduct(
         Product(
           id: _productId,
@@ -74,7 +84,7 @@ void main() {
       );
       expect(removed, 1);
       expect(
-        store.catalog.products.any((product) => product.id == _productId),
+        store.catalog.allProductsForDiagnostics.any((product) => product.id == _productId),
         isFalse,
       );
       expect(
@@ -94,35 +104,40 @@ void main() {
       expect(receipt['storeId'], store.runtime.identity.storeId);
       expect(receipt['branchId'], store.runtime.identity.branchId);
       expect(receipt['entityIds'], contains(_productId));
-      final backupJson = receipt['backupJson'] as String;
-      expect(
-        receipt['sha256'],
-        sha256.convert(utf8.encode(backupJson)).toString(),
+      expect(receipt['version'], 2);
+      final encryptedBackup = receipt['encryptedBackup'] as String;
+      expect(receipt['sha256'], sha256.convert(utf8.encode(encryptedBackup)).toString());
+      expect(store.recovery.isEncryptedBackupJson(encryptedBackup), isTrue);
+      final backupJson = store.recovery.decryptBackupJson(
+        encryptedBackup,
+        store.runtime.identity.recoveryKey,
       );
       expect(store.recovery.validateBackupJson(backupJson).isValid, isTrue);
+      final payload = jsonDecode(backupJson) as Map<String, dynamic>;
+      expect((payload['localDatabaseEntries'] as Map)
+          .containsKey('tombstone_cleanup_verified_backup_v1'), isFalse);
 
-      await store.catalog.addOrUpdateProduct(
-        Product(
-          id: _liveProductId,
-          code: 'R17-A05-W3-LIVE',
-          name: 'Still live after cleanup',
-          price: 9,
-          cost: 3,
-          stock: 2,
-          category: 'Audit',
+      await addProduct(_laterProductId);
+      await fixture.close();
+
+      final recovery = await M03Fixture.open();
+      expect(identical(recovery.database, fixture.database), isFalse);
+      final recoveredStore = recovery.store;
+      expect(
+        await recoveredStore.security.authorizeSensitiveAction(
+          action: SensitiveAction.backupRestore,
+          password: M03Fixture.ownerPassword,
         ),
+        isTrue,
       );
-
-      // Recovery uses the attributable pre-cleanup backup. Cleanup itself has
-      // no arbitrary undelete operation and does not rewrite sync history.
-      await store.recovery.importBackupJson(backupJson);
-      final recovered = store.catalog.products.singleWhere(
+      await recoveredStore.recovery.importBackupJson(backupJson);
+      final recovered = recoveredStore.catalog.allProductsForDiagnostics.singleWhere(
         (product) => product.id == _productId,
       );
       expect(recovered.isDeleted, isTrue);
       expect(recovered.deletedAt?.toIso8601String(), exactTombstone);
       expect(
-        store.catalog.products.any((product) => product.id == _liveProductId),
+        recoveredStore.catalog.products.any((product) => product.id == _liveProductId),
         isTrue,
       );
       expect(
@@ -138,6 +153,22 @@ void main() {
           productVariables,
         ),
         equals(durablePreimage),
+      );
+      expect(
+        await _rows(
+          "SELECT * FROM sync_events WHERE entity_type = 'product' "
+          'AND entity_id = ? ORDER BY sequence, created_at, id',
+          productVariables,
+        ),
+        equals(historyPreimage),
+      );
+      await recovery.close();
+      final original = await M03Fixture.open(file: file, secureStorageValues: secureValues);
+      expect(original.store.catalog.productById(_liveProductId), isNotNull);
+      expect(original.store.catalog.productById(_laterProductId), isNotNull);
+      expect(
+        await _rows('SELECT id FROM products WHERE id = ?', productVariables),
+        isEmpty,
       );
       expect(
         await _rows(
