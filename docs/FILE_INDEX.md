@@ -869,7 +869,7 @@ Use search to open the matching row; the source file remains authoritative for b
 | [`login.js`](../server_api/auth/login.js) | defines helpers/handlers `normalizePart`, `parseLoginName`, `verifyPassword`, `ensureTables`. |
 | [`logout.js`](../server_api/auth/logout.js) | API endpoint handler for auth logout. |
 | [`password-reset.js`](../server_api/auth/password-reset.js) | defines helpers/handlers `bodyOf`, `hashCode`, `hashPassword`, `parseLoginName`, `resetResult`. |
-| [`register.js`](../server_api/auth/register.js) | defines helpers/handlers `normalizePart`, `randomId`, `sha256`, `ventioId`, `hashPassword`, `isValidSlug`, … (1 more). |
+| [`register.js`](../server_api/auth/register.js) | defines helpers/handlers `normalizePart`, `randomId`, `sha256`, `accessTokenExpiresAt`, `ventioId`, `hashPassword`, … (2 more). |
 | [`session.js`](../server_api/auth/session.js) | defines helpers/handlers `sendError`, `ensureRefreshReceiptTable`, `sha256`, `accountProfile`, `readAccountProfile`, `refreshResult`, … (2 more). |
 
 ## `server_api/google-drive/`

@@ -11,6 +11,7 @@ import {
   unprotectReplayReceipt,
   withTransaction,
 } from '../_db.js';
+import { verifyPassword } from './login.js';
 
 function normalizePart(value) {
   return String(value || '').trim().toLowerCase();
@@ -147,14 +148,15 @@ export default async function handler(req, res) {
     const storeNameInput = String(body.storeName || body.store_name || '').trim();
     const storeSlug = normalizePart(storeNameInput);
     const trialDays = Math.min(Math.max(Number(body.trialDays || body.trial_days || 14), 1), 365);
-    const requestId = String(body.requestId || body.request_id || '').trim();
+    const suppliedRequestId = String(body.requestId || body.request_id || '').trim();
+    const requestId = suppliedRequestId || randomId('registration');
 
     if (username.includes('@')) return res.status(400).json({ ok: false, error: 'Use username only during registration. Online login will be username@store.' });
     if (!isValidSlug(username)) return res.status(400).json({ ok: false, error: 'Username must be 3-32 characters: letters, numbers, underscore, or hyphen. No spaces.' });
     if (!isValidSlug(storeSlug)) return res.status(400).json({ ok: false, error: 'Store name must be 3-32 characters: letters, numbers, underscore, or hyphen. No spaces.' });
     if (storeSlug === 'ventio') return res.status(400).json({ ok: false, error: 'This store name is reserved.' });
     if (password.trim().length < 6) return res.status(400).json({ ok: false, error: 'Password must be at least 6 characters.' });
-    if (!/^[A-Za-z0-9_-]{16,128}$/.test(requestId)) {
+    if (suppliedRequestId && !/^[A-Za-z0-9_-]{16,128}$/.test(requestId)) {
       return res.status(400).json({ ok: false, error: 'A valid registration requestId is required.' });
     }
 
@@ -195,26 +197,34 @@ export default async function handler(req, res) {
           throw error;
         }
         const ownerResult = await client.query(
-          `select a.username, a.namespace_slug, a.status as account_status,
+          `select a.username, a.namespace_slug, a.password_hash,
+                  a.status as account_status,
                   s.status as store_status
            from app_accounts a join app_stores s on s.owner_account_id = a.id
-           where a.id = $1 and s.id = $2 and s.branch_id = $3 limit 1`,
+           where a.id = $1 and s.id = $2 and s.branch_id = $3 limit 1
+           for share of a, s`,
           [receipt.account_id, receipt.store_id, receipt.branch_id],
         );
         const owner = ownerResult.rows[0];
         if (!owner || owner.account_status !== 'active' || owner.store_status !== 'active' ||
-            owner.username !== username || owner.namespace_slug !== storeSlug) {
+            owner.username !== username || owner.namespace_slug !== storeSlug ||
+            !verifyPassword(password, owner.password_hash)) {
           const error = new Error('Registered account is no longer available.');
-          error.statusCode = 403;
+          error.statusCode = 401;
           throw error;
         }
         const activeSession = await client.query(
           `select id from auth_sessions
            where id = $1 and account_id = $2 and revoked_at is null and expires_at > now()
-           limit 1`,
+           limit 1 for update`,
           [receipt.result_session_id, receipt.account_id],
         );
-        if (activeSession.rows.length && accessTokenExpiresAt(previous.accountToken) > Date.now()) {
+        if (!activeSession.rows.length) {
+          const error = new Error('Registration session has expired or was revoked. Sign in normally.');
+          error.statusCode = 401;
+          throw error;
+        }
+        if (accessTokenExpiresAt(previous.accountToken) > Date.now()) {
           return { status: 200, response: previous };
         }
         const tokens = await createAuthSession({
@@ -262,15 +272,6 @@ export default async function handler(req, res) {
       const subscriptionId = randomId('sub');
       const passwordHash = hashPassword(password);
       const trialEndsAt = new Date(Date.now() + trialDays * 24 * 60 * 60 * 1000).toISOString();
-      const tokens = await createAuthSession({
-        accountId,
-        username,
-        namespace: storeSlug,
-        storeId,
-        branchId,
-        accountType: 'store_owner',
-        client,
-      });
       await client.query(
         `insert into app_accounts (id, username, namespace_slug, password_hash, full_name, account_type)
          values ($1, $2, $3, $4, $5, 'store_owner')`,
@@ -286,6 +287,15 @@ export default async function handler(req, res) {
          values ($1, $2, 'trial', 'trial', $3, 2)`,
         [subscriptionId, storeId, trialEndsAt],
       );
+      const tokens = await createAuthSession({
+        accountId,
+        username,
+        namespace: storeSlug,
+        storeId,
+        branchId,
+        accountType: 'store_owner',
+        client,
+      });
       const response = {
         ok: true,
         message: 'Trial account created.',

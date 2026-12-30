@@ -28,6 +28,8 @@ void main() {
       final requestIds = <String>[];
       var remoteProvisionCount = 0;
       var loseFirstResponse = true;
+      var currentPasswordStillMatches = true;
+      var receiptSessionActive = true;
       final receipt = <String, Object?>{
         'ok': true,
         'message': 'Trial account created.',
@@ -52,6 +54,18 @@ void main() {
           return http.Response(
             jsonEncode({'ok': false, 'error': 'Registration requestId was already used with a different payload.'}),
             409,
+          );
+        }
+        if (!currentPasswordStillMatches) {
+          return http.Response(
+            jsonEncode({'ok': false, 'error': 'Registered account is no longer available.'}),
+            401,
+          );
+        }
+        if (!receiptSessionActive) {
+          return http.Response(
+            jsonEncode({'ok': false, 'error': 'Registration session has expired or was revoked. Sign in normally.'}),
+            401,
           );
         }
         if (remoteProvisionCount == 0) remoteProvisionCount = 1;
@@ -94,6 +108,30 @@ void main() {
         requestId: requestId,
       );
       expect(conflicting.ok, isFalse);
+      expect(remoteProvisionCount, 1);
+      currentPasswordStillMatches = false;
+      final changedPasswordReplay = await service.register(
+        username: username,
+        password: password,
+        fullName: 'Administrator',
+        storeName: storeName,
+        requestId: requestId,
+      );
+      expect(changedPasswordReplay.ok, isFalse);
+      expect(changedPasswordReplay.accountToken, isEmpty);
+      expect(changedPasswordReplay.refreshToken, isEmpty);
+      currentPasswordStillMatches = true;
+      receiptSessionActive = false;
+      final revokedSessionReplay = await service.register(
+        username: username,
+        password: password,
+        fullName: 'Administrator',
+        storeName: storeName,
+        requestId: requestId,
+      );
+      expect(revokedSessionReplay.ok, isFalse);
+      expect(revokedSessionReplay.accountToken, isEmpty);
+      expect(revokedSessionReplay.refreshToken, isEmpty);
       expect(remoteProvisionCount, 1);
       expect(
         await AccountAuthCache.pendingRegistrationRequestId(
