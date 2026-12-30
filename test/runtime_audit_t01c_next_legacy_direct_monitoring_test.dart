@@ -5,6 +5,7 @@ import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/sync_unified/sync_device_state.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -227,7 +228,12 @@ void main() {
     );
     addTearDown(() => directory.delete(recursive: true));
     final databaseFile = File('${directory.path}/business.sqlite');
-    var fixture = await M03Fixture.open(file: databaseFile);
+    final secure = <String, String>{};
+    var fixture = await M03Fixture.open(
+      file: databaseFile, secureStorageValues: secure,
+    );
+    expect(fixture.store.runtime.identity.isHost, isTrue);
+    expect(fixture.store.security.hasPermission(AppPermission.syncManage), isTrue);
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
     var remoteRequests = 0;
@@ -247,6 +253,7 @@ void main() {
       mode: LanSyncDeviceMode.host,
       pairedDevices: const <String, String>{
         'retained-client': 'lan-device-secret',
+        'unrelated-client': 'different-lan-binding',
       },
       hostRegistry: const <String, HostRegistryDevice>{
         'retained-client': HostRegistryDevice(
@@ -264,6 +271,14 @@ void main() {
     final before = await fixture.database.customSelect(
       'SELECT key, value FROM local_key_values ORDER BY key',
     ).get();
+    final identityBefore = fixture.store.runtime.identity.toJson();
+    Future<Map<String, List<Map<String, Object?>>>> syncRows() async => {
+      for (final table in ['sync_events', 'pending_sync_changes', 'sync_queue'])
+        table: (await fixture.database.customSelect(
+          'SELECT * FROM $table ORDER BY rowid',
+        ).get()).map((row) => row.data).toList(),
+    };
+    final syncBefore = await syncRows();
     final controlPlane = VpsControlPlaneSettings(
       enabled: true,
       apiBaseUrl: 'http://${server.address.address}:${server.port}',
@@ -280,6 +295,9 @@ void main() {
         clientDeviceIds: const <String>['retained-client', 'unknown-client'],
       ),
       service.setDeviceSuspended(controlPlane, 'retained-client', suspended: true),
+      service.setDeviceSuspended(controlPlane, 'unknown-client', suspended: false),
+      service.revokeDevice(controlPlane, 'retained-client'),
+      service.deleteDeviceRecord(controlPlane, 'unknown-client'),
       service.revokeDevice(controlPlane, 'retained-client'),
       service.deleteDeviceRecord(controlPlane, 'retained-client'),
     ]);
@@ -290,6 +308,15 @@ void main() {
       'Direct device revoke is retired.',
       'Direct device record removal is retired.',
     ]));
+    expect(results[0].message, results[1].message);
+    expect(results[2].message, results[3].message);
+    expect(results[4].message, results[6].message);
+    expect(results[5].message, results[7].message);
+    expect(fixture.store.runtime.identity.toJson(), identityBefore);
+    expect(SyncDeviceAccessStore.isSuspended('retained-client'), isFalse);
+    expect(SyncDeviceAccessStore.isDeleted('retained-client'), isFalse);
+    expect(SyncDeviceAccessStore.isWipePending('retained-client'), isFalse);
+    expect(await syncRows(), syncBefore);
     expect(remoteRequests, 0,
         reason: 'retired Direct actions do not call a configured-looking authority');
     expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), settingsBytes);
@@ -300,9 +327,16 @@ void main() {
         before.map((row) => row.data).toList());
     await fixture.close();
 
-    fixture = await M03Fixture.open(file: databaseFile);
+    fixture = await M03Fixture.open(file: databaseFile,
+      secureStorageValues: secure, preserveExistingIdentity: true,
+    );
+    expect(fixture.store.runtime.identity.toJson(), identityBefore);
+    expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), settingsBytes);
     final reopened = LanSyncSettings.load();
-    expect(reopened.hostRegistry.keys, contains('retained-client'));
+    expect(reopened.hostRegistry.keys, ['retained-client']);
+    expect(reopened.pairedDevices.keys,
+        unorderedEquals(['retained-client', 'unrelated-client']));
+    expect(reopened.pairedDevices['unrelated-client'], 'different-lan-binding');
     expect(reopened.pairedDevices['retained-client'], 'lan-device-secret');
     expect(reopened.hostRegistry['retained-client']?.deviceName,
         'Retained LAN client');
