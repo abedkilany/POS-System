@@ -9,6 +9,7 @@ import '../sync_unified/unified_snapshot_lifecycle.dart';
 import 'unified_sync_core_service.dart';
 import 'direct_peer_protocol.dart';
 import 'direct_sync_settings.dart';
+import 'local_database_service.dart';
 import 'sync_diagnostics_log.dart';
 
 class _DirectPullJob {
@@ -555,6 +556,23 @@ class DirectClientSyncService {
   }) async {
     try {
       SyncDiagnosticsLog.add('[SYNC_TRACE] client snapshot start');
+      final pendingAck = _loadPendingSnapshotAck();
+      if (pendingAck != null) {
+        await _core.recordTransportSyncState(
+          store,
+          transport: 'direct',
+          cursor: DateTime.parse(pendingAck['cursor'] as String),
+          sequence: (pendingAck['sequence'] as num).toInt(),
+        );
+        final acked = await _acknowledgeSnapshot(pendingAck);
+        if (!acked) throw StateError('Host did not confirm Direct snapshot ACK.');
+        await _clearPendingSnapshotAck(pendingAck);
+        await _completeDirectSetup();
+        return _snapshotSuccess(
+          DateTime.parse(pendingAck['cursor'] as String),
+          (pendingAck['sequence'] as num).toInt(),
+        );
+      }
       final manifest = await session.sendRequest(
         'direct_client_snapshot_manifest',
         {'deviceId': store.sync.deviceId},
@@ -564,6 +582,8 @@ class DirectClientSyncService {
       if (total <= 0) {
         throw StateError('Host returned an empty Direct snapshot.');
       }
+      final jobId = manifest['jobId']?.toString().trim() ?? '';
+      if (jobId.isEmpty) throw StateError('Host returned no Direct snapshot job ID.');
       final chunks = <Map<String, dynamic>>[];
       for (var index = 0; index < total; index++) {
         final response = await session.sendRequest(
@@ -581,10 +601,23 @@ class DirectClientSyncService {
             '[SYNC_TRACE] client snapshot chunk index=$index total=$total');
         onProgress?.call((index + 1) / total, 'Receiving Direct snapshot');
       }
+      if (chunks.first['jobId']?.toString().trim() != jobId) {
+        throw StateError('Direct snapshot chunks do not match the Host job.');
+      }
       final envelope = store.sync.snapshotPayloadFromChunks(chunks);
       final applied = await UnifiedSnapshotLifecycle.applyEnvelope(
         store: store,
         envelope: envelope,
+      );
+      final marker = <String, dynamic>{
+        ..._snapshotAckScope(),
+        'jobId': jobId,
+        'cursor': applied.cursor.toIso8601String(),
+        'sequence': applied.sequence,
+      };
+      await LocalDatabaseService.setString(
+        _snapshotAckKey,
+        jsonEncode(marker),
       );
       await _core.recordTransportSyncState(
         store,
@@ -592,31 +625,14 @@ class DirectClientSyncService {
         cursor: applied.cursor,
         sequence: applied.sequence,
       );
-      await session.sendRequest('direct_client_ack', {
-        'deviceId': store.sync.deviceId,
-        'appliedCursor': applied.cursor.toIso8601String(),
-        'ackCursor': applied.cursor.toIso8601String(),
-        'appliedSequence': applied.sequence,
-        'ackSequence': applied.sequence,
-      });
-      final directSettings = DirectSyncSettings.load();
-      if (directSettings.hasBootstrapConfiguration &&
-          !directSettings.setupComplete) {
-        await directSettings.copyWith(setupComplete: true).save();
+      if (!await _acknowledgeSnapshot(marker)) {
+        throw StateError('Host did not confirm Direct snapshot ACK.');
       }
+      await _clearPendingSnapshotAck(marker);
+      await _completeDirectSetup();
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] client snapshot complete sequence=${applied.sequence}');
-      return UnifiedSyncResultFactory.success(
-        label: 'Direct',
-        pushed: 0,
-        pulled: 0,
-        cursor: UnifiedCursorEnvelope(
-          value: applied.cursor.toIso8601String(),
-          generatedAt: applied.cursor,
-          source: 'device',
-        ),
-        message: 'Direct initial snapshot completed.',
-      );
+      return _snapshotSuccess(applied.cursor, applied.sequence);
     } catch (error) {
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] client snapshot failed error=$error');
@@ -630,6 +646,80 @@ class DirectClientSyncService {
       );
     }
   }
+
+  static const String _snapshotAckKey = 'direct_snapshot_pending_ack_v1';
+
+  Map<String, dynamic> _snapshotAckScope() {
+    final identity = store.runtime.identity;
+    return <String, dynamic>{
+      'deviceId': identity.deviceId,
+      'storeId': identity.storeId,
+      'branchId': identity.branchId,
+      'storeEpoch': identity.storeEpoch,
+      'hostDeviceId': identity.hostDeviceId,
+    };
+  }
+
+  Map<String, dynamic>? _loadPendingSnapshotAck() {
+    final raw = LocalDatabaseService.getString(_snapshotAckKey);
+    if (raw == null || raw.trim().isEmpty) return null;
+    try {
+      final marker = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      final scope = _snapshotAckScope();
+      if (scope.entries.any((entry) => marker[entry.key] != entry.value)) {
+        return null;
+      }
+      if ((marker['jobId']?.toString().trim() ?? '').isEmpty ||
+          DateTime.tryParse(marker['cursor']?.toString() ?? '') == null ||
+          marker['sequence'] is! num) return null;
+      return marker;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _clearPendingSnapshotAck(Map<String, dynamic> marker) async {
+    final current = _loadPendingSnapshotAck();
+    if (current != null && current['jobId'] == marker['jobId']) {
+      await LocalDatabaseService.setString(_snapshotAckKey, '');
+    }
+  }
+
+  Future<bool> _acknowledgeSnapshot(Map<String, dynamic> marker) async {
+    final cursor = DateTime.parse(marker['cursor'] as String);
+    final sequence = (marker['sequence'] as num).toInt();
+    final response = await session.sendRequest('direct_client_ack', {
+      'deviceId': store.sync.deviceId,
+      'snapshotJobId': marker['jobId'],
+      'appliedCursor': cursor.toIso8601String(),
+      'ackCursor': cursor.toIso8601String(),
+      'appliedSequence': sequence,
+      'ackSequence': sequence,
+    });
+    return response['ok'] == true &&
+        (response['ackSequence'] == null ||
+            int.tryParse(response['ackSequence'].toString()) == sequence);
+  }
+
+  Future<void> _completeDirectSetup() async {
+    final directSettings = DirectSyncSettings.load();
+    if (directSettings.hasBootstrapConfiguration && !directSettings.setupComplete) {
+      await directSettings.copyWith(setupComplete: true).save();
+    }
+  }
+
+  UnifiedSyncResult _snapshotSuccess(DateTime cursor, int sequence) =>
+      UnifiedSyncResultFactory.success(
+        label: 'Direct',
+        pushed: 0,
+        pulled: 0,
+        cursor: UnifiedCursorEnvelope(
+          value: cursor.toIso8601String(),
+          generatedAt: cursor,
+          source: 'device',
+        ),
+        message: 'Direct initial snapshot completed (sequence $sequence).',
+      );
 
   UnifiedCursorEnvelope _cursor() {
     final cursor = SyncDeviceStateStore.cursorForTransport(

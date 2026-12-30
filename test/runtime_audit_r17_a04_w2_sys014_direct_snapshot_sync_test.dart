@@ -17,9 +17,10 @@ import 'package:ventio/models/product.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 class _SnapshotHostPeer implements SecurePeerSession {
-  _SnapshotHostPeer(this.snapshot);
+  _SnapshotHostPeer(this.snapshot, {this.loseFirstAck = false});
 
   final Map<String, dynamic> snapshot;
+  final bool loseFirstAck;
   final StreamController<Map<String, dynamic>> _messages =
       StreamController<Map<String, dynamic>>.broadcast();
   final requests = <Map<String, dynamic>>[];
@@ -56,6 +57,12 @@ class _SnapshotHostPeer implements SecurePeerSession {
         'totalChunks': chunks.length,
       };
     } else if (kind == 'direct_client_ack') {
+      if (loseFirstAck &&
+          requests.where((request) => request['requestKind'] == kind).length ==
+              1) {
+        // Model the Host durably applying the ACK before the response is lost.
+        throw StateError('simulated lost ACK response');
+      }
       response = <String, dynamic>{'ok': true};
     } else {
       throw StateError('unexpected peer request: $kind');
@@ -76,7 +83,7 @@ class _SnapshotHostPeer implements SecurePeerSession {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Direct adapter applies Host snapshot over peer session and ACKs receiver state',
+  test('Direct adapter retries a lost snapshot ACK without reapplying the snapshot',
       () async {
     final host = await M03Fixture.open(role: DeviceRole.host);
     final hostIdentity = host.store.runtime.identity;
@@ -137,12 +144,16 @@ void main() {
     expect(claim.ok, isTrue);
     expect(claimRequests, 1);
 
-    final peer = _SnapshotHostPeer(snapshot!);
+    final peer = _SnapshotHostPeer(snapshot!, loseFirstAck: true);
     final syncAdapter = DirectSyncTransportAdapter(
       client.store,
       clientSessionFactory: () async => DirectPeerRequestSession(peer),
     );
     addTearDown(syncAdapter.stopHostIfSupported);
+    final failedAck = await syncAdapter.rebuildFromHostSnapshot();
+    expect(failedAck.ok, isFalse);
+    expect(LocalDatabaseService.getString('direct_snapshot_pending_ack_v1'),
+        isNotEmpty);
     final result = await syncAdapter.rebuildFromHostSnapshot();
 
     expect(result.ok, isTrue);
@@ -153,11 +164,14 @@ void main() {
           index++)
         'direct_client_snapshot_chunk',
       'direct_client_ack',
+      'direct_client_ack',
     ]);
     final ack = peer.requests.last;
     expect(ack['deviceId'], before.deviceId);
     expect(ack['appliedSequence'], greaterThan(0));
     expect(ack['ackSequence'], ack['appliedSequence']);
+    expect(ack['snapshotJobId'], (snapshot['snapshotChunks'] as List).first['jobId']);
+    expect(LocalDatabaseService.getString('direct_snapshot_pending_ack_v1'), '');
     expect(client.store.runtime.identity.deviceToken, clientToken);
     expect(client.store.runtime.identity.hostDeviceId, hostIdentity.deviceId);
     expect(client.store.catalog.productById(productId)?.name,
