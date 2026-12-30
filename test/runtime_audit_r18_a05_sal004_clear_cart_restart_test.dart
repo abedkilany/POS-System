@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 const _activeSaleDraftKey = 'sale_active_draft_v1';
 const _quickPagesKey = 'sale_quick_product_pages_v1';
@@ -45,13 +47,16 @@ Future<Map<String, int>> _businessCounts() async {
   return result;
 }
 
-Future<Map<String, dynamic>> _activeDraft() async {
+Future<Object?> _readCartValue(String key) async {
   final row = await SqliteMigrationManager.database!.customSelect(
     'SELECT value FROM settings WHERE key = ?',
-    variables: <Variable<Object>>[Variable<String>(_activeSaleDraftKey)],
+    variables: <Variable<Object>>[Variable<String>(key)],
   ).getSingle();
-  return jsonDecode(row.read<String>('value')) as Map<String, dynamic>;
+  return jsonDecode(row.read<String>('value'));
 }
+
+Future<Map<String, dynamic>> _activeDraft() async =>
+    (await _readCartValue(_activeSaleDraftKey)) as Map<String, dynamic>;
 
 void main() {
   testWidgets(
@@ -62,14 +67,28 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      var store = await support.readyPhase5SqliteStore();
-      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final directory = (await tester.runAsync(
+        () => Directory.systemTemp.createTemp('r18-sal004-'),
+      ))!;
+      final database = File('${directory.path}/sales.sqlite');
+      final secureValues = <String, String>{};
+      Future<M03Fixture> open({bool preserve = false}) => M03Fixture.open(
+        file: database,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: preserve,
+      );
+      var fixture = (await tester.runAsync(open))!;
+      addTearDown(() async {
+        await fixture.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
+      var store = fixture.store;
       Future<bool> Function()? exitGuard;
       final product = support.phase5Product(
         id: 'r18-a05-sal004-clear-restart-product',
         code: 'R18-A05-SAL004',
         name: 'Clear and reopen probe',
-        stock: 0,
+        stock: 3,
       );
       await store.catalog.addOrUpdateProduct(product);
       await LocalDatabaseService.setString(
@@ -110,9 +129,7 @@ void main() {
       await held;
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
-      final heldBeforeClear = jsonDecode(
-        LocalDatabaseService.getString(_heldSalesKey)!,
-      ) as List<dynamic>;
+      final heldBeforeClear = (await _readCartValue(_heldSalesKey)) as List<dynamic>;
       expect(heldBeforeClear, hasLength(1));
       expect(
         ((heldBeforeClear.single as Map<String, dynamic>)['items']
@@ -135,32 +152,16 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      // The Phase 5 fixture owns the original store and closes it once.
-      await support.shutdownPhase5SqliteStoreForTesting();
-
-      final persistence =
-          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
-      expect(persistence.sqliteFoundationReady, isTrue);
-      await LocalDatabaseService.useSqliteDatabaseForTesting(
-        SqliteMigrationManager.database!,
-      );
-      await LocalDatabaseService.initialize();
-      store = AppStore();
-      await store.runtime.initialize();
-      addTearDown(() async {
-        await store.runtime.prepareForShutdown();
-        store.dispose();
-      });
-
+      await tester.runAsync(fixture.close);
+      fixture = (await tester.runAsync(() => open(preserve: true)))!;
+      store = fixture.store;
       await tester.pumpWidget(_salesHost(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final reopenedTr =
           AppLocalizations.of(tester.element(find.byType(SalesPage)));
       expect(find.text('${reopenedTr.text('items')}: 0'), findsOneWidget);
       expect((await _activeDraft())['items'], isEmpty);
-      final heldAfterReopen = jsonDecode(
-        LocalDatabaseService.getString(_heldSalesKey)!,
-      ) as List<dynamic>;
+      final heldAfterReopen = (await _readCartValue(_heldSalesKey)) as List<dynamic>;
       expect(heldAfterReopen, hasLength(1));
       expect(
         ((heldAfterReopen.single as Map<String, dynamic>)['items']
