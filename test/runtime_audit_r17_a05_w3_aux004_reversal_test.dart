@@ -27,6 +27,7 @@ void main() {
     'R17-A05-W3-04 AUX-004 reload recovers the persisted tombstone and history',
     () async {
       final fixture = await M03Fixture.open(role: DeviceRole.host);
+      addTearDown(fixture.close);
       final store = fixture.store;
       expect(
         await store.security.authorizeSensitiveAction(
@@ -36,12 +37,14 @@ void main() {
         isTrue,
       );
       await store.catalog.addOrUpdateProduct(
-        support.phase5Product(
+        Product(
           id: _productId,
           code: 'R17-A05-W3-RELOAD',
           name: 'R17 cleanup in-process reload fixture',
+          price: 9,
           stock: 0,
           cost: 2,
+          category: 'Audit',
         ),
       );
       await store.catalog.deleteProduct(_productId);
