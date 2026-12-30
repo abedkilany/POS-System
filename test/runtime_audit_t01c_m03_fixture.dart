@@ -37,6 +37,7 @@ class M03Fixture {
     Map<String, String>? secureStorageValues,
     bool useProductionStorePolicy = false,
     String? pairedHostDeviceId,
+    bool preserveExistingIdentity = false,
   }) async {
     SharedPreferences.setMockInitialValues(const <String, Object>{});
     final secureValues = secureStorageValues ?? <String, String>{};
@@ -91,26 +92,37 @@ class M03Fixture {
       await LocalDatabaseService.useSqliteDatabaseForTesting(database);
     }
     await store.runtime.initialize();
-    await store.security.recoverOnlineStoreOwnerIdentity(
-      storeId: 'ST-M03AUDIT',
-      branchId: 'BR-M03AUDIT',
-      storeName: 'M03 isolated store',
-      username: 'owner',
-      password: ownerPassword,
-      hostDeviceId: role == DeviceRole.client
-          ? (pairedHostDeviceId ?? 'm03-local-fixture-host')
-          : null,
-      deviceRole: role,
-      syncMode: syncMode,
-    );
-    expect(await store.security.login('owner', ownerPassword), isTrue);
+    if (!preserveExistingIdentity) {
+      await store.security.recoverOnlineStoreOwnerIdentity(
+        storeId: 'ST-M03AUDIT',
+        branchId: 'BR-M03AUDIT',
+        storeName: 'M03 isolated store',
+        username: 'owner',
+        password: ownerPassword,
+        hostDeviceId: role == DeviceRole.client
+            ? (pairedHostDeviceId ?? 'm03-local-fixture-host')
+            : null,
+        deviceRole: role,
+        syncMode: syncMode,
+      );
+      expect(await store.security.login('owner', ownerPassword), isTrue);
+    } else if (store.security.activeUser == null) {
+      expect(await store.security.login('owner', ownerPassword), isTrue);
+    }
     await store.runtime.ensureHeavyDataLoaded(failOnError: true);
     return M03Fixture._(store, database, close);
   }
 }
 
-Future<M03Fixture> m03OpenWidgetFixture(WidgetTester tester) async =>
-    (await tester.runAsync(M03Fixture.open))!;
+Future<M03Fixture> m03OpenWidgetFixture(
+  WidgetTester tester, {
+  DeviceRole role = DeviceRole.host,
+  SyncMode syncMode = SyncMode.localOnly,
+}) async =>
+    (await tester.runAsync(() => M03Fixture.open(
+      role: role,
+      syncMode: syncMode,
+    )))!;
 
 Widget m03App(Widget home) => MaterialApp(
       locale: const Locale('en'),
