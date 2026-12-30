@@ -401,10 +401,7 @@ void main() {
         },
       );
       final baselineSession = DirectPeerRequestSession(baselinePeer);
-      addTearDown(() async {
-        await baselineSession.close();
-        await baselinePeer.close();
-      });
+      addTearDown(baselineSession.close);
       final baselineResult = await DirectClientSyncService(
         client.store,
         baselineSession,
@@ -462,10 +459,7 @@ void main() {
         },
       );
       final repairSession = DirectPeerRequestSession(repairPeer);
-      addTearDown(() async {
-        await repairSession.close();
-        await repairPeer.close();
-      });
+      addTearDown(repairSession.close);
       final synced = await DirectClientSyncService(
         client.store,
         repairSession,
