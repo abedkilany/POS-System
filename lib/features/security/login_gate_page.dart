@@ -23,6 +23,17 @@ import '../admin/admin_subscribers_page.dart';
 part 'login_gate_page_methods_01.dart';
 part 'login_gate_page_methods_02.dart';
 
+typedef LoginGateDeviceAccessCheck = Future<AccountDeviceAccessResult> Function({
+  required String storeId,
+  required String branchId,
+  required String deviceId,
+  required String deviceToken,
+});
+
+typedef LoginGateResumeSync = Future<UnifiedSyncResult> Function(
+  ApplicationSession store,
+);
+
 class LoginGatePage extends StatefulWidget {
   const LoginGatePage({
     super.key,
@@ -30,6 +41,8 @@ class LoginGatePage extends StatefulWidget {
     required this.child,
     required this.onLocaleChanged,
     this.checkResumeStatus,
+    this.checkDeviceAccess,
+    this.resumeSync,
     this.releaseCatalog,
   });
 
@@ -42,6 +55,8 @@ class LoginGatePage extends StatefulWidget {
   /// may provide a peer-backed implementation to observe status and ACK flow.
   final Future<UnifiedSyncResult> Function(ApplicationSession store)?
       checkResumeStatus;
+  final LoginGateDeviceAccessCheck? checkDeviceAccess;
+  final LoginGateResumeSync? resumeSync;
   final WindowsReleaseCatalogService? releaseCatalog;
 
   @override

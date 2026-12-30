@@ -96,12 +96,19 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
         result = await widget.checkResumeStatus!(widget.store);
         if (!isCurrentScope()) return;
       } else if (identity.activeSyncTransportNormalized == 'direct') {
-        final access = await AccountAuthService().checkDeviceAccess(
-          storeId: identity.storeId,
-          branchId: identity.branchId,
-          deviceId: widget.store.sync.deviceId,
-          deviceToken: identity.deviceToken,
-        );
+        final access = widget.checkDeviceAccess == null
+            ? await AccountAuthService().checkDeviceAccess(
+                storeId: identity.storeId,
+                branchId: identity.branchId,
+                deviceId: widget.store.sync.deviceId,
+                deviceToken: identity.deviceToken,
+              )
+            : await widget.checkDeviceAccess!(
+                storeId: identity.storeId,
+                branchId: identity.branchId,
+                deviceId: widget.store.sync.deviceId,
+                deviceToken: identity.deviceToken,
+              );
         if (!isCurrentScope()) return;
         if (!access.ok ||
             !access.authorized ||
@@ -168,7 +175,9 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
         }
         // Access status is not a peer acknowledgement. Keep the suspension
         // marker until the active peer sync itself succeeds.
-        result = await UnifiedSyncFactory.activeEngine(widget.store).syncNow();
+        result = widget.resumeSync == null
+            ? await UnifiedSyncFactory.activeEngine(widget.store).syncNow()
+            : await widget.resumeSync!(widget.store);
         if (!isCurrentScope()) return;
         if (result.ok && !result.isDeferred) {
           final suspendedBefore = LocalDatabaseService.getString(
@@ -213,7 +222,9 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
           widget.store.runtime.refreshUi();
         }
       } else {
-        result = await UnifiedSyncFactory.activeEngine(widget.store).syncNow();
+        result = widget.resumeSync == null
+            ? await UnifiedSyncFactory.activeEngine(widget.store).syncNow()
+            : await widget.resumeSync!(widget.store);
         if (!isCurrentScope()) return;
       }
       if (!mounted) return;
