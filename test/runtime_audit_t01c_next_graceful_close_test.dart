@@ -36,6 +36,12 @@ void main() {
         await fixture!.close();
       });
       SqliteMigrationManager.useDatabaseForTesting(fixture!.database);
+      await fixture!.database.customStatement(
+        'CREATE TABLE graceful_close_probe (id TEXT PRIMARY KEY, value TEXT NOT NULL)',
+      );
+      await fixture!.database.customStatement(
+        "INSERT INTO graceful_close_probe (id, value) VALUES ('committed', 'kept')",
+      );
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(_windowLifecycle, (call) async {
@@ -50,7 +56,7 @@ void main() {
         () => messenger.setMockMethodCallHandler(_windowLifecycle, null),
       );
 
-      await tester.pumpWidget(VentioApp(store: fixture.store));
+      await tester.pumpWidget(VentioApp(store: fixture!.store));
       await tester.pump();
       final first = _nativeCall('requestClose');
       await readyToRelease.future;
@@ -62,7 +68,8 @@ void main() {
       expect(allowCloseCount, 1);
 
       await tester.pumpWidget(const SizedBox.shrink());
-      expect(fixture.store.runtime.isReady, isTrue);
+      expect(fixture!.store.runtime.isReady, isTrue);
+      expect(SqliteMigrationManager.database, isNull);
     },
   );
 
@@ -84,6 +91,12 @@ void main() {
       addTearDown(
         () => messenger.setMockMethodCallHandler(_windowLifecycle, null),
       );
+      await fixture!.database.customStatement(
+        'CREATE TABLE graceful_close_probe (id TEXT PRIMARY KEY, value TEXT NOT NULL)',
+      );
+      await fixture!.database.customStatement(
+        "INSERT INTO graceful_close_probe (id, value) VALUES ('committed', 'kept')",
+      );
 
       await tester.pumpWidget(VentioApp(
         store: fixture!.store,
@@ -94,7 +107,12 @@ void main() {
 
       expect(cancelCloseCount, 1);
       expect(find.byType(MaterialApp), findsOneWidget);
-      expect(fixture.store.runtime.isReady, isTrue);
+      expect(fixture!.store.runtime.isReady, isTrue);
+      final row = await fixture!.database.customSelect(
+        "SELECT value FROM graceful_close_probe WHERE id = 'committed'",
+      ).getSingle();
+      expect(row.data['value'], 'kept');
+      expect(identical(SqliteMigrationManager.database, fixture!.database), isTrue);
     },
   );
 }
