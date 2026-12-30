@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
@@ -34,8 +35,17 @@ void main() {
   test(
     'SYS-008.failure_atomicity: late local factory reset failure retains identity and business preimages',
     () async {
-      final fixture = await M03Fixture.open();
-      addTearDown(fixture.close);
+      final directory = await Directory.systemTemp.createTemp('r18-sys008-');
+      final file = File('${directory.path}/factory-reset.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+      );
+      addTearDown(() async {
+        await fixture.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
       final store = fixture.store;
       await store.catalog.addOrUpdateProduct(
         Product(
@@ -73,6 +83,20 @@ void main() {
       expect(failure.toString(), contains(_lateResetFailure));
       expect(store.runtime.identity.toJson(), identityBefore);
       expect(await _storedValue(fixture, 'app_identity_v1'), durableIdentityBefore);
+      expect(await _storedValue(fixture, 'sync_device_id_v1'), deviceIdBefore);
+      expect(await _storedProduct(fixture), productBefore);
+
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: true,
+      );
+      expect(fixture.store.runtime.identity.toJson(), identityBefore);
+      expect(
+        await _storedValue(fixture, 'app_identity_v1'),
+        durableIdentityBefore,
+      );
       expect(await _storedValue(fixture, 'sync_device_id_v1'), deviceIdBefore);
       expect(await _storedProduct(fixture), productBefore);
 
