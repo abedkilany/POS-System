@@ -1,3 +1,11 @@
+# R18 CENTRAL ACCEPTANCE — batch 28 — 2026-12-30
+
+**3,221 / 3,426 applicable accepted as static evidence (94.0163%); 205 open (110 PARTIAL, 95 MISSING).** 3,428 indexed pairs, 2 owner-approved N/A. All execution NOT_RUN.
+
+[Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH28.csv) and [remaining routing](R18_OPEN_ROUTING_BATCH28.csv). The finalized [case contracts](R18_ASSIGNMENT_PLAN_BATCH27.csv) govern the remaining queue.
+
+---
+
 # R18 CENTRAL ACCEPTANCE — batch 27 — 2026-12-30
 
 **3,220 / 3,426 applicable accepted as static evidence (93.9872%); 206 open (111 PARTIAL, 95 MISSING).** 3,428 indexed pairs, 2 owner-approved N/A. All execution NOT_RUN.
