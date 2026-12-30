@@ -34,9 +34,13 @@ void main() {
       final directory = (await tester.runAsync(
         () => Directory.systemTemp.createTemp('r18-a05-aux010-'),
       ))!;
+      final secureStorageValues = <String, String>{};
       final databaseFile = File('${directory.path}/startup.sqlite');
       var fixture = (await tester.runAsync(
-        () => M03Fixture.open(file: databaseFile),
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureStorageValues,
+        ),
       ))!;
       final root = Directory('${directory.path}/backups');
       final backupNow = DateTime(2026, 2, 11, 3);
@@ -167,7 +171,10 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.runAsync(fixture.close);
       fixture = (await tester.runAsync(
-        () => M03Fixture.open(file: databaseFile),
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureStorageValues,
+        ),
       ))!;
       expect(fixture.store.runtime.identity.recoveryKey, recoveryKey);
       expect(LocalAutoBackupService.lastSuccessAt(), firstMarker);

@@ -33,11 +33,15 @@ void main() {
       final directory = (await tester.runAsync(
         () => Directory.systemTemp.createTemp('r18-a05-aux026-'),
       ))!;
+      final secureStorageValues = <String, String>{};
       final databaseFile = File('${directory.path}/retry.sqlite');
       final root = Directory('${directory.path}/backups');
       final dueAt = DateTime(2026, 2, 12, 3);
       var fixture = (await tester.runAsync(
-        () => M03Fixture.open(file: databaseFile),
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureStorageValues,
+        ),
       ))!;
       final priorBackupAttemptCount = StartupTimingService.snapshot()
           .where((record) =>
@@ -181,7 +185,10 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.runAsync(fixture.close);
       fixture = (await tester.runAsync(
-        () => M03Fixture.open(file: databaseFile),
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureStorageValues,
+        ),
       ))!;
       await mountAndAdvance();
       await waitForBackupAttemptCount(priorBackupAttemptCount + 2);
