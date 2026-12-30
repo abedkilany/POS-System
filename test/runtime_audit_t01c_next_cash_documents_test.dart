@@ -190,9 +190,10 @@ void main() {
       ))!;
       final file = File('${directory.path}/cash.sqlite');
       final secureValues = <String, String>{};
-      Future<M03Fixture> open() => M03Fixture.open(
+      Future<M03Fixture> open({bool preserve = false}) => M03Fixture.open(
         file: file,
         secureStorageValues: secureValues,
+        preserveExistingIdentity: preserve,
       );
       var fixture = (await tester.runAsync(open))!;
       addTearDown(() async {
@@ -254,7 +255,7 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.runAsync(fixture.close);
-      fixture = (await tester.runAsync(open))!;
+      fixture = (await tester.runAsync(() => open(preserve: true)))!;
       await openReceipt();
       await tester.tap(print);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -284,11 +285,11 @@ void main() {
       expect(await currentRequest(), isNot(uncertainRequest));
       expect(await outcomes(), unorderedEquals(['accepted', 'unknown', 'accepted']));
       expect(printObserver.outputs, hasLength(3));
-      final paymentRows = await tester.runAsync(() => fixture.database.customSelect(
+      final paymentRows = (await tester.runAsync(() => fixture.database.customSelect(
         "SELECT amount, currency FROM cash_ledger_transactions WHERE id = 'cash-print-1'",
-      ).get());
+      ).get()))!;
       expect(paymentRows, hasLength(1));
-      expect(paymentRows!.single.read<double>('amount'), 37.5);
+      expect(paymentRows.single.read<double>('amount'), 37.5);
       expect(paymentRows.single.read<String>('currency'), 'EUR');
     },
   );

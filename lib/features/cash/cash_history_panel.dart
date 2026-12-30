@@ -592,110 +592,114 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
           ),
         ),
         actions: [
-          TextButton.icon(
-            onPressed: () async {
-              if (!_printingReceiptIds.add(item.id)) return;
-              try {
-                final identity = widget.store.runtime.identity;
-                final profile = widget.store.runtime.profile;
-                final locale = Localizations.localeOf(context);
-                final scope = <String, String>{
-                  'storeId': identity.storeId.trim(),
-                  'branchId': identity.branchId.trim(),
-                  'deviceId': identity.deviceId.trim(),
-                  'actorId': widget.store.security.activeUser?.id ?? '',
-                  'documentKey': 'cash_receipt',
-                  'documentId': item.id,
-                };
-                final fingerprint = CashReceiptPdfService.intentFingerprint(
-                  item,
-                  profile,
-                  locale,
-                );
-                var requestId = await PrintIntentReceiptService.requestId(
-                  scope: scope,
-                  fingerprint: fingerprint,
-                );
-                if (!dialogContext.mounted) return;
-                if (PrintIntentReceiptService.isAccepted(
-                  scope: scope,
-                  requestId: requestId,
-                  fingerprint: fingerprint,
-                )) {
-                  final reprint = await _confirmKnownReceiptReprint(
-                    dialogContext,
-                    tr,
-                  );
-                  if (!reprint || !dialogContext.mounted) return;
-                  requestId = await PrintIntentReceiptService.requestId(
-                    scope: scope,
-                    fingerprint: fingerprint,
-                    freshIntent: true,
-                  );
-                }
-                Future<PrintDispatchOutcome> printReceipt(String intentId) =>
-                    CashReceiptPdfService.printReceipt(
-                      context: dialogContext,
-                      transaction: item,
-                      profile: profile,
-                      locale: Localizations.localeOf(dialogContext),
-                      intentScope: scope,
-                      requestId: intentId,
+          StatefulBuilder(
+            builder: (buttonContext, setPrintActionState) =>
+              TextButton.icon(
+                onPressed: () async {
+                  if (!_printingReceiptIds.add(item.id)) return;
+                  try {
+                    final identity = widget.store.runtime.identity;
+                    final profile = widget.store.runtime.profile;
+                    final locale = Localizations.localeOf(context);
+                    final scope = <String, String>{
+                      'storeId': identity.storeId.trim(),
+                      'branchId': identity.branchId.trim(),
+                      'deviceId': identity.deviceId.trim(),
+                      'actorId': widget.store.security.activeUser?.id ?? '',
+                      'documentKey': 'cash_receipt',
+                      'documentId': item.id,
+                    };
+                    final fingerprint = CashReceiptPdfService.intentFingerprint(
+                      item,
+                      profile,
+                      locale,
                     );
-                if (!dialogContext.mounted) return;
-                var outcome = await printReceipt(requestId);
-                if (outcome == PrintDispatchOutcome.unknown &&
-                    dialogContext.mounted) {
-                  final retry = await _confirmAmbiguousReceiptRetry(
-                    dialogContext,
-                    tr,
-                  );
-                  if (retry && dialogContext.mounted) {
-                    final freshId = await PrintIntentReceiptService.requestId(
+                    var requestId = await PrintIntentReceiptService.requestId(
                       scope: scope,
                       fingerprint: fingerprint,
-                      freshIntent: true,
                     );
                     if (!dialogContext.mounted) return;
-                    outcome = await printReceipt(freshId);
-                    if (outcome == PrintDispatchOutcome.unknown &&
-                        dialogContext.mounted) {
-                      ScaffoldMessenger.of(dialogContext).showSnackBar(
-                        SnackBar(
-                          content: Text(_l(
-                            tr,
-                            'Print outcome is still unknown. Check the printer before another reprint.',
-                            'لا تزال نتيجة الطباعة غير معروفة. تحقق من الطابعة قبل إعادة الطباعة مرة أخرى.',
-                          )),
-                        ),
+                    if (PrintIntentReceiptService.isAccepted(
+                      scope: scope,
+                      requestId: requestId,
+                      fingerprint: fingerprint,
+                    )) {
+                      final reprint = await _confirmKnownReceiptReprint(
+                        dialogContext,
+                        tr,
+                      );
+                      if (!reprint || !dialogContext.mounted) return;
+                      requestId = await PrintIntentReceiptService.requestId(
+                        scope: scope,
+                        fingerprint: fingerprint,
+                        freshIntent: true,
                       );
                     }
+                    Future<PrintDispatchOutcome> printReceipt(String intentId) =>
+                        CashReceiptPdfService.printReceipt(
+                          context: dialogContext,
+                          transaction: item,
+                          profile: profile,
+                          locale: Localizations.localeOf(dialogContext),
+                          intentScope: scope,
+                          requestId: intentId,
+                        );
+                    if (!dialogContext.mounted) return;
+                    var outcome = await printReceipt(requestId);
+                    if (outcome == PrintDispatchOutcome.unknown &&
+                        dialogContext.mounted) {
+                      final retry = await _confirmAmbiguousReceiptRetry(
+                        dialogContext,
+                        tr,
+                      );
+                      if (retry && dialogContext.mounted) {
+                        final freshId = await PrintIntentReceiptService.requestId(
+                          scope: scope,
+                          fingerprint: fingerprint,
+                          freshIntent: true,
+                        );
+                        if (!dialogContext.mounted) return;
+                        outcome = await printReceipt(freshId);
+                        if (outcome == PrintDispatchOutcome.unknown &&
+                            dialogContext.mounted) {
+                          ScaffoldMessenger.of(dialogContext).showSnackBar(
+                            SnackBar(
+                              content: Text(_l(
+                                tr,
+                                'Print outcome is still unknown. Check the printer before another reprint.',
+                                'لا تزال نتيجة الطباعة غير معروفة. تحقق من الطابعة قبل إعادة الطباعة مرة أخرى.',
+                              )),
+                            ),
+                          );
+                        }
+                      }
+                    }
+                    if (outcome == PrintDispatchOutcome.accepted &&
+                        buttonContext.mounted) {
+                      setPrintActionState(() => _acceptedReceiptIds.add(item.id));
+                    }
+                    if (outcome == PrintDispatchOutcome.rejected &&
+                        dialogContext.mounted) {
+                      ScaffoldMessenger.of(dialogContext).showSnackBar(
+                        SnackBar(content: Text(tr.text('print_failed_before_dispatch'))),
+                      );
+                    }
+                  } catch (error) {
+                    if (!dialogContext.mounted) return;
+                    ScaffoldMessenger.of(dialogContext).showSnackBar(
+                      SnackBar(
+                          content:
+                              Text(localizeRuntimeMessage(error.toString(), tr))),
+                    );
+                  } finally {
+                    _printingReceiptIds.remove(item.id);
                   }
-                }
-                if (outcome == PrintDispatchOutcome.accepted && mounted) {
-                  setState(() => _acceptedReceiptIds.add(item.id));
-                }
-                if (outcome == PrintDispatchOutcome.rejected &&
-                    dialogContext.mounted) {
-                  ScaffoldMessenger.of(dialogContext).showSnackBar(
-                    SnackBar(content: Text(tr.text('print_failed_before_dispatch'))),
-                  );
-                }
-              } catch (error) {
-                if (!dialogContext.mounted) return;
-                ScaffoldMessenger.of(dialogContext).showSnackBar(
-                  SnackBar(
-                      content:
-                          Text(localizeRuntimeMessage(error.toString(), tr))),
-                );
-              } finally {
-                _printingReceiptIds.remove(item.id);
-              }
-            },
-            icon: const Icon(Icons.print_outlined),
-            label: Text(_acceptedReceiptIds.contains(item.id)
-                ? _l(tr, 'Reprint receipt', 'إعادة طباعة الإيصال')
-                : _l(tr, 'Print receipt', 'طباعة الإيصال')),
+                },
+                icon: const Icon(Icons.print_outlined),
+                label: Text(_acceptedReceiptIds.contains(item.id)
+                    ? _l(tr, 'Reprint receipt', 'إعادة طباعة الإيصال')
+                    : _l(tr, 'Print receipt', 'طباعة الإيصال')),
+              ),
           ),
           if (widget.store.security.canManageAccounting &&
               item.reversalOfId.isEmpty &&
