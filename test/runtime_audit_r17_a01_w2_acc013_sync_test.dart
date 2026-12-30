@@ -100,6 +100,8 @@ void main() {
 
       await client.sync.applyRemoteChanges(<SyncChange>[delta],
           markAppliedAsSynced: true);
+      await client.sync.applyRemoteChanges(<SyncChange>[delta],
+          markAppliedAsSynced: true);
       expect(await chequeStatus(), 'bounced');
       final bouncedCheque = await clientDb.customSelect(
         'SELECT notes FROM cheques WHERE id = ?',

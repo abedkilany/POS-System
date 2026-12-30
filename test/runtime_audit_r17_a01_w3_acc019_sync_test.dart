@@ -158,6 +158,7 @@ void main() {
     );
     expect(await periodCount('2026-02'), 0);
     await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
+    await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
     expect(await periodCount('2026-02'), 2);
     final receiverFebruaryAudit = await receiverDb.customSelect(
       "SELECT COUNT(*) AS n FROM accounting_audit_log WHERE action = 'post_entry' AND reference_id IN (SELECT id FROM fixed_asset_depreciation WHERE period_key = '2026-02')",

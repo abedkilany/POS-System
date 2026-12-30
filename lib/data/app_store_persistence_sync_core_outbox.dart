@@ -3,19 +3,28 @@ part of 'app_store.dart';
 extension _AppStorePersistenceSyncCoreOutbox on AppStore {
   Future<bool> _persistBusinessChangesAndSync(
     VentioDriftDatabase db, {
-    required List<({
+    required List<
+      ({
       String entityType,
       String entityId,
       String operation,
       Map<String, dynamic> payload,
-    })> changes,
+      })
+    >
+    changes,
     required Future<void> Function() writeBusiness,
-    Future<List<({
+    Future<
+      List<
+        ({
       String entityType,
       String entityId,
       String operation,
       Map<String, dynamic> payload,
-    })>?> Function()? prepareChanges,
+        })
+      >?
+    >
+    Function()?
+    prepareChanges,
   }) async {
     if (changes.isEmpty) return true;
     await _ensureSyncDataLoaded();
@@ -89,8 +98,13 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     if (requestId.trim().isEmpty || requestId.length > 128) {
       throw ArgumentError('Invalid create request ID.');
     }
-    final scope = jsonEncode([kind, appIdentity.storeId, _deviceId,
-      _activeUser?.id ?? '', requestId]);
+    final scope = jsonEncode([
+      kind,
+      appIdentity.storeId,
+      _deviceId,
+      _activeUser?.id ?? '',
+      requestId,
+    ]);
     return 'create_intent_v1_${sha256.convert(utf8.encode(scope))}';
   }
 
@@ -98,12 +112,17 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       sha256.convert(utf8.encode(jsonEncode(input))).toString();
 
   Future<bool> _isCommittedCreateIntent(
-      VentioDriftDatabase db, String? key, String fingerprint) async {
+    VentioDriftDatabase db,
+    String? key,
+    String fingerprint,
+  ) async {
     if (key == null) return false;
-    final row = await db.customSelect(
+    final row = await db
+        .customSelect(
       'SELECT value FROM settings WHERE key = ?',
       variables: [Variable<String>(key)],
-    ).getSingleOrNull();
+        )
+        .getSingleOrNull();
     if (row == null) return false;
     if (row.read<String>('value') != fingerprint) {
       throw StateError('Create request ID already used for different data.');
@@ -112,8 +131,12 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
   }
 
   Future<void> _saveCreateIntent(
-      VentioDriftDatabase db, String? key, String fingerprint) async {
-    if (key != null) await BusinessSqliteStore.saveKeyJson(db, key, fingerprint);
+    VentioDriftDatabase db,
+    String? key,
+    String fingerprint,
+  ) async {
+    if (key != null)
+      await BusinessSqliteStore.saveKeyJson(db, key, fingerprint);
   }
 
   String? _sqliteKeyForEntityType(String entityType) {
@@ -235,10 +258,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       'transport': identity.transportType,
       'recordedAt': now.toIso8601String(),
     };
-    final wrappedPayload = <String, dynamic>{
-      ...payload,
-      '_syncV2': syncV2Meta
-    };
+    final wrappedPayload = <String, dynamic>{...payload, '_syncV2': syncV2Meta};
 
     final draftChange = SyncChange(
       id: changeId,
@@ -273,7 +293,10 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     required String operation,
     required Map<String, dynamic> payload,
   }) {
-    _traceSync('syncChange', 'enqueue_change', () {
+    _traceSync(
+      'syncChange',
+      'enqueue_change',
+      () {
       final staged = _prepareSyncChange(
         entityType: entityType,
         entityId: entityId,
@@ -291,11 +314,13 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
         _syncQueue.add(queued);
         _sqliteDirtySyncQueue.add(queued);
       }
-    }, metadata: <String, Object?>{
+      },
+      metadata: <String, Object?>{
       'entityType': entityType,
       'entityId': entityId,
       'operation': operation,
-    });
+      },
+    );
   }
 
   // Opt-in for authoritative business writes that must commit their outbox
@@ -356,9 +381,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
   }
 
   DateTime? _loadPhase8AccountingSyncCursor() {
-    final raw =
-        LocalDatabaseService.getString(AppStore._phase8AccountingSyncCursorKey)
-            ?.trim();
+    final raw = LocalDatabaseService.getString(
+      AppStore._phase8AccountingSyncCursorKey,
+    )?.trim();
     if (raw == null || raw.isEmpty) return null;
     return DateTime.tryParse(raw)?.toUtc();
   }
@@ -403,7 +428,8 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       final collections =
           await LocalDatabaseService.getPhase8AccountingDeltaRows(since);
       if (collections.isNotEmpty) {
-        _recordSyncChange(
+        final sequenceBefore = _syncSequence;
+        final staged = _prepareSyncChange(
           entityType: 'cash_accounting_delta',
           entityId: capturedAt.microsecondsSinceEpoch.toString(),
           operation: 'upsert',
@@ -412,10 +438,42 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
             'collections': collections,
           },
         );
-        // Persist the queue/event before moving the durable cursor. If the
-        // process dies before this succeeds, the old cursor remains and the
-        // rows are captured again on restart rather than being lost.
-        await _saveSyncStateOnly();
+        final sequenceAfter = _syncSequence;
+        final nextChanges = <SyncChange>[..._syncChanges, staged.change];
+        final nextQueue = <SyncQueueItem>[
+          ..._syncQueue,
+          if (staged.queue != null) staged.queue!,
+        ];
+        try {
+          await LocalDatabaseService.commitSyncStateWithValues(
+            changeUpserts: <SyncChange>[staged.change],
+            queueUpserts: staged.queue == null
+                ? const <SyncQueueItem>[]
+                : <SyncQueueItem>[staged.queue!],
+            scalarValues: <String, String>{
+              AppStore._syncChangesKey: jsonEncode(
+                nextChanges.map((item) => item.toJson()).toList(),
+              ),
+              AppStore._syncQueueKey: jsonEncode(
+                nextQueue.map((item) => item.toJson()).toList(),
+              ),
+              AppStore._syncSequenceKey: _syncSequence.toString(),
+              AppStore._phase8AccountingSyncCursorKey: capturedAt
+                  .toIso8601String(),
+            },
+          );
+        } catch (_) {
+          if (_syncSequence == sequenceAfter) _syncSequence = sequenceBefore;
+          rethrow;
+        }
+        _syncChanges.add(staged.change);
+        _sqliteDirtySyncChanges.add(staged.change);
+        if (staged.queue != null) {
+          _syncQueue.add(staged.queue!);
+          _sqliteDirtySyncQueue.add(staged.queue!);
+        }
+        _phase8AccountingSyncCursor = capturedAt;
+        return;
       }
       // Advancing an empty scan is safe and avoids repeatedly rescanning an
       // unchanged accounting database. This happens only after the read and,
@@ -467,7 +525,11 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     }
   }
 
-  SyncQueueItem? _enqueueSyncChange(String changeId, DateTime now, {bool publish = true}) {
+  SyncQueueItem? _enqueueSyncChange(
+    String changeId,
+    DateTime now, {
+    bool publish = true,
+  }) {
     final identity = appIdentity;
     final activeTransport = identity.activeSyncTransportNormalized;
     final isLanClient =
@@ -482,8 +544,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     // must be able to pull them from the Host timeline. Previously Host local
     // writes were marked synced immediately and never reached the publish
     // path, which is especially visible under synthetic sync workloads.
-    final target =
-        isLanClient || isDirectClient || isDirectHost ? 'host' : 'local';
+    final target = isLanClient || isDirectClient || isDirectHost
+        ? 'host'
+        : 'local';
     if (target == 'local') return null;
     final item = SyncQueueItem(
       id: '$changeId-$target',
@@ -550,7 +613,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     _syncChanges.removeWhere((item) => changeDeletes.contains(item.id));
     final changeUpsertIds = changeUpserts.map((change) => change.id).toSet();
     for (final change in changeUpserts) {
-      final index = _syncChanges.indexWhere((existing) => existing.id == change.id);
+      final index = _syncChanges.indexWhere(
+        (existing) => existing.id == change.id,
+      );
       if (index < 0) {
         _syncChanges.add(change);
       } else {
@@ -558,20 +623,25 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       }
     }
     if (sqlite) {
-      _sqliteDirtySyncQueue.removeWhere((item) =>
-          queueDeletes.contains(item.id) || upsertIds.contains(item.id));
-      _sqliteDirtySyncChanges.removeWhere((item) =>
-          changeDeletes.contains(item.id) || changeUpsertIds.contains(item.id));
+      _sqliteDirtySyncQueue.removeWhere(
+        (item) => queueDeletes.contains(item.id) || upsertIds.contains(item.id),
+      );
+      _sqliteDirtySyncChanges.removeWhere(
+        (item) =>
+            changeDeletes.contains(item.id) ||
+            changeUpsertIds.contains(item.id),
+      );
     } else {
       // Preserve existing behavior for non-SQLite backends.
       await _saveSyncStateOnly();
     }
   }
 
-  Future<void> _reconcileUnsyncedChangesWithQueue() =>
-      _serializeSyncMaintenance(() async {
+  Future<void>
+  _reconcileUnsyncedChangesWithQueue() => _serializeSyncMaintenance(() async {
     final identity = appIdentity;
-    final isRemoteClient = identity.isClient &&
+    final isRemoteClient =
+        identity.isClient &&
         (identity.activeSyncTransportNormalized == 'direct' ||
             identity.activeSyncTransportNormalized == 'lan');
     final isDirectHost =
@@ -627,11 +697,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     );
   });
 
-  Sale _saleSyncMetaPreview(
-    Sale item,
-    DateTime now, {
-    bool isCreate = false,
-  }) {
+  Sale _saleSyncMetaPreview(Sale item, DateTime now, {bool isCreate = false}) {
     return item.copyWith(
       createdAt: isCreate ? now : item.createdAt,
       updatedAt: now,
@@ -809,7 +875,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
         lastModifiedByDeviceId: _deviceId,
       );
       _rememberSqliteDirtyBusinessRow(
-          AppStore._saleQuotationsKey, updated.toJson());
+        AppStore._saleQuotationsKey,
+        updated.toJson(),
+      );
       return updated as T;
     }
     if (item is DeliveryNote) {
@@ -825,7 +893,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
         clearDeletedAt: clearDeletedAt,
       );
       _rememberSqliteDirtyBusinessRow(
-          AppStore._deliveryNotesKey, updated.toJson());
+        AppStore._deliveryNotesKey,
+        updated.toJson(),
+      );
       return updated as T;
     }
     if (item is BillOfMaterials) {
@@ -841,7 +911,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
         clearDeletedAt: clearDeletedAt,
       );
       _rememberSqliteDirtyBusinessRow(
-          AppStore._billsOfMaterialsKey, updated.toJson());
+        AppStore._billsOfMaterialsKey,
+        updated.toJson(),
+      );
       return updated as T;
     }
     if (item is ManufacturingOrder) {
@@ -924,8 +996,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       // writer. A direct SQLite-first write owns persistence for this row, so
       // remove that staged copy on both success and failure. On failure the
       // exception is rethrown and RAM/UI is left untouched.
-      _sqliteDirtyBusinessRows[AppStore._accountTransactionsKey]
-          ?.remove(transaction.id);
+      _sqliteDirtyBusinessRows[AppStore._accountTransactionsKey]?.remove(
+        transaction.id,
+      );
       if (_sqliteDirtyBusinessRows[AppStore._accountTransactionsKey]?.isEmpty ??
           false) {
         _sqliteDirtyBusinessRows.remove(AppStore._accountTransactionsKey);

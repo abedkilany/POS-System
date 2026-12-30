@@ -215,35 +215,13 @@ extension DirectControlPlaneServiceSplitPart3 on DirectControlPlaneService {
       return const DirectSyncResult(
           ok: false, message: 'Only the Host can suspend devices.');
     }
-    if (!settings.isConfigured) {
-      return const DirectSyncResult(
-          ok: false, message: 'Direct API URL and token are required.');
-    }
-    try {
-      final response = await _client
-          .post(
-            settings.endpoint('/api/sync/device-suspend'),
-            headers: _headers(settings),
-            body: jsonEncode({
-              'storeId': identity.storeId,
-              'branchId': identity.branchId,
-              'deviceId': deviceId,
-              'suspended': suspended
-            }),
-          )
-          .timeout(const Duration(seconds: 10));
-      return DirectSyncResult(
-        ok: response.statusCode >= 200 && response.statusCode < 300,
-        message: response.statusCode >= 200 && response.statusCode < 300
-            ? (suspended
-                ? 'Device suspended in Direct.'
-                : 'Device resumed in Direct.')
-            : 'Device suspend/resume failed: ${response.statusCode} ${response.body}',
-      );
-    } catch (error) {
-      return DirectSyncResult(
-          ok: false, message: 'Device suspend/resume failed: $error');
-    }
+    // No supported active-authority suspend/resume route is available in this
+    // client. Reject consistently before any dispatch; callers must retain the
+    // local preimage and must not infer remote state from a retired endpoint.
+    return const DirectSyncResult(
+      ok: false,
+      message: 'Direct device suspend/resume is retired.',
+    );
   }
 
   Future<DirectSyncResult> revokeDevice(
@@ -253,32 +231,10 @@ extension DirectControlPlaneServiceSplitPart3 on DirectControlPlaneService {
       return const DirectSyncResult(
           ok: false, message: 'Only the Host can revoke devices.');
     }
-    if (!settings.isConfigured) {
-      return const DirectSyncResult(
-          ok: false, message: 'Direct API URL and token are required.');
-    }
-    try {
-      final response = await _client
-          .post(
-            settings.endpoint('/api/sync/device-revoke'),
-            headers: _headers(settings),
-            body: jsonEncode({
-              'storeId': identity.storeId,
-              'branchId': identity.branchId,
-              'deviceId': deviceId
-            }),
-          )
-          .timeout(const Duration(seconds: 10));
-      return DirectSyncResult(
-        ok: response.statusCode >= 200 && response.statusCode < 300,
-        message: response.statusCode >= 200 && response.statusCode < 300
-            ? 'Device revoked.'
-            : 'Device revoke failed: ${response.statusCode} ${response.body}',
-      );
-    } catch (error) {
-      return DirectSyncResult(
-          ok: false, message: 'Device revoke failed: $error');
-    }
+    return const DirectSyncResult(
+      ok: false,
+      message: 'Direct device revoke is retired.',
+    );
   }
 
   Future<DirectSyncResult> deleteDeviceRecord(
@@ -288,32 +244,10 @@ extension DirectControlPlaneServiceSplitPart3 on DirectControlPlaneService {
       return const DirectSyncResult(
           ok: false, message: 'Only the Host can remove devices.');
     }
-    if (!settings.isConfigured) {
-      return const DirectSyncResult(
-          ok: false, message: 'Direct API URL and token are required.');
-    }
-    try {
-      final response = await _client
-          .delete(
-            settings.endpoint('/api/sync/devices'),
-            headers: _headers(settings),
-            body: jsonEncode({
-              'storeId': identity.storeId,
-              'branchId': identity.branchId,
-              'deviceId': deviceId,
-            }),
-          )
-          .timeout(const Duration(seconds: 10));
-      return DirectSyncResult(
-        ok: response.statusCode >= 200 && response.statusCode < 300,
-        message: response.statusCode >= 200 && response.statusCode < 300
-            ? 'Device record removed.'
-            : 'Device remove failed: ${response.statusCode} ${response.body}',
-      );
-    } catch (error) {
-      return DirectSyncResult(
-          ok: false, message: 'Device remove failed: $error');
-    }
+    return const DirectSyncResult(
+      ok: false,
+      message: 'Direct device record removal is retired.',
+    );
   }
 
   Map<String, String> _headers(VpsControlPlaneSettings settings,

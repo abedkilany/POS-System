@@ -2,6 +2,7 @@
 part of 'expenses_page.dart';
 
 class _ExpenseDialogState extends State<_ExpenseDialog> {
+  static const _catalogSnapshotKey = 'expense_catalog_master_v1';
   static const _categoriesKey = 'expense_categories_master_v1';
   static const _typesKey = 'expense_types_master_v1';
   static final SerializedCatalogMutationStore _catalogMutations =
@@ -101,6 +102,25 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
   }
 
   void _loadCatalog() {
+    final snapshot = LocalDatabaseService.isSqliteAuthoritative
+        ? null
+        : LocalDatabaseService.getString(_catalogSnapshotKey);
+    if (snapshot != null && snapshot.trim().isNotEmpty) {
+      try {
+        final decoded = jsonDecode(snapshot) as Map<String, dynamic>;
+        _categories = _decodeItemList(
+          jsonEncode(decoded['categories']),
+          _defaultCategories,
+        );
+        _typesByCategory = _decodeTypesMap(
+          jsonEncode(decoded['types']),
+          _defaultTypes,
+        );
+        return;
+      } catch (_) {
+        // Fall back to the legacy keys so a damaged snapshot is recoverable.
+      }
+    }
     _categories = _decodeItemList(
         LocalDatabaseService.getString(_categoriesKey), _defaultCategories);
     _typesByCategory = _decodeTypesMap(
@@ -201,16 +221,26 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
         jsonEncode(_categories.map((item) => item.toJson()).toList());
     final typesJson = jsonEncode(_typesByCategory.map((key, value) =>
         MapEntry(key, value.map((item) => item.toJson()).toList())));
-    try {
+    if (LocalDatabaseService.isSqliteAuthoritative) {
       await LocalDatabaseService.setScalarStringsAtomically(
         <String, String>{
           _categoriesKey: categoriesJson,
           _typesKey: typesJson,
         },
       );
-    } catch (_) {
-      _loadCatalog();
-      rethrow;
+    } else {
+      // A single snapshot is the supported fallback contract for stores that
+      // cannot transact two preference keys together.
+      await LocalDatabaseService.setString(
+        _catalogSnapshotKey,
+        jsonEncode(<String, Object>{
+          'categories': _categories.map((item) => item.toJson()).toList(),
+          'types': _typesByCategory.map((key, value) => MapEntry(
+                key,
+                value.map((item) => item.toJson()).toList(),
+              )),
+        }),
+      );
     }
   }
 
@@ -434,6 +464,20 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
             title:
                 AppLocalizations.of(context).text('manage_expense_categories'),
             items: _categories,
+            onCommit: _saveCatalog,
+            onRemoved: (name) {
+              _typesByCategory.remove(name);
+              if (selectedCategory == name) {
+                selectedCategory = null;
+                selectedExpenseType = null;
+              }
+            },
+            onArchived: (name) {
+              if (selectedCategory == name) {
+                selectedCategory = null;
+                selectedExpenseType = null;
+              }
+            },
             isUsed: (name) => widget.existingExpenses.any((expense) =>
                 expense.category.trim().toLowerCase() == name.toLowerCase()),
             onRenamed: (oldName, newName) {
@@ -445,7 +489,11 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
           );
         },
         save: (_, result) async {
-          if (result) await _saveCatalog();
+          if (!result) {
+            _loadCatalog();
+            selectedCategory = categoryBeforeEdit;
+            selectedExpenseType = typeBeforeEdit;
+          }
         },
       );
     } catch (error) {
@@ -485,6 +533,13 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
             title:
                 '${AppLocalizations.of(context).text('manage_expense_types')} - $category',
             items: items,
+            onCommit: _saveCatalog,
+            onRemoved: (name) {
+              if (selectedExpenseType == name) selectedExpenseType = null;
+            },
+            onArchived: (name) {
+              if (selectedExpenseType == name) selectedExpenseType = null;
+            },
             isUsed: (name) => widget.existingExpenses.any((expense) =>
                 expense.category.trim().toLowerCase() ==
                     category.toLowerCase() &&
@@ -497,7 +552,10 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
           );
         },
         save: (_, result) async {
-          if (result) await _saveCatalog();
+          if (!result) {
+            _loadCatalog();
+            selectedExpenseType = typeBeforeEdit;
+          }
         },
       );
     } catch (error) {
@@ -532,14 +590,42 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
     required BuildContext context,
     required String title,
     required List<_ExpenseCatalogItem> items,
+    required Future<void> Function() onCommit,
+    required void Function(String name) onRemoved,
+    required void Function(String name) onArchived,
     required bool Function(String name) isUsed,
     required void Function(String oldName, String newName) onRenamed,
   }) async {
     var changed = false;
-    await showDialog<void>(
+    var saving = false;
+    final committed = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setDialogState) {
+          Future<void> commit() async {
+            if (saving) return;
+            setDialogState(() => saving = true);
+            try {
+              if (changed) await onCommit();
+              if (dialogContext.mounted) {
+                Navigator.pop(dialogContext, true);
+              }
+            } catch (error) {
+              if (dialogContext.mounted) {
+                _showCatalogSaveFailure(
+                  dialogContext,
+                  error,
+                  onRetry: () => unawaited(commit()),
+                );
+              }
+            } finally {
+              if (dialogContext.mounted) {
+                setDialogState(() => saving = false);
+              }
+            }
+          }
+
           final active = items.where((item) => !item.archived).toList()
             ..sort((a, b) => a.en.compareTo(b.en));
           return AlertDialog(
@@ -589,8 +675,10 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
                                   if (isUsed(item.en)) {
                                     items[position] =
                                         item.copyWith(archived: true);
+                                    onArchived(item.en);
                                   } else {
                                     items.removeAt(position);
+                                    onRemoved(item.en);
                                   }
                                   changed = true;
                                   setDialogState(() {});
@@ -616,14 +704,15 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
                 child: Text(AppLocalizations.of(dialogContext).text('add')),
               ),
               FilledButton(
-                  onPressed: () => Navigator.pop(dialogContext),
-                  child: Text(AppLocalizations.of(dialogContext).text('done'))),
+                onPressed: saving ? null : commit,
+                child: Text(AppLocalizations.of(dialogContext).text('done')),
+              ),
             ],
           );
         },
       ),
     );
-    return changed;
+    return committed == true && changed;
   }
 
   bool _nameExists(List<_ExpenseCatalogItem> items, String name,

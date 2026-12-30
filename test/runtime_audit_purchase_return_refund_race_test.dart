@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
@@ -833,6 +835,55 @@ void main() {
       } else {
         expect(deltaRows.single.read<int>('pending_count'), 1);
         expect(deltaRows.single.read<int>('queue_count'), greaterThan(0));
+      }
+    },
+  );
+
+  test(
+    'purchase-return refund re-reads the receipt after a stale entitlement read',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _openRefundDrawer(store);
+      final returned = await _createPurchaseReturn(store);
+      const refundKey = 'r18-purchase-return-entitlement-barrier';
+      final staleCallerReachedBarrier = Completer<void>();
+      final releaseStaleCaller = Completer<void>();
+      purchaseReturnRefundEntitlementBarrierForTesting = () async {
+        if (!staleCallerReachedBarrier.isCompleted) {
+          staleCallerReachedBarrier.complete();
+          await releaseStaleCaller.future;
+        }
+      };
+
+      try {
+        final staleCaller = store.commerce.refundPurchaseReturnCash(
+          purchaseReturnId: returned.id,
+          amount: 40,
+          idempotencyKey: refundKey,
+          date: DateTime.utc(2026, 12, 20),
+        );
+        await staleCallerReachedBarrier.future;
+
+        // Let the winner commit after the stale caller's empty receipt read,
+        // but before that caller calculates refundable entitlement.
+        purchaseReturnRefundEntitlementBarrierForTesting = null;
+        final winner = await store.commerce.refundPurchaseReturnCash(
+          purchaseReturnId: returned.id,
+          amount: 40,
+          idempotencyKey: refundKey,
+          date: DateTime.utc(2026, 12, 20),
+        );
+        releaseStaleCaller.complete();
+        final staleResult = await staleCaller;
+
+        expect(winner, 40);
+        expect(staleResult, 40);
+        expect(await _refundRows(returned.id), hasLength(1));
+        expect(await _refundTotal(returned.id), 40);
+        expect(await _refundJournalCount(returned.id), 1);
+      } finally {
+        purchaseReturnRefundEntitlementBarrierForTesting = null;
+        if (!releaseStaleCaller.isCompleted) releaseStaleCaller.complete();
       }
     },
   );

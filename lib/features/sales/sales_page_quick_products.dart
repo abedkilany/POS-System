@@ -204,17 +204,28 @@ extension _SalesPageQuickProducts on _SalesPageState {
   void _loadQuickProductPages() {
     final raw =
         LocalDatabaseService.getString(_SalesPageState._quickPagesStorageKey);
-    if (raw == null || raw.trim().isEmpty) return;
+    if (raw == null || raw.trim().isEmpty) {
+      _quickPagesRevision = 0;
+      return;
+    }
     try {
       final decoded = jsonDecode(raw);
-      if (decoded is! List) return;
+      final rows = decoded is Map && decoded['version'] == 2
+          ? decoded['pages']
+          : decoded;
+      _quickPagesRevision =
+          decoded is Map && decoded['version'] == 2
+              ? (decoded['revision'] as num?)?.toInt() ?? 0
+              : 0;
+      if (rows is! List) return;
       _quickPages
         ..clear()
-        ..addAll(decoded
+        ..addAll(rows
             .whereType<Map<String, dynamic>>()
             .map(_QuickProductPage.fromJson));
     } catch (_) {
       _quickPages.clear();
+      _quickPagesRevision = 0;
     }
   }
 
@@ -337,10 +348,23 @@ extension _SalesPageQuickProducts on _SalesPageState {
     if (changed) unawaited(_saveQuickProductPages());
   }
 
-  Future<void> _saveQuickProductPages() =>
-      quickPagesWriter.save(
-        jsonEncode(_quickPages.map((page) => page.toJson()).toList()),
+  Future<void> _saveQuickProductPages() async {
+    final snapshot =
+        jsonEncode(_quickPages.map((page) => page.toJson()).toList());
+    try {
+      _quickPagesRevision = await quickPagesWriter.saveVersioned(
+        snapshot,
+        expectedRevision: _quickPagesRevision,
       );
+    } on QuickProductPagesConflict catch (error) {
+      _loadQuickProductPages();
+      if (!mounted) return;
+      setState(() {});
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error.toString())),
+      );
+    }
+  }
 
   Product? _productById(String id) {
     final product = widget.store.catalog.productById(id);

@@ -1,5 +1,9 @@
 part of 'app.dart';
 
+/// Enables the release-only automatic update route in focused widget witnesses.
+@visibleForTesting
+bool allowUpdateChecksInDebugModeForTesting = false;
+
 class _MainShellState extends State<MainShell> {
   int selectedIndex = 0;
   bool _drawerNavigationLocked = false;
@@ -125,7 +129,9 @@ class _MainShellState extends State<MainShell> {
   }
 
   Future<void> _checkForUpdates() async {
-    if (!kReleaseMode || !_updateService.isSupported || _checkingForUpdate) {
+    if ((!kReleaseMode && !allowUpdateChecksInDebugModeForTesting) ||
+        !_updateService.isSupported ||
+        _checkingForUpdate) {
       return;
     }
     final previousUpdate = _availableUpdate;

@@ -14,8 +14,9 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('replaying Settings host-transfer request creates two commands',
-      (tester) async {
+  testWidgets('replaying Settings host-transfer request keeps one intent', (
+    tester,
+  ) async {
     m03UseWideView(tester);
     final fixture = await m03OpenWidgetFixture(
       tester,
@@ -32,12 +33,16 @@ void main() {
       secret: 'r17-settings-transfer-replay',
     ).save();
 
-    await tester.pumpWidget(m03App(SettingsPage(
+    await tester.pumpWidget(
+      m03App(
+        SettingsPage(
       store: fixture.store,
       onLocaleChanged: (_) {},
       onThemeModeChanged: (_) {},
       themeMode: ThemeMode.light,
-    )));
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
     final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
     await tester.tap(find.text(tr.text('sync')).first);
@@ -51,41 +56,46 @@ void main() {
     await tester.pumpAndSettle();
 
     final transferChanges = fixture.store.sync.pendingChanges
-        .where((change) =>
+        .where(
+          (change) =>
             change.entityType == 'host_transfer' &&
-            change.operation == 'request')
+              change.operation == 'request',
+        )
         .toList(growable: false);
-    expect(transferChanges, hasLength(2));
-    expect(transferChanges.map((change) => change.id).toSet(), hasLength(2));
+    expect(transferChanges, hasLength(1));
+    expect(transferChanges.map((change) => change.id).toSet(), hasLength(1));
+    final requestIds = transferChanges
+        .map((change) => change.payload['requestId']?.toString())
+        .toSet();
+    expect(requestIds, hasLength(1));
+    expect(requestIds.single, isNotEmpty);
     expect(
-      transferChanges.every((change) =>
+      transferChanges.every(
+        (change) =>
           change.payload['reason'] ==
-          tr.text('user_requested_host_role_reason')),
+            tr.text('user_requested_host_role_reason'),
+      ),
       isTrue,
     );
     final matchingQueueItems = fixture.store.sync.pendingQueue
-        .where((item) => transferChanges.any((change) => change.id == item.changeId))
+        .where(
+          (item) => transferChanges.any((change) => change.id == item.changeId),
+        )
         .toList(growable: false);
-    expect(matchingQueueItems, hasLength(2));
+    expect(matchingQueueItems, hasLength(1));
 
-    final durableEvents = await fixture.database.customSelect(
+    final durableEvents = await fixture.database
+        .customSelect(
       "SELECT id FROM sync_events WHERE entity_type = 'host_transfer' AND operation = 'request' ORDER BY id",
-    ).get();
-    final durableQueueRow = await fixture.database.customSelect(
-      'SELECT value FROM settings WHERE key = ?',
-      variables: <Variable<Object>>[
-        const Variable<String>(SyncSqliteStore.syncQueueKey),
-      ],
-    ).getSingle();
-    final durableQueue = jsonDecode(durableQueueRow.read<String>('value'))
-        as List<dynamic>;
-    final durableTransferQueue = durableQueue
-        .whereType<Map<String, dynamic>>()
-        .where((item) => transferChanges.any(
-            (change) => item['changeId'] == change.id))
-        .toList(growable: false);
+        )
+        .get();
+    final durableTransferQueue = await fixture.database
+        .customSelect(
+          "SELECT change_id FROM sync_queue WHERE status = 'pending'",
+        )
+        .get();
 
-    expect(durableEvents, hasLength(2));
-    expect(durableTransferQueue, hasLength(2));
+    expect(durableEvents, hasLength(1));
+    expect(durableTransferQueue, hasLength(1));
   });
 }

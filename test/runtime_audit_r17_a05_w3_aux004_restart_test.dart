@@ -13,6 +13,7 @@ import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/product.dart';
 
 const _productId = 'r17-a05-w3-aux004-restart-product';
+const _pendingProductId = 'r17-a05-w3-aux004-restart-pending-product';
 
 Future<Map<String, Object?>> _productRow(VentioDriftDatabase db) async {
   final rows = await db.customSelect(
@@ -103,6 +104,19 @@ void main() {
       await activeStore!.runtime.initialize(hydrateHeavyData: false);
       await activeStore!.runtime.ensureHeavyDataLoaded(failOnError: true);
 
+      await activeStore!.catalog.addOrUpdateProduct(
+        Product(
+          id: _pendingProductId,
+          code: 'R17-A05-W3-RESTART-PENDING',
+          name: 'Pending tombstone after reopen',
+          price: 4,
+          cost: 2,
+          stock: 0,
+          category: 'Audit',
+        ),
+      );
+      await activeStore!.catalog.deleteProduct(_pendingProductId);
+
       final beforeCleanup = await _productRow(firstDb);
       expect(beforeCleanup['deleted_at'], deletedAt);
       final removed = await activeStore!.sync.cleanupSoftDeletedRecords(
@@ -113,7 +127,22 @@ void main() {
         activeStore!.catalog.products.any((item) => item.id == _productId),
         isFalse,
       );
-      expect(await _productRow(firstDb), equals(beforeCleanup));
+      expect(
+        await firstDb.customSelect(
+          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).getSingle().then((row) => row.read<int>('c')),
+        0,
+      );
+      expect(
+        await firstDb.customSelect(
+          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>(_pendingProductId),
+          ],
+        ).getSingle().then((row) => row.read<int>('c')),
+        1,
+      );
 
       await _closeStore(activeStore);
       activeStore = null;
@@ -126,12 +155,32 @@ void main() {
       await activeStore!.runtime.initialize(hydrateHeavyData: false);
       await activeStore!.runtime.ensureHeavyDataLoaded(failOnError: true);
 
-      expect(await _productRow(reopenedDb), equals(beforeCleanup));
-      final restoredTombstone = activeStore!.catalog.products.singleWhere(
-        (item) => item.id == _productId,
+      expect(
+        await reopenedDb.customSelect(
+          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).getSingle().then((row) => row.read<int>('c')),
+        0,
       );
-      expect(restoredTombstone.isDeleted, isTrue);
-      expect(restoredTombstone.deletedAt?.toIso8601String(), deletedAt);
+      expect(
+        activeStore!.catalog.products.any((item) => item.id == _productId),
+        isFalse,
+      );
+      expect(
+        activeStore!.catalog.products.any(
+          (item) => item.id == _pendingProductId && item.isDeleted,
+        ),
+        isTrue,
+      );
+      expect(
+        await reopenedDb.customSelect(
+          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>(_pendingProductId),
+          ],
+        ).getSingle().then((row) => row.read<int>('c')),
+        1,
+      );
     },
   );
 }

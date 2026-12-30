@@ -1,0 +1,100 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/app.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+const MethodChannel _windowLifecycle = MethodChannel('ventio/window_lifecycle');
+const StandardMethodCodec _codec = StandardMethodCodec();
+
+Future<ByteData?> _nativeCall(String method) =>
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .handlePlatformMessage(
+      _windowLifecycle.name,
+      _codec.encodeMethodCall(MethodCall(method)),
+      null,
+    );
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets(
+    'AUX-058: overlapping close requests share one drain and injected store remains externally owned',
+    (tester) async {
+      final fixture = await tester.runAsync(M03Fixture.open);
+      final readyToRelease = Completer<void>();
+      final release = Completer<void>();
+      var allowCloseCount = 0;
+      addTearDown(() async {
+        if (!release.isCompleted) release.complete();
+        await tester.pumpWidget(const SizedBox.shrink());
+        await fixture!.close();
+      });
+      SqliteMigrationManager.useDatabaseForTesting(fixture!.database);
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(_windowLifecycle, (call) async {
+        if (call.method == 'allowClose') {
+          allowCloseCount++;
+          if (!readyToRelease.isCompleted) readyToRelease.complete();
+          await release.future;
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(_windowLifecycle, null),
+      );
+
+      await tester.pumpWidget(VentioApp(store: fixture.store));
+      await tester.pump();
+      final first = _nativeCall('requestClose');
+      await readyToRelease.future;
+      final second = _nativeCall('requestClose');
+      expect(allowCloseCount, 1);
+      release.complete();
+      await first;
+      await second;
+      expect(allowCloseCount, 1);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      expect(fixture.store.runtime.isReady, isTrue);
+    },
+  );
+
+  testWidgets(
+    'AUX-058 failure_atomicity: cancelled authenticated close preserves the mounted app and database',
+    (tester) async {
+      final fixture = await tester.runAsync(M03Fixture.open);
+      var cancelCloseCount = 0;
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await fixture!.close();
+      });
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(_windowLifecycle, (call) async {
+        if (call.method == 'cancelClose') cancelCloseCount++;
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(_windowLifecycle, null),
+      );
+
+      await tester.pumpWidget(VentioApp(
+        store: fixture!.store,
+        exitGuard: () async => false,
+      ));
+      await tester.pump();
+      await _nativeCall('requestClose');
+
+      expect(cancelCloseCount, 1);
+      expect(find.byType(MaterialApp), findsOneWidget);
+      expect(fixture.store.runtime.isReady, isTrue);
+    },
+  );
+}

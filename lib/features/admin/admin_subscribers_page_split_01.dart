@@ -445,10 +445,22 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
     );
     if (confirmed != true) return;
     final cache = AccountAuthCache.load();
-    final result = await _service.deleteAdminSubscriber(
-      adminToken: _platformAccessToken(cache),
-      subscriber: subscriber,
-    );
+    late final AccountAuthResult result;
+    try {
+      result = await _service.deleteAdminSubscriber(
+        adminToken: _platformAccessToken(cache),
+        subscriber: subscriber,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Delete result could not be confirmed: $error'),
+        ),
+      );
+      await _load();
+      return;
+    }
     if (!mounted) return;
     if (!result.ok) {
       ScaffoldMessenger.of(context)
@@ -499,11 +511,22 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
     reasonController.dispose();
     if (confirmed != true || !mounted) return;
     final cache = AccountAuthCache.load();
-    final result = await _service.createAdminPasswordReset(
-      adminToken: _platformAccessToken(cache),
-      subscriber: subscriber,
-      reason: reason,
-    );
+    late final AccountAuthResult result;
+    try {
+      result = await _service.createAdminPasswordReset(
+        adminToken: _platformAccessToken(cache),
+        subscriber: subscriber,
+        reason: reason,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Reset request result could not be confirmed: $error'),
+        ),
+      );
+      return;
+    }
     if (!mounted) return;
     if (!result.ok) {
       ScaffoldMessenger.of(context)

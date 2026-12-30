@@ -60,13 +60,15 @@ extension _AppStoreSplitStartupMigrations on AppStore {
           // A failed first Snapshot must never restore a remembered local
           // session from partially imported data. Keep the device behind the
           // connection gate until a new Snapshot completes and is verified.
+          await LocalDatabaseService.setScalarStringsAtomically(
+            <String, String>{
+              AppStore._activeUserKey: '',
+              AppStore._rememberLoginKey: 'false',
+            },
+          );
+          // Publish the session change only after both durable keys commit.
           _activeUser = null;
           _rememberLogin = false;
-          await LocalDatabaseService.setString(AppStore._activeUserKey, '');
-          await LocalDatabaseService.setString(
-            AppStore._rememberLoginKey,
-            'false',
-          );
         }
         _syncSequence = _loadSyncSequence();
 

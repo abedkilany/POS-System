@@ -156,6 +156,7 @@ void main() {
     expect(await deletedAt('2026-01'), '');
     expect(await deletedAt('2026-02'), 'missing');
     await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
+    await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
     expect(await deletedAt('2026-01'), isNotEmpty);
     expect(await deletedAt('2026-02'), isNotEmpty);
     final receivedJournalCount = await receiverDb.customSelect(

@@ -81,67 +81,20 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   Future<_DirectMonitoringSnapshot> _loadAndAdoptDirectDevices(
       VpsControlPlaneSettings controlPlaneSettings) async {
     final service = _controlPlaneService;
-    var result = await service.listDevicesWithLimit(
+    final result = await service.listDevicesWithLimit(
       controlPlaneSettings,
       storeIdOverride: widget.storeIdOverride,
       branchIdOverride: widget.branchIdOverride,
     );
-    var devices = result.devices;
-    final repaired = await _repairLegacyDirectDeviceLinks(
-        service, controlPlaneSettings, devices);
-    if (repaired) {
-      result = await service.listDevicesWithLimit(
-        controlPlaneSettings,
-        storeIdOverride: widget.storeIdOverride,
-        branchIdOverride: widget.branchIdOverride,
-      );
-      devices = result.devices;
+    final devices = result.devices;
+    if (result.readSucceeded) {
+      await _adoptDirectRegistryDevices(devices);
     }
-    await _adoptDirectRegistryDevices(devices);
     return _DirectMonitoringSnapshot(
       devices: devices,
       limit: result.limit ??
           _localClientDeviceLimitStatus(store, LanSyncSettings.load()),
     );
-  }
-
-  Future<bool> _repairLegacyDirectDeviceLinks(
-    DirectControlPlaneService service,
-    VpsControlPlaneSettings controlPlaneSettings,
-    List<DirectDeviceStatus> devices,
-  ) async {
-    // Monitoring may read Direct state without granting mutation rights.
-    if (!store.security.hasPermission(AppPermission.syncManage)) return false;
-    final identity = store.runtime.identity;
-    if (!identity.isHost) return false;
-    final hostDeviceId = store.sync.deviceId.trim();
-    if (hostDeviceId.isEmpty) return false;
-
-    final lanSettings = LanSyncSettings.load();
-    final trustedDeviceIds = <String>{
-      ...lanSettings.pairedDevices.keys.map((id) => id.trim()),
-      ...lanSettings.hostRegistry.keys.map((id) => id.trim()),
-    }..removeWhere((id) => id.isEmpty);
-
-    final repairIds = devices
-        .where((device) {
-          final deviceId = device.deviceId.trim();
-          if (deviceId.isEmpty || deviceId == hostDeviceId) return false;
-          if (!trustedDeviceIds.contains(deviceId)) return false;
-          if (device.revoked || device.role.trim().toLowerCase() == 'host') {
-            return false;
-          }
-          return device.hostDeviceId.trim().isEmpty;
-        })
-        .map((device) => device.deviceId.trim())
-        .toSet();
-
-    if (repairIds.isEmpty) return false;
-    final result = await service.repairLegacyDirectDeviceLinks(
-      controlPlaneSettings,
-      clientDeviceIds: repairIds,
-    );
-    return result.ok;
   }
 
   Future<void> _adoptDirectRegistryDevices(
@@ -153,48 +106,53 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
     final hostDeviceId = store.sync.deviceId.trim();
     if (hostDeviceId.isEmpty) return;
 
-    final loadedSettings = LanSyncSettings.load();
-    var settings = loadedSettings.withMigratedHostRegistry(hostDeviceId);
-    var changed =
-        settings.hostRegistry.length != loadedSettings.hostRegistry.length;
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${identity.storeId}:${identity.branchId}:$hostDeviceId',
+      () async {
+        final loadedSettings = LanSyncSettings.load();
+        var settings = loadedSettings.withMigratedHostRegistry(hostDeviceId);
+        var changed =
+            settings.hostRegistry.length != loadedSettings.hostRegistry.length;
 
-    for (final device in devices) {
-      final clientDeviceId = device.deviceId.trim();
-      if (clientDeviceId.isEmpty || clientDeviceId == hostDeviceId) continue;
-      if (device.revoked || device.role.trim().toLowerCase() == 'host') {
-        continue;
-      }
+        for (final device in devices) {
+          final clientDeviceId = device.deviceId.trim();
+          if (clientDeviceId.isEmpty || clientDeviceId == hostDeviceId) continue;
+          if (device.revoked || device.role.trim().toLowerCase() == 'host') {
+            continue;
+          }
 
-      final peerDeviceName = device.deviceName.trim();
-      final before = settings.hostRegistry[clientDeviceId];
-      if (before != null) {
-        final registry = <String, HostRegistryDevice>{...settings.hostRegistry};
-        final updated = before.copyWith(
-          deviceName:
-              peerDeviceName.isNotEmpty ? peerDeviceName : before.deviceName,
-          lastSeenAt: device.lastSeenAt ?? before.lastSeenAt,
-        );
-        registry[clientDeviceId] = updated;
-        settings = settings.copyWith(hostRegistry: Map.unmodifiable(registry));
-        if (updated.deviceName != before.deviceName ||
-            updated.lastSeenAt != before.lastSeenAt) {
+          final peerDeviceName = device.deviceName.trim();
+          final before = settings.hostRegistry[clientDeviceId];
+          if (before != null) {
+            final registry = <String, HostRegistryDevice>{...settings.hostRegistry};
+            final updated = before.copyWith(
+              deviceName:
+                  peerDeviceName.isNotEmpty ? peerDeviceName : before.deviceName,
+              lastSeenAt: device.lastSeenAt ?? before.lastSeenAt,
+            );
+            registry[clientDeviceId] = updated;
+            settings = settings.copyWith(hostRegistry: Map.unmodifiable(registry));
+            if (updated.deviceName != before.deviceName ||
+                updated.lastSeenAt != before.lastSeenAt) {
+              changed = true;
+            }
+            continue;
+          }
+
+          if (device.hostDeviceId.trim() != hostDeviceId) continue;
+          settings = settings.withDirectPairedHostRegistryDevice(
+            hostDeviceId: hostDeviceId,
+            clientDeviceId: clientDeviceId,
+            deviceToken: '',
+            deviceName: peerDeviceName,
+            pairedAt: device.lastSeenAt ?? DateTime.now(),
+          );
           changed = true;
         }
-        continue;
-      }
 
-      if (device.hostDeviceId.trim() != hostDeviceId) continue;
-      settings = settings.withDirectPairedHostRegistryDevice(
-        hostDeviceId: hostDeviceId,
-        clientDeviceId: clientDeviceId,
-        deviceToken: '',
-        deviceName: peerDeviceName,
-        pairedAt: device.lastSeenAt ?? DateTime.now(),
-      );
-      changed = true;
-    }
-
-    if (changed) await settings.save();
+        if (changed) await settings.save();
+      },
+    );
   }
 
   Future<void> _refresh() async {
@@ -207,21 +165,34 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   }
 
   Future<void> _toggleSuspend(String deviceId, bool suspended) async {
+    store.security.requirePermission(AppPermission.syncManage);
     final shouldResume = suspended;
-    if (shouldResume) {
-      await SyncDeviceAccessStore.resume(deviceId);
-    } else {
-      await SyncDeviceAccessStore.suspend(deviceId);
-    }
-
     final controlPlaneSettings = VpsControlPlaneSettings.load();
     if (controlPlaneSettings.isConfigured) {
-      await _controlPlaneService.setDeviceSuspended(
+      final result = await _controlPlaneService.setDeviceSuspended(
         controlPlaneSettings,
         deviceId,
         suspended: !shouldResume,
       );
+      if (!result.ok) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: SelectableText(result.message)),
+          );
+        }
+        return;
+      }
     }
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${store.runtime.identity.storeId}:${store.runtime.identity.branchId}:${store.sync.deviceId}',
+      () async {
+        if (shouldResume) {
+          await SyncDeviceAccessStore.resume(deviceId);
+        } else {
+          await SyncDeviceAccessStore.suspend(deviceId);
+        }
+      },
+    );
 
     if (mounted) setState(() {});
   }
@@ -256,6 +227,7 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   }
 
   Future<void> _deleteDevice(String deviceId) async {
+    store.security.requirePermission(AppPermission.syncManage);
     final tr = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
@@ -281,13 +253,28 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
             '')
         .trim();
 
-    await SyncDeviceAccessStore.markWipePending(deviceId,
-        deviceToken: deletedDeviceToken);
-
     final controlPlaneSettings = VpsControlPlaneSettings.load();
     if (controlPlaneSettings.isConfigured) {
-      await _controlPlaneService.revokeDevice(controlPlaneSettings, deviceId);
+      final result = await _controlPlaneService.revokeDevice(
+        controlPlaneSettings,
+        deviceId,
+      );
+      if (!result.ok) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: SelectableText(result.message)),
+          );
+        }
+        return;
+      }
     }
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${store.runtime.identity.storeId}:${store.runtime.identity.branchId}:${store.sync.deviceId}',
+      () => SyncDeviceAccessStore.markWipePending(
+        deviceId,
+        deviceToken: deletedDeviceToken,
+      ),
+    );
 
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -296,6 +283,7 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   }
 
   Future<void> _permanentDeleteDevice(String deviceId) async {
+    store.security.requirePermission(AppPermission.syncManage);
     final tr = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
@@ -314,12 +302,25 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
     );
     if (confirmed != true) return;
 
-    await _permanentlyDeleteDeviceRecord(deviceId);
     final controlPlaneSettings = VpsControlPlaneSettings.load();
     if (controlPlaneSettings.isConfigured) {
-      await _controlPlaneService.deleteDeviceRecord(
-          controlPlaneSettings, deviceId);
+      final result = await _controlPlaneService.deleteDeviceRecord(
+        controlPlaneSettings,
+        deviceId,
+      );
+      if (!result.ok) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: SelectableText(result.message)),
+          );
+        }
+        return;
+      }
     }
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${store.runtime.identity.storeId}:${store.runtime.identity.branchId}:${store.sync.deviceId}',
+      () => _permanentlyDeleteDeviceRecord(deviceId),
+    );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(tr.text('sync_device_permanently_deleted'))));

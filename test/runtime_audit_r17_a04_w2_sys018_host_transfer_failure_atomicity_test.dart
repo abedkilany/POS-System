@@ -10,7 +10,8 @@ import 'package:ventio/models/app_identity.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
-  test('R17 SYS-018 host transfer queue persistence failure exposes split',
+  test(
+    'R17 SYS-018 host transfer queue persistence failure exposes split',
       () async {
     final fixture = await M03Fixture.open(
       role: DeviceRole.client,
@@ -28,9 +29,8 @@ void main() {
     ).save();
     await fixture.database.customStatement('''
       CREATE TRIGGER r17_fail_host_transfer_queue_write
-      BEFORE INSERT ON settings
-      WHEN NEW.key = '${SyncSqliteStore.syncQueueKey}'
-        AND NEW.value LIKE '%"status":"pending"%'
+      BEFORE INSERT ON sync_queue
+      WHEN NEW.status = 'pending'
       BEGIN
         SELECT RAISE(ABORT, 'R17 injected host transfer queue failure');
       END;
@@ -40,45 +40,44 @@ void main() {
       fixture.store.sync.requestHostTransfer(
         reason: 'R17 queue failure boundary',
       ),
-      throwsA(predicate<Object>((error) =>
-          error.toString().contains('R17 injected host transfer queue failure'))),
+        throwsA(
+          predicate<Object>(
+            (error) => error.toString().contains(
+              'R17 injected host transfer queue failure',
+            ),
+          ),
+        ),
     );
 
-    final requestRow = await fixture.database.customSelect(
-      'SELECT value FROM settings WHERE key = ?',
+      final requestRows = await fixture.database
+          .customSelect(
+            'SELECT value FROM local_key_values WHERE key = ?',
       variables: const <Variable<Object>>[
         Variable<String>('host_transfer_request_v1'),
       ],
-    ).getSingle();
-    final queueRows = await fixture.database.customSelect(
-      'SELECT value FROM settings WHERE key = ?',
-      variables: <Variable<Object>>[
-        const Variable<String>(SyncSqliteStore.syncQueueKey),
-      ],
-    ).get();
-    final request =
-        jsonDecode(requestRow.read<String>('value')) as Map<String, dynamic>;
-    final durableQueue = queueRows.isEmpty
-        ? <dynamic>[]
-        : jsonDecode(queueRows.single.read<String>('value')) as List<dynamic>;
-    final memoryChange = fixture.store.sync.changes.lastWhere(
+          )
+          .getSingle();
+      final durableEvents = await fixture.database
+          .customSelect(
+            "SELECT id FROM sync_events WHERE entity_type = 'host_transfer' AND operation = 'request'",
+          )
+          .get();
+      final durableQueue = await fixture.database
+          .customSelect("SELECT id FROM sync_queue WHERE status = 'pending'")
+          .get();
+
+      expect(requestRows, isEmpty);
+      expect(durableEvents, isEmpty);
+      expect(durableQueue, isEmpty);
+      expect(
+        fixture.store.sync.changes.where(
       (change) =>
           change.entityType == 'host_transfer' &&
           change.operation == 'request',
+        ),
+        isEmpty,
     );
-
-    expect(request['status'], 'pending');
-    expect(request['reason'], 'R17 queue failure boundary');
-    expect(
-      fixture.store.sync.pendingQueue
-          .any((item) => item.changeId == memoryChange.id),
-      isTrue,
-    );
-    expect(
-      durableQueue.any((item) =>
-          (item as Map<String, dynamic>)['changeId'] == memoryChange.id),
-      isFalse,
-    );
+      expect(fixture.store.sync.pendingQueue, isEmpty);
     final settingsActions = File(
       'lib/features/settings/settings_page_sync_pairing_actions.dart',
     ).readAsStringSync();
@@ -86,6 +85,10 @@ void main() {
       settingsActions.indexOf('Future<void> _requestHostTransfer()'),
       settingsActions.indexOf('Future<void> _approveHostTransferFromUi()'),
     );
-    expect(requestHostTransfer, contains('widget.store.sync.requestHostTransfer('));
-  });
+      expect(
+        requestHostTransfer,
+        contains('widget.store.sync.requestHostTransfer('),
+      );
+    },
+  );
 }

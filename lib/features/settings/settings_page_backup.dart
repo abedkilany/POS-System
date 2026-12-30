@@ -4,6 +4,16 @@ class SettingsBackupActions {
   static Future<void> publishImportedSnapshotToActiveTransport(
     ApplicationSession store, {
     Future<UnifiedSyncResult> Function()? runActiveSync,
+  }) async {
+    await publishImportedSnapshotToActiveTransportWithStatus(
+      store,
+      runActiveSync: runActiveSync,
+    );
+  }
+
+  static Future<UnifiedSyncResult?> publishImportedSnapshotToActiveTransportWithStatus(
+    ApplicationSession store, {
+    Future<UnifiedSyncResult> Function()? runActiveSync,
   }) =>
       _publishImportedSnapshotToDirectIfNeeded(
         store,
@@ -106,17 +116,22 @@ class SettingsBackupActions {
 
       await store.recovery
           .importBackupJson(rawJson, selectedSectionIds: selectedSections);
-      await publishImportedSnapshotToActiveTransport(store);
+      final publication =
+          await publishImportedSnapshotToActiveTransportWithStatus(store);
       final postRestoreHealth =
           await Phase10HealthService(store).run(deep: true);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(postRestoreHealth.criticalCount == 0
-              ? tr.text('backup_imported_health_verified')
-              : tr.format('backup_imported_health_warning', {
-                  'count': postRestoreHealth.criticalCount,
-                })),
+          content: Text(publication == null
+              ? (postRestoreHealth.criticalCount == 0
+                  ? tr.text('backup_imported_health_verified')
+                  : tr.format('backup_imported_health_warning', {
+                      'count': postRestoreHealth.criticalCount,
+                    }))
+              : publication.ok
+                  ? 'Backup restored locally. Direct peer delivery still needs peer readback.'
+                  : 'Backup restored locally. Direct peer delivery is unconfirmed: ${publication.message}'),
         ),
       );
     } catch (error) {

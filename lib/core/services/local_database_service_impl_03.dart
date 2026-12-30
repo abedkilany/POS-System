@@ -2,9 +2,60 @@ part of 'local_database_service.dart';
 
 extension _LocalDatabaseServiceImplPart3
     on _LocalDatabaseServiceImplementation {
+  Future<void> commitSyncStateWithValues({
+    required List<SyncChange> changeUpserts,
+    required List<SyncQueueItem> queueUpserts,
+    required Map<String, String> scalarValues,
+  }) async {
+    final db = SqliteMigrationManager.database;
+    if (!_sqliteReady || db == null) {
+      await upsertSyncChanges(changeUpserts);
+      await upsertSyncQueueItems(queueUpserts);
+      for (final entry in scalarValues.entries) {
+        await setString(entry.key, entry.value);
+      }
+      return;
+    }
+    await db.transaction(() async {
+      await SyncSqliteStore.upsertSyncChanges(db, changeUpserts);
+      await SyncSqliteStore.upsertSyncQueueItems(db, queueUpserts);
+      for (final entry in scalarValues.entries) {
+        if (SyncSqliteStore.isSqliteBackedKey(entry.key)) {
+          await SyncSqliteStore.saveKeyJson(db, entry.key, entry.value);
+        } else {
+          await db.customInsert(
+            '''
+            INSERT OR REPLACE INTO settings (key, value, updated_at)
+            VALUES (?, ?, ?)
+            ''',
+            variables: <Variable<Object>>[
+              Variable<String>(entry.key),
+              Variable<String>(entry.value),
+              Variable<String>(DateTime.now().toUtc().toIso8601String()),
+            ],
+          );
+          await db.customInsert(
+            '''
+            INSERT OR REPLACE INTO local_key_values (key, value, updated_at)
+            VALUES (?, ?, ?)
+            ''',
+            variables: <Variable<Object>>[
+              Variable<String>(entry.key),
+              Variable<String>(entry.value),
+              Variable<String>(DateTime.now().toUtc().toIso8601String()),
+            ],
+          );
+        }
+      }
+    });
+    _sqliteMirror.addAll(scalarValues);
+  }
+
   Future<void> upsertBusinessEntityJson(
-      String key, Map<String, dynamic> payloadJson,
-      {int? sortIndex}) async {
+    String key,
+    Map<String, dynamic> payloadJson, {
+    int? sortIndex,
+  }) async {
     await upsertBusinessEntityJsons(
       key,
       <Map<String, dynamic>>[payloadJson],
@@ -89,15 +140,18 @@ extension _LocalDatabaseServiceImplPart3
     await db.transaction(() async {
       for (final id in queueDeletes) {
         await db.customStatement(
-          'DELETE FROM sync_queue WHERE id = ?', <Object?>[id],
+          'DELETE FROM sync_queue WHERE id = ?',
+          <Object?>[id],
         );
       }
       for (final id in changeDeletes) {
         await db.customStatement(
-          'DELETE FROM pending_sync_changes WHERE event_id = ?', <Object?>[id],
+          'DELETE FROM pending_sync_changes WHERE event_id = ?',
+          <Object?>[id],
         );
         await db.customStatement(
-          'DELETE FROM sync_events WHERE id = ?', <Object?>[id],
+          'DELETE FROM sync_events WHERE id = ?',
+          <Object?>[id],
         );
       }
       await SyncSqliteStore.upsertSyncChanges(db, changeUpserts);
@@ -121,7 +175,9 @@ extension _LocalDatabaseServiceImplPart3
       if (recoveryKey.isNotEmpty) {
         final cleanRecoveryKey = recoveryKey.toUpperCase();
         await _secureStorage.write(
-            key: _secureRecoveryKeyKey, value: cleanRecoveryKey);
+          key: _secureRecoveryKeyKey,
+          value: cleanRecoveryKey,
+        );
         _secureStringMirror[_secureRecoveryKeyKey] = cleanRecoveryKey;
       }
       await _writeRawScalarValueImmediate(key, _sanitizeAppIdentityJson(value));
@@ -230,15 +286,18 @@ extension _LocalDatabaseServiceImplPart3
 
   Future<void> setScalarStringsAtomically(Map<String, String> values) async {
     final staged = Map<String, String>.of(values);
-    if (staged.keys.any((key) =>
+    if (staged.keys.any(
+      (key) =>
         key == _appIdentityKey ||
         SyncSqliteStore.isSqliteBackedKey(key) ||
-        BusinessSqliteStore.isTypedEntityKey(key))) {
+          BusinessSqliteStore.isTypedEntityKey(key),
+    )) {
       throw ArgumentError('Only ordinary scalar settings can be grouped.');
     }
     final db = SqliteMigrationManager.database;
     if (_memoryStore == null && _webStore == null && _sqliteReady) {
-      if (db == null) throw StateError('SQLite settings database is unavailable.');
+      if (db == null)
+        throw StateError('SQLite settings database is unavailable.');
       await db.transaction(() async {
         for (final entry in staged.entries) {
           await BusinessSqliteStore.saveKeyJson(db, entry.key, entry.value);
@@ -289,7 +348,9 @@ extension _LocalDatabaseServiceImplPart3
       if (db != null) {
         if (SyncSqliteStore.isSqliteBackedKey(key)) {
           await setString(
-              key, key == SyncSqliteStore.syncSequenceKey ? '0' : '[]');
+            key,
+            key == SyncSqliteStore.syncSequenceKey ? '0' : '[]',
+          );
         } else {
           await BusinessSqliteStore.deleteKey(db, key);
           _sqliteMirror.remove(key);
@@ -316,7 +377,9 @@ extension _LocalDatabaseServiceImplPart3
     required String sourceModule,
   }) async {
     final db = SqliteMigrationManager.database;
-    if (_memoryStore == null && _webStore == null && _sqliteReady &&
+    if (_memoryStore == null &&
+        _webStore == null &&
+        _sqliteReady &&
         key != _appIdentityKey) {
       if (db == null) {
         throw StateError('SQLite settings database is unavailable.');
@@ -350,7 +413,9 @@ extension _LocalDatabaseServiceImplPart3
         );
       });
       if (SyncSqliteStore.isSqliteBackedKey(key)) {
-        _sqliteMirror[key] = key == SyncSqliteStore.syncSequenceKey ? '0' : '[]';
+        _sqliteMirror[key] = key == SyncSqliteStore.syncSequenceKey
+            ? '0'
+            : '[]';
       } else {
         _sqliteMirror.remove(key);
       }
@@ -411,10 +476,16 @@ extension _LocalDatabaseServiceImplPart3
     if (_sqliteReady && db != null) {
       await BusinessSqliteStore.clear(db);
       await SyncSqliteStore.saveKeyJson(
-          db, SyncSqliteStore.syncChangesKey, '[]');
+        db,
+        SyncSqliteStore.syncChangesKey,
+        '[]',
+      );
       await SyncSqliteStore.saveKeyJson(db, SyncSqliteStore.syncQueueKey, '[]');
       await SyncSqliteStore.saveKeyJson(
-          db, SyncSqliteStore.syncSequenceKey, '0');
+        db,
+        SyncSqliteStore.syncSequenceKey,
+        '0',
+      );
       await db.customUpdate('DELETE FROM app_logs');
       // Phase 6 audit history is append-only and intentionally survives
       // data resets/restores. The reset/restore action is appended separately.
@@ -441,7 +512,8 @@ extension _LocalDatabaseServiceImplPart3
   }
 
   Future<void> runSqliteAuthoritativeTransaction(
-      Future<void> Function() action) async {
+    Future<void> Function() action,
+  ) async {
     final db = SqliteMigrationManager.database;
     if (db == null || !_sqliteReady) {
       await action();
@@ -481,8 +553,10 @@ extension _LocalDatabaseServiceImplPart3
   }
 
   Future<void> replaceBusinessEntityJsonListImmediate(
-      String key, List<Map<String, dynamic>> payloads,
-      {List<int?>? sortIndices}) async {
+    String key,
+    List<Map<String, dynamic>> payloads, {
+    List<int?>? sortIndices,
+  }) async {
     var orderedPayloads = payloads;
     if (sortIndices != null && sortIndices.length == payloads.length) {
       final entries = <({Map<String, dynamic> payload, int? sortIndex})>[];
@@ -494,8 +568,9 @@ extension _LocalDatabaseServiceImplPart3
         final bIndex = b.sortIndex ?? 1 << 30;
         return aIndex.compareTo(bIndex);
       });
-      orderedPayloads =
-          entries.map((item) => item.payload).toList(growable: false);
+      orderedPayloads = entries
+          .map((item) => item.payload)
+          .toList(growable: false);
     }
     final encoded = jsonEncode(orderedPayloads);
     final memory = _memoryStore;
@@ -516,8 +591,9 @@ extension _LocalDatabaseServiceImplPart3
   }
 
   Future<void> replaceWarehouseInventoryRowsImmediate(
-      List<Map<String, dynamic>> rows,
-      {bool allowNegativeStock = false}) async {
+    List<Map<String, dynamic>> rows, {
+    bool allowNegativeStock = false,
+  }) async {
     if (!allowNegativeStock) {
       for (final row in rows) {
         final quantity = _doubleValue(row['quantity'], fallback: 0);
@@ -551,33 +627,46 @@ extension _LocalDatabaseServiceImplPart3
         variables: <Variable<Object>>[
           Variable<String>(row['id']?.toString() ?? ''),
           Variable<String>(
-              row['storeId']?.toString() ?? row['store_id']?.toString() ?? ''),
-          Variable<String>(row['branchId']?.toString() ??
+            row['storeId']?.toString() ?? row['store_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['branchId']?.toString() ??
               row['branch_id']?.toString() ??
-              'main'),
-          Variable<String>(row['warehouseId']?.toString() ??
+                'main',
+          ),
+          Variable<String>(
+            row['warehouseId']?.toString() ??
               row['warehouse_id']?.toString() ??
-              ''),
-          Variable<String>(row['productId']?.toString() ??
-              row['product_id']?.toString() ??
-              ''),
+                '',
+          ),
+          Variable<String>(
+            row['productId']?.toString() ?? row['product_id']?.toString() ?? '',
+          ),
           Variable<double>(_doubleValue(row['quantity'], fallback: 0)),
           Variable<int>(_intValue(row['version'], fallback: 1)),
-          Variable<String>(row['createdAt']?.toString() ??
+          Variable<String>(
+            row['createdAt']?.toString() ??
               row['created_at']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['updatedAt']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['updatedAt']?.toString() ??
               row['updated_at']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['deviceId']?.toString() ??
-              row['device_id']?.toString() ??
-              ''),
-          Variable<String>(row['syncStatus']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['deviceId']?.toString() ?? row['device_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['syncStatus']?.toString() ??
               row['sync_status']?.toString() ??
-              'synced'),
-          Variable<String>(row['lastModifiedByDeviceId']?.toString() ??
+                'synced',
+          ),
+          Variable<String>(
+            row['lastModifiedByDeviceId']?.toString() ??
               row['last_modified_by_device_id']?.toString() ??
-              ''),
+                '',
+          ),
         ],
       );
     }
@@ -610,49 +699,71 @@ extension _LocalDatabaseServiceImplPart3
         variables: <Variable<Object>>[
           Variable<String>(row['id']?.toString() ?? ''),
           Variable<String>(
-              row['storeId']?.toString() ?? row['store_id']?.toString() ?? ''),
-          Variable<String>(row['branchId']?.toString() ??
+            row['storeId']?.toString() ?? row['store_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['branchId']?.toString() ??
               row['branch_id']?.toString() ??
-              'main'),
-          Variable<String>(row['operationType']?.toString() ??
+                'main',
+          ),
+          Variable<String>(
+            row['operationType']?.toString() ??
               row['operation_type']?.toString() ??
-              ''),
-          Variable<String>(row['documentType']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['documentType']?.toString() ??
               row['document_type']?.toString() ??
-              ''),
-          Variable<String>(row['documentId']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['documentId']?.toString() ??
               row['document_id']?.toString() ??
-              ''),
-          Variable<String>(row['movementGroupId']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['movementGroupId']?.toString() ??
               row['movement_group_id']?.toString() ??
-              ''),
-          Variable<String>(row['idempotencyKey']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['idempotencyKey']?.toString() ??
               row['idempotency_key']?.toString() ??
-              ''),
+                '',
+          ),
           Variable<String>(row['status']?.toString() ?? 'pending'),
-          Variable<String>(row['createdAt']?.toString() ??
+          Variable<String>(
+            row['createdAt']?.toString() ??
               row['created_at']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['startedAt']?.toString() ??
-              row['started_at']?.toString() ??
-              ''),
-          Variable<String>(row['updatedAt']?.toString() ??
-              row['updated_at']?.toString() ??
-              ''),
-          Variable<String>(row['completedAt']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['startedAt']?.toString() ?? row['started_at']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['updatedAt']?.toString() ?? row['updated_at']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['completedAt']?.toString() ??
               row['completed_at']?.toString() ??
-              ''),
-          Variable<String>(row['failureReason']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['failureReason']?.toString() ??
               row['failure_reason']?.toString() ??
-              ''),
-          Variable<int>(_intValue(row['attemptCount'] ?? row['attempt_count'],
-              fallback: 0)),
-          Variable<String>(row['deviceId']?.toString() ??
-              row['device_id']?.toString() ??
-              ''),
-          Variable<String>(row['lastModifiedByDeviceId']?.toString() ??
+                '',
+          ),
+          Variable<int>(
+            _intValue(row['attemptCount'] ?? row['attempt_count'], fallback: 0),
+          ),
+          Variable<String>(
+            row['deviceId']?.toString() ?? row['device_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['lastModifiedByDeviceId']?.toString() ??
               row['last_modified_by_device_id']?.toString() ??
-              ''),
+                '',
+          ),
         ],
       );
     }
@@ -689,97 +800,146 @@ extension _LocalDatabaseServiceImplPart3
         ''',
         variables: <Variable<Object>>[
           Variable<String>(row['id']?.toString() ?? ''),
-          Variable<String>(row['entityType']?.toString() ??
-              row['entity_type']?.toString() ??
-              'stock_movement'),
-          Variable<String>(row['createdAt']?.toString() ??
-              row['created_at']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['updatedAt']?.toString() ??
-              row['updated_at']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['deletedAt']?.toString() ??
-              row['deleted_at']?.toString() ??
-              ''),
-          Variable<String>(row['deviceId']?.toString() ??
-              row['device_id']?.toString() ??
-              ''),
-          Variable<String>(row['syncStatus']?.toString() ??
-              row['sync_status']?.toString() ??
-              'pending'),
           Variable<String>(
-              row['storeId']?.toString() ?? row['store_id']?.toString() ?? ''),
-          Variable<String>(row['branchId']?.toString() ??
+            row['entityType']?.toString() ??
+              row['entity_type']?.toString() ??
+                'stock_movement',
+          ),
+          Variable<String>(
+            row['createdAt']?.toString() ??
+              row['created_at']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['updatedAt']?.toString() ??
+              row['updated_at']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['deletedAt']?.toString() ?? row['deleted_at']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['deviceId']?.toString() ?? row['device_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['syncStatus']?.toString() ??
+              row['sync_status']?.toString() ??
+                'pending',
+          ),
+          Variable<String>(
+            row['storeId']?.toString() ?? row['store_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['branchId']?.toString() ??
               row['branch_id']?.toString() ??
-              'main'),
+                'main',
+          ),
           Variable<int>(_intValue(row['version'], fallback: 1)),
           Variable<int>(
-              _intValue(row['sortIndex'] ?? row['sort_index'], fallback: 0)),
-          Variable<String>(row['productId']?.toString() ??
-              row['product_id']?.toString() ??
-              ''),
-          Variable<String>(row['productName']?.toString() ??
+            _intValue(row['sortIndex'] ?? row['sort_index'], fallback: 0),
+          ),
+          Variable<String>(
+            row['productId']?.toString() ?? row['product_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['productName']?.toString() ??
               row['product_name']?.toString() ??
-              ''),
-          Variable<String>(row['movementType']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['movementType']?.toString() ??
               row['movement_type']?.toString() ??
               row['type']?.toString() ??
-              'adjustment'),
+                'adjustment',
+          ),
           Variable<double>(_doubleValue(row['quantity'], fallback: 0)),
-          Variable<String>(row['movementDate']?.toString() ??
+          Variable<String>(
+            row['movementDate']?.toString() ??
               row['movement_date']?.toString() ??
               row['date']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['referenceId']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['referenceId']?.toString() ??
               row['reference_id']?.toString() ??
-              ''),
-          Variable<String>(row['referenceNo']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['referenceNo']?.toString() ??
               row['reference_no']?.toString() ??
-              ''),
+                '',
+          ),
           Variable<String>(row['reason']?.toString() ?? ''),
-          Variable<String>(row['adjustmentCategory']?.toString() ??
+          Variable<String>(
+            row['adjustmentCategory']?.toString() ??
               row['adjustment_category']?.toString() ??
-              ''),
+                '',
+          ),
           Variable<String>(row['notes']?.toString() ?? ''),
-          Variable<String>(row['evidenceRef']?.toString() ??
+          Variable<String>(
+            row['evidenceRef']?.toString() ??
               row['evidence_ref']?.toString() ??
-              ''),
-          Variable<String>(row['warehouseId']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['warehouseId']?.toString() ??
               row['warehouse_id']?.toString() ??
-              'main'),
-          Variable<String>(row['warehouseName']?.toString() ??
+                'main',
+          ),
+          Variable<String>(
+            row['warehouseName']?.toString() ??
               row['warehouse_name']?.toString() ??
-              'Main warehouse'),
-          Variable<String>(row['movementGroupId']?.toString() ??
+                'Main warehouse',
+          ),
+          Variable<String>(
+            row['movementGroupId']?.toString() ??
               row['movement_group_id']?.toString() ??
-              ''),
-          Variable<String>(row['documentLineId']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['documentLineId']?.toString() ??
               row['document_line_id']?.toString() ??
-              ''),
-          Variable<String>(row['sourceMovementId']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['sourceMovementId']?.toString() ??
               row['source_movement_id']?.toString() ??
-              ''),
-          Variable<String>(row['reversalOfMovementId']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['reversalOfMovementId']?.toString() ??
               row['reversal_of_movement_id']?.toString() ??
-              ''),
-          Variable<String>(row['idempotencyKey']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['idempotencyKey']?.toString() ??
               row['idempotency_key']?.toString() ??
-              ''),
+                '',
+          ),
           Variable<double>(
-              _doubleValue(row['unitCost'] ?? row['unit_cost'], fallback: 0)),
-          Variable<String>(row['lastModifiedByDeviceId']?.toString() ??
+            _doubleValue(row['unitCost'] ?? row['unit_cost'], fallback: 0),
+          ),
+          Variable<String>(
+            row['lastModifiedByDeviceId']?.toString() ??
               row['last_modified_by_device_id']?.toString() ??
               row['device_id']?.toString() ??
-              ''),
-          Variable<String>(row['reviewedAt']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['reviewedAt']?.toString() ??
               row['reviewed_at']?.toString() ??
-              ''),
-          Variable<String>(row['reviewedBy']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['reviewedBy']?.toString() ??
               row['reviewed_by']?.toString() ??
-              ''),
-          Variable<String>(row['reviewNote']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['reviewNote']?.toString() ??
               row['review_note']?.toString() ??
-              ''),
+                '',
+          ),
         ],
       );
     }
@@ -811,37 +971,57 @@ extension _LocalDatabaseServiceImplPart3
         variables: <Variable<Object>>[
           Variable<String>(row['id']?.toString() ?? ''),
           Variable<String>(
-              row['storeId']?.toString() ?? row['store_id']?.toString() ?? ''),
-          Variable<String>(row['branchId']?.toString() ??
+            row['storeId']?.toString() ?? row['store_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['branchId']?.toString() ??
               row['branch_id']?.toString() ??
-              'main'),
-          Variable<String>(row['warehouseId']?.toString() ??
+                'main',
+          ),
+          Variable<String>(
+            row['warehouseId']?.toString() ??
               row['warehouse_id']?.toString() ??
-              ''),
-          Variable<String>(row['productId']?.toString() ??
-              row['product_id']?.toString() ??
-              ''),
-          Variable<double>(_doubleValue(
+                '',
+          ),
+          Variable<String>(
+            row['productId']?.toString() ?? row['product_id']?.toString() ?? '',
+          ),
+          Variable<double>(
+            _doubleValue(
               row['legacyProductStock'] ?? row['legacy_product_stock'],
-              fallback: 0)),
-          Variable<double>(_doubleValue(
+              fallback: 0,
+            ),
+          ),
+          Variable<double>(
+            _doubleValue(
               row['ledgerBalance'] ?? row['ledger_balance'],
-              fallback: 0)),
-          Variable<double>(_doubleValue(
+              fallback: 0,
+            ),
+          ),
+          Variable<double>(
+            _doubleValue(
               row['warehouseBalance'] ?? row['warehouse_balance'],
-              fallback: 0)),
+              fallback: 0,
+            ),
+          ),
           Variable<double>(_doubleValue(row['difference'], fallback: 0)),
           Variable<String>(row['classification']?.toString() ?? ''),
           Variable<String>(row['status']?.toString() ?? 'open'),
-          Variable<String>(row['createdAt']?.toString() ??
+          Variable<String>(
+            row['createdAt']?.toString() ??
               row['created_at']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['resolvedAt']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['resolvedAt']?.toString() ??
               row['resolved_at']?.toString() ??
-              ''),
-          Variable<String>(row['resolutionNote']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['resolutionNote']?.toString() ??
               row['resolution_note']?.toString() ??
-              ''),
+                '',
+          ),
         ],
       );
     }
@@ -872,35 +1052,55 @@ extension _LocalDatabaseServiceImplPart3
         ''',
         variables: <Variable<Object>>[
           Variable<String>(row['id']?.toString() ?? ''),
-          Variable<String>(row['migrationBatchId']?.toString() ??
-              row['migration_batch_id']?.toString() ??
-              ''),
           Variable<String>(
-              row['storeId']?.toString() ?? row['store_id']?.toString() ?? ''),
-          Variable<String>(row['branchId']?.toString() ??
+            row['migrationBatchId']?.toString() ??
+              row['migration_batch_id']?.toString() ??
+                '',
+          ),
+          Variable<String>(
+            row['storeId']?.toString() ?? row['store_id']?.toString() ?? '',
+          ),
+          Variable<String>(
+            row['branchId']?.toString() ??
               row['branch_id']?.toString() ??
-              'main'),
-          Variable<String>(row['warehouseId']?.toString() ??
+                'main',
+          ),
+          Variable<String>(
+            row['warehouseId']?.toString() ??
               row['warehouse_id']?.toString() ??
-              ''),
-          Variable<String>(row['productId']?.toString() ??
-              row['product_id']?.toString() ??
-              ''),
-          Variable<double>(_doubleValue(
+                '',
+          ),
+          Variable<String>(
+            row['productId']?.toString() ?? row['product_id']?.toString() ?? '',
+          ),
+          Variable<double>(
+            _doubleValue(
               row['legacyProductStock'] ?? row['legacy_product_stock'],
-              fallback: 0)),
-          Variable<double>(_doubleValue(
+              fallback: 0,
+            ),
+          ),
+          Variable<double>(
+            _doubleValue(
               row['ledgerBalance'] ?? row['ledger_balance'],
-              fallback: 0)),
-          Variable<double>(_doubleValue(
+              fallback: 0,
+            ),
+          ),
+          Variable<double>(
+            _doubleValue(
               row['appliedDelta'] ?? row['applied_delta'],
-              fallback: 0)),
-          Variable<String>(row['createdAt']?.toString() ??
+              fallback: 0,
+            ),
+          ),
+          Variable<String>(
+            row['createdAt']?.toString() ??
               row['created_at']?.toString() ??
-              DateTime.now().toIso8601String()),
-          Variable<String>(row['updatedAt']?.toString() ??
+                DateTime.now().toIso8601String(),
+          ),
+          Variable<String>(
+            row['updatedAt']?.toString() ??
               row['updated_at']?.toString() ??
-              DateTime.now().toIso8601String()),
+                DateTime.now().toIso8601String(),
+          ),
           Variable<String>(row['notes']?.toString() ?? ''),
         ],
       );

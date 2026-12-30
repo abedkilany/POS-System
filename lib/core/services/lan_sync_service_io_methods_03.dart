@@ -1,8 +1,44 @@
 part of 'lan_sync_service_io.dart';
 
 extension LanSyncServiceSplitPart3 on LanSyncService {
-  Future<LanSyncResult> pullNow(String host,
-      {int port = 8787, String token = ''}) async {
+  Future<void> _resumePendingLanWipeAcknowledgement() async {
+    final raw = LocalDatabaseService.getSecureString(_wipeReceiptSecureKey);
+    if (raw == null || raw.trim().isEmpty) return;
+    try {
+      final receipt = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      if (receipt['phase'] == 'reset_pending') {
+        // Reset is safe to resume from its durable receipt after an interrupted
+        // process. The receipt lives in secure storage, outside the business DB.
+        await store.recovery.factoryResetLocalDevice(enforcePermission: false);
+        receipt['phase'] = 'reset_complete';
+        await LocalDatabaseService.setSecureString(
+          _wipeReceiptSecureKey,
+          jsonEncode(receipt),
+        );
+      }
+      if (receipt['phase'] != 'reset_complete') return;
+      await _confirmLanWipe(
+        (receipt['host'] ?? '').toString(),
+        port: int.tryParse((receipt['port'] ?? '').toString()) ?? 8787,
+        token: (receipt['hostToken'] ?? '').toString(),
+        storeId: (receipt['storeId'] ?? '').toString(),
+        branchId: (receipt['branchId'] ?? '').toString(),
+        deviceId: (receipt['deviceId'] ?? '').toString(),
+        deviceToken: (receipt['deviceToken'] ?? '').toString(),
+        commandId: (receipt['commandId'] ?? '').toString(),
+      );
+      // Keep the nonsecret completion marker after ACK so a repeated Host
+      // response cannot trigger a second local reset. A later command replaces it.
+    } catch (_) {
+      // Keep the secure receipt for the next service initialization.
+    }
+  }
+
+  Future<LanSyncResult> pullNow(
+    String host, {
+    int port = 8787,
+    String token = '',
+  }) async {
     try {
       final snapshotEnvelope = await _downloadLanSnapshotEnvelope(
         host,
@@ -13,10 +49,8 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       final applied = await UnifiedSnapshotLifecycle.applyEnvelope(
         store: store,
         envelope: snapshotEnvelope,
-        afterImport: (_) => _markHostSnapshotGenerationApplied(
-          'lan',
-          snapshotEnvelope,
-        ),
+        afterImport: (_) =>
+            _markHostSnapshotGenerationApplied('lan', snapshotEnvelope),
       );
       final hostCursor = applied.cursor;
       final settings = LanSyncSettings.load();
@@ -24,25 +58,33 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
           .copyWith(
               lastPullCursor: hostCursor,
               lastConnectionAt: DateTime.now(),
-              lastSyncAt: DateTime.now())
+            lastSyncAt: DateTime.now(),
+          )
           .save();
       return const LanSyncResult(
-          ok: true, message: 'Pull completed from LAN snapshot chunks.');
+        ok: true,
+        message: 'Pull completed from LAN snapshot chunks.',
+      );
     } catch (error) {
       return LanSyncResult(
-          ok: false, message: _failureMessage('Pull failed', error));
+        ok: false,
+        message: _failureMessage('Pull failed', error),
+      );
     }
   }
 
-  Future<LanSyncResult> _repairFromHostSnapshotImpl(String host,
-      {int port = 8787,
+  Future<LanSyncResult> _repairFromHostSnapshotImpl(
+    String host, {
+    int port = 8787,
       String token = '',
-      LanSyncProgressCallback? onProgress}) async {
+    LanSyncProgressCallback? onProgress,
+  }) async {
     if (!UnifiedSyncPolicy.canRebuildFromLanSnapshot(store.runtime.identity)) {
       return const LanSyncResult(
           ok: false,
           message:
-              'Host devices cannot rebuild from LAN Host snapshots. Use Transfer Host instead.');
+            'Host devices cannot rebuild from LAN Host snapshots. Use Transfer Host instead.',
+      );
     }
     try {
       onProgress?.call(0.10, 'Connecting to LAN Host snapshot...');
@@ -57,10 +99,8 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       final applied = await UnifiedSnapshotLifecycle.applyEnvelope(
         store: store,
         envelope: snapshotEnvelope,
-        afterImport: (_) => _markHostSnapshotGenerationApplied(
-          'lan',
-          snapshotEnvelope,
-        ),
+        afterImport: (_) =>
+            _markHostSnapshotGenerationApplied('lan', snapshotEnvelope),
         markAllSyncChangesSynced: true,
         cleanupSoftDeleted: false,
       );
@@ -68,23 +108,37 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       final hostCursor = applied.cursor;
       final settings = LanSyncSettings.load();
       final hostSequence = applied.sequence;
-      await _saveCursorAndRecordState(settings, hostCursor,
-          sequence: hostSequence);
-      await _sendLanAck(host,
-          port: port, token: token, cursor: hostCursor, sequence: hostSequence);
+      await _saveCursorAndRecordState(
+        settings,
+        hostCursor,
+        sequence: hostSequence,
+      );
+      await _sendLanAck(
+        host,
+        port: port,
+        token: token,
+        cursor: hostCursor,
+        sequence: hostSequence,
+      );
       onProgress?.call(0.94, 'Running Client sync log maintenance...');
       await store.sync.compactClientSyncedHistoryForMaintenance();
       onProgress?.call(1.0, 'LAN rebuild completed.');
       return const LanSyncResult(
-          ok: true, message: 'LAN rebuild completed from snapshot chunks.');
+        ok: true,
+        message: 'LAN rebuild completed from snapshot chunks.',
+      );
     } catch (error) {
       if (!_hostRecoveryInProgress && _isNetworkFailure(error)) {
         _hostRecoveryInProgress = true;
         final recovered = await discoverHost(port: port);
         if (recovered != null) {
           try {
-            return await repairFromHostSnapshot(recovered,
-                port: port, token: token, onProgress: onProgress);
+            return await repairFromHostSnapshot(
+              recovered,
+              port: port,
+              token: token,
+              onProgress: onProgress,
+            );
           } finally {
             _hostRecoveryInProgress = false;
           }
@@ -92,7 +146,9 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
         _hostRecoveryInProgress = false;
       }
       return LanSyncResult(
-          ok: false, message: 'Repair snapshot failed: $error');
+        ok: false,
+        message: 'Repair snapshot failed: $error',
+      );
     }
   }
 
@@ -103,8 +159,9 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     final settings = LanSyncSettings.load();
     final existing = settings.hostRegistry[cleanId];
     if (existing == null || existing.deviceName.trim() == cleanName) return;
-    final registry =
-        Map<String, HostRegistryDevice>.from(settings.hostRegistry);
+    final registry = Map<String, HostRegistryDevice>.from(
+      settings.hostRegistry,
+    );
     registry[cleanId] = existing.copyWith(
       deviceName: cleanName,
       lastSeenAt: DateTime.now(),
@@ -169,12 +226,18 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
   }
 
   Future<void> compactAfterSuccessfulSync() {
-    return _syncCore
-        .compactAfterSuccessfulSync(store.runtime.identity.deviceRole);
+    return _syncCore.compactAfterSuccessfulSync(
+      store.runtime.identity.deviceRole,
+    );
   }
 
-  Future<LanSyncResult?> _handleLanAccessResponse(int statusCode, String body,
-      {required String host, int port = 8787, String token = ''}) async {
+  Future<LanSyncResult?> _handleLanAccessResponse(
+    int statusCode,
+    String body, {
+    required String host,
+    int port = 8787,
+    String token = '',
+  }) async {
     if (body.trim().isEmpty) return null;
     try {
       final decoded = jsonDecode(body) as Map<String, dynamic>;
@@ -184,17 +247,82 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
         final wipedStoreId = store.runtime.identity.storeId;
         final wipedBranchId = store.runtime.identity.branchId;
         final wipedToken = store.runtime.identity.deviceToken;
-        await _confirmLanWipe(host,
+        final commandId = (decoded['wipeCommandId'] ?? '').toString().trim();
+        if (commandId.isEmpty) {
+          return const LanSyncResult(
+            ok: false,
+            message:
+                'Host revocation omitted its stable command ID; local reset was not started.',
+          );
+        }
+        final priorRaw = LocalDatabaseService.getSecureString(
+          _wipeReceiptSecureKey,
+        );
+        if (priorRaw != null && priorRaw.trim().isNotEmpty) {
+          try {
+            final prior = Map<String, dynamic>.from(
+              jsonDecode(priorRaw) as Map,
+            );
+            if (prior['commandId'] == commandId &&
+                prior['phase'] == 'reset_complete') {
+              final acknowledged = await _confirmLanWipe(
+                (prior['host'] ?? host).toString(),
+                port: int.tryParse((prior['port'] ?? port).toString()) ?? port,
+                token: (prior['hostToken'] ?? token).toString(),
+                storeId: (prior['storeId'] ?? wipedStoreId).toString(),
+                branchId: (prior['branchId'] ?? wipedBranchId).toString(),
+                deviceId: (prior['deviceId'] ?? wipedDeviceId).toString(),
+                deviceToken: (prior['deviceToken'] ?? wipedToken).toString(),
+                commandId: commandId,
+              );
+              return LanSyncResult(
+                ok: false,
+                message: acknowledged
+                    ? 'Device revocation was already applied; the same command was acknowledged again.'
+                    : 'Device revocation was already applied; acknowledgement remains pending.',
+              );
+            }
+          } catch (_) {
+            // Replace an unreadable receipt with the authenticated command.
+          }
+        }
+        final receipt = <String, dynamic>{
+          'phase': 'reset_pending',
+          'commandId': commandId,
+          'host': host.trim(),
+          'port': port,
+          'hostToken': token,
+          'storeId': wipedStoreId,
+          'branchId': wipedBranchId,
+          'deviceId': wipedDeviceId,
+          'deviceToken': wipedToken,
+        };
+        await LocalDatabaseService.setSecureString(
+          _wipeReceiptSecureKey,
+          jsonEncode(receipt),
+        );
+        await store.recovery.factoryResetLocalDevice(enforcePermission: false);
+        receipt['phase'] = 'reset_complete';
+        await LocalDatabaseService.setSecureString(
+          _wipeReceiptSecureKey,
+          jsonEncode(receipt),
+        );
+        final wipeAcknowledged = await _confirmLanWipe(
+          host,
             port: port,
             token: token,
             storeId: wipedStoreId,
             branchId: wipedBranchId,
             deviceId: wipedDeviceId,
-            deviceToken: wipedToken);
-        await store.recovery.factoryResetLocalDevice(enforcePermission: false);
-        return const LanSyncResult(
+          deviceToken: wipedToken,
+          commandId: commandId,
+        );
+        return LanSyncResult(
             ok: false,
-            message: 'Device deleted by Host. Local data was wiped.');
+          message: wipeAcknowledged
+              ? 'Device deleted by Host. Local data was wiped and acknowledged.'
+              : 'Device deleted by Host. Local data was wiped; acknowledgement is pending.',
+        );
       }
       if (decoded['suspended'] == true || decoded['action'] == 'suspended') {
         final reason =
@@ -202,11 +330,16 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
         await store.runtime.markSuspendedByHost(reason: reason);
         return LanSyncResult(ok: false, message: reason);
       }
-    } catch (_) {}
+    } catch (error) {
+      return LanSyncResult(
+        ok: false,
+        message: 'LAN access reconciliation remains pending: $error',
+      );
+    }
     return null;
   }
 
-  Future<void> _confirmLanWipe(
+  Future<bool> _confirmLanWipe(
     String host, {
     int port = 8787,
     String token = '',
@@ -214,37 +347,47 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     required String branchId,
     required String deviceId,
     required String deviceToken,
+    required String commandId,
   }) async {
     try {
       final client = _client();
       final request = await client.post(host.trim(), port, '/device-wipe-ack');
       _attachToken(request, token);
       request.headers.contentType = ContentType.json;
-      request.write(jsonEncode({
+      request.write(
+        jsonEncode({
         'storeId': storeId,
         'branchId': branchId,
         'deviceId': deviceId,
         'deviceToken': deviceToken,
-      }));
-      await request.close().timeout(const Duration(seconds: 10));
+          'commandId': commandId,
+        }),
+      );
+      final response = await request.close().timeout(
+        const Duration(seconds: 10),
+      );
+      await response.drain<void>();
       client.close(force: true);
+      return response.statusCode >= 200 && response.statusCode < 300;
     } catch (_) {
-      // Keep wipe pending on the Host if the ACK cannot be delivered.
-      // The next sync contact will receive the wipe command again.
+      return false;
     }
   }
 
-  Future<void> _sendLanAck(String host,
-      {int port = 8787,
+  Future<void> _sendLanAck(
+    String host, {
+    int port = 8787,
       String token = '',
       required DateTime cursor,
-      int sequence = 0}) async {
+    int sequence = 0,
+  }) async {
     try {
       final client = _client();
       final request = await client.post(host.trim(), port, '/changes/ack');
       _attachToken(request, token);
       request.headers.contentType = ContentType.json;
-      request.write(jsonEncode({
+      request.write(
+        jsonEncode({
         'deviceId': store.sync.deviceId,
         'storeId': store.runtime.identity.storeId,
         'branchId': store.runtime.identity.branchId,
@@ -253,7 +396,8 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
         'lastAckCursor': cursor.toIso8601String(),
         'lastAppliedSequence': sequence,
         'lastAckSequence': sequence,
-      }));
+        }),
+      );
       await request.close();
       client.close(force: true);
     } catch (_) {
@@ -261,12 +405,15 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     }
   }
 
-  Future<LanSyncResult> _pushPendingOnlyImpl(String host,
-      {int port = 8787,
+  Future<LanSyncResult> _pushPendingOnlyImpl(
+    String host, {
+    int port = 8787,
       String token = '',
-      LanSyncProgressCallback? onProgress}) async {
-    final pending =
-        _syncCore.pendingChangesForTarget(UnifiedSyncQueueTarget.host);
+    LanSyncProgressCallback? onProgress,
+  }) async {
+    final pending = _syncCore.pendingChangesForTarget(
+      UnifiedSyncQueueTarget.host,
+    );
     final pendingIds = _syncCore.changeIds(pending);
     if (pending.isEmpty) {
       return const LanSyncResult(ok: true, message: 'No LAN changes to push.');
@@ -274,28 +421,38 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     try {
       final client = _client();
       onProgress?.call(
-          0.18, 'Preparing ${pending.length} local change(s) for LAN push...');
+        0.18,
+        'Preparing ${pending.length} local change(s) for LAN push...',
+      );
       await _syncCore.markPushInProgress(pendingIds);
       final pushRequest = await client.post(host.trim(), port, '/changes/push');
       _attachToken(pushRequest, token);
       pushRequest.headers.contentType = ContentType.json;
-      pushRequest.write(jsonEncode({
+      pushRequest.write(
+        jsonEncode({
         'deviceId': store.sync.deviceId,
         'storeId': store.runtime.identity.storeId,
         'branchId': store.runtime.identity.branchId,
         'deviceName': store.runtime.identity.deviceName,
         'cursor': LanSyncSettings.load().lastPullCursor?.toIso8601String(),
         'sequence': SyncDeviceStateStore.lastAppliedSequenceForTransport(
-            store.runtime.identity, 'lan'),
+            store.runtime.identity,
+            'lan',
+          ),
         'changes': pending.map((item) => item.toJson()).toList(),
-      }));
+        }),
+      );
       final pushResponse = await pushRequest.close();
       final pushBody = await utf8.decoder.bind(pushResponse).join();
       client.close(force: true);
       if (pushResponse.statusCode != 200) {
         final access = await _handleLanAccessResponse(
-            pushResponse.statusCode, pushBody,
-            host: host, port: port, token: token);
+          pushResponse.statusCode,
+          pushBody,
+          host: host,
+          port: port,
+          token: token,
+        );
         if (access != null) return access;
         final message = 'Push failed: ${pushResponse.statusCode} $pushBody';
         await _syncCore.markPushFailed(pendingIds, message);
@@ -311,15 +468,20 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       await store.runtime.clearSuspendedByHost();
       return LanSyncResult(
           ok: true,
-          message: 'LAN push completed. Pushed ${pending.length} change(s).');
+        message: 'LAN push completed. Pushed ${pending.length} change(s).',
+      );
     } catch (error) {
       if (!_hostRecoveryInProgress && _isNetworkFailure(error)) {
         _hostRecoveryInProgress = true;
         final recovered = await discoverHost(port: port);
         if (recovered != null) {
           try {
-            return await pushPendingOnly(recovered,
-                port: port, token: token, onProgress: onProgress);
+            return await pushPendingOnly(
+              recovered,
+              port: port,
+              token: token,
+              onProgress: onProgress,
+            );
           } finally {
             _hostRecoveryInProgress = false;
           }
@@ -328,14 +490,18 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       }
       await _syncCore.markPushFailed(pendingIds, error.toString());
       return LanSyncResult(
-          ok: false, message: _failureMessage('LAN push failed', error));
+        ok: false,
+        message: _failureMessage('LAN push failed', error),
+      );
     }
   }
 
-  Future<bool> waitForRealtimeSignal(String host,
-      {int port = 8787,
+  Future<bool> waitForRealtimeSignal(
+    String host, {
+    int port = 8787,
       String token = '',
-      Duration wait = const Duration(seconds: 25)}) async {
+    Duration wait = const Duration(seconds: 25),
+  }) async {
     try {
       await _ensureRealtimeClient(host, port: port, token: token);
       final signal = await _realtimeSignals.stream.first.timeout(wait);
@@ -357,8 +523,11 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     }
   }
 
-  Future<void> _ensureRealtimeClient(String host,
-      {int port = 8787, String token = ''}) async {
+  Future<void> _ensureRealtimeClient(
+    String host, {
+    int port = 8787,
+    String token = '',
+  }) async {
     if (_realtimeChannel != null) return;
     final cleanHost = host.trim();
     if (cleanHost.isEmpty) throw const SocketException('LAN Host is empty.');
@@ -371,8 +540,9 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     final identity = store.runtime.identity;
     final headers = <String, String>{
       'X-Device-Id': identity.deviceId,
-      'X-Device-Token':
-          token.trim().isNotEmpty ? token.trim() : identity.deviceToken.trim(),
+      'X-Device-Token': token.trim().isNotEmpty
+          ? token.trim()
+          : identity.deviceToken.trim(),
       'X-Device-Role': identity.deviceRole.name,
     };
     final channel = IOWebSocketChannel.connect(uri, headers: headers);
@@ -403,15 +573,19 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     await channel.ready;
   }
 
-  Future<bool> _waitForLongPollSignal(String host,
-      {int port = 8787,
+  Future<bool> _waitForLongPollSignal(
+    String host, {
+    int port = 8787,
       String token = '',
-      Duration wait = const Duration(seconds: 25)}) async {
+    Duration wait = const Duration(seconds: 25),
+  }) async {
     try {
       final settings = LanSyncSettings.load();
       final client = _client();
       final lastSequence = SyncDeviceStateStore.lastAppliedSequenceForTransport(
-          store.runtime.identity, 'lan');
+        store.runtime.identity,
+        'lan',
+      );
       final query = <String, String>{
         'wait_seconds': wait.inSeconds.clamp(1, 25).toString(),
         'since_sequence': lastSequence.toString(),
@@ -419,12 +593,15 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       if (settings.lastPullCursor != null) {
         query['since'] = settings.lastPullCursor!.toIso8601String();
       }
-      final path =
-          Uri(path: '/changes/signal', queryParameters: query).toString();
+      final path = Uri(
+        path: '/changes/signal',
+        queryParameters: query,
+      ).toString();
       final request = await client.get(host.trim(), port, path);
       _attachToken(request, token);
-      final response =
-          await request.close().timeout(wait + const Duration(seconds: 8));
+      final response = await request.close().timeout(
+        wait + const Duration(seconds: 8),
+      );
       final body = await utf8.decoder.bind(response).join();
       client.close(force: true);
       if (response.statusCode < 200 || response.statusCode >= 300) {
@@ -437,16 +614,20 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     }
   }
 
-  Future<LanSyncResult> _pullChangesOnlyImpl(String host,
-      {int port = 8787,
+  Future<LanSyncResult> _pullChangesOnlyImpl(
+    String host, {
+    int port = 8787,
       String token = '',
-      LanSyncProgressCallback? onProgress}) async {
+    LanSyncProgressCallback? onProgress,
+  }) async {
     final settings = LanSyncSettings.load();
     try {
       final client = _client();
       final ackCursor = settings.lastPullCursor?.toIso8601String() ?? '';
       final lastSequence = SyncDeviceStateStore.lastAppliedSequenceForTransport(
-          store.runtime.identity, 'lan');
+        store.runtime.identity,
+        'lan',
+      );
       final seqParam = '&since_sequence=$lastSequence';
       final path = settings.lastPullCursor == null
           ? '/changes/pull?device_id=${Uri.encodeQueryComponent(store.sync.deviceId)}&ack_cursor=${Uri.encodeQueryComponent(ackCursor)}$seqParam'
@@ -459,13 +640,17 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       client.close(force: true);
       if (pullResponse.statusCode != 200) {
         final access = await _handleLanAccessResponse(
-            pullResponse.statusCode, pullBody,
-            host: host, port: port, token: token);
+          pullResponse.statusCode,
+          pullBody,
+          host: host,
+          port: port,
+          token: token,
+        );
         if (access != null) return access;
         return LanSyncResult(
             ok: false,
-            message:
-                'Pull changes failed: ${pullResponse.statusCode} $pullBody');
+          message: 'Pull changes failed: ${pullResponse.statusCode} $pullBody',
+        );
       }
       final decodedPull = jsonDecode(pullBody) as Map<String, dynamic>;
       final generationRebuild = await _rebuildIfHostSnapshotGenerationChanged(
@@ -480,39 +665,58 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
         decodedPull,
         isClient: store.runtime.identity.isClient,
       )) {
-        final repair = await repairFromHostSnapshot(host,
-            port: port, token: token, onProgress: onProgress);
+        final repair = await repairFromHostSnapshot(
+          host,
+          port: port,
+          token: token,
+          onProgress: onProgress,
+        );
         return repair.ok
             ? LanSyncResult(
                 ok: true,
-                message: 'LAN event log gap detected. ${repair.message}')
+                message: 'LAN event log gap detected. ${repair.message}',
+              )
             : LanSyncResult(
                 ok: false,
                 message:
-                    'LAN event log gap detected and repair failed. ${repair.message}');
+                    'LAN event log gap detected and repair failed. ${repair.message}',
+              );
       }
-      final changes = _syncCore
-          .normalizePulledChanges(decodedPull['changes'] as List<dynamic>?);
+      final changes = _syncCore.normalizePulledChanges(
+        decodedPull['changes'] as List<dynamic>?,
+      );
       if (_syncCore.shouldRebuildClientFromRestoreMarker(
         changes,
         isClient: store.runtime.identity.isClient,
       )) {
         final commandId = _restoreCommandIdFromChanges(changes);
         if (_restoreCommandAlreadyExecuted('lan', commandId)) {
-          onProgress?.call(0.72,
-              'Host restore command already applied. Continuing LAN sync...');
+          onProgress?.call(
+            0.72,
+            'Host restore command already applied. Continuing LAN sync...',
+          );
         } else {
-          onProgress?.call(0.72,
-              'Host restore detected. Rebuilding from LAN Host snapshot...');
+          onProgress?.call(
+            0.72,
+            'Host restore detected. Rebuilding from LAN Host snapshot...',
+          );
           await settings.copyWith(clearLastPullCursor: true).save();
-          await SyncDeviceStateStore.resetClientProgress(store.runtime.identity,
-              transport: 'lan');
-          return repairFromHostSnapshot(host,
-              port: port, token: token, onProgress: onProgress);
+          await SyncDeviceStateStore.resetClientProgress(
+            store.runtime.identity,
+            transport: 'lan',
+          );
+          return repairFromHostSnapshot(
+            host,
+            port: port,
+            token: token,
+            onProgress: onProgress,
+          );
         }
       }
       onProgress?.call(
-          0.78, 'Applying ${changes.length} LAN change(s) locally...');
+        0.78,
+        'Applying ${changes.length} LAN change(s) locally...',
+      );
       await _syncCore.applyAuthoritativeChanges(changes);
       final generatedAt =
           DateTime.tryParse(decodedPull['generatedAt'] as String? ?? '') ??
@@ -523,27 +727,38 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
           .copyWith(
               lastPullCursor: generatedAt,
               lastConnectionAt: DateTime.now(),
-              lastSyncAt: DateTime.now())
+            lastSyncAt: DateTime.now(),
+          )
           .save();
-      await _saveCursorAndRecordState(settings, generatedAt,
-          sequence: generatedSequence);
-      await _sendLanAck(host,
+      await _saveCursorAndRecordState(
+        settings,
+        generatedAt,
+        sequence: generatedSequence,
+      );
+      await _sendLanAck(
+        host,
           port: port,
           token: token,
           cursor: generatedAt,
-          sequence: generatedSequence);
+        sequence: generatedSequence,
+      );
       await store.runtime.clearSuspendedByHost();
       return LanSyncResult(
           ok: true,
-          message: 'LAN pull completed. Pulled ${changes.length} change(s).');
+        message: 'LAN pull completed. Pulled ${changes.length} change(s).',
+      );
     } catch (error) {
       if (!_hostRecoveryInProgress && _isNetworkFailure(error)) {
         _hostRecoveryInProgress = true;
         final recovered = await discoverHost(port: port);
         if (recovered != null) {
           try {
-            return await pullChangesOnly(recovered,
-                port: port, token: token, onProgress: onProgress);
+            return await pullChangesOnly(
+              recovered,
+              port: port,
+              token: token,
+              onProgress: onProgress,
+            );
           } finally {
             _hostRecoveryInProgress = false;
           }
@@ -551,7 +766,9 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
         _hostRecoveryInProgress = false;
       }
       return LanSyncResult(
-          ok: false, message: _failureMessage('LAN pull failed', error));
+        ok: false,
+        message: _failureMessage('LAN pull failed', error),
+      );
     }
   }
 }

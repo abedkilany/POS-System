@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/widgets.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -7,15 +9,15 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../models/expense.dart';
 import '../../models/store_profile.dart';
 import '../../models/print_settings.dart';
+import 'local_database_service.dart';
 import '../utils/currency_utils.dart';
 import 'professional_pdf_theme.dart';
 import 'print_service.dart';
 
 final Set<String> _printingExpenseKeys = <String>{};
-final Map<String, _ExpensePrintIntent> _expensePrintIntents =
-    <String, _ExpensePrintIntent>{};
+final Map<String, _PendingExpensePrintIntent> _pendingExpensePrintIntents =
+    <String, _PendingExpensePrintIntent>{};
 var _expensePrintIntentSequence = 0;
-const int _retainedExpensePrintIntents = 256;
 
 class ExpensePdfAmounts {
   const ExpensePdfAmounts({
@@ -162,46 +164,145 @@ class ExpensePdfService {
     if (cleanRequestId.isEmpty) {
       throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
     }
-    final previous = _expensePrintIntents[cleanRequestId];
-    if (previous != null) {
-      if (previous.pending != null) return previous.pending!;
-      return previous.outcome!;
+    final scope = jsonEncode(<Object?>[
+      'expense_print',
+      expense.storeId.trim().toLowerCase(),
+      expense.branchId.trim().toLowerCase(),
+      expense.deviceId.trim().toLowerCase(),
+      expense.id.trim(),
+      cleanRequestId,
+    ]);
+    final receiptKey =
+        'expense_print_intent_v1_${sha256.convert(utf8.encode(scope))}';
+    final fingerprint = sha256
+        .convert(utf8.encode(jsonEncode(<Object?>[
+          expense.toJson(),
+          profile.toJson(),
+          locale.languageCode,
+        ])))
+        .toString();
+
+    final pending = _pendingExpensePrintIntents[receiptKey];
+    if (pending != null) {
+      if (pending.fingerprint != fingerprint) {
+        throw StateError(
+          'Expense print request ID already used for different data.',
+        );
+      }
+      return pending.result;
     }
-    final pending = PrintService.printPdfWithOutcome(
+    final persisted = LocalDatabaseService.getString(receiptKey);
+    if (persisted != null) {
+      Map<String, dynamic> decoded;
+      try {
+        decoded = jsonDecode(persisted) as Map<String, dynamic>;
+      } catch (_) {
+        return PrintDispatchOutcome.unknown;
+      }
+      if (decoded['version'] != 1) return PrintDispatchOutcome.unknown;
+      if (decoded['fingerprint'] != fingerprint) {
+        throw StateError(
+          'Expense print request ID already used for different data.',
+        );
+      }
+      switch (decoded['state']) {
+        case 'accepted':
+          return PrintDispatchOutcome.accepted;
+        case 'dispatching':
+        case 'unknown':
+          return PrintDispatchOutcome.unknown;
+        default:
+          throw StateError('Expense print receipt has an invalid state.');
+      }
+    }
+
+    final dispatch = _dispatchExpensePrintWithReceipt(
       context: context,
+      receiptKey: receiptKey,
+      fingerprint: fingerprint,
+      expense: expense,
       profile: profile,
-      documentKey: PrintDocumentKeys.expense,
-      bytesBuilder: (selection) => buildExpensePdf(
-        expense: expense,
-        profile: profile,
-        locale: locale,
-        pageFormat: PrintService.pageFormatFor(
-          selection.format,
-          fallback: PdfPageFormat.a4,
-        ),
-      ),
-      name: expense.title,
-      defaultFormat: PdfPageFormat.a4,
+      locale: locale,
     );
-    _expensePrintIntents[cleanRequestId] = _ExpensePrintIntent.pending(pending);
+    final intent = _PendingExpensePrintIntent(fingerprint, dispatch);
+    _pendingExpensePrintIntents[receiptKey] = intent;
     try {
-      final outcome = await pending;
+      return await dispatch;
+    } finally {
+      if (identical(_pendingExpensePrintIntents[receiptKey], intent)) {
+        _pendingExpensePrintIntents.remove(receiptKey);
+      }
+    }
+  }
+
+  static Future<PrintDispatchOutcome> _dispatchExpensePrintWithReceipt({
+    required BuildContext? context,
+    required String receiptKey,
+    required String fingerprint,
+    required Expense expense,
+    required StoreProfile profile,
+    required Locale locale,
+  }) async {
+    await LocalDatabaseService.setString(
+      receiptKey,
+      jsonEncode(<String, Object>{
+        'version': 1,
+        'fingerprint': fingerprint,
+        'state': 'dispatching',
+      }),
+    );
+    var dispatchReturned = false;
+    try {
+      final outcome = await PrintService.printPdfWithOutcome(
+        context: context,
+        profile: profile,
+        documentKey: PrintDocumentKeys.expense,
+        bytesBuilder: (selection) => buildExpensePdf(
+          expense: expense,
+          profile: profile,
+          locale: locale,
+          pageFormat: PrintService.pageFormatFor(
+            selection.format,
+            fallback: PdfPageFormat.a4,
+          ),
+        ),
+        name: expense.title,
+        defaultFormat: PdfPageFormat.a4,
+      );
+      dispatchReturned = true;
       if (outcome == PrintDispatchOutcome.rejected) {
-        _expensePrintIntents.remove(cleanRequestId);
+        await LocalDatabaseService.deleteString(receiptKey);
       } else {
-        _expensePrintIntents[cleanRequestId] =
-            _ExpensePrintIntent.completed(outcome);
-        _trimCompletedIntents();
+        await LocalDatabaseService.setString(
+          receiptKey,
+          jsonEncode(<String, Object>{
+            'version': 1,
+            'fingerprint': fingerprint,
+            'state': outcome == PrintDispatchOutcome.accepted
+                ? 'accepted'
+                : 'unknown',
+          }),
+        );
       }
       return outcome;
     } on PrintDispatchUnknown {
-      _expensePrintIntents[cleanRequestId] =
-          _ExpensePrintIntent.completed(PrintDispatchOutcome.unknown);
-      _trimCompletedIntents();
+      try {
+        await LocalDatabaseService.setString(
+          receiptKey,
+          jsonEncode(<String, Object>{
+            'version': 1,
+            'fingerprint': fingerprint,
+            'state': 'unknown',
+          }),
+        );
+      } catch (_) {
+        // The pre-dispatch marker remains conservative if this write fails.
+      }
       return PrintDispatchOutcome.unknown;
     } catch (_) {
       // Resolve failures and PDF-build failures occur before output dispatch.
-      _expensePrintIntents.remove(cleanRequestId);
+      if (dispatchReturned) return PrintDispatchOutcome.unknown;
+      await LocalDatabaseService.deleteString(receiptKey);
       rethrow;
     }
   }
@@ -345,19 +446,6 @@ class ExpensePdfService {
     }
   }
 
-  static void _trimCompletedIntents() {
-    var completed = _expensePrintIntents.values
-        .where((intent) => intent.pending == null)
-        .length;
-    if (completed <= _retainedExpensePrintIntents) return;
-    for (final key in _expensePrintIntents.keys.toList(growable: false)) {
-      if (completed <= _retainedExpensePrintIntents) break;
-      if (_expensePrintIntents[key]?.pending != null) continue;
-      _expensePrintIntents.remove(key);
-      completed--;
-    }
-  }
-
   static String _statusLabel(_ExpensePdfLabels labels, Expense expense) =>
       expense.isCancelled
           ? labels.cancelled
@@ -371,17 +459,11 @@ class ExpensePdfService {
   }
 }
 
-class _ExpensePrintIntent {
-  const _ExpensePrintIntent._({this.pending, this.outcome});
+class _PendingExpensePrintIntent {
+  const _PendingExpensePrintIntent(this.fingerprint, this.result);
 
-  const _ExpensePrintIntent.pending(Future<PrintDispatchOutcome> pending)
-      : this._(pending: pending);
-
-  const _ExpensePrintIntent.completed(PrintDispatchOutcome outcome)
-      : this._(outcome: outcome);
-
-  final Future<PrintDispatchOutcome>? pending;
-  final PrintDispatchOutcome? outcome;
+  final String fingerprint;
+  final Future<PrintDispatchOutcome> result;
 }
 
 class _ExpensePdfLabels {

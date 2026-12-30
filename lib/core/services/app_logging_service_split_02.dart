@@ -58,6 +58,66 @@ class AuditLogger {
     await flushPending();
   }
 
+  /// Appends an audit event once per stable operation key.
+  ///
+  /// The lookup and insert share the audit database transaction, so a caller
+  /// can safely retry after persisting its own receipt fails.
+  static Future<void> recordOnce({
+    required String idempotencyKey,
+    required String entityType,
+    required String entityId,
+    required String action,
+    required String summary,
+    String details = '',
+    String userId = '',
+    String userName = '',
+    String storeId = '',
+    String branchId = '',
+    String sessionId = '',
+    String traceId = '',
+    String deviceId = '',
+    String sourceModule = '',
+    bool isImportant = true,
+  }) async {
+    final key = idempotencyKey.trim();
+    if (key.isEmpty) throw ArgumentError.value(key, 'idempotencyKey');
+    await flushPending();
+    final db = SqliteMigrationManager.database;
+    if (db == null) {
+      throw StateError('SQLite audit database is unavailable.');
+    }
+    await db.transaction(() async {
+      final existing = await db.customSelect(
+        'SELECT id FROM audit_logs WHERE entity_type = ? AND entity_id = ? '
+        'AND action = ? AND instr(details, ?) > 0 LIMIT 1',
+        variables: <Variable<Object>>[
+          Variable<String>(entityType),
+          Variable<String>(entityId),
+          Variable<String>(action),
+          Variable<String>('operationId=$key;'),
+        ],
+      ).getSingleOrNull();
+      if (existing != null) return;
+      await record(
+        entityType: entityType,
+        entityId: entityId,
+        action: action,
+        summary: summary,
+        details: details,
+        userId: userId,
+        userName: userName,
+        storeId: storeId,
+        branchId: branchId,
+        sessionId: sessionId,
+        traceId: traceId,
+        deviceId: deviceId,
+        sourceModule: sourceModule,
+        isImportant: isImportant,
+        transactionDatabase: db,
+      );
+    });
+  }
+
   static Future<void> flushPending() {
     return _flushInFlight ??= _flushPendingInternal().whenComplete(() {
       _flushInFlight = null;

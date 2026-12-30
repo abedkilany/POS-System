@@ -12,7 +12,8 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('replayed Host approval appends a second pair of transfer commands',
+  test(
+    'replayed Host approval reuses its receipt; new pending intent is distinct',
       () async {
     final fixture = await M03Fixture.open(
       role: DeviceRole.host,
@@ -23,9 +24,11 @@ void main() {
 
     await fixture.store.sync.approveHostTransfer(requestingDeviceId);
     final afterFirst = fixture.store.sync.changes
-        .where((change) =>
+          .where(
+            (change) =>
             change.entityType == 'host_transfer' &&
-            change.entityId == requestingDeviceId)
+                change.entityId == requestingDeviceId,
+          )
         .toList(growable: false);
     expect(afterFirst, hasLength(2));
     final firstIds = afterFirst.map((change) => change.id).toSet();
@@ -33,43 +36,83 @@ void main() {
     await fixture.store.sync.approveHostTransfer(requestingDeviceId);
 
     final afterReplay = fixture.store.sync.changes
-        .where((change) =>
+          .where(
+            (change) =>
             change.entityType == 'host_transfer' &&
-            change.entityId == requestingDeviceId)
+                change.entityId == requestingDeviceId,
+          )
         .toList(growable: false);
-    expect(afterReplay, hasLength(4));
-    expect(afterReplay.map((change) => change.id).toSet(), hasLength(4));
-    expect(afterReplay.map((change) => change.operation).toSet(),
-        <String>{'approve', 'host_transfer_approved_pending_activation'});
-    expect(afterReplay.where((change) => firstIds.contains(change.id)),
-        hasLength(2));
+      expect(afterReplay, hasLength(2));
+      expect(afterReplay.map((change) => change.id).toSet(), hasLength(2));
+      expect(afterReplay.map((change) => change.operation).toSet(), <String>{
+        'approve',
+        'host_transfer_approved_pending_activation',
+      });
+      expect(
+        afterReplay.where((change) => firstIds.contains(change.id)),
+        hasLength(2),
+      );
     expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
-    final transferRequest = jsonDecode(
+      final transferRequest =
+          jsonDecode(
       LocalDatabaseService.getString('host_transfer_request_v1')!,
-    ) as Map<String, dynamic>;
+              )
+              as Map<String, dynamic>;
     expect(transferRequest['requestingDeviceId'], requestingDeviceId);
     expect(transferRequest['status'], 'approved_pending_activation');
 
-    final durableEvents = await fixture.database.customSelect(
+      final durableEvents = await fixture.database
+          .customSelect(
       'SELECT operation FROM sync_events WHERE entity_type = ? AND entity_id = ? ORDER BY sequence',
       variables: <Variable<Object>>[
         const Variable<String>('host_transfer'),
         const Variable<String>(requestingDeviceId),
       ],
-    ).get();
-    expect(durableEvents, hasLength(4));
-    final queueRow = await fixture.database.customSelect(
+          )
+          .get();
+      expect(durableEvents, hasLength(2));
+      final queueRow = await fixture.database
+          .customSelect(
       'SELECT value FROM settings WHERE key = ?',
       variables: <Variable<Object>>[
         const Variable<String>(SyncSqliteStore.syncQueueKey),
       ],
-    ).getSingle();
-    final durableQueue = jsonDecode(queueRow.read<String>('value'))
-        as List<dynamic>;
+          )
+          .getSingle();
+      final durableQueue =
+          jsonDecode(queueRow.read<String>('value')) as List<dynamic>;
+      expect(
+        durableQueue.whereType<Map<String, dynamic>>().where(
+          (item) => afterReplay.any((change) => item['changeId'] == change.id),
+        ),
+        hasLength(2),
+      );
+
+      // A separately authorized request for the same target is a new intent.
+      // Deliberately omit requestedAt to prove the durable receipt does not
+      // depend on timestamps for identity.
+      await LocalDatabaseService.setString(
+        'host_transfer_request_v1',
+        jsonEncode(<String, Object?>{
+          'requestingDeviceId': requestingDeviceId,
+          'status': 'pending',
+        }),
+      );
+      await fixture.store.sync.approveHostTransfer(requestingDeviceId);
+      final afterNewIntent = fixture.store.sync.changes
+          .where(
+            (change) =>
+                change.entityType == 'host_transfer' &&
+                change.entityId == requestingDeviceId,
+          )
+          .toList(growable: false);
+      expect(afterNewIntent, hasLength(4));
     expect(
-      durableQueue.whereType<Map<String, dynamic>>().where((item) =>
-          afterReplay.any((change) => item['changeId'] == change.id)),
-      hasLength(4),
+        afterNewIntent
+            .map((change) => change.payload['requestId']?.toString())
+            .whereType<String>()
+            .toSet(),
+        hasLength(2),
     );
 
     final settingsActions = File(
@@ -77,8 +120,14 @@ void main() {
     ).readAsStringSync();
     final approveAction = settingsActions.substring(
       settingsActions.indexOf('Future<void> _approveHostTransferFromUi()'),
-      settingsActions.indexOf('Future<void> _activateApprovedHostTransferFromUi()'),
+        settingsActions.indexOf(
+          'Future<void> _activateApprovedHostTransferFromUi()',
+        ),
+      );
+      expect(
+        approveAction,
+        contains('widget.store.sync.approveHostTransfer(deviceId)'),
+      );
+    },
     );
-    expect(approveAction, contains('widget.store.sync.approveHostTransfer(deviceId)'));
-  });
 }

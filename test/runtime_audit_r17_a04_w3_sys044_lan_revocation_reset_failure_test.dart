@@ -4,29 +4,36 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 Future<Map<String, dynamic>> _durableProduct(
-    M03Fixture fixture, String productId) async {
-  final row = await fixture.database.customSelect(
+  M03Fixture fixture,
+  String productId,
+) async {
+  final row = await fixture.database
+      .customSelect(
     'SELECT * FROM products WHERE id = ?',
     variables: <Variable<Object>>[Variable<String>(productId)],
-  ).getSingle();
+      )
+      .getSingle();
   return row.data;
 }
 
 Future<Map<String, String?>> _durableIdentityMirrors(M03Fixture fixture) async {
   final result = <String, String?>{};
   for (final table in <String>['settings', 'local_key_values']) {
-    final rows = await fixture.database.customSelect(
+    final rows = await fixture.database
+        .customSelect(
       'SELECT value FROM $table WHERE key = ?',
       variables: const <Variable<Object>>[
         Variable<String>('app_identity_v1'),
       ],
-    ).get();
+        )
+        .get();
     result[table] = rows.isEmpty ? null : rows.single.read<String>('value');
   }
   return result;
@@ -62,8 +69,9 @@ void main() {
       final identityMirrorsBefore = await _durableIdentityMirrors(fixture);
       for (final raw in identityMirrorsBefore.values) {
         expect(
-          AppIdentity.fromJson(jsonDecode(raw!) as Map<String, dynamic>)
-              .toJson(),
+          AppIdentity.fromJson(
+            jsonDecode(raw!) as Map<String, dynamic>,
+          ).toJson(),
           oldIdentity.toJson(),
         );
       }
@@ -79,11 +87,14 @@ void main() {
           request.response
             ..statusCode = HttpStatus.forbidden
             ..headers.contentType = ContentType.json
-            ..write(jsonEncode(<String, Object?>{
+            ..write(
+              jsonEncode(<String, Object?>{
               'ok': false,
               'wipeRequired': true,
               'action': 'wipe_local_data',
-            }));
+                'wipeCommandId': 'r17-sys044-failure-command',
+              }),
+            );
           await request.response.close();
           return;
         }
@@ -115,31 +126,17 @@ void main() {
         );
 
         expect(result.ok, isFalse);
-        expect(requestPaths, <String>['/changes/pull', '/device-wipe-ack']);
-        expect(acknowledgements, hasLength(1));
-        expect(acknowledgements.single, <String, dynamic>{
-          'storeId': oldIdentity.storeId,
-          'branchId': oldIdentity.branchId,
-          'deviceId': oldIdentity.deviceId,
-          'deviceToken': oldIdentity.deviceToken,
-        });
-
-        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.standalone);
-        expect(fixture.store.runtime.identity.deviceId, isNot(oldIdentity.deviceId));
+        expect(requestPaths, <String>['/changes/pull']);
+        expect(acknowledgements, isEmpty);
         expect(fixture.store.catalog.productById(productId), isNull);
         final durableProductAfter = await _durableProduct(fixture, productId);
         expect(durableProductAfter, durableProductPreimage);
-        final identityMirrorsAfter = await _durableIdentityMirrors(fixture);
-        for (final entry in identityMirrorsAfter.entries) {
-          final raw = entry.value;
-          expect(raw, isNotNull, reason: '${entry.key} app_identity mirror exists');
-          final persisted = AppIdentity.fromJson(
-            jsonDecode(raw!) as Map<String, dynamic>,
+        final receipt = LocalDatabaseService.getSecureString(
+          'lan_sync_wipe_completion_receipt_v1',
           );
-          expect(persisted.deviceRole, DeviceRole.standalone);
-          expect(persisted.deviceId, fixture.store.runtime.identity.deviceId);
-          expect(persisted.toJson(), fixture.store.runtime.identity.toJson());
-        }
+        expect(receipt, isNotNull);
+        expect(jsonDecode(receipt!)['phase'], 'reset_pending');
+        expect(jsonDecode(receipt)['commandId'], 'r17-sys044-failure-command');
       } finally {
         await fixture.database.customStatement(
           'DROP TRIGGER IF EXISTS r17_sys044_abort_products_reset',

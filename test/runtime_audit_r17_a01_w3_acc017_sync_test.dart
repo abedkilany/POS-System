@@ -123,6 +123,7 @@ void main() {
     );
     expect(await assetCount('R17-ACC017-DELTA'), 0);
     await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
+    await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
     expect(await assetCount('R17-ACC017-DELTA'), 1);
     final receivedDeltaAudit = await db.customSelect(
       "SELECT COUNT(*) AS n FROM accounting_audit_log WHERE action = 'create_fixed_asset' AND details LIKE '%R17-ACC017-DELTA%'",

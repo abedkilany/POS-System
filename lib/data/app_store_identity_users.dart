@@ -1,6 +1,72 @@
 part of 'app_store.dart';
 
 extension _AppStoreSplitIdentityUsers on AppStore {
+  Future<void> _commitHostTransferState({
+    required Map<String, String> scalarValues,
+    required List<
+      ({
+        String entityType,
+        String entityId,
+        String operation,
+        Map<String, dynamic> payload,
+      })
+    >
+    events,
+  }) async {
+    final sequenceBefore = _syncSequence;
+    var sequenceAfter = sequenceBefore;
+    final staged = <({SyncChange change, SyncQueueItem? queue})>[];
+    try {
+      for (final event in events) {
+        staged.add(
+          _prepareSyncChange(
+            entityType: event.entityType,
+            entityId: event.entityId,
+            operation: event.operation,
+            payload: event.payload,
+          ),
+        );
+      }
+      sequenceAfter = _syncSequence;
+      final nextChanges = <SyncChange>[
+        ..._syncChanges,
+        ...staged.map((item) => item.change),
+      ];
+      final nextQueue = <SyncQueueItem>[
+        ..._syncQueue,
+        ...staged.map((item) => item.queue).whereType<SyncQueueItem>(),
+      ];
+      await LocalDatabaseService.commitSyncStateWithValues(
+        changeUpserts: staged.map((item) => item.change).toList(),
+        queueUpserts: staged
+            .map((item) => item.queue)
+            .whereType<SyncQueueItem>()
+            .toList(),
+        scalarValues: <String, String>{
+          ...scalarValues,
+          AppStore._syncChangesKey: jsonEncode(
+            nextChanges.map((item) => item.toJson()).toList(),
+          ),
+          AppStore._syncQueueKey: jsonEncode(
+            nextQueue.map((item) => item.toJson()).toList(),
+          ),
+          AppStore._syncSequenceKey: _syncSequence.toString(),
+        },
+      );
+    } catch (_) {
+      if (_syncSequence == sequenceAfter) _syncSequence = sequenceBefore;
+      rethrow;
+    }
+    for (final item in staged) {
+      _syncChanges.add(item.change);
+      _sqliteDirtySyncChanges.add(item.change);
+      if (item.queue != null) {
+        _syncQueue.add(item.queue!);
+        _sqliteDirtySyncQueue.add(item.queue!);
+      }
+    }
+  }
+
 AppPlatformType _detectPlatform() {
     if (kIsWeb) return AppPlatformType.web;
     switch (defaultTargetPlatform) {
@@ -555,30 +621,63 @@ Future<void> requestHostTransfer({String reason = ''}) async {
     if (!appIdentity.isClient) {
       throw StateError('Only a Client device can request Host transfer.');
     }
+    final cleanReason = reason.trim();
+    final previousRaw = LocalDatabaseService.getString(
+      AppStore._hostTransferRequestKey,
+    );
+    if (previousRaw != null && previousRaw.trim().isNotEmpty) {
+      try {
+        final previous = Map<String, dynamic>.from(
+          jsonDecode(previousRaw) as Map,
+        );
+        if (previous['status'] == 'pending' &&
+            previous['requestingDeviceId'] == _deviceId &&
+            previous['storeId'] == appIdentity.storeId &&
+            previous['branchId'] == appIdentity.branchId &&
+            previous['reason'] == cleanReason &&
+            (previous['requestId']?.toString().trim().isNotEmpty ?? false)) {
+          return;
+        }
+      } catch (_) {
+        // A malformed prior value is replaced by a new, explicit intent.
+      }
+    }
     final payload = <String, dynamic>{
+      'requestId':
+          'host-transfer-request-$_deviceId-${DateTime.now().microsecondsSinceEpoch}',
       'requestingDeviceId': _deviceId,
       'storeId': appIdentity.storeId,
       'branchId': appIdentity.branchId,
       'hostDeviceId': appIdentity.hostDeviceId,
-      'reason': reason.trim(),
+      'reason': cleanReason,
       'requestedAt': DateTime.now().toIso8601String(),
       'status': 'pending',
     };
-    await LocalDatabaseService.setString(
-      AppStore._hostTransferRequestKey,
-      jsonEncode(payload),
+    await _commitHostTransferState(
+      scalarValues: <String, String>{
+        AppStore._hostTransferRequestKey: jsonEncode(payload),
+      },
+      events:
+          <
+            ({
+              String entityType,
+              String entityId,
+              String operation,
+              Map<String, dynamic> payload,
+            })
+          >[
+            (
+              entityType: 'host_transfer',
+              entityId: _deviceId,
+              operation: 'request',
+              payload: payload,
+            ),
+          ],
     );
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: _deviceId,
-      operation: 'request',
-      payload: payload,
-    );
-    await _saveSyncStateOnly();
     notifyListeners();
   }
 
-Future<void> approveHostTransfer(String requestingDeviceId) async {
+  Future<void> approveHostTransfer(String requestingDeviceId) async {
     requirePermission(AppPermission.syncManage);
     final cleanDeviceId = requestingDeviceId.trim();
     if (!appIdentity.isHost) {
@@ -587,48 +686,104 @@ Future<void> approveHostTransfer(String requestingDeviceId) async {
     if (cleanDeviceId.isEmpty || cleanDeviceId == _deviceId) {
       throw ArgumentError('A valid requesting Client Device ID is required.');
     }
-    await LocalDatabaseService.setString(
-      AppStore._hostTransferApprovedDeviceKey,
-      cleanDeviceId,
+    final previousRaw = LocalDatabaseService.getString(
+      AppStore._hostTransferRequestKey,
     );
+    Map<String, dynamic> previousRequest = <String, dynamic>{};
+    if (previousRaw != null && previousRaw.trim().isNotEmpty) {
+      try {
+        previousRequest = Map<String, dynamic>.from(
+          jsonDecode(previousRaw) as Map,
+        );
+      } catch (_) {
+        previousRequest = <String, dynamic>{};
+      }
+    }
+    final activationRequestId =
+        previousRequest['requestId']?.toString().trim().isNotEmpty == true
+            ? previousRequest['requestId'].toString().trim()
+            : 'host-transfer-activation-$_deviceId-$oldHostDeviceId';
+    var requestId = previousRequest['requestId']?.toString().trim() ?? '';
+    if (previousRequest['requestingDeviceId'] == cleanDeviceId &&
+        previousRequest['status'] == 'approved_pending_activation' &&
+        requestId.isNotEmpty &&
+        previousRequest['approvedByHostDeviceId'] == _deviceId) {
+      return;
+    }
+    requestId = requestId.isNotEmpty
+        ? requestId
+        : 'host-transfer-approval-$cleanDeviceId-${DateTime.now().microsecondsSinceEpoch}';
     final transferPayload = <String, dynamic>{
+      'requestId': requestId,
       'approvedDeviceId': cleanDeviceId,
       'approvedByHostDeviceId': _deviceId,
       'storeId': appIdentity.storeId,
       'branchId': appIdentity.branchId,
       'approvedAt': DateTime.now().toIso8601String(),
     };
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: cleanDeviceId,
-      operation: 'approve',
-      payload: transferPayload,
-    );
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: cleanDeviceId,
-      operation: 'host_transfer_approved_pending_activation',
-      payload: {...transferPayload, 'status': 'approved_pending_activation'},
-    );
 
     // The current Host must remain authoritative after approval. The device
     // requesting the transfer becomes Host only after explicit activation, then
     // publishes HOST_CHANGED. This prevents any period with no Host.
-    await LocalDatabaseService.setString(
-      AppStore._hostTransferRequestKey,
-      jsonEncode({
-        ...transferPayload,
-        'requestingDeviceId': cleanDeviceId,
-        'status': 'approved_pending_activation',
-      }),
+    await _commitHostTransferState(
+      scalarValues: <String, String>{
+        AppStore._hostTransferApprovedDeviceKey: cleanDeviceId,
+        AppStore._hostTransferRequestKey: jsonEncode({
+          ...transferPayload,
+          'requestingDeviceId': cleanDeviceId,
+          'status': 'approved_pending_activation',
+        }),
+      },
+      events:
+          <
+            ({
+              String entityType,
+              String entityId,
+              String operation,
+              Map<String, dynamic> payload,
+            })
+          >[
+            (
+              entityType: 'host_transfer',
+              entityId: cleanDeviceId,
+              operation: 'approve',
+              payload: transferPayload,
+            ),
+            (
+              entityType: 'host_transfer',
+              entityId: cleanDeviceId,
+              operation: 'host_transfer_approved_pending_activation',
+              payload: <String, dynamic>{
+                ...transferPayload,
+                'status': 'approved_pending_activation',
+              },
+            ),
+          ],
     );
-    await _saveSyncStateOnly();
     notifyListeners();
   }
 
-Future<void> activateApprovedHostTransfer() async {
+  Future<void> activateApprovedHostTransfer() async {
     requirePermission(AppPermission.syncManage);
     if (!appIdentity.isClient) {
+      final previousRaw = LocalDatabaseService.getString(
+        AppStore._hostTransferRequestKey,
+      );
+      if (previousRaw != null && previousRaw.trim().isNotEmpty) {
+        try {
+          final previous = Map<String, dynamic>.from(
+            jsonDecode(previousRaw) as Map,
+          );
+          if (appIdentity.isHost &&
+              previous['status'] == 'activated' &&
+              previous['activatedDeviceId'] == _deviceId &&
+              (previous['requestId']?.toString().trim().isNotEmpty ?? false)) {
+            return;
+          }
+        } catch (_) {
+          // Fall through to the normal role error for invalid receipts.
+        }
+      }
       throw StateError(
         'Only a Client device can activate an approved Host transfer.',
       );
@@ -637,6 +792,19 @@ Future<void> activateApprovedHostTransfer() async {
       throw StateError('No approved Host transfer was found for this device.');
     }
     final oldHostDeviceId = appIdentity.hostDeviceId;
+    final previousRaw = LocalDatabaseService.getString(
+      AppStore._hostTransferRequestKey,
+    );
+    Map<String, dynamic> previousRequest = <String, dynamic>{};
+    if (previousRaw != null && previousRaw.trim().isNotEmpty) {
+      try {
+        previousRequest = Map<String, dynamic>.from(
+          jsonDecode(previousRaw) as Map,
+        );
+      } catch (_) {
+        previousRequest = <String, dynamic>{};
+      }
+    }
     final next = _normalizedLocalIdentity(
       appIdentity.copyWith(
         deviceRole: DeviceRole.host,
@@ -650,43 +818,64 @@ Future<void> activateApprovedHostTransfer() async {
       allowApprovedTransfer: true,
     );
     _assertLanDirectRoleRules(next, source: 'approved Host transfer');
-    _appIdentity = next;
-    await LocalDatabaseService.setString(
-      AppStore._appIdentityKey,
-      jsonEncode(next.toJson()),
-    );
-    await LocalDatabaseService.setString(AppStore._hostTransferApprovedDeviceKey, '');
+    final activationRequestId =
+        previousRequest['requestId']?.toString().trim().isNotEmpty == true
+            ? previousRequest['requestId'].toString().trim()
+            : 'host-transfer-activation-$_deviceId-$oldHostDeviceId';
     final activationPayload = <String, dynamic>{
+      'requestId': activationRequestId,
       'newHostDeviceId': _deviceId,
       'oldHostDeviceId': oldHostDeviceId,
       'storeId': next.storeId,
       'branchId': next.branchId,
       'activatedAt': DateTime.now().toIso8601String(),
     };
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: _deviceId,
-      operation: 'activate',
-      payload: activationPayload,
+    await _commitHostTransferState(
+      scalarValues: <String, String>{
+        AppStore._appIdentityKey: jsonEncode(next.toJson()),
+        AppStore._hostTransferApprovedDeviceKey: '',
+        AppStore._hostTransferRequestKey: jsonEncode(<String, dynamic>{
+          ...previousRequest,
+          'requestId': activationRequestId,
+          ...activationPayload,
+          'status': 'activated',
+          'activatedDeviceId': _deviceId,
+        }),
+      },
+      events:
+          <
+            ({
+              String entityType,
+              String entityId,
+              String operation,
+              Map<String, dynamic> payload,
+            })
+          >[
+            (
+              entityType: 'host_transfer',
+              entityId: _deviceId,
+              operation: 'activate',
+              payload: activationPayload,
+            ),
+            (
+              entityType: 'host_transfer',
+              entityId: _deviceId,
+              operation: 'new_host_activated',
+              payload: activationPayload,
+            ),
+            (
+              entityType: 'host_transfer',
+              entityId: _deviceId,
+              operation: 'HOST_CHANGED',
+              payload: activationPayload,
+            ),
+          ],
     );
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: _deviceId,
-      operation: 'new_host_activated',
-      payload: activationPayload,
-    );
-    _recordSyncChange(
-      entityType: 'host_transfer',
-      entityId: _deviceId,
-      operation: 'HOST_CHANGED',
-      payload: activationPayload,
-    );
-    await _saveSyncStateOnly();
+    _appIdentity = next;
     notifyListeners();
   }
 
-
-Future<List<UserRole>> _loadRoles() async {
+  Future<List<UserRole>> _loadRoles() async {
     final db = SqliteMigrationManager.database;
     final raw = LocalDatabaseService.isInMemoryStoreForTesting
         ? LocalDatabaseService.testingRawValue(AppStore._rolesKey)

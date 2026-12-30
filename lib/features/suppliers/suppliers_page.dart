@@ -552,8 +552,16 @@ class _SuppliersPageState extends State<SuppliersPage> {
     if (result != null) {
       final isDirect =
           widget.store.runtime.identity.activeSyncTransportNormalized == 'direct';
-      if (isDirect) SyncDiagnosticsLog.clear();
-      await widget.store.commerce.addOrUpdateSupplier(result);
+      try {
+        await widget.store.commerce.addOrUpdateSupplier(result);
+      } catch (error) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Supplier was not saved: $error')),
+          );
+        }
+        return;
+      }
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(AppLocalizations.of(context).text(
@@ -563,6 +571,17 @@ class _SuppliersPageState extends State<SuppliersPage> {
         }
       }
     }
+  }
+
+  List<String> _directSupplierTraceLines(String supplierId) {
+    return SyncDiagnosticsLog.lines.value.where((line) {
+      return line.contains('supplierId=$supplierId') ||
+          line.contains('entityId=$supplierId');
+    }).toList(growable: false);
+  }
+
+  String _directSupplierTraceDump(String supplierId) {
+    return _directSupplierTraceLines(supplierId).join('\n');
   }
 
   Future<void> _showDirectSupplierTrace(
@@ -580,9 +599,13 @@ class _SuppliersPageState extends State<SuppliersPage> {
           child: ValueListenableBuilder<List<String>>(
             valueListenable: SyncDiagnosticsLog.lines,
             builder: (context, lines, _) {
-              final text = lines.isEmpty
+              final scopedLines = lines.where((line) {
+                return line.contains('supplierId=${supplier.id}') ||
+                    line.contains('entityId=${supplier.id}');
+              });
+              final text = scopedLines.isEmpty
                   ? tr.text('waiting_for_direct_sync_trace')
-                  : lines.join('\n');
+                  : scopedLines.join('\n');
               return SingleChildScrollView(
                 child: SelectableText(
                   text,
@@ -595,7 +618,12 @@ class _SuppliersPageState extends State<SuppliersPage> {
         actions: [
           TextButton(
             onPressed: () {
-              Clipboard.setData(ClipboardData(text: SyncDiagnosticsLog.dump()));
+              final trace = _directSupplierTraceDump(supplier.id);
+              Clipboard.setData(ClipboardData(
+                text: trace.isEmpty
+                    ? tr.text('waiting_for_direct_sync_trace')
+                    : trace,
+              ));
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(tr.text('sync_trace_copied'))),
               );

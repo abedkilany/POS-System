@@ -5,6 +5,26 @@ import 'package:http/http.dart' as http;
 import 'direct_control_plane_service.dart';
 import 'local_database_service.dart';
 
+class AccountDeviceAccessResult {
+  const AccountDeviceAccessResult({
+    required this.ok,
+    this.authorized = false,
+    this.suspended = false,
+    this.revoked = false,
+    this.wipeRequired = false,
+    this.authorizationDenied = false,
+    this.message = '',
+  });
+
+  final bool ok;
+  final bool authorized;
+  final bool suspended;
+  final bool revoked;
+  final bool wipeRequired;
+  final bool authorizationDenied;
+  final String message;
+}
+
 class AccountAuthResult {
   const AccountAuthResult({
     required this.ok,
@@ -536,6 +556,78 @@ class AccountAuthService {
       body: jsonEncode(body),
     );
     return _decode(response);
+  }
+
+  /// Reads only this Client's access status using its pairing device grant.
+  /// This endpoint does not mutate the registry or return protected data.
+  Future<AccountDeviceAccessResult> checkDeviceAccess({
+    required String storeId,
+    required String branchId,
+    required String deviceId,
+    required String deviceToken,
+  }) async {
+    final cleanStoreId = storeId.trim();
+    final cleanBranchId = branchId.trim();
+    final cleanDeviceId = deviceId.trim();
+    final cleanDeviceToken = deviceToken.trim();
+    if (cleanStoreId.isEmpty ||
+        cleanBranchId.isEmpty ||
+        cleanDeviceId.isEmpty ||
+        cleanDeviceToken.isEmpty) {
+      return const AccountDeviceAccessResult(
+        ok: false,
+        message: 'Device access status requires the paired device identity.',
+      );
+    }
+    try {
+      final response = await _client.post(
+        _endpoint('/api/sync/device-access'),
+        headers: const {'Content-Type': 'application/json'},
+        body: jsonEncode(<String, String>{
+          'storeId': cleanStoreId,
+          'branchId': cleanBranchId,
+          'deviceId': cleanDeviceId,
+          'deviceToken': cleanDeviceToken,
+        }),
+      ).timeout(const Duration(seconds: 10));
+      Map<String, dynamic> body;
+      try {
+        final decoded = jsonDecode(response.body);
+        body = decoded is Map ? Map<String, dynamic>.from(decoded) : {};
+      } catch (_) {
+        body = <String, dynamic>{};
+      }
+      if (response.statusCode < 200 ||
+          response.statusCode >= 300 ||
+          body['ok'] != true) {
+        return AccountDeviceAccessResult(
+          ok: false,
+          authorized: body['authorized'] == true,
+          suspended: body['suspended'] == true,
+          revoked: body['revoked'] == true,
+          wipeRequired: body['wipeRequired'] == true,
+          authorizationDenied: response.statusCode == 401 ||
+              response.statusCode == 403 ||
+              body['authorized'] == false,
+          message: (body['error'] ??
+                  'Device access status failed (${response.statusCode}).')
+              .toString(),
+        );
+      }
+      return AccountDeviceAccessResult(
+        ok: true,
+        authorized: body['authorized'] == true,
+        suspended: body['suspended'] == true,
+        revoked: body['revoked'] == true,
+        wipeRequired: body['wipeRequired'] == true,
+        message: (body['reason'] ?? '').toString(),
+      );
+    } catch (error) {
+      return AccountDeviceAccessResult(
+        ok: false,
+        message: 'Device access status failed: $error',
+      );
+    }
   }
 
   Future<AdminSubscribersResult> fetchAdminSubscribers(

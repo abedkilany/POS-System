@@ -1,14 +1,17 @@
 part of 'lan_sync_service_io.dart';
 
 extension LanSyncServiceSplitPart2 on LanSyncService {
-
   Future<void> _handleRequest(HttpRequest request) async {
     try {
       request.response.headers.add('Access-Control-Allow-Origin', '*');
-      request.response.headers.add('Access-Control-Allow-Headers',
-          'Content-Type, X-Device-Id, X-Device-Token, X-Device-Role');
-      request.response.headers
-          .add('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+      request.response.headers.add(
+        'Access-Control-Allow-Headers',
+        'Content-Type, X-Device-Id, X-Device-Token, X-Device-Role',
+      );
+      request.response.headers.add(
+        'Access-Control-Allow-Methods',
+        'GET,POST,OPTIONS',
+      );
 
       if (request.method == 'OPTIONS') {
         request.response.statusCode = HttpStatus.noContent;
@@ -25,18 +28,21 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         final decoded = body.trim().isEmpty
             ? <String, dynamic>{}
             : Map<String, dynamic>.from(jsonDecode(body) as Map);
-        final code =
-            (decoded['code'] ?? decoded['pairingCode'] ?? '').toString().trim();
+        final code = (decoded['code'] ?? decoded['pairingCode'] ?? '')
+            .toString()
+            .trim();
         final currentCode = settings.secret.trim();
-        final expired = settings.pairingCodeExpiresAt == null ||
+        final expired =
+            settings.pairingCodeExpiresAt == null ||
             !DateTime.now().isBefore(settings.pairingCodeExpiresAt!);
         if (currentCode.isEmpty ||
             code.isEmpty ||
             code != currentCode ||
             expired) {
-          await _json(request,
-              {'ok': false, 'error': 'Invalid or expired LAN pairing code.'},
-              status: HttpStatus.unauthorized);
+          await _json(request, {
+            'ok': false,
+            'error': 'Invalid or expired LAN pairing code.',
+          }, status: HttpStatus.unauthorized);
           return;
         }
 
@@ -44,15 +50,15 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         final deviceId = requestedDeviceId.isNotEmpty
             ? requestedDeviceId
             : AppIdentity.defaults(
-                    deviceId: '', platform: AppPlatformType.unknown)
-                .deviceId;
+                deviceId: '',
+                platform: AppPlatformType.unknown,
+              ).deviceId;
         await _refreshCachedDeviceLimit();
         if (_clientDeviceLimitReached(settings, excludeDeviceId: deviceId)) {
-          await _json(
-            request,
-            {'ok': false, 'error': 'Device limit reached.'},
-            status: HttpStatus.forbidden,
-          );
+          await _json(request, {
+            'ok': false,
+            'error': 'Device limit reached.',
+          }, status: HttpStatus.forbidden);
           return;
         }
         final deviceToken = LanSyncSettings.generateDeviceToken();
@@ -93,18 +99,30 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         final decoded = body.trim().isEmpty
             ? <String, dynamic>{}
             : Map<String, dynamic>.from(jsonDecode(body) as Map);
-        final clientDeviceId =
-            (decoded['deviceId'] ?? receivedDeviceId ?? '').toString().trim();
+        final clientDeviceId = (decoded['deviceId'] ?? receivedDeviceId ?? '')
+            .toString()
+            .trim();
         final deviceToken =
             (decoded['deviceToken'] ?? receivedDeviceToken ?? '')
                 .toString()
                 .trim();
+        final commandId = (decoded['commandId'] ?? '').toString().trim();
+        final expectedCommandId =
+            SyncDeviceAccessStore.wipePendingCommandIds()[clientDeviceId]
+                ?.trim() ??
+            '';
         if (clientDeviceId.isEmpty ||
+            commandId.isEmpty ||
+            expectedCommandId.isEmpty ||
+            commandId != expectedCommandId ||
             !SyncDeviceAccessStore.wipePendingTokenMatches(
-                clientDeviceId, deviceToken)) {
-          await _json(
-              request, {'ok': false, 'error': 'Invalid wipe acknowledgement.'},
-              status: HttpStatus.unauthorized);
+              clientDeviceId,
+              deviceToken,
+            )) {
+          await _json(request, {
+            'ok': false,
+            'error': 'Invalid wipe acknowledgement.',
+          }, status: HttpStatus.unauthorized);
           return;
         }
         // Fix #11: ACK confirms the client received the wipe command, but it
@@ -113,7 +131,7 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         await _json(request, {
           'ok': true,
           'wipeConfirmed': true,
-          'serverTime': DateTime.now().toIso8601String()
+          'serverTime': DateTime.now().toIso8601String(),
         });
         return;
       }
@@ -127,15 +145,11 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
           'deviceId=${receivedDeviceId ?? '<empty>'} token=${_maskedToken(receivedDeviceToken)}',
           name: 'ventio.lan_sync',
         );
-        await _json(
-          request,
-          {
+        await _json(request, {
             'ok': false,
             'error':
                 'Unauthorized LAN device token. Please re-pair this Client with the Host.',
-          },
-          status: HttpStatus.unauthorized,
-        );
+        }, status: HttpStatus.unauthorized);
         return;
       }
 
@@ -156,8 +170,9 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
       }
 
       if (request.method == 'GET' && request.uri.path == '/changes/signal') {
-        final since =
-            DateTime.tryParse(request.uri.queryParameters['since'] ?? '');
+        final since = DateTime.tryParse(
+          request.uri.queryParameters['since'] ?? '',
+        );
         final sinceSequence =
             int.tryParse(request.uri.queryParameters['since_sequence'] ?? '') ??
                 0;
@@ -165,11 +180,14 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
             (int.tryParse(request.uri.queryParameters['wait_seconds'] ?? '') ??
                     25)
                 .clamp(1, 25);
-        final deadline =
-            DateTime.now().add(Duration(seconds: waitSeconds.toInt()));
+        final deadline = DateTime.now().add(
+          Duration(seconds: waitSeconds.toInt()),
+        );
         while (true) {
-          final payload =
-              _lanSignalPayload(since: since, sinceSequence: sinceSequence);
+          final payload = _lanSignalPayload(
+            since: since,
+            sinceSequence: sinceSequence,
+          );
           if (payload['changed'] == true || DateTime.now().isAfter(deadline)) {
             await _json(request, payload);
             return;
@@ -194,9 +212,10 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
                 .map((item) => Map<String, dynamic>.from(item))
                 .toList(growable: false);
         if (ordinal < 0 || ordinal >= chunks.length) {
-          await _json(
-              request, {'ok': false, 'error': 'Snapshot chunk not found.'},
-              status: HttpStatus.notFound);
+          await _json(request, {
+            'ok': false,
+            'error': 'Snapshot chunk not found.',
+          }, status: HttpStatus.notFound);
           return;
         }
         await _json(request, {
@@ -213,23 +232,29 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
 
       if (request.method == 'GET' && request.uri.path == '/snapshot') {
         request.response.headers.contentType = ContentType.json;
-        request.response
-            .write(jsonEncode(await _currentLanSnapshotEnvelope(force: true)));
+        request.response.write(
+          jsonEncode(await _currentLanSnapshotEnvelope(force: true)),
+        );
         await request.response.close();
         return;
       }
 
       if (request.method == 'GET' && request.uri.path == '/changes/pull') {
-        final since =
-            DateTime.tryParse(request.uri.queryParameters['since'] ?? '');
+        final since = DateTime.tryParse(
+          request.uri.queryParameters['since'] ?? '',
+        );
         final sinceSequence =
             int.tryParse(request.uri.queryParameters['since_sequence'] ?? '') ??
                 0;
         // Pull is delivery only. The Host must not mark changes as applied or
         // ACKed until the Client posts /changes/ack after local apply succeeds.
         request.response.headers.contentType = ContentType.json;
-        request.response.write(store.sync.exportChangesJson(
-            since: since, sinceSequence: sinceSequence));
+        request.response.write(
+          store.sync.exportChangesJson(
+            since: since,
+            sinceSequence: sinceSequence,
+          ),
+        );
         await request.response.close();
         return;
       }
@@ -244,11 +269,14 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         final cursor = DateTime.tryParse(
             decoded['lastAppliedCursor']?.toString() ??
                 decoded['lastAckCursor']?.toString() ??
-                '');
-        final sequence = int.tryParse(
+              '',
+        );
+        final sequence =
+            int.tryParse(
                 decoded['lastAppliedSequence']?.toString() ??
                     decoded['lastAckSequence']?.toString() ??
-                    '') ??
+                  '',
+            ) ??
             0;
         await SyncDeviceStateStore.recordPeerSyncResult(
           deviceId: clientDeviceId,
@@ -260,8 +288,10 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         );
         await store.sync.settleHostQueueThroughPeerAck();
         await store.sync.compactSyncedHistoryForMaintenance();
-        await _json(request,
-            {'ok': true, 'serverTime': DateTime.now().toIso8601String()});
+        await _json(request, {
+          'ok': true,
+          'serverTime': DateTime.now().toIso8601String(),
+        });
         return;
       }
 
@@ -269,31 +299,37 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         final body = await utf8.decoder.bind(request).join();
         final decoded = jsonDecode(body) as Map<String, dynamic>;
         final changes = (decoded['changes'] as List<dynamic>? ?? [])
-            .map((item) =>
-                SyncChange.fromJson(Map<String, dynamic>.from(item as Map)))
+            .map(
+              (item) =>
+                  SyncChange.fromJson(Map<String, dynamic>.from(item as Map)),
+            )
             .toList();
-        if (changes.any((item) =>
+        if (changes.any(
+          (item) =>
             item.entityType == 'system' &&
-            item.operation == 'reset_store_data')) {
-          await _json(
-              request,
-              {
+              item.operation == 'reset_store_data',
+        )) {
+          await _json(request, {
                 'ok': false,
-                'error': 'Reset data can only be initiated on the Host device.'
-              },
-              status: HttpStatus.forbidden);
+            'error': 'Reset data can only be initiated on the Host device.',
+          }, status: HttpStatus.forbidden);
           return;
         }
-        final clientCursor =
-            DateTime.tryParse(decoded['cursor']?.toString() ?? '');
-        final clientSequence = int.tryParse(decoded['sequence']?.toString() ??
+        final clientCursor = DateTime.tryParse(
+          decoded['cursor']?.toString() ?? '',
+        );
+        final clientSequence =
+            int.tryParse(
+              decoded['sequence']?.toString() ??
                 decoded['lastAppliedSequence']?.toString() ??
-                '') ??
+                  '',
+            ) ??
             0;
         final accepted = await _syncCore.acceptClientChangesOnHost(
           changes,
           mirrorToDirect:
-              store.runtime.identity.isDirectEnabled && store.runtime.identity.isHost,
+              store.runtime.identity.isDirectEnabled &&
+              store.runtime.identity.isHost,
         );
         final clientDeviceId =
             decoded['deviceId']?.toString() ?? receivedDeviceId ?? '';
@@ -325,24 +361,24 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
       // so old clients cannot merge snapshots directly into Host data.
       if ((request.method == 'GET' && request.uri.path == '/pull') ||
           (request.method == 'POST' && request.uri.path == '/sync')) {
-        await _json(
-          request,
-          {
+        await _json(request, {
             'ok': false,
             'error':
                 'Legacy LAN sync endpoint disabled. Use /changes/push and /changes/pull.',
-          },
-          status: HttpStatus.gone,
-        );
+        }, status: HttpStatus.gone);
         return;
       }
 
-      await _json(request, {'ok': false, 'error': 'Not found'},
-          status: HttpStatus.notFound);
+      await _json(request, {
+        'ok': false,
+        'error': 'Not found',
+      }, status: HttpStatus.notFound);
     } catch (error) {
       try {
-        await _json(request, {'ok': false, 'error': error.toString()},
-            status: HttpStatus.internalServerError);
+        await _json(request, {
+          'ok': false,
+          'error': error.toString(),
+        }, status: HttpStatus.internalServerError);
       } catch (_) {}
     }
   }
@@ -358,12 +394,14 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
     LanSyncService._realtimeClients[socket] = deviceId;
     SyncDeviceStateStore.recordPeerOnline(deviceId);
     socket.pingInterval = const Duration(seconds: 30);
-    socket.add(jsonEncode({
+    socket.add(
+      jsonEncode({
       'type': 'realtime_welcome',
       'changed': false,
       'hostDeviceId': store.sync.deviceId,
       'serverTime': DateTime.now().toIso8601String(),
-    }));
+      }),
+    );
     socket.listen(
       (_) {},
       onDone: () {
@@ -389,7 +427,8 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
       HttpClient()..connectionTimeout = const Duration(seconds: 15);
 
   Future<String?> discoverHost({int port = 8787}) async {
-    if (store.runtime.identity.isHost || store.runtime.identity.storeId.trim().isEmpty) {
+    if (store.runtime.identity.isHost ||
+        store.runtime.identity.storeId.trim().isEmpty) {
       return null;
     }
     RawDatagramSocket? socket;
@@ -405,7 +444,8 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         'hostDeviceId': store.runtime.identity.hostDeviceId,
       });
       final completer = Completer<String?>();
-      subscription = socket.listen((event) {
+      subscription = socket.listen(
+        (event) {
         if (event != RawSocketEvent.read) return;
         Datagram? datagram;
         while ((datagram = socket!.receive()) != null) {
@@ -421,7 +461,8 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
               continue;
             }
             final expectedHostId = store.runtime.identity.hostDeviceId.trim();
-            final discoveredHostId = '${decoded['hostDeviceId'] ?? ''}'.trim();
+              final discoveredHostId = '${decoded['hostDeviceId'] ?? ''}'
+                  .trim();
             if (expectedHostId.isNotEmpty &&
                 discoveredHostId != expectedHostId) {
               continue;
@@ -436,12 +477,22 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
             // Ignore unrelated UDP traffic on the discovery port.
           }
         }
-      }, onError: (_) {
+        },
+        onError: (_) {
         if (!completer.isCompleted) completer.complete(null);
-      });
+        },
+      );
       final payload = utf8.encode(request);
-      socket.send(payload, InternetAddress('255.255.255.255'), LanSyncService._discoveryPort);
-      socket.send(payload, InternetAddress('224.0.0.251'), LanSyncService._discoveryPort);
+      socket.send(
+        payload,
+        InternetAddress('255.255.255.255'),
+        LanSyncService._discoveryPort,
+      );
+      socket.send(
+        payload,
+        InternetAddress('224.0.0.251'),
+        LanSyncService._discoveryPort,
+      );
       final host = await completer.future.timeout(
         const Duration(milliseconds: 1200),
         onTimeout: () => null,
@@ -471,12 +522,16 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
     }
   }
 
-  void _attachToken(HttpClientRequest request, String token,
-      {String? deviceId}) {
+  void _attachToken(
+    HttpClientRequest request,
+    String token, {
+    String? deviceId,
+  }) {
     final identity = store.runtime.identity;
     final headerDeviceId = (deviceId ?? identity.deviceId).trim();
-    final headerToken =
-        token.trim().isNotEmpty ? token.trim() : identity.deviceToken.trim();
+    final headerToken = token.trim().isNotEmpty
+        ? token.trim()
+        : identity.deviceToken.trim();
     if (headerDeviceId.isNotEmpty && headerToken.isNotEmpty) {
       request.headers.add('X-Device-Id', headerDeviceId);
       request.headers.add('X-Device-Token', headerToken);
@@ -484,16 +539,19 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
     }
   }
 
-  Future<LanSyncResult> claimPairingCode(String host,
-      {int port = 8787,
+  Future<LanSyncResult> claimPairingCode(
+    String host, {
+    int port = 8787,
       required String code,
-      LanSyncProgressCallback? onProgress}) async {
+    LanSyncProgressCallback? onProgress,
+  }) async {
     final identity = store.runtime.identity;
     if (!UnifiedSyncPolicy.canClaimLanPairingCode(identity)) {
       return const LanSyncResult(
           ok: false,
           message:
-              'Host devices cannot pair as LAN Clients. Use Transfer Host instead.');
+            'Host devices cannot pair as LAN Clients. Use Transfer Host instead.',
+      );
     }
     final pairingCode = code.trim();
     if (pairingCode.isEmpty) {
@@ -511,12 +569,14 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
       onProgress?.call(0.14, 'Verifying LAN pairing code...');
       final request = await client.post(host.trim(), port, '/pairing/claim');
       request.headers.contentType = ContentType.json;
-      request.write(jsonEncode({
+      request.write(
+        jsonEncode({
         'code': pairingCode,
         'deviceId': store.sync.deviceId,
         'deviceName': store.runtime.identity.deviceName,
         'platform': store.runtime.identity.platform.name,
-      }));
+        }),
+      );
       final response = await request.close();
       final body = await utf8.decoder.bind(response).join();
       client.close(force: true);
@@ -524,13 +584,15 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         return const LanSyncResult(
             ok: false,
             message:
-                'Pairing code expired or already used. Ask the Host device for a new code.');
+              'Pairing code expired or already used. Ask the Host device for a new code.',
+        );
       }
       final decoded = jsonDecode(body) as Map<String, dynamic>;
       if (decoded['ok'] != true) {
         return LanSyncResult(
             ok: false,
-            message: decoded['error']?.toString() ?? 'LAN pairing failed.');
+          message: decoded['error']?.toString() ?? 'LAN pairing failed.',
+        );
       }
       final claim = UnifiedPairingClaimPayload(
         storeId: decoded['storeId']?.toString() ?? identity.storeId,
@@ -577,10 +639,8 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         envelope: snapshotEnvelope,
         host: host,
         port: port,
-        markSnapshotApplied: () => _markHostSnapshotGenerationApplied(
-          'lan',
-          snapshotEnvelope,
-        ),
+        markSnapshotApplied: () =>
+            _markHostSnapshotGenerationApplied('lan', snapshotEnvelope),
         saveLanSettings: (cursor) => settings
             .copyWith(
               host: host.trim(),
@@ -616,8 +676,11 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
     }
   }
 
-  Future<LanSyncResult> testConnection(String host,
-      {int port = 8787, String token = ''}) async {
+  Future<LanSyncResult> testConnection(
+    String host, {
+    int port = 8787,
+    String token = '',
+  }) async {
     try {
       final client = _client();
       final request = await client.get(host.trim(), port, '/health');
@@ -629,7 +692,8 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
           ok: response.statusCode == 200,
           message: response.statusCode == 200
               ? 'Connection is healthy.'
-              : 'Host returned ${response.statusCode}: $body');
+            : 'Host returned ${response.statusCode}: $body',
+      );
     } catch (error) {
       final recovered = await discoverHost(port: port);
       if (recovered != null) {
@@ -662,10 +726,12 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
     );
   }
 
-  Future<LanSyncResult> initialClone(String host,
-      {int port = 8787,
+  Future<LanSyncResult> initialClone(
+    String host, {
+    int port = 8787,
       String token = '',
-      LanSyncProgressCallback? onProgress}) async {
+    LanSyncProgressCallback? onProgress,
+  }) async {
     try {
       onProgress?.call(0.10, 'Connecting to LAN Host snapshot...');
       final snapshotEnvelope = await _downloadLanSnapshotEnvelope(
@@ -679,22 +745,29 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
       final applied = await UnifiedSnapshotLifecycle.applyEnvelope(
         store: store,
         envelope: snapshotEnvelope,
-        afterImport: (_) => _markHostSnapshotGenerationApplied(
-          'lan',
-          snapshotEnvelope,
-        ),
+        afterImport: (_) =>
+            _markHostSnapshotGenerationApplied('lan', snapshotEnvelope),
       );
       final hostCursor = applied.cursor;
       final settings = LanSyncSettings.load();
       onProgress?.call(0.94, 'Saving LAN sync cursor...');
       final hostSequence = applied.sequence;
-      await _saveCursorAndRecordState(settings, hostCursor,
-          sequence: hostSequence);
-      await _sendLanAck(host,
-          port: port, token: token, cursor: hostCursor, sequence: hostSequence);
+      await _saveCursorAndRecordState(
+        settings,
+        hostCursor,
+        sequence: hostSequence,
+      );
+      await _sendLanAck(
+        host,
+        port: port,
+        token: token,
+        cursor: hostCursor,
+        sequence: hostSequence,
+      );
       return const LanSyncResult(
           ok: true,
-          message: 'Initial clone completed from LAN snapshot chunks.');
+        message: 'Initial clone completed from LAN snapshot chunks.',
+      );
     } catch (error) {
       return LanSyncResult(ok: false, message: 'Initial clone failed: $error');
     }

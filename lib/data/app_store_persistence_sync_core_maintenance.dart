@@ -120,6 +120,17 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     Duration retention = const Duration(days: 30),
   }) async {
     final cutoff = DateTime.now().subtract(retention);
+    final productsBefore = List<Product>.of(_products);
+    final customersBefore = List<Customer>.of(_customers);
+    final suppliersBefore = List<Supplier>.of(_suppliers);
+    final supplierProductPricesBefore =
+        List<SupplierProductPrice>.of(_supplierProductPrices);
+    final expensesBefore = List<Expense>.of(_expenses);
+    final categoriesBefore = List<CatalogItem>.of(_categories);
+    final brandsBefore = List<CatalogItem>.of(_brands);
+    final unitsBefore = List<CatalogItem>.of(_units);
+    final salesBefore = List<Sale>.of(_sales);
+    final purchasesBefore = List<Purchase>.of(_purchases);
     var removed = 0;
     var productsChanged = false;
     var catalogChanged = false;
@@ -132,6 +143,26 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
 
     bool expired(DateTime? deletedAt) =>
         deletedAt != null && deletedAt.isBefore(cutoff);
+    final hasExpiredTombstones = <DateTime?>[
+      ..._products.map((item) => item.deletedAt),
+      ..._customers.map((item) => item.deletedAt),
+      ..._suppliers.map((item) => item.deletedAt),
+      ..._supplierProductPrices.map((item) => item.deletedAt),
+      ..._expenses.map((item) => item.deletedAt),
+      ..._categories.map((item) => item.deletedAt),
+      ..._brands.map((item) => item.deletedAt),
+      ..._units.map((item) => item.deletedAt),
+      ..._sales.map((item) => item.deletedAt),
+      ..._purchases.map((item) => item.deletedAt),
+    ].any(expired);
+    final beforeCleanupBackup =
+        SqliteMigrationManager.database != null && hasExpiredTombstones
+            ? await recovery.exportBackupJson()
+            : null;
+    if (beforeCleanupBackup != null &&
+        !recovery.validateBackupJson(beforeCleanupBackup).isValid) {
+      throw StateError('Tombstone cleanup backup could not be verified.');
+    }
 
     final beforeProducts = _products.length;
     _products.removeWhere(
@@ -148,7 +179,10 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
       (item) =>
           expired(item.deletedAt) &&
           item.id != 'walk_in' &&
-          !_hasPendingSyncFor('customer', item.id),
+          !_hasPendingSyncFor('customer', item.id) &&
+          !_sales.any((sale) => sale.customerId == item.id) &&
+          !_saleQuotations.any((quote) => quote.customerId == item.id) &&
+          !_deliveryNotes.any((note) => note.customerId == item.id),
     );
     removed += beforeCustomers - _customers.length;
     customersChanged = customersChanged || beforeCustomers != _customers.length;
@@ -156,7 +190,10 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     final beforeSuppliers = _suppliers.length;
     _suppliers.removeWhere(
       (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('supplier', item.id),
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('supplier', item.id) &&
+          !_purchases.any((purchase) => purchase.supplierId == item.id) &&
+          !_supplierProductPrices.any((price) => price.supplierId == item.id),
     );
     removed += beforeSuppliers - _suppliers.length;
     suppliersChanged = suppliersChanged || beforeSuppliers != _suppliers.length;
@@ -174,7 +211,10 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     final beforeExpenses = _expenses.length;
     _expenses.removeWhere(
       (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('expense', item.id),
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('expense', item.id) &&
+          !_accountTransactions
+              .any((transaction) => transaction.referenceId == item.id),
     );
     removed += beforeExpenses - _expenses.length;
     expensesChanged = expensesChanged || beforeExpenses != _expenses.length;
@@ -182,7 +222,9 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     final beforeCategories = _categories.length;
     _categories.removeWhere(
       (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('category', item.id),
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('category', item.id) &&
+          !_products.any((product) => product.category == item.name),
     );
     removed += beforeCategories - _categories.length;
     catalogChanged = catalogChanged || beforeCategories != _categories.length;
@@ -190,21 +232,31 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     final beforeBrands = _brands.length;
     _brands.removeWhere(
       (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('brand', item.id),
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('brand', item.id) &&
+          !_products.any((product) => product.brand == item.name),
     );
     removed += beforeBrands - _brands.length;
     catalogChanged = catalogChanged || beforeBrands != _brands.length;
 
     final beforeUnits = _units.length;
     _units.removeWhere(
-      (item) => expired(item.deletedAt) && !_hasPendingSyncFor('unit', item.id),
+      (item) =>
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('unit', item.id) &&
+          !_products.any((product) => product.unit == item.name),
     );
     removed += beforeUnits - _units.length;
     catalogChanged = catalogChanged || beforeUnits != _units.length;
 
     final beforeSales = _sales.length;
     _sales.removeWhere(
-      (item) => expired(item.deletedAt) && !_hasPendingSyncFor('sale', item.id),
+      (item) =>
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('sale', item.id) &&
+          !_stockMovements.any((movement) => movement.referenceId == item.id) &&
+          !_accountTransactions
+              .any((transaction) => transaction.referenceId == item.id),
     );
     removed += beforeSales - _sales.length;
     salesChanged = salesChanged || beforeSales != _sales.length;
@@ -212,12 +264,131 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     final beforePurchases = _purchases.length;
     _purchases.removeWhere(
       (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('purchase', item.id),
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('purchase', item.id) &&
+          !_inventoryCostLayers.any((layer) => layer.purchaseId == item.id) &&
+          !_stockMovements.any((movement) => movement.referenceId == item.id) &&
+          !_accountTransactions
+              .any((transaction) => transaction.referenceId == item.id),
     );
     removed += beforePurchases - _purchases.length;
     purchasesChanged = purchasesChanged || beforePurchases != _purchases.length;
 
     if (removed > 0) {
+      final deletions = <String, Set<String>>{
+        BusinessSqliteStore.productsKey: productsBefore
+            .where((item) => !_products.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.customersKey: customersBefore
+            .where((item) => !_customers.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.suppliersKey: suppliersBefore
+            .where((item) => !_suppliers.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.supplierProductPricesKey:
+            supplierProductPricesBefore
+                .where((item) => !_supplierProductPrices
+                    .any((live) => live.id == item.id))
+                .map((item) => item.id)
+                .toSet(),
+        BusinessSqliteStore.expensesKey: expensesBefore
+            .where((item) => !_expenses.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.categoriesKey: categoriesBefore
+            .where((item) => !_categories.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.brandsKey: brandsBefore
+            .where((item) => !_brands.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.unitsKey: unitsBefore
+            .where((item) => !_units.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.salesKey: salesBefore
+            .where((item) => !_sales.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+        BusinessSqliteStore.purchasesKey: purchasesBefore
+            .where((item) => !_purchases.any((live) => live.id == item.id))
+            .map((item) => item.id)
+            .toSet(),
+      };
+      final db = SqliteMigrationManager.database;
+      try {
+        if (db == null) {
+          throw StateError(
+            'Tombstone cleanup requires SQLite for an atomic physical purge.',
+          );
+        }
+        final createdAt = DateTime.now().toUtc();
+        final backupJson = beforeCleanupBackup;
+        if (backupJson == null) {
+          throw StateError(
+            'Tombstone cleanup cannot delete records without a verified backup.',
+          );
+        }
+        final backupReceipt = jsonEncode(<String, Object?>{
+          'version': 1,
+          'createdAt': createdAt.toIso8601String(),
+          'storeId': appIdentity.storeId,
+          'branchId': appIdentity.branchId,
+          'sha256': sha256.convert(utf8.encode(backupJson)).toString(),
+          'entityIds': deletions.values.expand((ids) => ids).toList()..sort(),
+          'backupJson': backupJson,
+        });
+        await db.transaction(() async {
+          await BusinessSqliteStore.saveKeyJson(
+            db,
+            'tombstone_cleanup_verified_backup_v1',
+            backupReceipt,
+          );
+          for (final entry in deletions.entries) {
+            await BusinessSqliteStore.deleteEntityIds(
+              db,
+              entry.key,
+              entry.value,
+            );
+          }
+        });
+      } catch (_) {
+        _products
+          ..clear()
+          ..addAll(productsBefore);
+        _customers
+          ..clear()
+          ..addAll(customersBefore);
+        _suppliers
+          ..clear()
+          ..addAll(suppliersBefore);
+        _supplierProductPrices
+          ..clear()
+          ..addAll(supplierProductPricesBefore);
+        _expenses
+          ..clear()
+          ..addAll(expensesBefore);
+        _categories
+          ..clear()
+          ..addAll(categoriesBefore);
+        _brands
+          ..clear()
+          ..addAll(brandsBefore);
+        _units
+          ..clear()
+          ..addAll(unitsBefore);
+        _sales
+          ..clear()
+          ..addAll(salesBefore);
+        _purchases
+          ..clear()
+          ..addAll(purchasesBefore);
+        rethrow;
+      }
       if (productsChanged) {
         _rebuildProductIndexes();
         _rebuildProductPricingLookupCaches();
@@ -256,7 +427,6 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
         _warehouseStockCacheDirty = true;
         _accountLedgerCacheDirty = true;
       }
-      await _saveSyncStateOnly();
       notifyListeners();
     }
     return removed;

@@ -1,7 +1,6 @@
 part of 'lan_sync_service_io.dart';
 
 extension LanSyncServiceSplitPart1 on LanSyncService {
-
   void _attachStoreListener() {
     if (_storeListenerAttached) return;
     store.addListener(_onStoreChanged);
@@ -18,8 +17,9 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
       'latestSequence': sequence,
       'serverTime': DateTime.now().toIso8601String(),
     });
-    for (final entry
-        in List<MapEntry<WebSocket, String>>.from(LanSyncService._realtimeClients.entries)) {
+    for (final entry in List<MapEntry<WebSocket, String>>.from(
+      LanSyncService._realtimeClients.entries,
+    )) {
       final socket = entry.key;
       if (socket.readyState != WebSocket.open) {
         LanSyncService._realtimeClients.remove(socket);
@@ -123,29 +123,39 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
   }
 
   bool _needsHostSnapshotGenerationRebuild(
-      String transport, Map<String, dynamic> decoded) {
+    String transport,
+    Map<String, dynamic> decoded,
+  ) {
     if (!UnifiedSyncPolicy.shouldTrackRemoteSnapshotGeneration(
-        store.runtime.identity)) {
+      store.runtime.identity,
+    )) {
       return false;
     }
     final remote = _remoteHostSnapshotGeneration(decoded);
     if (remote.isEmpty) return false;
     final commandId = _remoteHostRestoreCommandId(decoded);
-    final commandExecuted =
-        _restoreCommandAlreadyExecuted(transport, commandId);
+    final commandExecuted = _restoreCommandAlreadyExecuted(
+      transport,
+      commandId,
+    );
     if (commandExecuted) return false;
     final applied =
         LocalDatabaseService.getString(_snapshotGenerationKey(transport)) ?? '';
     if (applied.trim() == remote && commandId.isEmpty) return false;
 
     final lockId = _snapshotGenerationLockId(transport, remote);
-    if (LanSyncService._activeSnapshotGenerationRebuilds.contains(lockId)) return false;
+    if (LanSyncService._activeSnapshotGenerationRebuilds.contains(lockId))
+      return false;
 
-    final inProgress = LocalDatabaseService.getString(
-            _snapshotGenerationInProgressKey(transport)) ??
+    final inProgress =
+        LocalDatabaseService.getString(
+          _snapshotGenerationInProgressKey(transport),
+        ) ??
         '';
-    final inProgressAtRaw = LocalDatabaseService.getString(
-            _snapshotGenerationInProgressAtKey(transport)) ??
+    final inProgressAtRaw =
+        LocalDatabaseService.getString(
+          _snapshotGenerationInProgressAtKey(transport),
+        ) ??
         '';
     final inProgressAt = DateTime.tryParse(inProgressAtRaw);
     if (inProgress.trim() == remote &&
@@ -154,11 +164,15 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
       return false;
     }
 
-    final failed = LocalDatabaseService.getString(
-            _snapshotGenerationFailedKey(transport)) ??
+    final failed =
+        LocalDatabaseService.getString(
+          _snapshotGenerationFailedKey(transport),
+        ) ??
         '';
-    final failedAtRaw = LocalDatabaseService.getString(
-            _snapshotGenerationFailedAtKey(transport)) ??
+    final failedAtRaw =
+        LocalDatabaseService.getString(
+          _snapshotGenerationFailedAtKey(transport),
+        ) ??
         '';
     final failedAt = DateTime.tryParse(failedAtRaw);
     if (failed.trim() == remote &&
@@ -170,7 +184,9 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
   }
 
   Future<void> _markHostSnapshotGenerationApplied(
-      String transport, dynamic source) async {
+    String transport,
+    dynamic source,
+  ) async {
     String generation = '';
     if (source is Map<String, dynamic>) {
       generation = _remoteHostSnapshotGeneration(source);
@@ -180,21 +196,30 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
         ? _remoteHostRestoreCommandId(source)
         : '';
     await LocalDatabaseService.setString(
-        _snapshotGenerationKey(transport), generation);
+      _snapshotGenerationKey(transport),
+      generation,
+    );
     if (commandId.isNotEmpty) {
       await LocalDatabaseService.setString(
-          _restoreCommandExecutedKey(transport), commandId);
+        _restoreCommandExecutedKey(transport),
+        commandId,
+      );
       await LocalDatabaseService.deleteString(
-          _restoreCommandInProgressKey(transport));
+        _restoreCommandInProgressKey(transport),
+      );
     }
     await LocalDatabaseService.deleteString(
-        _snapshotGenerationInProgressKey(transport));
+      _snapshotGenerationInProgressKey(transport),
+    );
     await LocalDatabaseService.deleteString(
-        _snapshotGenerationInProgressAtKey(transport));
+      _snapshotGenerationInProgressAtKey(transport),
+    );
     await LocalDatabaseService.deleteString(
-        _snapshotGenerationFailedKey(transport));
+      _snapshotGenerationFailedKey(transport),
+    );
     await LocalDatabaseService.deleteString(
-        _snapshotGenerationFailedAtKey(transport));
+      _snapshotGenerationFailedAtKey(transport),
+    );
   }
 
   Future<bool> _beginHostSnapshotGenerationRebuild(
@@ -209,18 +234,25 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
       return false;
     }
     final lockId = _snapshotGenerationLockId(transport, generation);
-    if (!LanSyncService._activeSnapshotGenerationRebuilds.add(lockId)) return false;
+    if (!LanSyncService._activeSnapshotGenerationRebuilds.add(lockId))
+      return false;
     await LocalDatabaseService.setString(
-        _snapshotGenerationInProgressKey(transport), generation);
-    final effectiveCommandId =
-        commandId.trim().isEmpty ? generation : commandId.trim();
+      _snapshotGenerationInProgressKey(transport),
+      generation,
+    );
+    final effectiveCommandId = commandId.trim().isEmpty
+        ? generation
+        : commandId.trim();
     if (effectiveCommandId.isNotEmpty) {
       await LocalDatabaseService.setString(
-          _restoreCommandInProgressKey(transport), effectiveCommandId);
+        _restoreCommandInProgressKey(transport),
+        effectiveCommandId,
+      );
     }
     await LocalDatabaseService.setString(
         _snapshotGenerationInProgressAtKey(transport),
-        DateTime.now().toIso8601String());
+      DateTime.now().toIso8601String(),
+    );
     return true;
   }
 
@@ -234,36 +266,53 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
     LanSyncService._activeSnapshotGenerationRebuilds.remove(lockId);
     if (success) {
       await LocalDatabaseService.setString(
-          _snapshotGenerationKey(transport), generation);
-      final inProgressCommand = LocalDatabaseService.getString(
-              _restoreCommandInProgressKey(transport)) ??
+        _snapshotGenerationKey(transport),
+        generation,
+      );
+      final inProgressCommand =
+          LocalDatabaseService.getString(
+            _restoreCommandInProgressKey(transport),
+          ) ??
           '';
       if (inProgressCommand.trim().isNotEmpty) {
         await LocalDatabaseService.setString(
-            _restoreCommandExecutedKey(transport), inProgressCommand.trim());
+          _restoreCommandExecutedKey(transport),
+          inProgressCommand.trim(),
+        );
         await LocalDatabaseService.deleteString(
-            _restoreCommandInProgressKey(transport));
+          _restoreCommandInProgressKey(transport),
+        );
       }
       await LocalDatabaseService.deleteString(
-          _snapshotGenerationInProgressKey(transport));
+        _snapshotGenerationInProgressKey(transport),
+      );
       await LocalDatabaseService.deleteString(
-          _snapshotGenerationInProgressAtKey(transport));
+        _snapshotGenerationInProgressAtKey(transport),
+      );
       await LocalDatabaseService.deleteString(
-          _snapshotGenerationFailedKey(transport));
+        _snapshotGenerationFailedKey(transport),
+      );
       await LocalDatabaseService.deleteString(
-          _snapshotGenerationFailedAtKey(transport));
+        _snapshotGenerationFailedAtKey(transport),
+      );
     } else {
       await LocalDatabaseService.deleteString(
-          _snapshotGenerationInProgressKey(transport));
+        _snapshotGenerationInProgressKey(transport),
+      );
       await LocalDatabaseService.deleteString(
-          _snapshotGenerationInProgressAtKey(transport));
+        _snapshotGenerationInProgressAtKey(transport),
+      );
       await LocalDatabaseService.setString(
-          _snapshotGenerationFailedKey(transport), generation);
+        _snapshotGenerationFailedKey(transport),
+        generation,
+      );
       await LocalDatabaseService.setString(
           _snapshotGenerationFailedAtKey(transport),
-          DateTime.now().toIso8601String());
+        DateTime.now().toIso8601String(),
+      );
       await LocalDatabaseService.deleteString(
-          _restoreCommandInProgressKey(transport));
+        _restoreCommandInProgressKey(transport),
+      );
     }
   }
 
@@ -287,11 +336,15 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
     LanSyncResult result;
     try {
       onProgress?.call(
-          0.72, 'Host restore detected. Rebuilding from LAN Host snapshot...');
+        0.72,
+        'Host restore detected. Rebuilding from LAN Host snapshot...',
+      );
       final settings = LanSyncSettings.load();
       await settings.copyWith(clearLastPullCursor: true).save();
-      await SyncDeviceStateStore.resetClientProgress(store.runtime.identity,
-          transport: 'lan');
+      await SyncDeviceStateStore.resetClientProgress(
+        store.runtime.identity,
+        transport: 'lan',
+      );
       result = await repairFromHostSnapshot(
         host,
         port: port,
@@ -319,13 +372,17 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
 
   Future<void> startHost({int port = 8787}) async {
     await _ensureHostRegistryMigration();
-    if (LanSyncService._sharedServer != null && LanSyncService._sharedPort == port) {
+    if (LanSyncService._sharedServer != null &&
+        LanSyncService._sharedPort == port) {
       _attachStoreListener();
       LanSyncService._sharedHostService = this;
       return;
     }
     await stopHost();
-    LanSyncService._sharedServer = await HttpServer.bind(InternetAddress.anyIPv4, port);
+    LanSyncService._sharedServer = await HttpServer.bind(
+      InternetAddress.anyIPv4,
+      port,
+    );
     LanSyncService._sharedPort = port;
     LanSyncService._sharedHostService = this;
     _attachStoreListener();
@@ -427,41 +484,41 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
     final deviceToken = request.headers.value('x-device-token')?.trim() ?? '';
     return (SyncDeviceAccessStore.isWipePending(deviceId) &&
             SyncDeviceAccessStore.wipePendingTokenMatches(
-                deviceId, deviceToken)) ||
+              deviceId,
+              deviceToken,
+            )) ||
         (SyncDeviceAccessStore.isDeleted(deviceId) &&
             SyncDeviceAccessStore.deletedTokenMatches(deviceId, deviceToken));
   }
 
   Future<bool> _handleBlockedDevice(
-      HttpRequest request, LanSyncSettings settings) async {
+    HttpRequest request,
+    LanSyncSettings settings,
+  ) async {
     final deviceId = request.headers.value('x-device-id')?.trim() ?? '';
     if (deviceId.isEmpty) return false;
     if ((SyncDeviceAccessStore.isWipePending(deviceId) ||
             SyncDeviceAccessStore.isDeleted(deviceId)) &&
         _deviceCanReceiveWipe(request)) {
-      await _json(
-          request,
-          {
+      await _json(request, {
             'ok': false,
             'action': 'wipe_local_data',
             'wipeRequired': true,
+        'wipeCommandId':
+            SyncDeviceAccessStore.wipePendingCommandIds()[deviceId] ?? '',
             'error':
                 'This device was deleted by the Host. Local data must be wiped.',
-          },
-          status: HttpStatus.gone);
+      }, status: HttpStatus.gone);
       return true;
     }
     if (SyncDeviceAccessStore.isSuspended(deviceId)) {
-      await _json(
-          request,
-          {
+      await _json(request, {
             'ok': false,
             'action': 'suspended',
             'suspended': true,
             'error':
                 'This device is suspended by the Host. Resume it from Sync Monitoring to continue.',
-          },
-          status: HttpStatus.forbidden);
+      }, status: HttpStatus.forbidden);
       return true;
     }
     return false;
@@ -474,16 +531,20 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
     return '${value.substring(0, 2)}****${value.substring(value.length - 2)}';
   }
 
-  Future<void> _json(HttpRequest request, Object payload,
-      {int status = HttpStatus.ok}) async {
+  Future<void> _json(
+    HttpRequest request,
+    Object payload, {
+    int status = HttpStatus.ok,
+  }) async {
     request.response.statusCode = status;
     request.response.headers.contentType = ContentType.json;
     request.response.write(jsonEncode(payload));
     await request.response.close();
   }
 
-  Future<Map<String, dynamic>> _currentLanSnapshotEnvelope(
-      {bool force = false}) async {
+  Future<Map<String, dynamic>> _currentLanSnapshotEnvelope({
+    bool force = false,
+  }) async {
     final now = DateTime.now();
     final cached = _snapshotTransferCache;
     final age = _snapshotTransferCacheAt == null
@@ -508,8 +569,9 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
     return envelope;
   }
 
-  Future<Map<String, dynamic>> _snapshotManifestResponse(
-      {bool force = false}) async {
+  Future<Map<String, dynamic>> _snapshotManifestResponse({
+    bool force = false,
+  }) async {
     final envelope = await _currentLanSnapshotEnvelope(force: force);
     return <String, dynamic>{
       'ok': true,
@@ -531,8 +593,14 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
     DateTime? since,
     int sinceSequence = 0,
   }) {
-    final decoded = jsonDecode(store.sync.exportChangesJson(
-        since: since, sinceSequence: sinceSequence)) as Map<String, dynamic>;
+    final decoded =
+        jsonDecode(
+              store.sync.exportChangesJson(
+                since: since,
+                sinceSequence: sinceSequence,
+              ),
+            )
+            as Map<String, dynamic>;
     final changes = decoded['changes'] as List<dynamic>? ?? const <dynamic>[];
     return {
       'ok': true,
@@ -540,14 +608,17 @@ extension LanSyncServiceSplitPart1 on LanSyncService {
       'changeCount': changes.length,
       'latestSequence':
           int.tryParse(decoded['generatedSequence']?.toString() ?? '') ?? 0,
-      'generatedAt': decoded['generatedAt']?.toString() ??
+      'generatedAt':
+          decoded['generatedAt']?.toString() ??
           DateTime.now().toIso8601String(),
       'serverTime': DateTime.now().toIso8601String(),
     };
   }
 
-  bool _clientDeviceLimitReached(LanSyncSettings settings,
-      {String excludeDeviceId = ''}) {
+  bool _clientDeviceLimitReached(
+    LanSyncSettings settings, {
+    String excludeDeviceId = '',
+  }) {
     final allowed = AccountAuthCache.load()?.devicesLimit;
     if (allowed == null) return false;
     final normalizedAllowed = allowed < 0 ? 0 : allowed;

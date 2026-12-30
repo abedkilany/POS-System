@@ -1,11 +1,16 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/catalog_item.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/tax_profile.dart';
@@ -72,6 +77,18 @@ Future<QueryRow> _payablePosting(String purchaseId) =>
       ''',
       variables: <Variable<Object>>[Variable<String>(purchaseId)],
     ).getSingle();
+
+Widget _productsHost(AppStore store) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: ProductsPage(store: store),
+    );
 
 const _firstLine = PurchaseItem(
   productId: _firstProduct,
@@ -260,6 +277,9 @@ void main() {
           'cost': await count(
             'SELECT COUNT(*) AS count FROM product_costs WHERE product_id = ?',
           ),
+          'price_history': await count(
+            'SELECT COUNT(*) AS count FROM product_price_history WHERE product_id = ?',
+          ),
           'event': await count(
             "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'product' AND entity_id = ?",
           ),
@@ -337,6 +357,245 @@ void main() {
       expect(await store.inventory.totalStockFromSqlite(first.id), 0);
       expect((await scopedDurableCounts())['product'], 1);
       expect((await scopedDurableCounts())['event'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-A02-PRD001-FA-02 late derived product write failure rolls back product, prices, costs, history, and event together',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      final product = support.phase5Product(
+        id: 'a02-derived-product-atomicity',
+        code: 'A02-DERIVED-ATOMICITY',
+        stock: 0,
+        price: 17,
+        cost: 9,
+      );
+
+      Future<Map<String, int>> durableState() async {
+        Future<int> count(String sql) async => db.customSelect(
+              sql,
+              variables: <Variable<Object>>[
+                Variable<String>(product.id),
+              ],
+            ).getSingle().then((row) => row.read<int>('count'));
+        final history = await db.customSelect(
+          'SELECT COUNT(*) AS count FROM costing_method_history',
+        ).getSingle();
+        return <String, int>{
+          'product': await count(
+            "SELECT COUNT(*) AS count FROM products WHERE id = ? AND deleted_at = ''",
+          ),
+          'price': await count(
+            'SELECT COUNT(*) AS count FROM product_prices WHERE product_id = ?',
+          ),
+          'cost': await count(
+            'SELECT COUNT(*) AS count FROM product_costs WHERE product_id = ?',
+          ),
+          'history': history.read<int>('count'),
+          'event': await count(
+            "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'product' AND entity_id = ?",
+          ),
+          'pending': await count('''
+            SELECT COUNT(*) AS count FROM pending_sync_changes p
+            JOIN sync_events e ON e.id = p.event_id
+            WHERE e.entity_type = 'product' AND e.entity_id = ?
+          '''),
+          'queue': await count('''
+            SELECT COUNT(*) AS count FROM sync_queue q
+            JOIN sync_events e ON e.id = q.change_id
+            WHERE e.entity_type = 'product' AND e.entity_id = ?
+          '''),
+        };
+      }
+
+      final durableBefore = await durableState();
+      final cachedProductsBefore = store.catalog.products
+          .where((item) => item.id == product.id)
+          .map((item) => item.toJson())
+          .toList(growable: false);
+      final cachedPriceBefore =
+          store.catalog.productPriceFor(product.id, 'retail');
+      final cachedCostBefore = store.catalog.productCostFor(product.id);
+      expect(durableBefore['product'], 0);
+      expect(durableBefore['price'], 0);
+      expect(durableBefore['cost'], 0);
+      expect(cachedProductsBefore, isEmpty);
+      expect(cachedPriceBefore, isNull);
+      expect(cachedCostBefore.createdAt, DateTime.fromMillisecondsSinceEpoch(0));
+
+      await db.customStatement('''
+        CREATE TEMP TRIGGER audit_product_derived_failure
+        BEFORE INSERT ON product_costs
+        WHEN NEW.product_id = '${product.id}'
+        BEGIN SELECT RAISE(ABORT, 'audit derived product write failure'); END
+        ''');
+      try {
+        await expectLater(
+          store.catalog.addOrUpdateProduct(product),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('audit derived product write failure'))),
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER audit_product_derived_failure');
+      }
+
+      expect(await durableState(), durableBefore);
+      expect(
+        store.catalog.products.where((item) => item.id == product.id),
+        isEmpty,
+      );
+      expect(store.catalog.productPriceFor(product.id, 'retail'), isNull);
+      expect(
+        store.catalog.productCostFor(product.id).createdAt,
+        DateTime.fromMillisecondsSinceEpoch(0),
+      );
+      expect(await _productEvents(product.id), isEmpty);
+
+      await store.catalog.addOrUpdateProduct(product);
+      final afterRetry = await durableState();
+      expect(afterRetry['product'], 1);
+      expect(afterRetry['price'], greaterThanOrEqualTo(1));
+      expect(afterRetry['cost'], 1);
+      expect(afterRetry['event'], 1);
+      expect(await _productEvents(product.id), hasLength(1));
+      expect(
+        store.catalog.products.singleWhere((item) => item.id == product.id).id,
+        product.id,
+      );
+      expect(store.catalog.productPriceFor(product.id, 'retail'), isNotNull);
+      expect(store.catalog.productCostFor(product.id).lastCost, 9);
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-A02-PRD001-FA-03 mounted product form retries a late derived write failure atomically',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      if (store.catalog.units.where((item) => !item.isDeleted).isEmpty) {
+        await store.catalog.addOrUpdateUnit(
+          const CatalogItem(
+            id: 'a02-product-form-unit',
+            nameEn: 'A02 unit',
+            nameAr: 'A02 unit',
+            code: 'A02-UNIT',
+          ),
+        );
+      }
+      final unit = store.catalog.units.firstWhere((item) => !item.isDeleted);
+      final unitValue = unit.code.trim().isNotEmpty ? unit.code : unit.nameEn;
+      final unitLabel = unit.displayName('en');
+      final db = SqliteMigrationManager.database!;
+
+      Future<int> count(String sql) async =>
+          (await db.customSelect(sql).getSingle()).read<int>('count');
+      Future<Map<String, int>> durableState() async => <String, int>{
+            'products': await count('SELECT COUNT(*) AS count FROM products'),
+            'price_lists':
+                await count('SELECT COUNT(*) AS count FROM price_lists'),
+            'prices':
+                await count('SELECT COUNT(*) AS count FROM product_prices'),
+            'price_history': await count(
+                'SELECT COUNT(*) AS count FROM product_price_history'),
+            'costs':
+                await count('SELECT COUNT(*) AS count FROM product_costs'),
+            'costing_history': await count(
+                'SELECT COUNT(*) AS count FROM costing_method_history'),
+            'product_events': await count(
+                "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'product'"),
+            'pending_changes': await count(
+                'SELECT COUNT(*) AS count FROM pending_sync_changes'),
+            'sync_queue': await count('SELECT COUNT(*) AS count FROM sync_queue'),
+          };
+
+      await tester.pumpWidget(_productsHost(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+      final before = await durableState();
+      final cachedIdsBefore = store.catalog.products.map((item) => item.id).toSet();
+
+      await db.customStatement('''
+        CREATE TEMP TRIGGER audit_product_form_derived_failure
+        BEFORE INSERT ON product_costs
+        WHEN NEW.product_id IN (
+          SELECT id FROM products WHERE name = 'A02 mounted product'
+        )
+        BEGIN SELECT RAISE(ABORT, 'audit mounted derived write failure'); END
+        ''');
+
+      Future<void> submitProductForm() async {
+        await tester.tap(
+            find.widgetWithText(FilledButton, tr.text('add_product')).first);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        final basicHeading = find.text(tr.text('basic_information')).last;
+        await tester.ensureVisible(basicHeading);
+        await tester.tap(basicHeading);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+        Future<void> enter(String label, String value) async {
+          final field = find.byWidgetPredicate((widget) =>
+              widget is TextFormField &&
+              widget.decoration?.labelText == label);
+          await tester.ensureVisible(field.first);
+          await tester.enterText(field.first, value);
+        }
+
+        await enter(tr.text('barcode'), 'A02-MOUNTED-DERIVED');
+        await enter('${tr.text('product_name')} *', 'A02 mounted product');
+        final unitField = find.byWidgetPredicate((widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText == '${tr.text('unit')} *');
+        await tester.ensureVisible(unitField.first);
+        await tester.tap(unitField.first);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        await tester.tap(find.text(unitLabel).last);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+        final pricingHeading = find.text(tr.text('pricing')).last;
+        await tester.ensureVisible(pricingHeading);
+        await tester.tap(pricingHeading);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        await enter(tr.text('retail_price'), '17');
+        await enter(tr.text('reference_cost'), '9');
+        await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      try {
+        await submitProductForm();
+      } finally {
+        await db.customStatement(
+            'DROP TRIGGER audit_product_form_derived_failure');
+      }
+
+      expect(await durableState(), before);
+      expect(
+        store.catalog.products.map((item) => item.id).toSet(),
+        cachedIdsBefore,
+      );
+      expect(tester.takeException(), isNull);
+
+      await submitProductForm();
+      final created = await db.customSelect(
+        "SELECT id FROM products WHERE name = 'A02 mounted product' AND deleted_at = ''",
+      ).get();
+      expect(created, hasLength(1));
+      final productId = created.single.read<String>('id');
+      final afterRetry = await durableState();
+      expect(afterRetry['products'], before['products']! + 1);
+      expect(afterRetry['prices'], greaterThan(before['prices']!));
+      expect(afterRetry['costs'], before['costs']! + 1);
+      expect(afterRetry['product_events'], before['product_events']! + 1);
+      expect(await _productEvents(productId), hasLength(1));
+      expect(store.catalog.productPriceFor(productId, 'retail'), isNotNull);
+      expect(store.catalog.productCostFor(productId).lastCost, 9);
+      expect(tester.takeException(), isNull);
     },
   );
 
