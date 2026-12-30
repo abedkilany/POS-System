@@ -18,6 +18,7 @@ import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale.dart';
 import 'package:ventio/models/sale_item.dart';
+import 'package:ventio/models/tax_profile.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'helpers/runtime_audit_pdf_text.dart';
@@ -50,6 +51,38 @@ class _InvoicePagePrintCapture extends PrintingPlatform {
 
 Future<AppStore> _openInvoiceShareFixture() async {
   final store = await support.readyPhase5SqliteStore();
+  await store.security.applySessionUser(
+    activeUser: const AppUser(
+      id: 'r17-w2-12-export-user',
+      fullName: 'Invoice Exporter',
+      username: 'r17-exporter',
+      passwordHash: '',
+      roleId: 'r17-w2-12-export-role',
+      extraPermissions: <String>{AppPermission.salesView, AppPermission.salesExport},
+    ),
+    currentRole: 'Invoice exporter',
+    permissions: const <String>{
+      AppPermission.salesView,
+      AppPermission.salesExport,
+      AppPermission.salesCreate,
+      AppPermission.salesPrint,
+      AppPermission.accountingManage,
+    },
+    rememberLogin: false,
+  );
+  await store.accounting.updateTaxConfiguration(
+    profiles: const <TaxProfile>[
+      TaxProfile(
+        id: TaxProfile.standardId,
+        code: 'VAT',
+        name: 'Standard VAT',
+        ratePercent: 10,
+      ),
+      TaxProfile.zeroRated,
+      TaxProfile.exempt,
+    ],
+    defaultTaxProfileId: TaxProfile.standardId,
+  );
   await store.catalog.addOrUpdateProduct(support.phase5Product(
     id: 'r17-w2-12-share-product',
     code: 'R17-SHARE',
@@ -57,7 +90,7 @@ Future<AppStore> _openInvoiceShareFixture() async {
     stock: 0,
     price: 10,
     cost: 4,
-  ));
+  ).copyWith(taxProfileId: TaxProfile.standardId));
   await store.commerce.createPurchase(
     supplierId: 'r17-w2-12-supplier',
     supplierName: 'Retry Fixture Supplier',
@@ -87,23 +120,6 @@ Future<AppStore> _openInvoiceShareFixture() async {
       ),
     ],
     discount: 1.25,
-  );
-  await store.security.applySessionUser(
-    activeUser: const AppUser(
-      id: 'r17-w2-12-export-user',
-      fullName: 'Invoice Exporter',
-      username: 'r17-exporter',
-      passwordHash: '',
-      roleId: 'r17-w2-12-export-role',
-      extraPermissions: <String>{AppPermission.salesView, AppPermission.salesExport},
-    ),
-    currentRole: 'Invoice exporter',
-    permissions: const <String>{
-      AppPermission.salesView,
-      AppPermission.salesExport,
-      AppPermission.salesPrint,
-    },
-    rememberLogin: false,
   );
   return store;
 }
@@ -246,6 +262,85 @@ void main() {
     expect(text, contains('Share Retry Fixture هاتف'));
     expect(text, contains(r'$ 20.00'));
     expect(text, contains(r'$ 1.25'));
+    expect(text, contains(r'$ 17.05'));
+    expect(text, contains(r'$ 1.70'));
     expect(text, contains(r'$ 18.75'));
+    expect(text, contains('VAT'));
+    expect(sale.taxAmount, 1.70);
+    expect(sale.taxableAmount, 17.05);
+  });
+
+  testWidgets('SAL-019 mounted share retries rejected and gates unknown behind fresh intent',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    late AppStore store;
+    late Sale sale;
+    await tester.runAsync(() async {
+      store = await _openInvoiceShareFixture();
+      sale = (await LocalDatabaseService.getSalesFromSqlite())!.single;
+    });
+    var shareCalls = 0;
+    const channel = MethodChannel('net.nfet.printing');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'sharePdf') return null;
+      shareCalls++;
+      if (shareCalls == 1) return false; // definite OS pre-dispatch rejection
+      if (shareCalls == 2) {
+        throw PlatformException(code: 'share-result-lost');
+      }
+      return true;
+    });
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance
+        .defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null));
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: SalesPage(store: store)),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text(tr.text('recent_invoices')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text(sale.invoiceNo));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final shareButton = find.widgetWithText(OutlinedButton, tr.text('share_pdf'));
+
+    await tester.tap(shareButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(shareCalls, 1);
+    expect(tester.takeException(), isA<StateError>(),
+        reason: 'the mounted caller propagates a definite rejected share');
+
+    await tester.tap(shareButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(shareCalls, 2,
+        reason: 'a definite rejection removes the receipt and permits same-intent retry');
+    expect(find.text(tr.text('print_outcome_unknown')), findsOneWidget);
+    await tester.tap(find.text(tr.text('cancel')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(shareCalls, 2,
+        reason: 'unknown result does not automatically dispatch a duplicate');
+
+    await tester.tap(shareButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(shareCalls, 2,
+        reason: 'unknown same-intent replay stays suppressed after remounting the action');
+    await tester.tap(find.text(tr.text('print_again')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(shareCalls, 3,
+        reason: 'explicit confirmation sends a fresh share intent');
   });
 }

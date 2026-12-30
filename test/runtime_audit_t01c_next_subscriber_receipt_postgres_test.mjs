@@ -31,10 +31,10 @@ function adminToken() {
   return `${payload}.${signature}`;
 }
 
-function invokePatch(scopedUrl, body) {
+function invokeAdminRoute(scopedUrl, routeFile, method, body, redactResetCode = false) {
   const token = adminToken();
   const script = `
-    import { default as handler } from './server_api/admin/subscribers.js';
+    const { default: handler } = await import(${JSON.stringify(routeFile)});
     const response = {
       statusCode: 0, body: null,
       status(code) { this.statusCode = code; return this; },
@@ -42,11 +42,14 @@ function invokePatch(scopedUrl, body) {
       setHeader() {},
     };
     await handler({
-      method: 'PATCH',
+      method: ${JSON.stringify(method)},
       headers: { authorization: 'Bearer ' + ${JSON.stringify(token)} },
       body: ${JSON.stringify(body)},
     }, response);
-    process.stdout.write(JSON.stringify({ statusCode: response.statusCode, body: response.body }));
+    const responseBody = response.body ?? {};
+    const resetCodePresent = typeof responseBody.resetCode === 'string';
+    if (${JSON.stringify(redactResetCode)}) delete responseBody.resetCode;
+    process.stdout.write(JSON.stringify({ statusCode: response.statusCode, body: responseBody, resetCodePresent }));
     process.exit(0);
   `;
   const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], {
@@ -59,6 +62,15 @@ function invokePatch(scopedUrl, body) {
   });
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);
+}
+
+function invokePatch(scopedUrl, body) {
+  return invokeAdminRoute(
+    scopedUrl,
+    './server_api/admin/subscribers.js',
+    'PATCH',
+    body,
+  );
 }
 
 function editBody(requestId, fullName = 'A06 committed owner edit') {
@@ -185,6 +197,18 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
     assert.equal(receipts.rows[0].status_code, 200);
     assert.equal(receipts.rows[0].response_json.message, 'Subscriber updated.');
 
+    const preFailure = await scopedPool.query(
+      `select a.full_name, a.updated_at as account_updated_at,
+              s.name as store_name, s.slug as store_slug, s.status as store_status,
+              s.updated_at as store_updated_at, sub.plan, sub.status as subscription_status,
+              sub.devices_limit, sub.direct_sync_enabled, sub.trial_ends_at,
+              sub.updated_at as subscription_updated_at
+         from app_accounts a
+         join app_stores s on s.owner_account_id = a.id
+         join app_subscriptions sub on sub.store_id = s.id
+        where a.id = $1`,
+      ['t01c-subscriber-receipt-target'],
+    );
     await scopedPool.query(`
       create function reject_subscriber_store_update() returns trigger language plpgsql as $$
       begin
@@ -213,6 +237,20 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
     );
     assert.equal(rolledBack.rows[0].full_name, 'A06 committed owner edit');
     assert.equal(rolledBack.rows[0].receipt_count, 0);
+    const afterFailure = await scopedPool.query(
+      `select a.full_name, a.updated_at as account_updated_at,
+              s.name as store_name, s.slug as store_slug, s.status as store_status,
+              s.updated_at as store_updated_at, sub.plan, sub.status as subscription_status,
+              sub.devices_limit, sub.direct_sync_enabled, sub.trial_ends_at,
+              sub.updated_at as subscription_updated_at
+         from app_accounts a
+         join app_stores s on s.owner_account_id = a.id
+         join app_subscriptions sub on sub.store_id = s.id
+        where a.id = $1`,
+      ['t01c-subscriber-receipt-target'],
+    );
+    assert.deepEqual(afterFailure.rows, preFailure.rows,
+      'late store write failure preserves account, store, and subscription preimages');
     await scopedPool.query(`
       drop trigger reject_subscriber_store_update on app_stores;
       drop function reject_subscriber_store_update();
@@ -234,6 +272,218 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
     );
     assert.equal(afterSuccessfulRetry.rows[0].full_name, 'Must roll back');
     assert.equal(afterSuccessfulRetry.rows[0].receipt_count, 1);
+  } finally {
+    if (scopedPool) await scopedPool.end();
+    await adminPool.query(`drop schema if exists "${schema}" cascade`);
+    await adminPool.end();
+  }
+});
+
+test('AUX-022 delete receipt and AUX-023 reset grant survive route reopen', {
+  skip: databaseUrl
+    ? false
+    : 'set R18_TEST_DATABASE_URL to a dedicated disposable Postgres database',
+}, async () => {
+  const schema = `t01c_subscriber_lifecycle_${randomBytes(6).toString('hex')}`;
+  const adminPool = new pg.Pool({ connectionString: databaseUrl });
+  let scopedPool;
+
+  try {
+    await adminPool.query(`create schema "${schema}"`);
+    const scopedUrl = scopedDatabaseUrl(schema);
+    scopedPool = new pg.Pool({ connectionString: scopedUrl });
+    await scopedPool.query(`
+      create table app_accounts (
+        id text primary key,
+        namespace_slug text not null default '',
+        account_type text not null default 'store_owner',
+        username text not null default '',
+        full_name text not null default '',
+        status text not null default 'active',
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      );
+      create table app_stores (
+        id text primary key,
+        owner_account_id text not null references app_accounts(id) on delete cascade,
+        slug text not null unique,
+        name text not null,
+        status text not null default 'active',
+        updated_at timestamptz not null default now()
+      );
+      create table app_subscriptions (
+        id text primary key,
+        store_id text not null references app_stores(id) on delete cascade,
+        plan text not null default 'trial',
+        status text not null default 'trial',
+        devices_limit integer not null default 2,
+        direct_sync_enabled boolean not null default false,
+        trial_ends_at timestamptz,
+        updated_at timestamptz not null default now()
+      );
+      create table auth_sessions (
+        id text primary key,
+        account_id text not null references app_accounts(id) on delete cascade,
+        refresh_token_hash text not null unique,
+        expires_at timestamptz not null,
+        revoked_at timestamptz,
+        created_at timestamptz not null default now(),
+        last_used_at timestamptz
+      );
+      create table bootstrap_snapshot_sections (store_id text not null);
+      create table bootstrap_snapshot_jobs (store_id text not null);
+      create table device_pairing_codes (store_id text not null);
+      create table host_transfer_requests (store_id text not null);
+      create table store_devices (store_id text not null);
+      create table store_host_heartbeats (store_id text not null);
+      create table store_recovery_keys (store_id text not null);
+      create table unified_snapshot_chunks (store_id text not null);
+    `);
+    await scopedPool.query(
+      `insert into app_accounts (id, namespace_slug, account_type, username, full_name)
+       values
+         ('t01c-subscriber-receipt-admin', 'ventio', 'platform_admin', 'admin', 'Platform Admin'),
+         ('t01c-aux022-delete-target', 'delete-store', 'store_owner', 'delete-owner', 'Delete Owner'),
+         ('t01c-aux023-reset-target', 'reset-store', 'store_owner', 'reset-owner', 'Reset Owner')`,
+    );
+    await scopedPool.query(
+      `insert into app_stores (id, owner_account_id, slug, name) values
+         ('t01c-aux022-delete-store', 't01c-aux022-delete-target', 'delete-store', 'Delete Store'),
+         ('t01c-aux023-reset-store', 't01c-aux023-reset-target', 'reset-store', 'Reset Store')`,
+    );
+    await scopedPool.query(
+      `insert into app_subscriptions (id, store_id) values
+         ('t01c-aux022-delete-sub', 't01c-aux022-delete-store'),
+         ('t01c-aux023-reset-sub', 't01c-aux023-reset-store')`,
+    );
+    await scopedPool.query(
+      `insert into auth_sessions (id, account_id, refresh_token_hash, expires_at) values
+         ('t01c-subscriber-receipt-session', 't01c-subscriber-receipt-admin', 'admin-session-hash', now() + interval '5 minutes'),
+         ('t01c-aux022-delete-session', 't01c-aux022-delete-target', 'delete-session-hash', now() + interval '5 minutes')`,
+    );
+    for (const table of [
+      'bootstrap_snapshot_sections', 'bootstrap_snapshot_jobs',
+      'device_pairing_codes', 'host_transfer_requests', 'store_devices',
+      'store_host_heartbeats', 'store_recovery_keys', 'unified_snapshot_chunks',
+    ]) {
+      await scopedPool.query(`insert into ${table} (store_id) values ($1)`, [
+        't01c-aux022-delete-store',
+      ]);
+    }
+
+    const deleteBody = {
+      requestId: 't01c-aux022-delete-intent',
+      accountId: 't01c-aux022-delete-target',
+    };
+    // Discard the first route response after the child process committed it.
+    invokeAdminRoute(
+      scopedUrl,
+      './server_api/admin/subscribers.js',
+      'DELETE',
+      deleteBody,
+    );
+    const reopenedDelete = invokeAdminRoute(
+      scopedUrl,
+      './server_api/admin/subscribers.js',
+      'DELETE',
+      deleteBody,
+    );
+    assert.equal(reopenedDelete.statusCode, 200);
+    assert.equal(reopenedDelete.body.replayed, true);
+    const deletedRows = await scopedPool.query(
+      `select
+         (select count(*)::int from app_accounts where id = 't01c-aux022-delete-target') as accounts,
+         (select count(*)::int from app_stores where id = 't01c-aux022-delete-store') as stores,
+         (select count(*)::int from app_subscriptions where id = 't01c-aux022-delete-sub') as subscriptions,
+         (select count(*)::int from auth_sessions where id = 't01c-aux022-delete-session') as sessions,
+         (select count(*)::int from bootstrap_snapshot_sections where store_id = 't01c-aux022-delete-store') as sections,
+         (select count(*)::int from bootstrap_snapshot_jobs where store_id = 't01c-aux022-delete-store') as jobs,
+         (select count(*)::int from device_pairing_codes where store_id = 't01c-aux022-delete-store') as pairings,
+         (select count(*)::int from host_transfer_requests where store_id = 't01c-aux022-delete-store') as transfers,
+         (select count(*)::int from store_devices where store_id = 't01c-aux022-delete-store') as devices,
+         (select count(*)::int from store_host_heartbeats where store_id = 't01c-aux022-delete-store') as heartbeats,
+         (select count(*)::int from store_recovery_keys where store_id = 't01c-aux022-delete-store') as recovery_keys,
+         (select count(*)::int from unified_snapshot_chunks where store_id = 't01c-aux022-delete-store') as chunks,
+         (select count(*)::int from admin_mutation_receipts
+           where admin_account_id = 't01c-subscriber-receipt-admin'
+             and operation = 'subscriber_delete'
+             and request_id = 't01c-aux022-delete-intent') as receipts`,
+    );
+    assert.deepEqual(deletedRows.rows[0], {
+      accounts: 0,
+      stores: 0,
+      subscriptions: 0,
+      sessions: 0,
+      sections: 0,
+      jobs: 0,
+      pairings: 0,
+      transfers: 0,
+      devices: 0,
+      heartbeats: 0,
+      recovery_keys: 0,
+      chunks: 0,
+      receipts: 1,
+    });
+
+    const resetBody = {
+      requestId: 't01c-aux023-reset-intent',
+      accountId: 't01c-aux023-reset-target',
+      reason: 'isolated owner reset fixture',
+    };
+    const initialReset = invokeAdminRoute(
+      scopedUrl,
+      './server_api/admin/password-reset.js',
+      'POST',
+      resetBody,
+      true,
+    );
+    assert.equal(initialReset.statusCode, 200);
+    assert.equal(initialReset.resetCodePresent, true);
+    assert.equal('resetCode' in initialReset.body, false);
+    const reopenedReset = invokeAdminRoute(
+      scopedUrl,
+      './server_api/admin/password-reset.js',
+      'POST',
+      resetBody,
+      true,
+    );
+    assert.equal(reopenedReset.statusCode, 200);
+    assert.equal(reopenedReset.body.replayed, true);
+    assert.equal(reopenedReset.resetCodePresent, false);
+
+    const replacementReset = invokeAdminRoute(
+      scopedUrl,
+      './server_api/admin/password-reset.js',
+      'POST',
+      { ...resetBody, requestId: 't01c-aux023-reset-replacement' },
+      true,
+    );
+    assert.equal(replacementReset.statusCode, 200);
+    assert.equal(replacementReset.resetCodePresent, true);
+    const grants = await scopedPool.query(
+      `select g.account_id, g.code_hash, g.reason, g.created_by, g.expires_at, g.used_at,
+              a.id as owner_id, s.id as store_id
+         from password_reset_grants g
+         join app_accounts a on a.id = g.account_id
+         join app_stores s on s.owner_account_id = a.id
+        where g.account_id = $1 order by g.created_at, g.id`,
+      ['t01c-aux023-reset-target'],
+    );
+    assert.equal(grants.rows.length, 2);
+    assert.equal(grants.rows[0].account_id, 't01c-aux023-reset-target');
+    assert.equal(grants.rows[0].owner_id, 't01c-aux023-reset-target');
+    assert.equal(grants.rows[0].store_id, 't01c-aux023-reset-store');
+    assert.match(grants.rows[0].code_hash, /^[0-9a-f]{64}$/);
+    assert.notEqual(grants.rows[0].code_hash, 'resetCode');
+    assert.ok(grants.rows[0].used_at);
+    assert.ok(new Date(grants.rows[1].expires_at).getTime() > Date.now());
+    assert.equal(grants.rows[1].used_at, null);
+    const resetReceipts = await scopedPool.query(
+      `select request_id, response_json from admin_mutation_receipts
+        where operation = 'subscriber_password_reset'`,
+    );
+    assert.equal(resetReceipts.rows.length, 2);
+    assert.ok(resetReceipts.rows.every((row) => !('resetCode' in row.response_json)));
   } finally {
     if (scopedPool) await scopedPool.end();
     await adminPool.query(`drop schema if exists "${schema}" cascade`);
