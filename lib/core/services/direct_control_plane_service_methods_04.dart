@@ -617,6 +617,7 @@ extension DirectControlPlaneServiceSplitPart4 on DirectControlPlaneService {
         devices: devices,
         limit: limit,
         directSyncEnabled: directSyncEnabled,
+        readSucceeded: true,
       );
     } finally {
       client.close();

@@ -526,11 +526,15 @@ class DirectDevicesResult {
     required this.devices,
     this.limit,
     this.directSyncEnabled,
+    this.readSucceeded = false,
   });
 
   final List<DirectDeviceStatus> devices;
   final DirectDeviceLimitStatus? limit;
   final bool? directSyncEnabled;
+  /// True only after a valid successful device-registry HTTP response.
+  /// Defaults to false so existing empty-result construction stays safe.
+  final bool readSucceeded;
 }
 
 class DirectProvisioningStatus {
@@ -726,10 +730,34 @@ class DirectControlPlaneService {
   static int _relayRequestCounter = 0;
   static final Map<String, _DirectSnapshotRelayJob> _relaySnapshotJobs =
       <String, _DirectSnapshotRelayJob>{};
+  static final Map<String, Future<void>> _monitoringStateWrites =
+      <String, Future<void>>{};
   static const String _clientDirectDrainMessage =
       'Client direct sync paused until Host confirms pending local changes. Pull and snapshot rebuild are deferred.';
   static const String _clientDirectRebuildBlockedMessage =
       'Direct rebuild is paused until the Client finishes sending its pending changes to the Host.';
+
+  /// Serializes Host monitoring state writes across both monitoring UIs.
+  /// Registry updates reload settings inside their operation so a later
+  /// refresh cannot overwrite fields written by an earlier refresh.
+  static Future<void> serializeMonitoringStateWrite(
+    String scope,
+    Future<void> Function() operation,
+  ) {
+    final key = scope.trim();
+    if (key.isEmpty) return Future<void>.sync(operation);
+    final previous = _monitoringStateWrites[key] ?? Future<void>.value();
+    final next = previous.then<void>(
+      (_) => operation(),
+      onError: (Object _, StackTrace __) => operation(),
+    );
+    _monitoringStateWrites[key] = next;
+    return next.whenComplete(() {
+      if (identical(_monitoringStateWrites[key], next)) {
+        _monitoringStateWrites.remove(key);
+      }
+    });
+  }
 }
 
 /// Prevents legacy Direct Sync callers from reaching the network while the

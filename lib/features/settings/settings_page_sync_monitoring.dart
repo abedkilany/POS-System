@@ -48,7 +48,9 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
     final service = _controlPlaneService();
     final result = await service.listDevicesWithLimit(directSettings);
     final devices = result.devices;
-    await _adoptDirectRegistryDevices(devices);
+    if (result.readSucceeded) {
+      await _adoptDirectRegistryDevices(devices);
+    }
     return _DirectMonitoringSnapshot(
       devices: devices,
       limit: result.limit ??
@@ -66,57 +68,62 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
     final hostDeviceId = widget.store.sync.deviceId.trim();
     if (hostDeviceId.isEmpty) return;
 
-    final loadedSettings = LanSyncSettings.load();
-    var settings = loadedSettings.withMigratedHostRegistry(hostDeviceId);
-    var changed =
-        settings.hostRegistry.length != loadedSettings.hostRegistry.length;
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${identity.storeId}:${identity.branchId}:$hostDeviceId',
+      () async {
+        final loadedSettings = LanSyncSettings.load();
+        var settings = loadedSettings.withMigratedHostRegistry(hostDeviceId);
+        var changed =
+            settings.hostRegistry.length != loadedSettings.hostRegistry.length;
 
-    for (final device in devices) {
-      final clientDeviceId = device.deviceId.trim();
-      if (clientDeviceId.isEmpty || clientDeviceId == hostDeviceId) continue;
-      if (device.revoked || device.role.trim().toLowerCase() == 'host') {
-        continue;
-      }
+        for (final device in devices) {
+          final clientDeviceId = device.deviceId.trim();
+          if (clientDeviceId.isEmpty || clientDeviceId == hostDeviceId) continue;
+          if (device.revoked || device.role.trim().toLowerCase() == 'host') {
+            continue;
+          }
 
-      final directDeviceName = device.deviceName.trim();
-      final before = settings.hostRegistry[clientDeviceId];
+          final directDeviceName = device.deviceName.trim();
+          final before = settings.hostRegistry[clientDeviceId];
 
-      // Fix #1 completion: Host Registry is the display source for Sync
-      // Monitoring, so refresh an already-registered Client name from Direct
-      // whenever the Direct device row reports a newer/manual deviceName.
-      // This must work even for legacy Direct rows that are already in the
-      // Registry but do not yet have hostDeviceId populated correctly.
-      if (before != null) {
-        final registry = <String, HostRegistryDevice>{...settings.hostRegistry};
-        final updated = before.copyWith(
-          deviceName: directDeviceName.isNotEmpty
-              ? directDeviceName
-              : before.deviceName,
-          lastSeenAt: device.lastSeenAt ?? before.lastSeenAt,
-        );
-        registry[clientDeviceId] = updated;
-        settings = settings.copyWith(hostRegistry: Map.unmodifiable(registry));
-        if (updated.deviceName != before.deviceName ||
-            updated.lastSeenAt != before.lastSeenAt) {
+          // Fix #1 completion: Host Registry is the display source for Sync
+          // Monitoring, so refresh an already-registered Client name from Direct
+          // whenever the Direct device row reports a newer/manual deviceName.
+          // This must work even for legacy Direct rows that are already in the
+          // Registry but do not yet have hostDeviceId populated correctly.
+          if (before != null) {
+            final registry = <String, HostRegistryDevice>{...settings.hostRegistry};
+            final updated = before.copyWith(
+              deviceName: directDeviceName.isNotEmpty
+                  ? directDeviceName
+                  : before.deviceName,
+              lastSeenAt: device.lastSeenAt ?? before.lastSeenAt,
+            );
+            registry[clientDeviceId] = updated;
+            settings = settings.copyWith(hostRegistry: Map.unmodifiable(registry));
+            if (updated.deviceName != before.deviceName ||
+                updated.lastSeenAt != before.lastSeenAt) {
+              changed = true;
+            }
+            continue;
+          }
+
+          // New Direct-only Clients are adopted only when the Direct row is explicitly
+          // linked to this Host. Existing Registry members were handled above.
+          if (device.hostDeviceId.trim() != hostDeviceId) continue;
+          settings = settings.withDirectPairedHostRegistryDevice(
+            hostDeviceId: hostDeviceId,
+            clientDeviceId: clientDeviceId,
+            deviceToken: '',
+            deviceName: directDeviceName,
+            pairedAt: device.lastSeenAt ?? DateTime.now(),
+          );
           changed = true;
         }
-        continue;
-      }
 
-      // New Direct-only Clients are adopted only when the Direct row is explicitly
-      // linked to this Host. Existing Registry members were handled above.
-      if (device.hostDeviceId.trim() != hostDeviceId) continue;
-      settings = settings.withDirectPairedHostRegistryDevice(
-        hostDeviceId: hostDeviceId,
-        clientDeviceId: clientDeviceId,
-        deviceToken: '',
-        deviceName: directDeviceName,
-        pairedAt: device.lastSeenAt ?? DateTime.now(),
-      );
-      changed = true;
-    }
-
-    if (changed) await settings.save();
+        if (changed) await settings.save();
+      },
+    );
   }
 
   Future<void> _refresh() async {
@@ -147,11 +154,16 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
         return;
       }
     }
-    if (shouldResume) {
-      await SyncDeviceAccessStore.resume(deviceId);
-    } else {
-      await SyncDeviceAccessStore.suspend(deviceId);
-    }
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${widget.store.runtime.identity.storeId}:${widget.store.runtime.identity.branchId}:${widget.store.sync.deviceId}',
+      () async {
+        if (shouldResume) {
+          await SyncDeviceAccessStore.resume(deviceId);
+        } else {
+          await SyncDeviceAccessStore.suspend(deviceId);
+        }
+      },
+    );
 
     // Resume does not reset any cursor. The device keeps its last ACK/Cursor and
     // the next sync catches up all Host-authoritative events that were missed
@@ -234,8 +246,13 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
         return;
       }
     }
-    await SyncDeviceAccessStore.markWipePending(deviceId,
-        deviceToken: deletedDeviceToken);
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${widget.store.runtime.identity.storeId}:${widget.store.runtime.identity.branchId}:${widget.store.sync.deviceId}',
+      () => SyncDeviceAccessStore.markWipePending(
+        deviceId,
+        deviceToken: deletedDeviceToken,
+      ),
+    );
 
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -278,7 +295,10 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
         return;
       }
     }
-    await _permanentlyDeleteDeviceRecord(deviceId);
+    await DirectControlPlaneService.serializeMonitoringStateWrite(
+      '${widget.store.runtime.identity.storeId}:${widget.store.runtime.identity.branchId}:${widget.store.sync.deviceId}',
+      () => _permanentlyDeleteDeviceRecord(deviceId),
+    );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(tr.text('sync_device_permanently_deleted'))));
