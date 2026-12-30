@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -166,6 +167,86 @@ void main() {
       ).getSingle();
       expect(row.data['value'], 'kept');
       expect(identical(SqliteMigrationManager.database, fixture!.database), isTrue);
+    },
+  );
+
+  testWidgets(
+    'AUX-058 failure_atomicity: late checkpoint retry closes after retaining committed preimages',
+    (tester) async {
+      final directory = await Directory.systemTemp.createTemp('r18-aux058-');
+      final file = File('${directory.path}/shutdown-checkpoint.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = await tester.runAsync(
+        () => M03Fixture.open(file: file, secureStorageValues: secureValues),
+      );
+      var checkpointAttempts = 0;
+      var injectedFailure = false;
+      var allowCloseCount = 0;
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await fixture!.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(_windowLifecycle, (call) async {
+        if (call.method == 'allowClose') allowCloseCount++;
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(_windowLifecycle, null),
+      );
+      await fixture!.database.customStatement(
+        'CREATE TABLE graceful_close_failure_probe '
+        '(id TEXT PRIMARY KEY, value TEXT NOT NULL)',
+      );
+      await fixture!.database.customStatement(
+        "INSERT INTO graceful_close_failure_probe (id, value) "
+        "VALUES ('committed-before-checkpoint', 'retained')",
+      );
+      await LocalDatabaseService.setString(
+        'r18_aux058_checkpoint_preimage',
+        'durable-value',
+      );
+      await authenticate(fixture!);
+
+      await tester.pumpWidget(VentioApp(
+        store: fixture!.store,
+        beforeSqliteCheckpoint: () async {
+          checkpointAttempts++;
+          if (checkpointAttempts == 1) {
+            injectedFailure = true;
+            throw StateError('R18 injected first checkpoint failure');
+          }
+        },
+      ));
+      await tester.pump();
+      await _nativeCall('requestClose');
+
+      expect(checkpointAttempts, 2);
+      expect(injectedFailure, isTrue);
+      expect(allowCloseCount, 1);
+      expect(SqliteMigrationManager.database, isNull);
+      expect(fixture!.store.runtime.isReady, isTrue);
+      await fixture!.close();
+      fixture = await tester.runAsync(
+        () => M03Fixture.open(
+          file: file,
+          secureStorageValues: secureValues,
+          preserveExistingIdentity: true,
+        ),
+      );
+      final row = await fixture!.database.customSelect(
+        "SELECT value FROM graceful_close_failure_probe "
+        "WHERE id = 'committed-before-checkpoint'",
+      ).getSingle();
+      expect(row.read<String>('value'), 'retained');
+      final scalar = await fixture!.database.customSelect(
+        "SELECT value FROM local_key_values "
+        "WHERE key = 'r18_aux058_checkpoint_preimage'",
+      ).getSingle();
+      expect(scalar.read<String>('value'), 'durable-value');
+      expect(fixture!.store.runtime.isReady, isTrue);
     },
   );
 }

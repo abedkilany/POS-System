@@ -184,6 +184,7 @@ class SqliteMigrationManager {
   static Future<void> shutdown({
     Duration retryDelay = const Duration(milliseconds: 150),
     int maxAttempts = 4,
+    @visibleForTesting Future<void> Function()? beforeCheckpointForTesting,
   }) async {
     final db = _database;
     if (db == null) {
@@ -198,6 +199,7 @@ class SqliteMigrationManager {
 
       for (var attempt = 1; attempt <= maxAttempts; attempt += 1) {
         try {
+          await beforeCheckpointForTesting?.call();
           final rows =
               await db.customSelect('PRAGMA wal_checkpoint(TRUNCATE);').get();
           if (rows.isEmpty) {
