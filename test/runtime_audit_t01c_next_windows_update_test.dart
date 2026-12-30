@@ -219,6 +219,33 @@ void main() {
       expect(jsonDecode(records.single.read<String>('value')),
           containsPair('installerPath', installerPath));
 
+      // Corrupt the same bytes after process/SQLite reopen. The updater must
+      // reject the durable record by digest instead of restoring a stale path.
+      const staleBytes = <int>[83, 84, 65, 76, 69, 45, 65, 82, 84, 73, 70, 65, 67, 84];
+      await File(installerPath).writeAsBytes(staleBytes, flush: true);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      AppUpdateService.status.value = const AppUpdateUiState();
+      await mountShell();
+
+      expect(manifestRequests, hasLength(3));
+      expect(physicalDownloadRequests, 1,
+          reason: 'restart validation does not automatically fetch a replacement');
+      expect(AppUpdateService.status.value.latest?.displayVersion,
+          '99.8.0+9980');
+      expect(AppUpdateService.status.value.downloadedInstallerPath, isNull);
+      expect(AppUpdateService.status.value.installing, isFalse);
+      expect(find.widgetWithText(FilledButton, tr.text('update_now')),
+          findsNothing);
+      expect(await File(installerPath).readAsBytes(), staleBytes);
+      final rejectedRecord = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = "
+        "'ventio_update_download_record_v1'",
+      ).get();
+      expect(rejectedRecord, isEmpty,
+          reason: 'a digest mismatch clears the invalid durable artifact record');
+      expect(service.launches, isEmpty);
+
       // A genuinely different release identity remains eligible after the
       // completed first release has been read back on reopen.
       releaseVersion = '99.9.0';
@@ -232,7 +259,7 @@ void main() {
       final nextUpdate = find.byTooltip(
         tr.format('update_available_tooltip', {'version': '99.9.0+9990'}),
       );
-      expect(manifestRequests, hasLength(3));
+      expect(manifestRequests, hasLength(4));
       expect(nextUpdate, findsOneWidget);
       await tester.tap(nextUpdate);
       await tester.pumpAndSettle();
