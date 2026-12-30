@@ -69,6 +69,52 @@ void main() {
     expect(fixture.store.runtime.identity.toJson(), identityBefore);
     expect(LanSyncSettings.load().toJson(), lanBefore);
     expect(DirectSyncSettings.load().toJson(), directBefore);
+
+    // The same eligible Client route must expose the caller to an authorized
+    // sync manager. Opening the dialog is the bounded UI boundary here; no
+    // pairing request or remote claim is made by this witness.
+    await tester.runAsync(() => fixture.store.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'r17-a04-w2-sync-manager',
+            fullName: 'R17 Sync manager',
+            username: 'r17-sync-manager',
+            passwordHash: '',
+            roleId: 'r17-sync-manager-role',
+          ),
+          currentRole: 'R17 sync manager',
+          permissions: const <String>{
+            AppPermission.settingsView,
+            AppPermission.syncView,
+            AppPermission.syncManage,
+          },
+          rememberLogin: false,
+        ));
+    await tester.pumpWidget(m03App(SettingsPage(
+      store: fixture.store,
+      onLocaleChanged: (_) {},
+      onThemeModeChanged: (_) {},
+      themeMode: ThemeMode.light,
+    )));
+    await tester.pump();
+    expect(fixture.store.security.hasPermission(AppPermission.syncManage), isTrue);
+    final authorizedConnectButtons =
+        find.widgetWithText(TextButton, tr.text('connect_to_store'));
+    expect(authorizedConnectButtons, findsNWidgets(2));
+    for (var index = 0; index < 2; index++) {
+      expect(
+        tester.widget<TextButton>(authorizedConnectButtons.at(index)).onPressed,
+        isNotNull,
+      );
+    }
+    await tester.tap(authorizedConnectButtons.at(1));
+    await tester.pumpAndSettle();
+    expect(find.text(tr.text('connect_to_store_desc')), findsOneWidget);
+    expect(fixture.store.runtime.identity.toJson(), identityBefore);
+    expect(LanSyncSettings.load().toJson(), lanBefore);
+    expect(DirectSyncSettings.load().toJson(), directBefore);
+    await tester.tap(find.text(tr.text('cancel')).last);
+    await tester.pumpAndSettle();
+
     final connectSource = File(
       'lib/features/settings/settings_page_sync_connect_dialog.dart',
     ).readAsStringSync();
