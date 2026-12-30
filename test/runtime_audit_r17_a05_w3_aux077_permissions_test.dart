@@ -28,7 +28,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'R17-A05-W3-08 AUX-077 sync-view actor can reveal persisted Direct pairing code',
+    'AUD-T01C-NEXT-A04-AUX-077 sync-view actor cannot reveal persisted Direct pairing code',
     (tester) async {
       m03UseWideView(tester);
       final fixture = await m03OpenWidgetFixture(tester);
@@ -87,14 +87,13 @@ void main() {
       expect(fixture.store.security.hasPermission(AppPermission.syncView), isTrue);
       expect(fixture.store.security.hasPermission(AppPermission.syncManage), isFalse);
       final showCode = find.text(tr.text('show_code'));
-      expect(showCode, findsOneWidget);
-      await tester.tap(showCode);
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text(_directCode), findsOneWidget);
+      expect(showCode, findsNothing);
+      expect(find.text(_directCode), findsNothing);
+      expect(find.text('Direct pairing status'), findsOneWidget);
+      expect(find.text(tr.text('connection_state_active')), findsOneWidget);
 
-      // The restricted actor reveals the stored one-time secret through the
-      // actual Settings Sync route. Showing it is read-only: both durable rows
-      // and their in-memory values remain byte-for-byte unchanged.
+      // Status access does not reveal the stored one-time secret. The durable
+      // code and expiry remain unchanged for an authorized syncManage actor.
       expect(LocalDatabaseService.getString(_directCodeKey), _directCode);
       expect(
         LocalDatabaseService.getString(_directExpiryKey),

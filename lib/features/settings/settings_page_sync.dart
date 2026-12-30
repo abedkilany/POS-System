@@ -46,6 +46,8 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
   bool _latestLanPairingConsumed = false;
   bool _latestDirectPairingConsumed = false;
   bool _latestDirectPairingInvalid = false;
+  bool _directPairingStatusInFlight = false;
+  int _directPairingStatusGeneration = 0;
   DateTime? _lastDirectPairingStatusCheck;
   Timer? _pairingCountdownTimer;
   Timer? _syncAutoSaveTimer;

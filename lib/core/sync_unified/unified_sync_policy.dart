@@ -95,7 +95,7 @@ class UnifiedSyncPolicy {
   }
 
   static bool canCheckDirectPairingStatus(AppIdentity identity) {
-    return false;
+    return identity.isHost;
   }
 
   static bool canUseDirectTransport(
