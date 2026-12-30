@@ -16,13 +16,13 @@ import 'package:ventio/core/services/expense_pdf_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/print_service.dart';
 import 'package:ventio/core/utils/currency_utils.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
 import 'package:ventio/models/expense.dart';
 import 'package:ventio/models/store_profile.dart';
 
 import 'helpers/runtime_audit_pdf_text.dart';
-import 'phase5_manufacturing_transfer_test.dart' as support;
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 
@@ -83,34 +83,51 @@ Future<void> _finishStatementPrompts(WidgetTester tester) async {
 }
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
-
   testWidgets(
-    'EXP-010 statement route emits a decoded report matching filtered expense rows and totals',
+    'EXP-010 mounted statement decodes signed persisted amounts and excludes other dates and statuses',
     (tester) async {
-      tester.view.physicalSize = const Size(1440, 1000);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      final store = await support.readyPhase5SqliteStore();
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
       final now = DateTime.now();
-      final expense = Expense(
-        id: 't01c-exp010-statement-row',
-        title: 'Expense statement semantic row',
-        category: 'Rent',
-        amount: 42.19,
-        date: now,
-        notes: 'T01C statement total fixture',
-      );
-      await store.commerce.addOrUpdateExpense(expense);
-      await store.commerce.postExpense(expense.id, paidInCash: false);
+      final today = DateTime(now.year, now.month, now.day, 12);
+      final previousMonth = DateTime(now.year, now.month, 0, 12);
+      final tomorrow = DateTime(now.year, now.month, now.day + 1, 12);
+      final rows = <(String, String, double, DateTime, String, bool)>[
+        ('exp010-posted', 'Included posted rent', 42.19, today, 'Posted', false),
+        ('exp010-cancelled', 'Included reversal', 5, today, 'Cancelled', false),
+        ('exp010-before', 'Excluded previous month rent', 100, previousMonth, 'Posted', false),
+        ('exp010-after', 'Excluded future rent', 200, tomorrow, 'Posted', false),
+        ('exp010-draft', 'Excluded draft rent', 999, today, 'Draft', false),
+        ('exp010-deleted', 'Excluded tombstoned rent', 888, today, 'Posted', true),
+      ];
+      await tester.runAsync(() async {
+        final identity = fixture.store.runtime.identity;
+        for (final (id, title, amount, at, status, deleted) in rows) {
+          final expense = Expense(
+            id: id,
+            title: title,
+            category: 'Rent',
+            amount: amount,
+            date: at,
+            notes: '',
+            status: status,
+            deletedAt: deleted ? at : null,
+            storeId: identity.storeId,
+            branchId: identity.branchId,
+            deviceId: identity.deviceId,
+          );
+          await BusinessSqliteStore.upsertEntityPayload(
+            fixture.database, BusinessSqliteStore.expensesKey, expense.toJson(),
+          );
+        }
+        await fixture.store.runtime.refreshAfterDatabaseChange('expenses_v1');
+      });
 
       final observer = _ExpenseDocumentPrintObserver();
       final previous = PrintingPlatform.instance;
       PrintingPlatform.instance = observer;
       addTearDown(() => PrintingPlatform.instance = previous);
-      await _pumpExpenses(tester, store);
+      await _pumpExpenses(tester, fixture.store);
       final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
       await tester.tap(find.widgetWithText(
         OutlinedButton,
@@ -122,31 +139,23 @@ void main() {
       expect(observer.outputs, hasLength(1));
       expect(String.fromCharCodes(observer.outputs.single.take(5)), '%PDF-');
       final decoded = decodeRuntimeAuditPdfText(observer.outputs.single);
-      final decodedWithoutSpacing = decoded.replaceAll(RegExp(r'\s+'), '');
-      expect(decoded, contains(expense.id));
-      expect(decoded, contains(expense.title));
-      final expectedAmount = formatUsdReferenceAmount(
-        expense.amount,
-        store.runtime.profile,
-      ).replaceAll(RegExp(r'\s+'), '');
-      expect(decodedWithoutSpacing, contains(expectedAmount));
-      expect(
-        latin1.decode(observer.outputs.single, allowInvalid: true),
-        contains('/ToUnicode'),
-      );
-
-      final from = DateTime(now.year, now.month, now.day);
-      final to = DateTime(now.year, now.month, now.day, 23, 59, 59, 999);
-      final calculation = AccountStatementPdfService.calculateExpenseStatement(
-        expenses: store.commerce.expenses,
-        from: from,
-        to: to,
-        locale: const Locale('en'),
-      );
-      expect(calculation.lines.map((line) => line.reference), <String>[expense.id]);
-      expect(calculation.totalDebit, 42.19);
-      expect(calculation.totalCredit, 0);
-      expect(calculation.closingBalance, 42.19);
+      final compact = decoded.replaceAll(RegExp(r'\s+'), '');
+      expect(decoded, contains('exp010-posted'));
+      expect(decoded, contains('exp010-cancelled'));
+      for (final id in ['exp010-before', 'exp010-after', 'exp010-draft', 'exp010-deleted']) {
+        expect(decoded, isNot(contains(id)));
+      }
+      for (final amount in [r'$42.19', r'$5.00', r'$37.19', r'$0.00']) {
+        expect(compact, contains(amount));
+      }
+      expect(latin1.decode(observer.outputs.single, allowInvalid: true),
+          contains('/ToUnicode'));
+      final stored = (await tester.runAsync(() => fixture.database.customSelect(
+        "SELECT id, amount, expense_status FROM expenses "
+        "WHERE id IN ('exp010-posted', 'exp010-cancelled') ORDER BY id",
+      ).get()))!;
+      expect(stored.map((row) => row.read<double>('amount')), [5.0, 42.19]);
+      expect(stored.map((row) => row.read<String>('expense_status')), ['Cancelled', 'Posted']);
     },
   );
 
@@ -158,7 +167,8 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final store = await support.readyPhase5SqliteStore();
+      final fixture = await m03OpenWidgetFixture(tester);
+      final store = fixture.store;
       final expense = Expense(
         id: 't01c-exp011-individual',
         title: 'T01C imported rent',
@@ -173,10 +183,21 @@ void main() {
         branchId: store.runtime.identity.branchId,
         deviceId: store.runtime.identity.deviceId,
       );
-      await store.commerce.addOrUpdateExpense(expense);
+      await tester.runAsync(() async {
+        await BusinessSqliteStore.upsertEntityPayload(
+          fixture.database, BusinessSqliteStore.expensesKey, expense.toJson(),
+        );
+        await store.runtime.refreshAfterDatabaseChange('expenses_v1');
+      });
       final persisted = store.commerce.expenses.singleWhere(
         (item) => item.id == expense.id,
       );
+      final physicalRow = (await tester.runAsync(() => fixture.database
+        .customSelect("SELECT amount, original_amount, original_currency FROM expenses WHERE id = 't01c-exp011-individual'")
+        .getSingle()))!;
+      expect(physicalRow.read<double>('amount'), 11.1734);
+      expect(physicalRow.read<double>('original_amount'), 1000000.0);
+      expect(physicalRow.read<String>('original_currency'), 'LBP');
       final amounts = ExpensePdfService.calculateAmounts(
         expense: persisted,
         profile: store.runtime.profile,
@@ -202,7 +223,9 @@ void main() {
           amounts.formattedReferenceAmount.replaceAll(RegExp(r'\s+'), '');
       expect(decodedWithoutSpacing, contains(expectedOriginal));
       expect(decodedWithoutSpacing, contains(expectedReference));
-      expect(decoded, contains('LBP'));
+      expect(decodedWithoutSpacing, contains('LBP1,000,000'));
+      expect(decodedWithoutSpacing, contains(r'$11.17'));
+      expect(decoded, contains(expense.id));
       expect(
         latin1.decode(observer.outputs.single, allowInvalid: true),
         contains('/ToUnicode'),
