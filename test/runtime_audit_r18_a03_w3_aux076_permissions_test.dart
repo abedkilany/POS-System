@@ -21,6 +21,8 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 const _clientId = 'aux076-existing-client';
 const _revokedId = 'aux076-revoked-client';
 const _foreignId = 'aux076-other-host-client';
+const _newId = 'aux076-authorized-new-client';
+const _unlinkedId = 'aux076-unlinked-client';
 
 Future<void> _applyPermissions(M03Fixture fixture, Set<String> permissions) =>
     fixture.store.security.applySessionUser(
@@ -46,6 +48,16 @@ Future<List<Map<String, Object?>>> _rows(M03Fixture fixture, String table) async
     ).get())
         .map((row) => row.data)
         .toList(growable: false);
+
+// The fixture database uses native I/O; give it real event-loop time between
+// Flutter frames. This does not run the test during audit authoring.
+Future<void> _pumpMonitoring(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+  }
+  await tester.pump();
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -82,16 +94,20 @@ void main() {
             ),
           },
         );
-        await initial.save();
+        await tester.runAsync(initial.save);
         final before = LocalDatabaseService.getString(LanSyncSettings.storageKey);
-        final beforeSettings = await _rows(fixture, 'settings');
-        final beforeMirror = await _rows(fixture, 'local_key_values');
+        final beforeSettings = (await tester.runAsync(() => _rows(fixture, 'settings')))!;
+        final beforeMirror = (await tester.runAsync(() => _rows(fixture, 'local_key_values')))!;
         expect(before, isNotNull);
         expect(beforeSettings, hasLength(1));
         expect(beforeMirror, hasLength(1));
         var listRequests = 0;
+        var registryMutationRequests = 0;
         var rejectList = false;
-        final client = MockClient((request) async {
+        Future<http.Response> respond(http.Request request) async {
+          if (request.url.path == '/api/sync/devices' && request.method != 'GET') {
+            registryMutationRequests++;
+          }
           if (request.method != 'GET' || request.url.path != '/api/sync/devices') {
             return http.Response('{}', 404);
           }
@@ -113,6 +129,16 @@ void main() {
                   'hostDeviceId': hostId,
                   'lastSeenAt': seenAt.toIso8601String(),
                 },
+                <String, Object?>{
+                  'deviceId': _newId, 'deviceName': 'New linked client',
+                  'role': 'client', 'transport': 'direct',
+                  'hostDeviceId': hostId, 'lastSeenAt': seenAt.toIso8601String(),
+                },
+                <String, Object?>{
+                  'deviceId': _unlinkedId, 'deviceName': 'Unlinked client',
+                  'role': 'client', 'transport': 'direct',
+                  'lastSeenAt': seenAt.toIso8601String(),
+                },
                 for (final id in [_revokedId, _foreignId])
                   <String, Object?>{
                     'deviceId': id,
@@ -125,12 +151,11 @@ void main() {
             }),
             200,
           );
-        });
-        addTearDown(client.close);
-        await const VpsControlPlaneSettings(
+        }
+        await tester.runAsync(() => const VpsControlPlaneSettings(
           enabled: true,
           apiBaseUrl: 'https://aux076-monitor.invalid',
-        ).save();
+        ).save());
 
         Widget surfaceWidget() {
           if (surface == 'Settings') {
@@ -160,10 +185,10 @@ void main() {
           );
         }
 
-        await _applyPermissions(fixture, <String>{
+        await tester.runAsync(() => _applyPermissions(fixture, <String>{
           AppPermission.settingsView,
           AppPermission.syncView,
-        });
+        }));
         await http.runWithClient(() async {
           await tester.pumpWidget(m03App(surfaceWidget()));
           await tester.pump(const Duration(milliseconds: 100));
@@ -179,34 +204,34 @@ void main() {
           final monitoring = find.text(tr.text('sync_monitoring_diagnostics'));
           await tester.ensureVisible(monitoring);
           await tester.tap(monitoring);
-          await tester.pump(const Duration(milliseconds: 100));
-          await tester.pump(const Duration(milliseconds: 100));
+          await _pumpMonitoring(tester);
 
           expect(listRequests, greaterThan(0));
           expect(fixture.store.security.hasPermission(AppPermission.syncManage),
               isFalse);
           expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
-          expect(await _rows(fixture, 'settings'), beforeSettings);
-          expect(await _rows(fixture, 'local_key_values'), beforeMirror);
+          expect((await tester.runAsync(() => _rows(fixture, 'settings')))!, beforeSettings);
+          expect((await tester.runAsync(() => _rows(fixture, 'local_key_values')))!, beforeMirror);
 
-          await _applyPermissions(fixture, <String>{
-            AppPermission.settingsView,
-            AppPermission.syncView,
-            AppPermission.syncManage,
-          });
-          await tester.pump();
-          await fixture.database.customStatement('''
+          await tester.runAsync(() => fixture.database.customStatement('''
             CREATE TEMP TRIGGER aux076_reject_late_registry_insert
             BEFORE INSERT ON local_key_values
             WHEN NEW.key = 'lan_sync_settings_v2'
             BEGIN SELECT RAISE(ABORT, 'AUX-076 injected adoption write failure'); END
-          ''');
-          await fixture.database.customStatement('''
+          '''));
+          await tester.runAsync(() => fixture.database.customStatement('''
             CREATE TEMP TRIGGER aux076_reject_late_registry_update
             BEFORE UPDATE ON local_key_values
             WHEN NEW.key = 'lan_sync_settings_v2'
             BEGIN SELECT RAISE(ABORT, 'AUX-076 injected adoption write failure'); END
-          ''');
+          '''));
+          await tester.runAsync(() => _applyPermissions(fixture, <String>{
+            AppPermission.settingsView,
+            AppPermission.syncView,
+            AppPermission.syncManage,
+          }));
+          await tester.pump();
+          expect(fixture.store.security.hasPermission(AppPermission.syncManage), isTrue);
 
           final refresh = find.descendant(
             of: find.byType(SyncMonitoringSection),
@@ -214,31 +239,32 @@ void main() {
           );
           expect(refresh, findsWidgets);
           await tester.ensureVisible(refresh.first);
+          final requestsBeforeFailure = listRequests;
           await tester.tap(refresh.first);
-          await tester.pump(const Duration(milliseconds: 100));
-          await tester.pump(const Duration(milliseconds: 100));
+          await _pumpMonitoring(tester);
+          expect(listRequests, greaterThan(requestsBeforeFailure));
           expect(find.text('Device registry update failed. Refresh to retry.'),
               findsOneWidget);
           expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
-          expect(await _rows(fixture, 'settings'), beforeSettings);
-          expect(await _rows(fixture, 'local_key_values'), beforeMirror);
+          expect((await tester.runAsync(() => _rows(fixture, 'settings')))!, beforeSettings);
+          expect((await tester.runAsync(() => _rows(fixture, 'local_key_values')))!, beforeMirror);
 
-          await fixture.database.customStatement(
-              'DROP TRIGGER aux076_reject_late_registry_insert');
-          await fixture.database.customStatement(
-              'DROP TRIGGER aux076_reject_late_registry_update');
+          await tester.runAsync(() => fixture.database.customStatement(
+              'DROP TRIGGER aux076_reject_late_registry_insert'));
+          await tester.runAsync(() => fixture.database.customStatement(
+              'DROP TRIGGER aux076_reject_late_registry_update'));
           // A provider error envelope with HTTP 200 must not trigger adoption.
           rejectList = true;
           await tester.tap(refresh.first);
-          await tester.pump(const Duration(milliseconds: 100));
-          await tester.pump(const Duration(milliseconds: 100));
+          await _pumpMonitoring(tester);
           expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
-          expect(await _rows(fixture, 'settings'), beforeSettings);
-          expect(await _rows(fixture, 'local_key_values'), beforeMirror);
+          expect((await tester.runAsync(() => _rows(fixture, 'settings')))!, beforeSettings);
+          expect((await tester.runAsync(() => _rows(fixture, 'local_key_values')))!, beforeMirror);
           rejectList = false;
+          final requestsBeforeRetry = listRequests;
           await tester.tap(refresh.first);
-          await tester.pump(const Duration(milliseconds: 100));
-          await tester.pump(const Duration(milliseconds: 100));
+          await _pumpMonitoring(tester);
+          expect(listRequests, greaterThan(requestsBeforeRetry));
           expect(find.text('Device registry update failed. Refresh to retry.'),
               findsNothing);
           final adopted = LanSyncSettings.load().hostRegistry[_clientId];
@@ -251,13 +277,19 @@ void main() {
             _clientId: initial.hostRegistry[_clientId]!.copyWith(
               deviceName: 'AUX-076 updated client', lastSeenAt: seenAt,
             ),
+            _newId: HostRegistryDevice(
+              clientDeviceId: _newId, deviceToken: '', hostDeviceId: hostId,
+              deviceName: 'New linked client', source: 'direct_pairing_claim',
+              pairedAt: seenAt, lastSeenAt: seenAt,
+            ),
           });
           expect(LanSyncSettings.load().toJson(), expected.toJson());
           final persisted = LocalDatabaseService.getString(LanSyncSettings.storageKey);
           expect(jsonDecode(persisted!), expected.toJson());
-          expect((await _rows(fixture, 'settings')).single['value'], persisted);
-          expect((await _rows(fixture, 'local_key_values')).single['value'], persisted);
-        });
+          expect(registryMutationRequests, 0);
+          expect(((await tester.runAsync(() => _rows(fixture, 'settings')))!).single['value'], persisted);
+          expect(((await tester.runAsync(() => _rows(fixture, 'local_key_values')))!).single['value'], persisted);
+        }, () => MockClient(respond));
         await tester.pumpWidget(const SizedBox.shrink());
       },
     );
