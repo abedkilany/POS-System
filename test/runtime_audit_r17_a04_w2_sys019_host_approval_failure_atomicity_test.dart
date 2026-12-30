@@ -13,7 +13,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'Host approval queue persistence failure preserves transfer preimage',
+    'AUD-T01C-NEXT-A04-SYS-019 approval queue fault preserves preimage and retry commits once',
       () async {
     final fixture = await M03Fixture.open(role: DeviceRole.host);
     addTearDown(fixture.close);
@@ -81,6 +81,33 @@ void main() {
       expect(durableEvents, isEmpty);
       expect(fixture.store.sync.pendingQueue, isEmpty);
     expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
+
+    await fixture.database.customStatement(
+      'DROP TRIGGER IF EXISTS r17_fail_host_approval_queue_write',
+    );
+    await fixture.store.sync.approveHostTransfer(targetDeviceId);
+    final retriedApproval = fixture.store.sync.changes
+        .where(
+          (change) =>
+              change.entityType == 'host_transfer' &&
+              change.entityId == targetDeviceId,
+        )
+        .toList(growable: false);
+    expect(retriedApproval, hasLength(2));
+    expect(
+      retriedApproval.map((change) => change.operation).toSet(),
+      <String>{'approve', 'host_transfer_approved_pending_activation'},
+    );
+    final retriedEvents = await fixture.database.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'host_transfer' AND entity_id = ? ORDER BY sequence",
+      variables: <Variable<Object>>[const Variable<String>(targetDeviceId)],
+    ).get();
+    expect(retriedEvents, hasLength(2));
+    expect(fixture.store.sync.pendingQueue, hasLength(2));
+    expect(
+      LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+      targetDeviceId,
+    );
 
     final settingsActions = File(
       'lib/features/settings/settings_page_sync_pairing_actions.dart',

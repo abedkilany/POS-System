@@ -13,7 +13,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('LAN pairing imports authenticated Host snapshot, restarts, and rejects replay',
+  test('AUD-T01C-NEXT-A04-SYS-013 pairing imports and survives receiver restart',
       () async {
     final host = await M03Fixture.open(role: DeviceRole.host);
     final hostIdentity = host.store.runtime.identity;
@@ -168,10 +168,29 @@ void main() {
       role: DeviceRole.client,
       syncMode: SyncMode.localOnly,
     );
+    // Treat the reopened fixture as an independent receiver process: the
+    // imported snapshot and the claimed pairing identity must both survive
+    // closing the original receiver.
+    expect(client.store.runtime.identity.deviceId, clientDeviceId);
+    expect(client.store.runtime.identity.deviceToken, clientToken);
+    expect(client.store.runtime.identity.storeId, hostIdentity.storeId);
+    expect(client.store.runtime.identity.branchId, hostIdentity.branchId);
+    expect(client.store.runtime.identity.hostDeviceId, hostIdentity.deviceId);
     expect(
       client.store.catalog.productById(productId)?.name,
       'R17 LAN Host snapshot marker',
     );
+    final reopenedIdentityRow = await client.database.customSelect(
+      "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+    ).getSingle();
+    final reopenedIdentity =
+        jsonDecode(reopenedIdentityRow.read<String>('value'))
+            as Map<String, dynamic>;
+    expect(reopenedIdentity['deviceId'], clientDeviceId);
+    expect(reopenedIdentity['deviceToken'], clientToken);
+    expect(reopenedIdentity['storeId'], hostIdentity.storeId);
+    expect(reopenedIdentity['branchId'], hostIdentity.branchId);
+    expect(reopenedIdentity['hostDeviceId'], hostIdentity.deviceId);
     final reopenedProduct = await client.database.customSelect(
       'SELECT payload_json FROM products WHERE id = ?',
       variables: <Variable<Object>>[Variable<String>(productId)],

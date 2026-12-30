@@ -12,7 +12,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   test(
-    'R17 SYS-018 host transfer queue persistence failure preserves preimage',
+    'AUD-T01C-NEXT-A04-SYS-018 queue fault preserves preimage and retry commits once',
       () async {
     final fixture = await M03Fixture.open(
       role: DeviceRole.client,
@@ -83,6 +83,24 @@ void main() {
         isEmpty,
     );
       expect(fixture.store.sync.pendingQueue, isEmpty);
+      await fixture.database.customStatement(
+        'DROP TRIGGER IF EXISTS r17_fail_host_transfer_queue_write',
+      );
+      await fixture.store.sync.requestHostTransfer(
+        reason: 'R17 queue failure boundary',
+      );
+      final retriedRequest = fixture.store.sync.pendingHostTransferRequest!;
+      expect(retriedRequest['status'], 'pending');
+      expect(retriedRequest['requestId'], isNotEmpty);
+      final retriedEvents = await fixture.database.customSelect(
+        "SELECT id FROM sync_events WHERE entity_type = 'host_transfer' AND operation = 'request'",
+      ).get();
+      final retriedQueue = await fixture.database.customSelect(
+        "SELECT id FROM sync_queue WHERE status = 'pending'",
+      ).get();
+      expect(retriedEvents, hasLength(1));
+      expect(retriedQueue, hasLength(1));
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
     final settingsActions = File(
       'lib/features/settings/settings_page_sync_pairing_actions.dart',
     ).readAsStringSync();
