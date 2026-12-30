@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/app.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -22,6 +24,20 @@ Future<ByteData?> _nativeCall(String method) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  Future<void> authenticate(M03Fixture fixture) =>
+      fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'r18-a05-aux058-actor',
+          fullName: 'R18 A05 shutdown actor',
+          username: 'r18-a05-shutdown-actor',
+          passwordHash: '',
+          roleId: 'r18-a05-shutdown-role',
+        ),
+        currentRole: 'r18-a05-shutdown-role',
+        permissions: {AppPermission.settingsManage},
+        rememberLogin: false,
+      );
 
   testWidgets(
     'AUX-058: overlapping close requests share one drain and injected store remains externally owned',
@@ -42,6 +58,8 @@ void main() {
       await fixture!.database.customStatement(
         "INSERT INTO graceful_close_probe (id, value) VALUES ('committed', 'kept')",
       );
+      await authenticate(fixture!);
+      expect(fixture!.store.security.activeUser?.id, 'r18-a05-aux058-actor');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(_windowLifecycle, (call) async {
@@ -97,6 +115,8 @@ void main() {
       await fixture!.database.customStatement(
         "INSERT INTO graceful_close_probe (id, value) VALUES ('committed', 'kept')",
       );
+      await authenticate(fixture!);
+      expect(fixture!.store.security.activeUser?.id, 'r18-a05-aux058-actor');
 
       await tester.pumpWidget(VentioApp(
         store: fixture!.store,
