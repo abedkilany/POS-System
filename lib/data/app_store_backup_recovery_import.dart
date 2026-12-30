@@ -2,7 +2,7 @@ part of 'app_store.dart';
 
 extension _AppStoreBackupRecoveryImport on AppStore {
   Future<void> importBackupJson(String rawJson,
-      {Set<String>? selectedSectionIds}) async {
+      {Set<String>? selectedSectionIds, String? restoreIntentId}) async {
     requirePermission(AppPermission.backupRestore);
     _requireSensitiveActionAuthorization(SensitiveAction.backupRestore);
     if (appIdentity.isClient) {
@@ -536,6 +536,8 @@ extension _AppStoreBackupRecoveryImport on AppStore {
       final keysToSkip = <String>{
         AppStore._hostSnapshotGenerationKey,
         AppStore._hostRestoreCommandIdKey,
+        BackupRestoreIntentService.pendingKey,
+        'backup_restore_completed_intents_v1',
         AppStore._syncChangesKey,
         AppStore._syncQueueKey,
         AppStore._syncSequenceKey,

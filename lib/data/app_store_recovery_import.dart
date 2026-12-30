@@ -1,14 +1,49 @@
 part of 'app_store.dart';
 
+const String _backupRestoreIntentReceiptsKey =
+    'backup_restore_completed_intents_v1';
+
+Map<String, Map<String, dynamic>> _backupRestoreIntentReceipts() {
+  final raw = LocalDatabaseService.getString(_backupRestoreIntentReceiptsKey) ?? '';
+  try {
+    final decoded = jsonDecode(raw);
+    if (decoded is Map) {
+      return <String, Map<String, dynamic>>{
+        for (final entry in decoded.entries)
+          entry.key.toString(): Map<String, dynamic>.from(entry.value as Map),
+      };
+    }
+  } catch (_) {
+    // Treat malformed local receipt metadata as absent; restore writes a new
+    // valid map inside its SQLite transaction.
+  }
+  return <String, Map<String, dynamic>>{};
+}
+
+String _backupRestoreFingerprint(String rawJson, Set<String>? selectedSections) {
+  List<String>? sections;
+  if (selectedSections != null) {
+    sections = selectedSections.toList()..sort();
+  }
+  return sha256
+      .convert(utf8.encode(jsonEncode(<Object?>[rawJson, sections])))
+      .toString();
+}
+
 extension _AppStoreRecoveryImport on AppStoreRecoveryService {
   Future<void> importBackupJson(
     String rawJson, {
     Set<String>? selectedSectionIds,
+    String? restoreIntentId,
   }) async {
     store.requirePermission(AppPermission.backupRestore);
     store._requireSensitiveActionAuthorization(SensitiveAction.backupRestore);
     if (store.appIdentity.isClient) {
       throw StateError('Import Backup is only available on the Host device.');
+    }
+    final stableRestoreIntentId = restoreIntentId?.trim() ?? '';
+    if (stableRestoreIntentId.isNotEmpty && stableRestoreIntentId.length > 128) {
+      throw ArgumentError('Invalid restore intent ID.');
     }
     if (!LocalDatabaseService.isSqliteAuthoritative) {
       // Keep the non-SQLite storage adapter behavior available for web/test
@@ -16,8 +51,55 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
       await _AppStoreBackupRecoveryImport(store).importBackupJson(
         rawJson,
         selectedSectionIds: selectedSectionIds,
+        restoreIntentId: restoreIntentId,
       );
       return;
+    }
+    final restoreFingerprint = stableRestoreIntentId.isEmpty
+        ? ''
+        : _backupRestoreFingerprint(rawJson, selectedSectionIds);
+    final pendingRestoreIntent = stableRestoreIntentId.isEmpty
+        ? null
+        : LocalDatabaseService.getString(BackupRestoreIntentService.pendingKey);
+    final completedRestoreReceiptsBeforeImport =
+        _backupRestoreIntentReceipts();
+    if (stableRestoreIntentId.isNotEmpty) {
+      final receipt = _backupRestoreIntentReceipts()[stableRestoreIntentId];
+      if (receipt != null) {
+        if (receipt['fingerprint'] != restoreFingerprint) {
+          throw StateError(
+            'Restore intent ID was already used for another selection.',
+          );
+        }
+        await store._ensureSyncDataLoaded();
+        final commandId = receipt['restoreCommandId']?.toString() ?? '';
+        if (store.appIdentity.isHost &&
+            commandId.isNotEmpty &&
+            !store._syncChanges.any(
+              (change) =>
+                  change.operation == 'restore_snapshot_ready' &&
+                  change.payload['commandId'] == commandId,
+            )) {
+          store._recordSyncChange(
+            entityType: 'system',
+            entityId: 'store',
+            operation: 'restore_snapshot_ready',
+            payload: <String, dynamic>{
+              'commandId': commandId,
+              'restoreCommandId': commandId,
+              'rebuildCommandId': commandId,
+              'restoredAt': receipt['completedAt'],
+              'snapshotGeneration': receipt['snapshotGeneration'],
+              'restoreGeneration': receipt['snapshotGeneration'],
+              'reason': 'manual_backup_import',
+              'storeId': receipt['storeId'],
+              'branchId': receipt['branchId'],
+            },
+          );
+          await store._saveSyncStateOnly();
+        }
+        return;
+      }
     }
     final auditActorId = store._activeUser?.id ?? '';
     final auditActorName = store._activeUser?.username ?? '';
@@ -79,14 +161,38 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
             .toList(growable: false)
         : const <SyncQueueItem>[];
 
+    var duplicateRestoreIntent = false;
+    var intentRestoreGeneration = '';
+    var intentRestoreCommandId = '';
+
     await StartupTimingService.measure(
       'backup_import.direct_to_sqlite',
       () async {
         await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+          if (stableRestoreIntentId.isNotEmpty) {
+            final receipt =
+                _backupRestoreIntentReceipts()[stableRestoreIntentId];
+            if (receipt != null) {
+              if (receipt['fingerprint'] != restoreFingerprint) {
+                throw StateError(
+                  'Restore intent ID was already used for another selection.',
+                );
+              }
+              duplicateRestoreIntent = true;
+              return;
+            }
+          }
           if (!customImport &&
               restoreFullDeviceBackup &&
               localDatabaseEntries.isNotEmpty) {
             await LocalDatabaseService.clearAll();
+            if (pendingRestoreIntent != null &&
+                pendingRestoreIntent.isNotEmpty) {
+              await LocalDatabaseService.setString(
+                BackupRestoreIntentService.pendingKey,
+                pendingRestoreIntent,
+              );
+            }
           }
 
           Future<void> replaceRows(
@@ -389,6 +495,8 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
             final keysToSkip = <String>{
               AppStore._hostSnapshotGenerationKey,
               AppStore._hostRestoreCommandIdKey,
+              BackupRestoreIntentService.pendingKey,
+              _backupRestoreIntentReceiptsKey,
               AppStore._syncChangesKey,
               AppStore._syncQueueKey,
               AppStore._syncSequenceKey,
@@ -415,11 +523,62 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
               await LocalDatabaseService.setString(entry.key, entry.value);
             }
           }
+
+          if (stableRestoreIntentId.isNotEmpty) {
+            List<String>? selectedSectionsForReceipt;
+            if (selectedSectionIds != null) {
+              selectedSectionsForReceipt = selectedSectionIds.toList()..sort();
+            }
+            final generationDigest = sha256
+                .convert(
+                  utf8.encode('backup-restore-generation:$stableRestoreIntentId'),
+                )
+                .toString();
+            intentRestoreGeneration = 'restore-${generationDigest.substring(0, 32)}';
+            intentRestoreCommandId =
+                'host_restore_rebuild_$intentRestoreGeneration';
+            if (store.appIdentity.isHost) {
+              await LocalDatabaseService.setString(
+                AppStore._hostSnapshotGenerationKey,
+                intentRestoreGeneration,
+              );
+              await LocalDatabaseService.setString(
+                AppStore._hostRestoreCommandIdKey,
+                intentRestoreCommandId,
+              );
+            }
+            final receipts = <String, Map<String, dynamic>>{
+              ...completedRestoreReceiptsBeforeImport,
+              ..._backupRestoreIntentReceipts(),
+            };
+            receipts[stableRestoreIntentId] = <String, dynamic>{
+              'fingerprint': restoreFingerprint,
+              'sections': selectedSectionsForReceipt,
+              'snapshotGeneration': store.appIdentity.isHost
+                  ? intentRestoreGeneration
+                  : '',
+              'restoreCommandId': store.appIdentity.isHost
+                  ? intentRestoreCommandId
+                  : '',
+              'publicationState': store.appIdentity.isHost
+                  ? 'local_ready'
+                  : 'local_committed',
+              'storeId': store.appIdentity.storeId,
+              'branchId': store.appIdentity.branchId,
+              'completedAt': DateTime.now().toUtc().toIso8601String(),
+            };
+            await LocalDatabaseService.setString(
+              _backupRestoreIntentReceiptsKey,
+              jsonEncode(receipts),
+            );
+          }
         });
         await LocalDatabaseService.flushPendingWrites();
       },
       category: 'backup',
     );
+
+    if (duplicateRestoreIntent) return;
 
     if (!customImport &&
         restoreFullDeviceBackup &&
@@ -438,17 +597,22 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
     await _refreshSummaryTables();
 
     if (store.appIdentity.isHost) {
-      final restoreGeneration =
-          DateTime.now().toUtc().microsecondsSinceEpoch.toString();
-      final restoreCommandId = 'host_restore_rebuild_$restoreGeneration';
-      await LocalDatabaseService.setString(
-        AppStore._hostSnapshotGenerationKey,
-        restoreGeneration,
-      );
-      await LocalDatabaseService.setString(
-        AppStore._hostRestoreCommandIdKey,
-        restoreCommandId,
-      );
+      final restoreGeneration = stableRestoreIntentId.isNotEmpty
+          ? intentRestoreGeneration
+          : DateTime.now().toUtc().microsecondsSinceEpoch.toString();
+      final restoreCommandId = stableRestoreIntentId.isNotEmpty
+          ? intentRestoreCommandId
+          : 'host_restore_rebuild_$restoreGeneration';
+      if (stableRestoreIntentId.isEmpty) {
+        await LocalDatabaseService.setString(
+          AppStore._hostSnapshotGenerationKey,
+          restoreGeneration,
+        );
+        await LocalDatabaseService.setString(
+          AppStore._hostRestoreCommandIdKey,
+          restoreCommandId,
+        );
+      }
       store._recordSyncChange(
         entityType: 'system',
         entityId: 'store',

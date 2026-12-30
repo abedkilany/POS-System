@@ -54,10 +54,12 @@ final class _RecoveryDomain implements RecoveryDomainPort {
   Future<void> importBackupJson(
     String rawJson, {
     Set<String>? selectedSectionIds,
+    String? restoreIntentId,
   }) =>
       AppStoreRecoveryService(_store).importBackupJson(
         rawJson,
         selectedSectionIds: selectedSectionIds,
+        restoreIntentId: restoreIntentId,
       );
   @override
   String exportRecoveryFileJson({String controlPlaneApiUrl = ''}) {

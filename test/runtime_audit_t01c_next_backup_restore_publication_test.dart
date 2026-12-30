@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_peer_protocol.dart';
 import 'package:ventio/core/services/direct_sync_protocol_service.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
+import 'package:ventio/core/services/backup_restore_intent_service.dart';
 import 'package:ventio/core/services/secure_peer_session.dart';
 import 'package:ventio/core/sync_unified/sync_unified.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -16,6 +18,7 @@ import 'package:ventio/models/product.dart';
 import 'package:ventio/models/sensitive_action.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
+import 'helpers/dart_library_source.dart';
 
 class _R18ControlledRestorePeer implements SecurePeerSession {
   _R18ControlledRestorePeer({
@@ -114,8 +117,72 @@ Future<int> _syncSequence(M03Fixture fixture) async {
   return int.tryParse(row?.read<String>('value') ?? '') ?? 0;
 }
 
+Future<int> _restoreEventCount(M03Fixture fixture) async {
+  final row = await fixture.database.customSelect(
+    "SELECT COUNT(*) AS count FROM sync_events "
+    "WHERE entity_type = 'system' AND operation = 'restore_snapshot_ready'",
+  ).getSingle();
+  return row.read<int>('count');
+}
+
+Future<String> _localScalar(M03Fixture fixture, String key) async {
+  final row = await fixture.database.customSelect(
+    'SELECT value FROM local_key_values WHERE key = ?',
+    variables: <Variable<Object>>[Variable<String>(key)],
+  ).getSingle();
+  return row.read<String>('value');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'R18 SYS-002.retry_idempotency: scoped restore receipt is guarded and excluded from portable backup data',
+    () {
+      final recoverySource = File(
+        'lib/data/app_store_recovery_import.dart',
+      ).readAsStringSync();
+      final restoreBoundary = extractDartMethodSource(
+        recoverySource,
+        'Future<void> importBackupJson(',
+      );
+      final settingsSource = File(
+        'lib/features/settings/settings_page_backup.dart',
+      ).readAsStringSync();
+      final importRoute = extractDartMethodSource(
+        settingsSource,
+        'static Future<void> importBackupFile(',
+      );
+      final backupSource = File(
+        'lib/data/app_store_backup_recovery.dart',
+      ).readAsStringSync();
+
+      final permissionRead = restoreBoundary.indexOf(
+        'store.requirePermission(AppPermission.backupRestore)',
+      );
+      final sensitiveRead = restoreBoundary.indexOf(
+        'store._requireSensitiveActionAuthorization(SensitiveAction.backupRestore)',
+      );
+      final receiptRead = restoreBoundary.indexOf(
+        '_backupRestoreIntentReceipts()[stableRestoreIntentId]',
+      );
+      expect(permissionRead, greaterThanOrEqualTo(0));
+      expect(sensitiveRead, greaterThan(permissionRead));
+      expect(receiptRead, greaterThan(sensitiveRead));
+      expect(
+        restoreBoundary,
+        contains('LocalDatabaseService.runSqliteAuthoritativeTransaction'),
+      );
+      expect(restoreBoundary, contains('BackupRestoreIntentService.pendingKey'));
+      expect(restoreBoundary, contains('_backupRestoreIntentReceiptsKey'));
+      expect(restoreBoundary, contains('AppStore._hostSnapshotGenerationKey'));
+      expect(importRoute, contains('BackupRestoreIntentService.prepare('));
+      expect(importRoute, contains('restoreIntentId: restoreIntentId'));
+      expect(importRoute, contains('BackupRestoreIntentService.complete(restoreIntentId)'));
+      expect(backupSource, contains('BackupRestoreIntentService.pendingKey'));
+      expect(backupSource, contains('_backupRestoreIntentReceiptsKey'));
+    },
+  );
 
   test(
     'R18 SYS-003.retry_idempotency: same selected-customer merge keeps one durable update on replay',
@@ -296,10 +363,17 @@ void main() {
   );
 
   test(
-    'R18 AUX-070.sync: restored Host chunks reach controlled Client persistence before ACK',
+    'R18 AUX-070.retry_idempotency / SYS-002.retry_idempotency / AUX-070.sync: restore intent publishes once and a new selection remains independent',
     () async {
       const productId = 'r18-a05-aux070-receiving-product';
-      final host = await M03Fixture.open();
+      final root = await Directory.systemTemp.createTemp('r18-aux070-intent-');
+      addTearDown(() => root.delete(recursive: true));
+      final hostFile = File('${root.path}/host.sqlite');
+      final hostSecureValues = <String, String>{};
+      var host = await M03Fixture.open(
+        file: hostFile,
+        secureStorageValues: hostSecureValues,
+      );
       await host.store.runtime.updateIdentityDuringSetup(
         host.store.runtime.identity.copyWith(
           syncMode: SyncMode.directConnected,
@@ -331,9 +405,15 @@ void main() {
         ),
       );
       await _authorizeMerge(host);
+      const selectedProducts = <String>{'products'};
+      final restoreIntentId = await BackupRestoreIntentService.prepare(
+        backup,
+        selectedProducts,
+      );
       await host.store.recovery.importBackupJson(
         backup,
-        selectedSectionIds: const <String>{'products'},
+        selectedSectionIds: selectedProducts,
+        restoreIntentId: restoreIntentId,
       );
       final hostDurableProducts = await BusinessSqliteStore.readProducts(
         host.database,
@@ -342,6 +422,78 @@ void main() {
         hostDurableProducts.singleWhere((product) => product.id == productId).name,
         'Archived restore value',
       );
+      final firstGeneration = await _localScalar(
+        host,
+        'host_snapshot_generation_v1',
+      );
+      final firstCommandId = await _localScalar(
+        host,
+        'host_restore_command_id_v1',
+      );
+      final firstEventCount = await _restoreEventCount(host);
+      expect(firstGeneration, isNotEmpty);
+      expect(firstCommandId, contains(firstGeneration));
+      expect(firstEventCount, 1);
+
+      await host.close();
+      host = await M03Fixture.open(
+        file: hostFile,
+        secureStorageValues: hostSecureValues,
+        preserveExistingIdentity: true,
+      );
+      expect(
+        await BackupRestoreIntentService.prepare(backup, selectedProducts),
+        restoreIntentId,
+      );
+      await _authorizeMerge(host);
+      await host.store.recovery.importBackupJson(
+        backup,
+        selectedSectionIds: selectedProducts,
+        restoreIntentId: restoreIntentId,
+      );
+      expect(
+        await _localScalar(host, 'host_snapshot_generation_v1'),
+        firstGeneration,
+      );
+      expect(
+        await _localScalar(host, 'host_restore_command_id_v1'),
+        firstCommandId,
+      );
+      expect(await _restoreEventCount(host), firstEventCount);
+      final receiptMap = jsonDecode(await _localScalar(
+        host,
+        BackupRestoreIntentService.receiptKey,
+      )) as Map<String, dynamic>;
+      final receipt = Map<String, dynamic>.from(
+        receiptMap[restoreIntentId] as Map,
+      );
+      expect(
+        receipt['fingerprint'],
+        BackupRestoreIntentService.fingerprint(backup, selectedProducts),
+      );
+      expect(receipt['sections'], <String>['products']);
+      expect(receipt['snapshotGeneration'], firstGeneration);
+      expect(receipt['restoreCommandId'], firstCommandId);
+      expect(receipt['publicationState'], 'local_ready');
+      await BackupRestoreIntentService.complete(restoreIntentId);
+      final nextIntentId = await BackupRestoreIntentService.prepare(
+        backup,
+        selectedProducts,
+      );
+      expect(nextIntentId, isNot(restoreIntentId));
+      await _authorizeMerge(host);
+      await host.store.recovery.importBackupJson(
+        backup,
+        selectedSectionIds: selectedProducts,
+        restoreIntentId: nextIntentId,
+      );
+      final secondGeneration = await _localScalar(
+        host,
+        'host_snapshot_generation_v1',
+      );
+      expect(secondGeneration, isNot(firstGeneration));
+      expect(await _restoreEventCount(host), firstEventCount + 1);
+
       final hostEndpoint = DirectHostSyncEndpoint(host.store);
       final manifest = await hostEndpoint.handleRequest(
         'direct_client_snapshot_manifest',
@@ -367,10 +519,14 @@ void main() {
       final hostBranchId = host.store.runtime.identity.branchId;
       await host.close();
 
+      final clientFile = File('${root.path}/client.sqlite');
+      final clientSecureValues = <String, String>{};
       final client = await M03Fixture.open(
         role: DeviceRole.client,
         syncMode: SyncMode.directConnected,
         pairedHostDeviceId: hostDeviceId,
+        file: clientFile,
+        secureStorageValues: clientSecureValues,
       );
       await client.store.runtime.updateIdentityDuringSetup(
         client.store.runtime.identity.copyWith(
@@ -448,6 +604,29 @@ void main() {
       );
       expect(
         durableProducts.singleWhere((product) => product.id == productId).name,
+        'Archived restore value',
+      );
+
+      await client.close();
+      final reopenedClient = await M03Fixture.open(
+        role: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        pairedHostDeviceId: hostDeviceId,
+        file: clientFile,
+        secureStorageValues: clientSecureValues,
+        preserveExistingIdentity: true,
+      );
+      expect(
+        reopenedClient.store.catalog.productById(productId)?.name,
+        'Archived restore value',
+      );
+      final reopenedClientProducts = await BusinessSqliteStore.readProducts(
+        reopenedClient.database,
+      );
+      expect(
+        reopenedClientProducts
+            .singleWhere((product) => product.id == productId)
+            .name,
         'Archived restore value',
       );
     },
