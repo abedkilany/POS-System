@@ -73,7 +73,7 @@ void main() {
       'SimpleReportPdfService.printReportWithIntent(',
       acceptedCheck,
     );
-    final freshIntent = source.indexOf('freshIntent = true;', acceptedCheck);
+    final freshIntent = source.indexOf('freshIntent: true', acceptedCheck);
 
     expect(acceptedCheck, greaterThanOrEqualTo(0));
     expect(dispatch, greaterThan(acceptedCheck));

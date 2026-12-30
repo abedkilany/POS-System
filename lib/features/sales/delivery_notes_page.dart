@@ -210,7 +210,7 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
         fingerprint: fingerprint,
         freshIntent: freshIntent,
       );
-      freshIntent = false;
+      var dispatchRequestId = requestId;
       if (PrintIntentReceiptService.isAccepted(
         scope: scope,
         requestId: requestId,
@@ -237,12 +237,16 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
           ),
         );
         if (!mounted || reprint != true) return;
-        freshIntent = true;
-        continue;
+        dispatchRequestId = await PrintIntentReceiptService.requestId(
+          scope: scope,
+          fingerprint: fingerprint,
+          freshIntent: true,
+        );
+        if (!mounted) return;
       }
       final outcome = await SimpleReportPdfService.printReportWithIntent(
         scope: scope,
-        requestId: requestId,
+        requestId: dispatchRequestId,
         fingerprint: fingerprint,
         context: context,
         profile: widget.store.runtime.profile,
