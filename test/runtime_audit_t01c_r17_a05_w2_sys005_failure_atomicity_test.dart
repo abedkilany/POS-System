@@ -866,6 +866,7 @@ void main() {
 
         var claimRequests = 0;
         final claimBodies = <Map<String, dynamic>>[];
+        var heartbeatRequests = 0;
         final service = DirectControlPlaneService(
           store,
           client: MockClient((request) async {
@@ -885,6 +886,12 @@ void main() {
             if (request.url.path == '/api/sync/realtime-ticket') {
               return http.Response('{"ticket":"r17-a05-retry-ticket"}', 200);
             }
+            if (request.url.path == '/api/sync/host-heartbeat') {
+              heartbeatRequests++;
+              if (heartbeatRequests == 1) {
+                throw const SocketException('controlled lost publication response');
+              }
+            }
             return http.Response('{"ok":true}', 200);
           }),
         );
@@ -897,7 +904,10 @@ void main() {
           storeId: 'ST-R17-A05-RETRY',
           branchId: 'BR-R17-A05-RETRY',
         );
-        final firstState = store.runtime.identity.toJson();
+        final firstState = store.runtime.identity;
+        final firstEventCount = (await db.customSelect(
+          'SELECT COUNT(*) AS count FROM sync_events',
+        ).getSingle()).read<int>('count');
         final firstProductName = store.catalog.productById(product.id)?.name;
         final second = await service.recoverExistingStoreFromDirect(
           settings,
@@ -913,21 +923,31 @@ void main() {
           'SELECT payload_json FROM products WHERE id = ?',
           variables: <Variable<Object>>[Variable<String>(product.id)],
         ).get();
-        expect(first.ok, isTrue);
+        expect(first.ok, isFalse);
+        expect(first.message, contains('Retry to confirm Host publication'));
         expect(second.ok, isTrue);
         expect(first.restoredSnapshot, isTrue);
         expect(second.restoredSnapshot, isTrue);
         expect(firstProductName, 'Stable replay snapshot product');
-        expect(store.runtime.identity.toJson(), firstState);
+        expect(store.runtime.identity.storeId, firstState.storeId);
+        expect(store.runtime.identity.branchId, firstState.branchId);
+        expect(store.runtime.identity.deviceToken, firstState.deviceToken);
+        expect(store.runtime.identity.syncMode, SyncMode.localOnly);
+        final secondEventCount = (await db.customSelect(
+          'SELECT COUNT(*) AS count FROM sync_events',
+        ).getSingle()).read<int>('count');
+        expect(secondEventCount, firstEventCount);
         expect(store.catalog.productById(product.id)?.name, firstProductName);
         expect(claimRequests, 2);
         expect(claimBodies, hasLength(2));
         expect(claimBodies[1], claimBodies[0]);
-        expect(claimBodies.first.containsKey('requestId'), isFalse);
+        expect(claimBodies.first['requestId'], first.requestId);
+        expect(second.requestId, first.requestId);
+        expect(heartbeatRequests, 2);
         expect(claimBodies.first.containsKey('idempotencyKey'), isFalse);
-        expect(manifestRequests, 2);
-        expect(chunkRequests, chunks.length * 2);
-        expect(releaseRequests, 2);
+        expect(manifestRequests, 1);
+        expect(chunkRequests, chunks.length);
+        expect(releaseRequests, 1);
         expect(durableIdentityRows, hasLength(1));
         expect(durableProductRows, hasLength(1));
         final durableIdentity = jsonDecode(
