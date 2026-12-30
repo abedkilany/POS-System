@@ -1,17 +1,19 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
 import '../../core/services/accounting_service.dart';
 import '../../core/services/account_statement_pdf_service.dart';
+import '../../core/services/print_intent_receipt_service.dart';
 import '../../core/services/print_service.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/accounting_account.dart';
 import '../../models/expense.dart';
+import '../../models/print_settings.dart';
 
 final Set<String> _printingAccountStatementKeys = <String>{};
 final Set<String> _printingExpenseStatementStoreIds = <String>{};
-var _accountStatementIntentSequence = 0;
 
 Future<DateTimeRange?> pickAccountStatementDateRange(
   BuildContext context,
@@ -37,173 +39,52 @@ Future<void> printAccountStatementForAccount({
   required String accountId,
   required String accountName,
 }) async {
-  final printKey =
-      '${store.runtime.identity.storeId.trim().toLowerCase()}\u0000'
-      '${accountType.trim().toLowerCase()}\u0000${accountId.trim()}';
-  if (!_printingAccountStatementKeys.add(printKey)) return;
+  final busyKey = '${store.runtime.identity.storeId}|$accountType|$accountId';
+  if (!_printingAccountStatementKeys.add(busyKey)) return;
   try {
     final range = await pickAccountStatementDateRange(context);
     if (range == null || !context.mounted) return;
-    await _dispatchAccountStatementIntent(
-      context: context,
-      requestId: _newAccountStatementRequestId(printKey),
-      accountType: accountType,
-      accountId: accountId,
-      accountName: accountName,
-      store: store,
-      from: _startOfDay(range.start),
-      to: _endOfDay(range.end),
-      locale: Localizations.localeOf(context),
+    final from = _startOfDay(range.start);
+    final to = _endOfDay(range.end);
+    final transactions = store.accounting.transactionsForAccount(
+      accountType,
+      accountId,
     );
-  } catch (error) {
-    if (!context.mounted) return;
-    _showPrintError(context, error);
-  } finally {
-    _printingAccountStatementKeys.remove(printKey);
-  }
-}
-
-String _newAccountStatementRequestId(String printKey) =>
-    '$printKey:${DateTime.now().microsecondsSinceEpoch}:${++_accountStatementIntentSequence}';
-
-Future<void> _dispatchAccountStatementIntent({
-  required BuildContext context,
-  required String requestId,
-  required String accountType,
-  required String accountId,
-  required String accountName,
-  required ApplicationSession store,
-  required DateTime from,
-  required DateTime to,
-  required Locale locale,
-}) async {
-  if (!context.mounted) return;
-  PrintDispatchOutcome outcome;
-  try {
-    outcome = await AccountStatementPdfService.printAccountStatement(
-      context: context,
-      requestId: requestId,
-      accountType: accountType,
-      accountName: accountName,
-      transactions: store.accounting.transactionsForAccount(
-        accountType,
-        accountId,
-      ),
+    final profile = store.runtime.profile;
+    final locale = Localizations.localeOf(context);
+    final scope = _statementScope(
+      store,
+      documentKey: PrintDocumentKeys.accountStatement,
+      selection: [accountType, accountId],
       from: from,
       to: to,
-      profile: store.runtime.profile,
-      locale: locale,
+    );
+    await _dispatchStatement(
+      context: context,
+      scope: scope,
+      fingerprint: AccountStatementPdfService.accountIntentFingerprint(
+        accountType, accountName, transactions, from, to, profile, locale,
+      ),
+      activeRequests: _printingAccountStatementKeys,
+      busyKey: busyKey,
+      send: (requestId) => AccountStatementPdfService.printAccountStatement(
+        context: context,
+        requestId: requestId,
+        accountType: accountType,
+        accountName: accountName,
+        transactions: transactions,
+        from: from,
+        to: to,
+        profile: profile,
+        locale: locale,
+        intentScope: scope,
+      ),
     );
   } catch (error) {
-    if (!context.mounted) return;
-    final languageCode = Localizations.localeOf(context).languageCode;
-    final message = languageCode == 'ar'
-        ? 'لم يبدأ الإرسال. يمكنك إعادة المحاولة.'
-        : languageCode == 'fr'
-            ? 'L’envoi n’a pas commencé. Vous pouvez réessayer.'
-            : 'The print did not start. You can retry.';
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('$message ($error)'),
-      action: SnackBarAction(
-        label: languageCode == 'ar'
-            ? 'إعادة المحاولة'
-            : languageCode == 'fr'
-                ? 'Réessayer'
-                : 'Retry',
-        onPressed: () => unawaited(_dispatchAccountStatementIntent(
-          context: context,
-          requestId: requestId,
-          accountType: accountType,
-          accountId: accountId,
-          accountName: accountName,
-          store: store,
-          from: from,
-          to: to,
-          locale: locale,
-        )),
-      ),
-    ));
-    return;
+    if (context.mounted) _showPrintError(context, error);
+  } finally {
+    _printingAccountStatementKeys.remove(busyKey);
   }
-
-  if (!context.mounted || outcome == PrintDispatchOutcome.accepted) return;
-  final languageCode = Localizations.localeOf(context).languageCode;
-  if (outcome == PrintDispatchOutcome.rejected) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(languageCode == 'ar'
-          ? 'لم يقبل نظام الطباعة الطلب.'
-          : languageCode == 'fr'
-              ? 'Le système d’impression a refusé la demande.'
-              : 'The print system did not accept the request.'),
-      action: SnackBarAction(
-        label: languageCode == 'ar'
-            ? 'إعادة المحاولة'
-            : languageCode == 'fr'
-                ? 'Réessayer'
-                : 'Retry',
-        onPressed: () => unawaited(_dispatchAccountStatementIntent(
-          context: context,
-          requestId: requestId,
-          accountType: accountType,
-          accountId: accountId,
-          accountName: accountName,
-          store: store,
-          from: from,
-          to: to,
-          locale: locale,
-        )),
-      ),
-    ));
-    return;
-  }
-
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(languageCode == 'ar'
-          ? 'حالة الطباعة غير مؤكدة'
-          : languageCode == 'fr'
-              ? 'État d’impression incertain'
-              : 'Print status is uncertain'),
-      content: Text(languageCode == 'ar'
-          ? 'قد يكون الكشف قد طُبع بالفعل. هل تريد بدء طباعة جديدة؟'
-          : languageCode == 'fr'
-              ? 'Le relevé a peut-être déjà été imprimé. Démarrer une nouvelle impression ?'
-              : 'The statement may already have printed. Start a new print?'),
-      actions: <Widget>[
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(languageCode == 'ar'
-              ? 'إلغاء'
-              : languageCode == 'fr'
-                  ? 'Annuler'
-                  : 'Cancel'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(languageCode == 'ar'
-              ? 'طباعة نسخة أخرى'
-              : languageCode == 'fr'
-                  ? 'Imprimer une autre copie'
-                  : 'Print another copy'),
-        ),
-      ],
-    ),
-  );
-  if (confirmed != true || !context.mounted) return;
-  await _dispatchAccountStatementIntent(
-    context: context,
-    requestId: _newAccountStatementRequestId(
-      '${store.runtime.identity.storeId}|$accountType|$accountId',
-    ),
-    accountType: accountType,
-    accountId: accountId,
-    accountName: accountName,
-    store: store,
-    from: from,
-    to: to,
-    locale: locale,
-  );
 }
 
 Future<void> printExpenseStatementForPeriod({
@@ -219,191 +100,214 @@ Future<void> printExpenseStatementForPeriod({
     if (!context.mounted) return;
     final selection = await _pickExpenseAccount(context, accounts);
     if (selection == null || !context.mounted) return;
-
-    final accountIds = await _resolveExpenseAccountIds(store.commerce.expenses);
+    final from = _startOfDay(range.start);
+    final to = _endOfDay(range.end);
+    final allExpenses = store.commerce.expenses;
+    final accountIds = await _resolveExpenseAccountIds(allExpenses);
     if (!context.mounted) return;
-    final selectedExpenses = selection.accountIds == null
-        ? store.commerce.expenses
-        : store.commerce.expenses
-            .where((expense) =>
-                selection.accountIds!.contains(accountIds[expense.id]))
-            .toList(growable: false);
-    await _dispatchExpenseStatementIntent(
+    final selectedExpenses = allExpenses.where((expense) =>
+        selection.accountIds == null ||
+        selection.accountIds!.contains(accountIds[expense.id])).toList();
+    final profile = store.runtime.profile;
+    final locale = Localizations.localeOf(context);
+    final scope = _statementScope(
+      store,
+      documentKey: PrintDocumentKeys.expenseStatement,
+      selection: selection.accountIds?.toList()?..sort(),
+      from: from,
+      to: to,
+    );
+    await _dispatchStatement(
       context: context,
-      requestId: _newAccountStatementRequestId('expense:$storeId'),
-      expenses: selectedExpenses,
-      from: _startOfDay(range.start),
-      to: _endOfDay(range.end),
-      accountName: selection.label,
-      store: store,
-      locale: Localizations.localeOf(context),
+      scope: scope,
+      fingerprint: AccountStatementPdfService.expenseIntentFingerprint(
+        selection.label, selectedExpenses, from, to, profile, locale,
+      ),
+      activeRequests: _printingExpenseStatementStoreIds,
+      busyKey: storeId,
+      send: (requestId) => AccountStatementPdfService.printExpenseStatement(
+        context: context,
+        requestId: requestId,
+        expenses: selectedExpenses,
+        from: from,
+        to: to,
+        profile: profile,
+        accountName: selection.label,
+        locale: locale,
+        intentScope: scope,
+      ),
     );
   } catch (error) {
-    if (!context.mounted) return;
-    _showPrintError(context, error);
+    if (context.mounted) _showPrintError(context, error);
   } finally {
     _printingExpenseStatementStoreIds.remove(storeId);
   }
 }
 
-Future<void> _dispatchExpenseStatementIntent({
-  required BuildContext context,
-  required String requestId,
-  required List<Expense> expenses,
+Map<String, String> _statementScope(
+  ApplicationSession store, {
+  required String documentKey,
+  required List<String>? selection,
   required DateTime from,
   required DateTime to,
-  required String accountName,
-  required ApplicationSession store,
-  required Locale locale,
+}) {
+  final identity = store.runtime.identity;
+  return {
+    'storeId': identity.storeId.trim(),
+    'branchId': identity.branchId.trim(),
+    'deviceId': identity.deviceId.trim(),
+    'actorId': store.security.activeUser?.id ?? '',
+    'documentKey': documentKey,
+    'selection': jsonEncode(selection),
+    'from': from.toIso8601String(),
+    'to': to.toIso8601String(),
+  };
+}
+
+Future<void> _dispatchStatement({
+  required BuildContext context,
+  required Map<String, String> scope,
+  required String fingerprint,
+  required Set<String> activeRequests,
+  required String busyKey,
+  required Future<PrintDispatchOutcome> Function(String requestId) send,
+  String? retryRequestId,
 }) async {
-  if (!context.mounted) return;
-  PrintDispatchOutcome outcome;
-  try {
-    outcome = await AccountStatementPdfService.printExpenseStatement(
-      context: context,
-      requestId: requestId,
-      expenses: expenses,
-      from: from,
-      to: to,
-      profile: store.runtime.profile,
-      accountName: accountName,
-      locale: locale,
+  Future<void> retry(String sameRequestId) async {
+    if (!context.mounted || !activeRequests.add(busyKey)) return;
+    try {
+      await _dispatchStatement(
+        context: context,
+        scope: scope,
+        fingerprint: fingerprint,
+        activeRequests: activeRequests,
+        busyKey: busyKey,
+        send: send,
+        retryRequestId: sameRequestId,
+      );
+    } catch (error) {
+      if (context.mounted) _showPrintError(context, error);
+    } finally {
+      activeRequests.remove(busyKey);
+    }
+  }
+
+  var requestId = await PrintIntentReceiptService.requestId(
+    scope: scope,
+    fingerprint: fingerprint,
+  );
+  if (!context.mounted ||
+      (retryRequestId != null && retryRequestId != requestId)) {
+    return;
+  }
+  if (PrintIntentReceiptService.isAccepted(
+    scope: scope,
+    requestId: requestId,
+    fingerprint: fingerprint,
+  )) {
+    if (!await _confirmStatementReprint(context, alreadyAccepted: true) ||
+        !context.mounted) {
+      return;
+    }
+    requestId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+      freshIntent: true,
     );
-  } catch (error) {
-    if (!context.mounted) return;
-    final languageCode = Localizations.localeOf(context).languageCode;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(languageCode == 'ar'
-          ? 'لم يبدأ الإرسال. يمكنك إعادة المحاولة. ($error)'
-          : languageCode == 'fr'
-              ? 'L’envoi n’a pas commencé. Vous pouvez réessayer. ($error)'
-              : 'The print did not start. You can retry. ($error)'),
-      action: SnackBarAction(
-        label: languageCode == 'ar'
-            ? 'إعادة المحاولة'
-            : languageCode == 'fr'
-                ? 'Réessayer'
-                : 'Retry',
-        onPressed: () => unawaited(_retryExpenseStatementIntent(
-          context: context,
-          requestId: requestId,
-          expenses: expenses,
-          from: from,
-          to: to,
-          accountName: accountName,
-          store: store,
-          locale: locale,
-        )),
-      ),
-    ));
-    return;
   }
 
-  if (!context.mounted || outcome == PrintDispatchOutcome.accepted) return;
-  final languageCode = Localizations.localeOf(context).languageCode;
-  if (outcome == PrintDispatchOutcome.rejected) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(languageCode == 'ar'
-          ? 'لم يقبل نظام الطباعة الطلب.'
-          : languageCode == 'fr'
-              ? 'Le système d’impression a refusé la demande.'
-              : 'The print system did not accept the request.'),
-      action: SnackBarAction(
-        label: languageCode == 'ar'
-            ? 'إعادة المحاولة'
-            : languageCode == 'fr'
-                ? 'Réessayer'
-                : 'Retry',
-        onPressed: () => unawaited(_retryExpenseStatementIntent(
-          context: context,
-          requestId: requestId,
-          expenses: expenses,
-          from: from,
-          to: to,
-          accountName: accountName,
-          store: store,
-          locale: locale,
-        )),
-      ),
-    ));
-    return;
+  while (context.mounted) {
+    PrintDispatchOutcome outcome;
+    try {
+      outcome = await send(requestId);
+    } catch (error) {
+      if (!context.mounted) return;
+      _showStatementRetry(
+        context,
+        onRetry: () => retry(requestId),
+        error: error,
+      );
+      return;
+    }
+    if (!context.mounted || outcome == PrintDispatchOutcome.accepted) return;
+    if (outcome == PrintDispatchOutcome.rejected) {
+      _showStatementRetry(context, onRetry: () => retry(requestId));
+      return;
+    }
+    final confirmed = await _confirmStatementReprint(
+      context,
+      alreadyAccepted: false,
+    );
+    if (confirmed != true || !context.mounted) return;
+    requestId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+      freshIntent: true,
+    );
   }
 
+}
+
+void _showStatementRetry(
+  BuildContext context, {
+  required Future<void> Function() onRetry,
+  Object? error,
+}) {
+  final language = Localizations.localeOf(context).languageCode;
+  final message = error == null
+      ? _statementMessage(language, 'لم يقبل نظام الطباعة الطلب.',
+          'The print system did not accept the request.',
+          'Le système d’impression a refusé la demande.')
+      : '${_statementMessage(language, 'لم يبدأ الإرسال. يمكنك إعادة المحاولة.',
+          'The print did not start. You can retry.',
+          'L’envoi n’a pas commencé. Vous pouvez réessayer.')} ($error)';
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    content: Text(message),
+    action: SnackBarAction(
+      label: _statementMessage(language, 'إعادة المحاولة', 'Retry', 'Réessayer'),
+      onPressed: () => unawaited(onRetry()),
+    ),
+  ));
+}
+
+Future<bool> _confirmStatementReprint(
+  BuildContext context, {
+  required bool alreadyAccepted,
+}) async {
+  final language = Localizations.localeOf(context).languageCode;
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: Text(languageCode == 'ar'
-          ? 'حالة الطباعة غير مؤكدة'
-          : languageCode == 'fr'
-              ? 'État d’impression incertain'
-              : 'Print status is uncertain'),
-      content: Text(languageCode == 'ar'
-          ? 'قد يكون الكشف قد طُبع بالفعل. هل تريد بدء طباعة جديدة؟'
-          : languageCode == 'fr'
-              ? 'Le relevé a peut-être déjà été imprimé. Démarrer une nouvelle impression ?'
-              : 'The statement may already have printed. Start a new print?'),
-      actions: <Widget>[
+      title: Text(alreadyAccepted
+          ? _statementMessage(language, 'إعادة طباعة الكشف؟',
+              'Reprint statement?', 'Réimprimer le relevé ?')
+          : _statementMessage(language, 'حالة الطباعة غير مؤكدة',
+              'Print status is uncertain', 'État d’impression incertain')),
+      content: Text(alreadyAccepted
+          ? _statementMessage(language, 'قُبل طلب الطباعة السابق. هل تريد نسخة أخرى؟',
+              'The previous print request was accepted. Print another copy?',
+              'La demande précédente a été acceptée. Imprimer une autre copie ?')
+          : _statementMessage(language, 'قد يكون الكشف قد طُبع بالفعل. هل تريد بدء طباعة جديدة؟',
+              'The statement may already have printed. Start a new print?',
+              'Le relevé a peut-être déjà été imprimé. Démarrer une nouvelle impression ?')),
+      actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(languageCode == 'ar'
-              ? 'إلغاء'
-              : languageCode == 'fr'
-                  ? 'Annuler'
-                  : 'Cancel'),
+          child: Text(_statementMessage(language, 'إلغاء', 'Cancel', 'Annuler')),
         ),
         FilledButton(
           onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(languageCode == 'ar'
-              ? 'طباعة نسخة أخرى'
-              : languageCode == 'fr'
-                  ? 'Imprimer une autre copie'
-                  : 'Print another copy'),
+          child: Text(_statementMessage(language, 'طباعة نسخة أخرى',
+              'Print another copy', 'Imprimer une autre copie')),
         ),
       ],
     ),
   );
-  if (confirmed != true || !context.mounted) return;
-  await _dispatchExpenseStatementIntent(
-    context: context,
-    requestId: _newAccountStatementRequestId(
-      'expense:${store.runtime.identity.storeId.trim().toLowerCase()}',
-    ),
-    expenses: expenses,
-    from: from,
-    to: to,
-    accountName: accountName,
-    store: store,
-    locale: locale,
-  );
+  return confirmed == true;
 }
 
-Future<void> _retryExpenseStatementIntent({
-  required BuildContext context,
-  required String requestId,
-  required List<Expense> expenses,
-  required DateTime from,
-  required DateTime to,
-  required String accountName,
-  required ApplicationSession store,
-  required Locale locale,
-}) async {
-  final storeId = store.runtime.identity.storeId.trim().toLowerCase();
-  if (!_printingExpenseStatementStoreIds.add(storeId)) return;
-  try {
-    await _dispatchExpenseStatementIntent(
-      context: context,
-      requestId: requestId,
-      expenses: expenses,
-      from: from,
-      to: to,
-      accountName: accountName,
-      store: store,
-      locale: locale,
-    );
-  } finally {
-    _printingExpenseStatementStoreIds.remove(storeId);
-  }
-}
+String _statementMessage(String language, String ar, String en, String fr) =>
+    switch (language) { 'ar' => ar, 'fr' => fr, _ => en };
 
 Future<Map<String, String>> _resolveExpenseAccountIds(
   List<Expense> expenses,

@@ -250,6 +250,10 @@ void main() {
 
     await tester.tap(printAction);
     await _completeExpenseStatementPrompts(tester);
+    expect(find.text('Reprint statement?'), findsOneWidget);
+    expect(printer.calls, 1);
+    await tester.tap(find.text('Print another copy'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text('Print status is uncertain'), findsOneWidget);
     expect(printer.calls, 2);
     await tester.tap(find.text('Print another copy'));

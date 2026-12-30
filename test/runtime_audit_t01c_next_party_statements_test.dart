@@ -20,9 +20,9 @@ void main() {
     final source = _source('lib/features/accounts/account_statement_actions.dart');
     expect(source, contains('printAccountStatementForAccount('));
     expect(source, contains('AccountStatementPdfService.printAccountStatement('));
-    expect(source, contains('transactions: store.accounting.transactionsForAccount('));
-    expect(source, contains('from: _startOfDay(range.start)'));
-    expect(source, contains('to: _endOfDay(range.end)'));
+    expect(source, contains('store.accounting.transactionsForAccount('));
+    expect(source, contains('final from = _startOfDay(range.start)'));
+    expect(source, contains('final to = _endOfDay(range.end)'));
   });
 
   test('CUS-007 statement rows and balances respect cutoff and stored ledger signs', () async {
@@ -76,7 +76,7 @@ void main() {
   test('CUS-007 and CUS-008 replay callers preserve uncertainty and deliberate fresh intent boundaries', () {
     final account = _source('lib/features/accounts/account_statement_actions.dart');
     expect(account, contains('Print status is uncertain'));
-    expect(account, contains('_newAccountStatementRequestId('));
+    expect(account, contains('PrintIntentReceiptService.isAccepted('));
     expect(account, contains('if (confirmed != true || !context.mounted) return;'));
     final receivables = _source('lib/features/customers/customers_page.dart');
     expect(receivables, contains('Print status unknown'));

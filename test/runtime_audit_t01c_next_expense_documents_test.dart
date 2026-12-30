@@ -23,6 +23,7 @@ import 'package:ventio/models/store_profile.dart';
 
 import 'helpers/runtime_audit_pdf_text.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 
 class _ExpenseDocumentPrintObserver extends PrintingPlatform {
@@ -389,18 +390,113 @@ void main() {
     },
   );
 
-  test(
-    'EXP-010 statement retry remains NOT_RUN pending its unowned AccountStatementPdfService receipt boundary',
-    () {
-      final expensePage = File('lib/features/expenses/expenses_page_split_01.dart')
-          .readAsStringSync();
-      final statementActions =
-          File('lib/features/accounts/account_statement_actions.dart')
-              .readAsStringSync();
-      expect(expensePage, contains('printExpenseStatementForPeriod('));
-      expect(statementActions, contains('AccountStatementPdfService.printExpenseStatement('));
-      expect(statementActions, contains('_newAccountStatementRequestId('));
-      expect(statementActions, contains('_expenseStatementPrintIntents'));
+  testWidgets(
+    'EXP-010 mounted statement retains accepted intent in reopened SQLite and requires a fresh reprint',
+    (tester) async {
+      m03UseWideView(tester);
+      final directory = (await tester.runAsync(
+        () => Directory.systemTemp.createTemp('r18-exp010-'),
+      ))!;
+      final file = File('${directory.path}/expenses.sqlite');
+      final secureValues = <String, String>{};
+      Future<M03Fixture> open({bool preserve = false}) => M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: preserve,
+      );
+      var fixture = (await tester.runAsync(open))!;
+      addTearDown(() async {
+        await fixture.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
+
+      await tester.runAsync(() async {
+        await fixture.store.commerce.addOrUpdateExpense(Expense(
+          id: 'exp010-mounted-replay',
+          title: 'Mounted expense statement receipt',
+          category: 'Rent',
+          amount: 42.19,
+          date: DateTime.now(),
+          notes: 'Persisted fixture',
+        ));
+        await fixture.store.commerce.postExpense(
+          'exp010-mounted-replay',
+          paidInCash: false,
+        );
+      });
+
+      final observer = _ExpenseDocumentPrintObserver()..accepted = false;
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      Future<List<String>> readScalars(String pattern) async =>
+          (await tester.runAsync(() async => (await fixture.database.customSelect(
+            "SELECT value FROM settings WHERE key LIKE '$pattern' ORDER BY key",
+          ).get()).map((row) => row.read<String>('value')).toList()))!;
+
+      Future<void> printStatement() async {
+        final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+        final button = find.widgetWithText(
+          OutlinedButton,
+          tr.text('print_expense_statement'),
+        );
+        await tester.ensureVisible(button);
+        await tester.tap(button);
+        await _finishStatementPrompts(tester);
+      }
+
+      Future<List<Object?>> receiptStates() async =>
+          (await readScalars('print_dispatch_receipt_v1_%'))
+              .map((row) => (jsonDecode(row) as Map)['state']).toList();
+
+      await _pumpExpenses(tester, fixture.store);
+      await printStatement();
+      expect(observer.calls, 1);
+      expect(await receiptStates(), isEmpty);
+      final originalId = (await readScalars('print_intent_v1_%')).single;
+
+      observer.accepted = true;
+      await tester.tap(find.widgetWithText(SnackBarAction, 'Retry'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 2);
+      expect(await readScalars('print_intent_v1_%'), [originalId]);
+      expect(await receiptStates(), ['accepted']);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(fixture.close);
+      fixture = (await tester.runAsync(() => open(preserve: true)))!;
+      await _pumpExpenses(tester, fixture.store);
+      await printStatement();
+      expect(observer.calls, 2);
+      expect(find.text('Reprint statement?'), findsOneWidget);
+      expect(await readScalars('print_intent_v1_%'), [originalId]);
+
+      observer.thrown = StateError('Print outcome unavailable');
+      await tester.tap(find.widgetWithText(FilledButton, 'Print another copy'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 3);
+      expect(find.text('Print status is uncertain'), findsOneWidget);
+      expect(await receiptStates(), unorderedEquals(['accepted', 'unknown']));
+      final unknownId = (await readScalars('print_intent_v1_%')).single;
+      expect(unknownId, isNot(originalId));
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await printStatement();
+      expect(observer.calls, 3);
+      expect(find.text('Print status is uncertain'), findsOneWidget);
+
+      observer.thrown = null;
+      await tester.tap(find.widgetWithText(FilledButton, 'Print another copy'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 4);
+      expect((await readScalars('print_intent_v1_%')).single, isNot(unknownId));
+      expect(await receiptStates(), unorderedEquals(['accepted', 'unknown', 'accepted']));
+      expect(
+        decodeRuntimeAuditPdfText(observer.outputs.last),
+        contains('exp010-mounted-replay'),
+      );
+      expect(fixture.store.commerce.expenses.single.id, 'exp010-mounted-replay');
     },
   );
 }
