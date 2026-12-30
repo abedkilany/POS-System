@@ -6,6 +6,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -17,7 +18,11 @@ void main() {
   testWidgets('restricted actor cannot enter LAN or Direct pairing from Sync Settings',
       (tester) async {
     m03UseWideView(tester);
-    final fixture = await m03OpenWidgetFixture(tester);
+    // Pairing controls are rendered for an unconfigured client. The shared
+    // fixture defaults to a host, so open the intended role explicitly.
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(role: DeviceRole.client),
+    ))!;
     addTearDown(fixture.close);
     await tester.runAsync(() => fixture.store.security.applySessionUser(
           activeUser: const AppUser(

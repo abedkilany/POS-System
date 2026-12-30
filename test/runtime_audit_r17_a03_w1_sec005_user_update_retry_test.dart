@@ -32,6 +32,34 @@ void main() {
     expect(eventCount, 1);
     expect(auditCount, 1);
 
+    // A transport retry of the same accepted intent must reuse the request
+    // identity and leave both the durable sync and audit histories unchanged.
+    await replay();
+    expect(
+      await count(
+        "SELECT * FROM sync_events WHERE entity_type = 'user' AND entity_id = '${user.id}' AND operation = 'update'"),
+      eventCount,
+    );
+    expect(
+      await count(
+        "SELECT * FROM audit_logs WHERE entity_type = 'user' AND entity_id = '${user.id}' AND action = 'update'"),
+      auditCount,
+    );
+
+    await expectLater(
+      store.security.addOrUpdateUser(
+        edited.copyWith(fullName: 'Different payload'),
+        password: 'UpdatedPass456',
+        updateRequestId: 'r17-edit-user-update',
+      ),
+      throwsStateError,
+    );
+    expect(
+      await count(
+        "SELECT * FROM sync_events WHERE entity_type = 'user' AND entity_id = '${user.id}' AND operation = 'update'"),
+      eventCount,
+    );
+
     await store.runtime.prepareForShutdown();
     store.dispose();
     final reopened = AppStore();

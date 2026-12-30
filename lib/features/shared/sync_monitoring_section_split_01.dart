@@ -110,6 +110,8 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
     VpsControlPlaneSettings controlPlaneSettings,
     List<DirectDeviceStatus> devices,
   ) async {
+    // Monitoring may read Direct state without granting mutation rights.
+    if (!store.security.hasPermission(AppPermission.syncManage)) return false;
     final identity = store.runtime.identity;
     if (!identity.isHost) return false;
     final hostDeviceId = store.sync.deviceId.trim();
@@ -144,6 +146,8 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
 
   Future<void> _adoptDirectRegistryDevices(
       List<DirectDeviceStatus> devices) async {
+    // Registry adoption writes local sync settings and requires sync management.
+    if (!store.security.hasPermission(AppPermission.syncManage)) return;
     final identity = store.runtime.identity;
     if (!identity.isHost) return;
     final hostDeviceId = store.sync.deviceId.trim();

@@ -1,0 +1,131 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/sales/sales_page.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+const _activeSaleDraftKey = 'sale_active_draft_v1';
+const _quickPagesKey = 'sale_quick_product_pages_v1';
+
+Widget _salesHost(AppStore store) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: SalesPage(store: store),
+    );
+
+Future<Map<String, int>> _businessCounts() async {
+  final db = SqliteMigrationManager.database!;
+  final result = <String, int>{};
+  for (final table in <String>['sales', 'sale_items', 'stock_movements']) {
+    final row = await db
+        .customSelect('SELECT COUNT(*) AS count FROM $table')
+        .getSingle();
+    result[table] = row.read<int>('count');
+  }
+  return result;
+}
+
+Future<Map<String, dynamic>> _activeDraft() async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT value FROM settings WHERE key = ?',
+    variables: <Variable<Object>>[Variable<String>(_activeSaleDraftKey)],
+  ).getSingle();
+  return jsonDecode(row.read<String>('value')) as Map<String, dynamic>;
+}
+
+void main() {
+  testWidgets(
+    'AUD-T01C-R18-A05-SAL004-RESTART cleared cart stays empty after SQLite reopen',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      var store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final product = support.phase5Product(
+        id: 'r18-a05-sal004-clear-restart-product',
+        code: 'R18-A05-SAL004',
+        name: 'Clear and reopen probe',
+        stock: 0,
+      );
+      await store.catalog.addOrUpdateProduct(product);
+      await LocalDatabaseService.setString(
+        _quickPagesKey,
+        jsonEncode(<Map<String, Object?>>[
+          <String, Object?>{
+            'name': 'Favorites',
+            'slots': <Map<String, Object?>>[
+              <String, Object?>{
+                'productId': product.id,
+                'shortName': null,
+              },
+            ],
+          },
+        ]),
+      );
+
+      await tester.pumpWidget(_salesHost(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final businessBefore = await _businessCounts();
+      expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
+
+      await tester.tap(find.text(product.name).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
+      expect((await _activeDraft())['items'], hasLength(1));
+
+      await tester.tap(find.widgetWithText(TextButton, tr.text('clear_cart')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('clear')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
+      expect((await _activeDraft())['items'], isEmpty);
+      expect(await _businessCounts(), businessBefore);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      // The Phase 5 fixture owns the original store and closes it once.
+      await support.shutdownPhase5SqliteStoreForTesting();
+
+      final persistence =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(persistence.sqliteFoundationReady, isTrue);
+      await LocalDatabaseService.useSqliteDatabaseForTesting(
+        SqliteMigrationManager.database!,
+      );
+      await LocalDatabaseService.initialize();
+      store = AppStore();
+      await store.runtime.initialize();
+      addTearDown(() async {
+        await store.runtime.prepareForShutdown();
+        store.dispose();
+      });
+
+      await tester.pumpWidget(_salesHost(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTr =
+          AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      expect(find.text('${reopenedTr.text('items')}: 0'), findsOneWidget);
+      expect((await _activeDraft())['items'], isEmpty);
+      expect(await _businessCounts(), businessBefore);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

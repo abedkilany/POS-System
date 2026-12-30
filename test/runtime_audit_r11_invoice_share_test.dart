@@ -125,7 +125,7 @@ void main() {
       return 1;
     });
     try {
-      await Future.wait(<Future<void>>[
+      await Future.wait(<Future<bool>>[
         InvoicePdfService.shareInvoice(
           sale: sale,
           profile: store.runtime.profile,

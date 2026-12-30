@@ -24,6 +24,7 @@ import '../core/services/catalog_read_service.dart';
 import '../core/services/commerce_read_service.dart';
 import '../core/services/direct_sync_settings.dart';
 import '../core/services/inventory_posting_service.dart';
+import '../core/services/inventory_costing_method_policy.dart';
 import '../core/services/inventory_read_service.dart';
 import '../core/services/inventory_traceability_service.dart';
 import '../core/services/journal_posting_guard.dart';

@@ -58,7 +58,7 @@ class InvoicePdfService {
       _invoicePdfServiceImplementation.printInvoice(
           context: context, sale: sale, profile: profile, locale: locale);
 
-  static Future<void> shareInvoice({
+  static Future<bool> shareInvoice({
     required Sale sale,
     required StoreProfile profile,
     Locale locale = const Locale('en'),

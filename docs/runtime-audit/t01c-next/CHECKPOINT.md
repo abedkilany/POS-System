@@ -1,3 +1,9 @@
+# R18 CENTRAL INTEGRATION — 2026-12-30
+
+Six architect deliveries reviewed against batch 26. Compatible files integrated; four implementation/witness groups held for concrete compatibility defects. See [integration review and exact manifest](R18_CENTRAL_INTEGRATION_REVIEW.md). Central acceptance ledger is unchanged and all execution remains NOT_RUN. Review and integration are incomplete for the held groups. No main merge.
+
+---
+
 # CURRENT RESUME — R17 / batch 26 (2026-12-30)
 
 **3428 indexed pairs / 3214 ACCEPTED_NOT_RUN (93.7573% original; 93.8120% applicable) / 2 owner-approved non-applicable / 212 open (114 PARTIAL, 98 MISSING).** T01c remains OPEN. All execution NOT_RUN.
