@@ -170,6 +170,8 @@ void main() {
 
       expect(find.text(_tr(tester).text('manage_expense_categories')),
           findsOneWidget);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
       expect(LocalDatabaseService.getString('expense_categories_master_v1'),
@@ -230,7 +232,11 @@ void main() {
       ''');
       await _commitCatalogDialog(tester);
 
-      expect(find.text('Facilities'), findsOneWidget);
+      // With an empty Arabic label, the tile title and English subtitle are
+      // both rendered as "Facilities".
+      expect(find.text('Facilities'), findsWidgets);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
       expect(LocalDatabaseService.getString('expense_categories_master_v1'),
@@ -294,6 +300,8 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced type create failure'); END;
       ''');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('NewType'), findsOneWidget);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
@@ -321,6 +329,8 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced type edit failure'); END;
       ''');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('RenamedType'), findsOneWidget);
       expect((jsonDecode((await _setting('expense_types_master_v1'))!)
               as Map<String, dynamic>)['Used']
@@ -347,6 +357,8 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced type archive failure'); END;
       ''');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('UsedType'), findsNothing);
       savedTypes = jsonDecode(
         (await _setting('expense_types_master_v1'))!,
@@ -389,6 +401,8 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced type delete failure'); END;
       ''');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('OtherType'), findsNothing);
       await db.customStatement('DROP TRIGGER fail_expense_type_delete');
       await _commitCatalogDialog(tester);
@@ -638,6 +652,8 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced category archive failure'); END;
       ''');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('Used'), findsNothing);
       expect(
         await _setting('expense_categories_master_v1'),
@@ -684,6 +700,8 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'forced category delete failure'); END;
       ''');
       await _commitCatalogDialog(tester);
+      expect(find.textContaining('Expense catalog save failed:'),
+          findsOneWidget);
       expect(find.text('Unused'), findsNothing);
       expect(
         await _setting('expense_categories_master_v1'),
