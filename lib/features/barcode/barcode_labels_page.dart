@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'dart:io';
 import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,6 +20,9 @@ import '../../widgets/empty_state_card.dart';
 
 class BarcodeLabelsPage extends StatefulWidget {
   const BarcodeLabelsPage({super.key, required this.store});
+
+  @visibleForTesting
+  static Future<void> Function()? afterLabelOptionsPersistForTesting;
 
   final ApplicationSession store;
 
@@ -477,6 +481,7 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
       if (!removedLegacyLogo && prefs.containsKey('barcode_label_logo_base64')) {
         throw StateError('Could not save barcode label options.');
       }
+      await BarcodeLabelsPage.afterLabelOptionsPersistForTesting?.call();
     } catch (_) {
       for (final entry in previousValues.entries) {
         try {

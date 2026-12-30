@@ -1,11 +1,46 @@
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/interface.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/print_intent_receipt_service.dart';
 import 'package:ventio/core/services/print_service.dart';
+import 'package:ventio/features/products/products_page.dart';
 
+import 'helpers/runtime_audit_pdf_text.dart';
+import 'phase5_manufacturing_transfer_test.dart' as support;
 import 'runtime_audit_t01c_m03_fixture.dart' as m03;
+
+class _PriceListPrintCapture extends PrintingPlatform {
+  final List<Uint8List> documents = <Uint8List>[];
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    documents.add(await onLayout(format));
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -202,6 +237,95 @@ void main() {
     expect(source, contains('PriceListPdfService.printPriceListWithOutcome('));
     expect(source, contains("'documentKey': 'price_list'"));
     expect(source, contains("'action': 'print_price_list'"));
+  });
+
+  testWidgets('PRD-023 mounted ProductsPage price-list replay survives fixture reopen',
+      (tester) async {
+    m03.m03UseWideView(tester);
+    final directory = await Directory.systemTemp.createTemp(
+      't01c-prd023-mounted-price-list-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final databaseFile = File('${directory.path}/business.sqlite');
+    final secureStorage = <String, String>{};
+    var fixture = (await tester.runAsync(() => m03.M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureStorage,
+        )))!;
+    await tester.runAsync(() => fixture.store.catalog.addOrUpdateProduct(
+          support.phase5Product(
+            id: 't01c-prd023-mounted-item',
+            code: 'PRD023-MOUNTED',
+            name: 'PRD023 Mounted Price Item',
+            stock: 0,
+            price: 23.45,
+            cost: 12,
+          ),
+        ));
+    final initialIdentity = fixture.store.runtime.identity;
+    final previousPlatform = PrintingPlatform.instance;
+    final printer = _PriceListPrintCapture();
+    PrintingPlatform.instance = printer;
+    addTearDown(() => PrintingPlatform.instance = previousPlatform);
+
+    Future<void> mountProducts() async {
+      await tester.pumpWidget(m03.m03App(
+        Scaffold(body: ProductsPage(store: fixture.store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    }
+
+    Future<void> startPriceList({required bool confirmReprint}) async {
+      final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+      await tester.tap(find.widgetWithText(OutlinedButton, tr.text('price_list')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final selectionDialog = find.byType(AlertDialog).last;
+      await tester.tap(find.widgetWithText(CheckboxListTile, 'Code'));
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.tap(find.descendant(
+        of: selectionDialog,
+        matching: find.text('Apply'),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final previewDialog = find.byType(AlertDialog).last;
+      await tester.tap(find.descendant(
+        of: previewDialog,
+        matching: find.text('Print'),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      if (confirmReprint) {
+        expect(find.text('Print price list again?'), findsOneWidget);
+        expect(printer.documents, hasLength(1),
+            reason: 'accepted replay waits for explicit user confirmation');
+        await tester.tap(find.text(tr.text('print_again')));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+    }
+
+    await mountProducts();
+    await startPriceList(confirmReprint: false);
+    expect(printer.documents, hasLength(1));
+    final firstArtifact = decodeRuntimeAuditPdfText(printer.documents.single);
+    expect(firstArtifact, contains('PRD023 Mounted Price Item'));
+    expect(firstArtifact, contains('PRD023-MOUNTED'));
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.runAsync(fixture.close);
+
+    fixture = (await tester.runAsync(() => m03.M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureStorage,
+        )))!;
+    expect(fixture.store.runtime.identity.storeId, initialIdentity.storeId);
+    expect(fixture.store.runtime.identity.branchId, initialIdentity.branchId);
+    expect(fixture.store.runtime.identity.deviceId, initialIdentity.deviceId);
+    await mountProducts();
+    await startPriceList(confirmReprint: true);
+    expect(printer.documents, hasLength(2));
+    final secondArtifact = decodeRuntimeAuditPdfText(printer.documents.last);
+    expect(secondArtifact, contains('PRD023 Mounted Price Item'));
+    expect(secondArtifact, contains('PRD023-MOUNTED'));
+    await tester.runAsync(fixture.close);
   });
 
   test('PRD-023 definite price-list preflight rejection keeps same request retryable', () async {

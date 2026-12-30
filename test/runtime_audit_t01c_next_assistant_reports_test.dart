@@ -120,7 +120,7 @@ void main() {
     },
   );
 
-  testWidgets('selected sale values reach decoded assistant PDF export',
+  testWidgets('AUX-051 selected sale values reach decoded assistant PDF export',
       (tester) async {
     final output = File('${Directory.systemTemp.path}/t01c-a06-sales-summary.pdf');
     addTearDown(() async {
@@ -216,6 +216,8 @@ void main() {
     final invoiceData = invoiceDetailsReport['data'] as Map<String, Object?>;
     final invoiceRows = invoiceData['invoices'] as List<dynamic>;
     final selectedInvoice = invoiceRows.single as Map<String, Object?>;
+    final selectedItems = selectedInvoice['items'] as List<dynamic>;
+    final selectedItem = selectedItems.single as Map<String, Object?>;
     expect(
       invoiceRows.whereType<Map<String, Object?>>().map((row) => row['id']),
       isNot(contains(unrelatedSale.id)),
@@ -223,6 +225,12 @@ void main() {
     expect(selectedInvoice['id'], sourceSale.id);
     expect(selectedInvoice['invoiceTotal'], sourceSale.invoiceTotal);
     expect(selectedInvoice['baseAmount'], sourceSale.effectiveBaseAmount);
+    expect(selectedItem['productId'], 't01c-a06-assistant-sales-product');
+    expect(selectedItem['quantity'], 3);
+    expect(selectedItem['unitPrice'], 12);
+    expect(selectedItem['lineTotal'], 36);
+    expect(selectedItem['unitPriceCurrency'], sourceSale.baseCurrency);
+    expect(selectedItem['lineTotalCurrency'], sourceSale.baseCurrency);
 
     final history = AssistantChatHistoryStore();
     final pending = await history.beginExchange(
@@ -261,9 +269,31 @@ void main() {
         contains('baseAmount ${sourceSale.effectiveBaseAmount}'));
     expect(exportedText, contains('Selected report product'));
     expect(
+      RegExp(r'"productId"\s*:\s*"t01c-a06-assistant-sales-product"')
+          .hasMatch(exportedText),
+      isTrue,
+      reason: 'decoded invoice items retain the exact selected product id',
+    );
+    expect(
       RegExp(r'"quantity"\s*:\s*3(?:\.0)?').hasMatch(exportedText),
       isTrue,
       reason: 'invoice items are JSON-encoded in the exported value cell',
+    );
+    expect(
+      RegExp(r'"unitPrice"\s*:\s*12(?:\.0)?').hasMatch(exportedText),
+      isTrue,
+    );
+    expect(
+      RegExp(r'"lineTotal"\s*:\s*36(?:\.0)?').hasMatch(exportedText),
+      isTrue,
+    );
+    expect(
+      RegExp(r'"unitPriceCurrency"\s*:\s*"USD"').hasMatch(exportedText),
+      isTrue,
+    );
+    expect(
+      RegExp(r'"lineTotalCurrency"\s*:\s*"USD"').hasMatch(exportedText),
+      isTrue,
     );
     expect(exportedText, contains('grossAmount 36'));
     expect(exportedText, contains('USD'));

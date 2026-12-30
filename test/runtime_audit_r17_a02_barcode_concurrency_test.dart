@@ -73,6 +73,30 @@ class _RejectingPrintingPlatform extends PrintingPlatform {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _AcceptingPrintingPlatform extends PrintingPlatform {
+  int dispatchCount = 0;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    await onLayout(format);
+    dispatchCount++;
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class _SequencedPrintingPlatform extends PrintingPlatform {
   final List<bool> results = <bool>[false, true, true];
   final List<Uint8List> documents = <Uint8List>[];
@@ -301,6 +325,129 @@ void main() {
       expect(prefs.getBool('barcode_label_show_price'), true);
       expect(prefs.getDouble('barcode_label_font_size'), 8);
       expect(prefs.getString('barcode_label_logo_base64'), isNull);
+    },
+  );
+
+  testWidgets(
+    'late barcode settings persist fault restores durable preimages and allows retry',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final previous = PrintingPlatform.instance;
+      final platform = _AcceptingPrintingPlatform();
+      PrintingPlatform.instance = platform;
+      addTearDown(() => PrintingPlatform.instance = previous);
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'r18-w2-barcode-options-rollback',
+        code: 'R18-W2-BARCODE-ROLLBACK',
+        name: 'R18 W2 Barcode Rollback',
+        stock: 0,
+      ).copyWith(barcode: 'R18W2BARCODEROLLBACK');
+      await store.catalog.addOrUpdateProduct(product);
+
+      final supportDirectory = await getApplicationSupportDirectory();
+      final logoFile = File('${supportDirectory.path}/barcode_label_logo.png');
+      final existed = await logoFile.exists();
+      final priorDiskLogo = existed ? await logoFile.readAsBytes() : null;
+      addTearDown(() async {
+        if (priorDiskLogo != null) {
+          await logoFile.writeAsBytes(priorDiskLogo, flush: true);
+        } else if (await logoFile.exists()) {
+          await logoFile.delete();
+        }
+      });
+      final priorLogo = (await rootBundle.load(
+        'assets/branding/ventio_symbol_transparent.png',
+      )).buffer.asUint8List();
+      await Directory(supportDirectory.path).create(recursive: true);
+      await logoFile.writeAsBytes(priorLogo, flush: true);
+
+      final prefs = await SharedPreferences.getInstance();
+      const priorOptions = <String, Object>{
+        'barcode_label_production_date': '2025-03-04',
+        'barcode_label_margin_mm': 4.0,
+        'barcode_label_font_size': 9.5,
+        'barcode_label_height': 16.0,
+        'barcode_label_width': 51.0,
+        'barcode_label_logo_width': 24.0,
+        'barcode_label_element_offsets': '{"name":{"dx":1.5,"dy":2.5}}',
+        'barcode_label_expiry_date': '2026-03-04',
+        'barcode_label_weight': 'OLD-WEIGHT',
+        'barcode_label_show_price': false,
+        'barcode_label_logo_base64': 'T0xEX0xPR08=',
+      };
+      for (final entry in priorOptions.entries) {
+        final value = entry.value;
+        if (value is String) {
+          await prefs.setString(entry.key, value);
+        } else if (value is double) {
+          await prefs.setDouble(entry.key, value);
+        } else {
+          await prefs.setBool(entry.key, value as bool);
+        }
+      }
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(body: BarcodeLabelsPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      var failAfterPersist = true;
+      BarcodeLabelsPage.afterLabelOptionsPersistForTesting = () async {
+        if (failAfterPersist) {
+          failAfterPersist = false;
+          throw StateError('controlled late settings write fault');
+        }
+      };
+      addTearDown(() {
+        BarcodeLabelsPage.afterLabelOptionsPersistForTesting = null;
+      });
+
+      Future<void> openOptionsAndChange() async {
+        await tester.tap(find.text('Print barcodes (1)'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        final tr = AppLocalizations.of(tester.element(find.byType(AlertDialog).last));
+        await tester.tap(find.byTooltip(tr.text('barcode_remove_logo')));
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.tap(find.byType(SwitchListTile));
+        await tester.pump(const Duration(milliseconds: 50));
+        final dialog = find.byType(AlertDialog).last;
+        await tester.tap(find.descendant(of: dialog, matching: find.text('Print')));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      await openOptionsAndChange();
+      expect(platform.dispatchCount, 0,
+          reason: 'the save fault occurs before external print dispatch');
+      expect(tester.takeException(), isA<StateError>());
+      await prefs.reload();
+      for (final entry in priorOptions.entries) {
+        expect(prefs.get(entry.key), entry.value, reason: entry.key);
+      }
+      expect(await logoFile.readAsBytes(), priorLogo,
+          reason: 'the disk logo is restored from its durable preimage');
+
+      await openOptionsAndChange();
+      expect(platform.dispatchCount, 1,
+          reason: 'retry after the definite save failure reaches the print adapter');
+      await prefs.reload();
+      expect(prefs.getBool('barcode_label_show_price'), isTrue);
+      expect(prefs.getString('barcode_label_logo_base64'), isNull);
+      expect(await logoFile.exists(), isFalse);
     },
   );
 
