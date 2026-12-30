@@ -204,4 +204,73 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'AUX-026: authenticated after-login callback runs for an ineligible disabled backup without creating an archive',
+    (tester) async {
+      final directory = (await tester.runAsync(
+        () => Directory.systemTemp.createTemp('r18-a05-aux026-ineligible-'),
+      ))!;
+      final root = Directory('${directory.path}/must-not-be-created');
+      final fixture = (await tester.runAsync(M03Fixture.open))!;
+      final before = StartupTimingService.snapshot()
+          .where((record) =>
+              record.label == 'ventio_app.run_local_backup_after_login')
+          .length;
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.runAsync(fixture.close);
+        await tester.runAsync(() async {
+          if (await directory.exists()) await directory.delete(recursive: true);
+        });
+      });
+      await tester.runAsync(
+        () => LocalAutoBackupService.saveSettings(
+          LocalAutoBackupSettings(
+            enabled: false,
+            locationPath: root.path,
+            dailyCount: 7,
+            weeklyCount: 4,
+            monthlyCount: 3,
+          ),
+        ),
+      );
+      await tester.pumpWidget(VentioApp(
+        store: fixture.store,
+        afterLoginDelay: const Duration(milliseconds: 500),
+        backupDelay: Duration.zero,
+        backupNow: DateTime(2026, 2, 12, 3),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump();
+
+      var observed = before;
+      for (var attempt = 0; attempt < 500; attempt++) {
+        observed = StartupTimingService.snapshot()
+            .where((record) =>
+                record.label == 'ventio_app.run_local_backup_after_login')
+            .length;
+        if (observed > before) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 10));
+      }
+      expect(observed, before + 1,
+          reason: 'the authenticated callback must run even when backup is ineligible');
+      await tester.pump(const Duration(seconds: 5));
+      expect(await tester.runAsync(root.exists), isFalse,
+          reason: 'disabled backup must not create an archive directory');
+      expect(LocalAutoBackupService.lastSuccessAt(), isNull);
+      expect(await tester.runAsync(() => _readBackupMarker(fixture, 'settings')),
+          isNull);
+      expect(
+        await tester.runAsync(
+          () => _readBackupMarker(fixture, 'local_key_values'),
+        ),
+        isNull,
+      );
+    },
+  );
 }
