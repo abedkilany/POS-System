@@ -83,16 +83,24 @@ void main() {
             variables: <Variable<Object>>[Variable<String>(chequeId)],
           ).getSingle())
               .read<String>('status');
-      Future<List<int>> financialRowCounts() async {
-        final row = await clientDb.customSelect(
-          'SELECT (SELECT COUNT(*) FROM journal_entries) AS journals, '
-          '(SELECT COUNT(*) FROM cash_operations) AS cash_ops',
-        ).getSingle();
-        return [row.read<int>('journals'), row.read<int>('cash_ops')];
+      Future<Map<String, List<Map<String, Object?>>>> financialRows() async {
+        final result = <String, List<Map<String, Object?>>>{};
+        for (final table in const [
+          'journal_entries',
+          'journal_lines',
+          'account_transactions',
+          'cash_operations',
+          'cash_ledger_transactions',
+        ]) {
+          result[table] = (await clientDb.customSelect(
+            'SELECT * FROM $table ORDER BY id',
+          ).get()).map((row) => row.data).toList();
+        }
+        return result;
       }
 
       expect(await chequeStatus(), 'pending');
-      final financialBefore = await financialRowCounts();
+      final financialBefore = await financialRows();
 
       final foreign = delta.copyWith(storeId: '${identity.storeId}-FOREIGN');
       await expectLater(
@@ -124,7 +132,7 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(chequeId)],
       ).get();
       expect(bounceAudit, hasLength(1));
-      expect(await financialRowCounts(), financialBefore);
+      expect(await financialRows(), financialBefore);
       expect(bounceAudit.single.read<String>('details'), 'signature mismatch');
     },
     timeout: const Timeout(Duration(minutes: 3)),
