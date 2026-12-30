@@ -313,6 +313,22 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
               title: tr.text('cash_drawer_sessions'),
               icon: Icons.point_of_sale_outlined,
               items: data.cashDrawers,
+              actionBuilder: canManageAccounting &&
+                      widget.store.security.hasPermission(AppPermission.cashBoxManage)
+                  ? (item) => [
+                        if (item.status == 'closed' && item.balance.abs() >= 0.01)
+                          TextButton.icon(
+                            onPressed: () => _compensateDrawerClose(item),
+                            icon: const Icon(Icons.undo),
+                            label: Text(_accountingUiText(
+                              context,
+                              'عكس تسوية وإيداع الوردية',
+                              'Compensate shift close',
+                              'Compenser la clôture de caisse',
+                            )),
+                          ),
+                      ]
+                  : null,
             ),
             _AdvancedSection(
               title: tr.text('cheques'),

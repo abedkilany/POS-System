@@ -301,6 +301,49 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
     }
   }
 
+  Future<void> _compensateDrawerClose(AdvancedAccountingItem item) async {
+    final tr = AppLocalizations.of(context);
+    var reason = '';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_accountingUiText(
+          dialogContext,
+          'عكس تسوية الوردية وإيداعها',
+          'Compensate drawer reconciliation and deposit',
+          'Compenser le rapprochement et le dépôt de caisse',
+        )),
+        content: TextFormField(
+          onChanged: (value) => reason = value,
+          decoration: InputDecoration(labelText: tr.text('reason')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(tr.text('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(tr.text('save')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true || reason.trim().isEmpty) return;
+    try {
+      await AccountingService.reverseDrawerCloseWithDeposit(
+        authorization: widget.store,
+        sessionId: item.id,
+        reason: reason,
+      );
+      if (mounted) _refresh(force: true);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+    }
+  }
+
   Future<void> _closePeriod(AdvancedAccountingItem item) async {
     widget.store.security.requirePermission(AppPermission.accountingManage);
     final tr = AppLocalizations.of(context);

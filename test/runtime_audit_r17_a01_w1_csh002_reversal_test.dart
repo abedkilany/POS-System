@@ -1,11 +1,8 @@
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
-import 'package:ventio/core/services/cash_reversal_service.dart';
-import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
-import 'support/test_business_session_context.dart';
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 Future<String> _createLocation(
   VentioDriftDatabase database, {
@@ -37,15 +34,15 @@ Future<double> _balance(
 }
 
 void main() {
-  tearDown(SqliteMigrationManager.resetForTesting);
+  TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
     'reversing a closed shift compensates its reconciliation and deposit while retaining the closed session',
     () async {
-      final database = VentioDriftDatabase(NativeDatabase.memory());
-      await database.initializeFoundation();
-      SqliteMigrationManager.useDatabaseForTesting(database);
-      final authorization = TestBusinessSessionContext();
+      final fixture = await M03Fixture.open();
+      final database = fixture.database;
+      final authorization = fixture.store;
+      final identity = authorization.runtime.identity;
       final vaultId = await _createLocation(
         database,
         name: 'R17 CSH-002 vault',
@@ -68,6 +65,9 @@ void main() {
         openingBalance: 100,
         cashLocationId: drawerId,
         fundingLocationId: vaultId,
+        storeId: identity.storeId,
+        branchId: identity.branchId,
+        deviceId: identity.deviceId,
       );
       final opened = await database.customSelect(
         "SELECT id FROM cash_drawer_sessions "
@@ -93,20 +93,36 @@ void main() {
         ],
       ).getSingle();
       final transferId = closeTransfer.read<String>('id');
-      final reversal = CashReversalService(database);
-      final transferReversals = await reversal.reverseReference(
-        referenceType: 'cash_transfer',
-        referenceId: transferId,
-        reason: 'Compensate the close handover',
-      );
-      final reconciliationReversals = await reversal.reverseReference(
-        referenceType: 'cash_reconciliation',
-        referenceId: sessionId,
-        reason: 'Compensate the close count difference',
+      Future<void> compensate() => AccountingService.reverseDrawerCloseWithDeposit(
+        authorization: authorization,
+        sessionId: sessionId,
+        reason: 'Compensate the close deposit and count difference together',
       );
 
-      expect(transferReversals, 2);
-      expect(reconciliationReversals, 1);
+      await database.customStatement('''
+        CREATE TEMP TRIGGER csh002_fail_reconciliation
+        BEFORE INSERT ON cash_ledger_transactions
+        WHEN NEW.reference_type = 'cash_reconciliation_reversal'
+        BEGIN SELECT RAISE(ABORT, 'CSH-002 late reconciliation failure'); END
+      ''');
+      await expectLater(
+        compensate(),
+        throwsA(predicate<Object>(
+          (error) => error.toString().contains('CSH-002 late reconciliation failure'),
+        )),
+      );
+      expect(await _balance(database, drawerId), 0);
+      expect(await _balance(database, vaultId), 92);
+      final rolledBack = await database.customSelect(
+        "SELECT status FROM journal_entries WHERE reference_type = 'cash_transfer' "
+        'AND reference_id = ?',
+        variables: [Variable(transferId)],
+      ).getSingle();
+      expect(rolledBack.read<String>('status'), 'posted');
+      await database.customStatement('DROP TRIGGER csh002_fail_reconciliation');
+
+      await compensate();
+      await expectLater(compensate(), throwsStateError);
       expect(await _balance(database, drawerId), 100);
       expect(await _balance(database, vaultId), 0);
 
@@ -138,11 +154,11 @@ void main() {
       ).get();
       expect(
         cashRows.where((row) => row.read<String>('reversal_of_id').isEmpty),
-        hasLength(2),
+        hasLength(3),
       );
       expect(
         cashRows.where((row) => row.read<String>('reversal_of_id').isNotEmpty),
-        hasLength(2),
+        hasLength(3),
       );
 
       final journals = await database.customSelect(

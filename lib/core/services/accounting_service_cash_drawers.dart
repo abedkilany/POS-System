@@ -308,6 +308,119 @@ Future<void> closeCashDrawer({
   );
 }
 
+/// Compensates a posted shift deposit and its cash-count reconciliation as a unit.
+Future<void> reverseDrawerCloseWithDeposit({
+  required BusinessSessionContext authorization,
+  required String sessionId,
+  required String reason,
+}) async {
+  authorization.requirePermission(AppPermission.cashBoxManage);
+  authorization.requirePermission(AppPermission.accountingManage);
+  if (!isAvailable) throw StateError('Accounting database is unavailable.');
+  final db = _db;
+  final identity = authorization.appIdentity;
+  final actor = authorization.activeUser;
+  if (identity.storeId.isEmpty || reason.trim().isEmpty || actor == null) {
+    throw ArgumentError('A drawer close correction requires a store, actor and reason.');
+  }
+  await db.transaction(() async {
+    final session = await db.customSelect(
+      "SELECT closed_at FROM cash_drawer_sessions WHERE id = ? AND status = 'closed' "
+      'AND store_id = ? AND branch_id = ?',
+      variables: [
+        Variable(sessionId),
+        Variable(identity.storeId),
+        Variable(identity.branchId),
+      ],
+    ).getSingleOrNull();
+    final transfer = await db.customSelect(
+      "SELECT id, transfer_date FROM cash_transfers WHERE idempotency_key = ? "
+      "AND from_session_id = ? AND status = 'posted' AND deleted_at = '' "
+      'AND store_id = ? AND branch_id = ?',
+      variables: [
+        Variable('shift_close_transfer:$sessionId'),
+        Variable(sessionId),
+        Variable(identity.storeId),
+        Variable(identity.branchId),
+      ],
+    ).getSingleOrNull();
+    if (session == null || transfer == null) {
+      throw StateError('Select a closed drawer with a posted shift deposit.');
+    }
+    final now = DateTime.now().toUtc();
+    for (final date in [
+      _parseDate(session.data['closed_at']),
+      _parseDate(transfer.data['transfer_date']),
+      now,
+    ]) {
+      await _assertDateNotInClosedPeriod(date, identity.branchId, database: db);
+    }
+
+    final references = [
+      (type: 'cash_transfer', id: transfer.read<String>('id'), ledgerRows: 2),
+      (type: 'cash_reconciliation', id: sessionId, ledgerRows: 1),
+    ];
+    final ledger = CashLedgerService(db);
+    for (final reference in references) {
+      final journals = await db.customSelect(
+        'SELECT id FROM journal_entries WHERE reference_type = ? '
+        "AND reference_id = ? AND status = 'posted' AND deleted_at = '' "
+        'AND store_id = ? AND branch_id = ?',
+        variables: [
+          Variable(reference.type),
+          Variable(reference.id),
+          Variable(identity.storeId),
+          Variable(identity.branchId),
+        ],
+      ).get();
+      if (journals.length != 1) {
+        throw StateError('The drawer close posting is missing or already compensated.');
+      }
+      final journalId = journals.single.read<String>('id');
+      await reverseEntryForReference(
+        referenceType: reference.type,
+        referenceId: reference.id,
+        reason: reason,
+        createdBy: actor.fullName,
+        adjustCashLocationBalance: false,
+        notifyChange: false,
+        withinExistingTransaction: true,
+      );
+      final postedReversal = await db.customSelect(
+        "SELECT id FROM journal_entries WHERE reversed_entry_id = ? "
+        "AND status = 'posted' AND deleted_at = ''",
+        variables: [Variable(journalId)],
+      ).getSingleOrNull();
+      final cashReversals = await ledger.reverseReference(
+        referenceType: reference.type,
+        referenceId: reference.id,
+        reason: reason,
+        createdBy: actor.fullName,
+        createdByUserId: actor.id,
+        deviceId: authorization.deviceId,
+        occurredAt: now,
+      );
+      if (postedReversal == null || cashReversals.length != reference.ledgerRows) {
+        throw StateError('The drawer close compensation is incomplete.');
+      }
+    }
+    await db.customUpdate(
+      "UPDATE cash_transfers SET status = 'void', reversed_at = ?, "
+      'reversal_reason = ?, reversed_by = ?, reversed_by_user_id = ?, updated_at = ? '
+      'WHERE id = ?',
+      variables: [
+        Variable(now.toIso8601String()),
+        Variable(reason.trim()),
+        Variable(actor.fullName),
+        Variable(actor.id),
+        Variable(now.toIso8601String()),
+        Variable(transfer.read<String>('id')),
+      ],
+    );
+  });
+  _notifyMutation();
+}
+
 Future<void> _postCashReconciliationDifference({
   required String sessionId,
   required String drawerNo,

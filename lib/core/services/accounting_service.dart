@@ -794,6 +794,16 @@ class AccountingService {
           closedByUserId: closedByUserId,
           notes: notes,
           depositToLocationId: depositToLocationId);
+  static Future<void> reverseDrawerCloseWithDeposit({
+    required BusinessSessionContext authorization,
+    required String sessionId,
+    required String reason,
+  }) =>
+      impl.reverseDrawerCloseWithDeposit(
+        authorization: authorization,
+        sessionId: sessionId,
+        reason: reason,
+      );
   static Future<void> createAccountingPeriod(
           {required String name,
           required DateTime startDate,
