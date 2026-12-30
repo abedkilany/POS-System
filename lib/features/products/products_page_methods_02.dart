@@ -254,6 +254,36 @@ extension _ProductsPageStatePart2 on _ProductsPageState {
         freshIntent: freshIntent,
       );
       freshIntent = false;
+      if (PrintIntentReceiptService.isAccepted(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+      )) {
+        if (!context.mounted) return;
+        final tr = AppLocalizations.of(context);
+        final reprint = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const Text('Print price list again?'),
+            content: const Text(
+              'This price list was already accepted for printing. Send a fresh reprint request?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('print_again')),
+              ),
+            ],
+          ),
+        );
+        if (!context.mounted || reprint != true) return;
+        freshIntent = true;
+        continue;
+      }
       final outcome = await PrintIntentReceiptService.dispatch(
         scope: scope,
         requestId: requestId,

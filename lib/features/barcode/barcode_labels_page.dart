@@ -299,6 +299,36 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
         freshIntent: freshIntent,
       );
       freshIntent = false;
+      if (PrintIntentReceiptService.isAccepted(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+      )) {
+        if (!mounted) return;
+        final tr = AppLocalizations.of(context);
+        final reprint = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const Text('Print labels again?'),
+            content: const Text(
+              'These labels were already accepted for printing. Send a fresh reprint request?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('barcode_print_again')),
+              ),
+            ],
+          ),
+        );
+        if (!mounted || reprint != true) return;
+        freshIntent = true;
+        continue;
+      }
       final outcome = await PrintIntentReceiptService.dispatch(
         scope: scope,
         requestId: requestId,
