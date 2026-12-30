@@ -7,6 +7,7 @@ import '../../core/localization/app_localizations.dart';
 import '../../core/services/cash_ledger_service.dart';
 import '../../core/services/cash_receipt_pdf_service.dart';
 import '../../core/services/payment_voucher_service.dart';
+import '../../core/services/print_intent_receipt_service.dart';
 import '../../core/services/print_service.dart';
 import '../../core/services/cash_reversal_service.dart';
 import '../../core/storage/sqlite/sqlite_migration_manager.dart';
@@ -595,22 +596,54 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
             onPressed: () async {
               if (!_printingReceiptIds.add(item.id)) return;
               try {
-                if (_acceptedReceiptIds.contains(item.id)) {
+                final identity = widget.store.runtime.identity;
+                final profile = widget.store.runtime.profile;
+                final locale = Localizations.localeOf(context);
+                final scope = <String, String>{
+                  'storeId': identity.storeId.trim(),
+                  'branchId': identity.branchId.trim(),
+                  'deviceId': identity.deviceId.trim(),
+                  'actorId': widget.store.security.activeUser?.id ?? '',
+                  'documentKey': 'cash_receipt',
+                  'documentId': item.id,
+                };
+                final fingerprint = CashReceiptPdfService.intentFingerprint(
+                  item,
+                  profile,
+                  locale,
+                );
+                var requestId = await PrintIntentReceiptService.requestId(
+                  scope: scope,
+                  fingerprint: fingerprint,
+                );
+                if (!dialogContext.mounted) return;
+                if (PrintIntentReceiptService.isAccepted(
+                  scope: scope,
+                  requestId: requestId,
+                  fingerprint: fingerprint,
+                )) {
                   final reprint = await _confirmKnownReceiptReprint(
                     dialogContext,
                     tr,
                   );
                   if (!reprint || !dialogContext.mounted) return;
+                  requestId = await PrintIntentReceiptService.requestId(
+                    scope: scope,
+                    fingerprint: fingerprint,
+                    freshIntent: true,
+                  );
                 }
-                final outcome = await CashReceiptPdfService.printReceipt(
-                  context: context,
-                  transaction: item,
-                  profile: widget.store.runtime.profile,
-                  locale: Localizations.localeOf(context),
-                );
-                if (outcome == PrintDispatchOutcome.accepted) {
-                  _acceptedReceiptIds.add(item.id);
-                }
+                Future<PrintDispatchOutcome> printReceipt(String intentId) =>
+                    CashReceiptPdfService.printReceipt(
+                      context: dialogContext,
+                      transaction: item,
+                      profile: profile,
+                      locale: Localizations.localeOf(dialogContext),
+                      intentScope: scope,
+                      requestId: intentId,
+                    );
+                if (!dialogContext.mounted) return;
+                var outcome = await printReceipt(requestId);
                 if (outcome == PrintDispatchOutcome.unknown &&
                     dialogContext.mounted) {
                   final retry = await _confirmAmbiguousReceiptRetry(
@@ -618,17 +651,14 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
                     tr,
                   );
                   if (retry && dialogContext.mounted) {
-                    final retryOutcome =
-                        await CashReceiptPdfService.printReceipt(
-                      context: context,
-                      transaction: item,
-                      profile: widget.store.runtime.profile,
-                      locale: Localizations.localeOf(context),
+                    final freshId = await PrintIntentReceiptService.requestId(
+                      scope: scope,
+                      fingerprint: fingerprint,
+                      freshIntent: true,
                     );
-                    if (retryOutcome == PrintDispatchOutcome.accepted) {
-                      _acceptedReceiptIds.add(item.id);
-                    }
-                    if (retryOutcome == PrintDispatchOutcome.unknown &&
+                    if (!dialogContext.mounted) return;
+                    outcome = await printReceipt(freshId);
+                    if (outcome == PrintDispatchOutcome.unknown &&
                         dialogContext.mounted) {
                       ScaffoldMessenger.of(dialogContext).showSnackBar(
                         SnackBar(
@@ -641,6 +671,15 @@ class _CashHistoryPanelState extends State<CashHistoryPanel> {
                       );
                     }
                   }
+                }
+                if (outcome == PrintDispatchOutcome.accepted && mounted) {
+                  setState(() => _acceptedReceiptIds.add(item.id));
+                }
+                if (outcome == PrintDispatchOutcome.rejected &&
+                    dialogContext.mounted) {
+                  ScaffoldMessenger.of(dialogContext).showSnackBar(
+                    SnackBar(content: Text(tr.text('print_failed_before_dispatch'))),
+                  );
                 }
               } catch (error) {
                 if (!dialogContext.mounted) return;

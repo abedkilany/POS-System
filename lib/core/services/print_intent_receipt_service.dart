@@ -7,8 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'local_database_service.dart';
 import 'print_service.dart';
 
-/// Stores request identity in preferences and dispatch receipts in business
-/// SQLite. Physical printer completion remains outside the app's guarantee.
+/// Stores request identity and dispatch receipts in the local database. Physical printer completion remains outside the app's guarantee.
 class PrintIntentReceiptService {
   static final Random _random = Random.secure();
   static final Map<String, Future<String>> _pendingRequestIds =
@@ -45,17 +44,11 @@ class PrintIntentReceiptService {
       );
     }
     final key = _scopeKey(scope);
-    if (freshIntent) {
-      _pendingRequestIds.remove(key);
-      final preferences = await SharedPreferences.getInstance();
-      final requestId = _newRequestId();
-      final stored = await preferences.setString(key, requestId);
-      if (!stored) throw StateError('Could not persist the print request intent.');
-      return requestId;
-    }
     final pending = _pendingRequestIds[key];
-    if (pending != null) return pending;
-    final created = _loadOrCreateRequestId(key);
+    if (!freshIntent && pending != null) return pending;
+    final created = freshIntent
+        ? _replaceRequestId(key, pending)
+        : _loadOrCreateRequestId(key);
     _pendingRequestIds[key] = created;
     try {
       return await created;
@@ -82,6 +75,7 @@ class PrintIntentReceiptService {
     if (pending != null) await pending;
     final preferences = await SharedPreferences.getInstance();
     await preferences.remove(key);
+    await LocalDatabaseService.deleteString(key);
   }
 
   static bool isAccepted({
@@ -120,6 +114,7 @@ class PrintIntentReceiptService {
     required String requestId,
     required String fingerprint,
     required Future<PrintDispatchOutcome> Function() send,
+    bool classifySendExceptionsAsPreflight = false,
   }) async {
     final cleanRequestId = requestId.trim();
     if (cleanRequestId.isEmpty) {
@@ -138,6 +133,7 @@ class PrintIntentReceiptService {
       receiptKey: receiptKey,
       fingerprint: fingerprint,
       send: send,
+      classifySendExceptionsAsPreflight: classifySendExceptionsAsPreflight,
     );
     _pendingDispatches[receiptKey] = operation;
     try {
@@ -154,6 +150,7 @@ class PrintIntentReceiptService {
     required String receiptKey,
     required String fingerprint,
     required Future<PrintDispatchOutcome> Function() send,
+    required bool classifySendExceptionsAsPreflight,
   }) async {
     final state = _matchingState(receiptKey, fingerprint);
     if (state != null) {
@@ -167,8 +164,10 @@ class PrintIntentReceiptService {
     } catch (_) {
       return PrintDispatchOutcome.unknown;
     }
+    var sendReturned = false;
     try {
       final outcome = await send();
+      sendReturned = true;
       if (outcome == PrintDispatchOutcome.rejected) {
         await LocalDatabaseService.deleteString(receiptKey);
         return outcome;
@@ -183,6 +182,14 @@ class PrintIntentReceiptService {
       await _writeUnknownReceipt(receiptKey, fingerprint);
       return PrintDispatchOutcome.unknown;
     } catch (_) {
+      if (!sendReturned && classifySendExceptionsAsPreflight) {
+        try {
+          await LocalDatabaseService.deleteString(receiptKey);
+        } catch (_) {
+          return PrintDispatchOutcome.unknown;
+        }
+        rethrow;
+      }
       await _writeUnknownReceipt(receiptKey, fingerprint);
       return PrintDispatchOutcome.unknown;
     }
@@ -216,12 +223,30 @@ class PrintIntentReceiptService {
   }
 
   static Future<String> _loadOrCreateRequestId(String key) async {
+    final stored = LocalDatabaseService.getString(key);
+    if (stored != null && stored.trim().isNotEmpty) return stored.trim();
+
     final preferences = await SharedPreferences.getInstance();
-    final existing = preferences.getString(key);
-    if (existing?.trim().isNotEmpty == true) return existing!.trim();
-    final requestId = _newRequestId();
-    final stored = await preferences.setString(key, requestId);
-    if (!stored) throw StateError('Could not persist the print request intent.');
+    final legacy = preferences.getString(key)?.trim();
+    return _persistRequestId(
+      key,
+      legacy == null || legacy.isEmpty ? _newRequestId() : legacy,
+    );
+  }
+
+  static Future<String> _replaceRequestId(
+    String key,
+    Future<String>? pending,
+  ) async {
+    if (pending != null) await pending;
+    return _persistRequestId(key, _newRequestId());
+  }
+
+  static Future<String> _persistRequestId(String key, String requestId) async {
+    await LocalDatabaseService.setString(key, requestId);
+    if (LocalDatabaseService.getString(key) != requestId) {
+      throw StateError('Could not persist the print request intent.');
+    }
     return requestId;
   }
 

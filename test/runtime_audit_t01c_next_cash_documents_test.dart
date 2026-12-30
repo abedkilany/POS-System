@@ -1,12 +1,19 @@
 import 'dart:io';
+import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
 import 'package:printing/src/interface.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/cash_ledger_service.dart';
 import 'package:ventio/core/services/cash_receipt_pdf_service.dart';
 import 'package:ventio/core/services/print_service.dart';
 import 'package:ventio/core/services/cash_shift_report_pdf_service.dart';
+import 'package:ventio/features/cash/cash_history_panel.dart';
 import 'package:ventio/models/cash_ledger_transaction.dart';
 import 'package:ventio/models/store_profile.dart';
 
@@ -19,6 +26,41 @@ String _source(String path) => File(path).readAsStringSync();
 void _expectPdfArtifact(List<int> bytes) {
   expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
   expect(bytes.length, greaterThan(500));
+}
+
+class _ReceiptDispatchObserver extends RuntimeAuditPrintObserver {
+  int calls = 0;
+  bool reject = false;
+  bool loseResponse = false;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    calls++;
+    if (reject) return false;
+    await super.layoutPdf(
+      printer,
+      onLayout,
+      name,
+      format,
+      dynamicLayout,
+      usePrinterSettings,
+      outputType,
+      forceCustomPrintPaper,
+      windowsModernDialog,
+    );
+    if (loseResponse) throw StateError('Receipt dispatch response was lost');
+    return true;
+  }
 }
 
 void main() {
@@ -139,12 +181,115 @@ void main() {
 
   });
 
-  test('CSH-012 retry boundaries surface unknown outcomes and require a fresh user intent', () {
-    final source = _source('lib/features/cash/cash_history_panel.dart');
-    expect(source, contains('Print outcome is still unknown. Check the printer'));
-    expect(source, contains('_confirmAmbiguousReceiptRetry('));
-    expect(source, contains('if (retry && dialogContext.mounted)'));
-    // Durable accepted-intent receipts are owned by the shared print service
-    // handoff. This witness deliberately makes no physical exactly-once claim.
-  });
+  testWidgets(
+    'CSH-012 mounted receipt retries rejection, retains acceptance on reopen, and confirms fresh reprint',
+    (tester) async {
+      m03UseWideView(tester);
+      final directory = (await tester.runAsync(
+        () => Directory.systemTemp.createTemp('r18-csh012-'),
+      ))!;
+      final file = File('${directory.path}/cash.sqlite');
+      final secureValues = <String, String>{};
+      Future<M03Fixture> open() => M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+      );
+      var fixture = (await tester.runAsync(open))!;
+      addTearDown(() async {
+        await fixture.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
+      await tester.runAsync(() => fixture.database.customStatement(
+        "INSERT INTO cash_ledger_transactions "
+        "(id, type, direction, amount, currency, cash_location_id, "
+        "cash_drawer_session_id, reference_type, reference_id, reference_number, "
+        "occurred_at, created_at, updated_at) "
+        "VALUES ('cash-print-1', 'receipt', 'in', 37.5, 'EUR', 'drawer', "
+        "'shift-1', 'receipt_voucher', 'voucher-id', 'CSH-012-REPLAY', ?, ?, ?)",
+        <Object?>['2037-10-01T09:00:00Z', '2037-10-01T09:00:00Z', '2037-10-01T09:00:00Z'],
+      ));
+
+      Future<List<String>> rows(String pattern) async =>
+          (await tester.runAsync(() async => (await fixture.database.customSelect(
+            "SELECT value FROM settings WHERE key LIKE '$pattern' ORDER BY key",
+          ).get()).map((row) => row.read<String>('value')).toList()))!;
+      Future<String> currentRequest() async =>
+          (await rows('print_intent_v1_%')).single;
+      Future<List<Object?>> outcomes() async => (await rows('print_dispatch_receipt_v1_%'))
+          .map((row) => (jsonDecode(row) as Map)['state'])
+          .toList();
+
+      final printObserver = _ReceiptDispatchObserver()..reject = true;
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = printObserver;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      Future<void> openReceipt() async {
+        await tester.pumpWidget(m03App(Scaffold(body: CashHistoryPanel(
+          store: fixture.store,
+          cashLocationId: 'drawer',
+          currentSessionId: 'shift-1',
+          refreshKey: 0,
+        ))));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        await tester.tap(find.textContaining('CSH-012-REPLAY'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      await openReceipt();
+      final print = find.widgetWithText(TextButton, 'Print receipt');
+      await tester.tap(print);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final originalRequest = await currentRequest();
+      expect(printObserver.calls, 1);
+      expect(printObserver.outputs, isEmpty);
+      expect(await outcomes(), isEmpty);
+
+      printObserver.reject = false;
+      await tester.tap(print);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(printObserver.calls, 2);
+      expect(await currentRequest(), originalRequest);
+      expect(await outcomes(), ['accepted']);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(fixture.close);
+      fixture = (await tester.runAsync(open))!;
+      await openReceipt();
+      await tester.tap(print);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('Reprint receipt?'), findsOneWidget);
+      expect(printObserver.calls, 2);
+      expect(await currentRequest(), originalRequest);
+      expect(await outcomes(), ['accepted']);
+      printObserver.loseResponse = true;
+      await tester.tap(find.widgetWithText(FilledButton, 'Reprint'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(printObserver.calls, 3);
+      expect(find.text('Print status unknown'), findsOneWidget);
+      final uncertainRequest = await currentRequest();
+      expect(uncertainRequest, isNot(originalRequest));
+      expect(await outcomes(), unorderedEquals(['accepted', 'unknown']));
+
+      await tester.tap(find.widgetWithText(TextButton, 'Keep receipt'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(print);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(printObserver.calls, 3);
+      expect(await currentRequest(), uncertainRequest);
+      printObserver.loseResponse = false;
+      await tester.tap(find.widgetWithText(FilledButton, 'Print again'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(printObserver.calls, 4);
+      expect(await currentRequest(), isNot(uncertainRequest));
+      expect(await outcomes(), unorderedEquals(['accepted', 'unknown', 'accepted']));
+      expect(printObserver.outputs, hasLength(3));
+      final paymentRows = await tester.runAsync(() => fixture.database.customSelect(
+        "SELECT amount, currency FROM cash_ledger_transactions WHERE id = 'cash-print-1'",
+      ).get());
+      expect(paymentRows, hasLength(1));
+      expect(paymentRows!.single.read<double>('amount'), 37.5);
+      expect(paymentRows.single.read<String>('currency'), 'EUR');
+    },
+  );
 }

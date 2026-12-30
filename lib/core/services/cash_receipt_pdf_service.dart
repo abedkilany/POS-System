@@ -8,6 +8,7 @@ import '../../models/cash_ledger_transaction.dart';
 import '../../models/store_profile.dart';
 import '../../models/print_settings.dart';
 import 'pdf_font_loader.dart';
+import 'print_intent_receipt_service.dart';
 import 'print_service.dart';
 
 class CashReceiptPdfFields {
@@ -110,8 +111,10 @@ class CashReceiptPdfService {
     required CashLedgerTransaction transaction,
     required StoreProfile profile,
     Locale locale = const Locale('en'),
+    Map<String, String>? intentScope,
+    String? requestId,
   }) async {
-    return PrintService.printPdfWithOutcome(
+    Future<PrintDispatchOutcome> send() => PrintService.printPdfWithOutcome(
       context: context,
       profile: profile,
       documentKey: PrintDocumentKeys.cashReceipt,
@@ -143,7 +146,26 @@ class CashReceiptPdfService {
         180 * PdfPageFormat.mm,
       ),
     );
+    if (intentScope == null || requestId == null) return send();
+    return PrintIntentReceiptService.dispatch(
+      scope: intentScope,
+      requestId: requestId,
+      fingerprint: intentFingerprint(transaction, profile, locale),
+      send: send,
+      classifySendExceptionsAsPreflight: true,
+    );
   }
+
+  static String intentFingerprint(
+    CashLedgerTransaction transaction,
+    StoreProfile profile,
+    Locale locale,
+  ) =>
+      PrintIntentReceiptService.fingerprintFor([
+        transaction.toJson(),
+        profile.toJson(),
+        locale.toLanguageTag(),
+      ]);
 
   static pw.Widget _brandRule() {
     return pw.Directionality(
