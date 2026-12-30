@@ -129,9 +129,22 @@ class AccountAuthCache {
   static const _refreshTokenSecureKey = 'account_auth_refresh_token_v1';
   static const _pendingRefreshRequestKey = 'account_auth_refresh_pending_v1';
   static const _pendingPasswordChangeKey = 'account_password_change_pending_v1';
+  static const _legacySecretMigrationMarkerKey =
+      'account_auth_secret_migration_pending_v1';
   static final Random _requestIdRandom = Random.secure();
+  static Future<void> _credentialMutationTail = Future<void>.value();
   static final Map<String, Future<String>> _pendingRefreshRequestIds =
       <String, Future<String>>{};
+
+  static Future<T> _serializeCredentialMutation<T>(
+    Future<T> Function() action,
+  ) {
+    final operation = _credentialMutationTail.then<T>((_) => action());
+    _credentialMutationTail = operation
+        .then<void>((_) {})
+        .catchError((_) {});
+    return operation;
+  }
 
   final String mode;
   final String accountId;
@@ -250,25 +263,27 @@ class AccountAuthCache {
     }
   }
 
-  static Future<void> save(AccountAuthCache cache) async {
-    await Future.wait(<Future<void>>[
-      LocalDatabaseService.setSecureString(
-        _adminTokenSecureKey,
-        cache.adminToken,
-      ),
-      LocalDatabaseService.setSecureString(
-        _accountTokenSecureKey,
-        cache.accountToken,
-      ),
-      LocalDatabaseService.setSecureString(
-        _refreshTokenSecureKey,
-        cache.refreshToken,
-      ),
-    ]);
-    await LocalDatabaseService.setString(key, jsonEncode(cache.toJson()));
-  }
+  static Future<void> save(AccountAuthCache cache) =>
+      _serializeCredentialMutation(() async {
+        await Future.wait(<Future<void>>[
+          LocalDatabaseService.setSecureString(
+            _adminTokenSecureKey,
+            cache.adminToken,
+          ),
+          LocalDatabaseService.setSecureString(
+            _accountTokenSecureKey,
+            cache.accountToken,
+          ),
+          LocalDatabaseService.setSecureString(
+            _refreshTokenSecureKey,
+            cache.refreshToken,
+          ),
+        ]);
+        await LocalDatabaseService.setString(key, jsonEncode(cache.toJson()));
+      });
 
-  static Future<void> saveStrict(AccountAuthCache cache) async {
+  static Future<void> saveStrict(AccountAuthCache cache) =>
+      _serializeCredentialMutation(() async {
     const tokenKeys = <String>[
       _adminTokenSecureKey,
       _accountTokenSecureKey,
@@ -326,7 +341,7 @@ class AccountAuthCache {
       }
       Error.throwWithStackTrace(error, stackTrace);
     }
-  }
+      });
 
   static Future<String> ensurePendingRefreshRequestId(
     AccountAuthCache cache,
@@ -427,51 +442,146 @@ class AccountAuthCache {
 
   /// Moves tokens written by older builds out of the local database and into
   /// platform secure storage. This routine is idempotent.
-  static Future<void> migrateLegacySecrets() async {
-    await LocalDatabaseService.initializeSecureStorage();
-    final raw = LocalDatabaseService.getString(key);
-    if (raw == null || raw.trim().isEmpty) return;
+  static Map<String, dynamic>? _readLegacySecretMigrationMarker() {
+    final raw = LocalDatabaseService.getString(_legacySecretMigrationMarkerKey);
+    if (raw == null || raw.trim().isEmpty) return null;
     try {
       final decoded = jsonDecode(raw);
-      if (decoded is! Map) return;
-      final json = Map<String, dynamic>.from(decoded);
-      final admin =
-          LocalDatabaseService.getSecureString(_adminTokenSecureKey) ??
-              (json['adminToken'] ?? '').toString();
-      final account =
-          LocalDatabaseService.getSecureString(_accountTokenSecureKey) ??
-              (json['accountToken'] ?? '').toString();
-      final refresh =
-          LocalDatabaseService.getSecureString(_refreshTokenSecureKey) ??
-              (json['refreshToken'] ?? '').toString();
-      json
-        ..remove('adminToken')
-        ..remove('accountToken')
-        ..remove('refreshToken');
-      await Future.wait(<Future<void>>[
-        LocalDatabaseService.setSecureString(_adminTokenSecureKey, admin),
-        LocalDatabaseService.setSecureString(_accountTokenSecureKey, account),
-        LocalDatabaseService.setSecureString(_refreshTokenSecureKey, refresh),
-      ]);
-      await LocalDatabaseService.setString(key, jsonEncode(json));
+      return decoded is Map ? Map<String, dynamic>.from(decoded) : null;
     } catch (_) {
-      // Keep authentication unavailable rather than exposing or guessing tokens.
+      return null;
     }
   }
 
-  static Future<void> clear() async {
-    await Future.wait(<Future<void>>[
-      LocalDatabaseService.deleteSecureString(_adminTokenSecureKey),
-      LocalDatabaseService.deleteSecureString(_accountTokenSecureKey),
-      LocalDatabaseService.deleteSecureString(_refreshTokenSecureKey),
-    ]);
-    await LocalDatabaseService.deleteString(key);
+  static Future<void> migrateLegacySecrets() =>
+      _serializeCredentialMutation(() async {
+        await LocalDatabaseService.initializeSecureStorage();
+        final raw = LocalDatabaseService.getString(key);
+        final marker = _readLegacySecretMigrationMarker();
+        if (raw == null || raw.trim().isEmpty) {
+          try {
+            await _clearVerifiedLegacySecretMigrationMarker(marker);
+          } catch (_) {
+            // Keep the nonsecret marker if physical verification is unavailable.
+          }
+          return;
+        }
+        try {
+          final decoded = jsonDecode(raw);
+          if (decoded is! Map) return;
+          final json = Map<String, dynamic>.from(decoded);
+          const legacyEntries = <String, String>{
+            'adminToken': _adminTokenSecureKey,
+            'accountToken': _accountTokenSecureKey,
+            'refreshToken': _refreshTokenSecureKey,
+          };
+          final hasLegacySecretFields =
+              legacyEntries.keys.any(json.containsKey);
+          if (!hasLegacySecretFields) {
+            await _clearVerifiedLegacySecretMigrationMarker(marker);
+            return;
+          }
+
+          final requiredKeys = legacyEntries.entries
+              .where((entry) =>
+                  (json[entry.key] ?? '').toString().trim().isNotEmpty)
+              .map((entry) => entry.value)
+              .toList(growable: false);
+          final accountId = (json['accountId'] ?? '').toString();
+          String markerJson(String phase) => jsonEncode(<String, Object?>{
+                'version': 1,
+                'accountId': accountId,
+                'storeId': (json['storeId'] ?? '').toString(),
+                'branchId': (json['branchId'] ?? '').toString(),
+                'phase': phase,
+                'keys': requiredKeys,
+              });
+
+          // This marker contains only scope and key names. The legacy source
+          // remains untouched until all required physical secure-store reads
+          // confirm their writes.
+          await LocalDatabaseService.setString(
+            _legacySecretMigrationMarkerKey,
+            markerJson('copying'),
+          );
+          for (final entry in legacyEntries.entries) {
+            final legacyValue = (json[entry.key] ?? '').toString().trim();
+            if (legacyValue.isEmpty) continue;
+            final protectedBefore =
+                await LocalDatabaseService.readSecureStringStrict(entry.value);
+            final expected = protectedBefore?.trim().isNotEmpty == true
+                ? protectedBefore!.trim()
+                : legacyValue;
+            if (protectedBefore?.trim().isNotEmpty != true) {
+              await LocalDatabaseService.setSecureStringStrict(
+                entry.value,
+                expected,
+              );
+            }
+            final protectedAfter =
+                await LocalDatabaseService.readSecureStringStrict(entry.value);
+            if (protectedAfter?.trim() != expected) {
+              throw StateError('Protected credential verification failed.');
+            }
+          }
+
+          await LocalDatabaseService.setString(
+            _legacySecretMigrationMarkerKey,
+            markerJson('verified'),
+          );
+          if (LocalDatabaseService.getString(key) != raw) return;
+          json
+            ..remove('adminToken')
+            ..remove('accountToken')
+            ..remove('refreshToken');
+          await LocalDatabaseService.setString(key, jsonEncode(json));
+          await LocalDatabaseService.deleteString(
+            _legacySecretMigrationMarkerKey,
+          );
+        } catch (_) {
+          // The durable marker and the untouched legacy source let startup
+          // retry without writing any credential back to plaintext JSON.
+        }
+      });
+
+  static Future<void> _clearVerifiedLegacySecretMigrationMarker(
+    Map<String, dynamic>? marker,
+  ) async {
+    if (marker?['version'] != 1 || marker?['phase'] != 'verified') return;
+    final keys = marker?['keys'];
+    if (keys is List) {
+      const allowedKeys = <String>{
+        _adminTokenSecureKey,
+        _accountTokenSecureKey,
+        _refreshTokenSecureKey,
+      };
+      for (final item in keys) {
+        final secureKey = item.toString();
+        if (!allowedKeys.contains(secureKey)) return;
+        final protected =
+            await LocalDatabaseService.readSecureStringStrict(secureKey);
+        if (protected == null || protected.trim().isEmpty) return;
+      }
+    }
+    await LocalDatabaseService.deleteString(_legacySecretMigrationMarkerKey);
   }
+
+  static Future<void> clear() => _serializeCredentialMutation(() async {
+        await Future.wait(<Future<void>>[
+          LocalDatabaseService.deleteSecureString(_adminTokenSecureKey),
+          LocalDatabaseService.deleteSecureString(_accountTokenSecureKey),
+          LocalDatabaseService.deleteSecureString(_refreshTokenSecureKey),
+        ]);
+        await LocalDatabaseService.deleteString(key);
+        await LocalDatabaseService.deleteString(
+          _legacySecretMigrationMarkerKey,
+        );
+      });
 
   /// Clears authentication credentials without publishing a partial secure
   /// storage deletion. Callers that also publish session state should use this
   /// strict path and keep that state unchanged when it throws.
-  static Future<void> clearStrict() async {
+  static Future<void> clearStrict() => _serializeCredentialMutation(() async {
     const tokenKeys = <String>[
       _adminTokenSecureKey,
       _accountTokenSecureKey,
@@ -485,6 +595,8 @@ class AccountAuthCache {
     final cacheBefore = LocalDatabaseService.getString(key);
     final pendingBefore =
         LocalDatabaseService.getString(_pendingRefreshRequestKey);
+    final migrationMarkerBefore =
+        LocalDatabaseService.getString(_legacySecretMigrationMarkerKey);
 
     try {
       for (final tokenKey in tokenKeys) {
@@ -492,6 +604,7 @@ class AccountAuthCache {
       }
       await LocalDatabaseService.deleteString(key);
       await LocalDatabaseService.deleteString(_pendingRefreshRequestKey);
+      await LocalDatabaseService.deleteString(_legacySecretMigrationMarkerKey);
     } catch (error, stackTrace) {
       Object? rollbackError;
       for (final tokenKey in tokenKeys) {
@@ -523,6 +636,18 @@ class AccountAuthCache {
       } catch (error) {
         rollbackError ??= error;
       }
+      try {
+        if (migrationMarkerBefore == null) {
+          await LocalDatabaseService.deleteString(_legacySecretMigrationMarkerKey);
+        } else {
+          await LocalDatabaseService.setString(
+            _legacySecretMigrationMarkerKey,
+            migrationMarkerBefore,
+          );
+        }
+      } catch (error) {
+        rollbackError ??= error;
+      }
       if (rollbackError != null) {
         Error.throwWithStackTrace(
           StateError(
@@ -534,7 +659,7 @@ class AccountAuthCache {
       }
       Error.throwWithStackTrace(error, stackTrace);
     }
-  }
+      });
 }
 
 class AdminSubscribersResult {
