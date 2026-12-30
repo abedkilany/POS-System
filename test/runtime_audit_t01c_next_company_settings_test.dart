@@ -1,14 +1,124 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:drift/native.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/cash_balance_policy_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/features/settings/organization_logo_input_validation.dart';
 import 'package:ventio/models/store_profile.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+class _ProfileWriteGateDatabase extends VentioDriftDatabase {
+  _ProfileWriteGateDatabase() : super(NativeDatabase.memory());
+
+  final staged = Completer<void>();
+  final release = Completer<void>();
+  bool holdNextTransaction = false;
+
+  @override
+  Future<T> transaction<T>(
+    Future<T> Function() action, {
+    bool requireNew = false,
+  }) {
+    if (!holdNextTransaction) {
+      return super.transaction(action, requireNew: requireNew);
+    }
+    holdNextTransaction = false;
+    return super.transaction(() async {
+      final result = await action();
+      staged.complete();
+      await release.future;
+      return result;
+    }, requireNew: requireNew);
+  }
+}
+
+class _LogoPicker extends FilePicker {
+  Uint8List? bytes;
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    bool allowCompression = true,
+    int compressionQuality = 30,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+  }) async =>
+      FilePickerResult([
+        PlatformFile(name: 'fixture-candidate.png', size: bytes!.length, bytes: bytes),
+      ]);
+}
+
+Widget _settingsHost(AppStore store) => m03App(Scaffold(
+      body: SettingsPage(
+        store: store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      ),
+    ));
+
+Finder _inside(Finder root, Finder child) =>
+    find.descendant(of: root, matching: child);
+
+Future<void> _editCard(
+  WidgetTester tester, Finder scope, String title,
+) async {
+  final cardTitle = _inside(scope, find.text(title));
+  if (cardTitle.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      cardTitle, 280,
+      scrollable: _inside(scope, find.byType(Scrollable)).last,
+    );
+  }
+  final card = find.ancestor(of: cardTitle.first, matching: find.byType(Card)).first;
+  final settings = _inside(scope, find.byType(SettingsPage));
+  final tr = AppLocalizations.of(tester.element(settings));
+  await tester.tap(_inside(card, find.widgetWithText(FilledButton, tr.text('edit'))));
+  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+}
+
+Future<void> _openSettingsSection(
+  WidgetTester tester, Finder scope, String key,
+) async {
+  final settings = _inside(scope, find.byType(SettingsPage));
+  final tr = AppLocalizations.of(tester.element(settings));
+  final menu = _inside(scope, find.text(tr.text(key))).first;
+  await tester.ensureVisible(menu);
+  await tester.tap(menu);
+  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+}
+
+Future<void> _fillProfileEditor(
+  WidgetTester tester, Finder scope, List<String> values,
+) async {
+  final fields = _inside(_inside(scope, find.byType(AlertDialog)), find.byType(TextField));
+  expect(fields, hasLength(values.length));
+  for (var i = 0; i < values.length; i++) {
+    await tester.ensureVisible(fields.at(i));
+    await tester.enterText(fields.at(i), values[i]);
+  }
+}
+
 
 Future<StoreProfile> _durableProfile() async {
   final rows = await SqliteMigrationManager.database!.customSelect(
@@ -38,6 +148,162 @@ Future<void> _raceProfiles(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets(
+    'SET-004 two mounted organization editors serialize complete legal snapshots',
+    (tester) async {
+      tester.view.physicalSize = const Size(2240, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final database = _ProfileWriteGateDatabase();
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(databaseOverride: database),
+      ))!;
+      addTearDown(() {
+        if (!database.release.isCompleted) database.release.complete();
+      });
+      final profileBefore = fixture.store.runtime.profile;
+      final editors = [
+        for (final suffix in ['A', 'B'])
+          KeyedSubtree(key: ValueKey(suffix), child: _settingsHost(fixture.store)),
+      ];
+      await tester.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: Row(children: [for (final editor in editors) Expanded(child: editor)]),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final first = find.byKey(const ValueKey('A'));
+      final second = find.byKey(const ValueKey('B'));
+      for (final scope in [first, second]) {
+        await _openSettingsSection(tester, scope, 'settings_general');
+        final tr = AppLocalizations.of(tester.element(_inside(scope, find.byType(SettingsPage))));
+        await _editCard(tester, scope, tr.text('organization_legal'));
+      }
+      const a = ['Company legal A', 'VAT-A', 'TAX-A', 'REG-A', 'Country A',
+        'Region A', 'City A', 'Address A'];
+      const b = ['Company legal B', 'VAT-B', 'TAX-B', 'REG-B', 'Country B',
+        'Region B', 'City B', 'Address B'];
+      await _fillProfileEditor(tester, first, a);
+      await _fillProfileEditor(tester, second, b);
+
+      Finder save(Finder scope) => _inside(
+        _inside(scope, find.byType(AlertDialog)),
+        find.widgetWithText(FilledButton, 'Save'),
+      );
+      database.holdNextTransaction = true;
+      await tester.tap(save(first));
+      for (var i = 0; i < 50 && !database.staged.isCompleted; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      expect(database.staged.isCompleted, isTrue);
+      expect(fixture.store.runtime.profile.legalName, profileBefore.legalName);
+      await tester.tap(save(second));
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(fixture.store.runtime.profile.legalName, profileBefore.legalName);
+      database.release.complete();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final expected = profileBefore.copyWith(
+        legalName: b[0], vatNumber: b[1], taxRegistrationNumber: b[2],
+        commercialRegisterNumber: b[3], country: b[4], governorate: b[5],
+        city: b[6], address: b[7],
+      ).toJson();
+      expect((await _durableProfile()).toJson(), expected);
+      expect(fixture.store.runtime.profile.toJson(), expected);
+      final rows = await database.customSelect(
+        "SELECT id FROM sync_events WHERE entity_type = 'store_profile' AND entity_id = 'store'",
+      ).get();
+      expect(rows, hasLength(2));
+    },
+  );
+
+  testWidgets(
+    'SET-005 mounted branding rejects corrupt and oversized input without replacing the stored logo',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      const originalBytes =
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC';
+      final original = fixture.store.runtime.profile.copyWith(
+        logoDataBase64: originalBytes,
+        logoFileName: 'original-audit-logo.png',
+        logoMimeType: 'image/png',
+      );
+      await tester.runAsync(() => fixture.store.runtime.updateStoreProfile(original));
+      final before = (await _durableProfile()).toJson();
+      final previous = FilePicker.platform;
+      final picker = _LogoPicker();
+      FilePicker.platform = picker;
+      addTearDown(() => FilePicker.platform = previous);
+
+      const host = ValueKey('branding-host');
+      await tester.pumpWidget(KeyedSubtree(key: host, child: _settingsHost(fixture.store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final scope = find.byKey(host);
+      await _openSettingsSection(tester, scope, 'settings_general');
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await _editCard(tester, scope, tr.text('organization_branding'));
+      final dialog = find.byType(AlertDialog);
+      final pick = _inside(dialog, find.widgetWithText(OutlinedButton, 'Choose logo'));
+      expect(_inside(dialog, find.text('original-audit-logo.png')), findsOneWidget);
+      for (final (bytes, message) in [
+        (Uint8List.fromList([1, 2, 3]), tr.text('save_failed')),
+        (Uint8List(2 * 1024 * 1024 + 1), tr.text('logo_too_large')),
+      ]) {
+        picker.bytes = bytes;
+        await tester.ensureVisible(pick);
+        await tester.tap(pick);
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        expect(find.text(message), findsOneWidget);
+        expect(_inside(dialog, find.text('original-audit-logo.png')), findsOneWidget);
+        expect((await _durableProfile()).toJson(), before);
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+    },
+  );
+
+  testWidgets(
+    'SET-008 mounted numbering preferences are consumed by the next persisted invoice',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      final store = fixture.store;
+      await tester.runAsync(() => store.catalog.addOrUpdateProduct(
+        support.phase5Product(id: 'r18-set008-item', code: 'SET008', stock: 5),
+      ));
+      const host = ValueKey('document-settings-host');
+      await tester.pumpWidget(KeyedSubtree(key: host, child: _settingsHost(store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final scope = find.byKey(host);
+      await _openSettingsSection(tester, scope, 'settings_documents');
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await _editCard(tester, scope, tr.text('document_settings'));
+      await _fillProfileEditor(tester, scope, [
+        'AUDIT-SALE-', 'AUDIT-QUOTE-', 'AUDIT-PURCHASE-', 'AUDIT-DELIVERY-', 'AUDIT-RETURN-',
+      ]);
+      await tester.tap(_inside(find.byType(AlertDialog), find.widgetWithText(FilledButton, tr.text('save'))));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect((await _durableProfile()).documentNumbering.invoicePrefix, 'AUDIT-SALE-');
+      final issued = (await tester.runAsync(() => store.commerce.createSale(
+        customerName: 'Numbering fixture',
+        paymentMethod: 'Cash',
+        paymentStatus: 'paid',
+        items: const [
+          SaleItem(productId: 'r18-set008-item', productName: 'Numbering product',
+            quantity: 1, unitPrice: 12),
+        ],
+      )))!;
+      expect(issued.invoiceNo, startsWith('AUDIT-SALE-'));
+      final row = await fixture.database.customSelect(
+        'SELECT invoice_no FROM sales WHERE id = ?',
+        variables: [Variable<String>(issued.id)],
+      ).getSingle();
+      expect(row.read<String>('invoice_no'), issued.invoiceNo);
+    },
+  );
 
   test('SET-004 legal details persist one complete winning snapshot', () async {
     final store = await support.readyPhase5SqliteStore();
