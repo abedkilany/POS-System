@@ -1,6 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/direct_control_plane_service.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 
 import 'helpers/dart_library_source.dart';
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 // These are static contract witnesses. Direct mutation endpoint readback,
 // process restart persistence, and live two-client concurrency remain NOT_RUN.
@@ -27,6 +33,8 @@ String _method(String path, String declarationPrefix) => extractDartMethodSource
     );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('retired Direct repair and device mutation routes reject without dispatch', () {
     final servicePath = 'lib/core/services/direct_control_plane_service_methods_04.dart';
     final service03Path = 'lib/core/services/direct_control_plane_service_methods_03.dart';
@@ -173,5 +181,41 @@ void main() {
     expect(_registryReadSelector, contains('HTTP 2xx decode path'));
     expect(_registryReadDurableClaim,
         contains('no runtime durable reopen was performed'));
+  });
+
+  test('failed Direct registry read leaves local monitoring settings byte-identical',
+      () async {
+    final fixture = await M03Fixture.open();
+    addTearDown(fixture.close);
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    server.listen((request) async {
+      request.response.statusCode = HttpStatus.serviceUnavailable;
+      request.response.write('{"ok":false,"error":"controlled unavailable"}');
+      await request.response.close();
+    });
+    await LocalDatabaseService.setString(
+      'account_auth_cache_v1',
+      '{"accountToken":"fixture-account-token"}',
+    );
+    final beforeSettings = LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8700,
+      autoSyncEnabled: true,
+      hostModeEnabled: true,
+      setupComplete: true,
+      pairedDevices: const <String, String>{'retained-local-client': 'opaque'},
+    );
+    await beforeSettings.save();
+    final before = LocalDatabaseService.getString(LanSyncSettings.storageKey);
+    final settings = VpsControlPlaneSettings(
+      enabled: true,
+      apiBaseUrl: 'http://${server.address.address}:${server.port}',
+    );
+    final result = await DirectControlPlaneService(fixture.store)
+        .listDevicesWithLimit(settings);
+    expect(result.readSucceeded, isFalse);
+    expect(result.devices, isEmpty);
+    expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
   });
 }
