@@ -11,7 +11,7 @@ void main() {
   acc008.main();
   acc010.main();
 
-  test('mounted cash and payment dialogs retain their retry identities', () {
+  test('cash and payment dialog callers retain their retry identities', () {
     final cash = _source('lib/features/accounting/accounting_page_advanced_cash.dart');
     expect(cash, contains('final pending = _pendingCashLocationRequest;'));
     expect(cash, contains('pending?.code ??'));
