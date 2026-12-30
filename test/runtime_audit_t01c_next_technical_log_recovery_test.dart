@@ -104,6 +104,7 @@ void main() {
   testWidgets(
     'AUX-041: authorized diagnostics clear asks first and deletes ordinary logs only',
     (tester) async {
+      m03UseWideView(tester);
       final fixture = await tester.runAsync(M03Fixture.open);
       addTearDown(() async {
         await tester.pumpWidget(const SizedBox.shrink());
