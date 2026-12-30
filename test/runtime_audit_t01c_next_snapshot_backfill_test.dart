@@ -210,8 +210,43 @@ void main() {
       );
       expect(failedSales.single['posted_snapshot_json'], '');
       expect(failedPurchases.single['posted_snapshot_json'], '');
+      raw.execute('DROP TRIGGER fail_purchase_snapshot_backfill');
     } finally {
       raw.dispose();
+    }
+    final retry = await M03Fixture.open(
+      file: file,
+      secureStorageValues: secureValues,
+    );
+    try {
+      final saleSnapshot = (await retry.database.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(seeded['saleId']!),
+        ],
+      ).getSingle()).read<String>('posted_snapshot_json');
+      final purchaseSnapshot = (await retry.database.customSelect(
+        'SELECT posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(seeded['purchaseId']!),
+        ],
+      ).getSingle()).read<String>('posted_snapshot_json');
+      expect(saleSnapshot, isNotEmpty);
+      expect(purchaseSnapshot, isNotEmpty);
+      expect(
+        retry.store.commerce.sales
+            .singleWhere((row) => row.id == seeded['saleId'])
+            .postedSnapshot,
+        isNotNull,
+      );
+      expect(
+        retry.store.commerce.purchases
+            .singleWhere((row) => row.id == seeded['purchaseId'])
+            .postedSnapshot,
+        isNotNull,
+      );
+    } finally {
+      await retry.close();
     }
   });
 
