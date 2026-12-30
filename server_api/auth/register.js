@@ -2,9 +2,14 @@ import crypto from 'crypto';
 import {
   sql,
   sendError,
+  accountSigningSecret,
   createAuthSession,
+  ensureAuthSessionsTable,
   enforceRateLimit,
   requestIp,
+  protectReplayReceipt,
+  unprotectReplayReceipt,
+  withTransaction,
 } from '../_db.js';
 
 function normalizePart(value) {
@@ -13,6 +18,20 @@ function normalizePart(value) {
 
 function randomId(prefix) {
   return `${prefix}_${crypto.randomBytes(12).toString('hex')}`;
+}
+
+function sha256(value) {
+  return crypto.createHash('sha256').update(String(value || ''), 'utf8').digest('hex');
+}
+
+function accessTokenExpiresAt(token) {
+  try {
+    const payload = JSON.parse(Buffer.from(String(token || '').split('.')[1], 'base64url').toString('utf8'));
+    const expiresAt = Number(payload.exp || 0);
+    return Number.isFinite(expiresAt) ? expiresAt * 1000 : 0;
+  } catch {
+    return 0;
+  }
 }
 
 function ventioId(prefix) {
@@ -30,6 +49,7 @@ function isValidSlug(value) {
 }
 
 async function ensureTables() {
+  await ensureAuthSessionsTable();
   await sql`
     create table if not exists app_accounts (
       id text primary key,
@@ -94,6 +114,19 @@ async function ensureTables() {
   await sql`alter table app_accounts drop constraint if exists app_accounts_username_key`;
   await sql`create unique index if not exists app_stores_slug_key on app_stores (slug)`;
   await sql`create unique index if not exists app_accounts_username_namespace_key on app_accounts (username, namespace_slug)`;
+  await sql`
+    create table if not exists auth_registration_receipts (
+      request_id_hash text primary key,
+      request_fingerprint text not null,
+      account_id text not null references app_accounts(id) on delete cascade,
+      store_id text not null references app_stores(id) on delete cascade,
+      branch_id text not null,
+      result_session_id text not null,
+      protected_response text not null,
+      created_at timestamptz not null default now(),
+      updated_at timestamptz not null default now()
+    )
+  `;
 }
 
 export default async function handler(req, res) {
@@ -114,64 +147,175 @@ export default async function handler(req, res) {
     const storeNameInput = String(body.storeName || body.store_name || '').trim();
     const storeSlug = normalizePart(storeNameInput);
     const trialDays = Math.min(Math.max(Number(body.trialDays || body.trial_days || 14), 1), 365);
+    const requestId = String(body.requestId || body.request_id || '').trim();
 
     if (username.includes('@')) return res.status(400).json({ ok: false, error: 'Use username only during registration. Online login will be username@store.' });
     if (!isValidSlug(username)) return res.status(400).json({ ok: false, error: 'Username must be 3-32 characters: letters, numbers, underscore, or hyphen. No spaces.' });
     if (!isValidSlug(storeSlug)) return res.status(400).json({ ok: false, error: 'Store name must be 3-32 characters: letters, numbers, underscore, or hyphen. No spaces.' });
     if (storeSlug === 'ventio') return res.status(400).json({ ok: false, error: 'This store name is reserved.' });
     if (password.trim().length < 6) return res.status(400).json({ ok: false, error: 'Password must be at least 6 characters.' });
+    if (!/^[A-Za-z0-9_-]{16,128}$/.test(requestId)) {
+      return res.status(400).json({ ok: false, error: 'A valid registration requestId is required.' });
+    }
 
-    const existingStore = await sql`select id from app_stores where slug = ${storeSlug} limit 1`;
-    if (existingStore.length) return res.status(409).json({ ok: false, error: 'Store name already exists.' });
-
-    const existingAccount = await sql`select id from app_accounts where username = ${username} and namespace_slug = ${storeSlug} limit 1`;
-    if (existingAccount.length) return res.status(409).json({ ok: false, error: 'Username already exists for this store.' });
-
-    const accountId = randomId('acct');
-    const storeId = ventioId('ST');
-    const branchId = ventioId('BR');
-    const subscriptionId = randomId('sub');
-    const passwordHash = hashPassword(password);
-    const trialEndsAt = new Date(Date.now() + trialDays * 24 * 60 * 60 * 1000).toISOString();
-    const tokens = await createAuthSession({
-      accountId,
+    const requestIdHash = sha256(requestId);
+    const requestFingerprint = crypto.createHmac('sha256', accountSigningSecret()).update(JSON.stringify([
       username,
-      namespace: storeSlug,
-      storeId,
-      branchId,
-      accountType: 'store_owner',
-    });
-
-    await sql`
-      insert into app_accounts (id, username, namespace_slug, password_hash, full_name, account_type)
-      values (${accountId}, ${username}, ${storeSlug}, ${passwordHash}, ${fullName}, 'store_owner')
-    `;
-    await sql`
-      insert into app_stores (id, owner_account_id, branch_id, slug, name)
-      values (${storeId}, ${accountId}, ${branchId}, ${storeSlug}, ${storeNameInput || storeSlug})
-    `;
-    await sql`
-      insert into app_subscriptions (id, store_id, plan, status, trial_ends_at, devices_limit)
-      values (${subscriptionId}, ${storeId}, 'trial', 'trial', ${trialEndsAt}, 2)
-    `;
-
-    return res.status(201).json({
-      ok: true,
-      message: 'Trial account created.',
-      accountId,
-      storeId,
-      branchId,
-      username,
+      password,
+      fullName,
       storeSlug,
-      storeName: storeNameInput || storeSlug,
-      loginName: `${username}@${storeSlug}`,
-      subscriptionStatus: 'trial',
-      trialEndsAt,
-      devicesLimit: 2,
-      accountToken: tokens.accountToken,
-      refreshToken: tokens.refreshToken,
-      directSyncEnabled: false,
+      storeNameInput || storeSlug,
+      trialDays,
+    ])).digest('hex');
+    const result = await withTransaction(async (client) => {
+      await client.query('select pg_advisory_xact_lock(hashtextextended($1, 0))', [requestIdHash]);
+      const receiptResult = await client.query(
+        `select request_fingerprint, account_id, store_id, branch_id,
+                result_session_id, protected_response
+         from auth_registration_receipts where request_id_hash = $1 limit 1`,
+        [requestIdHash],
+      );
+      if (receiptResult.rows.length) {
+        const receipt = receiptResult.rows[0];
+        if (receipt.request_fingerprint !== requestFingerprint) {
+          const error = new Error('Registration requestId was already used with a different payload.');
+          error.statusCode = 409;
+          throw error;
+        }
+        const scopeKey = JSON.stringify([receipt.account_id, receipt.store_id, receipt.branch_id, requestIdHash]);
+        const previous = unprotectReplayReceipt(receipt.protected_response, {
+          operation: 'auth_registration',
+          scopeKey,
+        });
+        if (previous.accountId !== receipt.account_id || previous.storeId !== receipt.store_id ||
+            previous.branchId !== receipt.branch_id || previous.username !== username ||
+            previous.storeSlug !== storeSlug) {
+          const error = new Error('Registration receipt scope is invalid.');
+          error.statusCode = 403;
+          throw error;
+        }
+        const ownerResult = await client.query(
+          `select a.username, a.namespace_slug, a.status as account_status,
+                  s.status as store_status
+           from app_accounts a join app_stores s on s.owner_account_id = a.id
+           where a.id = $1 and s.id = $2 and s.branch_id = $3 limit 1`,
+          [receipt.account_id, receipt.store_id, receipt.branch_id],
+        );
+        const owner = ownerResult.rows[0];
+        if (!owner || owner.account_status !== 'active' || owner.store_status !== 'active' ||
+            owner.username !== username || owner.namespace_slug !== storeSlug) {
+          const error = new Error('Registered account is no longer available.');
+          error.statusCode = 403;
+          throw error;
+        }
+        const activeSession = await client.query(
+          `select id from auth_sessions
+           where id = $1 and account_id = $2 and revoked_at is null and expires_at > now()
+           limit 1`,
+          [receipt.result_session_id, receipt.account_id],
+        );
+        if (activeSession.rows.length && accessTokenExpiresAt(previous.accountToken) > Date.now()) {
+          return { status: 200, response: previous };
+        }
+        const tokens = await createAuthSession({
+          accountId: receipt.account_id,
+          username,
+          namespace: storeSlug,
+          storeId: receipt.store_id,
+          branchId: receipt.branch_id,
+          accountType: 'store_owner',
+          client,
+        });
+        await client.query(
+          'update auth_sessions set revoked_at = coalesce(revoked_at, now()) where id = $1 and account_id = $2',
+          [receipt.result_session_id, receipt.account_id],
+        );
+        const response = { ...previous, accountToken: tokens.accountToken, refreshToken: tokens.refreshToken };
+        await client.query(
+          `update auth_registration_receipts
+           set result_session_id = $2, protected_response = $3, updated_at = now()
+           where request_id_hash = $1`,
+          [requestIdHash, tokens.sessionId, protectReplayReceipt(response, { operation: 'auth_registration', scopeKey })],
+        );
+        return { status: 200, response };
+      }
+
+      const existingStore = await client.query('select id from app_stores where slug = $1 limit 1', [storeSlug]);
+      if (existingStore.rows.length) {
+        const error = new Error('Store name already exists.');
+        error.statusCode = 409;
+        throw error;
+      }
+      const existingAccount = await client.query(
+        'select id from app_accounts where username = $1 and namespace_slug = $2 limit 1',
+        [username, storeSlug],
+      );
+      if (existingAccount.rows.length) {
+        const error = new Error('Username already exists for this store.');
+        error.statusCode = 409;
+        throw error;
+      }
+
+      const accountId = randomId('acct');
+      const storeId = ventioId('ST');
+      const branchId = ventioId('BR');
+      const subscriptionId = randomId('sub');
+      const passwordHash = hashPassword(password);
+      const trialEndsAt = new Date(Date.now() + trialDays * 24 * 60 * 60 * 1000).toISOString();
+      const tokens = await createAuthSession({
+        accountId,
+        username,
+        namespace: storeSlug,
+        storeId,
+        branchId,
+        accountType: 'store_owner',
+        client,
+      });
+      await client.query(
+        `insert into app_accounts (id, username, namespace_slug, password_hash, full_name, account_type)
+         values ($1, $2, $3, $4, $5, 'store_owner')`,
+        [accountId, username, storeSlug, passwordHash, fullName],
+      );
+      await client.query(
+        `insert into app_stores (id, owner_account_id, branch_id, slug, name)
+         values ($1, $2, $3, $4, $5)`,
+        [storeId, accountId, branchId, storeSlug, storeNameInput || storeSlug],
+      );
+      await client.query(
+        `insert into app_subscriptions (id, store_id, plan, status, trial_ends_at, devices_limit)
+         values ($1, $2, 'trial', 'trial', $3, 2)`,
+        [subscriptionId, storeId, trialEndsAt],
+      );
+      const response = {
+        ok: true,
+        message: 'Trial account created.',
+        accountId,
+        storeId,
+        branchId,
+        username,
+        storeSlug,
+        storeName: storeNameInput || storeSlug,
+        loginName: `${username}@${storeSlug}`,
+        subscriptionStatus: 'trial',
+        trialEndsAt,
+        devicesLimit: 2,
+        accountToken: tokens.accountToken,
+        refreshToken: tokens.refreshToken,
+        directSyncEnabled: false,
+      };
+      const scopeKey = JSON.stringify([accountId, storeId, branchId, requestIdHash]);
+      await client.query(
+        `insert into auth_registration_receipts
+           (request_id_hash, request_fingerprint, account_id, store_id, branch_id,
+            result_session_id, protected_response)
+         values ($1, $2, $3, $4, $5, $6, $7)`,
+        [requestIdHash, requestFingerprint, accountId, storeId, branchId, tokens.sessionId,
+          protectReplayReceipt(response, { operation: 'auth_registration', scopeKey })],
+      );
+      return { status: 201, response };
     });
+
+    return res.status(result.status).json(result.response);
   } catch (error) {
     return sendError(res, error);
   }

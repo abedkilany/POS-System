@@ -210,22 +210,23 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
     setState(() => _savingSetup = true);
 
     try {
+      final registrationRequestId =
+          await AccountAuthCache.pendingRegistrationRequestId(
+        username: username,
+        storeName: storeName,
+      );
       final onlineResult = await AccountAuthService().register(
         username: username,
         password: password,
         fullName: 'Administrator',
         storeName: storeName,
+        requestId: registrationRequestId,
       );
       if (!onlineResult.ok) {
         throw StateError(onlineResult.message.isEmpty
             ? tr.text('online_register_failed')
             : onlineResult.message);
       }
-      final cached = await AccountAuthService.cacheOnlineResult(
-        onlineResult,
-        mode: 'registered_local',
-      );
-      _setAuthCache(cached);
       await widget.store.security.recoverOnlineStoreOwnerIdentity(
         storeId: onlineResult.storeId,
         branchId: onlineResult.branchId,
@@ -237,9 +238,21 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
         // still sign in explicitly. Avoid publishing a short-lived session
         // that would briefly reveal the dashboard before logout completes.
         activateUser: false,
+        recoveryRequestId: registrationRequestId,
       );
 
+      final cached = await AccountAuthService.cacheOnlineResult(
+        onlineResult,
+        mode: 'registered_local',
+      );
+      _setAuthCache(cached);
+
       await widget.store.security.logout();
+      await AccountAuthCache.clearPendingRegistrationRequestId(
+        username: username,
+        storeName: storeName,
+        requestId: registrationRequestId,
+      );
       if (mounted) {
         setState(() {
           _showRegister = false;

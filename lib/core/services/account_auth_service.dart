@@ -128,12 +128,15 @@ class AccountAuthCache {
   static const _accountTokenSecureKey = 'account_auth_account_token_v1';
   static const _refreshTokenSecureKey = 'account_auth_refresh_token_v1';
   static const _pendingRefreshRequestKey = 'account_auth_refresh_pending_v1';
+  static const _pendingRegistrationIntentPrefix = 'account_auth_registration_intent_v1_';
   static const _pendingPasswordChangeKey = 'account_password_change_pending_v1';
   static const _legacySecretMigrationMarkerKey =
       'account_auth_secret_migration_pending_v1';
   static final Random _requestIdRandom = Random.secure();
   static Future<void> _credentialMutationTail = Future<void>.value();
   static final Map<String, Future<String>> _pendingRefreshRequestIds =
+      <String, Future<String>>{};
+  static final Map<String, Future<String>> _pendingRegistrationRequestIds =
       <String, Future<String>>{};
 
   static Future<T> _serializeCredentialMutation<T>(
@@ -402,6 +405,76 @@ class AccountAuthCache {
         cache.branchId,
         sha256.convert(utf8.encode(cache.refreshToken)).toString(),
       ]);
+
+  static String _registrationScope(String username, String storeName) =>
+      jsonEncode(<String>[
+        username.trim().toLowerCase(),
+        storeName.trim().toLowerCase(),
+      ]);
+
+  static String _registrationIntentKey(String scope) =>
+      '$_pendingRegistrationIntentPrefix${sha256.convert(utf8.encode(scope))}';
+
+  /// Returns the durable, nonsecret operation ID for the current registration
+  /// intent. It remains until the remote receipt has been projected locally.
+  static Future<String> pendingRegistrationRequestId({
+    required String username,
+    required String storeName,
+  }) async {
+    final scope = _registrationScope(username, storeName);
+    final key = _registrationIntentKey(scope);
+    final raw = LocalDatabaseService.getString(key);
+    if (raw != null && raw.trim().isNotEmpty) {
+      try {
+        final stored = jsonDecode(raw) as Map<String, dynamic>;
+        if (stored['scope'] == scope &&
+            (stored['requestId'] ?? '').toString().isNotEmpty) {
+          return stored['requestId'].toString();
+        }
+      } catch (_) {
+        // Replace malformed nonsecret intent metadata with a fresh operation ID.
+      }
+    }
+    final pending = _pendingRegistrationRequestIds[scope];
+    if (pending != null) return pending;
+    late final Future<String> created;
+    created = _persistRegistrationRequestId(scope).whenComplete(() {
+      if (identical(_pendingRegistrationRequestIds[scope], created)) {
+        _pendingRegistrationRequestIds.remove(scope);
+      }
+    });
+    _pendingRegistrationRequestIds[scope] = created;
+    return created;
+  }
+
+  static Future<String> _persistRegistrationRequestId(String scope) async {
+    final requestId = 'registration-${DateTime.now().microsecondsSinceEpoch}-'
+        '${_requestIdRandom.nextInt(1 << 32).toRadixString(16)}';
+    await LocalDatabaseService.setString(
+      _registrationIntentKey(scope),
+      jsonEncode(<String, String>{'scope': scope, 'requestId': requestId}),
+    );
+    return requestId;
+  }
+
+  static Future<void> clearPendingRegistrationRequestId({
+    required String username,
+    required String storeName,
+    required String requestId,
+  }) async {
+    final scope = _registrationScope(username, storeName);
+    final key = _registrationIntentKey(scope);
+    final raw = LocalDatabaseService.getString(key);
+    if (raw == null || raw.trim().isEmpty) return;
+    try {
+      final stored = jsonDecode(raw) as Map<String, dynamic>;
+      if (stored['scope'] == scope && stored['requestId'] == requestId) {
+        await LocalDatabaseService.deleteString(key);
+      }
+    } catch (_) {
+      // Keep malformed metadata visible for a later explicit recovery attempt.
+    }
+  }
 
   static Map<String, dynamic>? _readPendingRefreshRequest() {
     final raw = LocalDatabaseService.getString(_pendingRefreshRequestKey);
@@ -774,6 +847,7 @@ class AccountAuthService {
     required String password,
     required String fullName,
     required String storeName,
+    required String requestId,
   }) async {
     final response = await _client.post(
       _endpoint('/api/auth/register'),
@@ -784,6 +858,7 @@ class AccountAuthService {
         'fullName': fullName.trim(),
         'storeName': storeName.trim().toLowerCase(),
         'trialDays': 14,
+        'requestId': requestId.trim(),
       }),
     );
     return _decode(response);
