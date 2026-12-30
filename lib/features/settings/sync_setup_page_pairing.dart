@@ -249,7 +249,26 @@ extension _SyncSetupPairing on _SyncSetupPageState {
           );
           return;
         }
+        pendingReceiptJson = existingPending;
+      } else {
+        pendingReceiptJson = jsonEncode(<String, Object?>{
+          'version': 1,
+          'status': 'claim_pending',
+          'createdAt': DateTime.now().toUtc().toIso8601String(),
+          'storeId': previousIdentity.storeId,
+          'branchId': previousIdentity.branchId,
+          'deviceId': previousIdentity.deviceId,
+          'codeFingerprint': codeFingerprint,
+        });
       }
+      // Persist the stable, nonsecret claim intent before the request leaves
+      // this device. A process loss or unknown response can then only replay
+      // this same fingerprint; a different code remains blocked for
+      // reconciliation with the pairing authority.
+      await LocalDatabaseService.setString(
+        _pendingDirectPairingKey,
+        pendingReceiptJson!,
+      );
       final pairingEngine = UnifiedSyncFactory.directEngine(widget.store);
       final claim = await pairingEngine.claimPairingCode(code,
           onProgress: (value, label) {
@@ -262,16 +281,10 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         return;
       }
       provisionalPairingCreated = true;
-      pendingReceiptJson = jsonEncode(<String, Object?>{
-        'version': 1,
-        'status': 'pending_reconciliation',
-        'createdAt': DateTime.now().toUtc().toIso8601String(),
-        'storeId': previousIdentity.storeId,
-        'branchId': previousIdentity.branchId,
-        'deviceId': previousIdentity.deviceId,
-        'hostDeviceId': claim.identity?.hostDeviceId ?? '',
-        'codeFingerprint': codeFingerprint,
-      });
+      final pending = jsonDecode(pendingReceiptJson!) as Map<String, dynamic>;
+      pending['status'] = 'remote_claim_confirmed_snapshot_pending';
+      pending['hostDeviceId'] = claim.identity?.hostDeviceId ?? '';
+      pendingReceiptJson = jsonEncode(pending);
       await LocalDatabaseService.setString(
         _pendingDirectPairingKey,
         pendingReceiptJson!,

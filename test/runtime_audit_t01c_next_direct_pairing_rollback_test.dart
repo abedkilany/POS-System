@@ -21,5 +21,15 @@ void main() {
     expect(source, contains('pairing.host_device_id'));
     expect(source, contains('deviceRows[0].device_token'));
     expect(source, contains('pending reconciliation'));
+
+    final page = File('lib/features/settings/sync_setup_page_pairing.dart')
+        .readAsStringSync();
+    expect(page, contains("'status': 'claim_pending'"));
+    expect(page, contains("'codeFingerprint': codeFingerprint"));
+    expect(page, contains('existingPending.isNotEmpty'));
+    expect(
+      page.indexOf('await LocalDatabaseService.setString('),
+      lessThan(page.indexOf('pairingEngine.claimPairingCode(code')),
+    );
   });
 }

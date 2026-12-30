@@ -112,6 +112,7 @@ void main() {
       const pairingCode = 'R17W3AUX069FAIL0001';
       final claims = <Map<String, dynamic>>[];
       final registeredDevices = <String, String>{};
+      Map<String, dynamic>? pendingReceiptAtClaim;
       final relayRequests = <String>[];
       final servedOrdinals = <int>[];
       var manifestCount = 0;
@@ -184,6 +185,11 @@ void main() {
           return;
         }
         if (request.uri.path == '/api/sync/pairing/claim') {
+          pendingReceiptAtClaim = jsonDecode(
+            LocalDatabaseService.getString(
+              'direct_pairing_pending_reconciliation_v1',
+            ),
+          ) as Map<String, dynamic>;
           final body = jsonDecode(await request.transform(utf8.decoder).join())
               as Map<String, dynamic>;
           claims.add(body);
@@ -272,6 +278,12 @@ void main() {
         'First Host snapshot product',
       );
       expect(claims, hasLength(1));
+      expect(pendingReceiptAtClaim, isNotNull);
+      expect(pendingReceiptAtClaim!['status'], 'claim_pending');
+      expect(pendingReceiptAtClaim!.containsKey('code'), isFalse);
+      expect(pendingReceiptAtClaim!['storeId'], identityBefore.storeId);
+      expect(pendingReceiptAtClaim!['branchId'], identityBefore.branchId);
+      expect(pendingReceiptAtClaim!['deviceId'], identityBefore.deviceId);
       expect(registeredDevices, hasLength(1));
       expect(_stable(fixture.store.runtime.identity.toJson()),
           _stable(identityBefore.toJson()));
@@ -291,7 +303,10 @@ void main() {
           'direct_pairing_pending_reconciliation_v1',
         ),
       ) as Map<String, dynamic>;
-      expect(pendingReceipt['status'], 'pending_reconciliation');
+      expect(
+        pendingReceipt['status'],
+        'remote_claim_confirmed_snapshot_pending',
+      );
       expect(pendingReceipt['storeId'], identityBefore.storeId);
       expect(pendingReceipt['branchId'], identityBefore.branchId);
       expect(pendingReceipt['deviceId'], identityBefore.deviceId);
@@ -308,6 +323,19 @@ void main() {
         hasLength(1),
         reason: 'a new claim is blocked while the prior claim is pending',
       );
+      await tester.enterText(codeField, pairingCode);
+      await tester.tap(button);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(seconds: 5)),
+      );
+      expect(
+        claims,
+        hasLength(2),
+        reason: 'same-code retry reconciles the original claim intent',
+      );
+      expect(registeredDevices, hasLength(1));
+      expect(registeredDevices.values.single,
+          'r17-w3-aux069-provisional-token');
       final importedProduct = await tester.runAsync(() => fixture.database
           .customSelect(
             'SELECT payload_json FROM products WHERE id = ?',
