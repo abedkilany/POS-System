@@ -18,14 +18,18 @@ Future<Map<String, Object?>> _durableTransferState(M03Fixture fixture) async {
     'app_identity_v1',
     'host_transfer_approved_device_v1',
   ]) {
-    final settingsRow = await fixture.database.customSelect(
+    final settingsRow = await fixture.database
+        .customSelect(
       'SELECT value FROM settings WHERE key = ?',
       variables: <Variable<Object>>[Variable<String>(key)],
-    ).getSingleOrNull();
-    final mirrorRow = await fixture.database.customSelect(
+        )
+        .getSingleOrNull();
+    final mirrorRow = await fixture.database
+        .customSelect(
       'SELECT value FROM local_key_values WHERE key = ?',
       variables: <Variable<Object>>[Variable<String>(key)],
-    ).getSingleOrNull();
+        )
+        .getSingleOrNull();
     result['settings:$key'] = settingsRow?.read<String>('value');
     result['mirror:$key'] = mirrorRow?.read<String>('value');
   }
@@ -90,38 +94,46 @@ void main() {
 
       await fixture.database.customStatement('''
         CREATE TRIGGER r17_sys020_abort_identity
-        BEFORE INSERT ON settings
+        BEFORE INSERT ON local_key_values
         WHEN NEW.key = 'app_identity_v1'
         BEGIN SELECT RAISE(ABORT, 'R17 SYS-020 identity persistence fault'); END
       ''');
       try {
         await expectLater(
           fixture.store.sync.activateApprovedHostTransfer(),
-          throwsA(predicate<Object>((error) =>
-              error.toString().contains('R17 SYS-020 identity persistence fault'))),
+          throwsA(
+            predicate<Object>(
+              (error) => error.toString().contains(
+                'R17 SYS-020 identity persistence fault',
+              ),
+            ),
+          ),
         );
 
-        // The remote activation ACK succeeded, then the implementation changes
-        // its runtime identity before the first local write. The witness records
-        // the concrete split: in-memory Host, durable Client, retained marker,
-        // and unchanged durable outbox.
-        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
+        // A local transaction failure leaves the runtime and durable identity
+        // at the Client preimage and rolls back the receipt and outbox together.
+        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
         expect(
           LocalDatabaseService.getString('host_transfer_approved_device_v1'),
           deviceId,
         );
         expect(await _durableTransferState(fixture), durableBefore);
 
-        final durableIdentityRow = await fixture.database.customSelect(
-          "SELECT value FROM settings WHERE key = 'app_identity_v1'",
-        ).getSingle();
+        final durableIdentityRow = await fixture.database
+            .customSelect(
+              "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+            )
+            .getSingle();
         final durableIdentity = AppIdentity.fromJson(
           jsonDecode(durableIdentityRow.read<String>('value'))
               as Map<String, dynamic>,
         );
         expect(durableIdentity.deviceRole, DeviceRole.client);
         expect(durableIdentity.hostDeviceId, identityBefore.hostDeviceId);
-        expect(_stableIdentity(durableIdentity), _stableIdentity(identityBefore));
+        expect(
+          _stableIdentity(durableIdentity),
+          _stableIdentity(identityBefore),
+        );
 
         final settingsActions = File(
           'lib/features/settings/settings_page_sync_pairing_actions.dart',
@@ -140,7 +152,10 @@ void main() {
         );
         expect(remoteActivation, greaterThanOrEqualTo(0));
         expect(localActivation, greaterThan(remoteActivation));
-        expect(activationAction, contains('if (direct.apiBaseUrl.trim().isNotEmpty)'));
+        expect(
+          activationAction,
+          contains('if (direct.apiBaseUrl.trim().isNotEmpty)'),
+        );
       } finally {
         await fixture.database.customStatement(
           'DROP TRIGGER IF EXISTS r17_sys020_abort_identity',

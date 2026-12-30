@@ -16,6 +16,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
           _lanHostController.text = addresses.first;
         }
       });
+    } catch (error) {
+      SyncDiagnosticsLog.add('[SYNC_TRACE] hostIpRefresh:failed $error');
     } finally {
       if (mounted) setState(() => _detectingHostIp = false);
     }
@@ -36,8 +38,9 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
           : _lanHostController.text.trim(),
       port: _lanPort,
     );
-    final result = await _lanEngine(current)
-        .createPairingCode(ttlMinutes: _pairingCodeLifetime.inMinutes);
+    final result = await _lanEngine(
+      current,
+    ).createPairingCode(ttlMinutes: _pairingCodeLifetime.inMinutes);
     if (!result.ok) {
       throw StateError(localizeRuntimeMessage(result.message, tr));
     }
@@ -49,14 +52,17 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     _latestLanPairingConsumed = false;
     _showLanPairingCode = true;
     await LocalDatabaseService.setString(
-        _lanPairingExpiryStorageKey, expiresAt.toIso8601String());
+      _lanPairingExpiryStorageKey,
+      expiresAt.toIso8601String(),
+    );
     if (mounted) setState(() => _status = tr.text('lan_pairing_code_created'));
   }
 
   void _loadActivePairingCodes() {
     final now = DateTime.now();
     final lanExpiry = DateTime.tryParse(
-        LocalDatabaseService.getString(_lanPairingExpiryStorageKey) ?? '');
+      LocalDatabaseService.getString(_lanPairingExpiryStorageKey) ?? '',
+    );
     if (_lanTokenController.text.trim().isNotEmpty &&
         lanExpiry != null &&
         lanExpiry.isAfter(now)) {
@@ -67,10 +73,13 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     final directCode =
         LocalDatabaseService.getString(_directPairingCodeStorageKey) ?? '';
     if (directCode.trim().isNotEmpty) {
+      _directPairingStatusGeneration++;
+      _directPairingStatusInFlight = false;
       _latestDirectPairingCode = directCode.trim();
     }
     final directExpiry = DateTime.tryParse(
-        LocalDatabaseService.getString(_directPairingExpiryStorageKey) ?? '');
+      LocalDatabaseService.getString(_directPairingExpiryStorageKey) ?? '',
+    );
     if (directCode.trim().isNotEmpty &&
         directExpiry != null &&
         directExpiry.isAfter(now)) {
@@ -130,7 +139,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     _latestDirectPairingInvalid = false;
     unawaited(LocalDatabaseService.deleteString(_directPairingCodeStorageKey));
     unawaited(
-        LocalDatabaseService.deleteString(_directPairingExpiryStorageKey));
+      LocalDatabaseService.deleteString(_directPairingExpiryStorageKey),
+    );
   }
 
   String _countdownText(DateTime? expiresAt) {
@@ -164,15 +174,27 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
 
   Future<void> _refreshDirectPairingStatus() async {
     final code = _latestDirectPairingCode.trim();
-    if (code.isEmpty || !widget.store.runtime.identity.isHost) return;
+    if (code.isEmpty ||
+        _directPairingStatusInFlight ||
+        !widget.store.runtime.identity.isHost)
+      return;
     final settings = _directSettings(enabled: true);
     if (!settings.isConfigured) return;
-    final result =
-        await _controlPlaneService().pairingCodeStatus(settings, code);
-    if (!mounted || !result.ok) return;
+    final generation = ++_directPairingStatusGeneration;
+    _directPairingStatusInFlight = true;
+    try {
+      final result = await _controlPlaneService().pairingCodeStatus(
+        settings,
+        code,
+      );
+      if (!mounted ||
+          generation != _directPairingStatusGeneration ||
+          code != _latestDirectPairingCode.trim() ||
+          !result.ok)
+        return;
     if (result.status == 'consumed') {
       await _adoptConsumedDirectPairingDevice(result);
-      if (!mounted) return;
+        if (!mounted || generation != _directPairingStatusGeneration) return;
     }
     setState(() {
       if (result.status == 'consumed') {
@@ -189,16 +211,26 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
         _latestDirectPairingExpiresAt = result.expiresAt;
       }
     });
+    } catch (error) {
+      SyncDiagnosticsLog.add('[SYNC_TRACE] directPairingStatus:failed $error');
+    } finally {
+      if (generation == _directPairingStatusGeneration) {
+        _directPairingStatusInFlight = false;
+      }
+    }
   }
 
   Future<void> _adoptConsumedDirectPairingDevice(
-      DirectPairingStatusResult result) async {
+    DirectPairingStatusResult result,
+  ) async {
+    if (!widget.store.security.hasPermission(AppPermission.syncManage)) return;
     final clientDeviceId = result.claimedByDeviceId.trim();
     if (clientDeviceId.isEmpty || !widget.store.runtime.identity.isHost) return;
 
     final hostDeviceId = widget.store.sync.deviceId.trim();
-    final current =
-        LanSyncSettings.load().withMigratedHostRegistry(hostDeviceId);
+    final current = LanSyncSettings.load().withMigratedHostRegistry(
+      hostDeviceId,
+    );
     final updated = current.withDirectPairedHostRegistryDevice(
       hostDeviceId: hostDeviceId,
       clientDeviceId: clientDeviceId,
@@ -228,15 +260,21 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
 
   Future<void> _requestHostTransfer() => _run(() async {
         await widget.store.sync.requestHostTransfer(
-            reason: tr.text('user_requested_host_role_reason'));
+      reason: tr.text('user_requested_host_role_reason'),
+    );
         final direct = _directSettings(enabled: true);
         if (direct.apiBaseUrl.trim().isNotEmpty) {
-          await _controlPlaneService().requestHostTransfer(direct,
-              reason: tr.text('user_requested_host_role_reason'));
+      await _controlPlaneService().requestHostTransfer(
+        direct,
+        reason: tr.text('user_requested_host_role_reason'),
+      );
         }
         if (mounted) {
-          setState(() => _status = tr.format('host_transfer_request_created',
-              {'deviceId': widget.store.sync.deviceId}));
+      setState(
+        () => _status = tr.format('host_transfer_request_created', {
+          'deviceId': widget.store.sync.deviceId,
+        }),
+      );
         }
       });
 
@@ -250,26 +288,31 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
           context: context,
           barrierDismissible: false,
           builder: (dialogContext) => AlertDialog(
-            title: Text(
-                AppLocalizations.of(context).text('approve_host_transfer')),
-            content: Text(AppLocalizations.of(context)
+        title: Text(AppLocalizations.of(context).text('approve_host_transfer')),
+        content: Text(
+          AppLocalizations.of(context)
                 .text('approve_host_transfer_desc')
-                .replaceAll('{deviceId}', deviceId)),
+              .replaceAll('{deviceId}', deviceId),
+        ),
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: Text(AppLocalizations.of(context).text('cancel'))),
+            child: Text(AppLocalizations.of(context).text('cancel')),
+          ),
               FilledButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
-                  child: Text(AppLocalizations.of(context).text('approve'))),
+            child: Text(AppLocalizations.of(context).text('approve')),
+          ),
             ],
           ),
         );
         if (confirmed != true) return;
         final direct = _directSettings(enabled: true);
         if (direct.isConfigured) {
-          final directResult = await _controlPlaneService()
-              .approveHostTransfer(direct, deviceId);
+      final directResult = await _controlPlaneService().approveHostTransfer(
+        direct,
+        deviceId,
+      );
           if (!directResult.ok) {
             throw StateError(localizeRuntimeMessage(directResult.message, tr));
           }
@@ -327,7 +370,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is Map<String, dynamic>) {
-        transport = (decoded['transport'] ??
+        transport =
+            (decoded['transport'] ??
                 decoded['syncType'] ??
                 decoded['type'] ??
                 '')
@@ -337,13 +381,15 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
             .toString()
             .trim();
         port = (decoded['port'] ?? '').toString().trim();
-        apiBaseUrl = (decoded['apiBaseUrl'] ??
+        apiBaseUrl =
+            (decoded['apiBaseUrl'] ??
                 decoded['apiUrl'] ??
                 decoded['controlPlaneApiUrl'] ??
                 '')
             .toString()
             .trim();
-        code = (decoded['pairingCode'] ??
+        code =
+            (decoded['pairingCode'] ??
                 decoded['pairing_code'] ??
                 decoded['code'] ??
                 decoded['token'] ??
@@ -351,19 +397,22 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
                 raw)
             .toString()
             .trim();
-        storeId =
-            (decoded['storeId'] ?? decoded['store_id'] ?? '').toString().trim();
+        storeId = (decoded['storeId'] ?? decoded['store_id'] ?? '')
+            .toString()
+            .trim();
         branchId = (decoded['branchId'] ?? decoded['branch_id'] ?? '')
             .toString()
             .trim();
-        hostDeviceId = (decoded['hostDeviceId'] ??
+        hostDeviceId =
+            (decoded['hostDeviceId'] ??
                 decoded['hostId'] ??
                 decoded['host_id'] ??
                 decoded['host_device_id'] ??
                 '')
             .toString()
             .trim();
-        controlPlaneTenantId = (decoded['controlPlaneTenantId'] ??
+        controlPlaneTenantId =
+            (decoded['controlPlaneTenantId'] ??
                 decoded['tenantId'] ??
                 decoded['tenant_id'] ??
                 '')
@@ -387,9 +436,11 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     );
   }
 
-  void _applyParsedPairingPayload(_ScannedPairingPayload payload,
-      {void Function(VoidCallback fn)? dialogSetState,
-      SyncMode? fallbackMode}) {
+  void _applyParsedPairingPayload(
+    _ScannedPairingPayload payload, {
+    void Function(VoidCallback fn)? dialogSetState,
+    SyncMode? fallbackMode,
+  }) {
     void apply() {
       if (payload.transport.contains('lan')) {
         _clientSyncMode = SyncMode.lanOnly;
@@ -445,12 +496,15 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     }
     if (mismatches.isNotEmpty) {
       throw Exception(
-          tr.format('pairing_data_mismatch', {'items': mismatches.join(', ')}));
+        tr.format('pairing_data_mismatch', {'items': mismatches.join(', ')}),
+      );
     }
   }
 
   void _validateAgainstExistingClientIdentity(
-      AppIdentity before, AppIdentity after) {
+    AppIdentity before,
+    AppIdentity after,
+  ) {
     if (!before.isClient || before.hostDeviceId.trim().isEmpty) return;
     final mismatches = <String>[];
     if (_normalizedPairingId(before.storeId) !=
@@ -466,15 +520,19 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
       mismatches.add(tr.text('host_id_label'));
     }
     if (mismatches.isNotEmpty) {
-      throw Exception(tr.format(
-          'connection_different_store', {'items': mismatches.join(', ')}));
+      throw Exception(
+        tr.format('connection_different_store', {
+          'items': mismatches.join(', '),
+        }),
+      );
     }
   }
 
   Future<void> _scanConnectToStoreQr(
       void Function(VoidCallback fn) setDialogState,
       void Function(SyncMode mode) setDialogMode,
-      SyncMode fallbackMode) async {
+    SyncMode fallbackMode,
+  ) async {
     widget.store.security.requirePermission(AppPermission.syncManage);
     final raw = await Navigator.of(context).push<String>(
       MaterialPageRoute(
@@ -498,8 +556,11 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
         payload.transport.contains('direct')) {
       setDialogMode(SyncMode.directConnected);
     }
-    _applyParsedPairingPayload(payload,
-        dialogSetState: setDialogState, fallbackMode: fallbackMode);
+    _applyParsedPairingPayload(
+      payload,
+      dialogSetState: setDialogState,
+      fallbackMode: fallbackMode,
+    );
   }
 
   Future<void> _scanPairingQr() async {
@@ -530,7 +591,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
   Future<void> _createDirectPairingCode() => _run(() async {
         var stage = 'validate';
         SyncDiagnosticsLog.add(
-            '[SYNC_TRACE] directPairingCode:start device=${widget.store.sync.deviceId}');
+          '[SYNC_TRACE] directPairingCode:start device=${widget.store.sync.deviceId}',
+        );
         try {
           widget.store.security.requirePermission(AppPermission.syncManage);
           final identity = widget.store.runtime.identity;
@@ -589,14 +651,20 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
               result.expiresAt ?? DateTime.now().add(_pairingCodeLifetime);
           stage = 'save_code';
           await LocalDatabaseService.setString(
-              _directPairingCodeStorageKey, result.code);
+            _directPairingCodeStorageKey,
+            result.code,
+          );
           await LocalDatabaseService.setString(
-              _directPairingExpiryStorageKey, expiresAt.toIso8601String());
+            _directPairingExpiryStorageKey,
+            expiresAt.toIso8601String(),
+          );
           await LocalDatabaseService.deleteString(
             _directPairingRequestIdStorageKey,
           );
           if (!mounted) return;
           setState(() {
+            _directPairingStatusGeneration++;
+            _directPairingStatusInFlight = false;
             _latestPairingTransport = 'direct';
             _latestDirectPairingCode = result.code;
             _latestDirectPairingExpiresAt = expiresAt;
@@ -606,10 +674,12 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
             _status = 'Direct pairing code created.';
           });
           SyncDiagnosticsLog.add(
-              '[SYNC_TRACE] directPairingCode:success expiresAt=${expiresAt.toIso8601String()}');
+            '[SYNC_TRACE] directPairingCode:success expiresAt=${expiresAt.toIso8601String()}',
+          );
         } catch (error) {
           SyncDiagnosticsLog.add(
-              '[SYNC_TRACE] directPairingCode:failed stage=$stage error=$error');
+            '[SYNC_TRACE] directPairingCode:failed stage=$stage error=$error',
+          );
           rethrow;
         }
       });
@@ -639,7 +709,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     if (confirmed != true) return;
 
     await _run(() async {
-      final removed = await widget.store.sync.clearLocalOnlyPendingSyncChanges();
+      final removed = await widget.store.sync
+          .clearLocalOnlyPendingSyncChanges();
       if (!mounted) return;
       setState(() {
         _status = removed > 0

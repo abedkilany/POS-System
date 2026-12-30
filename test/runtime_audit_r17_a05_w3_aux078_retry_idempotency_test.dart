@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -31,14 +32,18 @@ Future<void> _waitFor(WidgetTester tester, bool Function() condition) async {
 }
 
 Future<void> _enterSync(WidgetTester tester, M03Fixture fixture) async {
-  await tester.pumpWidget(m03App(Scaffold(
+  await tester.pumpWidget(
+    m03App(
+      Scaffold(
     body: SettingsPage(
       store: fixture.store,
       onLocaleChanged: (_) {},
       onThemeModeChanged: (_) {},
       themeMode: ThemeMode.light,
     ),
-  )));
+      ),
+    ),
+  );
   await tester.pump(const Duration(milliseconds: 100));
   final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
   final syncNav = find.text(tr.text('sync')).first;
@@ -47,7 +52,8 @@ Future<void> _enterSync(WidgetTester tester, M03Fixture fixture) async {
   await tester.pump(const Duration(milliseconds: 350));
   await _waitFor(
     tester,
-    () => SyncDiagnosticsLog.lines.value.any(
+    () =>
+        SyncDiagnosticsLog.lines.value.any(
       (line) =>
           line.contains('directPlanAccess:session ') &&
           line.contains('ok=true') &&
@@ -63,12 +69,14 @@ Future<void> _enterSync(WidgetTester tester, M03Fixture fixture) async {
 
 Future<Map<String, Object?>> _cacheRow(M03Fixture fixture) async {
   await LocalDatabaseService.flushPendingWrites();
-  final row = await fixture.database.customSelect(
+  final row = await fixture.database
+      .customSelect(
     'SELECT key, value FROM local_key_values WHERE key = ?',
     variables: const <Variable<Object>>[
       Variable<String>(AccountAuthCache.key),
     ],
-  ).getSingle();
+      )
+      .getSingle();
   return row.data;
 }
 
@@ -109,7 +117,8 @@ void main() {
             enabled: true,
             apiBaseUrl: 'https://entitlement.invalid',
           ).save();
-          await AccountAuthCache.save(const AccountAuthCache(
+          await AccountAuthCache.save(
+            const AccountAuthCache(
             mode: 'login',
             accountId: 'r17-a05-w3-retry-account',
             storeId: 'ST-M03AUDIT',
@@ -119,15 +128,16 @@ void main() {
             accountToken: _stableAccountToken,
             refreshToken: _stableRefreshToken,
             directSyncEnabled: false,
-          ));
+            ),
+          );
         });
 
         SyncDiagnosticsLog.clear();
         await _enterSync(tester, fixture);
         expect(requests, hasLength(1));
         final afterFirst = await _cacheRow(fixture);
-        final firstCache = jsonDecode(afterFirst['value']! as String)
-            as Map<String, dynamic>;
+        final firstCache =
+            jsonDecode(afterFirst['value']! as String) as Map<String, dynamic>;
         expect(firstCache['directSyncEnabled'], isTrue);
         expect(firstCache['storeId'], 'ST-M03AUDIT');
         expect(firstCache['branchId'], 'BR-M03AUDIT');
@@ -142,8 +152,10 @@ void main() {
         SyncDiagnosticsLog.clear();
         await _enterSync(tester, fixture);
         expect(requests, hasLength(2));
-        expect(requests.map((request) => request.method).toList(),
-            <String>['POST', 'POST']);
+        expect(requests.map((request) => request.method).toList(), <String>[
+          'POST',
+          'POST',
+        ]);
         expect(
           requests.map((request) => request.url.toString()).toList(),
           <String>[
@@ -151,18 +163,46 @@ void main() {
             'https://entitlement.invalid/api/auth/session',
           ],
         );
+        expect(requests.map((request) => jsonDecode(request.body)).toList(), <
+          Map<String, String>
+        >[
+          <String, String>{
+            'refreshToken': _stableRefreshToken,
+            'requestId':
+                'account-refresh-${sha256.convert(utf8.encode(_stableRefreshToken))}',
+          },
+          <String, String>{
+            'refreshToken': _stableRefreshToken,
+            'requestId':
+                'account-refresh-${sha256.convert(utf8.encode(_stableRefreshToken))}',
+          },
+        ]);
+
+        // A separately intended refresh starts from a new prior-token digest
+        // and therefore carries a different, stable request ID.
+        await AccountAuthService().refreshSession(
+          accountToken: _stableAccountToken,
+          refreshToken: 'r17-a05-w3-retry-fresh-intent-token',
+        );
+        expect(requests, hasLength(3));
+        final freshIntent =
+            jsonDecode(requests.last.body) as Map<String, dynamic>;
         expect(
-          requests.map((request) => jsonDecode(request.body)).toList(),
-          <Map<String, String>>[
-            <String, String>{'refreshToken': _stableRefreshToken},
-            <String, String>{'refreshToken': _stableRefreshToken},
-          ],
+          freshIntent['requestId'],
+          isNot(
+            (jsonDecode(requests.first.body)
+                as Map<String, dynamic>)['requestId'],
+          ),
+        );
+        expect(
+          freshIntent['requestId'],
+          'account-refresh-${sha256.convert(utf8.encode('r17-a05-w3-retry-fresh-intent-token'))}',
         );
 
         final afterSecond = await _cacheRow(fixture);
         expect(afterSecond['key'], AccountAuthCache.key);
-        final secondCache = jsonDecode(afterSecond['value']! as String)
-            as Map<String, dynamic>;
+        final secondCache =
+            jsonDecode(afterSecond['value']! as String) as Map<String, dynamic>;
         for (final key in <String>[
           'mode',
           'accountId',
@@ -179,12 +219,18 @@ void main() {
         expect(secondCache.containsKey('adminToken'), isFalse);
         expect(AccountAuthCache.load()?.accountToken, _stableAccountToken);
         expect(AccountAuthCache.load()?.refreshToken, _stableRefreshToken);
-        expect(LocalDatabaseService.getSecureString(_accountTokenKey),
-            _stableAccountToken);
-        expect(LocalDatabaseService.getSecureString(_refreshTokenKey),
-            _stableRefreshToken);
-        expect(LocalDatabaseService.getSecureString(_adminTokenKey),
-            'r17-a05-w3-retry-admin');
+        expect(
+          LocalDatabaseService.getSecureString(_accountTokenKey),
+          _stableAccountToken,
+        );
+        expect(
+          LocalDatabaseService.getSecureString(_refreshTokenKey),
+          _stableRefreshToken,
+        );
+        expect(
+          LocalDatabaseService.getSecureString(_adminTokenKey),
+          'r17-a05-w3-retry-admin',
+        );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();

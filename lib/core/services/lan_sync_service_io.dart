@@ -72,8 +72,9 @@ class HostRegistryDevice {
     return HostRegistryDevice(
       clientDeviceId: clientDeviceId ?? this.clientDeviceId,
       deviceToken: deviceToken ?? this.deviceToken,
-      hostDeviceId:
-          clearHostDeviceId ? '' : (hostDeviceId ?? this.hostDeviceId),
+      hostDeviceId: clearHostDeviceId
+          ? ''
+          : (hostDeviceId ?? this.hostDeviceId),
       deviceName: clearDeviceName ? '' : (deviceName ?? this.deviceName),
       status: status ?? this.status,
       source: source ?? this.source,
@@ -96,12 +97,14 @@ class HostRegistryDevice {
       };
 
   factory HostRegistryDevice.fromJson(Map<String, dynamic> json) {
-    final clientDeviceId =
-        (json['clientDeviceId'] ?? json['deviceId'] ?? '').toString().trim();
+    final clientDeviceId = (json['clientDeviceId'] ?? json['deviceId'] ?? '')
+        .toString()
+        .trim();
     return HostRegistryDevice(
       clientDeviceId: clientDeviceId,
-      deviceToken:
-          (json['deviceToken'] ?? json['token'] ?? '').toString().trim(),
+      deviceToken: (json['deviceToken'] ?? json['token'] ?? '')
+          .toString()
+          .trim(),
       hostDeviceId: (json['hostDeviceId'] ?? '').toString().trim(),
       deviceName: (json['deviceName'] ?? json['name'] ?? '').toString().trim(),
       status: (json['status'] ?? 'active').toString().trim().isEmpty
@@ -122,7 +125,8 @@ class HostRegistryDevice {
     for (final entry in raw.entries) {
       if (entry.value is! Map) continue;
       final device = HostRegistryDevice.fromJson(
-          Map<String, dynamic>.from(entry.value as Map));
+        Map<String, dynamic>.from(entry.value as Map),
+      );
       final id = device.clientDeviceId.trim().isNotEmpty
           ? device.clientDeviceId.trim()
           : '${entry.key}'.trim();
@@ -147,7 +151,8 @@ class HostRegistryDevice {
       final deviceToken = entry.value.trim();
       if (clientDeviceId.isEmpty || deviceToken.isEmpty) continue;
       final current = registry[clientDeviceId];
-      registry[clientDeviceId] = (current ??
+      registry[clientDeviceId] =
+          (current ??
               HostRegistryDevice(
                 clientDeviceId: clientDeviceId,
                 deviceToken: deviceToken,
@@ -246,8 +251,9 @@ class LanSyncSettings {
       mode: mode ?? this.mode,
       secret: secret ?? this.secret,
       pairingCodeExpiresAt: pairingCodeExpiresAt ?? this.pairingCodeExpiresAt,
-      lastPullCursor:
-          clearLastPullCursor ? null : (lastPullCursor ?? this.lastPullCursor),
+      lastPullCursor: clearLastPullCursor
+          ? null
+          : (lastPullCursor ?? this.lastPullCursor),
       lastConnectionAt: clearLastConnectionAt
           ? null
           : (lastConnectionAt ?? this.lastConnectionAt),
@@ -271,8 +277,9 @@ class LanSyncSettings {
         'lastConnectionAt': lastConnectionAt?.toIso8601String(),
         'lastSyncAt': lastSyncAt?.toIso8601String(),
         'pairedDevices': pairedDevices,
-        'hostRegistry':
-            hostRegistry.map((key, value) => MapEntry(key, value.toJson())),
+    'hostRegistry': hostRegistry.map(
+      (key, value) => MapEntry(key, value.toJson()),
+    ),
       };
 
   factory LanSyncSettings.fromJson(Map<String, dynamic> json) {
@@ -284,8 +291,11 @@ class LanSyncSettings {
           : LanSyncDeviceMode.client,
     );
     final pairedDevices = (json['pairedDevices'] is Map)
-        ? Map<String, String>.from((json['pairedDevices'] as Map)
-            .map((key, value) => MapEntry('$key', '$value')))
+        ? Map<String, String>.from(
+            (json['pairedDevices'] as Map).map(
+              (key, value) => MapEntry('$key', '$value'),
+            ),
+          )
         : const <String, String>{};
     final hostRegistry = HostRegistryDevice.migrateFromPairedDevices(
       pairedDevices,
@@ -303,12 +313,15 @@ class LanSyncSettings {
       setupComplete: json['setupComplete'] as bool? ?? false,
       mode: mode,
       secret: json['secret'] as String? ?? '',
-      pairingCodeExpiresAt:
-          DateTime.tryParse(json['pairingCodeExpiresAt']?.toString() ?? ''),
-      lastPullCursor:
-          DateTime.tryParse(json['lastPullCursor'] as String? ?? ''),
-      lastConnectionAt:
-          DateTime.tryParse(json['lastConnectionAt'] as String? ?? ''),
+      pairingCodeExpiresAt: DateTime.tryParse(
+        json['pairingCodeExpiresAt']?.toString() ?? '',
+      ),
+      lastPullCursor: DateTime.tryParse(
+        json['lastPullCursor'] as String? ?? '',
+      ),
+      lastConnectionAt: DateTime.tryParse(
+        json['lastConnectionAt'] as String? ?? '',
+      ),
       lastSyncAt: DateTime.tryParse(json['lastSyncAt'] as String? ?? ''),
       pairedDevices: pairedDevices,
       hostRegistry: hostRegistry,
@@ -350,7 +363,8 @@ class LanSyncSettings {
         ? deviceName.trim()
         : (existing?.deviceName.trim() ?? '');
     final registry = <String, HostRegistryDevice>{...hostRegistry};
-    registry[cleanClientId] = (existing ??
+    registry[cleanClientId] =
+        (existing ??
             HostRegistryDevice(
               clientDeviceId: cleanClientId,
               deviceToken: cleanToken,
@@ -394,7 +408,8 @@ class LanSyncSettings {
     if (rawV2 != null && rawV2.trim().isNotEmpty) {
       try {
         return LanSyncSettings.fromJson(
-            Map<String, dynamic>.from(jsonDecode(rawV2) as Map));
+          Map<String, dynamic>.from(jsonDecode(rawV2) as Map),
+        );
       } catch (_) {}
     }
 
@@ -428,15 +443,19 @@ class LanSyncSettings {
   static String generateSecret() {
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     final random = Random.secure();
-    return List.generate(16, (_) => alphabet[random.nextInt(alphabet.length)])
-        .join();
+    return List.generate(
+      16,
+      (_) => alphabet[random.nextInt(alphabet.length)],
+    ).join();
   }
 
   static String generatePairingCode() {
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     final random = Random.secure();
-    return List.generate(8, (_) => alphabet[random.nextInt(alphabet.length)])
-        .join();
+    return List.generate(
+      8,
+      (_) => alphabet[random.nextInt(alphabet.length)],
+    ).join();
   }
 
   static String generateDeviceToken() {
@@ -471,13 +490,19 @@ class LanSyncResult {
 }
 
 class LanSyncService {
-  LanSyncService(this.store);
+  LanSyncService(this.store) {
+    unawaited(_resumePendingLanWipeAcknowledgement());
+  }
 
+  static const String _wipeReceiptSecureKey =
+      'lan_sync_wipe_completion_receipt_v1';
   static const int _discoveryPort = 8788;
   static const String _discoveryProtocol = 'ventio-lan-discovery-v1';
 
   final SyncSession store;
-  late final UnifiedSyncCoreService _syncCore = UnifiedSyncCoreService(store.sync);
+  late final UnifiedSyncCoreService _syncCore = UnifiedSyncCoreService(
+    store.sync,
+  );
   Map<String, dynamic>? _snapshotTransferCache;
   DateTime? _snapshotTransferCacheAt;
   static HttpServer? _sharedServer;
@@ -501,8 +526,7 @@ class LanSyncService {
     int port = 8787,
     String token = '',
     LanSyncProgressCallback? onProgress,
-  }) =>
-      _repairFromHostSnapshotImpl(
+  }) => _repairFromHostSnapshotImpl(
         host,
         port: port,
         token: token,
@@ -514,8 +538,7 @@ class LanSyncService {
     int port = 8787,
     String token = '',
     LanSyncProgressCallback? onProgress,
-  }) =>
-      _pushPendingOnlyImpl(
+  }) => _pushPendingOnlyImpl(
         host,
         port: port,
         token: token,
@@ -527,8 +550,7 @@ class LanSyncService {
     int port = 8787,
     String token = '',
     LanSyncProgressCallback? onProgress,
-  }) =>
-      _pullChangesOnlyImpl(
+  }) => _pullChangesOnlyImpl(
         host,
         port: port,
         token: token,
@@ -550,13 +572,18 @@ class _LanSnapshotPullTransport implements UnifiedSnapshotChunkPullTransport {
   final int port;
   final String token;
   final String deviceId;
-  final void Function(HttpClientRequest request, String token,
-      {String? deviceId}) attachToken;
+  final void Function(
+    HttpClientRequest request,
+    String token, {
+    String? deviceId,
+  })
+  attachToken;
   final HttpClient Function() newClient;
 
   @override
-  Future<UnifiedSnapshotManifestResponse> requestManifest(
-      {bool force = false}) async {
+  Future<UnifiedSnapshotManifestResponse> requestManifest({
+    bool force = false,
+  }) async {
     final client = newClient();
     try {
       final path = force ? '/snapshot/manifest?force=1' : '/snapshot/manifest';
@@ -566,19 +593,21 @@ class _LanSnapshotPullTransport implements UnifiedSnapshotChunkPullTransport {
       final body = await utf8.decoder.bind(response).join();
       if (response.statusCode != 200) {
         throw StateError(
-            'Snapshot manifest failed: ${response.statusCode} $body');
+          'Snapshot manifest failed: ${response.statusCode} $body',
+        );
       }
       final decoded = Map<String, dynamic>.from(jsonDecode(body) as Map);
       return UnifiedSnapshotManifestResponse(
         manifest: Map<String, dynamic>.from(
-            (decoded['snapshotManifest'] as Map?) ?? const <String, dynamic>{}),
+          (decoded['snapshotManifest'] as Map?) ?? const <String, dynamic>{},
+        ),
         totalChunks: (decoded['totalChunks'] as num?)?.toInt() ?? 0,
         snapshotFormat: decoded['snapshotFormat']?.toString(),
         snapshotVersion: decoded['snapshotVersion'],
         snapshotKind: decoded['snapshotKind']?.toString(),
         syncGeneratedAt: decoded['syncGeneratedAt']?.toString(),
-        syncGeneratedSequence:
-            (decoded['syncGeneratedSequence'] as num?)?.toInt(),
+        syncGeneratedSequence: (decoded['syncGeneratedSequence'] as num?)
+            ?.toInt(),
         hostSnapshotGeneration: decoded['hostSnapshotGeneration']?.toString(),
         snapshotGeneration: decoded['snapshotGeneration']?.toString(),
         hostRestoreCommandId: decoded['hostRestoreCommandId']?.toString(),
@@ -594,13 +623,17 @@ class _LanSnapshotPullTransport implements UnifiedSnapshotChunkPullTransport {
     final client = newClient();
     try {
       final request = await client.get(
-          host.trim(), port, '/snapshot/chunk?ordinal=$ordinal');
+        host.trim(),
+        port,
+        '/snapshot/chunk?ordinal=$ordinal',
+      );
       attachToken(request, token, deviceId: deviceId);
       final response = await request.close();
       final body = await utf8.decoder.bind(response).join();
       if (response.statusCode != 200) {
         throw StateError(
-            'Snapshot chunk ${ordinal + 1} failed: ${response.statusCode} $body');
+          'Snapshot chunk ${ordinal + 1} failed: ${response.statusCode} $body',
+        );
       }
       final decoded = Map<String, dynamic>.from(jsonDecode(body) as Map);
       final chunk = decoded['chunk'];

@@ -90,8 +90,9 @@ class SyncDeviceState {
       lastAppliedHostCursor: clearLastAppliedHostCursor
           ? null
           : (lastAppliedHostCursor ?? this.lastAppliedHostCursor),
-      lastAckCursor:
-          clearLastAckCursor ? null : (lastAckCursor ?? this.lastAckCursor),
+      lastAckCursor: clearLastAckCursor
+          ? null
+          : (lastAckCursor ?? this.lastAckCursor),
       lastAppliedSequence: lastAppliedSequence ?? this.lastAppliedSequence,
       lastAckSequence: lastAckSequence ?? this.lastAckSequence,
       directLastAppliedHostCursor: clearDirectProgress
@@ -109,8 +110,9 @@ class SyncDeviceState {
       lanLastAppliedHostCursor: clearLanProgress
           ? null
           : (lanLastAppliedHostCursor ?? this.lanLastAppliedHostCursor),
-      lanLastAckCursor:
-          clearLanProgress ? null : (lanLastAckCursor ?? this.lanLastAckCursor),
+      lanLastAckCursor: clearLanProgress
+          ? null
+          : (lanLastAckCursor ?? this.lanLastAckCursor),
       lanLastAppliedSequence: clearLanProgress
           ? 0
           : (lanLastAppliedSequence ?? this.lanLastAppliedSequence),
@@ -133,8 +135,8 @@ class SyncDeviceState {
         'lastAckCursor': lastAckCursor?.toIso8601String(),
         'lastAppliedSequence': lastAppliedSequence,
         'lastAckSequence': lastAckSequence,
-        'directLastAppliedHostCursor':
-            directLastAppliedHostCursor?.toIso8601String(),
+    'directLastAppliedHostCursor': directLastAppliedHostCursor
+        ?.toIso8601String(),
         'directLastAckCursor': directLastAckCursor?.toIso8601String(),
         'directLastAppliedSequence': directLastAppliedSequence,
         'directLastAckSequence': directLastAckSequence,
@@ -148,7 +150,9 @@ class SyncDeviceState {
       };
 
   factory SyncDeviceState.fromJson(
-      Map<String, dynamic> json, AppIdentity identity) {
+    Map<String, dynamic> json,
+    AppIdentity identity,
+  ) {
     final activeRaw = (json['activeTransport']?.toString() ?? '').trim();
     return SyncDeviceState(
       deviceId: json['deviceId']?.toString() ?? identity.deviceId,
@@ -156,27 +160,33 @@ class SyncDeviceState {
       branchId: json['branchId']?.toString() ?? identity.branchId,
       hostDeviceId: json['hostDeviceId']?.toString() ?? identity.hostDeviceId,
       activeTransport: _normalizeTransport(
-          activeRaw.isNotEmpty ? activeRaw : identity.activeSyncTransport),
-      lastAppliedHostCursor:
-          DateTime.tryParse(json['lastAppliedHostCursor']?.toString() ?? ''),
+        activeRaw.isNotEmpty ? activeRaw : identity.activeSyncTransport,
+      ),
+      lastAppliedHostCursor: DateTime.tryParse(
+        json['lastAppliedHostCursor']?.toString() ?? '',
+      ),
       lastAckCursor: DateTime.tryParse(json['lastAckCursor']?.toString() ?? ''),
       lastAppliedSequence:
           int.tryParse(json['lastAppliedSequence']?.toString() ?? '') ?? 0,
       lastAckSequence:
           int.tryParse(json['lastAckSequence']?.toString() ?? '') ?? 0,
       directLastAppliedHostCursor: DateTime.tryParse(
-          json['directLastAppliedHostCursor']?.toString() ?? ''),
-      directLastAckCursor:
-          DateTime.tryParse(json['directLastAckCursor']?.toString() ?? ''),
+        json['directLastAppliedHostCursor']?.toString() ?? '',
+      ),
+      directLastAckCursor: DateTime.tryParse(
+        json['directLastAckCursor']?.toString() ?? '',
+      ),
       directLastAppliedSequence:
           int.tryParse(json['directLastAppliedSequence']?.toString() ?? '') ??
               0,
       directLastAckSequence:
           int.tryParse(json['directLastAckSequence']?.toString() ?? '') ?? 0,
-      lanLastAppliedHostCursor:
-          DateTime.tryParse(json['lanLastAppliedHostCursor']?.toString() ?? ''),
-      lanLastAckCursor:
-          DateTime.tryParse(json['lanLastAckCursor']?.toString() ?? ''),
+      lanLastAppliedHostCursor: DateTime.tryParse(
+        json['lanLastAppliedHostCursor']?.toString() ?? '',
+      ),
+      lanLastAckCursor: DateTime.tryParse(
+        json['lanLastAckCursor']?.toString() ?? '',
+      ),
       lanLastAppliedSequence:
           int.tryParse(json['lanLastAppliedSequence']?.toString() ?? '') ?? 0,
       lanLastAckSequence:
@@ -235,10 +245,12 @@ class HostPeerSyncState {
   factory HostPeerSyncState.fromJson(Map<String, dynamic> json) =>
       HostPeerSyncState(
         deviceId: json['deviceId']?.toString() ?? '',
-        lastAppliedHostCursor:
-            DateTime.tryParse(json['lastAppliedHostCursor']?.toString() ?? ''),
-        lastAckCursor:
-            DateTime.tryParse(json['lastAckCursor']?.toString() ?? ''),
+        lastAppliedHostCursor: DateTime.tryParse(
+          json['lastAppliedHostCursor']?.toString() ?? '',
+        ),
+        lastAckCursor: DateTime.tryParse(
+          json['lastAckCursor']?.toString() ?? '',
+        ),
         lastAppliedSequence:
             int.tryParse(json['lastAppliedSequence']?.toString() ?? '') ?? 0,
         lastAckSequence:
@@ -315,12 +327,14 @@ class SyncDeviceStateStore {
       lastAckAt: ackAt ?? current?.lastAckAt,
     );
     _livePeerStatuses[id] = next;
-    peerLiveEvents.add(SyncPeerLiveEvent(
+    peerLiveEvents.add(
+      SyncPeerLiveEvent(
       deviceId: id,
       online: next.online,
       lastAckSequence: next.lastAckSequence,
       lastAckAt: next.lastAckAt,
-    ));
+      ),
+    );
   }
 
   SyncDeviceStateStore._();
@@ -337,7 +351,9 @@ class SyncDeviceStateStore {
     if (raw != null && raw.trim().isNotEmpty) {
       try {
         state = SyncDeviceState.fromJson(
-            jsonDecode(raw) as Map<String, dynamic>, identity);
+          jsonDecode(raw) as Map<String, dynamic>,
+          identity,
+        );
       } catch (_) {
         state = SyncDeviceState.defaults(identity);
       }
@@ -348,13 +364,17 @@ class SyncDeviceStateStore {
     final legacyCursor = _bestLegacyCursor();
     if (state.lastAppliedHostCursor == null && legacyCursor != null) {
       state = state.copyWith(
-          lastAppliedHostCursor: legacyCursor, updatedAt: DateTime.now());
+        lastAppliedHostCursor: legacyCursor,
+        updatedAt: DateTime.now(),
+      );
     }
     return state;
   }
 
   static Future<SyncDeviceState> save(
-      AppIdentity identity, SyncDeviceState state) async {
+    AppIdentity identity,
+    SyncDeviceState state,
+  ) async {
     final normalized = state.copyWith(
       deviceId: identity.deviceId,
       storeId: identity.storeId,
@@ -364,7 +384,9 @@ class SyncDeviceStateStore {
       updatedAt: DateTime.now(),
     );
     await LocalDatabaseService.setString(
-        _stateKey, jsonEncode(normalized.toJson()));
+      _stateKey,
+      jsonEncode(normalized.toJson()),
+    );
     return normalized;
   }
 
@@ -373,8 +395,10 @@ class SyncDeviceStateStore {
 
   /// Clears local client progress so the next Direct/LAN pull can rebuild from
   /// a fresh Host snapshot instead of continuing after an old event sequence.
-  static Future<void> resetClientProgress(AppIdentity identity,
-      {String transport = 'direct'}) async {
+  static Future<void> resetClientProgress(
+    AppIdentity identity, {
+    String transport = 'direct',
+  }) async {
     final current = load(identity);
     final normalizedTransport = _normalizeTransport(transport);
     await save(
@@ -392,17 +416,21 @@ class SyncDeviceStateStore {
         directLastAppliedSequence: normalizedTransport == 'direct'
             ? 0
             : current.directLastAppliedSequence,
-        directLastAckSequence:
-            normalizedTransport == 'direct' ? 0 : current.directLastAckSequence,
+        directLastAckSequence: normalizedTransport == 'direct'
+            ? 0
+            : current.directLastAckSequence,
         lanLastAppliedHostCursor: normalizedTransport == 'lan'
             ? null
             : current.lanLastAppliedHostCursor,
-        lanLastAckCursor:
-            normalizedTransport == 'lan' ? null : current.lanLastAckCursor,
-        lanLastAppliedSequence:
-            normalizedTransport == 'lan' ? 0 : current.lanLastAppliedSequence,
-        lanLastAckSequence:
-            normalizedTransport == 'lan' ? 0 : current.lanLastAckSequence,
+        lanLastAckCursor: normalizedTransport == 'lan'
+            ? null
+            : current.lanLastAckCursor,
+        lanLastAppliedSequence: normalizedTransport == 'lan'
+            ? 0
+            : current.lanLastAppliedSequence,
+        lanLastAckSequence: normalizedTransport == 'lan'
+            ? 0
+            : current.lanLastAckSequence,
         lastSyncTransport: normalizedTransport,
         clearLastAppliedHostCursor: true,
         clearLastAckCursor: true,
@@ -424,8 +452,10 @@ class SyncDeviceStateStore {
 
     if (identity.isHost) {
       for (final peer in loadPeerStates()) {
-        var peerLatest =
-            _latest(peer.lastAckCursor, peer.lastAppliedHostCursor);
+        var peerLatest = _latest(
+          peer.lastAckCursor,
+          peer.lastAppliedHostCursor,
+        );
         peerLatest = _latest(peerLatest, peer.lastSeenAt);
         peerLatest = _latest(peerLatest, peer.updatedAt);
         latest = _latest(latest, peerLatest);
@@ -436,12 +466,14 @@ class SyncDeviceStateStore {
   }
 
   static Future<void> setActiveTransport(
-      AppIdentity identity, String transport) async {
+    AppIdentity identity,
+    String transport,
+  ) async {
     final current = load(identity);
     await save(
         identity,
-        current.copyWith(
-            activeTransport: transport, updatedAt: DateTime.now()));
+      current.copyWith(activeTransport: transport, updatedAt: DateTime.now()),
+    );
   }
 
   static Future<void> recordSyncResult(
@@ -462,10 +494,14 @@ class SyncDeviceStateStore {
         lastSyncTransport: normalizedTransport,
         lastAppliedHostCursor: appliedCursor ?? current.lastAppliedHostCursor,
         lastAckCursor: ackCursor ?? appliedCursor ?? current.lastAckCursor,
-        lastAppliedSequence:
-            _latestInt(current.lastAppliedSequence, appliedSequence),
-        lastAckSequence:
-            _latestInt(current.lastAckSequence, ackSequence ?? appliedSequence),
+        lastAppliedSequence: _latestInt(
+          current.lastAppliedSequence,
+          appliedSequence,
+        ),
+        lastAckSequence: _latestInt(
+          current.lastAckSequence,
+          ackSequence ?? appliedSequence,
+        ),
         directLastAppliedHostCursor: normalizedTransport == 'direct'
             ? (appliedCursor ?? current.directLastAppliedHostCursor)
             : current.directLastAppliedHostCursor,
@@ -477,7 +513,9 @@ class SyncDeviceStateStore {
             : current.directLastAppliedSequence,
         directLastAckSequence: normalizedTransport == 'direct'
             ? _latestInt(
-                current.directLastAckSequence, ackSequence ?? appliedSequence)
+                current.directLastAckSequence,
+                ackSequence ?? appliedSequence,
+              )
             : current.directLastAckSequence,
         lanLastAppliedHostCursor: normalizedTransport == 'lan'
             ? (appliedCursor ?? current.lanLastAppliedHostCursor)
@@ -490,7 +528,9 @@ class SyncDeviceStateStore {
             : current.lanLastAppliedSequence,
         lanLastAckSequence: normalizedTransport == 'lan'
             ? _latestInt(
-                current.lanLastAckSequence, ackSequence ?? appliedSequence)
+                current.lanLastAckSequence,
+                ackSequence ?? appliedSequence,
+              )
             : current.lanLastAckSequence,
         lastSeenAt: online ? DateTime.now() : current.lastSeenAt,
         updatedAt: DateTime.now(),
@@ -521,8 +561,11 @@ class SyncDeviceStateStore {
   /// Returns the cursor that should seed a legacy transport before a sync run.
   /// Direct and LAN keep their own progress markers, but still reuse the same
   /// sync semantics and fallback cursor wiring.
-  static DateTime? cursorForTransport(AppIdentity identity, String transport,
-      DateTime? currentTransportCursor) {
+  static DateTime? cursorForTransport(
+    AppIdentity identity,
+    String transport,
+    DateTime? currentTransportCursor,
+  ) {
     final state = load(identity);
     final normalizedTransport = _normalizeTransport(transport);
     final transportCursor = _transportAppliedCursor(state, normalizedTransport);
@@ -530,30 +573,46 @@ class SyncDeviceStateStore {
   }
 
   static DateTime? lastAppliedCursorForTransport(
-      AppIdentity identity, String transport) {
+    AppIdentity identity,
+    String transport,
+  ) {
     return _transportAppliedCursor(
-        load(identity), _normalizeTransport(transport));
+      load(identity),
+      _normalizeTransport(transport),
+    );
   }
 
   static int lastAppliedSequenceForTransport(
-      AppIdentity identity, String transport) {
+    AppIdentity identity,
+    String transport,
+  ) {
     return _transportAppliedSequence(
-        load(identity), _normalizeTransport(transport));
+      load(identity),
+      _normalizeTransport(transport),
+    );
   }
 
   static DateTime? lastAckCursorForTransport(
-      AppIdentity identity, String transport) {
+    AppIdentity identity,
+    String transport,
+  ) {
     return _transportAckCursor(load(identity), _normalizeTransport(transport));
   }
 
   static int lastAckSequenceForTransport(
-      AppIdentity identity, String transport) {
+    AppIdentity identity,
+    String transport,
+  ) {
     return _transportAckSequence(
-        load(identity), _normalizeTransport(transport));
+      load(identity),
+      _normalizeTransport(transport),
+    );
   }
 
   static DateTime? _transportAppliedCursor(
-      SyncDeviceState state, String transport) {
+    SyncDeviceState state,
+    String transport,
+  ) {
     final normalized = _normalizeTransport(transport);
     final fallbackToLegacy =
         _normalizeTransport(state.lastSyncTransport) == normalized;
@@ -570,7 +629,9 @@ class SyncDeviceStateStore {
   }
 
   static DateTime? _transportAckCursor(
-      SyncDeviceState state, String transport) {
+    SyncDeviceState state,
+    String transport,
+  ) {
     final normalized = _normalizeTransport(transport);
     final fallbackToLegacy =
         _normalizeTransport(state.lastSyncTransport) == normalized;
@@ -587,7 +648,9 @@ class SyncDeviceStateStore {
   }
 
   static int _transportAppliedSequence(
-      SyncDeviceState state, String transport) {
+    SyncDeviceState state,
+    String transport,
+  ) {
     final normalized = _normalizeTransport(transport);
     final fallbackToLegacy =
         _normalizeTransport(state.lastSyncTransport) == normalized;
@@ -629,8 +692,11 @@ class SyncDeviceStateStore {
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
       return decoded
-          .map((item) => HostPeerSyncState.fromJson(
-              Map<String, dynamic>.from(item as Map)))
+          .map(
+            (item) => HostPeerSyncState.fromJson(
+              Map<String, dynamic>.from(item as Map),
+            ),
+          )
           .where((item) => item.deviceId.trim().isNotEmpty)
           .toList();
     } catch (_) {
@@ -651,20 +717,29 @@ class SyncDeviceStateStore {
     final now = DateTime.now();
     final states = loadPeerStates();
     final byId = <String, HostPeerSyncState>{
-      for (final state in states) state.deviceId: state
+      for (final state in states) state.deviceId: state,
     };
     final current = byId[id];
     byId[id] = HostPeerSyncState(
       deviceId: id,
-      lastAppliedHostCursor:
-          _latest(current?.lastAppliedHostCursor, appliedCursor),
-      lastAckCursor:
-          _latest(current?.lastAckCursor, ackCursor ?? appliedCursor),
-      lastAppliedSequence:
-          _latestInt(current?.lastAppliedSequence ?? 0, appliedSequence),
+      lastAppliedHostCursor: _latest(
+        current?.lastAppliedHostCursor,
+        appliedCursor,
+      ),
+      lastAckCursor: _latest(
+        current?.lastAckCursor,
+        ackCursor ?? appliedCursor,
+      ),
+      lastAppliedSequence: _latestInt(
+        current?.lastAppliedSequence ?? 0,
+        appliedSequence,
+      ),
       lastAckSequence: _latestInt(
-          current?.lastAckSequence ?? 0, ackSequence ?? appliedSequence),
-      lastAckAt: (ackCursor != null ||
+        current?.lastAckSequence ?? 0,
+        ackSequence ?? appliedSequence,
+      ),
+      lastAckAt:
+          (ackCursor != null ||
               appliedCursor != null ||
               (ackSequence ?? 0) > 0 ||
               (appliedSequence ?? 0) > 0)
@@ -678,8 +753,11 @@ class SyncDeviceStateStore {
       id,
       online: true,
       ackSequence: _latestInt(
-          current?.lastAckSequence ?? 0, ackSequence ?? appliedSequence),
-      ackAt: (ackCursor != null ||
+        current?.lastAckSequence ?? 0,
+        ackSequence ?? appliedSequence,
+      ),
+      ackAt:
+          (ackCursor != null ||
               appliedCursor != null ||
               (ackSequence ?? 0) > 0 ||
               (appliedSequence ?? 0) > 0)
@@ -695,8 +773,9 @@ class SyncDeviceStateStore {
   static Future<void> removePeerState(String deviceId) async {
     final id = deviceId.trim();
     if (id.isEmpty) return;
-    final states =
-        loadPeerStates().where((state) => state.deviceId != id).toList();
+    final states = loadPeerStates()
+        .where((state) => state.deviceId != id)
+        .toList();
     await LocalDatabaseService.setString(
       _hostPeerStatesKey,
       jsonEncode(states.map((item) => item.toJson()).toList()),
@@ -705,7 +784,8 @@ class SyncDeviceStateStore {
 
   static DateTime? _bestLegacyCursor() {
     final direct = DateTime.tryParse(
-        LocalDatabaseService.getString(_remoteCursorKey) ?? '');
+      LocalDatabaseService.getString(_remoteCursorKey) ?? '',
+    );
     DateTime? lan;
     final rawLan = LocalDatabaseService.getString(_lanSettingsKey);
     if (rawLan != null && rawLan.trim().isNotEmpty) {
@@ -748,16 +828,21 @@ class ClientSuspensionStateStore {
         _reasonKey,
         reason.trim().isEmpty
             ? 'This device has been suspended by the Host.'
-            : reason.trim());
+          : reason.trim(),
+    );
     await LocalDatabaseService.setString(
-        _updatedAtKey, DateTime.now().toIso8601String());
+      _updatedAtKey,
+      DateTime.now().toIso8601String(),
+    );
   }
 
   static Future<void> clear() async {
     await LocalDatabaseService.setString(_suspendedKey, 'false');
     await LocalDatabaseService.setString(_reasonKey, '');
     await LocalDatabaseService.setString(
-        _updatedAtKey, DateTime.now().toIso8601String());
+      _updatedAtKey,
+      DateTime.now().toIso8601String(),
+    );
   }
 }
 
@@ -773,6 +858,8 @@ class SyncDeviceAccessStore {
       'sync_monitoring_wipe_pending_devices_v1';
   static const String _wipePendingDeviceTokensKey =
       'sync_monitoring_wipe_pending_device_tokens_v1';
+  static const String _wipePendingCommandIdsKey =
+      'sync_monitoring_wipe_pending_command_ids_v1';
 
   static Set<String> suspendedDeviceIds() => _loadSet(_suspendedDevicesKey);
   static Set<String> deletedDeviceIds() => _loadSet(_deletedDevicesKey);
@@ -789,6 +876,8 @@ class SyncDeviceAccessStore {
       _loadMap(_deletedDeviceTokensKey);
   static Map<String, String> wipePendingDeviceTokens() =>
       _loadMap(_wipePendingDeviceTokensKey);
+  static Map<String, String> wipePendingCommandIds() =>
+      _loadMap(_wipePendingCommandIdsKey);
 
   static bool deletedTokenMatches(String deviceId, String token) {
     final id = deviceId.trim();
@@ -816,21 +905,33 @@ class SyncDeviceAccessStore {
     await _saveSet(_suspendedDevicesKey, suspended);
   }
 
-  static Future<void> markWipePending(String deviceId,
-      {String deviceToken = ''}) async {
+  static Future<void> markWipePending(
+    String deviceId, {
+    String deviceToken = '',
+    String commandId = '',
+  }) async {
     final id = deviceId.trim();
     if (id.isEmpty) return;
     final pending = wipePendingDeviceIds()..add(id);
     final suspended = suspendedDeviceIds()..remove(id);
     final tokens = wipePendingDeviceTokens();
     if (deviceToken.trim().isNotEmpty) tokens[id] = deviceToken.trim();
+    final commandIds = wipePendingCommandIds();
+    commandIds[id] = commandIds[id]?.trim().isNotEmpty == true
+        ? commandIds[id]!.trim()
+        : (commandId.trim().isNotEmpty
+              ? commandId.trim()
+              : 'lan-wipe-$id-${DateTime.now().microsecondsSinceEpoch}');
     await _saveSet(_wipePendingDevicesKey, pending);
     await _saveSet(_suspendedDevicesKey, suspended);
     await _saveMap(_wipePendingDeviceTokensKey, tokens);
+    await _saveMap(_wipePendingCommandIdsKey, commandIds);
   }
 
-  static Future<void> markDeleted(String deviceId,
-      {String deviceToken = ''}) async {
+  static Future<void> markDeleted(
+    String deviceId, {
+    String deviceToken = '',
+  }) async {
     final id = deviceId.trim();
     if (id.isEmpty) return;
     final deleted = deletedDeviceIds()..add(id);
@@ -838,12 +939,14 @@ class SyncDeviceAccessStore {
     final suspended = suspendedDeviceIds()..remove(id);
     final tokens = deletedDeviceTokens();
     final pendingTokens = wipePendingDeviceTokens()..remove(id);
+    final commandIds = wipePendingCommandIds()..remove(id);
     if (deviceToken.trim().isNotEmpty) tokens[id] = deviceToken.trim();
     await _saveSet(_deletedDevicesKey, deleted);
     await _saveSet(_wipePendingDevicesKey, pending);
     await _saveSet(_suspendedDevicesKey, suspended);
     await _saveMap(_deletedDeviceTokensKey, tokens);
     await _saveMap(_wipePendingDeviceTokensKey, pendingTokens);
+    await _saveMap(_wipePendingCommandIdsKey, commandIds);
   }
 
   static Future<void> clearWipePending(String deviceId) async {
@@ -851,8 +954,10 @@ class SyncDeviceAccessStore {
     if (id.isEmpty) return;
     final pending = wipePendingDeviceIds()..remove(id);
     final tokens = wipePendingDeviceTokens()..remove(id);
+    final commandIds = wipePendingCommandIds()..remove(id);
     await _saveSet(_wipePendingDevicesKey, pending);
     await _saveMap(_wipePendingDeviceTokensKey, tokens);
+    await _saveMap(_wipePendingCommandIdsKey, commandIds);
   }
 
   static Set<String> _loadSet(String key) {
@@ -870,10 +975,8 @@ class SyncDeviceAccessStore {
   }
 
   static Future<void> _saveSet(String key, Set<String> ids) {
-    final normalized = ids
-        .map((item) => item.trim())
-        .where((item) => item.isNotEmpty)
-        .toList()
+    final normalized =
+        ids.map((item) => item.trim()).where((item) => item.isNotEmpty).toList()
       ..sort();
     return LocalDatabaseService.setString(key, jsonEncode(normalized));
   }
@@ -883,9 +986,10 @@ class SyncDeviceAccessStore {
     if (raw == null || raw.trim().isEmpty) return <String, String>{};
     try {
       final decoded = Map<String, dynamic>.from(jsonDecode(raw) as Map);
-      return decoded.map((key, value) =>
-          MapEntry(key.toString().trim(), value.toString().trim()))
-        ..removeWhere((key, value) => key.isEmpty || value.isEmpty);
+      return decoded.map(
+        (key, value) =>
+            MapEntry(key.toString().trim(), value.toString().trim()),
+      )..removeWhere((key, value) => key.isEmpty || value.isEmpty);
     } catch (_) {
       return <String, String>{};
     }

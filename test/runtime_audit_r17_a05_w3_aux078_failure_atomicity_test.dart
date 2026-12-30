@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -30,12 +31,14 @@ Future<void> _waitFor(WidgetTester tester, bool Function() condition) async {
 
 Future<String> _rawCache(M03Fixture fixture) async {
   await LocalDatabaseService.flushPendingWrites();
-  final row = await fixture.database.customSelect(
+  final row = await fixture.database
+      .customSelect(
     'SELECT value FROM local_key_values WHERE key = ?',
     variables: const <Variable<Object>>[
       Variable<String>(AccountAuthCache.key),
     ],
-  ).getSingle();
+      )
+      .getSingle();
   return row.read<String>('value');
 }
 
@@ -69,7 +72,8 @@ void main() {
             enabled: true,
             apiBaseUrl: 'https://entitlement.invalid',
           ).save();
-          await AccountAuthCache.save(const AccountAuthCache(
+          await AccountAuthCache.save(
+            const AccountAuthCache(
             mode: 'login',
             accountId: 'r17-a05-w3-failure-account',
             storeId: 'ST-M03AUDIT',
@@ -79,7 +83,8 @@ void main() {
             accountToken: 'r17-a05-w3-failure-account-token',
             refreshToken: 'r17-a05-w3-failure-refresh-token',
             directSyncEnabled: true,
-          ));
+            ),
+          );
         });
 
         final beforeRaw = await tester.runAsync(() => _rawCache(fixture));
@@ -107,14 +112,18 @@ void main() {
         });
 
         SyncDiagnosticsLog.clear();
-        await tester.pumpWidget(m03App(Scaffold(
+        await tester.pumpWidget(
+          m03App(
+            Scaffold(
           body: SettingsPage(
             store: fixture.store,
             onLocaleChanged: (_) {},
             onThemeModeChanged: (_) {},
             themeMode: ThemeMode.light,
           ),
-        )));
+            ),
+          ),
+        );
         await tester.pump(const Duration(milliseconds: 100));
         final tr = AppLocalizations.of(
           tester.element(find.byType(SettingsPage)),
@@ -126,27 +135,29 @@ void main() {
 
         await _waitFor(
           tester,
-          () => SyncDiagnosticsLog.lines.value.any(
+          () =>
+              SyncDiagnosticsLog.lines.value.any(
             (line) =>
                 line.contains('directPlanAccess:session ') &&
-                line.contains('ok=false') &&
-                line.contains('allowed=false'),
+                    line.contains('ok=false'),
           ) &&
               SyncDiagnosticsLog.lines.value.any(
                 (line) =>
-                    line.contains('directPlanAccess:refreshFailed') &&
-                    line.contains(
-                      'Direct Sync has been removed. Use LAN or Direct transport.',
-                    ),
+                    line.contains('directPlanAccess:final') &&
+                    line.contains('allowed=unknown'),
               ),
         );
 
         expect(requests, hasLength(1));
         expect(requests.single.method, 'POST');
-        expect(requests.single.url.toString(),
-            'https://entitlement.invalid/api/auth/session');
+        expect(
+          requests.single.url.toString(),
+          'https://entitlement.invalid/api/auth/session',
+        );
         expect(jsonDecode(requests.single.body), <String, String>{
           'refreshToken': 'r17-a05-w3-failure-refresh-token',
+          'requestId':
+              'account-refresh-${sha256.convert(utf8.encode('r17-a05-w3-failure-refresh-token'))}',
         });
 
         await LocalDatabaseService.flushPendingWrites();
@@ -157,6 +168,12 @@ void main() {
         expect(loaded?.refreshToken, 'r17-a05-w3-failure-refresh-token');
         expect(loaded?.adminToken, 'r17-a05-w3-failure-admin');
         expect(loaded?.directSyncEnabled, isTrue);
+        expect(
+          find.text(
+            'Could not verify Direct Sync access. Recheck when online.',
+          ),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();

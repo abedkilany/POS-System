@@ -6,8 +6,10 @@ const _directPairingExpiryStorageKey = 'direct_pairing_expires_at_v1';
 const _pairingCodeLifetime = Duration(minutes: 5);
 
 class _UnifiedSyncSettingsCard extends StatefulWidget {
-  const _UnifiedSyncSettingsCard(
-      {required this.store, this.onSyncSettingsChanged});
+  const _UnifiedSyncSettingsCard({
+    required this.store,
+    this.onSyncSettingsChanged,
+  });
 
   final ApplicationSession store;
   final Future<void> Function()? onSyncSettingsChanged;
@@ -47,6 +49,8 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
   bool _latestDirectPairingConsumed = false;
   bool _latestDirectPairingInvalid = false;
   DateTime? _lastDirectPairingStatusCheck;
+  bool _directPairingStatusInFlight = false;
+  int _directPairingStatusGeneration = 0;
   Timer? _pairingCountdownTimer;
   Timer? _syncAutoSaveTimer;
   String _expectedPairingStoreId = '';
@@ -62,6 +66,7 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
       'direct_initial_snapshot_ready_${widget.store.runtime.identity.storeId}';
 
   bool? _directSyncPlanAllowed;
+  int _directSyncPlanRefreshGeneration = 0;
 
   bool get _directSyncPlanChecking => _directSyncPlanAllowed == null;
   bool get _directSyncPlanDenied => _directSyncPlanAllowed == false;
@@ -89,8 +94,8 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
     _lanIntervalController.text = lan.intervalSeconds.toString();
     _lanTokenController.text = lan.secret.trim();
     _directApiController.text = direct.apiBaseUrl;
-    _directIntervalController.text =
-        LanSyncSettings.defaultIntervalSeconds.toString();
+    _directIntervalController.text = LanSyncSettings.defaultIntervalSeconds
+        .toString();
     for (final controller in [
       _lanHostController,
       _lanPortController,
@@ -137,13 +142,16 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
     final runtimeClientTransport = isHost
         ? identity.activeSyncTransportNormalized
         : _runtimeClientTransport();
-    final lanActive =
-        isHost ? _lanEnabledForHost : runtimeClientTransport == 'lan';
+    final lanActive = isHost
+        ? _lanEnabledForHost
+        : runtimeClientTransport == 'lan';
     final directActive = isHost
         ? _effectiveDirectEnabled
         : (runtimeClientTransport == 'direct' && _directSyncPlanAllowsUi);
     final hostActionLabel = tr.text('sync_now');
-    final pendingCount = isHost ? 0 : widget.store.sync.activeClientPendingCount;
+    final pendingCount = isHost
+        ? 0
+        : widget.store.sync.activeClientPendingCount;
     final allGood = pendingCount == 0 && (lanActive || directActive || !isHost);
 
     return Card(
@@ -166,12 +174,14 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
               _hostChangedNotificationCard(),
             ],
             const SizedBox(height: 14),
-            _syncOverviewCard(context,
+            _syncOverviewCard(
+              context,
                 allGood: allGood,
                 isHost: isHost,
                 lanActive: lanActive,
                 directActive: directActive,
-                pendingCount: pendingCount),
+              pendingCount: pendingCount,
+            ),
             if (!isHost && widget.store.runtime.isSuspendedByHost) ...[
               const SizedBox(height: 14),
               _clientSuspendedWarningCard(context),
@@ -180,10 +190,12 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
             LayoutBuilder(
               builder: (context, constraints) {
                 final compact = constraints.maxWidth < 760;
-                final thisDevice = _thisDeviceCard(context,
+                final thisDevice = _thisDeviceCard(
+                  context,
                     isHost: isHost,
                     lanActive: lanActive,
-                    directActive: directActive);
+                  directActive: directActive,
+                );
 
                 // Clients are paired during first-time setup/login. Once this
                 // settings page is reachable, the Client should not show a
@@ -193,14 +205,19 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
                   return thisDevice;
                 }
 
-                final addDevice = _addDeviceCard(context,
-                    isHost: true, isDirectClient: false);
+                final addDevice = _addDeviceCard(
+                  context,
+                  isHost: true,
+                  isDirectClient: false,
+                );
                 if (compact) {
-                  return Column(children: [
+                  return Column(
+                    children: [
                     thisDevice,
                     const SizedBox(height: 14),
-                    addDevice
-                  ]);
+                      addDevice,
+                    ],
+                  );
                 }
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,10 +230,12 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
               },
             ),
             const SizedBox(height: 14),
-            _syncChannelsCard(context,
+            _syncChannelsCard(
+              context,
                 isHost: isHost,
                 lanActive: lanActive,
-                directActive: directActive),
+              directActive: directActive,
+            ),
             if (isHost) ...[
               const SizedBox(height: 14),
               _advancedSyncCard(context, isHost: isHost),

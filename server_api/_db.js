@@ -21,6 +21,78 @@ const sql = async (strings, ...values) => {
 
 export { sql };
 
+export async function withSqlTransaction(work) {
+  const client = await pool.connect();
+  const txSql = async (strings, ...values) => {
+    let text = '';
+    for (let i = 0; i < strings.length; i++) {
+      text += strings[i];
+      if (i < values.length) text += `$${i + 1}`;
+    }
+    const result = await client.query(text, values);
+    return result.rows;
+  };
+  try {
+    await client.query('BEGIN');
+    const result = await work(txSql);
+    await client.query('COMMIT');
+    return result;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+export function hashRefreshToken(token) {
+  return crypto.createHash('sha256').update(String(token || ''), 'utf8').digest('hex');
+}
+
+function refreshReceiptKey() {
+  return crypto.createHash('sha256')
+    .update(`account-refresh-receipt:${accountSigningSecret()}`, 'utf8')
+    .digest();
+}
+
+export function encryptRefreshReplayResult(value) {
+  const nonce = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', refreshReceiptKey(), nonce);
+  const ciphertext = Buffer.concat([
+    cipher.update(JSON.stringify(value), 'utf8'),
+    cipher.final(),
+  ]);
+  return Buffer.concat([nonce, cipher.getAuthTag(), ciphertext]).toString('base64');
+}
+
+export function decryptRefreshReplayResult(value) {
+  const encoded = Buffer.from(String(value || ''), 'base64');
+  if (encoded.length < 29) throw new Error('Invalid account refresh receipt.');
+  const nonce = encoded.subarray(0, 12);
+  const tag = encoded.subarray(12, 28);
+  const ciphertext = encoded.subarray(28);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', refreshReceiptKey(), nonce);
+  decipher.setAuthTag(tag);
+  return JSON.parse(Buffer.concat([
+    decipher.update(ciphertext),
+    decipher.final(),
+  ]).toString('utf8'));
+}
+
+export async function ensureAuthRefreshReceiptsTable() {
+  await sql`
+    create table if not exists auth_refresh_replay_receipts (
+      prior_refresh_token_hash text not null,
+      request_id text not null,
+      encrypted_result text not null,
+      expires_at timestamptz not null,
+      created_at timestamptz not null default now(),
+      primary key (prior_refresh_token_hash, request_id)
+    )
+  `;
+  await sql`create index if not exists idx_auth_refresh_receipts_expiry on auth_refresh_replay_receipts (expires_at)`;
+}
+
 const ACCESS_TOKEN_TTL_SECONDS = 15 * 60;
 const REFRESH_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
 
@@ -57,10 +129,6 @@ export async function ensureAuthSessionsTable() {
   await sql`create index if not exists idx_auth_sessions_account on auth_sessions (account_id, revoked_at, expires_at)`;
 }
 
-function hashRefreshToken(token) {
-  return crypto.createHash('sha256').update(String(token || ''), 'utf8').digest('hex');
-}
-
 function signToken(payload, secret) {
   const payloadB64 = Buffer.from(JSON.stringify(payload)).toString('base64url');
   const signature = crypto.createHmac('sha256', secret).update(payloadB64).digest('base64url');
@@ -74,8 +142,9 @@ export async function createAuthSession({
   storeId = '',
   branchId = '',
   accountType = 'store_owner',
+  sqlClient = sql,
 }) {
-  await ensureAuthSessionsTable();
+  if (sqlClient === sql) await ensureAuthSessionsTable();
   const sessionId = `ses_${crypto.randomBytes(18).toString('hex')}`;
   const refreshToken = `ref_${crypto.randomBytes(32).toString('base64url')}`;
   const now = Math.floor(Date.now() / 1000);
@@ -97,7 +166,7 @@ export async function createAuthSession({
     ? signToken({ ...common, type: 'platform_admin' }, adminSigningSecret())
     : '';
   const expiresAt = new Date((now + REFRESH_TOKEN_TTL_SECONDS) * 1000).toISOString();
-  await sql`
+  await sqlClient`
     insert into auth_sessions (id, account_id, refresh_token_hash, expires_at, last_used_at)
     values (${sessionId}, ${accountId}, ${hashRefreshToken(refreshToken)}, ${expiresAt}, now())
   `;

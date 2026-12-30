@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -49,13 +50,10 @@ Future<void> _enterSync(
     ),
   );
   await tester.pump(const Duration(milliseconds: 100));
-  final tr = AppLocalizations.of(
-    tester.element(find.byKey(pageKey)),
-  );
-  final syncNav = find.descendant(
-    of: find.byKey(pageKey),
-    matching: find.text(tr.text('sync')),
-  ).first;
+  final tr = AppLocalizations.of(tester.element(find.byKey(pageKey)));
+  final syncNav = find
+      .descendant(of: find.byKey(pageKey), matching: find.text(tr.text('sync')))
+      .first;
   await tester.ensureVisible(syncNav);
   await tester.tap(syncNav);
   await tester.pump(const Duration(milliseconds: 350));
@@ -63,19 +61,23 @@ Future<void> _enterSync(
 
 Future<Map<String, Object?>> _cacheRow(M03Fixture fixture) async {
   await LocalDatabaseService.flushPendingWrites();
-  final row = await fixture.database.customSelect(
+  final row = await fixture.database
+      .customSelect(
     'SELECT key, value FROM local_key_values WHERE key = ?',
     variables: const <Variable<Object>>[
       Variable<String>(AccountAuthCache.key),
     ],
-  ).getSingle();
+      )
+      .getSingle();
   return row.data;
 }
 
-Finder _directTile() => find.byWidgetPredicate((widget) =>
+Finder _directTile() => find.byWidgetPredicate(
+  (widget) =>
     widget is ExpansionTile &&
     widget.title is Text &&
-    (widget.title as Text).data == 'Direct');
+      (widget.title as Text).data == 'Direct',
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -86,7 +88,6 @@ void main() {
       m03UseWideView(tester);
       final requests = <http.Request>[];
       final firstResponse = Completer<http.Response>();
-      final secondResponse = Completer<http.Response>();
       late M03Fixture fixture;
 
       Future<http.Response> respond(http.Request request) async {
@@ -95,7 +96,6 @@ void main() {
         expect(request.url.path, '/api/auth/session');
         final call = requests.length;
         if (call == 1) return firstResponse.future;
-        if (call == 2) return secondResponse.future;
         return http.Response(
           '{"ok":false,"error":"unexpected extra session refresh"}',
           500,
@@ -118,16 +118,15 @@ void main() {
           );
 
       await http.runWithClient(() async {
-        fixture = (await tester.runAsync(
-          () => M03Fixture.open(),
-        ))!;
+        fixture = (await tester.runAsync(() => M03Fixture.open()))!;
         addTearDown(fixture.close);
         await tester.runAsync(() async {
           await const VpsControlPlaneSettings(
             enabled: true,
             apiBaseUrl: 'https://entitlement.invalid',
           ).save();
-          await AccountAuthCache.save(const AccountAuthCache(
+          await AccountAuthCache.save(
+            const AccountAuthCache(
             mode: 'login',
             accountId: 'r17-a05-w3-account',
             storeId: 'ST-M03AUDIT',
@@ -137,35 +136,47 @@ void main() {
             accountToken: 'r17-a05-w3-old-account-token',
             refreshToken: 'r17-a05-w3-old-refresh-token',
             directSyncEnabled: false,
-          ));
+            ),
+          );
         });
 
         SyncDiagnosticsLog.clear();
-        await _enterSync(tester, fixture, const ValueKey<String>('first-entry'));
+        await _enterSync(
+          tester,
+          fixture,
+          const ValueKey<String>('first-entry'),
+        );
         await _waitFor(tester, () => requests.length == 1);
         expect(requests, hasLength(1));
-        expect(
-          jsonDecode(requests.single.body),
-          <String, String>{'refreshToken': 'r17-a05-w3-old-refresh-token'},
-        );
+        expect(jsonDecode(requests.single.body), <String, String>{
+          'refreshToken': 'r17-a05-w3-old-refresh-token',
+          'requestId':
+              'account-refresh-${sha256.convert(utf8.encode('r17-a05-w3-old-refresh-token'))}',
+        });
 
         // The first Settings entry remains in flight while a fresh entry
         // starts its own entitlement refresh against the same stored token.
-        await _enterSync(tester, fixture, const ValueKey<String>('second-entry'));
-        await _waitFor(tester, () => requests.length == 2);
-        expect(requests, hasLength(2));
+        await _enterSync(
+          tester,
+          fixture,
+          const ValueKey<String>('second-entry'),
+        );
+        await _waitFor(tester, () => requests.length == 1);
+        expect(requests, hasLength(1));
         expect(
           requests.map((request) => jsonDecode(request.body)).toList(),
           equals(<Map<String, String>>[
-            <String, String>{'refreshToken': 'r17-a05-w3-old-refresh-token'},
-            <String, String>{'refreshToken': 'r17-a05-w3-old-refresh-token'},
+            <String, String>{
+              'refreshToken': 'r17-a05-w3-old-refresh-token',
+              'requestId':
+                  'account-refresh-${sha256.convert(utf8.encode('r17-a05-w3-old-refresh-token'))}',
+            },
           ]),
         );
 
-        // Complete the newer entry first, then let the unmounted older entry
-        // finish. Both controlled responses carry the same token pair; server
-        // token-rotation/deduplication semantics remain outside this witness.
-        secondResponse.complete(await success());
+        // Both entries share the same in-flight refresh for the token. The
+        // single controlled reply is published to the mounted entry only.
+        firstResponse.complete(await success());
         await _waitFor(
           tester,
           () => SyncDiagnosticsLog.lines.value.any(
@@ -174,7 +185,6 @@ void main() {
                 line.contains('allowed=true'),
           ),
         );
-        firstResponse.complete(await success());
         await _waitFor(
           tester,
           () =>
@@ -185,7 +195,7 @@ void main() {
         );
         await LocalDatabaseService.flushPendingWrites();
 
-        expect(requests, hasLength(2));
+        expect(requests, hasLength(1));
         expect(
           fixture.store.security.hasPermission(AppPermission.syncManage),
           isTrue,
@@ -201,14 +211,17 @@ void main() {
         expect(tester.widget<Switch>(switchFinder).value, isFalse);
         expect(fixture.store.runtime.identity.isDirectEnabled, isFalse);
 
-        final cacheRows = await fixture.database.customSelect(
+        final cacheRows = await fixture.database
+            .customSelect(
           'SELECT key, value FROM local_key_values WHERE key = ?',
           variables: const <Variable<Object>>[
             Variable<String>(AccountAuthCache.key),
           ],
-        ).get();
+            )
+            .get();
         expect(cacheRows, hasLength(1));
-        final decoded = jsonDecode(cacheRows.single.read<String>('value'))
+        final decoded =
+            jsonDecode(cacheRows.single.read<String>('value'))
             as Map<String, dynamic>;
         expect(decoded['directSyncEnabled'], isTrue);
         expect(decoded['storeId'], 'ST-M03AUDIT');
@@ -218,12 +231,18 @@ void main() {
         expect(decoded.containsKey('adminToken'), isFalse);
         expect(AccountAuthCache.load()?.accountToken, _freshAccountToken);
         expect(AccountAuthCache.load()?.refreshToken, _freshRefreshToken);
-        expect(LocalDatabaseService.getSecureString(_accountTokenKey),
-            _freshAccountToken);
-        expect(LocalDatabaseService.getSecureString(_refreshTokenKey),
-            _freshRefreshToken);
-        expect(LocalDatabaseService.getSecureString(_adminTokenKey),
-            'r17-a05-w3-admin-token');
+        expect(
+          LocalDatabaseService.getSecureString(_accountTokenKey),
+          _freshAccountToken,
+        );
+        expect(
+          LocalDatabaseService.getSecureString(_refreshTokenKey),
+          _freshRefreshToken,
+        );
+        expect(
+          LocalDatabaseService.getSecureString(_adminTokenKey),
+          'r17-a05-w3-admin-token',
+        );
         final durableCache = await _cacheRow(fixture);
         expect(durableCache['key'], AccountAuthCache.key);
         expect(

@@ -14,12 +14,14 @@ Future<Map<String, String>> _durableIdentityMirrors(M03Fixture fixture) async {
   await LocalDatabaseService.flushPendingWrites();
   final result = <String, String>{};
   for (final table in <String>['settings', 'local_key_values']) {
-    final row = await fixture.database.customSelect(
+    final row = await fixture.database
+        .customSelect(
       'SELECT value FROM $table WHERE key = ?',
       variables: const <Variable<Object>>[
         Variable<String>('app_identity_v1'),
       ],
-    ).getSingle();
+        )
+        .getSingle();
     result[table] = row.read<String>('value');
   }
   return result;
@@ -62,11 +64,14 @@ void main() {
           request.response
             ..statusCode = HttpStatus.forbidden
             ..headers.contentType = ContentType.json
-            ..write(jsonEncode(<String, Object?>{
+            ..write(
+              jsonEncode(<String, Object?>{
               'ok': false,
               'wipeRequired': true,
               'action': 'wipe_local_data',
-            }));
+                'wipeCommandId': 'r17-sys044-command-1',
+              }),
+            );
           await request.response.close();
           return;
         }
@@ -74,6 +79,10 @@ void main() {
             request.uri.path == '/device-wipe-ack') {
           final body = await utf8.decoder.bind(request).join();
           acknowledgements.add(jsonDecode(body) as Map<String, dynamic>);
+          expect(
+            fixture.store.runtime.identity.deviceRole,
+            DeviceRole.standalone,
+          );
           request.response
             ..statusCode = HttpStatus.ok
             ..write('{"ok":true}');
@@ -93,8 +102,9 @@ void main() {
       expect(firstResetIdentity.deviceId, isNot(originalIdentity.deviceId));
       for (final raw in firstIdentityMirrors.values) {
         expect(
-          AppIdentity.fromJson(jsonDecode(raw) as Map<String, dynamic>)
-              .toJson(),
+          AppIdentity.fromJson(
+            jsonDecode(raw) as Map<String, dynamic>,
+          ).toJson(),
           firstResetIdentity.toJson(),
         );
       }
@@ -114,20 +124,25 @@ void main() {
       ]);
       expect(acknowledgements[0]['deviceId'], originalIdentity.deviceId);
       expect(acknowledgements[0]['deviceToken'], originalIdentity.deviceToken);
-      expect(acknowledgements[1]['deviceId'], firstResetIdentity.deviceId);
-      expect(acknowledgements[1]['deviceToken'], firstResetIdentity.deviceToken);
+      expect(acknowledgements[0]['commandId'], 'r17-sys044-command-1');
+      expect(acknowledgements[1]['deviceId'], originalIdentity.deviceId);
+      expect(acknowledgements[1]['deviceToken'], originalIdentity.deviceToken);
+      expect(acknowledgements[1]['commandId'], 'r17-sys044-command-1');
       expect(replayResetIdentity.deviceRole, DeviceRole.standalone);
-      expect(replayResetIdentity.deviceId, isNot(firstResetIdentity.deviceId));
+      expect(replayResetIdentity.deviceId, firstResetIdentity.deviceId);
       for (final raw in replayIdentityMirrors.values) {
         expect(
-          AppIdentity.fromJson(jsonDecode(raw) as Map<String, dynamic>)
-              .toJson(),
+          AppIdentity.fromJson(
+            jsonDecode(raw) as Map<String, dynamic>,
+          ).toJson(),
           replayResetIdentity.toJson(),
         );
       }
       expect(fixture.store.catalog.allProductsForDiagnostics, isEmpty);
-      expect(fixture.store.runtime.identity.deviceId,
-          isNot(originalIdentity.deviceId));
+      expect(
+        fixture.store.runtime.identity.deviceId,
+        isNot(originalIdentity.deviceId),
+      );
     },
   );
 }

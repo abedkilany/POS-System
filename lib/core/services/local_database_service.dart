@@ -91,8 +91,7 @@ final Map<String, String> _pendingScalarWrites = <String, String>{};
 final Set<String> _pendingScalarDeletes = <String>{};
 
 final Map<String, List<_PendingBusinessEntityWrite>>
-    _pendingBusinessEntityWrites =
-    <String, List<_PendingBusinessEntityWrite>>{};
+_pendingBusinessEntityWrites = <String, List<_PendingBusinessEntityWrite>>{};
 
 final List<SyncChange> _pendingSyncChanges = <SyncChange>[];
 
@@ -132,8 +131,7 @@ class LocalDatabaseService {
   LocalDatabaseService._();
 
   static final _LocalDatabaseServiceImplementation
-      _localDatabaseServiceImplementation =
-      _LocalDatabaseServiceImplementation();
+  _localDatabaseServiceImplementation = _LocalDatabaseServiceImplementation();
   static const Map<String, String> phase8AccountingSnapshotTables =
       <String, String>{
     'accountingAccounts': 'accounts',
@@ -182,9 +180,7 @@ class LocalDatabaseService {
       _localDatabaseServiceImplementation.clearInMemoryStoreForTesting();
 
   @visibleForTesting
-  static Future<void> useSqliteDatabaseForTesting(
-    VentioDriftDatabase db,
-  ) =>
+  static Future<void> useSqliteDatabaseForTesting(VentioDriftDatabase db) =>
       _localDatabaseServiceImplementation.useSqliteDatabaseForTesting(db);
 
   @visibleForTesting
@@ -227,12 +223,11 @@ class LocalDatabaseService {
       _localDatabaseServiceImplementation.getStockMovementsFromSqlite();
 
   static Future<List<WarehouseInventory>?>
-      getWarehouseInventoriesFromSqlite() => _localDatabaseServiceImplementation
-          .getWarehouseInventoriesFromSqlite();
+  getWarehouseInventoriesFromSqlite() =>
+      _localDatabaseServiceImplementation.getWarehouseInventoriesFromSqlite();
 
   static Future<List<InventoryReconciliation>?>
-      getInventoryReconciliationsFromSqlite() =>
-          _localDatabaseServiceImplementation
+  getInventoryReconciliationsFromSqlite() => _localDatabaseServiceImplementation
               .getInventoryReconciliationsFromSqlite();
 
   static Future<List<Map<String, dynamic>>?> getStockOperationsFromSqlite() =>
@@ -243,12 +238,11 @@ class LocalDatabaseService {
 
   static Future<List<Map<String, dynamic>>?>
       getInventoryBatchBalancesFromSqlite() =>
-          _localDatabaseServiceImplementation
-              .getInventoryBatchBalancesFromSqlite();
+      _localDatabaseServiceImplementation.getInventoryBatchBalancesFromSqlite();
 
   static Future<List<Map<String, dynamic>>?>
-      getInventoryBatchReportFromSqlite() => _localDatabaseServiceImplementation
-          .getInventoryBatchReportFromSqlite();
+  getInventoryBatchReportFromSqlite() =>
+      _localDatabaseServiceImplementation.getInventoryBatchReportFromSqlite();
 
   /// Backward-compatible alias for older callers. The report is now the
   /// complete Unified Batch ledger, not expiry-only.
@@ -258,9 +252,10 @@ class LocalDatabaseService {
   static Future<void> replaceInventoryBatchRowsImmediate({
     required List<Map<String, dynamic>> batches,
     required List<Map<String, dynamic>> balances,
-  }) =>
-      _localDatabaseServiceImplementation.replaceInventoryBatchRowsImmediate(
-          batches: batches, balances: balances);
+  }) => _localDatabaseServiceImplementation.replaceInventoryBatchRowsImmediate(
+    batches: batches,
+    balances: balances,
+  );
 
   static Future<List<Map<String, dynamic>>?>
       getInventoryMigrationAdjustmentsFromSqlite() =>
@@ -273,19 +268,16 @@ class LocalDatabaseService {
 
   static Future<void> replacePhase8AccountingSnapshotRowsImmediate(
     Map<String, List<Map<String, dynamic>>> collections,
-  ) =>
-      _localDatabaseServiceImplementation
+  ) => _localDatabaseServiceImplementation
           .replacePhase8AccountingSnapshotRowsImmediate(collections);
 
   static Future<Map<String, List<Map<String, dynamic>>>>
       getPhase8AccountingDeltaRows(DateTime since) =>
-          _localDatabaseServiceImplementation
-              .getPhase8AccountingDeltaRows(since);
+      _localDatabaseServiceImplementation.getPhase8AccountingDeltaRows(since);
 
   static Future<void> upsertPhase8AccountingSnapshotRowsImmediate(
     Map<String, List<Map<String, dynamic>>> collections,
-  ) =>
-      _localDatabaseServiceImplementation
+  ) => _localDatabaseServiceImplementation
           .upsertPhase8AccountingSnapshotRowsImmediate(collections);
 
   static Future<List<AccountTransaction>?> getAccountTransactionsFromSqlite() =>
@@ -309,8 +301,7 @@ class LocalDatabaseService {
     int limit = 50,
     int offset = 0,
     String sortMode = 'newest',
-  }) =>
-      _localDatabaseServiceImplementation.querySalesFromSqlite(
+  }) => _localDatabaseServiceImplementation.querySalesFromSqlite(
           query: query,
           status: status,
           customerId: customerId,
@@ -318,7 +309,8 @@ class LocalDatabaseService {
           to: to,
           limit: limit,
           offset: offset,
-          sortMode: sortMode);
+    sortMode: sortMode,
+  );
 
   static Future<BusinessQueryPage<SaleSummary>?> querySaleSummariesFromSqlite({
     String query = '',
@@ -329,8 +321,7 @@ class LocalDatabaseService {
     int limit = 50,
     int offset = 0,
     String sortMode = 'newest',
-  }) =>
-      _localDatabaseServiceImplementation.querySaleSummariesFromSqlite(
+  }) => _localDatabaseServiceImplementation.querySaleSummariesFromSqlite(
           query: query,
           status: status,
           customerId: customerId,
@@ -338,22 +329,23 @@ class LocalDatabaseService {
           to: to,
           limit: limit,
           offset: offset,
-          sortMode: sortMode);
+    sortMode: sortMode,
+  );
 
   static Future<Map<String, Object?>?> assistantSalesSummaryFromSqlite({
     required DateTime from,
     required DateTime to,
-  }) =>
-      _localDatabaseServiceImplementation.assistantSalesSummaryFromSqlite(
-          from: from, to: to);
+  }) => _localDatabaseServiceImplementation.assistantSalesSummaryFromSqlite(
+    from: from,
+    to: to,
+  );
 
   static Future<Sale?> getSaleFromSqliteById(String id) =>
       _localDatabaseServiceImplementation.getSaleFromSqliteById(id);
 
   static Future<List<Sale>?> queryEligibleDeliveryNoteSalesFromSqlite({
     int limit = 100,
-  }) =>
-      _localDatabaseServiceImplementation
+  }) => _localDatabaseServiceImplementation
           .queryEligibleDeliveryNoteSalesFromSqlite(limit: limit);
 
   static Future<List<SaleQuotation>?> getSaleQuotationsFromSqlite() =>
@@ -386,8 +378,7 @@ class LocalDatabaseService {
     int limit = 50,
     int offset = 0,
     String sortMode = 'newest',
-  }) =>
-      _localDatabaseServiceImplementation.queryPurchasesFromSqlite(
+  }) => _localDatabaseServiceImplementation.queryPurchasesFromSqlite(
           query: query,
           status: status,
           supplierId: supplierId,
@@ -395,20 +386,22 @@ class LocalDatabaseService {
           to: to,
           limit: limit,
           offset: offset,
-          sortMode: sortMode);
+    sortMode: sortMode,
+  );
 
   static Future<Map<String, Object?>?> assistantPurchaseSummaryFromSqlite({
     required DateTime from,
     required DateTime to,
-  }) =>
-      _localDatabaseServiceImplementation.assistantPurchaseSummaryFromSqlite(
-          from: from, to: to);
+  }) => _localDatabaseServiceImplementation.assistantPurchaseSummaryFromSqlite(
+    from: from,
+    to: to,
+  );
 
   static Future<Map<String, Object?>?> buildPurchasesOverviewFromSqlite({
     DateTime? reference,
-  }) =>
-      _localDatabaseServiceImplementation.buildPurchasesOverviewFromSqlite(
-          reference: reference);
+  }) => _localDatabaseServiceImplementation.buildPurchasesOverviewFromSqlite(
+    reference: reference,
+  );
 
   static Future<Purchase?> getPurchaseFromSqliteById(String id) =>
       _localDatabaseServiceImplementation.getPurchaseFromSqliteById(id);
@@ -420,11 +413,11 @@ class LocalDatabaseService {
     required String storeId,
     String productQuery = '',
     String warehouseQuery = '',
-  }) =>
-      _localDatabaseServiceImplementation.assistantStockBalancesFromSqlite(
+  }) => _localDatabaseServiceImplementation.assistantStockBalancesFromSqlite(
           storeId: storeId,
           productQuery: productQuery,
-          warehouseQuery: warehouseQuery);
+    warehouseQuery: warehouseQuery,
+  );
 
   static Future<Map<String, Object?>?> assistantStockMovementSummaryFromSqlite({
     required String storeId,
@@ -433,15 +426,15 @@ class LocalDatabaseService {
     String productQuery = '',
     String warehouseQuery = '',
     String type = 'all',
-  }) =>
-      _localDatabaseServiceImplementation
+  }) => _localDatabaseServiceImplementation
           .assistantStockMovementSummaryFromSqlite(
               storeId: storeId,
               from: from,
               to: to,
               productQuery: productQuery,
               warehouseQuery: warehouseQuery,
-              type: type);
+        type: type,
+      );
 
   static Future<BusinessQueryPage<StockMovement>?>
       queryStockMovementsFromSqlite({
@@ -455,8 +448,7 @@ class LocalDatabaseService {
     int limit = 50,
     int offset = 0,
     String sortMode = 'newest',
-  }) =>
-          _localDatabaseServiceImplementation.queryStockMovementsFromSqlite(
+  }) => _localDatabaseServiceImplementation.queryStockMovementsFromSqlite(
               query: query,
               type: type,
               productId: productId,
@@ -466,19 +458,20 @@ class LocalDatabaseService {
               reviewed: reviewed,
               limit: limit,
               offset: offset,
-              sortMode: sortMode);
+    sortMode: sortMode,
+  );
 
   static Future<BusinessQueryPage<StockMovement>?> queryWasteLossFromSqlite({
     int limit = 50,
     int offset = 0,
-  }) =>
-      _localDatabaseServiceImplementation.queryWasteLossFromSqlite(
-          limit: limit, offset: offset);
+  }) => _localDatabaseServiceImplementation.queryWasteLossFromSqlite(
+    limit: limit,
+    offset: offset,
+  );
 
   static Future<Map<String, int>?> countStockMovementsAfterByProductFromSqlite(
     Map<String, DateTime> countedAtByProduct,
-  ) =>
-      _localDatabaseServiceImplementation
+  ) => _localDatabaseServiceImplementation
           .countStockMovementsAfterByProductFromSqlite(countedAtByProduct);
 
   static Future<List<BillOfMaterials>?> getBillOfMaterialsFromSqlite() =>
@@ -492,8 +485,7 @@ class LocalDatabaseService {
 
   static Future<List<SupplierProductPrice>?>
       getSupplierProductPricesFromSqlite() =>
-          _localDatabaseServiceImplementation
-              .getSupplierProductPricesFromSqlite();
+      _localDatabaseServiceImplementation.getSupplierProductPricesFromSqlite();
 
   static Future<List<PriceList>?> getPriceListsFromSqlite() =>
       _localDatabaseServiceImplementation.getPriceListsFromSqlite();
@@ -502,24 +494,22 @@ class LocalDatabaseService {
       _localDatabaseServiceImplementation.getProductPricesFromSqlite();
 
   static Future<List<ProductPriceHistoryEntry>?>
-      getProductPriceHistoryFromSqlite({
-    String productId = '',
-    int limit = 200,
-  }) =>
+  getProductPriceHistoryFromSqlite({String productId = '', int limit = 200}) =>
           _localDatabaseServiceImplementation.getProductPriceHistoryFromSqlite(
-              productId: productId, limit: limit);
+        productId: productId,
+        limit: limit,
+      );
 
   static Future<List<ProductPriceOverride>?>
       getProductPriceOverridesFromSqlite() =>
-          _localDatabaseServiceImplementation
-              .getProductPriceOverridesFromSqlite();
+      _localDatabaseServiceImplementation.getProductPriceOverridesFromSqlite();
 
   static Future<List<ProductCost>?> getProductCostsFromSqlite() =>
       _localDatabaseServiceImplementation.getProductCostsFromSqlite();
 
   static Future<List<CostingMethodHistory>?>
-      getCostingMethodHistoryFromSqlite() => _localDatabaseServiceImplementation
-          .getCostingMethodHistoryFromSqlite();
+  getCostingMethodHistoryFromSqlite() =>
+      _localDatabaseServiceImplementation.getCostingMethodHistoryFromSqlite();
 
   static Future<List<InventoryCostLayer>?> getInventoryCostLayersFromSqlite() =>
       _localDatabaseServiceImplementation.getInventoryCostLayersFromSqlite();
@@ -529,43 +519,50 @@ class LocalDatabaseService {
     int limit = 50,
     int offset = 0,
     bool includeWalkIn = false,
-  }) =>
-      _localDatabaseServiceImplementation.queryCustomersFromSqlite(
+  }) => _localDatabaseServiceImplementation.queryCustomersFromSqlite(
           query: query,
           limit: limit,
           offset: offset,
-          includeWalkIn: includeWalkIn);
+    includeWalkIn: includeWalkIn,
+  );
 
   static Future<BusinessQueryPage<Supplier>?> querySuppliersFromSqlite({
     String query = '',
     int limit = 50,
     int offset = 0,
-  }) =>
-      _localDatabaseServiceImplementation.querySuppliersFromSqlite(
-          query: query, limit: limit, offset: offset);
+  }) => _localDatabaseServiceImplementation.querySuppliersFromSqlite(
+    query: query,
+    limit: limit,
+    offset: offset,
+  );
 
   static Future<BusinessQueryPage<Expense>?> queryExpensesFromSqlite({
     String query = '',
     String status = 'all',
     int limit = 50,
     int offset = 0,
-  }) =>
-      _localDatabaseServiceImplementation.queryExpensesFromSqlite(
-          query: query, status: status, limit: limit, offset: offset);
+  }) => _localDatabaseServiceImplementation.queryExpensesFromSqlite(
+    query: query,
+    status: status,
+    limit: limit,
+    offset: offset,
+  );
 
   static Future<double?> sumPostedExpensesFromSqlite({
     String query = '',
     String status = 'all',
-  }) =>
-      _localDatabaseServiceImplementation.sumPostedExpensesFromSqlite(
-          query: query, status: status);
+  }) => _localDatabaseServiceImplementation.sumPostedExpensesFromSqlite(
+    query: query,
+    status: status,
+  );
 
   static Future<Map<String, Object?>?> assistantExpenseSummaryFromSqlite({
     required DateTime from,
     required DateTime to,
-  }) =>
-      _localDatabaseServiceImplementation.assistantExpenseSummaryFromSqlite(
-          from: from, to: to);
+  }) => _localDatabaseServiceImplementation.assistantExpenseSummaryFromSqlite(
+    from: from,
+    to: to,
+  );
 
   static Future<BusinessQueryPage<Product>?> queryProductsFromSqlite({
     String query = '',
@@ -574,41 +571,41 @@ class LocalDatabaseService {
     int offset = 0,
     bool activeOnly = false,
     bool stockTrackedOnly = false,
-  }) =>
-      _localDatabaseServiceImplementation.queryProductsFromSqlite(
+  }) => _localDatabaseServiceImplementation.queryProductsFromSqlite(
           query: query,
           category: category,
           limit: limit,
           offset: offset,
           activeOnly: activeOnly,
-          stockTrackedOnly: stockTrackedOnly);
+    stockTrackedOnly: stockTrackedOnly,
+  );
 
   static Future<Map<String, Object?>?> findSaleBarcodeProductFromSqlite(
     String code,
-  ) =>
-      _localDatabaseServiceImplementation
-          .findSaleBarcodeProductFromSqlite(code);
+  ) => _localDatabaseServiceImplementation.findSaleBarcodeProductFromSqlite(
+    code,
+  );
 
   static Future<List<String>?> queryProductCategoriesFromSqlite() =>
       _localDatabaseServiceImplementation.queryProductCategoriesFromSqlite();
 
   static Future<Map<String, Object?>?> buildDashboardSummaryFromSqlite({
     required DateTime reference,
-  }) =>
-      _localDatabaseServiceImplementation.buildDashboardSummaryFromSqlite(
-          reference: reference);
+  }) => _localDatabaseServiceImplementation.buildDashboardSummaryFromSqlite(
+    reference: reference,
+  );
 
   static Future<Map<String, Object?>?> buildReportsSummaryFromSqlite({
     required DateTime reference,
-  }) =>
-      _localDatabaseServiceImplementation.buildReportsSummaryFromSqlite(
-          reference: reference);
+  }) => _localDatabaseServiceImplementation.buildReportsSummaryFromSqlite(
+    reference: reference,
+  );
 
   static Future<Map<String, Object?>?> buildAccountingMetricsFromSqlite({
     required DateTime reference,
-  }) =>
-      _localDatabaseServiceImplementation.buildAccountingMetricsFromSqlite(
-          reference: reference);
+  }) => _localDatabaseServiceImplementation.buildAccountingMetricsFromSqlite(
+    reference: reference,
+  );
 
   static Future<List<Map<String, Object?>>?>
       queryAccountingAccountRowsFromSqlite({
@@ -616,23 +613,31 @@ class LocalDatabaseService {
     String query = '',
     int limit = 200,
   }) =>
-          _localDatabaseServiceImplementation
-              .queryAccountingAccountRowsFromSqlite(
-                  accountType: accountType, query: query, limit: limit);
+      _localDatabaseServiceImplementation.queryAccountingAccountRowsFromSqlite(
+        accountType: accountType,
+        query: query,
+        limit: limit,
+      );
 
   static Future<void> upsertBusinessEntityJson(
-          String key, Map<String, dynamic> payloadJson, {int? sortIndex}) =>
-      _localDatabaseServiceImplementation
-          .upsertBusinessEntityJson(key, payloadJson, sortIndex: sortIndex);
+    String key,
+    Map<String, dynamic> payloadJson, {
+    int? sortIndex,
+  }) => _localDatabaseServiceImplementation.upsertBusinessEntityJson(
+    key,
+    payloadJson,
+    sortIndex: sortIndex,
+  );
 
   static Future<void> upsertBusinessEntityJsons(
     String key,
     List<Map<String, dynamic>> payloadJsons, {
     List<int?>? sortIndices,
-  }) =>
-      _localDatabaseServiceImplementation.upsertBusinessEntityJsons(
-          key, payloadJsons,
-          sortIndices: sortIndices);
+  }) => _localDatabaseServiceImplementation.upsertBusinessEntityJsons(
+    key,
+    payloadJsons,
+    sortIndices: sortIndices,
+  );
 
   static Future<void> upsertSyncChange(SyncChange change) =>
       _localDatabaseServiceImplementation.upsertSyncChange(change);
@@ -652,13 +657,25 @@ class LocalDatabaseService {
     required List<SyncQueueItem> queueUpserts,
     required Set<String> queueDeletes,
     required Set<String> changeDeletes,
-  }) =>
-      _localDatabaseServiceImplementation.commitSyncMaintenance(
+  }) => _localDatabaseServiceImplementation.commitSyncMaintenance(
         changeUpserts: changeUpserts,
         queueUpserts: queueUpserts,
         queueDeletes: queueDeletes,
         changeDeletes: changeDeletes,
       );
+
+  /// Atomically commits sync outbox rows and scalar receipt values when the
+  /// production SQLite store is active, publishing scalar mirrors only after
+  /// the database transaction succeeds.
+  static Future<void> commitSyncStateWithValues({
+    required List<SyncChange> changeUpserts,
+    required List<SyncQueueItem> queueUpserts,
+    required Map<String, String> scalarValues,
+  }) => _localDatabaseServiceImplementation.commitSyncStateWithValues(
+    changeUpserts: changeUpserts,
+    queueUpserts: queueUpserts,
+    scalarValues: scalarValues,
+  );
 
   static Future<void> setString(String key, String value) =>
       _localDatabaseServiceImplementation.setString(key, value);
@@ -680,8 +697,7 @@ class LocalDatabaseService {
     required String traceId,
     required String deviceId,
     required String sourceModule,
-  }) =>
-      _localDatabaseServiceImplementation.setStringWithAudit(
+  }) => _localDatabaseServiceImplementation.setStringWithAudit(
         key: key,
         value: value,
         entityId: entityId,
@@ -713,8 +729,7 @@ class LocalDatabaseService {
     required String traceId,
     required String deviceId,
     required String sourceModule,
-  }) =>
-      _localDatabaseServiceImplementation.deleteStringWithAudit(
+  }) => _localDatabaseServiceImplementation.deleteStringWithAudit(
         key: key,
         entityId: entityId,
         action: action,
@@ -754,9 +769,10 @@ class LocalDatabaseService {
       _localDatabaseServiceImplementation.flushPendingWrites();
 
   static Future<void> runSqliteAuthoritativeTransaction(
-          Future<void> Function() action) =>
-      _localDatabaseServiceImplementation
-          .runSqliteAuthoritativeTransaction(action);
+    Future<void> Function() action,
+  ) => _localDatabaseServiceImplementation.runSqliteAuthoritativeTransaction(
+    action,
+  );
 
   /// Rehydrates the SQLite scalar mirror from the committed database state.
   ///
@@ -769,41 +785,45 @@ class LocalDatabaseService {
       _localDatabaseServiceImplementation.refreshSqliteMirrorAfterRollback();
 
   static Future<void> replaceBusinessEntityJsonListImmediate(
-          String key, List<Map<String, dynamic>> payloads,
-          {List<int?>? sortIndices}) =>
-      _localDatabaseServiceImplementation
-          .replaceBusinessEntityJsonListImmediate(key, payloads,
-              sortIndices: sortIndices);
+    String key,
+    List<Map<String, dynamic>> payloads, {
+    List<int?>? sortIndices,
+  }) => _localDatabaseServiceImplementation
+      .replaceBusinessEntityJsonListImmediate(
+        key,
+        payloads,
+        sortIndices: sortIndices,
+      );
 
   static Future<void> replaceWarehouseInventoryRowsImmediate(
-          List<Map<String, dynamic>> rows,
-          {bool allowNegativeStock = false}) =>
-      _localDatabaseServiceImplementation
-          .replaceWarehouseInventoryRowsImmediate(rows,
-              allowNegativeStock: allowNegativeStock);
+    List<Map<String, dynamic>> rows, {
+    bool allowNegativeStock = false,
+  }) => _localDatabaseServiceImplementation
+      .replaceWarehouseInventoryRowsImmediate(
+        rows,
+        allowNegativeStock: allowNegativeStock,
+      );
 
   static Future<void> replaceStockOperationsRowsImmediate(
     List<Map<String, dynamic>> rows,
-  ) =>
-      _localDatabaseServiceImplementation
-          .replaceStockOperationsRowsImmediate(rows);
+  ) => _localDatabaseServiceImplementation.replaceStockOperationsRowsImmediate(
+    rows,
+  );
 
   static Future<void> replaceStockMovementRowsImmediate(
     List<Map<String, dynamic>> rows,
-  ) =>
-      _localDatabaseServiceImplementation
-          .replaceStockMovementRowsImmediate(rows);
+  ) => _localDatabaseServiceImplementation.replaceStockMovementRowsImmediate(
+    rows,
+  );
 
   static Future<void> replaceInventoryReconciliationsRowsImmediate(
     List<Map<String, dynamic>> rows,
-  ) =>
-      _localDatabaseServiceImplementation
+  ) => _localDatabaseServiceImplementation
           .replaceInventoryReconciliationsRowsImmediate(rows);
 
   static Future<void> replaceInventoryMigrationAdjustmentsRowsImmediate(
     List<Map<String, dynamic>> rows,
-  ) =>
-      _localDatabaseServiceImplementation
+  ) => _localDatabaseServiceImplementation
           .replaceInventoryMigrationAdjustmentsRowsImmediate(rows);
 
   static List<String> keys() => _localDatabaseServiceImplementation.keys();
@@ -823,16 +843,18 @@ class LocalDatabaseService {
   static Future<int> pendingSyncQueueCountForTarget(
     String target, {
     bool readyOnly = true,
-  }) =>
-      _localDatabaseServiceImplementation.pendingSyncQueueCountForTarget(target,
-          readyOnly: readyOnly);
+  }) => _localDatabaseServiceImplementation.pendingSyncQueueCountForTarget(
+    target,
+    readyOnly: readyOnly,
+  );
 
   static Future<int> pendingSyncChangesCount() =>
       _localDatabaseServiceImplementation.pendingSyncChangesCount();
 
   static Future<int> outstandingSyncQueueCountForTarget(String target) =>
-      _localDatabaseServiceImplementation
-          .outstandingSyncQueueCountForTarget(target);
+      _localDatabaseServiceImplementation.outstandingSyncQueueCountForTarget(
+        target,
+      );
 
   static bool get isEmpty => _localDatabaseServiceImplementation.isEmpty;
 }
@@ -840,9 +862,7 @@ class LocalDatabaseService {
 class _LocalDatabaseServiceImplementation {}
 
 class _PendingBusinessEntityWrite {
-  const _PendingBusinessEntityWrite({
-    required this.payload,
-  });
+  const _PendingBusinessEntityWrite({required this.payload});
 
   final Map<String, dynamic> payload;
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 import 'direct_control_plane_service.dart';
@@ -60,8 +61,8 @@ class AccountAuthResult {
       storeSlug: (json['storeSlug'] ?? json['store_slug'] ?? '').toString(),
       storeName: (json['storeName'] ?? json['store_name'] ?? '').toString(),
       loginName: (json['loginName'] ?? json['login_name'] ?? '').toString(),
-      accountType:
-          (json['accountType'] ?? json['account_type'] ?? '').toString(),
+      accountType: (json['accountType'] ?? json['account_type'] ?? '')
+          .toString(),
       trialEndsAt: DateTime.tryParse(
         (json['trialEndsAt'] ?? json['trial_ends_at'] ?? '').toString(),
       ),
@@ -69,11 +70,12 @@ class AccountAuthResult {
         (json['devicesLimit'] ?? json['devices_limit'] ?? '').toString(),
       ),
       adminToken: (json['adminToken'] ?? json['admin_token'] ?? '').toString(),
-      accountToken:
-          (json['accountToken'] ?? json['account_token'] ?? '').toString(),
-      refreshToken:
-          (json['refreshToken'] ?? json['refresh_token'] ?? '').toString(),
-      directSyncEnabled: json['directSyncEnabled'] == true ||
+      accountToken: (json['accountToken'] ?? json['account_token'] ?? '')
+          .toString(),
+      refreshToken: (json['refreshToken'] ?? json['refresh_token'] ?? '')
+          .toString(),
+      directSyncEnabled:
+          json['directSyncEnabled'] == true ||
           json['direct_sync_enabled'] == true,
       resetCode: (json['resetCode'] ?? json['reset_code'] ?? '').toString(),
     );
@@ -158,14 +160,16 @@ class AccountAuthCache {
       loginName: loginName ?? this.loginName,
       accountType: accountType ?? this.accountType,
       trialEndsAt: clearTrialEndsAt ? null : trialEndsAt ?? this.trialEndsAt,
-      devicesLimit:
-          clearDevicesLimit ? null : devicesLimit ?? this.devicesLimit,
+      devicesLimit: clearDevicesLimit
+          ? null
+          : devicesLimit ?? this.devicesLimit,
       adminToken: adminToken ?? this.adminToken,
       accountToken: accountToken ?? this.accountToken,
       refreshToken: refreshToken ?? this.refreshToken,
       directSyncEnabled: directSyncEnabled ?? this.directSyncEnabled,
-      lastVerifiedAt:
-          clearLastVerifiedAt ? null : lastVerifiedAt ?? this.lastVerifiedAt,
+      lastVerifiedAt: clearLastVerifiedAt
+          ? null
+          : lastVerifiedAt ?? this.lastVerifiedAt,
     );
   }
 
@@ -205,9 +209,11 @@ class AccountAuthCache {
         accountType: (json['accountType'] ?? '').toString(),
         trialEndsAt: DateTime.tryParse((json['trialEndsAt'] ?? '').toString()),
         devicesLimit: int.tryParse((json['devicesLimit'] ?? '').toString()),
-        lastVerifiedAt:
-            DateTime.tryParse((json['lastVerifiedAt'] ?? '').toString()),
-        adminToken: LocalDatabaseService.getSecureString(_adminTokenSecureKey) ??
+        lastVerifiedAt: DateTime.tryParse(
+          (json['lastVerifiedAt'] ?? '').toString(),
+        ),
+        adminToken:
+            LocalDatabaseService.getSecureString(_adminTokenSecureKey) ??
             (json['adminToken'] ?? '').toString(),
         accountToken:
             LocalDatabaseService.getSecureString(_accountTokenSecureKey) ??
@@ -215,7 +221,8 @@ class AccountAuthCache {
         refreshToken:
             LocalDatabaseService.getSecureString(_refreshTokenSecureKey) ??
                 (json['refreshToken'] ?? '').toString(),
-        directSyncEnabled: json['directSyncEnabled'] == true ||
+        directSyncEnabled:
+            json['directSyncEnabled'] == true ||
             json['direct_sync_enabled'] == true,
       );
     } catch (_) {
@@ -342,8 +349,8 @@ class AdminSubscriber {
     return AdminSubscriber(
       accountId: (json['account_id'] ?? json['accountId'] ?? '').toString(),
       storeId: (json['store_id'] ?? json['storeId'] ?? '').toString(),
-      subscriptionId:
-          (json['subscription_id'] ?? json['subscriptionId'] ?? '').toString(),
+      subscriptionId: (json['subscription_id'] ?? json['subscriptionId'] ?? '')
+          .toString(),
       username: (json['username'] ?? '').toString(),
       fullName: (json['full_name'] ?? json['fullName'] ?? '').toString(),
       storeSlug: (json['store_slug'] ?? json['storeSlug'] ?? '').toString(),
@@ -352,24 +359,30 @@ class AdminSubscriber {
       subscriptionStatus:
           (json['subscription_status'] ?? json['subscriptionStatus'] ?? '')
               .toString(),
-      accountStatus:
-          (json['account_status'] ?? json['accountStatus'] ?? '').toString(),
-      devicesLimit: int.tryParse(
-              (json['devices_limit'] ?? json['devicesLimit'] ?? '0')
-                  .toString()) ??
+      accountStatus: (json['account_status'] ?? json['accountStatus'] ?? '')
+          .toString(),
+      devicesLimit:
+          int.tryParse(
+            (json['devices_limit'] ?? json['devicesLimit'] ?? '0').toString(),
+          ) ??
           0,
-      deviceCount: int.tryParse(
-              (json['device_count'] ?? json['deviceCount'] ?? '0')
-                  .toString()) ??
+      deviceCount:
+          int.tryParse(
+            (json['device_count'] ?? json['deviceCount'] ?? '0').toString(),
+          ) ??
           0,
-      directSyncEnabled: json['direct_sync_enabled'] == true ||
+      directSyncEnabled:
+          json['direct_sync_enabled'] == true ||
           json['directSyncEnabled'] == true,
       trialEndsAt: DateTime.tryParse(
-          (json['trial_ends_at'] ?? json['trialEndsAt'] ?? '').toString()),
+        (json['trial_ends_at'] ?? json['trialEndsAt'] ?? '').toString(),
+      ),
       createdAt: DateTime.tryParse(
-          (json['account_created_at'] ?? json['createdAt'] ?? '').toString()),
+        (json['account_created_at'] ?? json['createdAt'] ?? '').toString(),
+      ),
       lastSeenAt: DateTime.tryParse(
-          (json['last_seen_at'] ?? json['lastSeenAt'] ?? '').toString()),
+        (json['last_seen_at'] ?? json['lastSeenAt'] ?? '').toString(),
+      ),
     );
   }
 }
@@ -430,6 +443,7 @@ class AccountAuthService {
   Future<AccountAuthResult> refreshSession({
     required String accountToken,
     String refreshToken = '',
+    String requestId = '',
   }) async {
     if (accountToken.trim().isEmpty && refreshToken.trim().isEmpty) {
       return const AccountAuthResult(
@@ -441,7 +455,12 @@ class AccountAuthService {
         ? await _client.post(
             _endpoint('/api/auth/session'),
             headers: const {'Content-Type': 'application/json'},
-            body: jsonEncode({'refreshToken': refreshToken.trim()}),
+            body: jsonEncode({
+              'refreshToken': refreshToken.trim(),
+              'requestId': requestId.trim().isNotEmpty
+                  ? requestId.trim()
+                  : 'account-refresh-${sha256.convert(utf8.encode(refreshToken.trim()))}',
+            }),
           )
         : await _client.get(
             _endpoint('/api/auth/session'),
@@ -470,8 +489,10 @@ class AccountAuthService {
     return _decode(response);
   }
 
-  Future<void> logout(
-      {String accountToken = '', String refreshToken = ''}) async {
+  Future<void> logout({
+    String accountToken = '',
+    String refreshToken = '',
+  }) async {
     if (accountToken.trim().isEmpty && refreshToken.trim().isEmpty) return;
     await _client.post(
       _endpoint('/api/auth/logout'),
@@ -538,11 +559,14 @@ class AccountAuthService {
     return _decode(response);
   }
 
-  Future<AdminSubscribersResult> fetchAdminSubscribers(
-      {required String adminToken}) async {
+  Future<AdminSubscribersResult> fetchAdminSubscribers({
+    required String adminToken,
+  }) async {
     if (adminToken.trim().isEmpty) {
       return const AdminSubscribersResult(
-          ok: false, message: 'Please sign in again as admin@ventio.');
+        ok: false,
+        message: 'Please sign in again as admin@ventio.',
+      );
     }
     final response = await _client.get(
       _endpoint('/api/admin/subscribers'),
@@ -563,7 +587,8 @@ class AccountAuthService {
         body['ok'] != true) {
       return AdminSubscribersResult(
         ok: false,
-        message: (body['error'] ??
+        message:
+            (body['error'] ??
                 body['message'] ??
                 'Failed to load subscribers (${response.statusCode}).')
             .toString(),
@@ -573,15 +598,20 @@ class AccountAuthService {
     final subscribers = rawSubscribers is List
         ? rawSubscribers
             .whereType<Map>()
-            .map((item) =>
-                AdminSubscriber.fromJson(Map<String, dynamic>.from(item)))
+              .map(
+                (item) =>
+                    AdminSubscriber.fromJson(Map<String, dynamic>.from(item)),
+              )
             .toList(growable: false)
         : const <AdminSubscriber>[];
     final summary = body['summary'] is Map
         ? Map<String, dynamic>.from(body['summary'] as Map)
         : const <String, dynamic>{};
     return AdminSubscribersResult(
-        ok: true, summary: summary, subscribers: subscribers);
+      ok: true,
+      summary: summary,
+      subscribers: subscribers,
+    );
   }
 
   Future<AccountAuthResult> updateAdminSubscriber({
@@ -600,7 +630,9 @@ class AccountAuthService {
   }) async {
     if (adminToken.trim().isEmpty) {
       return const AccountAuthResult(
-          ok: false, message: 'Please sign in again as admin@ventio.');
+        ok: false,
+        message: 'Please sign in again as admin@ventio.',
+      );
     }
     final response = await _client.patch(
       _endpoint('/api/admin/subscribers'),
@@ -632,7 +664,9 @@ class AccountAuthService {
   }) async {
     if (adminToken.trim().isEmpty) {
       return const AccountAuthResult(
-          ok: false, message: 'Please sign in again as admin@ventio.');
+        ok: false,
+        message: 'Please sign in again as admin@ventio.',
+      );
     }
     final response = await _client.post(
       _endpoint('/api/admin/password-reset'),
@@ -654,7 +688,9 @@ class AccountAuthService {
   }) async {
     if (adminToken.trim().isEmpty) {
       return const AccountAuthResult(
-          ok: false, message: 'Please sign in again as admin@ventio.');
+        ok: false,
+        message: 'Please sign in again as admin@ventio.',
+      );
     }
     final response = await _client.delete(
       _endpoint('/api/admin/subscribers'),

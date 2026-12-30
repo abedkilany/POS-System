@@ -200,8 +200,10 @@ void main() {
       expect(timer, contains('_refreshDirectPairingStatus()'));
       expect(
         refresh,
-        contains('if (code.isEmpty || !widget.store.runtime.identity.isHost) return'),
+        contains('code.isEmpty ||'),
       );
+      expect(refresh, contains('_directPairingStatusInFlight'));
+      expect(refresh, contains('generation != _directPairingStatusGeneration'));
       expect(refresh, contains('if (!settings.isConfigured) return'));
       expect(refresh, contains('pairingCodeStatus(settings, code)'));
       expect(refresh, contains("result.status == 'consumed'"));
@@ -224,23 +226,21 @@ void main() {
         'Future<void> _refreshDirectSyncPlanAccess()',
       );
 
-      expect(refresh, contains('AccountAuthService().refreshSession('));
-      expect(refresh, contains('refreshToken: cache?.refreshToken.trim()'));
+      expect(refresh, contains('_refreshDirectEntitlementSession('));
+      expect(refresh, contains('refreshToken,'));
       expect(refresh, contains('AccountAuthService.cacheOnlineResult(result'));
       expect(refresh, contains('planAllowed = result.directSyncEnabled'));
-      expect(refresh, contains('if (planAllowed != true)'));
-      expect(refresh, contains('checkDirectSyncPlanAccess('));
-      expect(refresh, contains('attempt <= 3 && planAllowed != true'));
-      expect(refresh, contains('if (fallbackAllowed != null)'));
-      expect(refresh, contains('_directSyncPlanAllowed = planAllowed'));
+      expect(refresh, contains('cacheGeneration == _directEntitlementCacheGeneration'));
+      expect(refresh, isNot(contains('checkDirectSyncPlanAccess(')));
+      expect(refresh, contains('if (planAllowed != null) _directSyncPlanAllowed = planAllowed'));
       expect(refresh, contains('catch (error)'));
       expect(
         refresh,
-        contains('if (mounted && _directSyncPlanAllowed != true)'),
+        contains('generation == _directSyncPlanRefreshGeneration'),
       );
       expect(
         refresh,
-        contains("_status = 'Could not verify Direct Sync access.'"),
+        contains("_status = 'Could not verify Direct Sync access. Recheck when online.'"),
       );
     },
   );
