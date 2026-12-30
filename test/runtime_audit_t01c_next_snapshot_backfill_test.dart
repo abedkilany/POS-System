@@ -136,6 +136,25 @@ Future<Map<String, String>> _seedLegacySnapshots(
   }
 }
 
+List<Map<String, dynamic>> _preimageRows(String encoded) =>
+    (jsonDecode(encoded) as List)
+        .whereType<Map>()
+        .map((row) => Map<String, dynamic>.from(row))
+        .toList(growable: false);
+
+String _rawIds(
+  sqlite3.Database raw,
+  String table,
+  String saleId,
+  String purchaseId,
+) {
+  final rows = raw.select(
+    'SELECT id FROM $table WHERE reference_id IN (?, ?) ORDER BY id',
+    <Object?>[saleId, purchaseId],
+  );
+  return rows.map((row) => row['id'].toString()).join(',');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
@@ -210,6 +229,36 @@ void main() {
       );
       expect(failedSales.single['posted_snapshot_json'], '');
       expect(failedPurchases.single['posted_snapshot_json'], '');
+      final saleId = seeded['saleId']!;
+      final purchaseId = seeded['purchaseId']!;
+      final preStock = _preimageRows(seeded['pre_stock']!);
+      final preJournal = _preimageRows(seeded['pre_journal']!);
+      expect(preStock, isNotEmpty);
+      expect(preJournal, isNotEmpty);
+      expect(
+        raw.select(
+          'SELECT COUNT(*) AS row_count FROM stock_movements '
+          'WHERE reference_id IN (?, ?)',
+          <Object?>[saleId, purchaseId],
+        ).single['row_count'],
+        preStock.length,
+      );
+      expect(
+        _rawIds(raw, 'stock_movements', saleId, purchaseId),
+        preStock.map((row) => row['id'].toString()).join(','),
+      );
+      expect(
+        raw.select(
+          'SELECT COUNT(*) AS row_count FROM journal_entries '
+          'WHERE reference_id IN (?, ?)',
+          <Object?>[saleId, purchaseId],
+        ).single['row_count'],
+        preJournal.length,
+      );
+      expect(
+        _rawIds(raw, 'journal_entries', saleId, purchaseId),
+        preJournal.map((row) => row['id'].toString()).join(','),
+      );
       raw.execute('DROP TRIGGER fail_purchase_snapshot_backfill');
     } finally {
       raw.dispose();
@@ -233,6 +282,40 @@ void main() {
       ).getSingle()).read<String>('posted_snapshot_json');
       expect(saleSnapshot, isNotEmpty);
       expect(purchaseSnapshot, isNotEmpty);
+      final saleJson = jsonDecode(saleSnapshot) as Map<String, dynamic>;
+      final purchaseJson = jsonDecode(purchaseSnapshot) as Map<String, dynamic>;
+      expect(saleJson['documentType'], 'sale');
+      expect(saleJson['documentId'], seeded['saleId']);
+      expect(saleJson['legacyBackfill'], isTrue);
+      final saleLines = saleJson['lines'] as List<dynamic>;
+      expect(saleLines, hasLength(1));
+      final saleLine = Map<String, dynamic>.from(saleLines.single as Map);
+      expect(saleLine['productId'], 't01c-backfill-product');
+      expect(saleLine['quantity'], 1);
+      expect(saleLine['unitPrice'], 12);
+      expect(saleLine['lineTotal'], 12);
+      final saleTotals = Map<String, dynamic>.from(saleJson['totals'] as Map);
+      expect(saleTotals['subtotal'], 12);
+      expect(saleTotals['grandTotal'], 12);
+      expect(saleTotals['paid'], 0);
+      expect(saleTotals['remaining'], 12);
+      expect(purchaseJson['documentType'], 'purchase');
+      expect(purchaseJson['documentId'], seeded['purchaseId']);
+      expect(purchaseJson['legacyBackfill'], isTrue);
+      final purchaseLines = purchaseJson['lines'] as List<dynamic>;
+      expect(purchaseLines, hasLength(1));
+      final purchaseLine =
+          Map<String, dynamic>.from(purchaseLines.single as Map);
+      expect(purchaseLine['productId'], 't01c-backfill-product');
+      expect(purchaseLine['quantity'], 2);
+      expect(purchaseLine['unitPrice'], 5);
+      expect(purchaseLine['lineTotal'], 10);
+      final purchaseTotals =
+          Map<String, dynamic>.from(purchaseJson['totals'] as Map);
+      expect(purchaseTotals['subtotal'], 10);
+      expect(purchaseTotals['grandTotal'], 10);
+      expect(purchaseTotals['paid'], 0);
+      expect(purchaseTotals['remaining'], 10);
       expect(
         retry.store.commerce.sales
             .singleWhere((row) => row.id == seeded['saleId'])
