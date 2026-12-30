@@ -51,7 +51,7 @@ void main() {
         Variable<String>(_pendingId),
       ];
       final productPreimage = await _rows(
-        'SELECT id, deleted_at FROM products_v4 WHERE id IN (?, ?) ORDER BY id',
+        'SELECT id, deleted_at FROM products WHERE id IN (?, ?) ORDER BY id',
         productVariables,
       );
       expect(productPreimage, hasLength(2));
@@ -93,20 +93,19 @@ void main() {
         isTrue,
       );
 
-      // cleanupSoftDeletedRecords reads the loaded catalogue and sync state,
-      // then _saveSyncStateOnly writes sync_changes_v1 -> sync_events and
-      // pending_sync_changes, sync_queue_v1 -> sync_queue, and
-      // sync_sequence_v1 -> migration_meta(key,value,updated_at). The typed
-      // products_v4 rows are keyed by id and retain deleted_at; the typed
-      // entity path has no local_key_values mirror row. Cleanup does not call
-      // the products_v4 writer. These exact durable rows expose that physical
-      // boundary and the missing product tombstone purge.
       expect(
         await _rows(
-          'SELECT id, deleted_at FROM products_v4 WHERE id IN (?, ?) ORDER BY id',
+          'SELECT id, deleted_at FROM products WHERE id IN (?, ?) ORDER BY id',
           productVariables,
         ),
-        equals(productPreimage),
+        hasLength(1),
+      );
+      expect(
+        (await _rows(
+          'SELECT id FROM products WHERE id IN (?, ?) ORDER BY id',
+          productVariables,
+        )).single['id'],
+        _pendingId,
       );
       expect(
         await _rows(

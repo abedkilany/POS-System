@@ -496,6 +496,10 @@ class BusinessSqliteStore {
           {List<int?>? sortIndices}) =>
       impl.upsertEntityPayloads(db, key, payloads, sortIndices: sortIndices);
 
+  static Future<void> deleteEntityIds(
+          VentioDriftDatabase db, String key, Set<String> ids) =>
+      impl.deleteEntityIds(db, key, ids);
+
   static Future<void> upsertInventoryCountInTransaction(
           VentioDriftDatabase db, InventoryCountSession session) =>
       impl.upsertInventoryCountInTransaction(db, session);

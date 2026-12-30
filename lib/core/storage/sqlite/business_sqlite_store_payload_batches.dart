@@ -1,5 +1,25 @@
 part of 'business_sqlite_store_impl.dart';
 
+/// Removes previously soft-deleted entities by typed primary key. Callers
+/// should run this inside the transaction that publishes their in-memory
+/// change, after checking pending sync work and business dependencies.
+Future<void> deleteEntityIds(
+  VentioDriftDatabase db,
+  String key,
+  Set<String> ids,
+) async {
+  if (ids.isEmpty) return;
+  final table = _tableByKey[key];
+  if (table == null) {
+    throw ArgumentError('Key $key is not a typed SQLite entity key.');
+  }
+  final placeholders = List<String>.filled(ids.length, '?').join(', ');
+  await db.customStatement(
+    'DELETE FROM $table WHERE id IN ($placeholders)',
+    ids.cast<Object?>().toList(growable: false),
+  );
+}
+
 Future<void> upsertEntityPayloads(
   VentioDriftDatabase db,
   String key,

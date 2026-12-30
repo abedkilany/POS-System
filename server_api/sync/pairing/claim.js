@@ -71,14 +71,56 @@ export default async function handler(req, res) {
     if (!deviceId) return res.status(400).json({ ok: false, error: 'deviceId is required.' });
 
     const lookup = await sql`
-      select code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at, claimed_at
+      select code, store_id, branch_id, host_device_id, host_device_name,
+             transport, expires_at, claimed_by_device_id, claimed_at
       from device_pairing_codes
       where code = ${code}
       limit 1
     `;
     if (!lookup.length) return res.status(404).json({ ok: false, error: 'Pairing code was not found.' });
     if (new Date(lookup[0].expires_at).getTime() < Date.now()) return res.status(410).json({ ok: false, error: 'Pairing code expired or already used. Ask the Host device for a new code.' });
-    if (lookup[0].claimed_at) return res.status(409).json({ ok: false, error: 'Pairing code expired or already used. Ask the Host device for a new code.' });
+    if (lookup[0].claimed_at) {
+      const pairing = lookup[0];
+      if (pairing.claimed_by_device_id !== deviceId) {
+        return res.status(409).json({ ok: false, error: 'Pairing code expired or already used. Ask the Host device for a new code.' });
+      }
+      // A retry with the same one-time code and device identity is the same
+      // claim intent. Return its durable receipt instead of generating another
+      // device token or making a second provisional claim.
+      const deviceRows = await sql`
+        select device_token
+        from store_devices
+        where store_id = ${pairing.store_id}
+          and branch_id = ${pairing.branch_id}
+          and device_id = ${deviceId}
+          and host_device_id = ${pairing.host_device_id}
+          and revoked = false
+        limit 1
+      `;
+      if (!deviceRows.length || !deviceRows[0].device_token) {
+        return res.status(409).json({ ok: false, error: 'The existing pairing claim is pending reconciliation.' });
+      }
+      const hostRows = await sql`
+        select device_public_key
+        from store_devices
+        where store_id = ${pairing.store_id}
+          and branch_id = ${pairing.branch_id}
+          and device_id = ${pairing.host_device_id}
+        limit 1
+      `;
+      return res.status(200).json({
+        ok: true,
+        storeId: pairing.store_id,
+        branchId: pairing.branch_id,
+        hostDeviceId: pairing.host_device_id,
+        hostDeviceName: pairing.host_device_name || '',
+        deviceId,
+        deviceToken: deviceRows[0].device_token,
+        role: 'client',
+        transport: pairing.transport,
+        hostDevicePublicKey: hostRows[0]?.device_public_key || '',
+      });
+    }
     assertStoreAllowed(lookup[0].store_id);
     if (String(lookup[0].transport || '').toLowerCase() === 'direct') {
       await assertDirectSyncEnabled(lookup[0].store_id);

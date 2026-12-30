@@ -158,6 +158,9 @@ extension _SyncSetupPairing on _SyncSetupPageState {
   }
 
   Future<void> _connectDirect() async {
+    // Keep one claim attempt in flight for this mounted setup page. The
+    // authority also deduplicates a retry by the one-time code plus device id.
+    if (_busy) return;
     _beginConnectionAttempt('Connecting directly to Host...');
     final previousIdentity = widget.store.runtime.identity;
     final previousDirectSettings = DirectSyncSettings.load();

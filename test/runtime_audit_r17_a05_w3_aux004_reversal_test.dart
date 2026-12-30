@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -68,13 +71,28 @@ void main() {
           'SELECT id, deleted_at FROM products WHERE id = ?',
           productVariables,
         ),
-        equals(durablePreimage),
+        isEmpty,
       );
+      final receiptRows = await _rows(
+        "SELECT value FROM local_key_values "
+        "WHERE key = 'tombstone_cleanup_verified_backup_v1'",
+      );
+      expect(receiptRows, hasLength(1));
+      final receipt = jsonDecode(receiptRows.single['value']! as String)
+          as Map<String, dynamic>;
+      expect(receipt['storeId'], store.runtime.identity.storeId);
+      expect(receipt['branchId'], store.runtime.identity.branchId);
+      expect(receipt['entityIds'], contains(_productId));
+      final backupJson = receipt['backupJson'] as String;
+      expect(
+        receipt['sha256'],
+        sha256.convert(utf8.encode(backupJson)).toString(),
+      );
+      expect(store.recovery.validateBackupJson(backupJson).isValid, isTrue);
 
-      // This is the supported in-process typed-data refresh path. It reloads
-      // the still-durable tombstone; it does not compensate by undeleting or
-      // deleting the physical row and does not synthesize replacement history.
-      await store.runtime.refreshAfterDatabaseChange('products_v4');
+      // Recovery uses the attributable pre-cleanup backup. Cleanup itself has
+      // no arbitrary undelete operation and does not rewrite sync history.
+      await store.recovery.importBackupJson(backupJson);
       final recovered = store.catalog.products.singleWhere(
         (product) => product.id == _productId,
       );

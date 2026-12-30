@@ -8,6 +8,7 @@ import '../services/direct_control_plane_service.dart';
 import '../services/local_database_service.dart';
 import '../services/lan_sync_service.dart';
 import '../services/sync_diagnostics_log.dart';
+import '../../models/user_role.dart';
 import 'lan_sync_transport_adapter.dart';
 import 'direct_sync_transport_adapter.dart';
 import 'unified_sync_policy.dart';
@@ -189,7 +190,8 @@ class UnifiedAutoLanSyncController {
   }
 
   bool _lanAllowedForCurrentRole(LanSyncSettings settings) {
-    return UnifiedSyncPolicy.isLanAllowedForCurrentRole(
+    return store.security.hasPermission(AppPermission.syncManage) &&
+        UnifiedSyncPolicy.isLanAllowedForCurrentRole(
       store.runtime.identity,
       setupComplete: settings.setupComplete,
       isHostModeEnabled: settings.isHost,
@@ -390,6 +392,10 @@ class UnifiedAutoLanSyncController {
   @visibleForTesting
   Future<void> runClientSync() async {
     if (_running || _disposed) return;
+    // Background automation runs with the same grant as an explicit sync
+    // action. A timer or store notification must not bypass the user's
+    // current sync.manage authorization.
+    if (!store.security.hasPermission(AppPermission.syncManage)) return;
     final settings = LanSyncSettings.load();
     if (!_lanAllowedForCurrentRole(settings) ||
         !settings.autoSyncEnabled ||
@@ -460,7 +466,8 @@ class UnifiedAutoDirectSyncController {
   void _onStoreChanged() {
     if (_disposed ||
         store.runtime.identity.activeSyncTransportNormalized != 'direct' ||
-        !store.runtime.identity.isClient) {
+        !store.runtime.identity.isClient ||
+        !store.security.hasPermission(AppPermission.syncManage)) {
       return;
     }
     _localPushDebounce?.cancel();
@@ -473,16 +480,26 @@ class UnifiedAutoDirectSyncController {
     try {
       while (!_disposed) {
         if (store.runtime.identity.activeSyncTransportNormalized != 'direct' ||
-            store.runtime.identity.isHost) {
+            store.runtime.identity.isHost ||
+            !store.security.hasPermission(AppPermission.syncManage)) {
           await Future<void>.delayed(const Duration(seconds: 5));
           continue;
         }
-        final changed = await UnifiedSyncFactory.directEngine(store)
-            .waitForRealtimeSignal();
-        if (changed && !_disposed) {
-          await tick();
-        } else if (!_disposed) {
-          await Future<void>.delayed(const Duration(seconds: 2));
+        try {
+          final changed = await UnifiedSyncFactory.directEngine(store)
+              .waitForRealtimeSignal();
+          if (changed && !_disposed) {
+            await tick();
+          } else if (!_disposed) {
+            await Future<void>.delayed(const Duration(seconds: 2));
+          }
+        } catch (error) {
+          SyncDiagnosticsLog.add(
+            '[DIRECT_REALTIME] listener wait failed; retrying error=$error',
+          );
+          if (!_disposed) {
+            await Future<void>.delayed(const Duration(seconds: 2));
+          }
         }
       }
     } finally {
@@ -493,7 +510,8 @@ class UnifiedAutoDirectSyncController {
   @visibleForTesting
   Future<void> tick() async {
     if (_disposed ||
-        store.runtime.identity.activeSyncTransportNormalized != 'direct') {
+        store.runtime.identity.activeSyncTransportNormalized != 'direct' ||
+        !store.security.hasPermission(AppPermission.syncManage)) {
       return;
     }
     if (_running) {

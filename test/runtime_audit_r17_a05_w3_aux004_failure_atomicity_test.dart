@@ -31,7 +31,7 @@ void main() {
 
       final db = SqliteMigrationManager.database!;
       final durablePreimageRows = await db.customSelect(
-        'SELECT id, deleted_at FROM products_v4 WHERE id = ?',
+        'SELECT id, deleted_at FROM products WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(_productId)],
       ).get();
       expect(durablePreimageRows, hasLength(1));
@@ -41,11 +41,11 @@ void main() {
       expect(tombstonePreimage as String, isNotEmpty);
 
       await db.customStatement('''
-        CREATE TRIGGER r17_a05_w3_abort_sync_sequence
-        BEFORE INSERT ON local_key_values
-        WHEN NEW.key = 'sync_sequence_v1'
+        CREATE TRIGGER r17_a05_w3_abort_cleanup_delete
+        BEFORE DELETE ON products
+        WHEN OLD.id = '$_productId'
         BEGIN
-          SELECT RAISE(ABORT, 'R17-A05-W3 injected sync-sequence failure');
+          SELECT RAISE(ABORT, 'R17-A05-W3 injected typed-delete failure');
         END
       ''');
 
@@ -58,19 +58,15 @@ void main() {
       expect(cleanupError, isNotNull);
       expect(
         cleanupError.toString(),
-        contains('R17-A05-W3 injected sync-sequence failure'),
+        contains('R17-A05-W3 injected typed-delete failure'),
       );
 
-      // The current cleanup mutates the live catalogue before persisting its
-      // final sync state. The injected late persistence failure therefore
-      // exposes a split: runtime has removed the tombstone while SQLite still
-      // contains the durable product row.
       expect(
         store.catalog.products.any((product) => product.id == _productId),
-        isFalse,
+        isTrue,
       );
       final persisted = await db.customSelect(
-        'SELECT id, deleted_at FROM products_v4 WHERE id = ?',
+        'SELECT id, deleted_at FROM products WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(_productId)],
       ).get();
       expect(persisted, hasLength(1));

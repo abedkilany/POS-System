@@ -113,7 +113,13 @@ void main() {
         activeStore!.catalog.products.any((item) => item.id == _productId),
         isFalse,
       );
-      expect(await _productRow(firstDb), equals(beforeCleanup));
+      expect(
+        await firstDb.customSelect(
+          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).getSingle().then((row) => row.read<int>('c')),
+        0,
+      );
 
       await _closeStore(activeStore);
       activeStore = null;
@@ -126,12 +132,17 @@ void main() {
       await activeStore!.runtime.initialize(hydrateHeavyData: false);
       await activeStore!.runtime.ensureHeavyDataLoaded(failOnError: true);
 
-      expect(await _productRow(reopenedDb), equals(beforeCleanup));
-      final restoredTombstone = activeStore!.catalog.products.singleWhere(
-        (item) => item.id == _productId,
+      expect(
+        await reopenedDb.customSelect(
+          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).getSingle().then((row) => row.read<int>('c')),
+        0,
       );
-      expect(restoredTombstone.isDeleted, isTrue);
-      expect(restoredTombstone.deletedAt?.toIso8601String(), deletedAt);
+      expect(
+        activeStore!.catalog.products.any((item) => item.id == _productId),
+        isFalse,
+      );
     },
   );
 }
