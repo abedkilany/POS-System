@@ -70,6 +70,16 @@ extension _SyncSetupPairing on _SyncSetupPageState {
   }
 
   void _applyScannedPayload(String raw) {
+    if (LocalDatabaseService.getString(
+          _pendingDirectPairingBootstrapKey,
+        ) !=
+        null) {
+      _setStatus(
+        'A Direct snapshot setup is still pending. Retry it before scanning another pairing profile.',
+        type: _SetupStatus.error,
+      );
+      return;
+    }
     String code = raw;
     String apiBaseUrl = '';
     String peerDeviceId = '';

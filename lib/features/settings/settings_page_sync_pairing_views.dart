@@ -23,28 +23,53 @@ extension _SyncPairingViews on _UnifiedSyncSettingsCardState {
                       : _createDirectPairingCode,
                   icon: const Icon(Icons.link_outlined),
                   label: Text(_directPairingButtonLabel)),
-              if (_lanTokenController.text.trim().isNotEmpty &&
+              if (_canManageSync &&
+                  _lanTokenController.text.trim().isNotEmpty &&
                   !_showLanPairingCode)
                 OutlinedButton.icon(
-                  onPressed: () => setState(() => _showLanPairingCode = true),
+                  onPressed: !_canManageSync
+                      ? null
+                      : () => setState(() => _showLanPairingCode = true),
                   icon: const Icon(Icons.visibility_outlined),
                   label: Text(tr.text('show_code')),
                 ),
-              if (_latestDirectPairingCode.trim().isNotEmpty &&
+              if (_canManageSync &&
+                  _latestDirectPairingCode.trim().isNotEmpty &&
                   !_showDirectPairingCode)
                 OutlinedButton.icon(
-                  onPressed: () =>
-                      setState(() => _showDirectPairingCode = true),
+                  onPressed: !_canManageSync
+                      ? null
+                      : () => setState(() => _showDirectPairingCode = true),
                   icon: const Icon(Icons.visibility_outlined),
                   label: Text(tr.text('show_code')),
                 ),
             ],
           ),
-          if (_showLanPairingCode) ...[
+          if (!_canManageSync &&
+              _latestDirectPairingCode.trim().isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Builder(
+              builder: (context) {
+                final status = _pairingVisualStatus(
+                  code: _latestDirectPairingCode,
+                  expiresAt: _latestDirectPairingExpiresAt,
+                  consumed: _latestDirectPairingConsumed,
+                  invalid: _latestDirectPairingInvalid,
+                );
+                final details = _pairingStatusData(context, status);
+                return ListTile(
+                  leading: Icon(details.icon, color: details.foreground),
+                  title: Text('Direct pairing status'),
+                  subtitle: Text(details.label),
+                );
+              },
+            ),
+          ],
+          if (_canManageSync && _showLanPairingCode) ...[
             const SizedBox(height: 12),
             _lanPairingCodeCard()
           ],
-          if (_showDirectPairingCode) ...[
+          if (_canManageSync && _showDirectPairingCode) ...[
             const SizedBox(height: 12),
             _directPairingCodeCard()
           ],

@@ -124,6 +124,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
   }
 
   void _expireDirectPairingCode() {
+    _directPairingStatusGeneration++;
+    _directPairingStatusInFlight = false;
     _latestDirectPairingConsumed = false;
     _latestDirectPairingInvalid = false;
     unawaited(LocalDatabaseService.deleteString(_directPairingCodeStorageKey));
@@ -162,31 +164,56 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
 
   Future<void> _refreshDirectPairingStatus() async {
     final code = _latestDirectPairingCode.trim();
-    if (code.isEmpty || !widget.store.runtime.identity.isHost) return;
+    if (code.isEmpty ||
+        _directPairingStatusInFlight ||
+        !widget.store.runtime.identity.isHost) {
+      return;
+    }
     final settings = _directSettings(enabled: true);
     if (!settings.isConfigured) return;
-    final result =
-        await _controlPlaneService().pairingCodeStatus(settings, code);
-    if (!mounted || !result.ok) return;
-    if (result.status == 'consumed') {
-      await _adoptConsumedDirectPairingDevice(result);
-      if (!mounted) return;
-    }
-    setState(() {
-      if (result.status == 'consumed') {
-        _latestDirectPairingConsumed = true;
-        _latestDirectPairingInvalid = false;
-      } else if (result.status == 'expired' || result.status == 'invalid') {
-        _latestDirectPairingConsumed = false;
-        _latestDirectPairingInvalid = result.status == 'invalid';
-        _latestDirectPairingExpiresAt = result.status == 'expired'
-            ? DateTime.now().subtract(const Duration(seconds: 1))
-            : _latestDirectPairingExpiresAt;
-      } else if (result.expiresAt != null) {
-        _latestDirectPairingInvalid = false;
-        _latestDirectPairingExpiresAt = result.expiresAt;
+    _directPairingStatusInFlight = true;
+    final generation = _directPairingStatusGeneration;
+    try {
+      final result =
+          await _controlPlaneService().pairingCodeStatus(settings, code);
+      if (!mounted ||
+          generation != _directPairingStatusGeneration ||
+          code != _latestDirectPairingCode.trim() ||
+          !result.ok) {
+        return;
       }
-    });
+      if (result.status == 'consumed') {
+        await _adoptConsumedDirectPairingDevice(result);
+        if (!mounted ||
+            generation != _directPairingStatusGeneration ||
+            code != _latestDirectPairingCode.trim()) {
+          return;
+        }
+      }
+      setState(() {
+        if (result.status == 'consumed') {
+          _latestDirectPairingConsumed = true;
+          _latestDirectPairingInvalid = false;
+        } else if (result.status == 'expired' || result.status == 'invalid') {
+          _latestDirectPairingConsumed = false;
+          _latestDirectPairingInvalid = result.status == 'invalid';
+          _latestDirectPairingExpiresAt = result.status == 'expired'
+              ? DateTime.now().subtract(const Duration(seconds: 1))
+              : _latestDirectPairingExpiresAt;
+        } else if (result.expiresAt != null) {
+          _latestDirectPairingInvalid = false;
+          _latestDirectPairingExpiresAt = result.expiresAt;
+        }
+      });
+    } catch (_) {
+      // Keep the last displayed state and local registry preimage on transport
+      // failure. The next throttled poll can reconcile the authority result.
+      SyncDiagnosticsLog.add('[PAIRING_STATUS] refresh failed; state retained');
+    } finally {
+      if (generation == _directPairingStatusGeneration) {
+        _directPairingStatusInFlight = false;
+      }
+    }
   }
 
   Future<void> _adoptConsumedDirectPairingDevice(
@@ -568,6 +595,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
           await LocalDatabaseService.setString(
               _directPairingExpiryStorageKey, expiresAt.toIso8601String());
           if (!mounted) return;
+          _directPairingStatusGeneration++;
+          _directPairingStatusInFlight = false;
           setState(() {
             _latestPairingTransport = 'direct';
             _latestDirectPairingCode = result.code;
