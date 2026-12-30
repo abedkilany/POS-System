@@ -83,7 +83,7 @@ class _SnapshotHostPeer implements SecurePeerSession {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Direct adapter retries a lost snapshot ACK without reapplying the snapshot',
+  test('Direct adapter applies Host snapshot over peer session and ACKs receiver state',
       () async {
     final host = await M03Fixture.open(role: DeviceRole.host);
     final hostIdentity = host.store.runtime.identity;
