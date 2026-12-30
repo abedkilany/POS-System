@@ -1,6 +1,6 @@
 # R18-A06 handover
 
-Repository: `abedkilany/POS-System`  
+Repository: `abedkilany/POS-System`
 Branch: `audit/t01c/r18/a06`
 Base: `4efb5d6db6d6b91571378a6703e3dc9b7edb3f9e`
 
