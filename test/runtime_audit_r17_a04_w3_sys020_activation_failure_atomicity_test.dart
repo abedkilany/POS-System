@@ -53,13 +53,20 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'R17-A04-W3-08 SYS-020 identity write failure preserves Client preimage after Direct ACK',
+    'AUD-T01C-NEXT-A04-SYS-020 identity fault preserves Client preimage and reopen retry commits',
     () async {
-      final fixture = await M03Fixture.open(
+      final databaseFile = File(
+        '${Directory.systemTemp.path}/sys020-activation-${DateTime.now().microsecondsSinceEpoch}.sqlite',
+      );
+      var fixture = await M03Fixture.open(
+        file: databaseFile,
         role: DeviceRole.client,
         syncMode: SyncMode.directConnected,
       );
-      addTearDown(fixture.close);
+      addTearDown(() async {
+        await fixture.close();
+        if (databaseFile.existsSync()) await databaseFile.delete();
+      });
       final identityBefore = fixture.store.runtime.identity;
       final deviceId = identityBefore.deviceId;
       await LocalDatabaseService.setString(
@@ -162,6 +169,48 @@ void main() {
         );
         controlPlane.dispose();
       }
+
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: databaseFile,
+        role: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+      );
+      expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        deviceId,
+      );
+      final reopenedBeforeRetry = await _durableTransferState(fixture);
+      expect(reopenedBeforeRetry, durableBefore);
+
+      // The remote Direct activation was already acknowledged. Retry the
+      // local durable activation once after the receiver has reopened.
+      await fixture.store.sync.activateApprovedHostTransfer();
+      expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
+      expect(fixture.store.runtime.identity.hostDeviceId, deviceId);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        deviceId,
+      );
+      final retriedState = await _durableTransferState(fixture);
+      final activatedIdentityRow = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final activatedIdentity = AppIdentity.fromJson(
+        jsonDecode(activatedIdentityRow.read<String>('value'))
+            as Map<String, dynamic>,
+      );
+      expect(activatedIdentity.deviceRole, DeviceRole.host);
+      expect(activatedIdentity.hostDeviceId, deviceId);
+      expect(
+        (retriedState['sync_events']! as List<Object?>).length,
+        (durableBefore['sync_events']! as List<Object?>).length + 1,
+      );
+      expect(
+        (retriedState['sync_queue']! as List<Object?>).length,
+        (durableBefore['sync_queue']! as List<Object?>).length + 1,
+      );
     },
   );
 }
