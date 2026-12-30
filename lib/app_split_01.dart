@@ -20,6 +20,7 @@ class VentioApp extends StatefulWidget {
     this.backupDelay = const Duration(seconds: 15),
     this.backupNow,
     this.exitGuard,
+    this.beforeSqliteCheckpoint,
   });
 
   /// Optional externally owned store. VentioApp never disposes this instance.
@@ -37,6 +38,11 @@ class VentioApp extends StatefulWidget {
 
   @visibleForTesting
   final Future<bool> Function()? exitGuard;
+
+  /// Injects a one-shot failure at the late checkpoint boundary in shutdown
+  /// witnesses. Production callers leave this unset.
+  @visibleForTesting
+  final Future<void> Function()? beforeSqliteCheckpoint;
 
   @override
   State<VentioApp> createState() => _VentioAppState();
@@ -330,7 +336,9 @@ class _VentioAppState extends State<VentioApp> {
     await UnifiedSyncFactory.disposeDirect(_store);
 
     await _store.runtime.prepareForShutdown();
-    await SqliteMigrationManager.shutdown();
+    await SqliteMigrationManager.shutdown(
+      beforeCheckpointForTesting: widget.beforeSqliteCheckpoint,
+    );
   }
 
   @override
