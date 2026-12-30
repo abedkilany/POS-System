@@ -352,10 +352,19 @@ Future<List<AdvancedAccountingItem>> listCheques() async {
   if (!isAvailable) return const <AdvancedAccountingItem>[];
   final rows = await _db.customSelect(
     '''
-      SELECT id, cheque_no AS name, direction AS type, party_name AS account_name,
-             amount AS balance, status, due_date AS notes,
-             settlement_entry_id AS reference_id
-      FROM cheques
+      SELECT c.id, c.cheque_no AS name, c.direction AS type,
+             c.party_name AS account_name, c.amount AS balance,
+             CASE WHEN c.status = 'cleared' AND EXISTS (
+               SELECT 1 FROM journal_entries compensation
+               WHERE compensation.reference_type = 'cheque_settlement_reversal'
+                 AND compensation.reference_id = c.id
+                 AND compensation.reversed_entry_id = c.settlement_entry_id
+                 AND compensation.status = 'posted'
+                 AND compensation.deleted_at = ''
+             ) THEN 'reversed' ELSE c.status END AS status,
+             c.due_date AS notes,
+             c.settlement_entry_id AS reference_id
+      FROM cheques c
       ORDER BY due_date ASC, created_at DESC
       LIMIT 100
       ''',

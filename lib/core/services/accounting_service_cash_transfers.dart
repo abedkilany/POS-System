@@ -816,13 +816,13 @@ Future<void> reverseChequeSettlement({
     if (cheque == null) return;
     final settlementEntryId =
         cheque.data['settlement_entry_id']?.toString().trim() ?? '';
-    if (settlementEntryId.isEmpty) {
-      throw StateError('This cleared cheque has no linked settlement journal.');
-    }
+    // Historical cleared cheques have no settlement link; leave them alone.
+    if (settlementEntryId.isEmpty) return;
     final branchId = cheque.data['branch_id']?.toString() ?? '';
     await _assertDateNotInClosedPeriod(DateTime.now(), branchId, database: db);
     final original = await db.customSelect(
-      "SELECT id FROM journal_entries WHERE id = ? "
+      "SELECT id, entry_no, created_by, store_id, branch_id "
+      "FROM journal_entries WHERE id = ? "
       "AND reference_type = 'cheque_settlement' AND reference_id = ? "
       "AND status = 'posted' AND deleted_at = '' LIMIT 1",
       variables: <Variable<Object>>[
@@ -833,36 +833,69 @@ Future<void> reverseChequeSettlement({
     if (original == null) {
       throw StateError('The linked cheque settlement journal is not active.');
     }
-    await reverseEntryForReference(
-      referenceType: 'cheque_settlement',
-      referenceId: chequeId,
-      reason: reason,
-      createdBy: actor,
-      adjustCashLocationBalance: false,
-      notifyChange: false,
+    final existingCompensation = await db.customSelect(
+      "SELECT id FROM journal_entries WHERE reference_type = 'cheque_settlement_reversal' "
+      "AND reference_id = ? AND deleted_at = '' LIMIT 1",
+      variables: <Variable<Object>>[Variable<String>(chequeId)],
+    ).getSingleOrNull();
+    if (existingCompensation != null) {
+      throw StateError('Cheque settlement already has a compensating journal.');
+    }
+    final originalLines = await db.customSelect(
+      'SELECT account_id, debit, credit, memo, party_type, party_id, party_name, cost_center_id '
+      'FROM journal_lines WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[Variable<String>(settlementEntryId)],
+    ).get();
+    if (originalLines.isEmpty) {
+      throw StateError('The linked cheque settlement journal has no lines.');
+    }
+    final now = DateTime.now().toUtc();
+    final reversalEntryId = await createPostedEntry(
+      JournalEntryDraft(
+        entryDate: now,
+        referenceType: 'cheque_settlement_reversal',
+        referenceId: chequeId,
+        referenceNo: original.data['entry_no']?.toString() ?? '',
+        description: reason.trim().isEmpty
+            ? 'Reverse cheque settlement ${original.data['entry_no'] ?? ''}'
+            : 'Reverse cheque settlement: ${reason.trim()}',
+        source: 'reversal',
+        createdBy: actor.trim().isNotEmpty
+            ? actor.trim()
+            : (original.data['created_by']?.toString() ?? ''),
+        storeId: original.data['store_id']?.toString() ?? '',
+        branchId: branchId,
+        lines: originalLines.map((line) {
+          final data = line.data;
+          return JournalLineDraft(
+            accountId: data['account_id']?.toString() ?? '',
+            debit: _roundMoney(_num(data['credit'])),
+            credit: _roundMoney(_num(data['debit'])),
+            memo: 'Reversal: ${data['memo']?.toString() ?? ''}',
+            partyType: data['party_type']?.toString() ?? '',
+            partyId: data['party_id']?.toString() ?? '',
+            partyName: data['party_name']?.toString() ?? '',
+            costCenterId: data['cost_center_id']?.toString() ?? '',
+          );
+        }).toList(growable: false),
+      ),
+      database: db,
       withinExistingTransaction: true,
     );
-    final reversal = await db.customSelect(
-      "SELECT id FROM journal_entries WHERE reversed_entry_id = ? "
-      "AND status = 'posted' AND deleted_at = '' LIMIT 1",
-      variables: <Variable<Object>>[
-        Variable<String>(settlementEntryId),
-      ],
-    ).getSingleOrNull();
-    if (reversal == null) {
-      throw StateError('Cheque settlement reversal was not recorded.');
+    if (reversalEntryId.isEmpty) {
+      throw StateError('Cheque settlement already has a compensating journal.');
     }
-    final updated = await db.customUpdate(
-      "UPDATE cheques SET status = 'pending', updated_at = ? "
-      "WHERE id = ? AND status = 'cleared' AND settlement_entry_id = ?",
+    final linked = await db.customUpdate(
+      "UPDATE journal_entries SET reversed_entry_id = ?, updated_at = ? "
+      "WHERE id = ? AND status = 'posted' AND reversed_entry_id = ''",
       variables: <Variable<Object>>[
-        Variable<String>(DateTime.now().toUtc().toIso8601String()),
-        Variable<String>(chequeId),
         Variable<String>(settlementEntryId),
+        Variable<String>(DateTime.now().toUtc().toIso8601String()),
+        Variable<String>(reversalEntryId),
       ],
     );
-    if (updated != 1) {
-      throw StateError('Cheque status changed during settlement reversal.');
+    if (linked != 1) {
+      throw StateError('The compensating journal could not be linked.');
     }
     await _writeAuditLogInTransaction(
       db,

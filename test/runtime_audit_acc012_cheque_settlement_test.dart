@@ -24,6 +24,27 @@ void main() {
       Variable<String>(fixture.store.runtime.identity.branchId),
     ]);
 
+    for (final roleKey in const <String>[
+      'bank',
+      'accounts_receivable',
+      'accounts_payable',
+    ]) {
+      final seeded = await db.customSelect(
+        'SELECT account_id FROM accounting_settings WHERE key = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('role_${roleKey}_account_id'),
+        ],
+      ).getSingle();
+      final seededAccountId = seeded.read<String>('account_id');
+      expect(seededAccountId, isNotEmpty);
+      final active = await db.customSelect(
+        "SELECT id FROM accounts WHERE id = ? AND deleted_at = '' "
+        'AND is_active = 1 AND is_postable = 1',
+        variables: <Variable<Object>>[Variable<String>(seededAccountId)],
+      ).getSingleOrNull();
+      expect(active, isNotNull);
+    }
+
     await db.customUpdate(
       "DELETE FROM accounting_settings WHERE key = 'role_bank_account_id'",
     );
@@ -128,16 +149,69 @@ void main() {
       reason: 'ACC-012 open-period correction',
     );
     final reversal = await db.customSelect(
-      "SELECT id FROM journal_entries WHERE reversed_entry_id = ? AND status = 'posted' AND deleted_at = ''",
-      variables: <Variable<Object>>[Variable<String>(original)],
+      "SELECT id FROM journal_entries WHERE reference_type = 'cheque_settlement_reversal' "
+      "AND reference_id = ? AND reversed_entry_id = ? AND status = 'posted' AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(receivedId),
+        Variable<String>(original),
+      ],
     ).getSingleOrNull();
     expect(reversal, isNotNull);
+    final compensationLines = await db.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[
+        Variable<String>(reversal!.read<String>('id')),
+      ],
+    ).get();
+    expect(compensationLines, hasLength(2));
+    expect(compensationLines[0].read<String>('account_id'), 'acc_bank');
+    expect(compensationLines[0].read<double>('credit'), 125.50);
+    expect(compensationLines[1].read<String>('account_id'), 'acc_customers');
+    expect(compensationLines[1].read<double>('debit'), 125.50);
     final receivedState = await db.customSelect(
       'SELECT status, settlement_entry_id FROM cheques WHERE id = ?',
       variables: <Variable<Object>>[Variable<String>(receivedId)],
     ).getSingle();
-    expect(receivedState.read<String>('status'), 'pending');
+    expect(receivedState.read<String>('status'), 'cleared');
     expect(receivedState.read<String>('settlement_entry_id'), original);
+    final originalJournal = await db.customSelect(
+      'SELECT status, reversed_by_entry_id FROM journal_entries WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(original)],
+    ).getSingle();
+    expect(originalJournal.read<String>('status'), 'posted');
+    expect(originalJournal.read<String>('reversed_by_entry_id'), isEmpty);
+    final originalLinesAfter = await lines(receivedId);
+    expect(
+      originalLinesAfter.map((row) => row.data).toList(),
+      receivedLines.map((row) => row.data).toList(),
+    );
+
+    await expectLater(
+      AccountingService.reverseChequeSettlement(
+        chequeId: receivedId,
+        reason: 'duplicate compensation must reject',
+      ),
+      throwsA(isA<StateError>()),
+    );
+    expect(
+      (await db.customSelect(
+        "SELECT COUNT(*) AS count FROM journal_entries "
+        "WHERE reference_type = 'cheque_settlement_reversal' AND reference_id = ?",
+        variables: <Variable<Object>>[Variable<String>(receivedId)],
+      ).getSingle()).read<int>('count'),
+      1,
+    );
+    final effectiveCheque = (await AccountingService.listCheques())
+        .singleWhere((item) => item.id == receivedId);
+    expect(effectiveCheque.status, 'reversed');
+
+    /* Original status and settlement pointer stay immutable. */
+    final reversalRow = await db.customSelect(
+      "SELECT id FROM journal_entries WHERE reversed_entry_id = ? "
+      "AND status = 'posted' AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(original)],
+    ).getSingleOrNull();
+    expect(reversalRow, isNotNull);
 
     // Older cleared rows without a link remain historical and untouched.
     await db.customInsert(

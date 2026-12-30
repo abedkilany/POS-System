@@ -297,9 +297,9 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
         )),
         content: Text(_accountingUiText(
           context,
-          'سيُرحّل قيد عكسي في الفترة المفتوحة ويعاد الشيك إلى معلق.',
-          'A reversal journal will be posted in the open period and the cheque will return to pending.',
-          'Une écriture d’annulation sera passée dans la période ouverte et le chèque redeviendra en attente.',
+          'سيُرحّل قيد عكسي في الفترة المفتوحة مع حفظ سجل الشيك وقيد التسوية الأصلي.',
+          'A reversal journal will be posted in the open period while preserving the cheque record and original settlement journal.',
+          'Une écriture d’annulation sera passée dans la période ouverte en conservant le chèque et l’écriture de règlement originale.',
         )),
         actions: [
           TextButton(
