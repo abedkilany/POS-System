@@ -6,6 +6,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_peer_protocol.dart';
 import 'package:ventio/core/services/direct_sync_protocol_service.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/secure_peer_session.dart';
 import 'package:ventio/features/maintenance/product_cost_repair_service.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -159,9 +160,22 @@ void main() {
       addTearDown(() => root.delete(recursive: true));
       final host = await M03Fixture.open(
         file: File('${root.path}/host.sqlite'),
+        syncMode: SyncMode.directConnected,
         secureStorageValues: <String, String>{},
       );
       final db = host.database;
+      const controlledClientId = 'r18-aux015-client';
+      await host.store.runtime.updateIdentityDuringSetup(
+        host.store.runtime.identity.copyWith(
+          syncMode: SyncMode.directConnected,
+          activeSyncTransport: 'direct',
+        ),
+      );
+      await DirectSyncSettings(
+        apiBaseUrl: 'https://direct.example.invalid',
+        peerDeviceId: controlledClientId,
+        setupComplete: true,
+      ).save();
       const rawProductId = 'r18-aux015-sync-raw';
       const outputProductId = 'r18-aux015-sync-output';
       await host.store.catalog.addOrUpdateProduct(
@@ -233,9 +247,13 @@ void main() {
       final correctUnitCost = (batchRow.data['unit_cost'] as num).toDouble();
       expect(correctUnitCost, greaterThan(0));
 
-      final baselineSequence = host.store.sync.latestStoredAuthoritativeSequence;
-      final baseline = await _captureSnapshot(host, 'r18-aux015-client');
       const failureTrigger = 'r18_aux015_abort_batch_cost_outbox';
+      await db.customStatement(
+        'UPDATE inventory_batches SET unit_cost = ? WHERE id = ?',
+        <Object?>[99.0, batchId],
+      );
+      final baselineSequence = host.store.sync.latestStoredAuthoritativeSequence;
+      final baseline = await _captureSnapshot(host, controlledClientId);
       await db.customStatement('''
         CREATE TRIGGER $failureTrigger
         BEFORE INSERT ON sync_events
@@ -245,10 +263,6 @@ void main() {
           SELECT RAISE(ABORT, 'AUX-015 batch cost outbox fault');
         END
       ''');
-      await db.customStatement(
-        'UPDATE inventory_batches SET unit_cost = ? WHERE id = ?',
-        <Object?>[99.0, batchId],
-      );
       final productBeforeRepair = await db.customSelect(
         'SELECT cost, version FROM products WHERE id = ?',
         variables: const <Variable<Object>>[
@@ -284,8 +298,21 @@ void main() {
         "AND entity_type IN ('product', 'inventory_batch_cost')",
         variables: <Variable<Object>>[Variable<int>(baselineSequence)],
       ).getSingle();
+      final failedQueueCount = await db.customSelect(
+        '''
+        SELECT COUNT(*) AS count FROM sync_queue q
+        INNER JOIN sync_events e ON e.id = q.change_id
+        WHERE e.sequence > ? AND e.entity_type = 'inventory_batch_cost'
+          AND e.entity_id = ?
+        ''',
+        variables: <Variable<Object>>[
+          Variable<int>(baselineSequence),
+          Variable<String>(batchId),
+        ],
+      ).getSingle();
       expect(productAfterFailure.data, productBeforeRepair.data);
       expect(failedEventCount.read<int>('count'), 0);
+      expect(failedQueueCount.read<int>('count'), 0);
       await db.customStatement('DROP TRIGGER $failureTrigger');
 
       final retry = await ProductCostRepairService(host.store).repair();
@@ -317,6 +344,22 @@ void main() {
                 (repairedBatch.data['unit_cost'] as num).toDouble()),
         isTrue,
       );
+      final batchRepairQueueRows = await db.customSelect(
+        '''
+        SELECT q.target, q.status, e.sequence
+        FROM sync_queue q
+        INNER JOIN sync_events e ON e.id = q.change_id
+        WHERE e.sequence > ? AND e.entity_type = 'inventory_batch_cost'
+          AND e.entity_id = ?
+        ''',
+        variables: <Variable<Object>>[
+          Variable<int>(baselineSequence),
+          Variable<String>(batchId),
+        ],
+      ).get();
+      expect(batchRepairQueueRows, hasLength(1));
+      expect(batchRepairQueueRows.single.read<String>('target'), 'host');
+      expect(batchRepairQueueRows.single.read<String>('status'), 'pending');
 
       final repairSequence = repairEvents
           .map((change) => (change['sequence'] as num).toInt())
@@ -336,6 +379,7 @@ void main() {
       );
       await client.store.runtime.updateIdentityDuringSetup(
         client.store.runtime.identity.copyWith(
+          deviceId: controlledClientId,
           storeId: hostStoreId,
           branchId: hostBranchId,
           hostDeviceId: hostDeviceId,
@@ -352,10 +396,7 @@ void main() {
             'SELECT unit_cost FROM inventory_batches WHERE id = ?',
             variables: <Variable<Object>>[Variable<String>(batchId)],
           ).getSingle();
-          expect(
-            (clientBatch.data['unit_cost'] as num).toDouble(),
-            closeTo(correctUnitCost, 0.000001),
-          );
+          expect((clientBatch.data['unit_cost'] as num).toDouble(), 99.0);
           durableBeforeBaselineAck = true;
         },
       );
@@ -376,7 +417,7 @@ void main() {
       ).getSingle();
       expect(
         (baselineBatch.data['unit_cost'] as num).toDouble(),
-        closeTo(correctUnitCost, 0.000001),
+        99.0,
       );
 
       var durableBeforeRepairAck = false;
