@@ -59,7 +59,6 @@ void main() {
       final fixture = await M03Fixture.open(role: DeviceRole.host);
       addTearDown(fixture.close);
       final requests = <http.Request>[];
-      final firstResponse = Completer<http.Response>();
       final service = DirectControlPlaneService(
         fixture.store,
         client: MockClient((request) async {
@@ -142,6 +141,7 @@ void main() {
         apiBaseUrl: 'https://pairing-status.invalid',
       ).save();
       final requests = <http.Request>[];
+      final firstResponse = Completer<http.Response>();
 
       await http.runWithClient(() async {
         await tester.pumpWidget(
