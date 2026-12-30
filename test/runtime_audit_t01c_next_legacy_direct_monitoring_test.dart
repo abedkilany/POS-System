@@ -310,7 +310,7 @@ void main() {
     await fixture.close();
   });
 
-  test('A06 LAN monitoring guard persists suspend and resume without Direct authority',
+  test('AUX-076.sync local LAN monitoring guard does not create business sync events',
       () async {
     final directory = await Directory.systemTemp.createTemp(
       't01c-a06-lan-monitor-guard-',
@@ -319,10 +319,28 @@ void main() {
     final databaseFile = File('${directory.path}/business.sqlite');
     var fixture = await M03Fixture.open(file: databaseFile);
     const deviceId = 'a06-local-monitor-client';
+    Future<Map<String, int>> businessSyncCounts() async {
+      final tables = <String>[
+        'sync_events',
+        'pending_sync_changes',
+        'sync_queue',
+      ];
+      final counts = <String, int>{};
+      for (final table in tables) {
+        final rows = await fixture.database.customSelect(
+          'SELECT COUNT(*) AS row_count FROM $table',
+        ).getSingle();
+        counts[table] = (rows.read<num>('row_count')).toInt();
+      }
+      return counts;
+    }
 
+    final syncPreimage = await businessSyncCounts();
     expect(SyncDeviceAccessStore.isSuspended(deviceId), isFalse);
     await SyncDeviceAccessStore.suspend(deviceId);
     expect(SyncDeviceAccessStore.isSuspended(deviceId), isTrue);
+    expect(await businessSyncCounts(), syncPreimage,
+        reason: 'persisted local suspend does not append an event before reopen');
     await fixture.close();
 
     fixture = await M03Fixture.open(file: databaseFile);
@@ -330,6 +348,8 @@ void main() {
         reason: 'LAN authorization reads the persisted local suspend guard');
     await SyncDeviceAccessStore.resume(deviceId);
     expect(SyncDeviceAccessStore.isSuspended(deviceId), isFalse);
+    expect(await businessSyncCounts(), syncPreimage,
+        reason: 'local monitoring policy does not enqueue peer or business sync events');
     await fixture.close();
 
     final lanAuthority = readDartLibrarySource(
