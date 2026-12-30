@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/app.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/startup_timing_service.dart';
 import 'package:ventio/models/product.dart';
 
@@ -74,6 +75,16 @@ void main() {
       await tester.runAsync(
         () => fixture.store.catalog.addOrUpdateProduct(archivedProduct),
       );
+      await tester.runAsync(() async {
+        await LocalDatabaseService.setString(
+          'tombstone_cleanup_verified_backup_v1',
+          '{"receipt":"device-local"}',
+        );
+        await LocalDatabaseService.setString(
+          'lan_sync_wipe_completion_receipt_v1',
+          '{"device":"old-host"}',
+        );
+      });
       expect(
         await tester.runAsync(() => _readBackupMarker(fixture, 'settings')),
         isNull,
@@ -140,6 +151,13 @@ void main() {
       );
       expect(fixture.store.recovery.validateBackupJson(clear).isValid, isTrue);
       final archivedPayload = jsonDecode(clear) as Map<String, dynamic>;
+      final archivedLocalEntries = Map<String, dynamic>.from(
+        archivedPayload['localDatabaseEntries'] as Map,
+      );
+      expect(archivedLocalEntries.containsKey(
+          'tombstone_cleanup_verified_backup_v1'), isFalse);
+      expect(archivedLocalEntries.containsKey(
+          'lan_sync_wipe_completion_receipt_v1'), isFalse);
       final archivedProducts = (archivedPayload['products'] as List<dynamic>)
           .whereType<Map>()
           .map((row) => Map<String, dynamic>.from(row))

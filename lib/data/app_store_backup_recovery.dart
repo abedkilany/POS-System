@@ -82,6 +82,11 @@ extension _AppStoreSplitBackupRecovery on AppStore {
       'google_drive_backup_client_secret_v1',
       'google_drive_backup_refresh_token_v1',
       'google_drive_backup_access_token_v1',
+      // Local completion state must never become part of a portable backup:
+      // doing so would recursively include the tombstone-cleanup backup
+      // receipt or suppress an independent recovery device's LAN cleanup.
+      'tombstone_cleanup_verified_backup_v1',
+      'lan_sync_wipe_completion_receipt_v1',
     };
     for (final key in deviceBoundSecrets) {
       entries.remove(key);
