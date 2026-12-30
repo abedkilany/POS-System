@@ -285,9 +285,10 @@ class _DirectHostPeerState {
     if (_authenticationStarted || _connection == null || _closed) return;
     _authenticationStarted = true;
     try {
+      final identity = store.runtime.identity;
       final material = await DirectPeerHandshake.authenticateHost(
         session: _connection!,
-        identity: store.runtime.identity,
+        identity: identity,
         expectedClientDeviceId: deviceId,
       );
       if (_closed) return;
@@ -296,6 +297,11 @@ class _DirectHostPeerState {
         sessionId: material.sessionId,
         sessionKey: material.sessionKey,
         expiresAt: material.expiresAt,
+        hostAuthorization: (
+          storeId: identity.storeId,
+          branchId: identity.branchId,
+          storeEpoch: identity.storeEpoch,
+        ),
       ));
     } catch (error) {
       SyncDiagnosticsLog.add(

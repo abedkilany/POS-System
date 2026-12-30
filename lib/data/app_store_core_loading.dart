@@ -544,7 +544,7 @@ extension _AppStoreSplitCoreLoading on AppStore {
     final storeId = appIdentity.storeId.trim();
     if (storeId.isEmpty) return '';
     return LocalDatabaseService.getString(
-          'sale_warehouse_v1_${storeId}_${appIdentity.branchId.trim()}',
+          BranchSaleWarehouse.valueKey(appIdentity),
         )?.trim() ??
         '';
   }
@@ -553,10 +553,7 @@ extension _AppStoreSplitCoreLoading on AppStore {
     requirePermission(AppPermission.settingsManage);
     final storeId = appIdentity.storeId.trim();
     if (storeId.isEmpty) return;
-    await LocalDatabaseService.setString(
-      'sale_warehouse_v1_${storeId}_${appIdentity.branchId.trim()}',
-      warehouseId.trim(),
-    );
+    await BranchSaleWarehouse.select(appIdentity, warehouseId.trim());
     notifyListeners();
   }
 

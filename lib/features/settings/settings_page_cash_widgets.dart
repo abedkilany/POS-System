@@ -71,6 +71,7 @@ class _SaleWarehouseSettingsCardState
             return Text(tr.text('no_warehouses'));
           }
           return DropdownButtonFormField<String>(
+            key: const ValueKey('branch-sale-warehouse'),
             initialValue:
                 warehouses.any((item) => item.id == _selectedWarehouseId)
                     ? _selectedWarehouseId

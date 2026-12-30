@@ -5,6 +5,8 @@ import 'package:crypto/crypto.dart';
 import 'secure_peer_session.dart';
 import 'sync_diagnostics_log.dart';
 
+typedef DirectHostAuthorization = ({String storeId, String branchId, int storeEpoch});
+
 /// Application-level integrity and replay protection layered over a transport.
 class AuthenticatedPeerSession implements SecurePeerSession {
   AuthenticatedPeerSession({
@@ -12,6 +14,7 @@ class AuthenticatedPeerSession implements SecurePeerSession {
     required this.sessionId,
     required this.sessionKey,
     required this.expiresAt,
+    this.hostAuthorization,
   }) {
     _subscription = inner.messages.listen(_handleMessage,
         onError: _messages.addError, onDone: _messages.close);
@@ -23,6 +26,7 @@ class AuthenticatedPeerSession implements SecurePeerSession {
   final String sessionId;
   final List<int> sessionKey;
   final DateTime expiresAt;
+  final DirectHostAuthorization? hostAuthorization;
   final StreamController<Map<String, dynamic>> _messages =
       StreamController<Map<String, dynamic>>.broadcast();
   late final StreamSubscription<Map<String, dynamic>> _subscription;

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../services/authenticated_peer_session.dart';
 import '../services/direct_peer_connection_service.dart';
 import '../services/direct_peer_pairing_service.dart';
 import '../services/direct_peer_protocol.dart';
@@ -690,7 +691,13 @@ class DirectSyncTransportAdapter implements SyncTransportAdapter {
     late final DirectPeerHostEndpoint endpoint;
     endpoint = DirectPeerHostEndpoint(
       connection,
-      onRequest: DirectHostSyncEndpoint(store).handleRequest,
+      onRequest: DirectHostSyncEndpoint(
+        store,
+        authenticatedDeviceId: deviceId,
+        authorization: connection is AuthenticatedPeerSession
+            ? connection.hostAuthorization
+            : null,
+      ).handleRequest,
       onClosed: () {
         if (identical(_hostEndpoints[deviceId], endpoint)) {
           _hostEndpoints.remove(deviceId);

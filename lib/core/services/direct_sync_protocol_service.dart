@@ -6,6 +6,8 @@ import '../sync_unified/sync_contracts.dart';
 import '../sync_unified/sync_device_state.dart';
 import '../sync_unified/sync_transport_adapter.dart';
 import '../sync_unified/unified_snapshot_lifecycle.dart';
+import 'authenticated_peer_session.dart';
+import 'branch_sale_warehouse.dart';
 import 'unified_sync_core_service.dart';
 import 'direct_peer_protocol.dart';
 import 'direct_sync_settings.dart';
@@ -36,13 +38,29 @@ class DirectHostSyncEndpoint {
   static const int _maxChangePayloadBytes = 16 * 1024;
   static const int _maxPullChunkBytes = 8 * 1024;
 
-  DirectHostSyncEndpoint(this.store) : _core = UnifiedSyncCoreService(store.sync);
+  DirectHostSyncEndpoint(
+    this.store, {
+    this.authenticatedDeviceId,
+    this.authorization,
+  }) : _core = UnifiedSyncCoreService(store.sync);
 
   final SyncSession store;
+  final String? authenticatedDeviceId;
+  final DirectHostAuthorization? authorization;
   final UnifiedSyncCoreService _core;
   List<Map<String, dynamic>>? _snapshotChunks;
   int? _snapshotSequence;
   final Map<String, _DirectPullJob> _pullJobs = <String, _DirectPullJob>{};
+
+  bool _canSyncSaleWarehouse(Map<String, dynamic> payload) {
+    final identity = store.runtime.identity;
+    return authenticatedDeviceId != null &&
+        authenticatedDeviceId == payload['deviceId'] &&
+        authorization?.storeId == identity.storeId &&
+        authorization?.branchId == identity.branchId &&
+        authorization?.storeEpoch == identity.storeEpoch &&
+        identity.isHost;
+  }
 
   Future<Map<String, dynamic>> handleRequest(
     String requestKind,
@@ -208,6 +226,9 @@ class DirectHostSyncEndpoint {
     }
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] host pull response changes=${changes.length} chunks=${chunks.length} exportMs=${exportWatch.elapsedMilliseconds} generatedSequence=${decoded['generatedSequence'] ?? 0} hasMore=${decoded['hasMoreChanges'] == true}');
+    final selection = _canSyncSaleWarehouse(payload)
+        ? BranchSaleWarehouse.exportSelection(store.runtime.identity)
+        : null;
     return {
       'pullChunked': true,
       'pullId': pullId,
@@ -218,6 +239,7 @@ class DirectHostSyncEndpoint {
       'generatedSequence': job.generatedSequence,
       'hasMoreChanges': job.hasMoreChanges,
       'needsSnapshot': false,
+      if (selection != null) 'branchSaleWarehouse': selection,
     };
   }
 
@@ -304,9 +326,14 @@ class DirectHostSyncEndpoint {
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] host ack persisted device=$deviceId sequence=$ackSequence persistMs=${stateWatch.elapsedMilliseconds}');
     }
+    final warehouseAck = _canSyncSaleWarehouse(payload)
+        ? await BranchSaleWarehouse.recordAck(
+            store.runtime.identity, deviceId, payload['saleWarehouseEventId'])
+        : null;
     return {
       'appliedSequence': appliedSequence,
       'ackSequence': ackSequence,
+      if (warehouseAck != null) 'saleWarehouseEventId': warehouseAck,
     };
   }
 }
@@ -438,6 +465,11 @@ class DirectClientSyncService {
           '[SYNC_TRACE] client pull batch=$batches received count=${changes.length}');
       final applyWatch = Stopwatch()..start();
       await _core.applyAuthoritativeChanges(changes);
+      final selection = pullResponse['branchSaleWarehouse'];
+      final saleWarehouseEventId = selection is Map
+          ? await BranchSaleWarehouse.applySelection(
+              store.runtime.identity, Map<String, dynamic>.from(selection))
+          : null;
       applyWatch.stop();
       final generatedAt = DateTime.tryParse(
             pullResponse['generatedAt']?.toString() ?? '',
@@ -470,6 +502,8 @@ class DirectClientSyncService {
         'ackCursor': generatedAt.toIso8601String(),
         'appliedSequence': generatedSequence,
         'ackSequence': generatedSequence,
+        if (saleWarehouseEventId != null)
+          'saleWarehouseEventId': saleWarehouseEventId,
       });
       ackWatch.stop();
       SyncDiagnosticsLog.add(
