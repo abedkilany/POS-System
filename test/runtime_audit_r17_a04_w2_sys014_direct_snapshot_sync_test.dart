@@ -150,14 +150,68 @@ void main() {
       clientSessionFactory: () async => DirectPeerRequestSession(peer),
     );
     addTearDown(syncAdapter.stopHostIfSupported);
+    await client.database.customStatement('''
+      CREATE TRIGGER r17_sys006_abort_snapshot_ack_marker_insert
+      BEFORE INSERT ON local_key_values
+      WHEN NEW.key = 'direct_snapshot_pending_ack_v1'
+      BEGIN SELECT RAISE(ABORT, 'controlled pending ACK marker failure'); END
+    ''');
+    await client.database.customStatement('''
+      CREATE TRIGGER r17_sys006_abort_snapshot_ack_marker_update
+      BEFORE UPDATE ON local_key_values
+      WHEN NEW.key = 'direct_snapshot_pending_ack_v1'
+      BEGIN SELECT RAISE(ABORT, 'controlled pending ACK marker failure'); END
+    ''');
+    final cursorStateBefore = await client.database.customSelect(
+      "SELECT value FROM local_key_values WHERE key = 'host_authoritative_sync_device_state_v1'",
+    ).getSingleOrNull();
+    final rejectedApply = await syncAdapter.rebuildFromHostSnapshot();
+    expect(rejectedApply.ok, isFalse);
+    expect(client.store.catalog.productById(productId), isNull);
+    expect(
+      LocalDatabaseService.getString('direct_snapshot_pending_ack_v1'),
+      isNull,
+    );
+    final cursorStateAfterRejectedApply = await client.database.customSelect(
+      "SELECT value FROM local_key_values WHERE key = 'host_authoritative_sync_device_state_v1'",
+    ).getSingleOrNull();
+    expect(cursorStateAfterRejectedApply?.read<String>('value'),
+        cursorStateBefore?.read<String>('value'));
+    await client.database.customStatement(
+      'DROP TRIGGER r17_sys006_abort_snapshot_ack_marker_insert',
+    );
+    await client.database.customStatement(
+      'DROP TRIGGER r17_sys006_abort_snapshot_ack_marker_update',
+    );
     final failedAck = await syncAdapter.rebuildFromHostSnapshot();
     expect(failedAck.ok, isFalse);
-    expect(LocalDatabaseService.getString('direct_snapshot_pending_ack_v1'),
-        isNotEmpty);
+    final pendingAckRaw =
+        LocalDatabaseService.getString('direct_snapshot_pending_ack_v1');
+    expect(pendingAckRaw, isNotEmpty);
+    final pendingAck = jsonDecode(pendingAckRaw!) as Map<String, dynamic>;
+    final cursorStateAfterApply = await client.database.customSelect(
+      "SELECT value FROM local_key_values WHERE key = 'host_authoritative_sync_device_state_v1'",
+    ).getSingle();
+    final persistedCursorState =
+        jsonDecode(cursorStateAfterApply.read<String>('value'))
+            as Map<String, dynamic>;
+    expect(
+      persistedCursorState['directLastAppliedHostCursor'],
+      pendingAck['cursor'],
+    );
+    expect(
+      persistedCursorState['directLastAppliedSequence'],
+      pendingAck['sequence'],
+    );
     final result = await syncAdapter.rebuildFromHostSnapshot();
 
     expect(result.ok, isTrue);
     expect(peer.requests.map((request) => request['requestKind']).toList(), [
+      'direct_client_snapshot_manifest',
+      for (var index = 0;
+          index < (snapshot['snapshotChunks'] as List).length;
+          index++)
+        'direct_client_snapshot_chunk',
       'direct_client_snapshot_manifest',
       for (var index = 0;
           index < (snapshot['snapshotChunks'] as List).length;

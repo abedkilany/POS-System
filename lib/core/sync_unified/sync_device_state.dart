@@ -558,6 +558,67 @@ class SyncDeviceStateStore {
     );
   }
 
+  /// Prepares the exact scalar state to commit alongside an imported snapshot.
+  /// The caller adds its scoped recovery marker to [additionalValues], then
+  /// the storage adapter writes all values in the snapshot transaction.
+  static Map<String, String> snapshotApplyTransactionValues(
+    AppIdentity identity, {
+    required String transport,
+    required DateTime cursor,
+    required int sequence,
+    Map<String, String> additionalValues = const <String, String>{},
+  }) {
+    final current = load(identity);
+    final normalizedTransport = _normalizeTransport(transport);
+    final now = DateTime.now();
+    final next = current.copyWith(
+      activeTransport: normalizedTransport,
+      lastSyncTransport: normalizedTransport,
+      lastAppliedHostCursor: cursor,
+      lastAckCursor: cursor,
+      lastAppliedSequence: _latestInt(current.lastAppliedSequence, sequence),
+      lastAckSequence: _latestInt(current.lastAckSequence, sequence),
+      directLastAppliedHostCursor: normalizedTransport == 'direct'
+          ? cursor
+          : current.directLastAppliedHostCursor,
+      directLastAckCursor: normalizedTransport == 'direct'
+          ? cursor
+          : current.directLastAckCursor,
+      directLastAppliedSequence: normalizedTransport == 'direct'
+          ? _latestInt(current.directLastAppliedSequence, sequence)
+          : current.directLastAppliedSequence,
+      directLastAckSequence: normalizedTransport == 'direct'
+          ? _latestInt(current.directLastAckSequence, sequence)
+          : current.directLastAckSequence,
+      lanLastAppliedHostCursor: normalizedTransport == 'lan'
+          ? cursor
+          : current.lanLastAppliedHostCursor,
+      lanLastAckCursor: normalizedTransport == 'lan'
+          ? cursor
+          : current.lanLastAckCursor,
+      lanLastAppliedSequence: normalizedTransport == 'lan'
+          ? _latestInt(current.lanLastAppliedSequence, sequence)
+          : current.lanLastAppliedSequence,
+      lanLastAckSequence: normalizedTransport == 'lan'
+          ? _latestInt(current.lanLastAckSequence, sequence)
+          : current.lanLastAckSequence,
+      lastSeenAt: now,
+      updatedAt: now,
+    );
+    final normalized = next.copyWith(
+      deviceId: identity.deviceId,
+      storeId: identity.storeId,
+      branchId: identity.branchId,
+      hostDeviceId: identity.hostDeviceId,
+      activeTransport: _normalizeTransport(next.activeTransport),
+      updatedAt: now,
+    );
+    return <String, String>{
+      ...additionalValues,
+      _stateKey: jsonEncode(normalized.toJson()),
+    };
+  }
+
   /// Returns the cursor that should seed a legacy transport before a sync run.
   /// Direct and LAN keep their own progress markers, but still reuse the same
   /// sync semantics and fallback cursor wiring.

@@ -10,8 +10,14 @@ extension _AppStoreSplitSyncApply on AppStore {
     notifyListeners();
   }
 
-  Future<void> importSyncSnapshotJson(String rawJson) async {
-    await AppStoreRecoveryService(this).importSyncSnapshotJson(rawJson);
+  Future<void> importSyncSnapshotJson(
+    String rawJson, {
+    Map<String, String> transactionScalars = const <String, String>{},
+  }) async {
+    await AppStoreRecoveryService(this).importSyncSnapshotJson(
+      rawJson,
+      transactionScalars: transactionScalars,
+    );
   }
 
   Future<void> _replaceFromBackupMap(

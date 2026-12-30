@@ -780,10 +780,19 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
     store._refreshUi();
   }
 
-  Future<void> importSyncSnapshotJson(String rawJson) async {
+  Future<void> importSyncSnapshotJson(
+    String rawJson, {
+    Map<String, String> transactionScalars = const <String, String>{},
+  }) async {
     if (store.appIdentity.isHost) {
       throw StateError(
         'Host devices cannot be converted to Clients by importing a sync snapshot.',
+      );
+    }
+    if (transactionScalars.isNotEmpty &&
+        !LocalDatabaseService.isSqliteAuthoritative) {
+      throw StateError(
+        'Atomic Direct snapshot recovery requires the SQLite storage adapter.',
       );
     }
     final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
@@ -799,6 +808,7 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
     await replaceFromSnapshotPayloadDirectToSqlite(
       payload,
       preserveLocalIdentityForLanClient: true,
+      transactionScalars: transactionScalars,
     );
   }
 }

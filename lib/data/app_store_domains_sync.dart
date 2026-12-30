@@ -207,6 +207,16 @@ final class _SyncDomain implements SyncDomainPort {
       _AppStoreSplitSyncApply(_store).importSyncSnapshotJson(rawJson);
 
   @override
+  Future<void> importSnapshotJsonWithScalars(
+    String rawJson,
+    Map<String, String> scalarValues,
+  ) =>
+      _AppStoreSplitSyncApply(_store).importSyncSnapshotJson(
+        rawJson,
+        transactionScalars: scalarValues,
+      );
+
+  @override
   Future<void> markAllChangesSynced() =>
       _AppStoreSplitSyncApply(_store).markAllSyncChangesSynced();
 

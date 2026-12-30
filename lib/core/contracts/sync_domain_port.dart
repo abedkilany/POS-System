@@ -77,6 +77,12 @@ abstract class SyncDomainPort {
   Future<int> settleHostQueueThroughPeerAck();
   Future<void> settleLegacyLanHostQueue();
   Future<void> importSnapshotJson(String rawJson);
+  /// Imports a Client snapshot and commits scalar receipt/cursor values in
+  /// the same SQLite transaction as the imported business rows.
+  Future<void> importSnapshotJsonWithScalars(
+    String rawJson,
+    Map<String, String> scalarValues,
+  );
   Future<void> markAllChangesSynced();
   Future<List<Map<String, dynamic>>> exportSnapshotChunks({
     String kind = 'full_store',

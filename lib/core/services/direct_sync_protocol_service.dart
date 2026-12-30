@@ -605,26 +605,52 @@ class DirectClientSyncService {
         throw StateError('Direct snapshot chunks do not match the Host job.');
       }
       final envelope = store.sync.snapshotPayloadFromChunks(chunks);
-      final applied = await UnifiedSnapshotLifecycle.applyEnvelope(
-        store: store,
-        envelope: envelope,
-      );
+      final snapshotJson = jsonEncode(envelope);
+      final snapshotCursor =
+          store.sync.snapshotGeneratedAtFromJson(snapshotJson);
+      final snapshotSequence =
+          store.sync.snapshotGeneratedSequenceFromJson(snapshotJson);
       final marker = <String, dynamic>{
         ..._snapshotAckScope(),
         'jobId': jobId,
-        'cursor': applied.cursor.toIso8601String(),
-        'sequence': applied.sequence,
+        'cursor': snapshotCursor.toIso8601String(),
+        'sequence': snapshotSequence,
       };
-      await LocalDatabaseService.setString(
-        _snapshotAckKey,
-        jsonEncode(marker),
-      );
-      await _core.recordTransportSyncState(
-        store,
-        transport: 'direct',
-        cursor: applied.cursor,
-        sequence: applied.sequence,
-      );
+      final applied = LocalDatabaseService.isSqliteAuthoritative
+          ? await UnifiedSnapshotLifecycle.applyEnvelope(
+              store: store,
+              envelope: envelope,
+              transactionScalars:
+                  SyncDeviceStateStore.snapshotApplyTransactionValues(
+                store.runtime.identity,
+                transport: 'direct',
+                cursor: snapshotCursor,
+                sequence: snapshotSequence,
+                additionalValues: <String, String>{
+                  _snapshotAckKey: jsonEncode(marker),
+                },
+              ),
+            )
+          : await UnifiedSnapshotLifecycle.applyEnvelope(
+              store: store,
+              envelope: envelope,
+            );
+      if (applied.cursor != snapshotCursor ||
+          applied.sequence != snapshotSequence) {
+        throw StateError('Direct snapshot cursor changed during import.');
+      }
+      if (!LocalDatabaseService.isSqliteAuthoritative) {
+        await _core.recordTransportSyncState(
+          store,
+          transport: 'direct',
+          cursor: applied.cursor,
+          sequence: applied.sequence,
+        );
+        await LocalDatabaseService.setString(
+          _snapshotAckKey,
+          jsonEncode(marker),
+        );
+      }
       if (!await _acknowledgeSnapshot(marker)) {
         throw StateError('Host did not confirm Direct snapshot ACK.');
       }

@@ -29,11 +29,19 @@ class UnifiedSnapshotLifecycle {
     bool verifyLocalData = false,
     bool cleanupSoftDeleted = false,
     bool markAllSyncChangesSynced = false,
+    Map<String, String> transactionScalars = const <String, String>{},
   }) async {
     final snapshotJson = jsonEncode(envelope);
 
     await beforeImport?.call(snapshotJson);
-    await store.sync.importSnapshotJson(snapshotJson);
+    if (transactionScalars.isEmpty) {
+      await store.sync.importSnapshotJson(snapshotJson);
+    } else {
+      await store.sync.importSnapshotJsonWithScalars(
+        snapshotJson,
+        transactionScalars,
+      );
+    }
 
     if (markAllSyncChangesSynced) {
       await store.sync.markAllChangesSynced();

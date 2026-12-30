@@ -4,6 +4,7 @@ extension _AppStoreRecoveryReset on AppStoreRecoveryService {
   Future<void> replaceFromSnapshotPayloadDirectToSqlite(
     Map<String, dynamic> decoded, {
     bool preserveLocalIdentityForLanClient = false,
+    Map<String, String> transactionScalars = const <String, String>{},
   }) async {
     final unifiedChunks = decoded['snapshotChunks'];
     if (unifiedChunks is List) {
@@ -234,6 +235,8 @@ extension _AppStoreRecoveryReset on AppStoreRecoveryService {
                 ),
               ),
               LocalDatabaseService.setString(AppStore._schemaVersionKey, '17'),
+              for (final entry in transactionScalars.entries)
+                LocalDatabaseService.setString(entry.key, entry.value),
             ];
 
             if (importedIdentity != null) {
