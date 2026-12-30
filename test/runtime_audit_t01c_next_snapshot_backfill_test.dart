@@ -182,6 +182,14 @@ void main() {
       );
       expect(backfill, contains('for (final entry in backfilledSales.entries)'));
       expect(backfill, contains('for (final entry in backfilledPurchases.entries)'));
+      expect(
+        backfill.indexOf('for (var index = 0; index < _sales.length; index += 1)'),
+        lessThan(
+          backfill.indexOf(
+            'for (var index = 0; index < _purchases.length; index += 1)',
+          ),
+        ),
+      );
       expect(backfill, isNot(contains('UPDATE stock_movements')));
       expect(backfill, isNot(contains('UPDATE journal_entries')));
       expect(backfill, isNot(contains('UPDATE journal_lines')));

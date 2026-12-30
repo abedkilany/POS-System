@@ -302,6 +302,15 @@ void main() {
       final firstPath = firstArtifacts.single.path;
       final firstBytes =
           await tester.runAsync(firstArtifacts.single.readAsBytes);
+      final firstArchive = ZipDecoder().decodeBytes(firstBytes!, verify: true);
+      final firstManifest = jsonDecode(
+        utf8.decode(
+          firstArchive.findFile('manifest.json')!.content as List<int>,
+        ),
+      ) as Map<String, dynamic>;
+      expect(firstManifest['reason'], 'disaster_recovery_checkpoint');
+      expect(firstManifest['operationId'], isA<String>());
+      expect(firstManifest['operationId'], isNotEmpty);
       final failedAuditCount = await fixture.database.customSelect(
         "SELECT COUNT(*) AS row_count FROM audit_logs "
         "WHERE action = 'recovery_checkpoint_created'",
@@ -335,6 +344,16 @@ void main() {
         await tester.runAsync(replayedArtifacts.single.readAsBytes),
         firstBytes,
       );
+      final replayedArchive = ZipDecoder().decodeBytes(
+        firstBytes!,
+        verify: true,
+      );
+      final replayedManifest = jsonDecode(
+        utf8.decode(
+          replayedArchive.findFile('manifest.json')!.content as List<int>,
+        ),
+      ) as Map<String, dynamic>;
+      expect(replayedManifest['operationId'], firstManifest['operationId']);
       final audit = await fixture.database.customSelect(
         "SELECT details FROM audit_logs "
         "WHERE action = 'recovery_checkpoint_created'",
