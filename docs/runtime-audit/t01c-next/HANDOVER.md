@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 33
+
+**3,397 / 3,426 applicable accepted as static evidence (99.1535%). 29 open (19 PARTIAL, 10 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH33.csv), [open routing](R18_OPEN_ROUTING_BATCH33.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- The architect reconciled the cost repair and Direct delivery witness. See the [resumption review](R18_RESUMPTION_REVIEW.md) for prior delivery verification and source-backed dependencies.
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 central resumption — Batch 32
 
 **3,396 / 3,426 applicable accepted as static evidence (99.1243%). 30 open (19 PARTIAL, 11 MISSING).** Execution remains `NOT_RUN`.

@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3396,
-    "MISSING": 11,
+    "ACCEPTED_NOT_RUN": 3397,
+    "MISSING": 10,
     "PARTIAL": 19,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 99.0665,
-  "newly_accepted": 2073,
+  "accepted_percent_after": 99.0957,
+  "newly_accepted": 2074,
   "reopened_or_unanchored": 0,
-  "net_change": 2073,
-  "open_mandatory": 30,
+  "net_change": 2074,
+  "open_mandatory": 29,
   "open_historical_planning": 16,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -43,11 +43,11 @@
     "M03": 606
   },
   "remaining_by_responsibility": {
-    "M02": 10,
+    "M02": 9,
     "M01": 2,
     "M03": 18
   },
-  "accepted_distinct_witnesses_now": 2195,
+  "accepted_distinct_witnesses_now": 2196,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
@@ -90,9 +90,9 @@
   },
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
-  "activity_verification": "The architect integrated authorized drawer compensation and bounced-cheque re-presentation, then reviewed the scoped Direct pairing replay contract and the local-only setup boundary.",
-  "round_status": "OPEN / R18 central acceptance batch 32; execution NOT_RUN",
-  "final_checkpoint": "Batch 32 approved 4 scoped static evidence claims and reanchored 0 existing acceptances. 30 applicable gaps remain open. Execution NOT_RUN.",
+  "activity_verification": "The architect reconciled the cost repair and Direct delivery witness. See the [resumption review](R18_RESUMPTION_REVIEW.md) for prior delivery verification and source-backed dependencies.",
+  "round_status": "OPEN / R18 central acceptance batch 33; execution NOT_RUN",
+  "final_checkpoint": "Batch 33 approved 1 scoped static evidence claims and reanchored 0 existing acceptances. 29 applicable gaps remain open. Execution NOT_RUN.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -103,11 +103,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 633,
+        "ACCEPTED_NOT_RUN": 634,
         "PARTIAL": 4,
-        "MISSING": 6,
+        "MISSING": 5,
         "BLOCKED": 0,
-        "open": 10,
+        "open": 9,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       },
       "CENTRAL_UNASSIGNED": {
@@ -187,7 +187,7 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 23,
+      "UNRESOLVED": 22,
       "IMPLEMENTATION_DEFECT": 3,
       "ENVIRONMENT": 1,
       "FUNCTIONAL_DECISION": 2,
@@ -568,7 +568,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 99.1243,
+  "accepted_percent_applicable": 99.1535,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -826,5 +826,17 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH32.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH32.csv"
+  },
+  "central_review_batch33": {
+    "acceptance_baseline": "8255f6dd9669f59806cc96e56801a2e376af089e",
+    "accepted": 1,
+    "accepted_ids": [
+      "AUX-015.sync"
+    ],
+    "reanchored_ids": [],
+    "remaining_open": 29,
+    "execution": "NOT_RUN",
+    "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH33.csv",
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH33.csv"
   }
 }
