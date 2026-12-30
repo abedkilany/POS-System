@@ -73,19 +73,7 @@ class VpsControlPlaneSettings {
   final bool autoSyncEnabled;
   final int intervalSeconds;
 
-  String get accountToken {
-    final raw = LocalDatabaseService.getString('account_auth_cache_v1') ?? '';
-    if (raw.trim().isEmpty) return '';
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is Map) {
-        return (decoded['accountToken'] ?? '').toString().trim();
-      }
-    } catch (_) {
-      return '';
-    }
-    return '';
-  }
+  String get accountToken => AccountAuthCache.load()?.accountToken.trim() ?? '';
 
   bool get directSyncAllowedByPlatform {
     final raw = LocalDatabaseService.getString('account_auth_cache_v1') ?? '';

@@ -19,6 +19,8 @@ import 'package:ventio/models/sync_change.dart';
 import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
+class _LoopbackHttpOverrides extends HttpOverrides {}
+
 class _LoopbackPeerSession implements SecurePeerSession {
   final StreamController<Map<String, dynamic>> _messages =
       StreamController<Map<String, dynamic>>.broadcast();
@@ -143,7 +145,7 @@ void main() {
 
   testWidgets(
     'R17-A04-W3-04 AUX-067 listener retry accepts and replays a scoped Direct peer command',
-    (tester) async {
+    (tester) => HttpOverrides.runWithHttpOverrides(() async {
       final fixture = (await tester.runAsync(
         () => M03Fixture.open(role: DeviceRole.host),
       ))!;
@@ -350,6 +352,6 @@ void main() {
           'Direct listener restart product');
 
       await tester.runAsync(adapter.stopHostIfSupported);
-    },
+    }, _LoopbackHttpOverrides()),
   );
 }

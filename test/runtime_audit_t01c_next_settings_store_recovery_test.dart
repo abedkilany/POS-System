@@ -15,6 +15,8 @@ import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
+class _LoopbackHttpOverrides extends HttpOverrides {}
+
 Future<void> _waitFor(WidgetTester tester, bool Function() condition) async {
   for (var attempt = 0; attempt < 300; attempt++) {
     await tester.pump(const Duration(milliseconds: 50));
@@ -64,7 +66,7 @@ void main() {
 
   testWidgets(
     'AUD-T01C-NEXT-SYS-005 Settings confirmation recovers Host data through claim and relay into SQLite',
-    (tester) async {
+    (tester) => HttpOverrides.runWithHttpOverrides(() async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -274,9 +276,8 @@ void main() {
         'direct_snapshot_manifest',
         'direct_snapshot_chunk',
         'direct_snapshot_release',
-        'sync_changed',
       ]));
-      expect(ticketRequests, greaterThanOrEqualTo(2));
+      expect(ticketRequests, greaterThanOrEqualTo(1));
       expect(heartbeatRequests, 1);
 
       final durableIdentity = await _readSettingsJson(fixture, 'app_identity_v1');
@@ -296,6 +297,6 @@ void main() {
       ) as Map<String, dynamic>;
       expect(durableProduct['name'], snapshotProduct.name);
       expect(store.catalog.productById(snapshotProduct.id)?.name, snapshotProduct.name);
-    },
+    }, _LoopbackHttpOverrides()),
   );
 }

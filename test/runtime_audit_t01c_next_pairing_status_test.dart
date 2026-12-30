@@ -183,7 +183,15 @@ void main() {
       addTearDown(fixture.close);
       const code = 'AUX077-STATUS-ONE-TIME';
       const clientId = 'aux077-paired-client';
+      const unrelatedId = 'aux077-unrelated-client';
       final expiresAt = DateTime.now().add(const Duration(hours: 1));
+      await LanSyncSettings.load().withDirectPairedHostRegistryDevice(
+        hostDeviceId: fixture.store.sync.deviceId,
+        clientDeviceId: unrelatedId,
+        deviceName: 'Unrelated existing Client',
+        pairedAt: DateTime.utc(2026, 8, 22),
+      ).save();
+      final unrelatedBefore = LanSyncSettings.load().hostRegistry[unrelatedId]!.toJson();
       await LocalDatabaseService.setString('direct_pairing_code_v1', code);
       await LocalDatabaseService.setString(
         'direct_pairing_expires_at_v1',
@@ -265,11 +273,23 @@ void main() {
         );
         expect(requests, hasLength(3));
         expect(LanSyncSettings.load().hostRegistry[clientId], isNotNull);
+        await tester.pump();
         expect(find.text(tr.text('pairing_status_consumed')), findsOneWidget);
         expect(
           LanSyncSettings.load().hostRegistry[clientId]!.hostDeviceId,
           fixture.store.sync.deviceId,
         );
+        final durableRegistry = await _readLanRegistryRows(fixture);
+        for (final value in durableRegistry.values) {
+          final registry = jsonDecode(value!)['hostRegistry'] as Map;
+          expect(registry.keys, unorderedEquals([unrelatedId, clientId]));
+          expect(registry[unrelatedId], unrelatedBefore);
+          expect(registry[clientId]['hostDeviceId'], fixture.store.sync.deviceId);
+        }
+        expect(LanSyncSettings.load().hostRegistry[unrelatedId]!.toJson(),
+            unrelatedBefore);
+        expect(LanSyncSettings.load().hostRegistry.keys,
+            unorderedEquals([unrelatedId, clientId]));
         expect(
           fixture.store.runtime.identity.deviceRole,
           DeviceRole.host,
