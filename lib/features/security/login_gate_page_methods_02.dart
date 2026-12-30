@@ -338,6 +338,18 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                               _showWindowsReleaseAccessDenied(tr);
                               return;
                             }
+                            if (validatedWindowsReleaseUri(
+                                  name: item.name,
+                                  url: item.url,
+                                ) ==
+                                null) {
+                              ScaffoldMessenger.of(this.context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Download could not be started.'),
+                                ),
+                              );
+                              return;
+                            }
                             final dispatch = releaseCatalog.download(item);
                             if (dispatch != WindowsReleaseDispatch.accepted &&
                                 mounted) {
