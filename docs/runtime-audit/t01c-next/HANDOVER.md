@@ -1,3 +1,9 @@
+# R19 CENTRAL REVIEW — batch 28 — 2026-12-30
+
+**3229 / 3426 applicable accepted as static evidence (94.2499%); 197 open (104 PARTIAL, 93 MISSING).** 3,428 indexed pairs; 2 previously owner-approved N/A. All execution NOT_RUN.
+
+Partial central review of all six delivered branches; no full semantic adjudication of all 206 cases. Nine directly reviewed cases accepted after selective source integration and central corrections at c328ad0c099705da925add70abad75b064eecfa3. See [receipts](r19/R19_CENTRAL_REVIEW_BATCH28.csv) and [remaining routing](R19_OPEN_ROUTING_BATCH28.csv). No tests, Analyzer, Build, app, Actions or main merge. No other case promoted.
+
 # R18 CENTRAL ACCEPTANCE — batch 27 — 2026-12-30
 
 **3,220 / 3,426 applicable accepted as static evidence (93.9872%); 206 open (111 PARTIAL, 95 MISSING).** 3,428 indexed pairs, 2 owner-approved N/A. All execution NOT_RUN.

@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3220,
-    "PARTIAL": 111,
-    "MISSING": 95,
+    "ACCEPTED_NOT_RUN": 3229,
+    "PARTIAL": 104,
+    "MISSING": 93,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 93.9323,
-  "newly_accepted": 1897,
+  "accepted_percent_after": 94.1949,
+  "newly_accepted": 1906,
   "reopened_or_unanchored": 0,
-  "net_change": 1897,
-  "open_mandatory": 206,
-  "open_historical_planning": 22,
+  "net_change": 1906,
+  "open_mandatory": 197,
+  "open_historical_planning": 21,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -38,16 +38,16 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 840,
-    "M02": 598,
-    "M03": 533
+    "M01": 841,
+    "M02": 603,
+    "M03": 536
   },
   "remaining_by_responsibility": {
-    "M02": 45,
-    "M01": 59,
-    "M03": 102
+    "M02": 40,
+    "M01": 58,
+    "M03": 99
   },
-  "accepted_distinct_witnesses_now": 2057,
+  "accepted_distinct_witnesses_now": 2066,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
@@ -91,8 +91,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / R18 central acceptance batch 27; execution NOT_RUN",
-  "final_checkpoint": "Six integrated scoped witnesses accepted after central review and minimal test-only corrections. 206 applicable gaps remain open; no tests, Analyzer, Build, app, Actions, or main merge.",
+  "round_status": "OPEN / R19 partial central review batch 28; execution NOT_RUN",
+  "final_checkpoint": "Nine integrated scoped witnesses accepted after central review and source corrections. 197 open; remaining architect work has not been accepted or fully adjudicated.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -103,11 +103,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 598,
-        "PARTIAL": 25,
-        "MISSING": 20,
+        "ACCEPTED_NOT_RUN": 603,
+        "PARTIAL": 22,
+        "MISSING": 18,
         "BLOCKED": 0,
-        "open": 45,
+        "open": 40,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       },
       "CENTRAL_UNASSIGNED": {
@@ -121,24 +121,24 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 840,
-        "PARTIAL": 14,
+        "ACCEPTED_NOT_RUN": 841,
+        "PARTIAL": 13,
         "MISSING": 45,
         "BLOCKED": 0,
-        "open": 59,
+        "open": 58,
         "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 533,
-        "PARTIAL": 72,
+        "ACCEPTED_NOT_RUN": 536,
+        "PARTIAL": 69,
         "MISSING": 30,
         "BLOCKED": 0,
-        "open": 102,
+        "open": 99,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
-    "net_additional_accepted_vs_central": 1013,
+    "net_additional_accepted_vs_central": 1022,
     "m02_reference_repairs": [
       {
         "requirement_id": "PRD-023.restart",
@@ -187,11 +187,11 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 140,
-      "IMPLEMENTATION_DEFECT": 21,
+      "UNRESOLVED": 137,
       "TEST_ONLY": 19,
-      "FUNCTIONAL_DECISION": 10,
-      "ENVIRONMENT": 16
+      "IMPLEMENTATION_DEFECT": 17,
+      "ENVIRONMENT": 16,
+      "FUNCTIONAL_DECISION": 8
     },
     "triage_is_provisional": true,
     "prior_summary_preserved_at": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -568,7 +568,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 93.9872,
+  "accepted_percent_applicable": 94.2499,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -594,5 +594,36 @@
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH27.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH27.csv",
     "scope": "Scoped local SQLite evidence only; unresolved and held paths remain unaccepted."
+  },
+  "central_review_batch28": {
+    "source_revision": "c328ad0c099705da925add70abad75b064eecfa3",
+    "assignment_revision": "cfd7d024ca7cda609101319cdbfd89bb0b3781ac",
+    "architect_heads": [
+      "26693e11cca70a87f714c56df145393e8f553be0",
+      "91cb77b77194490675cadae54eebbced04328fa1",
+      "da82d7a4bd988fc02ed914b3f021f266534ae16e",
+      "9f3094ea26b48a7525d89d9aa78a7bee20e68f0d",
+      "b7cda66b2e74a8c067f13a2ac1b67bf9548cb8ff",
+      "9a3095e275d8b84721f11e5d79cd323a08d1f391",
+      "63e13c3bf0e8d8ee23c7d66301000e6bd0317597"
+    ],
+    "accepted": 9,
+    "accepted_ids": [
+      "PUR-012.concurrency",
+      "AUX-061.failure_atomicity",
+      "SEC-003.failure_atomicity",
+      "SET-009.failure_atomicity",
+      "SEC-001.retry_idempotency",
+      "SEC-001.failure_atomicity",
+      "AUX-013.retry_idempotency",
+      "AUX-045.permissions",
+      "AUX-026.failure_atomicity"
+    ],
+    "remaining_open": 197,
+    "execution": "NOT_RUN",
+    "review_status": "PARTIAL_CENTRAL_REVIEW",
+    "review_artifact": "r19/R19_CENTRAL_REVIEW_BATCH28.csv",
+    "routing_artifact": "R19_OPEN_ROUTING_BATCH28.csv",
+    "review_report": "r19/R19_CENTRAL_REVIEW_BATCH28.md"
   }
 }
