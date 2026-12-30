@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -6,13 +7,71 @@ import 'package:drift/drift.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/direct_peer_pairing_service.dart';
+import 'package:ventio/core/services/direct_peer_protocol.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/secure_peer_session.dart';
 import 'package:ventio/core/sync_unified/direct_sync_transport_adapter.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
+
+class _SnapshotHostPeer implements SecurePeerSession {
+  _SnapshotHostPeer(this.snapshot);
+
+  final Map<String, dynamic> snapshot;
+  final StreamController<Map<String, dynamic>> _messages =
+      StreamController<Map<String, dynamic>>.broadcast();
+  final requests = <Map<String, dynamic>>[];
+
+  @override
+  String get transportType => 'direct';
+
+  @override
+  Stream<Map<String, dynamic>> get messages => _messages.stream;
+
+  @override
+  Future<void> send(String type, Map<String, dynamic> payload) async {
+    if (type != 'direct_request') throw StateError('unexpected frame: $type');
+    requests.add(Map<String, dynamic>.from(payload));
+    final requestId = payload['requestId'].toString();
+    final kind = payload['requestKind'].toString();
+    final chunks = snapshot['snapshotChunks'] as List<dynamic>;
+    Map<String, dynamic> response;
+    if (kind == 'direct_client_snapshot_manifest') {
+      response = <String, dynamic>{
+        'ok': true,
+        'totalChunks': chunks.length,
+        'jobId': (chunks.first as Map<String, dynamic>)['jobId'],
+        'generatedAt': snapshot['syncGeneratedAt'],
+        'generatedSequence': snapshot['syncGeneratedSequence'],
+        'snapshotKind': snapshot['snapshotKind'],
+      };
+    } else if (kind == 'direct_client_snapshot_chunk') {
+      final index = (payload['index'] as num).toInt();
+      response = <String, dynamic>{
+        'ok': true,
+        'chunk': chunks[index],
+        'index': index,
+        'totalChunks': chunks.length,
+      };
+    } else if (kind == 'direct_client_ack') {
+      response = <String, dynamic>{'ok': true};
+    } else {
+      throw StateError('unexpected peer request: $kind');
+    }
+    _messages.add(<String, dynamic>{
+      'type': 'direct_response',
+      'requestId': requestId,
+      ...response,
+    });
+  }
+
+  @override
+  Future<void> close() async => _messages.close();
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -50,11 +109,18 @@ void main() {
     const code = 'T01C-A04-LAN-PAIR';
     const token = 't01c-a04-lan-client-token';
     var claimRequests = 0;
+    var claimAttempts = 0;
+    final registeredClientIds = <String>[];
+    final acknowledgedClientIds = <String>[];
     var authorizedSnapshotReads = 0;
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((request) async {
+      String? acknowledgedClientId;
+      // Controlled Host route: a successful /pairing/claim 200 response is the
+      // Host ACK; replay receives no second registration or ACK.
       request.response.headers.contentType = ContentType.json;
       if (request.uri.path == '/pairing/claim') {
+        claimAttempts++;
         final body = jsonDecode(await utf8.decoder.bind(request).join())
             as Map<String, dynamic>;
         if (body['code'] != code ||
@@ -64,6 +130,8 @@ void main() {
           request.response.write('{"ok":false}');
         } else {
           claimRequests++;
+          registeredClientIds.add(body['deviceId'] as String);
+          acknowledgedClientId = body['deviceId'] as String;
           request.response.write(jsonEncode(<String, Object?>{
             'ok': true,
             'storeId': hostIdentity.storeId,
@@ -109,6 +177,10 @@ void main() {
         request.response.write('{"error":"not found"}');
       }
       await request.response.close();
+      if (acknowledgedClientId != null &&
+          request.response.statusCode == HttpStatus.ok) {
+        acknowledgedClientIds.add(acknowledgedClientId!);
+      }
     });
     addTearDown(() => server.close(force: true));
 
@@ -119,10 +191,23 @@ void main() {
     );
     expect(result.ok, isTrue);
     expect(claimRequests, 1);
+    expect(claimAttempts, 1);
+    expect(registeredClientIds, [client.store.runtime.identity.deviceId]);
+    expect(acknowledgedClientIds, registeredClientIds);
     expect(authorizedSnapshotReads, chunks.length + 1);
     expect(client.store.runtime.identity.hostDeviceId, hostIdentity.deviceId);
     expect(client.store.catalog.productById(markerId)?.name,
         'T01C LAN pairing reopen marker');
+    final replay = await LanSyncService(client.store).claimPairingCode(
+      '127.0.0.1',
+      port: server.port,
+      code: code,
+    );
+    expect(replay.ok, isFalse);
+    expect(claimRequests, 1);
+    expect(claimAttempts, 2);
+    expect(registeredClientIds, [client.store.runtime.identity.deviceId]);
+    expect(acknowledgedClientIds, registeredClientIds);
 
     await client.close();
     final reopened = await M03Fixture.open(
@@ -133,6 +218,17 @@ void main() {
     addTearDown(reopened.close);
     expect(reopened.store.runtime.identity.deviceToken, token);
     expect(reopened.store.runtime.identity.hostDeviceId, hostIdentity.deviceId);
+    final reopenedIdentityRow = await reopened.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>('app_identity_v1'),
+      ],
+    ).getSingle();
+    final reopenedIdentity =
+        jsonDecode(reopenedIdentityRow.read<String>('value'))
+            as Map<String, dynamic>;
+    expect(reopenedIdentity['deviceToken'], token);
+    expect(reopenedIdentity['hostDeviceId'], hostIdentity.deviceId);
     expect(reopened.store.catalog.productById(markerId)?.name,
         'T01C LAN pairing reopen marker');
     final durableProduct = await reopened.database.customSelect(
@@ -210,52 +306,120 @@ void main() {
         {identity.deviceId});
   });
 
-  test('SYS-014 Direct claim reaches the authorized pairing service boundary',
+  test('SYS-014 Direct pairing applies initial state and ACKs receiver state',
       () async {
-    final fixture = await M03Fixture.open(
+    final host = await M03Fixture.open(role: DeviceRole.host);
+    final hostIdentity = host.store.runtime.identity;
+    const markerId = 't01c-a04-direct-snapshot-marker';
+    await host.store.catalog.addOrUpdateProduct(Product(
+      id: markerId,
+      name: 'T01C Direct pairing snapshot marker',
+      code: 'T01C-A04-DIRECT-PAIR',
+      price: 61,
+      cost: 27,
+      stock: 5,
+      category: 'T01C Direct pairing snapshot',
+      storeId: hostIdentity.storeId,
+      branchId: hostIdentity.branchId,
+    ));
+    final snapshot = await host.store.recovery
+        .exportUnifiedSnapshotEnvelope(kind: 'full_store');
+    expect(snapshot, isNotNull);
+    await host.close();
+
+    final client = await M03Fixture.open(
       role: DeviceRole.client,
       syncMode: SyncMode.localOnly,
     );
-    addTearDown(fixture.close);
-    final current = fixture.store.runtime.identity;
-    final requests = <http.Request>[];
-    final service = DirectPeerPairingService(
-      fixture.store,
+    addTearDown(client.close);
+    final before = client.store.runtime.identity;
+    const code = 'T01C-A04-DIRECT-CODE';
+    const token = 't01c-a04-direct-paired-token';
+    var claimRequests = 0;
+    final pairingService = DirectPeerPairingService(
+      client.store,
       client: MockClient((request) async {
-        requests.add(request);
+        claimRequests++;
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        expect(body['code'], code);
+        expect(body['deviceId'], before.deviceId);
         return http.Response(jsonEncode(<String, Object?>{
           'ok': true,
-          'storeId': current.storeId,
-          'branchId': current.branchId,
-          'hostDeviceId': 't01c-a04-direct-host',
-          'deviceToken': 't01c-a04-direct-token',
+          'storeId': hostIdentity.storeId,
+          'branchId': hostIdentity.branchId,
+          'hostDeviceId': hostIdentity.deviceId,
+          'deviceToken': token,
           'transport': 'direct',
         }), 200, headers: const {'content-type': 'application/json'});
       }),
     );
-    addTearDown(service.dispose);
-    final adapter = DirectSyncTransportAdapter(
-      fixture.store,
+    addTearDown(pairingService.dispose);
+    final claimAdapter = DirectSyncTransportAdapter(
+      client.store,
       settings: const DirectSyncSettings(
         apiBaseUrl: 'https://sync.example.test',
         peerDeviceId: '',
         setupComplete: false,
       ),
-      pairingService: service,
+      pairingService: pairingService,
     );
+    final claim = await claimAdapter.claimPairingCode(code);
+    expect(claim.ok, isTrue);
+    expect(claimRequests, 1);
 
-    final result = await adapter.claimPairingCode('T01C-A04-DIRECT-CODE');
+    // This is the supported controlled Direct peer-session seam. It observes
+    // the actual adapter requests and answers the real manifest/chunk/ACK flow.
+    final peer = _SnapshotHostPeer(snapshot!);
+    final syncAdapter = DirectSyncTransportAdapter(
+      client.store,
+      clientSessionFactory: () async => DirectPeerRequestSession(peer),
+    );
+    addTearDown(syncAdapter.stopHostIfSupported);
+    final result = await syncAdapter.rebuildFromHostSnapshot();
 
     expect(result.ok, isTrue);
-    expect(result.contract?.snapshotAvailable, isFalse);
-    expect(requests, hasLength(1));
-    expect(requests.single.url.path, '/api/sync/pairing/claim');
-    final body = jsonDecode(requests.single.body) as Map<String, dynamic>;
-    expect(body['deviceId'], current.deviceId);
-    expect(body['code'], 'T01C-A04-DIRECT-CODE');
-    expect(result.identity?.deviceToken, 't01c-a04-direct-token');
-    expect(result.identity?.hostDeviceId, 't01c-a04-direct-host');
-    expect(fixture.store.runtime.identity.syncMode, SyncMode.directConnected);
+    expect(peer.requests.map((request) => request['requestKind']).toList(), [
+      'direct_client_snapshot_manifest',
+      for (var index = 0;
+          index < (snapshot['snapshotChunks'] as List).length;
+          index++)
+        'direct_client_snapshot_chunk',
+      'direct_client_ack',
+    ]);
+    final ack = peer.requests.last;
+    expect(ack['deviceId'], before.deviceId);
+    expect(ack['appliedSequence'], greaterThan(0));
+    expect(ack['ackSequence'], ack['appliedSequence']);
+    expect(client.store.runtime.identity.deviceToken, token);
+    expect(client.store.runtime.identity.hostDeviceId, hostIdentity.deviceId);
+    expect(client.store.catalog.productById(markerId)?.name,
+        'T01C Direct pairing snapshot marker');
+    final persistedIdentity = jsonDecode(
+      LocalDatabaseService.getString('app_identity_v1')!,
+    ) as Map<String, dynamic>;
+    expect(persistedIdentity['deviceToken'], token);
+    final durableIdentityRow = await client.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>('app_identity_v1'),
+      ],
+    ).getSingle();
+    final durableIdentity =
+        jsonDecode(durableIdentityRow.read<String>('value'))
+            as Map<String, dynamic>;
+    expect(durableIdentity['deviceToken'], token);
+    expect(durableIdentity['hostDeviceId'], hostIdentity.deviceId);
+    expect(DirectSyncSettings.load().setupComplete, isTrue);
+    final durableProduct = await client.database.customSelect(
+      'SELECT payload_json FROM products WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(markerId)],
+    ).getSingleOrNull();
+    expect(durableProduct, isNotNull);
+    expect(
+      (jsonDecode(durableProduct!.read<String>('payload_json'))
+          as Map<String, dynamic>)['name'],
+      'T01C Direct pairing snapshot marker',
+    );
   });
 
   test('SYS-014 permission route uses a fresh unconfigured Client identity', () {
