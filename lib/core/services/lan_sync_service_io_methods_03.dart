@@ -449,7 +449,7 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     }
   }
 
-  Future<void> _sendLanAck(
+  Future<bool> _sendLanAck(
     String host, {
     int port = 8787,
       String token = '',
@@ -458,25 +458,35 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
   }) async {
     try {
       final client = _client();
-      final request = await client.post(host.trim(), port, '/changes/ack');
-      _attachToken(request, token);
-      request.headers.contentType = ContentType.json;
-      request.write(
-        jsonEncode({
-        'deviceId': store.sync.deviceId,
-        'storeId': store.runtime.identity.storeId,
-        'branchId': store.runtime.identity.branchId,
-        'deviceName': store.runtime.identity.deviceName,
-        'lastAppliedCursor': cursor.toIso8601String(),
-        'lastAckCursor': cursor.toIso8601String(),
-        'lastAppliedSequence': sequence,
-        'lastAckSequence': sequence,
-        }),
-      );
-      await request.close();
-      client.close(force: true);
+      try {
+        final request = await client.post(host.trim(), port, '/changes/ack');
+        _attachToken(request, token);
+        request.headers.contentType = ContentType.json;
+        request.write(
+          jsonEncode({
+            'deviceId': store.sync.deviceId,
+            'storeId': store.runtime.identity.storeId,
+            'branchId': store.runtime.identity.branchId,
+            'deviceName': store.runtime.identity.deviceName,
+            'lastAppliedCursor': cursor.toIso8601String(),
+            'lastAckCursor': cursor.toIso8601String(),
+            'lastAppliedSequence': sequence,
+            'lastAckSequence': sequence,
+          }),
+        );
+        final response = await request.close();
+        final body = await utf8.decoder.bind(response).join();
+        if (response.statusCode < 200 || response.statusCode >= 300) {
+          return false;
+        }
+        final decoded = jsonDecode(body);
+        return decoded is Map && decoded['ok'] == true;
+      } finally {
+        client.close(force: true);
+      }
     } catch (_) {
       // ACK is best-effort; the next LAN pull/heartbeat can repair Host visibility.
+      return false;
     }
   }
 

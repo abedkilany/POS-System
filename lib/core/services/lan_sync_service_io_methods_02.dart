@@ -642,7 +642,7 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
       );
       onProgress?.call(0.74, 'Importing LAN snapshot chunks locally...');
       final settings = LanSyncSettings.load();
-      await UnifiedPairingSnapshotFlow.applyForLan(
+      final applied = await UnifiedPairingSnapshotFlow.applyForLan(
         store: store,
         envelope: snapshotEnvelope,
         host: host,
@@ -673,6 +673,21 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
           sequence: sequence,
         ),
       );
+      final acknowledged = await _sendLanAck(
+        host,
+        port: port,
+        token: clientIdentity.deviceToken,
+        cursor: applied.cursor,
+        sequence: applied.sequence,
+      );
+      if (!acknowledged) {
+        return LanSyncResult(
+          ok: false,
+          message:
+              'LAN snapshot was applied locally, but Host acknowledgement could not be confirmed.',
+          identity: store.runtime.identity,
+        );
+      }
       onProgress?.call(1.0, 'LAN snapshot is ready.');
       return LanSyncResult(
         ok: true,

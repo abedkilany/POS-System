@@ -52,6 +52,8 @@ void main() {
     final requests = <String>[];
     var claimCount = 0;
     var authorizedSnapshotRequests = 0;
+    final acknowledgements = <Map<String, dynamic>>[];
+    var durableReceiverReadbackInsideAck = false;
     final hostRegisteredDevices = <String, Map<String, String>>{};
     final chunks = snapshot!['snapshotChunks'] as List<dynamic>;
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -115,6 +117,38 @@ void main() {
             }));
           }
         }
+      } else if (request.uri.path == '/changes/ack') {
+        final body = jsonDecode(await utf8.decoder.bind(request).join())
+            as Map<String, dynamic>;
+        expect(request.headers.value('x-device-id'), clientDeviceId);
+        expect(request.headers.value('x-device-token'), clientToken);
+        expect(body['deviceId'], clientDeviceId);
+        expect(body['storeId'], hostIdentity.storeId);
+        expect(body['branchId'], hostIdentity.branchId);
+        expect(body['lastAppliedCursor'], isA<String>());
+        expect(body['lastAckCursor'], body['lastAppliedCursor']);
+        expect(body['lastAppliedSequence'], greaterThan(0));
+        expect(body['lastAckSequence'], body['lastAppliedSequence']);
+        final identityRow = await client.database.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        final identityReadback =
+            jsonDecode(identityRow.read<String>('value')) as Map<String, dynamic>;
+        final productRow = await client.database.customSelect(
+          'SELECT payload_json FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(productId)],
+        ).getSingleOrNull();
+        expect(identityReadback['deviceToken'], clientToken);
+        expect(identityReadback['hostDeviceId'], hostIdentity.deviceId);
+        expect(productRow, isNotNull);
+        expect(
+          (jsonDecode(productRow!.read<String>('payload_json'))
+              as Map<String, dynamic>)['name'],
+          'R17 LAN Host snapshot marker',
+        );
+        durableReceiverReadbackInsideAck = true;
+        acknowledgements.add(body);
+        request.response.write('{"ok":true}');
       } else {
         request.response.statusCode = HttpStatus.notFound;
         request.response.write('{"error":"not found"}');
@@ -131,6 +165,9 @@ void main() {
 
     expect(result.ok, isTrue);
     expect(claimCount, 1);
+    expect(acknowledgements, hasLength(1));
+    expect(durableReceiverReadbackInsideAck, isTrue);
+    expect(requests.last, '/changes/ack');
     expect(hostRegisteredDevices, hasLength(1));
     expect(hostRegisteredDevices[clientDeviceId], <String, String>{
       'storeId': hostIdentity.storeId,
@@ -168,6 +205,7 @@ void main() {
     );
     expect(replay.ok, isFalse);
     expect(claimCount, 1);
+    expect(acknowledgements, hasLength(1));
     expect(hostRegisteredDevices, hasLength(1));
     expect(hostRegisteredDevices[clientDeviceId], <String, String>{
       'storeId': hostIdentity.storeId,
