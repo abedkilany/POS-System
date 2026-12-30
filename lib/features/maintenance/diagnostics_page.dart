@@ -180,7 +180,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
           context: context,
           builder: (dialogContext) => AlertDialog(
             title: Text(tr.text('final_irreversible_warning')),
-            content: Text(tr.text('clear_all_technical_logs')),
+            content: Text(tr.text('delete_old_non_important_logs')),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -832,7 +832,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
                   onPressed: _loading || !widget.store.security.hasPermission(AppPermission.maintenanceManage)
                       ? null : () => _clearTechnicalLogs(),
                   icon: const Icon(Icons.delete_outline),
-                  label: Text(tr.text('clear_all_technical_logs')),
+                  label: Text(tr.text('delete_old_non_important_logs')),
                 ),
                 OutlinedButton.icon(
                   onPressed: _loading ? null : _verifyAuditIntegrity,
