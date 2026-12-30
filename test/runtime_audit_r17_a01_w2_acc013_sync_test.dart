@@ -3,19 +3,19 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
-import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/sync_change.dart';
 
-import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+  TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
     'AUD-T01C-R17-A01-W2-ACC013-SYNC bounced cheque delta reaches same-company receiver only',
     () async {
-      final host = await support.readyPhase5SqliteStore();
+      final hostFixture = await M03Fixture.open();
+      final host = hostFixture.store;
       final identity = host.runtime.identity;
       await AccountingService.createCheque(
         chequeNo: 'R17-ACC013-SYNC',
@@ -29,7 +29,7 @@ void main() {
         storeId: identity.storeId,
         branchId: identity.branchId,
       );
-      final hostDb = SqliteMigrationManager.database!;
+      final hostDb = hostFixture.database;
       final chequeId = (await hostDb.customSelect(
         "SELECT id FROM cheques WHERE cheque_no = 'R17-ACC013-SYNC'",
       ).getSingle())
@@ -69,26 +69,30 @@ void main() {
       });
       expect(delta.storeId, identity.storeId);
 
-      await support.shutdownPhase5SqliteStoreForTesting();
-      final client = await support.readyPhase5SqliteStore();
-      await client.security.recoverOnlineStoreOwnerIdentity(
-        storeId: identity.storeId,
-        branchId: identity.branchId,
-        storeName: 'R17 accounting sync store',
-        username: 'owner',
-        password: 'OwnerPass123',
-        hostDeviceId: identity.deviceId,
-        deviceRole: DeviceRole.client,
-        syncMode: SyncMode.localOnly,
+      await hostFixture.close();
+      final receiver = await M03Fixture.open(
+        role: DeviceRole.client,
+        pairedHostDeviceId: identity.deviceId,
       );
+      final client = receiver.store;
+      expect(identical(receiver.database, hostFixture.database), isFalse);
       await client.sync.importSnapshotJson(snapshot);
-      final clientDb = SqliteMigrationManager.database!;
+      final clientDb = receiver.database;
       Future<String> chequeStatus() async => (await clientDb.customSelect(
             'SELECT status FROM cheques WHERE id = ?',
             variables: <Variable<Object>>[Variable<String>(chequeId)],
           ).getSingle())
               .read<String>('status');
+      Future<List<int>> financialRowCounts() async {
+        final row = await clientDb.customSelect(
+          'SELECT (SELECT COUNT(*) FROM journal_entries) AS journals, '
+          '(SELECT COUNT(*) FROM cash_operations) AS cash_ops',
+        ).getSingle();
+        return [row.read<int>('journals'), row.read<int>('cash_ops')];
+      }
+
       expect(await chequeStatus(), 'pending');
+      final financialBefore = await financialRowCounts();
 
       final foreign = delta.copyWith(storeId: '${identity.storeId}-FOREIGN');
       await expectLater(
@@ -120,6 +124,7 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(chequeId)],
       ).get();
       expect(bounceAudit, hasLength(1));
+      expect(await financialRowCounts(), financialBefore);
       expect(bounceAudit.single.read<String>('details'), 'signature mismatch');
     },
     timeout: const Timeout(Duration(minutes: 3)),

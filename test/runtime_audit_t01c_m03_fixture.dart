@@ -36,6 +36,7 @@ class M03Fixture {
     SyncMode syncMode = SyncMode.localOnly,
     Map<String, String>? secureStorageValues,
     bool useProductionStorePolicy = false,
+    String? pairedHostDeviceId,
   }) async {
     SharedPreferences.setMockInitialValues(const <String, Object>{});
     final secureValues = secureStorageValues ?? <String, String>{};
@@ -96,7 +97,9 @@ class M03Fixture {
       storeName: 'M03 isolated store',
       username: 'owner',
       password: ownerPassword,
-      hostDeviceId: role == DeviceRole.client ? 'm03-local-fixture-host' : null,
+      hostDeviceId: role == DeviceRole.client
+          ? (pairedHostDeviceId ?? 'm03-local-fixture-host')
+          : null,
       deviceRole: role,
       syncMode: syncMode,
     );

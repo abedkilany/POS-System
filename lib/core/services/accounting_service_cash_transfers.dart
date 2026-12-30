@@ -529,6 +529,7 @@ Future<void> createCheque({
   if (!isAvailable) return;
   if (_cleanAmount(amount) <= 0) throw ArgumentError('قيمة الشيك مطلوبة.');
   final now = DateTime.now().toUtc().toIso8601String();
+  final chequeId = _newId('chq');
   final db = _db;
   await db.transaction(() async {
     await db.customInsert(
@@ -539,7 +540,7 @@ Future<void> createCheque({
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)
         ''',
       variables: <Variable<Object>>[
-        Variable<String>(_newId('chq')),
+        Variable<String>(chequeId),
         Variable<String>(chequeNo.trim()),
         Variable<String>(direction == 'issued' ? 'issued' : 'received'),
         Variable<String>(partyType),
@@ -558,6 +559,7 @@ Future<void> createCheque({
     await _writeAuditLogInTransaction(db,
         action: 'create_cheque',
         entityType: 'cheque',
+        entityId: chequeId,
         details: chequeNo,
         storeId: storeId,
         branchId: branchId,

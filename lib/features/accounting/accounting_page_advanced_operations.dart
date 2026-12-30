@@ -160,6 +160,7 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
       ),
     );
     if (confirmed == true) {
+      final identity = widget.store.runtime.identity;
       await AccountingService.createCheque(
         chequeNo: chequeNo.text,
         direction: direction,
@@ -169,6 +170,8 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
         bankName: bankName.text,
         dueDate: DateTime.now(),
         amount: double.tryParse(amount.text) ?? 0,
+        storeId: identity.storeId,
+        branchId: identity.branchId,
       );
       if (mounted) _refresh();
     }

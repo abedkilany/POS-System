@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
-import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/models/user_role.dart';
+import 'package:ventio/models/app_identity.dart';
 
-import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+  TestWidgetsFlutterBinding.ensureInitialized();
 
   test('ACC-018 one-asset depreciation sync preserves soft-deletion state',
       () async {
-    final host = await support.readyPhase5SqliteStore();
+    final hostFixture = await M03Fixture.open();
+    final host = hostFixture.store;
     final identity = host.runtime.identity;
     final assetAccount = await AccountingService.createAccount(
       code: 'R17-ACC018-SYNC-ACCOUNT',
@@ -34,7 +34,7 @@ void main() {
       storeId: identity.storeId,
       branchId: identity.branchId,
     );
-    final db = SqliteMigrationManager.database!;
+    final db = hostFixture.database;
     final assetIdRow = await db.customSelect(
       'SELECT id FROM fixed_assets WHERE code = ?',
       variables: const <Variable<Object>>[
@@ -122,21 +122,15 @@ void main() {
     );
     expect(delta.storeId, identity.storeId);
 
-    final hostDeviceId = identity.deviceId;
-    await support.shutdownPhase5SqliteStoreForTesting();
-    final client = await support.readyPhase5SqliteStore();
-    await client.security.recoverOnlineStoreOwnerIdentity(
-      storeId: identity.storeId,
-      branchId: identity.branchId,
-      storeName: 'R17 same-company depreciation receiver',
-      username: 'owner',
-      password: 'OwnerPass123',
-      hostDeviceId: hostDeviceId,
-      deviceRole: DeviceRole.client,
-      syncMode: SyncMode.localOnly,
+    await hostFixture.close();
+    final receiver = await M03Fixture.open(
+      role: DeviceRole.client,
+      pairedHostDeviceId: identity.deviceId,
     );
+    final client = receiver.store;
+    expect(identical(receiver.database, hostFixture.database), isFalse);
     await client.sync.importSnapshotJson(snapshot);
-    final receiverDb = SqliteMigrationManager.database!;
+    final receiverDb = receiver.database;
     Future<String> deletedAt(String period) async => (await receiverDb.customSelect(
           'SELECT deleted_at FROM fixed_asset_depreciation WHERE asset_id = ? AND period_key = ?',
           variables: <Variable<Object>>[
@@ -157,8 +151,23 @@ void main() {
     expect(await deletedAt('2026-02'), 'missing');
     await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
     await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
-    expect(await deletedAt('2026-01'), isNotEmpty);
-    expect(await deletedAt('2026-02'), isNotEmpty);
+    for (final period in ['2026-01', '2026-02']) {
+      final tombstone = await deletedAt(period);
+      expect(tombstone, isNot('missing'));
+      expect(tombstone, isNotEmpty);
+      final linked = await receiverDb.customSelect(
+        'SELECT d.id, d.amount, j.reference_id, j.status '
+        'FROM fixed_asset_depreciation d JOIN journal_entries j ON j.id = d.journal_entry_id '
+        'WHERE d.asset_id = ? AND d.period_key = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(assetId),
+          Variable<String>(period),
+        ],
+      ).getSingle();
+      expect(linked.read<String>('reference_id'), linked.read<String>('id'));
+      expect(linked.read<double>('amount'), 20);
+      expect(linked.read<String>('status'), 'reversed');
+    }
     final receivedJournalCount = await receiverDb.customSelect(
       "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type = 'fixed_asset_depreciation'",
     ).getSingle();

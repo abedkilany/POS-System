@@ -3,16 +3,16 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
-import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/models/user_role.dart';
+import 'package:ventio/models/app_identity.dart';
 
-import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+  TestWidgetsFlutterBinding.ensureInitialized();
 
   test('ACC-019 all-assets depreciation sync covers every asset', () async {
-    final host = await support.readyPhase5SqliteStore();
+    final hostFixture = await M03Fixture.open();
+    final host = hostFixture.store;
     final identity = host.runtime.identity;
     final assetAccount = await AccountingService.createAccount(
       code: 'R17-ACC019-SYNC-ACCOUNT',
@@ -39,7 +39,7 @@ void main() {
         branchId: identity.branchId,
       );
     }
-    final db = SqliteMigrationManager.database!;
+    final db = hostFixture.database;
     final assetRows = await db.customSelect(
       'SELECT id, code FROM fixed_assets WHERE code IN (?, ?) ORDER BY code',
       variables: const <Variable<Object>>[
@@ -123,21 +123,15 @@ void main() {
     );
     expect(delta.storeId, identity.storeId);
 
-    final hostDeviceId = identity.deviceId;
-    await support.shutdownPhase5SqliteStoreForTesting();
-    final client = await support.readyPhase5SqliteStore();
-    await client.security.recoverOnlineStoreOwnerIdentity(
-      storeId: identity.storeId,
-      branchId: identity.branchId,
-      storeName: 'R17 same-company all-assets receiver',
-      username: 'owner',
-      password: 'OwnerPass123',
-      hostDeviceId: hostDeviceId,
-      deviceRole: DeviceRole.client,
-      syncMode: SyncMode.localOnly,
+    await hostFixture.close();
+    final receiver = await M03Fixture.open(
+      role: DeviceRole.client,
+      pairedHostDeviceId: identity.deviceId,
     );
+    final client = receiver.store;
+    expect(identical(receiver.database, hostFixture.database), isFalse);
     await client.sync.importSnapshotJson(snapshot);
-    final receiverDb = SqliteMigrationManager.database!;
+    final receiverDb = receiver.database;
     Future<int> periodCount(String period) async =>
         (await receiverDb.customSelect(
           'SELECT COUNT(*) AS n FROM fixed_asset_depreciation WHERE period_key = ? AND asset_id IN (?, ?)',
@@ -147,7 +141,25 @@ void main() {
             Variable<String>(assetRows[1].read<String>('id')),
           ],
         ).getSingle()).read<int>('n');
+    Future<void> expectPeriodJournals(String period) async {
+      final rows = await receiverDb.customSelect(
+        'SELECT d.asset_id, d.amount, j.id, j.reference_id, d.id AS schedule_id '
+        'FROM fixed_asset_depreciation d '
+        'JOIN journal_entries j ON j.id = d.journal_entry_id '
+        "WHERE d.period_key = ? AND d.deleted_at = '' "
+        "AND j.reference_type = 'fixed_asset_depreciation' AND j.status = 'posted'",
+        variables: <Variable<Object>>[Variable<String>(period)],
+      ).get();
+      expect(rows.map((row) => row.read<String>('asset_id')),
+          unorderedEquals(assetIds));
+      expect(rows.map((row) => row.read<String>('id')).toSet(), hasLength(2));
+      expect(rows.map((row) => row.read<double>('amount')), everyElement(20));
+      for (final row in rows) {
+        expect(row.read<String>('reference_id'), row.read<String>('schedule_id'));
+      }
+    }
     expect(await periodCount('2026-01'), 2);
+    await expectPeriodJournals('2026-01');
     expect(await periodCount('2026-02'), 0);
     await expectLater(
       client.sync.applyRemoteChanges(
@@ -160,6 +172,9 @@ void main() {
     await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
     await client.sync.applyRemoteChanges([delta], markAppliedAsSynced: true);
     expect(await periodCount('2026-02'), 2);
+    await expectPeriodJournals('2026-02');
+    await expectPeriodJournals('2026-01');
+    expect(await periodCount('2026-03'), 0);
     final receiverFebruaryAudit = await receiverDb.customSelect(
       "SELECT COUNT(*) AS n FROM accounting_audit_log WHERE action = 'post_entry' AND reference_id IN (SELECT id FROM fixed_asset_depreciation WHERE period_key = '2026-02')",
     ).getSingle();
