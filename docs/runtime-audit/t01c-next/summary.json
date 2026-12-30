@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3241,
-    "PARTIAL": 98,
+    "ACCEPTED_NOT_RUN": 3243,
+    "PARTIAL": 96,
     "MISSING": 87,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 94.5449,
-  "newly_accepted": 1918,
+  "accepted_percent_after": 94.6033,
+  "newly_accepted": 1920,
   "reopened_or_unanchored": 0,
-  "net_change": 1918,
-  "open_mandatory": 185,
+  "net_change": 1920,
+  "open_mandatory": 183,
   "open_historical_planning": 16,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -40,14 +40,14 @@
   "manager_or_architect_newly_accepted": {
     "M01": 849,
     "M02": 600,
-    "M03": 543
+    "M03": 545
   },
   "remaining_by_responsibility": {
     "M02": 43,
     "M01": 50,
-    "M03": 92
+    "M03": 90
   },
-  "accepted_distinct_witnesses_now": 2073,
+  "accepted_distinct_witnesses_now": 2075,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
@@ -78,11 +78,11 @@
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 543,
-      "PARTIAL": 62,
+      "ACCEPTED_NOT_RUN": 545,
+      "PARTIAL": 60,
       "MISSING": 30,
       "BLOCKED": 0,
-      "open": 92,
+      "open": 90,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 1
@@ -92,7 +92,7 @@
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
   "round_status": "OPEN / R18 central acceptance batch 28; execution NOT_RUN",
-  "final_checkpoint": "Batch 28 approved 21 scoped static evidence claims. 185 applicable gaps remain open. Execution NOT_RUN.",
+  "final_checkpoint": "Batch 28 approved 23 scoped static evidence claims. 183 applicable gaps remain open. Execution NOT_RUN.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -130,15 +130,15 @@
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 543,
-        "PARTIAL": 62,
+        "ACCEPTED_NOT_RUN": 545,
+        "PARTIAL": 60,
         "MISSING": 30,
         "BLOCKED": 0,
-        "open": 92,
+        "open": 90,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
-    "net_additional_accepted_vs_central": 1034,
+    "net_additional_accepted_vs_central": 1036,
     "m02_reference_repairs": [
       {
         "requirement_id": "PRD-023.restart",
@@ -187,8 +187,8 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 127,
-      "IMPLEMENTATION_DEFECT": 16,
+      "UNRESOLVED": 126,
+      "IMPLEMENTATION_DEFECT": 15,
       "TEST_ONLY": 17,
       "FUNCTIONAL_DECISION": 9,
       "ENVIRONMENT": 16
@@ -568,7 +568,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 94.6001,
+  "accepted_percent_applicable": 94.6585,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -597,7 +597,7 @@
   },
   "central_review_batch28": {
     "acceptance_baseline": "7e9993e24003a1cdde7fce68871fe1afb2af7cdc",
-    "accepted": 21,
+    "accepted": 23,
     "accepted_ids": [
       "SEC-003.failure_atomicity",
       "RPT-017.invalid_boundary",
@@ -619,9 +619,11 @@
       "ACC-013.sync",
       "ACC-017.sync",
       "ACC-018.sync",
-      "ACC-019.sync"
+      "ACC-019.sync",
+      "SYS-044.retry_idempotency",
+      "SYS-044.failure_atomicity"
     ],
-    "remaining_open": 185,
+    "remaining_open": 183,
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH28.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH28.csv"
