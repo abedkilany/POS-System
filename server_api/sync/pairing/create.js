@@ -18,13 +18,29 @@ async function ensurePairingTable() {
       host_device_id text not null,
       host_device_name text default '',
       transport text not null,
+      request_id text not null default '',
       expires_at timestamptz not null,
       claimed_by_device_id text default '',
       claimed_at timestamptz,
       created_at timestamptz not null default now()
     )
   `;
+  await sql`alter table device_pairing_codes add column if not exists request_id text not null default ''`;
   await sql`create index if not exists idx_device_pairing_codes_store on device_pairing_codes (store_id, branch_id, expires_at desc)`;
+  await sql`create unique index if not exists idx_device_pairing_codes_request on device_pairing_codes (store_id, branch_id, host_device_id, transport, request_id) where request_id <> ''`;
+}
+
+function pairingResponse(row) {
+  return {
+    ok: true,
+    code: row.code,
+    storeId: row.store_id,
+    branchId: row.branch_id,
+    hostDeviceId: row.host_device_id,
+    hostDeviceName: row.host_device_name || '',
+    transport: row.transport,
+    expiresAt: row.expires_at instanceof Date ? row.expires_at.toISOString() : new Date(row.expires_at).toISOString(),
+  };
 }
 
 function normalizeRecoveryKey(value) {
@@ -191,6 +207,7 @@ export default async function handler(req, res) {
     const branchId = String(body.branchId || body.branch_id || 'main').trim() || 'main';
     const hostDeviceId = String(body.hostDeviceId || body.host_device_id || body.deviceId || '').trim();
     const hostDeviceName = String(body.hostDeviceName || body.host_device_name || '').trim();
+    const requestId = String(body.requestId || body.request_id || '').trim();
     const hostDevicePublicKey = String(body.devicePublicKey || body.device_public_key || '').trim();
     const requestedTransport = String(body.transport || 'direct').trim().toLowerCase();
     const transport = requestedTransport === 'lan' || requestedTransport === 'direct'
@@ -201,6 +218,9 @@ export default async function handler(req, res) {
     const recoveryKey = normalizeRecoveryKey(body.recoveryKey || body.recovery_key);
     if (!storeId) return res.status(400).json({ ok: false, error: 'storeId is required.' });
     if (!hostDeviceId) return res.status(400).json({ ok: false, error: 'hostDeviceId is required.' });
+    if (requestId && !/^[A-Za-z0-9_-]{16,128}$/.test(requestId)) {
+      return res.status(400).json({ ok: false, error: 'requestId is invalid.' });
+    }
     assertStoreAllowed(storeId);
     if (transport === 'direct') await assertDirectSyncEnabled(storeId);
     await authorizeLocalHostOrAccount(req, {
@@ -213,7 +233,24 @@ export default async function handler(req, res) {
       transport,
     });
 
-    await sql`delete from device_pairing_codes where expires_at < now() or claimed_at is not null`;
+    // Keep consumed rows until expiry so a replay of the same requestId cannot
+    // mint a second code after the original one has been claimed.
+    await sql`delete from device_pairing_codes where expires_at < now()`;
+    if (requestId) {
+      const replay = await sql`
+        select code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at
+        from device_pairing_codes
+        where store_id = ${storeId}
+          and branch_id = ${branchId}
+          and host_device_id = ${hostDeviceId}
+          and transport = ${transport}
+          and request_id = ${requestId}
+          and expires_at > now()
+          and claimed_at is null
+        limit 1
+      `;
+      if (replay.length) return res.status(200).json(pairingResponse(replay[0]));
+    }
     const requestedCode = String(body.code || '').trim();
     const codePattern = /^[A-Za-z0-9]{16}$/;
     let code = codePattern.test(requestedCode) ? requestedCode : makeCode();
@@ -235,21 +272,28 @@ export default async function handler(req, res) {
     }
 
     const rows = await sql`
-      insert into device_pairing_codes (code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at)
-      values (${code}, ${storeId}, ${branchId}, ${hostDeviceId}, ${hostDeviceName}, ${transport}, now() + (${ttlMinutes} || ' minutes')::interval)
+      insert into device_pairing_codes (code, store_id, branch_id, host_device_id, host_device_name, transport, request_id, expires_at)
+      values (${code}, ${storeId}, ${branchId}, ${hostDeviceId}, ${hostDeviceName}, ${transport}, ${requestId}, now() + (${ttlMinutes} || ' minutes')::interval)
+      on conflict do nothing
       returning code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at
     `;
-    const row = rows[0];
-    return res.status(200).json({
-      ok: true,
-      code: row.code,
-      storeId: row.store_id,
-      branchId: row.branch_id,
-      hostDeviceId: row.host_device_id,
-      hostDeviceName: row.host_device_name || '',
-      transport: row.transport,
-      expiresAt: row.expires_at instanceof Date ? row.expires_at.toISOString() : new Date(row.expires_at).toISOString(),
-    });
+    if (rows.length) return res.status(200).json(pairingResponse(rows[0]));
+    if (requestId) {
+      const replay = await sql`
+        select code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at
+        from device_pairing_codes
+        where store_id = ${storeId}
+          and branch_id = ${branchId}
+          and host_device_id = ${hostDeviceId}
+          and transport = ${transport}
+          and request_id = ${requestId}
+          and expires_at > now()
+          and claimed_at is null
+        limit 1
+      `;
+      if (replay.length) return res.status(200).json(pairingResponse(replay[0]));
+    }
+    return res.status(409).json({ ok: false, error: 'Pairing request could not be recorded.' });
   } catch (error) {
     sendError(res, error);
   }

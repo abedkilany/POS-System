@@ -23,15 +23,21 @@ void main() {
       addTearDown(fixture.close);
       final identity = fixture.store.runtime.identity;
       final requests = <http.Request>[];
+      final recordedByIntent = <String, String>{};
       final pairingService = DirectPeerPairingService(
         fixture.store,
         client: MockClient((request) async {
           requests.add(request);
           final body = jsonDecode(request.body) as Map<String, dynamic>;
+          final requestId = body['requestId'] as String;
+          final code = recordedByIntent.putIfAbsent(
+            requestId,
+            () => body['code'] as String,
+          );
           return http.Response(
             jsonEncode(<String, Object?>{
               'ok': true,
-              'code': body['code'],
+              'code': code,
               'expiresAt': DateTime.utc(2032).toIso8601String(),
               'storeId': identity.storeId,
               'branchId': identity.branchId,
@@ -48,13 +54,26 @@ void main() {
         peerDeviceId: '',
         setupComplete: true,
       );
+      const firstIntent = 'sys022-intent-replay-0001';
+      const newIntent = 'sys022-intent-new-code-0002';
 
-      final first = await pairingService.createPairingCode(settings);
-      final replay = await pairingService.createPairingCode(settings);
+      final first = await pairingService.createPairingCode(
+        settings,
+        requestId: firstIntent,
+      );
+      final replay = await pairingService.createPairingCode(
+        settings,
+        requestId: firstIntent,
+      );
+      final explicitlyNew = await pairingService.createPairingCode(
+        settings,
+        requestId: newIntent,
+      );
 
       expect(first.ok, isTrue);
       expect(replay.ok, isTrue);
-      expect(requests, hasLength(2));
+      expect(explicitlyNew.ok, isTrue);
+      expect(requests, hasLength(3));
       expect(
         requests.map((request) => request.url.path).toList(),
         everyElement('/api/sync/pairing/create'),
@@ -62,7 +81,11 @@ void main() {
       final requestBodies = requests
           .map((request) => jsonDecode(request.body) as Map<String, dynamic>)
           .toList(growable: false);
-      expect(requestBodies.map((body) => body['code']).toSet(), hasLength(2));
+      expect(requestBodies.map((body) => body['requestId']).toList(),
+          <String>[firstIntent, firstIntent, newIntent]);
+      expect(first.code, replay.code);
+      expect(explicitlyNew.code, isNot(first.code));
+      expect(requestBodies.map((body) => body['code']).toSet(), hasLength(3));
       expect(requestBodies.map((body) => body['storeId']).toSet(),
           {identity.storeId});
       expect(requestBodies.map((body) => body['branchId']).toSet(),
@@ -74,7 +97,16 @@ void main() {
           !body.containsKey('idempotencyKey') &&
           !body.containsKey('commandId')), isTrue);
       expect(first.code, requestBodies.first['code']);
-      expect(replay.code, requestBodies.last['code']);
+      expect(explicitlyNew.code, requestBodies.last['code']);
+
+      final authoritySource =
+          File('server_api/sync/pairing/create.js').readAsStringSync();
+      expect(authoritySource, contains('idx_device_pairing_codes_request'));
+      expect(authoritySource, contains(r'request_id = ${requestId}'));
+      expect(authoritySource, contains('and claimed_at is null'));
+      expect(authoritySource,
+          isNot(contains('expires_at < now() or claimed_at is not null')));
+      expect(authoritySource, contains('on conflict do nothing'));
 
       // Tie the service-boundary reproduction to the Settings action: each
       // invocation reaches the Direct engine's createPairingCode operation.

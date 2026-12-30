@@ -8,14 +8,21 @@ create table if not exists device_pairing_codes (
   host_device_id text not null,
   host_device_name text default '',
   transport text not null check (transport in ('lan', 'direct')),
+  request_id text not null default '',
   expires_at timestamptz not null,
   claimed_by_device_id text default '',
   claimed_at timestamptz,
   created_at timestamptz not null default now()
 );
 
+alter table device_pairing_codes add column if not exists request_id text not null default '';
+
 create index if not exists idx_device_pairing_codes_store
 on device_pairing_codes (store_id, branch_id, expires_at desc);
+
+create unique index if not exists idx_device_pairing_codes_request
+on device_pairing_codes (store_id, branch_id, host_device_id, transport, request_id)
+where request_id <> '';
 
 alter table store_devices add column if not exists device_token text default '';
 alter table store_devices add column if not exists revoked boolean not null default false;
