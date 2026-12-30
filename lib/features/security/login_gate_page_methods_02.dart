@@ -328,6 +328,15 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                         subtitle: Text(_releaseSubtitle(tr, item)),
                         trailing: FilledButton.icon(
                           onPressed: () {
+                            if (!_canDispatchWindowsRelease()) {
+                              ScaffoldMessenger.of(this.context).showSnackBar(
+                                SnackBar(
+                                  content: Text(tr.text('access_denied')),
+                                ),
+                              );
+                              return;
+                            }
+                            if (!_canDispatchWindowsRelease()) return;
                             final dispatch = releaseCatalog.download(item);
                             if (dispatch != WindowsReleaseDispatch.accepted &&
                                 mounted) {
@@ -357,4 +366,8 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
       ),
     );
   }
+
+  bool _canDispatchWindowsRelease() =>
+      widget.store.security.activeUser != null &&
+      widget.store.security.hasPermission(AppPermission.maintenanceManage);
 }

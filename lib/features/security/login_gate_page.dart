@@ -16,6 +16,7 @@ import '../../core/utils/responsive.dart';
 import '../../core/sync_unified/sync_unified.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/app_identity.dart';
+import '../../models/user_role.dart';
 import '../settings/sync_setup_page.dart';
 import '../account/store_account_dashboard_page.dart';
 import '../admin/admin_subscribers_page.dart';
