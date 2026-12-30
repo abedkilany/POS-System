@@ -87,6 +87,8 @@ extension _AppStoreSplitBackupRecovery on AppStore {
       // receipt or suppress an independent recovery device's LAN cleanup.
       'tombstone_cleanup_verified_backup_v1',
       'lan_sync_wipe_sqlite_completion_v1',
+      BackupRestoreIntentService.pendingKey,
+      _backupRestoreIntentReceiptsKey,
     };
     for (final key in deviceBoundSecrets) {
       entries.remove(key);

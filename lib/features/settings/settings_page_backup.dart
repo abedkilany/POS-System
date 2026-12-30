@@ -114,10 +114,20 @@ class SettingsBackupActions {
       final selectedSections = await confirmBackupImport(context, plan);
       if (selectedSections == null || selectedSections.isEmpty) return;
 
-      await store.recovery
-          .importBackupJson(rawJson, selectedSectionIds: selectedSections);
+      final restoreIntentId = await BackupRestoreIntentService.prepare(
+        rawJson,
+        selectedSections,
+      );
+      await store.recovery.importBackupJson(
+        rawJson,
+        selectedSectionIds: selectedSections,
+        restoreIntentId: restoreIntentId,
+      );
       final publication =
           await publishImportedSnapshotToActiveTransportWithStatus(store);
+      if (publication == null || publication.ok) {
+        await BackupRestoreIntentService.complete(restoreIntentId);
+      }
       final postRestoreHealth =
           await Phase10HealthService(store).run(deep: true);
       if (!context.mounted) return;

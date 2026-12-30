@@ -18,6 +18,7 @@ abstract class RecoveryDomainPort {
   Future<void> importBackupJson(
     String rawJson, {
     Set<String>? selectedSectionIds,
+    String? restoreIntentId,
   });
   String exportRecoveryFileJson({String controlPlaneApiUrl = ''});
   Future<Map<String, dynamic>> exportUnifiedSnapshotEnvelope({
