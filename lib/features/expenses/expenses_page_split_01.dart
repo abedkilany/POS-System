@@ -747,11 +747,20 @@ class _ExpensesPageState extends State<ExpensesPage> {
   Future<void> _printExpense(BuildContext context, Expense expense) async {
     final tr = AppLocalizations.of(context);
     try {
+      final identity = widget.store.runtime.identity;
       await ExpensePdfService.printExpense(
         context: context,
         expense: expense,
         profile: widget.store.runtime.profile,
         locale: Localizations.localeOf(context),
+        intentScope: {
+          'storeId': identity.storeId.trim(),
+          'branchId': identity.branchId.trim(),
+          'deviceId': identity.deviceId.trim(),
+          'actorId': widget.store.security.activeUser?.id ?? '',
+          'documentKey': 'expense',
+          'documentId': expense.id,
+        },
       );
     } catch (_) {
       if (context.mounted) {

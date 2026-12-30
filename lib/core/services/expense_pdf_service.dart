@@ -12,12 +12,12 @@ import '../../models/print_settings.dart';
 import 'local_database_service.dart';
 import '../utils/currency_utils.dart';
 import 'professional_pdf_theme.dart';
+import 'print_intent_receipt_service.dart';
 import 'print_service.dart';
 
 final Set<String> _printingExpenseKeys = <String>{};
 final Map<String, _PendingExpensePrintIntent> _pendingExpensePrintIntents =
     <String, _PendingExpensePrintIntent>{};
-var _expensePrintIntentSequence = 0;
 
 class ExpensePdfAmounts {
   const ExpensePdfAmounts({
@@ -133,16 +133,42 @@ class ExpensePdfService {
     required StoreProfile profile,
     Locale locale = const Locale('en'),
     String? requestId,
+    Map<String, String>? intentScope,
   }) async {
-    final printKey =
-        '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}';
+    final scope = intentScope ?? {
+      'storeId': expense.storeId.trim(),
+      'branchId': expense.branchId.trim(),
+      'deviceId': expense.deviceId.trim(),
+      'documentKey': PrintDocumentKeys.expense,
+      'documentId': expense.id.trim(),
+    };
+    final printKey = _expensePrintKey(expense);
     if (!_printingExpenseKeys.add(printKey)) return;
     try {
-      final intentId = requestId?.trim().isNotEmpty == true
+      final hasExplicitRequest = requestId?.trim().isNotEmpty == true;
+      final fingerprint = _expenseFingerprint(expense, profile, locale);
+      var intentId = hasExplicitRequest
           ? requestId!.trim()
-          : '$printKey:${DateTime.now().microsecondsSinceEpoch}:${++_expensePrintIntentSequence}';
+          : await PrintIntentReceiptService.requestId(
+              scope: scope,
+              fingerprint: fingerprint,
+            );
+      if (context != null && !context.mounted) return;
+      if (!hasExplicitRequest && _hasAcceptedExpenseReceipt(expense, intentId)) {
+        if (context == null ||
+            !await _confirmExpenseReprint(context, alreadyAccepted: true) ||
+            !context.mounted) {
+          return;
+        }
+        intentId = await PrintIntentReceiptService.requestId(
+          scope: scope,
+          fingerprint: fingerprint,
+          freshIntent: true,
+        );
+      }
       await _dispatchWithFeedback(
         context: context,
+        intentScope: scope,
         requestId: intentId,
         expense: expense,
         profile: profile,
@@ -164,23 +190,8 @@ class ExpensePdfService {
     if (cleanRequestId.isEmpty) {
       throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
     }
-    final scope = jsonEncode(<Object?>[
-      'expense_print',
-      expense.storeId.trim().toLowerCase(),
-      expense.branchId.trim().toLowerCase(),
-      expense.deviceId.trim().toLowerCase(),
-      expense.id.trim(),
-      cleanRequestId,
-    ]);
-    final receiptKey =
-        'expense_print_intent_v1_${sha256.convert(utf8.encode(scope))}';
-    final fingerprint = sha256
-        .convert(utf8.encode(jsonEncode(<Object?>[
-          expense.toJson(),
-          profile.toJson(),
-          locale.languageCode,
-        ])))
-        .toString();
+    final receiptKey = _expenseReceiptKey(expense, cleanRequestId);
+    final fingerprint = _expenseFingerprint(expense, profile, locale);
 
     final pending = _pendingExpensePrintIntents[receiptKey];
     if (pending != null) {
@@ -232,6 +243,41 @@ class ExpensePdfService {
       if (identical(_pendingExpensePrintIntents[receiptKey], intent)) {
         _pendingExpensePrintIntents.remove(receiptKey);
       }
+    }
+  }
+
+  static String _expensePrintKey(Expense expense) =>
+      '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}';
+
+  static String _expenseReceiptKey(Expense expense, String requestId) {
+    final scope = jsonEncode([
+      'expense_print',
+      expense.storeId.trim().toLowerCase(),
+      expense.branchId.trim().toLowerCase(),
+      expense.deviceId.trim().toLowerCase(),
+      expense.id.trim(),
+      requestId,
+    ]);
+    return 'expense_print_intent_v1_${sha256.convert(utf8.encode(scope))}';
+  }
+
+  static String _expenseFingerprint(
+    Expense expense, StoreProfile profile, Locale locale,
+  ) =>
+      PrintIntentReceiptService.fingerprintFor([
+        expense.toJson(),
+        profile.toJson(),
+        locale.languageCode,
+      ]);
+
+  static bool _hasAcceptedExpenseReceipt(Expense expense, String requestId) {
+    final raw = LocalDatabaseService.getString(_expenseReceiptKey(expense, requestId));
+    if (raw == null) return false;
+    try {
+      final data = jsonDecode(raw) as Map<String, dynamic>;
+      return data['version'] == 1 && data['state'] == 'accepted';
+    } catch (_) {
+      return false;
     }
   }
 
@@ -310,6 +356,7 @@ class ExpensePdfService {
   static Future<void> _dispatchWithFeedback({
     required BuildContext? context,
     required String requestId,
+    required Map<String, String> intentScope,
     required Expense expense,
     required StoreProfile profile,
     required Locale locale,
@@ -341,6 +388,7 @@ class ExpensePdfService {
           onPressed: () => unawaited(_retryIntent(
             context: context,
             requestId: requestId,
+            intentScope: intentScope,
             expense: expense,
             profile: profile,
             locale: locale,
@@ -369,6 +417,7 @@ class ExpensePdfService {
           onPressed: () => unawaited(_retryIntent(
             context: context,
             requestId: requestId,
+            intentScope: intentScope,
             expense: expense,
             profile: profile,
             locale: locale,
@@ -378,15 +427,50 @@ class ExpensePdfService {
       return;
     }
 
+    final confirmed = await _confirmExpenseReprint(context, alreadyAccepted: false);
+    if (!confirmed || !context.mounted) return;
+    final freshId = await PrintIntentReceiptService.requestId(
+      scope: intentScope,
+      fingerprint: _expenseFingerprint(expense, profile, locale),
+      freshIntent: true,
+    );
+    if (!context.mounted) return;
+    await _dispatchWithFeedback(
+      context: context,
+      requestId: freshId,
+      intentScope: intentScope,
+      expense: expense,
+      profile: profile,
+      locale: locale,
+    );
+  }
+
+  static Future<bool> _confirmExpenseReprint(
+    BuildContext context, {
+    required bool alreadyAccepted,
+  }) async {
+    final languageCode = Localizations.localeOf(context).languageCode;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(languageCode == 'ar'
+        title: Text(alreadyAccepted
+            ? (languageCode == 'ar'
+                ? 'إعادة طباعة المصروف؟'
+                : languageCode == 'fr'
+                    ? 'Réimprimer la dépense ?'
+                    : 'Reprint expense?')
+            : languageCode == 'ar'
             ? 'حالة الطباعة غير مؤكدة'
             : languageCode == 'fr'
                 ? 'État d’impression incertain'
                 : 'Print status is uncertain'),
-        content: Text(languageCode == 'ar'
+        content: Text(alreadyAccepted
+            ? (languageCode == 'ar'
+                ? 'قُبل طلب الطباعة السابق. هل تريد نسخة أخرى؟'
+                : languageCode == 'fr'
+                    ? 'La demande précédente a été acceptée. Imprimer une autre copie ?'
+                    : 'The previous print request was accepted. Print another copy?')
+            : languageCode == 'ar'
             ? 'قد يكون المصروف قد طُبع بالفعل. هل تريد بدء طباعة جديدة؟'
             : languageCode == 'fr'
                 ? 'La dépense a peut-être déjà été imprimée. Démarrer une nouvelle impression ?'
@@ -411,32 +495,24 @@ class ExpensePdfService {
         ],
       ),
     );
-    if (confirmed != true || !context.mounted) return;
-    final freshId =
-        '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}:${DateTime.now().microsecondsSinceEpoch}:${++_expensePrintIntentSequence}';
-    await _dispatchWithFeedback(
-      context: context,
-      requestId: freshId,
-      expense: expense,
-      profile: profile,
-      locale: locale,
-    );
+    return confirmed == true;
   }
 
   static Future<void> _retryIntent({
     required BuildContext context,
     required String requestId,
+    required Map<String, String> intentScope,
     required Expense expense,
     required StoreProfile profile,
     required Locale locale,
   }) async {
-    final printKey =
-        '${expense.storeId.trim().toLowerCase()}\u0000${expense.id.trim()}';
+    final printKey = _expensePrintKey(expense);
     if (!_printingExpenseKeys.add(printKey)) return;
     try {
       await _dispatchWithFeedback(
         context: context,
         requestId: requestId,
+        intentScope: intentScope,
         expense: expense,
         profile: profile,
         locale: locale,

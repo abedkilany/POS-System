@@ -303,6 +303,102 @@ void main() {
     },
   );
 
+  testWidgets(
+    'EXP-011 mounted individual expense preserves the accepted request and confirms new dispatch after reopen',
+    (tester) async {
+      m03UseWideView(tester);
+      final directory = (await tester.runAsync(
+        () => Directory.systemTemp.createTemp('r18-exp011-'),
+      ))!;
+      final file = File('${directory.path}/expenses.sqlite');
+      final secureValues = <String, String>{};
+      Future<M03Fixture> open({bool preserve = false}) => M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: preserve,
+      );
+      var fixture = (await tester.runAsync(open))!;
+      addTearDown(() async {
+        await fixture.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
+      await tester.runAsync(() => fixture.store.commerce.addOrUpdateExpense(
+        Expense(
+          id: 'exp011-individual-replay',
+          title: 'Single printable fixture expense',
+          category: 'Rent',
+          amount: 24.75,
+          date: DateTime.now(),
+          notes: 'Durable print fixture',
+        ),
+      ));
+
+      final observer = _ExpenseDocumentPrintObserver()..accepted = false;
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+      Future<void> tapPrint() async {
+        final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+        await tester.tap(find.byTooltip(tr.text('print_expense')));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      Future<List<String>> scalars(String prefix) async =>
+          (await tester.runAsync(() async => (await fixture.database.customSelect(
+            "SELECT value FROM settings WHERE key LIKE '$prefix%' ORDER BY key",
+          ).get()).map((row) => row.read<String>('value')).toList()))!;
+      Future<String> currentIntent() async =>
+          (await scalars('print_intent_v1_')).single;
+      Future<List<Object?>> states() async =>
+          (await scalars('expense_print_intent_v1_'))
+            .map((row) => (jsonDecode(row) as Map)['state']).toList();
+
+      await _pumpExpenses(tester, fixture.store);
+      await tapPrint();
+      expect(observer.calls, 1);
+      expect(await states(), isEmpty);
+      final acceptedIntent = await currentIntent();
+      observer.accepted = true;
+      await tester.tap(find.widgetWithText(SnackBarAction, 'Retry'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 2);
+      expect(await currentIntent(), acceptedIntent);
+      expect(await states(), ['accepted']);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(fixture.close);
+      fixture = (await tester.runAsync(() => open(preserve: true)))!;
+      await _pumpExpenses(tester, fixture.store);
+      await tapPrint();
+      expect(observer.calls, 2);
+      expect(find.text('Reprint expense?'), findsOneWidget);
+      expect(await currentIntent(), acceptedIntent);
+
+      observer.thrown = StateError('Print acknowledgement was lost');
+      await tester.tap(find.widgetWithText(FilledButton, 'Print another copy'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 3);
+      expect(find.text('Print status is uncertain'), findsOneWidget);
+      final unknownIntent = await currentIntent();
+      expect(unknownIntent, isNot(acceptedIntent));
+      expect(await states(), unorderedEquals(['accepted', 'unknown']));
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tapPrint();
+      expect(observer.calls, 3);
+      expect(await currentIntent(), unknownIntent);
+      expect(find.text('Print status is uncertain'), findsOneWidget);
+      observer.thrown = null;
+      await tester.tap(find.widgetWithText(FilledButton, 'Print another copy'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 4);
+      expect(await currentIntent(), isNot(unknownIntent));
+      expect(await states(), unorderedEquals(['accepted', 'unknown', 'accepted']));
+      expect(decodeRuntimeAuditPdfText(observer.outputs.last), contains('exp011-individual-replay'));
+      expect(fixture.store.commerce.expenses.single.id, 'exp011-individual-replay');
+    },
+  );
+
   test(
     'EXP-010 expense statement filters dates/statuses and decodes signed formatted totals from the output artifact',
     () async {
