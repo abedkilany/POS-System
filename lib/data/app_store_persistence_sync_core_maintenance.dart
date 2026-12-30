@@ -119,6 +119,20 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<int> cleanupSoftDeletedRecords({
     Duration retention = const Duration(days: 30),
   }) async {
+    // Keep a reversible in-memory preimage until both typed business rows and
+    // sync metadata have committed. This cleanup is reached after snapshot
+    // import, so an exception must not leave a newer runtime view than SQLite.
+    final productsBefore = List<Product>.from(_products);
+    final customersBefore = List<Customer>.from(_customers);
+    final suppliersBefore = List<Supplier>.from(_suppliers);
+    final supplierProductPricesBefore =
+        List<SupplierProductPrice>.from(_supplierProductPrices);
+    final expensesBefore = List<Expense>.from(_expenses);
+    final categoriesBefore = List<CatalogItem>.from(_categories);
+    final brandsBefore = List<CatalogItem>.from(_brands);
+    final unitsBefore = List<CatalogItem>.from(_units);
+    final salesBefore = List<Sale>.from(_sales);
+    final purchasesBefore = List<Purchase>.from(_purchases);
     final cutoff = DateTime.now().subtract(retention);
     var removed = 0;
     var productsChanged = false;
@@ -218,6 +232,204 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     purchasesChanged = purchasesChanged || beforePurchases != _purchases.length;
 
     if (removed > 0) {
+      List<String> removedIds<T>(
+        List<T> before,
+        List<T> after,
+        String Function(T) idOf,
+      ) {
+        final retained = after.map(idOf).toSet();
+        return before.map(idOf).where((id) => !retained.contains(id)).toList();
+      }
+
+      final productIds =
+          removedIds(productsBefore, _products, (item) => item.id);
+      final customerIds =
+          removedIds(customersBefore, _customers, (item) => item.id);
+      final supplierIds =
+          removedIds(suppliersBefore, _suppliers, (item) => item.id);
+      final supplierPriceIds = removedIds(
+        supplierProductPricesBefore,
+        _supplierProductPrices,
+        (item) => item.id,
+      );
+      final expenseIds =
+          removedIds(expensesBefore, _expenses, (item) => item.id);
+      final categoryIds =
+          removedIds(categoriesBefore, _categories, (item) => item.id);
+      final brandIds = removedIds(brandsBefore, _brands, (item) => item.id);
+      final unitIds = removedIds(unitsBefore, _units, (item) => item.id);
+      final saleIds = removedIds(salesBefore, _sales, (item) => item.id);
+      final purchaseIds =
+          removedIds(purchasesBefore, _purchases, (item) => item.id);
+
+      Future<void> persistCleanup() async {
+        final db = SqliteMigrationManager.database;
+        if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
+          await db.transaction(() async {
+            if (productIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._productsKey,
+                productIds,
+              );
+            }
+            if (customerIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._customersKey,
+                customerIds,
+              );
+            }
+            if (supplierIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._suppliersKey,
+                supplierIds,
+              );
+            }
+            if (supplierPriceIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._supplierProductPricesKey,
+                supplierPriceIds,
+              );
+            }
+            if (expenseIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._expensesKey,
+                expenseIds,
+              );
+            }
+            if (categoryIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._categoriesKey,
+                categoryIds,
+              );
+            }
+            if (brandIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._brandsKey,
+                brandIds,
+              );
+            }
+            if (unitIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._unitsKey,
+                unitIds,
+              );
+            }
+            if (saleIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._salesKey,
+                saleIds,
+              );
+            }
+            if (purchaseIds.isNotEmpty) {
+              await BusinessSqliteStore.deleteTypedEntityIds(
+                db,
+                AppStore._purchasesKey,
+                purchaseIds,
+              );
+            }
+            await _saveSyncStateOnly();
+          });
+          return;
+        }
+
+        // Legacy and web stores still use whole-list JSON keys. Persist only
+        // collections that actually lost rows, then update the sync state.
+        final writes = <Future<void>>[];
+        if (productsChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._productsKey,
+            jsonEncode(_products.map((item) => item.toJson()).toList()),
+          ));
+        }
+        if (customersChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._customersKey,
+            jsonEncode(_customers.map((item) => item.toJson()).toList()),
+          ));
+        }
+        if (suppliersChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._suppliersKey,
+            jsonEncode(_suppliers.map((item) => item.toJson()).toList()),
+          ));
+        }
+        if (supplierProductPricesChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._supplierProductPricesKey,
+            jsonEncode(_supplierProductPrices
+                .map((item) => item.toJson())
+                .toList()),
+          ));
+        }
+        if (expensesChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._expensesKey,
+            jsonEncode(_expenses.map((item) => item.toJson()).toList()),
+          ));
+        }
+        if (catalogChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._categoriesKey,
+            jsonEncode(_categories.map((item) => item.toJson()).toList()),
+          ));
+          writes.add(LocalDatabaseService.setString(
+            AppStore._brandsKey,
+            jsonEncode(_brands.map((item) => item.toJson()).toList()),
+          ));
+          writes.add(LocalDatabaseService.setString(
+            AppStore._unitsKey,
+            jsonEncode(_units.map((item) => item.toJson()).toList()),
+          ));
+        }
+        if (salesChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._salesKey,
+            jsonEncode(_sales.map((item) => item.toJson()).toList()),
+          ));
+        }
+        if (purchasesChanged) {
+          writes.add(LocalDatabaseService.setString(
+            AppStore._purchasesKey,
+            jsonEncode(_purchases.map((item) => item.toJson()).toList()),
+          ));
+        }
+        await Future.wait(writes);
+        await _saveSyncStateOnly();
+      }
+
+      try {
+        await persistCleanup();
+      } catch (_) {
+        _products..clear()..addAll(productsBefore);
+        _customers..clear()..addAll(customersBefore);
+        _suppliers..clear()..addAll(suppliersBefore);
+        _supplierProductPrices..clear()..addAll(supplierProductPricesBefore);
+        _expenses..clear()..addAll(expensesBefore);
+        _categories..clear()..addAll(categoriesBefore);
+        _brands..clear()..addAll(brandsBefore);
+        _units..clear()..addAll(unitsBefore);
+        _sales..clear()..addAll(salesBefore);
+        _purchases..clear()..addAll(purchasesBefore);
+        if (productsChanged) {
+          _rebuildProductIndexes();
+          _rebuildProductPricingLookupCaches();
+        }
+        if (customersChanged) _rebuildCustomerIndexes();
+        if (suppliersChanged) _rebuildSupplierIndexes();
+        if (expensesChanged) _rebuildExpenseIndexes();
+        if (purchasesChanged) _rebuildPurchaseIndexes();
+        rethrow;
+      }
+
       if (productsChanged) {
         _rebuildProductIndexes();
         _rebuildProductPricingLookupCaches();
@@ -256,7 +468,6 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
         _warehouseStockCacheDirty = true;
         _accountLedgerCacheDirty = true;
       }
-      await _saveSyncStateOnly();
       notifyListeners();
     }
     return removed;

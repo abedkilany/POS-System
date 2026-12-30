@@ -67,6 +67,10 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
     VpsControlPlaneSettings directSettings,
     List<DirectDeviceStatus> devices,
   ) async {
+    // Loading a view-only monitoring panel must not issue a remote repair.
+    if (!widget.store.security.hasPermission(AppPermission.syncManage)) {
+      return false;
+    }
     final identity = widget.store.runtime.identity;
     if (!identity.isHost) return false;
     final hostDeviceId = widget.store.sync.deviceId.trim();
@@ -107,6 +111,9 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
 
   Future<void> _adoptDirectRegistryDevices(
       List<DirectDeviceStatus> devices) async {
+    // Registry adoption persists settings, so it belongs to the same
+    // permission boundary as other sync management mutations.
+    if (!widget.store.security.hasPermission(AppPermission.syncManage)) return;
     final identity = widget.store.runtime.identity;
     if (!identity.isHost) return;
     final hostDeviceId = widget.store.sync.deviceId.trim();

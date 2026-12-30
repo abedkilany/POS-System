@@ -53,6 +53,9 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
   String _expectedPairingBranchId = '';
   String _expectedPairingHostDeviceId = '';
   String _expectedPairingControlPlaneId = '';
+  String? _hostTransferRequestIntentId;
+  String? _hostTransferApprovalIntentId;
+  String _hostTransferApprovalTarget = '';
 
   AppLocalizations get tr => AppLocalizations.of(context);
   bool get _canManageSync =>

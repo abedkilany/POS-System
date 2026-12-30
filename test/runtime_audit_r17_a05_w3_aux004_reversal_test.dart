@@ -21,7 +21,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'R17-A05-W3-04 AUX-004 reload recovers the persisted tombstone and history',
+    'R18-A03 AUX-004 reload preserves cleanup while retaining sync history',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await store.catalog.addOrUpdateProduct(
@@ -68,24 +68,22 @@ void main() {
           'SELECT id, deleted_at FROM products WHERE id = ?',
           productVariables,
         ),
-        equals(durablePreimage),
+        isEmpty,
       );
 
-      // This is the supported in-process typed-data refresh path. It reloads
-      // the still-durable tombstone; it does not compensate by undeleting or
-      // deleting the physical row and does not synthesize replacement history.
+      // A supported in-process typed-data refresh preserves the committed
+      // cleanup and does not synthesize replacement history.
       await store.runtime.refreshAfterDatabaseChange('products_v4');
-      final recovered = store.catalog.products.singleWhere(
-        (product) => product.id == _productId,
+      expect(
+        store.catalog.products.any((product) => product.id == _productId),
+        isFalse,
       );
-      expect(recovered.isDeleted, isTrue);
-      expect(recovered.deletedAt?.toIso8601String(), exactTombstone);
       expect(
         await _rows(
           'SELECT id, deleted_at FROM products WHERE id = ?',
           productVariables,
         ),
-        equals(durablePreimage),
+        isEmpty,
       );
       expect(
         await _rows(

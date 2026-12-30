@@ -12,7 +12,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'R17-A05-W3-01 AUX-004 cleanup persistence failure splits memory and SQLite',
+    'R18-A03 AUX-004 persistence failure rolls back typed cleanup and memory',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await store.catalog.addOrUpdateProduct(
@@ -41,11 +41,11 @@ void main() {
       expect(tombstonePreimage as String, isNotEmpty);
 
       await db.customStatement('''
-        CREATE TRIGGER r17_a05_w3_abort_sync_sequence
-        BEFORE INSERT ON local_key_values
+        CREATE TRIGGER r18_a03_abort_sync_sequence
+        BEFORE INSERT ON migration_meta
         WHEN NEW.key = 'sync_sequence_v1'
         BEGIN
-          SELECT RAISE(ABORT, 'R17-A05-W3 injected sync-sequence failure');
+          SELECT RAISE(ABORT, 'R18-A03 injected sync-sequence failure');
         END
       ''');
 
@@ -58,16 +58,16 @@ void main() {
       expect(cleanupError, isNotNull);
       expect(
         cleanupError.toString(),
-        contains('R17-A05-W3 injected sync-sequence failure'),
+        contains('R18-A03 injected sync-sequence failure'),
       );
 
-      // The current cleanup mutates the live catalogue before persisting its
-      // final sync state. The injected late persistence failure therefore
-      // exposes a split: runtime has removed the tombstone while SQLite still
-      // contains the durable product row.
+      // A late sync-sequence write failure must leave the loaded catalogue
+      // and typed product row at their preimage; the enclosing SQLite
+      // transaction rolls back the typed delete and in-memory compensation
+      // restores the list before the exception escapes.
       expect(
         store.catalog.products.any((product) => product.id == _productId),
-        isFalse,
+        isTrue,
       );
       final persisted = await db.customSelect(
         'SELECT id, deleted_at FROM products_v4 WHERE id = ?',

@@ -34,7 +34,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'R17-A05-W3-03 AUX-004 cleanup does not persist across SQLite restart',
+    'R18-A03 AUX-004 cleanup persists across SQLite restart',
     () async {
       SharedPreferences.setMockInitialValues(const <String, Object>{});
       await LocalDatabaseService.resetForTesting();
@@ -113,7 +113,13 @@ void main() {
         activeStore!.catalog.products.any((item) => item.id == _productId),
         isFalse,
       );
-      expect(await _productRow(firstDb), equals(beforeCleanup));
+      expect(
+        await firstDb.customSelect(
+          'SELECT id, deleted_at FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).get(),
+        isEmpty,
+      );
 
       await _closeStore(activeStore);
       activeStore = null;
@@ -126,12 +132,17 @@ void main() {
       await activeStore!.runtime.initialize(hydrateHeavyData: false);
       await activeStore!.runtime.ensureHeavyDataLoaded(failOnError: true);
 
-      expect(await _productRow(reopenedDb), equals(beforeCleanup));
-      final restoredTombstone = activeStore!.catalog.products.singleWhere(
-        (item) => item.id == _productId,
+      expect(
+        await reopenedDb.customSelect(
+          'SELECT id, deleted_at FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).get(),
+        isEmpty,
       );
-      expect(restoredTombstone.isDeleted, isTrue);
-      expect(restoredTombstone.deletedAt?.toIso8601String(), deletedAt);
+      expect(
+        activeStore!.catalog.products.any((item) => item.id == _productId),
+        isFalse,
+      );
     },
   );
 }

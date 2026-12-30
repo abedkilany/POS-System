@@ -225,8 +225,11 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
   }
 
   Future<void> _requestHostTransfer() => _run(() async {
+        final requestId = _hostTransferRequestIntentId ??=
+            'host-transfer-request-${widget.store.sync.deviceId}-${DateTime.now().microsecondsSinceEpoch}';
         await widget.store.sync.requestHostTransfer(
-            reason: tr.text('user_requested_host_role_reason'));
+            reason: tr.text('user_requested_host_role_reason'),
+            requestId: requestId);
         final direct = _directSettings(enabled: true);
         if (direct.apiBaseUrl.trim().isNotEmpty) {
           await _controlPlaneService().requestHostTransfer(direct,
@@ -236,6 +239,7 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
           setState(() => _status = tr.format('host_transfer_request_created',
               {'deviceId': widget.store.sync.deviceId}));
         }
+        _hostTransferRequestIntentId = null;
       });
 
   Future<void> _approveHostTransferFromUi() => _run(() async {
@@ -264,6 +268,12 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
           ),
         );
         if (confirmed != true) return;
+        if (_hostTransferApprovalTarget != deviceId) {
+          _hostTransferApprovalTarget = deviceId;
+          _hostTransferApprovalIntentId = null;
+        }
+        final requestId = _hostTransferApprovalIntentId ??=
+            'host-transfer-approval-$deviceId-${DateTime.now().microsecondsSinceEpoch}';
         final direct = _directSettings(enabled: true);
         if (direct.isConfigured) {
           final directResult = await _controlPlaneService()
@@ -272,13 +282,15 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
             throw StateError(localizeRuntimeMessage(directResult.message, tr));
           }
         }
-        await widget.store.sync.approveHostTransfer(deviceId);
+        await widget.store.sync.approveHostTransfer(deviceId, requestId: requestId);
         if (mounted) {
           setState(() {
             _deviceRole = DeviceRole.host;
             _status = tr.text('host_transfer_approved_wait_activation');
           });
         }
+        _hostTransferApprovalIntentId = null;
+        _hostTransferApprovalTarget = '';
       });
 
   Future<void> _activateApprovedHostTransferFromUi() => _run(() async {

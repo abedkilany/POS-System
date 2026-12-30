@@ -91,8 +91,8 @@ abstract class SyncDomainPort {
     String source = 'local sync settings',
   });
   Future<void> setActiveSyncTransport(String transport);
-  Future<void> requestHostTransfer({String reason = ''});
-  Future<void> approveHostTransfer(String requestingDeviceId);
+  Future<void> requestHostTransfer({String reason = '', String? requestId});
+  Future<void> approveHostTransfer(String requestingDeviceId, {String? requestId});
   Future<void> activateApprovedHostTransfer();
   Future<void> clearHostTransferNotification();
   Future<int> clearLocalOnlyPendingSyncChanges();

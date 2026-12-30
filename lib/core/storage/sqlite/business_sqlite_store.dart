@@ -104,6 +104,15 @@ class BusinessSqliteStore {
 
   static bool isTypedEntityKey(String key) => impl.isTypedEntityKey(key);
 
+  /// Deletes typed entity rows by stable ID inside the caller's transaction.
+  /// Only registered typed keys are accepted; SQL identifiers come from the
+  /// fixed key-to-table map in the implementation.
+  static Future<void> deleteTypedEntityIds(
+    VentioDriftDatabase db,
+    String key,
+    Iterable<String> ids,
+  ) => impl.deleteTypedEntityIds(db, key, ids);
+
   static List<String> get adminEntityKeys => impl.adminEntityKeys;
 
   static Future<BusinessQueryPage<Customer>> queryCustomers(

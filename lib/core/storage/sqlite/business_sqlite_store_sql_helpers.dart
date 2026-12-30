@@ -1,5 +1,26 @@
 part of 'business_sqlite_store_impl.dart';
 
+Future<void> deleteTypedEntityIds(
+  VentioDriftDatabase db,
+  String key,
+  Iterable<String> ids,
+) async {
+  final table = _tableByKey[key];
+  if (table == null || !_entityListKeys.contains(key)) {
+    throw ArgumentError.value(key, 'key', 'Not a typed entity key');
+  }
+  final uniqueIds = ids
+      .map((id) => id.trim())
+      .where((id) => id.isNotEmpty)
+      .toSet();
+  if (uniqueIds.isEmpty) return;
+  final placeholders = List<String>.filled(uniqueIds.length, '?').join(', ');
+  await db.customStatement(
+    'DELETE FROM $table WHERE id IN ($placeholders)',
+    uniqueIds.cast<Object?>().toList(growable: false),
+  );
+}
+
 Future<void> deleteKey(VentioDriftDatabase db, String key) async {
   final table = _tableByKey[key];
   if (table != null) {

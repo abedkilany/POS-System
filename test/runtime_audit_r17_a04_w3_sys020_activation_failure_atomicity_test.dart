@@ -49,7 +49,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'R17-A04-W3-08 SYS-020 Direct ACK plus identity write failure leaves runtime and durable split',
+    'R18-A03 SYS-020 local activation transaction rolls identity and outbox back together',
     () async {
       final fixture = await M03Fixture.open(
         role: DeviceRole.client,
@@ -101,11 +101,10 @@ void main() {
               error.toString().contains('R17 SYS-020 identity persistence fault'))),
         );
 
-        // The remote activation ACK succeeded, then the implementation changes
-        // its runtime identity before the first local write. The witness records
-        // the concrete split: in-memory Host, durable Client, retained marker,
-        // and unchanged durable outbox.
-        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
+        // Remote ACK is outside the local SQLite transaction. The local
+        // identity, approval marker and outbox all retain their preimage when
+        // the identity write aborts; the runtime projection remains Client.
+        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
         expect(
           LocalDatabaseService.getString('host_transfer_approved_device_v1'),
           deviceId,
@@ -122,6 +121,25 @@ void main() {
         expect(durableIdentity.deviceRole, DeviceRole.client);
         expect(durableIdentity.hostDeviceId, identityBefore.hostDeviceId);
         expect(_stableIdentity(durableIdentity), _stableIdentity(identityBefore));
+
+        await fixture.database.customStatement(
+          'DROP TRIGGER IF EXISTS r17_sys020_abort_identity',
+        );
+        await fixture.store.sync.activateApprovedHostTransfer();
+        expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
+        expect(
+          LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+          '',
+        );
+        final activatedRequest = jsonDecode(
+          LocalDatabaseService.getString('host_transfer_request_v1')!,
+        ) as Map<String, dynamic>;
+        expect(activatedRequest['status'], 'activated');
+
+        final activationEvents = await fixture.database.customSelect(
+          "SELECT operation FROM sync_events WHERE entity_type = 'host_transfer' AND operation IN ('activate', 'new_host_activated', 'HOST_CHANGED') ORDER BY sequence",
+        ).get();
+        expect(activationEvents, hasLength(3));
 
         final settingsActions = File(
           'lib/features/settings/settings_page_sync_pairing_actions.dart',

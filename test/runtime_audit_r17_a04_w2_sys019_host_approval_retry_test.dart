@@ -12,7 +12,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('replayed Host approval appends a second pair of transfer commands',
+  test('replayed Host approval preserves one pair of transfer commands',
       () async {
     final fixture = await M03Fixture.open(
       role: DeviceRole.host,
@@ -37,8 +37,8 @@ void main() {
             change.entityType == 'host_transfer' &&
             change.entityId == requestingDeviceId)
         .toList(growable: false);
-    expect(afterReplay, hasLength(4));
-    expect(afterReplay.map((change) => change.id).toSet(), hasLength(4));
+    expect(afterReplay, hasLength(2));
+    expect(afterReplay.map((change) => change.id).toSet(), hasLength(2));
     expect(afterReplay.map((change) => change.operation).toSet(),
         <String>{'approve', 'host_transfer_approved_pending_activation'});
     expect(afterReplay.where((change) => firstIds.contains(change.id)),
@@ -57,7 +57,7 @@ void main() {
         const Variable<String>(requestingDeviceId),
       ],
     ).get();
-    expect(durableEvents, hasLength(4));
+    expect(durableEvents, hasLength(2));
     final queueRow = await fixture.database.customSelect(
       'SELECT value FROM settings WHERE key = ?',
       variables: <Variable<Object>>[
@@ -69,7 +69,7 @@ void main() {
     expect(
       durableQueue.whereType<Map<String, dynamic>>().where((item) =>
           afterReplay.any((change) => item['changeId'] == change.id)),
-      hasLength(4),
+      hasLength(2),
     );
 
     final settingsActions = File(
@@ -79,6 +79,6 @@ void main() {
       settingsActions.indexOf('Future<void> _approveHostTransferFromUi()'),
       settingsActions.indexOf('Future<void> _activateApprovedHostTransferFromUi()'),
     );
-    expect(approveAction, contains('widget.store.sync.approveHostTransfer(deviceId)'));
+    expect(approveAction, contains('widget.store.sync.approveHostTransfer(deviceId, requestId: requestId)'));
   });
 }

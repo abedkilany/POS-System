@@ -270,13 +270,14 @@ final class _SyncDomain implements SyncDomainPort {
       _AppStoreSplitIdentityUsers(_store).setActiveSyncTransport(transport);
 
   @override
-  Future<void> requestHostTransfer({String reason = ''}) =>
-      _AppStoreSplitIdentityUsers(_store).requestHostTransfer(reason: reason);
+  Future<void> requestHostTransfer({String reason = '', String? requestId}) =>
+      _AppStoreSplitIdentityUsers(_store)
+          .requestHostTransfer(reason: reason, requestId: requestId);
 
   @override
-  Future<void> approveHostTransfer(String requestingDeviceId) =>
+  Future<void> approveHostTransfer(String requestingDeviceId, {String? requestId}) =>
       _AppStoreSplitIdentityUsers(_store)
-          .approveHostTransfer(requestingDeviceId);
+          .approveHostTransfer(requestingDeviceId, requestId: requestId);
 
   @override
   Future<void> activateApprovedHostTransfer() =>

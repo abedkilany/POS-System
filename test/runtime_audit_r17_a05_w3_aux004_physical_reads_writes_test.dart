@@ -23,7 +23,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'R17-A05-W3-02 AUX-004 traces physical tables and preserves pending tombstone',
+    'R18-A03 AUX-004 cleanup deletes eligible typed row and preserves pending tombstone',
     () async {
       final store = await support.readyPhase5SqliteStore();
       Future<void> addAndDelete(String id, String code) async {
@@ -93,20 +93,15 @@ void main() {
         isTrue,
       );
 
-      // cleanupSoftDeletedRecords reads the loaded catalogue and sync state,
-      // then _saveSyncStateOnly writes sync_changes_v1 -> sync_events and
-      // pending_sync_changes, sync_queue_v1 -> sync_queue, and
-      // sync_sequence_v1 -> migration_meta(key,value,updated_at). The typed
-      // products_v4 rows are keyed by id and retain deleted_at; the typed
-      // entity path has no local_key_values mirror row. Cleanup does not call
-      // the products_v4 writer. These exact durable rows expose that physical
-      // boundary and the missing product tombstone purge.
+      // Cleanup removes only the eligible tombstone from its typed table.
+      // It does not rewrite sync history or the legacy local-key mirror, and
+      // the pending tombstone remains protected from cleanup.
       expect(
         await _rows(
           'SELECT id, deleted_at FROM products_v4 WHERE id IN (?, ?) ORDER BY id',
           productVariables,
         ),
-        equals(productPreimage),
+        equals(productPreimage.where((row) => row['id'] == _pendingId).toList()),
       );
       expect(
         await _rows(
