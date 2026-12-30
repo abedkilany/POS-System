@@ -38,6 +38,7 @@ class M03Fixture {
     bool useProductionStorePolicy = false,
     String? pairedHostDeviceId,
     bool preserveExistingIdentity = false,
+    VentioDriftDatabase? databaseOverride,
   }) async {
     SharedPreferences.setMockInitialValues(const <String, Object>{});
     final secureValues = secureStorageValues ?? <String, String>{};
@@ -65,7 +66,7 @@ class M03Fixture {
     });
 
     await LocalDatabaseService.resetForTesting();
-    final database = VentioDriftDatabase(
+    final database = databaseOverride ?? VentioDriftDatabase(
       file == null ? NativeDatabase.memory() : NativeDatabase(file),
     );
     final store = AppStore();

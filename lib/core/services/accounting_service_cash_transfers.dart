@@ -14,6 +14,7 @@ Future<void> createCashLocation({
   String createdBy = '',
 }) async {
   if (!isAvailable) return;
+  final db = _db;
   final normalizedName = name.trim();
   if (normalizedName.isEmpty) throw ArgumentError('اسم موقع النقدية مطلوب.');
   final normalizedType = _normalizeCashLocationType(type);
@@ -23,8 +24,8 @@ Future<void> createCashLocation({
       ? 'CASH-${DateTime.now().microsecondsSinceEpoch}'
       : code.trim().toUpperCase();
   var created = false;
-  await _db.transaction(() async {
-    final existing = await _db.customSelect(
+  await db.transaction(() async {
+    final existing = await db.customSelect(
       '''
         SELECT id, name, type, account_id, payment_account_id, is_default,
                notes, store_id, branch_id, device_id
@@ -62,9 +63,9 @@ Future<void> createCashLocation({
             branchId: branchId,
           )
         : accountId.trim();
-    await _accountSnapshot(_db, resolvedAccountId);
+    await _accountSnapshot(db, resolvedAccountId);
     if (isDefault) {
-      await _db.customUpdate(
+      await db.customUpdate(
         "UPDATE cash_locations SET is_default = 0, updated_at = ? WHERE type = ? AND deleted_at = ''",
         variables: <Variable<Object>>[
           Variable<String>(now),
@@ -72,7 +73,7 @@ Future<void> createCashLocation({
         ],
       );
     }
-    await _db.customInsert(
+    await db.customInsert(
       '''
         INSERT INTO cash_locations
           (id, code, name, type, account_id, parent_id, payment_account_id, is_default, is_active,
@@ -97,19 +98,20 @@ Future<void> createCashLocation({
         Variable<String>(deviceId.trim()),
       ],
     );
+    await _writeAuditLogInTransaction(
+      db,
+      action: 'create_cash_location',
+      entityType: 'cash_location',
+      entityId: locationId,
+      details: normalizedName,
+      createdBy: createdBy,
+      storeId: storeId,
+      branchId: branchId,
+      createdAt: now,
+    );
     created = true;
   });
-  if (!created) return;
-  _notifyMutation();
-  await _writeAuditLog(
-    action: 'create_cash_location',
-    entityType: 'cash_location',
-    entityId: locationId,
-    details: normalizedName,
-    createdBy: createdBy,
-    storeId: storeId,
-    branchId: branchId,
-  );
+  if (created) _notifyMutation();
 }
 
 Future<void> linkCashDrawerToDevice({
@@ -436,6 +438,7 @@ Future<void> createPaymentAccount({
   String branchId = '',
 }) async {
   if (!isAvailable) return;
+  final db = _db;
   final normalizedName = name.trim().isEmpty ? type.trim() : name.trim();
   final normalizedType = type.trim().isEmpty ? 'other' : type.trim();
   final normalizedAccountId = accountId.trim();
@@ -443,10 +446,11 @@ Future<void> createPaymentAccount({
   final paymentAccountId = normalizedRequestId.isEmpty
       ? _newId('payacc')
       : 'payacc_$normalizedRequestId';
+  final originalDefaultKey = 'payment_account_create_default_v1:$paymentAccountId';
   final now = DateTime.now().toUtc().toIso8601String();
   var created = false;
-  await _db.transaction(() async {
-    final existing = await _db.customSelect(
+  await db.transaction(() async {
+    final existing = await db.customSelect(
       '''
         SELECT name, type, account_id, notes, store_id, branch_id
         FROM payment_accounts
@@ -457,7 +461,13 @@ Future<void> createPaymentAccount({
     ).getSingleOrNull();
     if (existing != null) {
       final row = existing.data;
-      final sameRequest =
+      final originalDefault = await db.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: [Variable<String>(originalDefaultKey)],
+      ).getSingleOrNull();
+      final sameOriginalDefault = originalDefault == null ||
+          originalDefault.read<String>('value') == (isDefault ? '1' : '0');
+      final sameRequest = sameOriginalDefault &&
           row['name']?.toString() == normalizedName &&
           row['type']?.toString() == normalizedType &&
           row['account_id']?.toString() == normalizedAccountId &&
@@ -471,9 +481,9 @@ Future<void> createPaymentAccount({
       // Replaying its request must not make that older account default again.
       return;
     }
-    await _accountSnapshot(_db, normalizedAccountId);
+    await _accountSnapshot(db, normalizedAccountId);
     if (isDefault) {
-      await _db.customUpdate(
+      await db.customUpdate(
         "UPDATE payment_accounts SET is_default = 0, updated_at = ? WHERE type = ? AND deleted_at = ''",
         variables: <Variable<Object>>[
           Variable<String>(now),
@@ -481,7 +491,7 @@ Future<void> createPaymentAccount({
         ],
       );
     }
-    await _db.customInsert(
+    await db.customInsert(
       '''
         INSERT INTO payment_accounts
           (id, name, type, account_id, is_default, is_active, notes, created_at, updated_at, store_id, branch_id)
@@ -500,17 +510,26 @@ Future<void> createPaymentAccount({
         Variable<String>(branchId),
       ],
     );
-    created = true;
-  });
-  if (!created) return;
-  _notifyMutation();
-  await _writeAuditLog(
+    if (normalizedRequestId.isNotEmpty) {
+      await BusinessSqliteStore.saveKeyJson(
+        db,
+        originalDefaultKey,
+        isDefault ? '1' : '0',
+      );
+    }
+    await _writeAuditLogInTransaction(
+      db,
       action: 'create_payment_account',
       entityType: 'payment_account',
       entityId: paymentAccountId,
       details: normalizedName,
       storeId: storeId,
-      branchId: branchId);
+      branchId: branchId,
+      createdAt: now,
+    );
+    created = true;
+  });
+  if (created) _notifyMutation();
 }
 
 Future<void> createCheque({

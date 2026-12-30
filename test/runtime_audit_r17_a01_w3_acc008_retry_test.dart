@@ -46,7 +46,7 @@ void main() {
     ).getSingle();
     expect(accounts.read<int>('n'), 1);
     final audit = await db.customSelect(
-      "SELECT COUNT(*) AS n FROM audit_logs WHERE action = 'create_cash_location' AND entity_id = ?",
+      "SELECT COUNT(*) AS n FROM accounting_audit_log WHERE action = 'create_cash_location' AND entity_id = ?",
       variables: <Variable<Object>>[Variable<String>(locations.single.read<String>('id'))],
     ).getSingle();
     expect(audit.read<int>('n'), 1);

@@ -52,7 +52,7 @@ void main() {
         row.read<String>('id') == 'payacc_r17-a01-w3-acc010-replacement');
     expect(replacement.read<int>('is_default'), 1);
     final audit = await db.customSelect(
-      "SELECT COUNT(*) AS n FROM audit_logs WHERE action = 'create_payment_account' AND entity_type = 'payment_account'",
+      "SELECT COUNT(*) AS n FROM accounting_audit_log WHERE action = 'create_payment_account' AND entity_type = 'payment_account'",
     ).getSingle();
     expect(audit.read<int>('n'), 3);
 

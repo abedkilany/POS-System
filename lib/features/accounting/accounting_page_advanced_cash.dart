@@ -4,6 +4,9 @@ extension _AdvancedCash on _AdvancedAccountingTabState {
   Future<void> _createCashLocationDialog(
       {String initialType = 'cash_drawer'}) async {
     widget.store.security.requirePermission(AppPermission.accountingManage);
+    final requestActor = widget.store.security.activeUser?.id;
+    final requestStore = widget.store.runtime.identity.storeId;
+    final requestBranch = widget.store.runtime.identity.branchId;
     final tr = AppLocalizations.of(context);
     final pending = _pendingCashLocationRequest;
     final code = TextEditingController(
@@ -104,22 +107,53 @@ extension _AdvancedCash on _AdvancedAccountingTabState {
         bindToCurrentDevice: bindToCurrentDevice,
       );
       _pendingCashLocationRequest = request;
-      await AccountingService.createCashLocation(
-        name: name.text,
-        type: selectedType,
-        code: request.code,
-        isDefault: isDefault,
-        notes: notes.text,
-        storeId: widget.store.runtime.identity.storeId,
-        branchId: currentBranchId,
-        deviceId: selectedType == 'cash_drawer' && bindToCurrentDevice
-            ? currentDeviceId
-            : '',
-      );
+      try {
+        if (!mounted ||
+            widget.store.security.activeUser?.id != requestActor ||
+            widget.store.runtime.identity.storeId != requestStore ||
+            widget.store.runtime.identity.branchId != requestBranch) {
+          return;
+        }
+        widget.store.security.requirePermission(AppPermission.accountingManage);
+        await AccountingService.createCashLocation(
+          name: name.text,
+          type: selectedType,
+          code: request.code,
+          isDefault: isDefault,
+          notes: notes.text,
+          storeId: widget.store.runtime.identity.storeId,
+          branchId: currentBranchId,
+          deviceId: selectedType == 'cash_drawer' && bindToCurrentDevice
+              ? currentDeviceId
+              : '',
+        );
+      } catch (error) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(error.toString()),
+              action: SnackBarAction(
+                label: tr.text('retry'),
+                onPressed: () {
+                  if (!mounted ||
+                      widget.store.security.activeUser?.id != requestActor ||
+                      widget.store.runtime.identity.storeId != requestStore ||
+                      widget.store.runtime.identity.branchId != requestBranch ||
+                      !widget.store.security.hasPermission(AppPermission.accountingManage)) {
+                    return;
+                  }
+                  _createCashLocationDialog();
+                },
+              ),
+            ),
+          );
+        }
+        return;
+      }
       if (identical(_pendingCashLocationRequest, request)) {
         _pendingCashLocationRequest = null;
       }
-      if (mounted) _refresh();
+      if (mounted) _refresh(force: true);
     } else if (confirmed == false) {
       _pendingCashLocationRequest = null;
     }

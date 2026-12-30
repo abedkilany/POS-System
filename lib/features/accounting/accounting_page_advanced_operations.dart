@@ -3,6 +3,9 @@ part of 'accounting_page.dart';
 extension _AdvancedOperations on _AdvancedAccountingTabState {
   Future<void> _createPaymentAccountDialog() async {
     widget.store.security.requirePermission(AppPermission.accountingManage);
+    final requestActor = widget.store.security.activeUser?.id;
+    final requestStore = widget.store.runtime.identity.storeId;
+    final requestBranch = widget.store.runtime.identity.branchId;
     final tr = AppLocalizations.of(context);
     final pending = _pendingPaymentAccountRequest;
     final name = TextEditingController(text: pending?.name ?? '');
@@ -87,18 +90,49 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
         branchId: pending?.branchId ?? widget.store.runtime.identity.branchId,
       );
       _pendingPaymentAccountRequest = request;
-      await AccountingService.createPaymentAccount(
-          name: name.text,
-          type: type,
-          accountId: selected!.id,
-          requestId: request.requestId,
-          isDefault: isDefault,
-          storeId: request.storeId,
-          branchId: request.branchId);
+      try {
+        if (!mounted ||
+            widget.store.security.activeUser?.id != requestActor ||
+            widget.store.runtime.identity.storeId != requestStore ||
+            widget.store.runtime.identity.branchId != requestBranch) {
+          return;
+        }
+        widget.store.security.requirePermission(AppPermission.accountingManage);
+        await AccountingService.createPaymentAccount(
+            name: name.text,
+            type: type,
+            accountId: selected!.id,
+            requestId: request.requestId,
+            isDefault: isDefault,
+            storeId: request.storeId,
+            branchId: request.branchId);
+      } catch (error) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(error.toString()),
+              action: SnackBarAction(
+                label: tr.text('retry'),
+                onPressed: () {
+                  if (!mounted ||
+                      widget.store.security.activeUser?.id != requestActor ||
+                      widget.store.runtime.identity.storeId != requestStore ||
+                      widget.store.runtime.identity.branchId != requestBranch ||
+                      !widget.store.security.hasPermission(AppPermission.accountingManage)) {
+                    return;
+                  }
+                  _createPaymentAccountDialog();
+                },
+              ),
+            ),
+          );
+        }
+        return;
+      }
       if (identical(_pendingPaymentAccountRequest, request)) {
         _pendingPaymentAccountRequest = null;
       }
-      if (mounted) _refresh();
+      if (mounted) _refresh(force: true);
     } else if (confirmed == false) {
       _pendingPaymentAccountRequest = null;
     }
