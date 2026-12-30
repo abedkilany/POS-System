@@ -121,7 +121,7 @@ extension _InvoicePdfServicePart1 on _InvoicePdfServiceImplementation {
     );
   }
 
-  Future<void> shareInvoice({
+  Future<bool> shareInvoice({
     required Sale sale,
     required StoreProfile profile,
     Locale locale = const Locale('en'),
@@ -131,7 +131,7 @@ extension _InvoicePdfServicePart1 on _InvoicePdfServiceImplementation {
       profile: profile,
       locale: locale,
     );
-    await Printing.sharePdf(
+    return Printing.sharePdf(
       bytes: bytes,
       filename: '${sale.invoiceNo}.pdf',
     );

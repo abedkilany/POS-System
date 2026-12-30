@@ -12,11 +12,16 @@ extension _SalesPageInvoiceWorkflows on _SalesPageState {
     final existingRequest = _activeSaleInvoiceShares[requestKey];
     if (existingRequest != null) return existingRequest;
 
-    final request = _handleInvoiceAction(() => InvoicePdfService.shareInvoice(
-          sale: sale,
-          profile: widget.store.runtime.profile,
-          locale: AppLocalizations.of(context).locale,
-        ));
+    final request = _handleInvoiceAction(() async {
+      final accepted = await InvoicePdfService.shareInvoice(
+        sale: sale,
+        profile: widget.store.runtime.profile,
+        locale: AppLocalizations.of(context).locale,
+      );
+      if (!accepted) {
+        throw StateError('The operating system did not accept the share request.');
+      }
+    });
     _activeSaleInvoiceShares[requestKey] = request;
     return request.whenComplete(() {
       if (identical(_activeSaleInvoiceShares[requestKey], request)) {

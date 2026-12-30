@@ -75,6 +75,9 @@ String _extractPdfLiteralText(List<int> bytes) {
 }
 
 class _CaptureSharePlatform extends PrintingPlatform {
+  _CaptureSharePlatform({this.accepted = true});
+
+  final bool accepted;
   Uint8List? output;
   String? filename;
 
@@ -89,7 +92,7 @@ class _CaptureSharePlatform extends PrintingPlatform {
   ) async {
     this.output = bytes;
     this.filename = filename;
-    return true;
+    return accepted;
   }
 
   @override
@@ -159,5 +162,40 @@ void main() {
     ]) {
       expect(renderedText, contains(displayValue), reason: displayValue);
     }
+  });
+
+  test('invoice share returns the platform dispatch result', () async {
+    final sale = Sale(
+      id: 'r17-sal019-share-result',
+      invoiceNo: 'R17-SHARE-RESULT',
+      customerName: 'Share Result Customer',
+      date: DateTime(2026, 2, 3),
+      status: 'Paid',
+      discount: 0,
+      items: const <SaleItem>[
+        SaleItem(
+          productId: 'r17-share-result-item',
+          productName: 'Dispatch Result Fixture',
+          quantity: 1,
+          unitPrice: 7.25,
+        ),
+      ],
+    );
+    final platform = _CaptureSharePlatform(accepted: false);
+    final originalPlatform = PrintingPlatform.instance;
+    PrintingPlatform.instance = platform;
+    try {
+      expect(
+        await InvoicePdfService.shareInvoice(
+          sale: sale,
+          profile: StoreProfile.defaults,
+        ),
+        isFalse,
+      );
+    } finally {
+      PrintingPlatform.instance = originalPlatform;
+    }
+    expect(platform.filename, 'R17-SHARE-RESULT.pdf');
+    expect(String.fromCharCodes(platform.output!.take(5)), '%PDF-');
   });
 }
