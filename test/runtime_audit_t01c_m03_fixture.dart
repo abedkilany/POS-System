@@ -35,6 +35,7 @@ class M03Fixture {
     DeviceRole role = DeviceRole.host,
     SyncMode syncMode = SyncMode.localOnly,
     Map<String, String>? secureStorageValues,
+    bool useProductionStorePolicy = false,
   }) async {
     SharedPreferences.setMockInitialValues(const <String, Object>{});
     final secureValues = secureStorageValues ?? <String, String>{};
@@ -83,7 +84,11 @@ class M03Fixture {
     await database.initializeFoundation();
     await BusinessSqliteStore.markFreshInstallValidated(database);
     await SyncSqliteStore.markSyncMigrationCompleted(database);
-    await LocalDatabaseService.useSqliteDatabaseForTesting(database);
+    if (useProductionStorePolicy) {
+      SqliteMigrationManager.attachDatabaseOverride(database);
+    } else {
+      await LocalDatabaseService.useSqliteDatabaseForTesting(database);
+    }
     await store.runtime.initialize();
     await store.security.recoverOnlineStoreOwnerIdentity(
       storeId: 'ST-M03AUDIT',
