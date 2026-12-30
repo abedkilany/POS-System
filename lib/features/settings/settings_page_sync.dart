@@ -62,6 +62,7 @@ class _UnifiedSyncSettingsCardState extends State<_UnifiedSyncSettingsCard> {
       'direct_initial_snapshot_ready_${widget.store.runtime.identity.storeId}';
 
   bool? _directSyncPlanAllowed;
+  int _directSyncPlanRefreshGeneration = 0;
 
   bool get _directSyncPlanChecking => _directSyncPlanAllowed == null;
   bool get _directSyncPlanDenied => _directSyncPlanAllowed == false;

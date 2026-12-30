@@ -493,7 +493,7 @@ class AccountAuthService {
   Future<void> logout(
       {String accountToken = '', String refreshToken = ''}) async {
     if (accountToken.trim().isEmpty && refreshToken.trim().isEmpty) return;
-    await _client.post(
+    final response = await _client.post(
       _endpoint('/api/auth/logout'),
       headers: {
         'Content-Type': 'application/json',
@@ -502,6 +502,13 @@ class AccountAuthService {
       },
       body: jsonEncode({'refreshToken': refreshToken.trim()}),
     );
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw StateError('Remote logout was not confirmed (${response.statusCode}).');
+    }
+    final payload = jsonDecode(response.body);
+    if (payload is! Map || payload['ok'] != true) {
+      throw StateError('Remote logout was not confirmed.');
+    }
   }
 
   Future<AccountAuthResult> changePassword({

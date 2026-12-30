@@ -1,5 +1,8 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:ventio/core/services/app_logging_service.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -137,5 +140,46 @@ void main() {
     expect(markerCommit, greaterThan(warning));
     expect(publication, greaterThan(markerCommit));
     expect(notify, greaterThan(publication));
+  });
+
+  test('AUD-T01C-SEC003-REMOTE-503 local logout commits and records unconfirmed remote result', () async {
+    final store = await support.readyPhase5SqliteStore();
+    addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+    await const VpsControlPlaneSettings(
+      enabled: true,
+      apiBaseUrl: 'https://logout.invalid',
+    ).save();
+    await AccountAuthCache.save(const AccountAuthCache(
+      mode: 'login',
+      accountId: 'audit-logout',
+      storeId: 'ST-PHASE5',
+      branchId: 'BR-PHASE5',
+      subscriptionStatus: 'active',
+      accountToken: 'audit-account-token',
+      refreshToken: 'audit-refresh-token',
+    ));
+    final requests = <http.Request>[];
+    final db = SqliteMigrationManager.database!;
+    Future<int> warningCount() async => (await db.customSelect(
+      "SELECT COUNT(*) AS n FROM app_logs WHERE action = 'remote_logout_failed_local_continued'",
+    ).getSingle()).read<int>('n');
+    final before = await warningCount();
+    await http.runWithClient(() async {
+      await store.security.logout();
+    }, () => MockClient((request) async {
+      requests.add(request);
+      return http.Response('{"ok":false,"error":"controlled unavailable"}', 503);
+    }));
+    await AppLogger.flushPending();
+    expect(requests, hasLength(1));
+    expect(requests.single.url.path, '/api/auth/logout');
+    expect(await warningCount(), before + 1);
+    expect(store.security.activeUser, isNull);
+    expect(store.security.rememberLogin, isFalse);
+    expect(await _sqliteLocalValue('active_user_v1'), '');
+    expect(await _sqliteLocalValue('remember_login_v1'), 'false');
+    expect(AccountAuthCache.load(), isNull);
+    expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), isNull);
+    expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
   });
 }

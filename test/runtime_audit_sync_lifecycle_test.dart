@@ -224,24 +224,15 @@ void main() {
         'Future<void> _refreshDirectSyncPlanAccess()',
       );
 
-      expect(refresh, contains('AccountAuthService().refreshSession('));
-      expect(refresh, contains('refreshToken: cache?.refreshToken.trim()'));
+      expect(refresh, contains('_refreshDirectEntitlementSession('));
       expect(refresh, contains('AccountAuthService.cacheOnlineResult(result'));
-      expect(refresh, contains('planAllowed = result.directSyncEnabled'));
-      expect(refresh, contains('if (planAllowed != true)'));
-      expect(refresh, contains('checkDirectSyncPlanAccess('));
-      expect(refresh, contains('attempt <= 3 && planAllowed != true'));
-      expect(refresh, contains('if (fallbackAllowed != null)'));
+      expect(refresh, contains('result.storeId == identityAtStart.storeId'));
+      expect(refresh, contains('result.branchId == identityAtStart.branchId'));
+      expect(refresh, contains('_directSyncPlanAllowed = null'));
       expect(refresh, contains('_directSyncPlanAllowed = planAllowed'));
-      expect(refresh, contains('catch (error)'));
-      expect(
-        refresh,
-        contains('if (mounted && _directSyncPlanAllowed != true)'),
-      );
-      expect(
-        refresh,
-        contains("_status = 'Could not verify Direct Sync access.'"),
-      );
+      expect(refresh, isNot(contains('checkDirectSyncPlanAccess(')));
+      expect(refresh, contains('Could not verify Direct Sync access. Recheck when online.'));
+
     },
   );
 }

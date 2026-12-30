@@ -1,6 +1,44 @@
 // ignore_for_file: invalid_use_of_protected_member
 part of 'settings_page.dart';
 
+final Map<String, Future<AccountAuthResult>> _directEntitlementRefreshes =
+    <String, Future<AccountAuthResult>>{};
+int _directEntitlementCacheGeneration = 0;
+
+Future<AccountAuthResult> _refreshDirectEntitlementSession(
+  AccountAuthService service,
+  String accountToken,
+  String refreshToken,
+) {
+  final key = refreshToken.trim().isNotEmpty
+      ? refreshToken.trim()
+      : 'access:${accountToken.trim()}';
+  final existing = _directEntitlementRefreshes[key];
+  if (existing != null) return existing;
+  final pending = service.refreshSession(
+    accountToken: accountToken,
+    refreshToken: refreshToken,
+  );
+  _directEntitlementRefreshes[key] = pending;
+  unawaited(
+    pending.then<void>(
+      (_) => _removeDirectEntitlementRefresh(key, pending),
+      onError: (Object _, StackTrace __) =>
+          _removeDirectEntitlementRefresh(key, pending),
+    ),
+  );
+  return pending;
+}
+
+void _removeDirectEntitlementRefresh(
+  String key,
+  Future<AccountAuthResult> pending,
+) {
+  if (identical(_directEntitlementRefreshes[key], pending)) {
+    _directEntitlementRefreshes.remove(key);
+  }
+}
+
 extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
   String _runtimeClientTransport() {
     final identity = widget.store.runtime.identity;
@@ -13,126 +51,64 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
   }
 
   Future<void> _refreshDirectSyncPlanAccess() async {
+    final generation = ++_directSyncPlanRefreshGeneration;
+    final cacheGeneration = ++_directEntitlementCacheGeneration;
     final cache = AccountAuthCache.load();
-    // Do not treat the local cache as an entitlement. The Admin subscription
-    // response must positively authorize Direct on every verification.
-    bool? planAllowed;
     final identityAtStart = widget.store.runtime.identity;
-    final directAtStart = VpsControlPlaneSettings.load();
-
-    String boolLabel(bool? value) {
-      if (value == null) return 'unknown';
-      return value ? 'true' : 'false';
+    bool? planAllowed;
+    if (mounted) setState(() => _directSyncPlanAllowed = null);
+    bool current() {
+      final identity = widget.store.runtime.identity;
+      return mounted &&
+          generation == _directSyncPlanRefreshGeneration &&
+          cacheGeneration == _directEntitlementCacheGeneration &&
+          identity.storeId == identityAtStart.storeId &&
+          identity.branchId == identityAtStart.branchId &&
+          identity.deviceId == identityAtStart.deviceId;
     }
-
-    SyncDiagnosticsLog.add(
-      '[SYNC_TRACE] directPlanAccess:start '
-      'device=${identityAtStart.deviceId} '
-      'role=${identityAtStart.deviceRole.name} '
-      'store=${identityAtStart.storeId} '
-      'branch=${identityAtStart.branchId} '
-      'syncMode=${identityAtStart.syncMode.name} '
-      'activeTransport=${identityAtStart.activeSyncTransportNormalized} '
-      'apiBase=${directAtStart.apiBaseUrl} '
-      'directConfigured=${directAtStart.isConfigured} '
-      'hasDeviceToken=${identityAtStart.deviceToken.trim().isNotEmpty} '
-      'cacheExists=${cache != null} '
-      'cacheMode=${cache?.mode ?? ''} '
-      'cacheStore=${cache?.storeId ?? ''} '
-      'cacheBranch=${cache?.branchId ?? ''} '
-      'hasAccountToken=${cache?.accountToken.trim().isNotEmpty == true} '
-      'cacheAllowed=${boolLabel(planAllowed)}',
-    );
 
     try {
       final token = cache?.accountToken.trim() ?? '';
-      if (token.isNotEmpty) {
-        // Access tokens are intentionally short-lived. The Direct entitlement
-        // check must use the refresh token as well, otherwise an otherwise
-        // valid subscription is displayed as "Locked by plan" after the
-        // 15-minute access-token lifetime expires.
-        try {
-          final result = await AccountAuthService().refreshSession(
-            accountToken: token,
-            refreshToken: cache?.refreshToken.trim() ?? '',
-          );
-          SyncDiagnosticsLog.add(
-            '[SYNC_TRACE] directPlanAccess:session '
-            'ok=${result.ok} '
-            'store=${result.storeId} '
-            'branch=${result.branchId} '
-            'status=${result.subscriptionStatus} '
-            'allowed=${result.directSyncEnabled} '
-            'message=${result.message}',
-          );
-          if (result.ok) {
-            await AccountAuthService.cacheOnlineResult(result,
-                mode: cache?.mode ?? 'login');
-            planAllowed = result.directSyncEnabled;
-          }
-        } catch (error) {
-          // A session transport failure must not bypass the independent
-          // store entitlement lookup. The fallback remains fail-closed if
-          // it cannot obtain an authoritative positive response.
-          SyncDiagnosticsLog.add(
-            '[SYNC_TRACE] directPlanAccess:sessionFailed $error',
-          );
-        }
-      } else {
+      final refreshToken = cache?.refreshToken.trim() ?? '';
+      if (cache != null && (token.isNotEmpty || refreshToken.isNotEmpty) &&
+          cache.storeId == identityAtStart.storeId &&
+          cache.branchId == identityAtStart.branchId) {
+        final result = await _refreshDirectEntitlementSession(
+          AccountAuthService(), token, refreshToken,
+        );
+        final latest = AccountAuthCache.load();
         SyncDiagnosticsLog.add(
-            '[SYNC_TRACE] directPlanAccess:session skipped=noAccountToken');
-      }
-
-      // Fallback for local Host sessions. After the user signs in locally as
-      // admin, account_auth_cache_v1 may be missing or stale, while the device
-      // still has valid store/device credentials. Ask the server directly for
-      // this store's Direct Sync entitlement using device auth.
-      if (planAllowed != true) {
-        // The account session may be expired or concurrently refreshing in
-        // another screen. Retry the store entitlement endpoint before
-        // deciding that Direct is unavailable.
-        for (var attempt = 1; attempt <= 3 && planAllowed != true; attempt++) {
-          final fallbackAllowed = await _controlPlaneService()
-              .checkDirectSyncPlanAccess(VpsControlPlaneSettings.load());
-          SyncDiagnosticsLog.add(
-            '[SYNC_TRACE] directPlanAccess:fallback '
-            'attempt=$attempt allowed=$fallbackAllowed '
-            'previous=${boolLabel(planAllowed)}',
-          );
-          if (fallbackAllowed != null) {
-            planAllowed = fallbackAllowed;
-            break;
-          }
-          if (attempt < 3) {
-            await Future<void>.delayed(Duration(milliseconds: 350 * attempt));
-          }
+          '[SYNC_TRACE] directPlanAccess:session ok=${result.ok}',
+        );
+        if (current() && result.ok &&
+            latest?.accountId == cache.accountId &&
+            latest?.accountToken.trim() == token &&
+            latest?.refreshToken.trim() == refreshToken &&
+            result.accountId == cache.accountId &&
+            result.storeId == identityAtStart.storeId &&
+            result.branchId == identityAtStart.branchId) {
+          await AccountAuthService.cacheOnlineResult(result, mode: cache.mode);
+          if (current()) planAllowed = result.directSyncEnabled;
         }
       }
-
-      if (!mounted) return;
-      final identity = widget.store.runtime.identity;
-      setState(() {
-        _directSyncPlanAllowed = planAllowed;
-        _directEnabled = identity.isDirectEnabled;
-      });
-      SyncDiagnosticsLog.add(
-        '[SYNC_TRACE] directPlanAccess:final '
-        'allowed=${boolLabel(planAllowed)} '
-        'denied=${planAllowed == false} '
-        'uiAllows=${planAllowed != false} '
-        'identityDirect=${identity.isDirectEnabled} '
-        'switchValue=$_directEnabled',
-      );
     } catch (error) {
+      // Keep the last durable cache; an unconfirmed refresh never grants UI access.
       SyncDiagnosticsLog.add(
-          '[SYNC_TRACE] directPlanAccess:refreshFailed $error');
-      if (mounted && _directSyncPlanAllowed != true) {
-        setState(() {
-          _status = 'Could not verify Direct Sync access.';
-        });
-      }
-      // Fail closed if the subscription authority cannot be reached.
+        '[SYNC_TRACE] directPlanAccess:sessionFailed ${error.runtimeType}',
+      );
     }
+    if (!current()) return;
+    setState(() {
+      _directSyncPlanAllowed = planAllowed;
+      if (planAllowed == null) {
+        _status = 'Could not verify Direct Sync access. Recheck when online.';
+      }
+    });
+    SyncDiagnosticsLog.add(
+      '[SYNC_TRACE] directPlanAccess:final '
+      'allowed=${planAllowed ?? 'unknown'} '
+      'uiAllows=${planAllowed == true}',
+    );
   }
 
   int get _lanPort => int.tryParse(_lanPortController.text.trim()) ?? 8787;
@@ -159,8 +135,7 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
     final lan = LanSyncSettings.load();
     final role = identity.isClient ? DeviceRole.client : DeviceRole.host;
     final lanEnabled = identity.isHost && lan.setupComplete && lan.isHost;
-    final directEnabled =
-        identity.isDirectEnabled && _directSyncPlanAllowed == true;
+    final directEnabled = identity.isDirectEnabled;
     return _deviceRole != role ||
         _clientSyncModeDirty ||
         _lanEnabledForHost != lanEnabled ||
@@ -180,8 +155,7 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
           : SyncMode.lanOnly;
       _clientSyncModeDirty = false;
       _lanEnabledForHost = identity.isHost && lan.setupComplete && lan.isHost;
-      _directEnabled =
-          identity.isDirectEnabled && _directSyncPlanAllowed == true;
+      _directEnabled = identity.isDirectEnabled;
       _lanHostController.text = lan.host;
       _lanPortController.text = lan.port.toString();
       _lanIntervalController.text = lan.intervalSeconds.toString();
@@ -237,8 +211,10 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
         final identity = widget.store.runtime.identity;
         final tr = AppLocalizations.of(context);
         if (_deviceRole == DeviceRole.host) {
-          if (_directEnabled && _directSyncPlanDenied) {
-            throw Exception(tr.text('direct_sync_plan_required'));
+          if (_directEnabled && !_directSyncPlanAllowsUi) {
+            throw StateError(_directSyncPlanDenied
+                ? tr.text('direct_sync_plan_required')
+                : 'Could not verify Direct Sync access. Recheck when online.');
           }
           final effectiveDirectEnabled = _effectiveDirectEnabled;
           await widget.store.sync.updateAppIdentityLocalOnly(
@@ -295,6 +271,9 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
           final directConfigured = _isDirectClientConfigured(directSettings);
           if (activeTransport == 'lan' && !lanConfigured) {
             throw Exception(tr.text('lan_not_configured_cannot_switch'));
+          }
+          if (activeTransport == 'direct' && !_directSyncPlanAllowsUi) {
+            throw StateError('Direct Sync access must be verified before saving.');
           }
           if (activeTransport == 'direct' && !directConfigured) {
             throw Exception('Direct is not configured on this device.');
