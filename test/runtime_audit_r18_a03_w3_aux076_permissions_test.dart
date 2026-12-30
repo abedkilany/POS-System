@@ -18,7 +18,9 @@ import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
-const _clientId = 'aux076-late-client';
+const _clientId = 'aux076-existing-client';
+const _revokedId = 'aux076-revoked-client';
+const _foreignId = 'aux076-other-host-client';
 
 Future<void> _applyPermissions(M03Fixture fixture, Set<String> permissions) =>
     fixture.store.security.applySessionUser(
@@ -50,29 +52,75 @@ void main() {
 
   for (final surface in <String>['Settings', 'Account Dashboard']) {
     testWidgets(
-      'AUX-076 mounted $surface gates adoption and retries failed late write',
+      'AUX-076 mounted $surface refresh requires manage permission and preserves preimage on failed write',
       (tester) async {
         m03UseWideView(tester);
         final fixture = await m03OpenWidgetFixture(tester);
         addTearDown(fixture.close);
         final hostId = fixture.store.runtime.identity.deviceId;
         final seenAt = DateTime.utc(2026, 4, 28, 12);
+        final beforeSeenAt = DateTime.utc(2026, 4, 27, 12);
+        final initial = LanSyncSettings(
+          host: '127.0.0.1', port: 8700,
+          autoSyncEnabled: false, hostModeEnabled: true,
+          setupComplete: true, mode: LanSyncDeviceMode.host,
+          hostRegistry: <String, HostRegistryDevice>{
+            _clientId: HostRegistryDevice(
+              clientDeviceId: _clientId, deviceToken: 'fixture-client-token',
+              hostDeviceId: hostId, deviceName: 'Original name',
+              source: 'manual', pairedAt: beforeSeenAt, lastSeenAt: beforeSeenAt,
+            ),
+            _revokedId: HostRegistryDevice(
+              clientDeviceId: _revokedId, deviceToken: '',
+              hostDeviceId: hostId, deviceName: 'Revoked original',
+              status: 'revoked', lastSeenAt: beforeSeenAt,
+            ),
+            _foreignId: HostRegistryDevice(
+              clientDeviceId: _foreignId, deviceToken: '',
+              hostDeviceId: 'other-host', deviceName: 'Foreign original',
+              lastSeenAt: beforeSeenAt,
+            ),
+          },
+        );
+        await initial.save();
+        final before = LocalDatabaseService.getString(LanSyncSettings.storageKey);
+        final beforeSettings = await _rows(fixture, 'settings');
+        final beforeMirror = await _rows(fixture, 'local_key_values');
+        expect(before, isNotNull);
+        expect(beforeSettings, hasLength(1));
+        expect(beforeMirror, hasLength(1));
         var listRequests = 0;
+        var rejectList = false;
         final client = MockClient((request) async {
-          expect(request.method, 'GET');
-          expect(request.url.path, '/api/sync/devices');
+          if (request.method != 'GET' || request.url.path != '/api/sync/devices') {
+            return http.Response('{}', 404);
+          }
+          expect(request.url.queryParameters['store_id'], 'ST-M03AUDIT');
+          expect(request.url.queryParameters['branch_id'], 'BR-M03AUDIT');
           listRequests++;
+          if (rejectList) {
+            return http.Response(jsonEncode({'ok': false, 'error': 'fixture'}), 200);
+          }
           return http.Response(
             jsonEncode(<String, Object?>{
+              'ok': true,
               'devices': <Map<String, Object?>>[
                 <String, Object?>{
                   'deviceId': _clientId,
-                  'deviceName': 'AUX-076 late client',
+                  'deviceName': 'AUX-076 updated client',
                   'role': 'client',
                   'transport': 'direct',
                   'hostDeviceId': hostId,
                   'lastSeenAt': seenAt.toIso8601String(),
                 },
+                for (final id in [_revokedId, _foreignId])
+                  <String, Object?>{
+                    'deviceId': id,
+                    'deviceName': 'Must not overwrite $id',
+                    'role': 'client', 'transport': 'direct',
+                    'hostDeviceId': id == _foreignId ? 'other-host' : hostId,
+                    'lastSeenAt': seenAt.toIso8601String(),
+                  },
               ],
             }),
             200,
@@ -137,10 +185,9 @@ void main() {
           expect(listRequests, greaterThan(0));
           expect(fixture.store.security.hasPermission(AppPermission.syncManage),
               isFalse);
-          expect(LanSyncSettings.load().hostRegistry.containsKey(_clientId),
-              isFalse);
-          expect(LocalDatabaseService.getString(LanSyncSettings.storageKey),
-              isNull);
+          expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
+          expect(await _rows(fixture, 'settings'), beforeSettings);
+          expect(await _rows(fixture, 'local_key_values'), beforeMirror);
 
           await _applyPermissions(fixture, <String>{
             AppPermission.settingsView,
@@ -150,13 +197,13 @@ void main() {
           await tester.pump();
           await fixture.database.customStatement('''
             CREATE TEMP TRIGGER aux076_reject_late_registry_insert
-            BEFORE INSERT ON settings
+            BEFORE INSERT ON local_key_values
             WHEN NEW.key = 'lan_sync_settings_v2'
             BEGIN SELECT RAISE(ABORT, 'AUX-076 injected adoption write failure'); END
           ''');
           await fixture.database.customStatement('''
             CREATE TEMP TRIGGER aux076_reject_late_registry_update
-            BEFORE UPDATE ON settings
+            BEFORE UPDATE ON local_key_values
             WHEN NEW.key = 'lan_sync_settings_v2'
             BEGIN SELECT RAISE(ABORT, 'AUX-076 injected adoption write failure'); END
           ''');
@@ -172,17 +219,23 @@ void main() {
           await tester.pump(const Duration(milliseconds: 100));
           expect(find.text('Device registry update failed. Refresh to retry.'),
               findsOneWidget);
-          expect(LanSyncSettings.load().hostRegistry.containsKey(_clientId),
-              isFalse);
-          expect(LocalDatabaseService.getString(LanSyncSettings.storageKey),
-              isNull);
-          expect(await _rows(fixture, 'settings'), isEmpty);
-          expect(await _rows(fixture, 'local_key_values'), isEmpty);
+          expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
+          expect(await _rows(fixture, 'settings'), beforeSettings);
+          expect(await _rows(fixture, 'local_key_values'), beforeMirror);
 
           await fixture.database.customStatement(
               'DROP TRIGGER aux076_reject_late_registry_insert');
           await fixture.database.customStatement(
               'DROP TRIGGER aux076_reject_late_registry_update');
+          // A provider error envelope with HTTP 200 must not trigger adoption.
+          rejectList = true;
+          await tester.tap(refresh.first);
+          await tester.pump(const Duration(milliseconds: 100));
+          await tester.pump(const Duration(milliseconds: 100));
+          expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
+          expect(await _rows(fixture, 'settings'), beforeSettings);
+          expect(await _rows(fixture, 'local_key_values'), beforeMirror);
+          rejectList = false;
           await tester.tap(refresh.first);
           await tester.pump(const Duration(milliseconds: 100));
           await tester.pump(const Duration(milliseconds: 100));
@@ -191,10 +244,19 @@ void main() {
           final adopted = LanSyncSettings.load().hostRegistry[_clientId];
           expect(adopted, isNotNull);
           expect(adopted!.hostDeviceId, hostId);
-          expect(adopted.deviceName, 'AUX-076 late client');
+          expect(adopted.deviceName, 'AUX-076 updated client');
           expect(adopted.lastSeenAt, seenAt);
-          expect(await _rows(fixture, 'settings'), hasLength(1));
-          expect(await _rows(fixture, 'local_key_values'), hasLength(1));
+          final expected = initial.copyWith(hostRegistry: {
+            ...initial.hostRegistry,
+            _clientId: initial.hostRegistry[_clientId]!.copyWith(
+              deviceName: 'AUX-076 updated client', lastSeenAt: seenAt,
+            ),
+          });
+          expect(LanSyncSettings.load().toJson(), expected.toJson());
+          final persisted = LocalDatabaseService.getString(LanSyncSettings.storageKey);
+          expect(jsonDecode(persisted!), expected.toJson());
+          expect((await _rows(fixture, 'settings')).single['value'], persisted);
+          expect((await _rows(fixture, 'local_key_values')).single['value'], persisted);
         });
         await tester.pumpWidget(const SizedBox.shrink());
       },

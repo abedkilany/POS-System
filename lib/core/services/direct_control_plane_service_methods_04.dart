@@ -599,7 +599,12 @@ extension DirectControlPlaneServiceSplitPart4 on DirectControlPlaneService {
         return const DirectDevicesResult(devices: <DirectDeviceStatus>[]);
       }
       final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-      final devices = (decoded['devices'] as List<dynamic>? ?? [])
+      // A successful HTTP status alone is not evidence of a successful
+      // registry read. Reject provider error envelopes and missing row lists.
+      if (decoded['ok'] == false || decoded['devices'] is! List) {
+        return const DirectDevicesResult(devices: <DirectDeviceStatus>[]);
+      }
+      final devices = (decoded['devices'] as List<dynamic>)
           .map((item) => DirectDeviceStatus.fromJson(
               Map<String, dynamic>.from(item as Map)))
           .toList();

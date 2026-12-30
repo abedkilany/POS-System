@@ -81,26 +81,46 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
 
   Future<_DirectMonitoringSnapshot> _loadAndAdoptDirectDevices(
       VpsControlPlaneSettings controlPlaneSettings) async {
+    final requestStore = store;
+    final requestIdentity = requestStore.runtime.identity;
+    final mayAdopt = requestStore.security.hasPermission(AppPermission.syncManage);
+    final requestedStoreId = widget.storeIdOverride;
+    final requestedBranchId = widget.branchIdOverride;
     final service = _controlPlaneService;
     final result = await service.listDevicesWithLimit(
       controlPlaneSettings,
-      storeIdOverride: widget.storeIdOverride,
-      branchIdOverride: widget.branchIdOverride,
+      storeIdOverride: requestedStoreId,
+      branchIdOverride: requestedBranchId,
     );
     final devices = result.devices;
     if (result.readSucceeded) {
       try {
-        await _adoptDirectRegistryDevices(devices);
+        // Dashboard overrides may show another account/branch; those rows are
+        // read-only and must not change the current Host's local registry.
+        if (mounted && identical(requestStore, store) &&
+          requestStore.runtime.identity.deviceId == requestIdentity.deviceId &&
+          requestStore.runtime.identity.storeId == requestIdentity.storeId &&
+          requestStore.runtime.identity.branchId == requestIdentity.branchId && mayAdopt &&
+          widget.storeIdOverride == requestedStoreId &&
+          widget.branchIdOverride == requestedBranchId &&
+          (requestedStoreId == null ||
+              requestedStoreId.trim() == requestIdentity.storeId.trim()) &&
+          (requestedBranchId == null ||
+              requestedBranchId.trim() == requestIdentity.branchId.trim())) {
+          await _adoptDirectRegistryDevices(devices);
+        }
       } catch (_) {
         if (mounted) setState(() => _directRegistryWriteFailed = true);
         rethrow;
       }
       if (mounted) setState(() => _directRegistryWriteFailed = false);
+    } else if (mounted) {
+      setState(() => _directRegistryWriteFailed = true);
     }
     return _DirectMonitoringSnapshot(
       devices: devices,
       limit: result.limit ??
-          _localClientDeviceLimitStatus(store, LanSyncSettings.load()),
+          _localClientDeviceLimitStatus(requestStore, LanSyncSettings.load()),
     );
   }
 
@@ -108,14 +128,26 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
       List<DirectDeviceStatus> devices) async {
     // Registry adoption writes local sync settings and requires sync management.
     if (!store.security.hasPermission(AppPermission.syncManage)) return;
-    final identity = store.runtime.identity;
+    final ownerStore = store;
+    final identity = ownerStore.runtime.identity;
     if (!identity.isHost) return;
-    final hostDeviceId = store.sync.deviceId.trim();
+    final hostDeviceId = ownerStore.sync.deviceId.trim();
     if (hostDeviceId.isEmpty) return;
 
     await DirectControlPlaneService.serializeMonitoringStateWrite(
       '${identity.storeId}:${identity.branchId}:$hostDeviceId',
       () async {
+        // Permission and identity may change while this write waits for another
+        // monitoring operation. Reauthorize at the mutation boundary.
+        if (!mounted || !identical(ownerStore, store)) return;
+        final current = ownerStore.runtime.identity;
+        if (!ownerStore.security.hasPermission(AppPermission.syncManage) ||
+            !current.isHost || current.storeId != identity.storeId ||
+            current.branchId != identity.branchId ||
+            current.deviceId != identity.deviceId ||
+            store.sync.deviceId.trim() != hostDeviceId) {
+          return;
+        }
         final loadedSettings = LanSyncSettings.load();
         var settings = loadedSettings.withMigratedHostRegistry(hostDeviceId);
         var changed =
@@ -128,9 +160,15 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
             continue;
           }
 
+          if (device.role.trim().toLowerCase() != 'client') continue;
+          final reportedHost = device.hostDeviceId.trim();
+          if (reportedHost.isNotEmpty && reportedHost != hostDeviceId) continue;
           final peerDeviceName = device.deviceName.trim();
           final before = settings.hostRegistry[clientDeviceId];
           if (before != null) {
+            if (!before.isActive ||
+                (before.hostDeviceId.trim().isNotEmpty &&
+                    before.hostDeviceId.trim() != hostDeviceId)) continue;
             final registry = <String, HostRegistryDevice>{...settings.hostRegistry};
             final updated = before.copyWith(
               deviceName:

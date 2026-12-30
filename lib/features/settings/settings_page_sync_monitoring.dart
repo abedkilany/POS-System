@@ -45,16 +45,24 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
 
   Future<_DirectMonitoringSnapshot> _loadAndAdoptDirectDevices(
       VpsControlPlaneSettings directSettings) async {
+    final requestStore = widget.store;
+    final requestIdentity = requestStore.runtime.identity;
+    final mayAdopt = requestStore.security.hasPermission(AppPermission.syncManage);
     final service = _controlPlaneService();
     final result = await service.listDevicesWithLimit(directSettings);
     final devices = result.devices;
     if (result.readSucceeded) {
-      await _adoptDirectRegistryDevices(devices);
+      if (mounted && identical(requestStore, widget.store) &&
+          requestStore.runtime.identity.deviceId == requestIdentity.deviceId &&
+          requestStore.runtime.identity.storeId == requestIdentity.storeId &&
+          requestStore.runtime.identity.branchId == requestIdentity.branchId && mayAdopt) {
+        await _adoptDirectRegistryDevices(devices);
+      }
     }
     return _DirectMonitoringSnapshot(
       devices: devices,
       limit: result.limit ??
-          _localClientDeviceLimitStatus(widget.store, LanSyncSettings.load()),
+          _localClientDeviceLimitStatus(requestStore, LanSyncSettings.load()),
     );
   }
 
@@ -63,14 +71,26 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
     // Registry adoption persists settings, so it belongs to the same
     // permission boundary as other sync management mutations.
     if (!widget.store.security.hasPermission(AppPermission.syncManage)) return;
-    final identity = widget.store.runtime.identity;
+    final ownerStore = widget.store;
+    final identity = ownerStore.runtime.identity;
     if (!identity.isHost) return;
-    final hostDeviceId = widget.store.sync.deviceId.trim();
+    final hostDeviceId = ownerStore.sync.deviceId.trim();
     if (hostDeviceId.isEmpty) return;
 
     await DirectControlPlaneService.serializeMonitoringStateWrite(
       '${identity.storeId}:${identity.branchId}:$hostDeviceId',
       () async {
+        // Permission and identity may change while this write waits for another
+        // monitoring operation. Reauthorize at the mutation boundary.
+        if (!mounted || !identical(ownerStore, widget.store)) return;
+        final current = ownerStore.runtime.identity;
+        if (!ownerStore.security.hasPermission(AppPermission.syncManage) ||
+            !current.isHost || current.storeId != identity.storeId ||
+            current.branchId != identity.branchId ||
+            current.deviceId != identity.deviceId ||
+            widget.store.sync.deviceId.trim() != hostDeviceId) {
+          return;
+        }
         final loadedSettings = LanSyncSettings.load();
         var settings = loadedSettings.withMigratedHostRegistry(hostDeviceId);
         var changed =
@@ -83,6 +103,9 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
             continue;
           }
 
+          if (device.role.trim().toLowerCase() != 'client') continue;
+          final reportedHost = device.hostDeviceId.trim();
+          if (reportedHost.isNotEmpty && reportedHost != hostDeviceId) continue;
           final directDeviceName = device.deviceName.trim();
           final before = settings.hostRegistry[clientDeviceId];
 
@@ -92,6 +115,9 @@ class _AdvancedSyncDebugCardState extends State<_AdvancedSyncDebugCard> {
           // This must work even for legacy Direct rows that are already in the
           // Registry but do not yet have hostDeviceId populated correctly.
           if (before != null) {
+            if (!before.isActive ||
+                (before.hostDeviceId.trim().isNotEmpty &&
+                    before.hostDeviceId.trim() != hostDeviceId)) continue;
             final registry = <String, HostRegistryDevice>{...settings.hostRegistry};
             final updated = before.copyWith(
               deviceName: directDeviceName.isNotEmpty
