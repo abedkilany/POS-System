@@ -860,6 +860,21 @@ class SyncDeviceAccessStore {
       'sync_monitoring_wipe_pending_device_tokens_v1';
   static const String _wipePendingCommandIdsKey =
       'sync_monitoring_wipe_pending_command_ids_v1';
+  static Future<void> _wipePendingWrite = Future<void>.value();
+
+  static Future<void> _serializeWipePendingWrite(
+    Future<void> Function() action,
+  ) async {
+    final previous = _wipePendingWrite;
+    final completed = Completer<void>();
+    _wipePendingWrite = completed.future;
+    try {
+      await previous;
+      await action();
+    } finally {
+      completed.complete();
+    }
+  }
 
   static Set<String> suspendedDeviceIds() => _loadSet(_suspendedDevicesKey);
   static Set<String> deletedDeviceIds() => _loadSet(_deletedDevicesKey);
@@ -909,7 +924,7 @@ class SyncDeviceAccessStore {
     String deviceId, {
     String deviceToken = '',
     String commandId = '',
-  }) async {
+  }) => _serializeWipePendingWrite(() async {
     final id = deviceId.trim();
     if (id.isEmpty) return;
     final pending = wipePendingDeviceIds()..add(id);
@@ -922,11 +937,13 @@ class SyncDeviceAccessStore {
         : (commandId.trim().isNotEmpty
               ? commandId.trim()
               : 'lan-wipe-$id-${DateTime.now().microsecondsSinceEpoch}');
-    await _saveSet(_wipePendingDevicesKey, pending);
-    await _saveSet(_suspendedDevicesKey, suspended);
-    await _saveMap(_wipePendingDeviceTokensKey, tokens);
-    await _saveMap(_wipePendingCommandIdsKey, commandIds);
-  }
+    await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+      _wipePendingDevicesKey: jsonEncode(pending.toList()..sort()),
+      _suspendedDevicesKey: jsonEncode(suspended.toList()..sort()),
+      _wipePendingDeviceTokensKey: jsonEncode(tokens),
+      _wipePendingCommandIdsKey: jsonEncode(commandIds),
+    });
+  });
 
   static Future<void> markDeleted(
     String deviceId, {

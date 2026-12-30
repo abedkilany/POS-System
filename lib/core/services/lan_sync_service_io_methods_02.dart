@@ -107,11 +107,19 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
                 .toString()
                 .trim();
         final commandId = (decoded['commandId'] ?? '').toString().trim();
+        final hostIdentity = store.runtime.identity;
+        final storeId = (decoded['storeId'] ?? '').toString().trim();
+        final branchId = (decoded['branchId'] ?? '').toString().trim();
         final expectedCommandId =
             SyncDeviceAccessStore.wipePendingCommandIds()[clientDeviceId]
                 ?.trim() ??
             '';
         if (clientDeviceId.isEmpty ||
+            !hostIdentity.isHost ||
+            storeId.isEmpty ||
+            branchId.isEmpty ||
+            storeId != hostIdentity.storeId ||
+            branchId != hostIdentity.branchId ||
             commandId.isEmpty ||
             expectedCommandId.isEmpty ||
             commandId != expectedCommandId ||
