@@ -15,14 +15,15 @@ class PrintIntentReceiptService {
       <String, Future<String>>{};
   static final Map<String, Future<PrintDispatchOutcome>> _pendingDispatches =
       <String, Future<PrintDispatchOutcome>>{};
+  static final Map<String, String> _pendingDispatchFingerprints =
+      <String, String>{};
 
   static String fingerprintFor(Object? payload) =>
       sha256.convert(utf8.encode(jsonEncode(payload))).toString();
 
-  static String _scopeKey(Map<String, String> scope, String fingerprint) {
+  static String _scopeKey(Map<String, String> scope) {
     final canonical = <String, String>{
       for (final key in scope.keys.toList()..sort()) key: scope[key]!,
-      'fingerprint': fingerprint,
     };
     return 'print_intent_v1_${sha256.convert(utf8.encode(jsonEncode(canonical)))}';
   }
@@ -32,7 +33,7 @@ class PrintIntentReceiptService {
     required String fingerprint,
     bool freshIntent = false,
   }) async {
-    final key = _scopeKey(scope, fingerprint);
+    final key = _scopeKey(scope);
     if (freshIntent) {
       _pendingRequestIds.remove(key);
       final preferences = await SharedPreferences.getInstance();
@@ -58,7 +59,7 @@ class PrintIntentReceiptService {
     required Map<String, String> scope,
     required String fingerprint,
   }) async {
-    final key = _scopeKey(scope, fingerprint);
+    final key = _scopeKey(scope);
     final pending = _pendingRequestIds[key];
     if (pending != null) await pending;
     final preferences = await SharedPreferences.getInstance();
@@ -81,13 +82,20 @@ class PrintIntentReceiptService {
     ]);
     final receiptKey =
         'print_dispatch_receipt_v1_${sha256.convert(utf8.encode(canonicalScope))}';
-    final requestScopeKey = _scopeKey(scope, fingerprint);
+    final requestScopeKey = _scopeKey(scope);
     final pending = _pendingDispatches[receiptKey];
-    if (pending != null) return pending;
+    if (pending != null) {
+      if (_pendingDispatchFingerprints[receiptKey] != fingerprint) {
+        return PrintDispatchOutcome.unknown;
+      }
+      return pending;
+    }
+    _pendingDispatchFingerprints[receiptKey] = fingerprint;
     final operation = _dispatchWithReceipt(
       receiptKey: receiptKey,
       fingerprint: fingerprint,
       requestScopeKey: requestScopeKey,
+      requestId: cleanRequestId,
       send: send,
     );
     _pendingDispatches[receiptKey] = operation;
@@ -96,6 +104,7 @@ class PrintIntentReceiptService {
     } finally {
       if (identical(_pendingDispatches[receiptKey], operation)) {
         _pendingDispatches.remove(receiptKey);
+        _pendingDispatchFingerprints.remove(receiptKey);
       }
     }
   }
@@ -104,6 +113,7 @@ class PrintIntentReceiptService {
     required String receiptKey,
     required String fingerprint,
     required String requestScopeKey,
+    required String requestId,
     required Future<PrintDispatchOutcome> Function() send,
   }) async {
     final persisted = LocalDatabaseService.getString(receiptKey);
@@ -119,7 +129,7 @@ class PrintIntentReceiptService {
       }
       switch (decoded['state']) {
         case 'accepted':
-          await _clearRequestIdByKey(requestScopeKey);
+          await _clearRequestIdByKey(requestScopeKey, requestId);
           return PrintDispatchOutcome.accepted;
         case 'dispatching':
         case 'unknown':
@@ -129,11 +139,13 @@ class PrintIntentReceiptService {
       }
     }
 
-    await _writeReceipt(receiptKey, fingerprint, 'dispatching');
-    var dispatchReturned = false;
+    try {
+      await _writeReceipt(receiptKey, fingerprint, 'dispatching');
+    } catch (_) {
+      return PrintDispatchOutcome.unknown;
+    }
     try {
       final outcome = await send();
-      dispatchReturned = true;
       if (outcome == PrintDispatchOutcome.rejected) {
         await LocalDatabaseService.deleteString(receiptKey);
         return outcome;
@@ -144,19 +156,15 @@ class PrintIntentReceiptService {
         outcome == PrintDispatchOutcome.accepted ? 'accepted' : 'unknown',
       );
       if (outcome == PrintDispatchOutcome.accepted) {
-        await _clearRequestIdByKey(requestScopeKey);
+        await _clearRequestIdByKey(requestScopeKey, requestId);
       }
       return outcome;
     } on PrintDispatchUnknown {
       await _writeUnknownReceipt(receiptKey, fingerprint);
       return PrintDispatchOutcome.unknown;
     } catch (_) {
-      if (dispatchReturned) {
-        await _writeUnknownReceipt(receiptKey, fingerprint);
-        return PrintDispatchOutcome.unknown;
-      }
-      await LocalDatabaseService.deleteString(receiptKey);
-      return PrintDispatchOutcome.rejected;
+      await _writeUnknownReceipt(receiptKey, fingerprint);
+      return PrintDispatchOutcome.unknown;
     }
   }
 
@@ -164,15 +172,17 @@ class PrintIntentReceiptService {
     String receiptKey,
     String fingerprint,
     String state,
-  ) =>
-      LocalDatabaseService.setString(
-        receiptKey,
-        jsonEncode(<String, Object>{
-          'version': 1,
-          'fingerprint': fingerprint,
-          'state': state,
-        }),
-      );
+  ) async {
+    final value = jsonEncode(<String, Object>{
+      'version': 1,
+      'fingerprint': fingerprint,
+      'state': state,
+    });
+    await LocalDatabaseService.setString(receiptKey, value);
+    if (LocalDatabaseService.getString(receiptKey) != value) {
+      throw StateError('Could not persist the print dispatch receipt.');
+    }
+  }
 
   static Future<void> _writeUnknownReceipt(
     String receiptKey,
@@ -198,8 +208,13 @@ class PrintIntentReceiptService {
   static String _newRequestId() =>
       'print-${DateTime.now().microsecondsSinceEpoch}-${_random.nextInt(1 << 32).toRadixString(16)}';
 
-  static Future<void> _clearRequestIdByKey(String key) async {
+  static Future<void> _clearRequestIdByKey(
+    String key,
+    String expectedRequestId,
+  ) async {
     final preferences = await SharedPreferences.getInstance();
-    await preferences.remove(key);
+    if (preferences.getString(key) == expectedRequestId) {
+      await preferences.remove(key);
+    }
   }
 }

@@ -198,21 +198,104 @@ extension _ProductsPageStatePart2 on _ProductsPageState {
             label: Text(printText),
             onPressed: () async {
               Navigator.pop(dialogContext);
-              await PriceListPdfService.printPriceList(
+              await _dispatchPriceListWithIntent(
                 context: context,
                 products: products,
-                profile: widget.store.runtime.profile,
-                title: _priceListTitle(isArabic, selection),
                 fields: selection.toList(growable: false),
-                valueResolver: (product, field) =>
-                    _priceFieldValue(product, field),
-                arabic: isArabic,
+                isArabic: isArabic,
               );
             },
           ),
         ],
       ),
     );
+  }
+
+  Future<void> _dispatchPriceListWithIntent({
+    required BuildContext context,
+    required List<Product> products,
+    required List<String> fields,
+    required bool isArabic,
+  }) async {
+    if (!context.mounted) return;
+    final title = _priceListTitle(isArabic, fields.toSet());
+    final identity = widget.store.runtime.identity;
+    final scope = <String, String>{
+      'storeId': identity.storeId,
+      'branchId': identity.branchId,
+      'deviceId': identity.deviceId,
+      'actorId': widget.store.security.activeUser?.id ?? identity.deviceId,
+      'documentKey': 'price_list',
+      'action': 'print_price_list',
+      'documentId': PrintIntentReceiptService.fingerprintFor(
+        products.map((product) => product.id).toList(growable: false),
+      ),
+    };
+    final fingerprint = PrintIntentReceiptService.fingerprintFor(
+      <String, Object?>{
+        'title': title,
+        'fields': fields,
+        'arabic': isArabic,
+        'products': products
+            .map((product) => <String, Object?>{
+                  'id': product.id,
+                  'name': product.name,
+                  for (final field in fields)
+                    field: _priceFieldValue(product, field),
+                })
+            .toList(growable: false),
+      },
+    );
+    var freshIntent = false;
+    while (context.mounted) {
+      final requestId = await PrintIntentReceiptService.requestId(
+        scope: scope,
+        fingerprint: fingerprint,
+        freshIntent: freshIntent,
+      );
+      freshIntent = false;
+      final outcome = await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+        send: () => PriceListPdfService.printPriceListWithOutcome(
+          context: context,
+          products: products,
+          profile: widget.store.runtime.profile,
+          title: title,
+          fields: fields,
+          valueResolver: _priceFieldValue,
+          arabic: isArabic,
+        ),
+      );
+      if (outcome == PrintDispatchOutcome.accepted || !context.mounted) return;
+      final tr = AppLocalizations.of(context);
+      if (outcome == PrintDispatchOutcome.rejected) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tr.text('print_failed_before_dispatch'))),
+        );
+        return;
+      }
+      final reprint = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(tr.text('print_outcome_unknown')),
+          content: Text(tr.text('print_outcome_unknown_desc')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(tr.text('cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(tr.text('print_again')),
+            ),
+          ],
+        ),
+      );
+      if (!context.mounted || reprint != true) return;
+      freshIntent = true;
+    }
   }
 
   String _priceListTitle(bool isArabic, Set<String> selection) {
