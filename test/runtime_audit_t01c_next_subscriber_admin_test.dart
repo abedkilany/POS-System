@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -89,6 +90,33 @@ void main() {
         !key.contains('A02-T01C-SUBSCRIBER')), isTrue);
     expect(preferences.getKeys().map(preferences.getString).whereType<String>(),
         everyElement(startsWith('adm-')));
+  });
+
+  test('AUX-021/022/023 routes bind durable receipts to the real admin action', () {
+    final subscriberRoute = File('server_api/admin/subscribers.js').readAsStringSync();
+    final resetRoute = File('server_api/admin/password-reset.js').readAsStringSync();
+    final receiptService =
+        File('server_api/admin/admin_request_receipts.js').readAsStringSync();
+
+    for (final operation in <String>[
+      'subscriber_edit',
+      'subscriber_delete',
+      'subscriber_password_reset',
+    ]) {
+      final route = operation == 'subscriber_password_reset'
+          ? resetRoute
+          : subscriberRoute;
+      expect(route, contains("operation: '$operation'"));
+      expect(route, contains('requestId: body.requestId'));
+      expect(route, contains('payloadFingerprint:'));
+      expect(route, contains('runAdminRequestReceipt('));
+    }
+    expect(receiptService, contains('create table if not exists admin_mutation_receipts'));
+    expect(receiptService, contains('primary key (admin_account_id, operation, request_id)'));
+    expect(receiptService, contains('await withTransaction(async (client) =>'));
+    expect(receiptService, contains('on conflict (admin_account_id, operation, request_id) do nothing'));
+    expect(receiptService, contains("payload_fingerprint !== payloadFingerprint"));
+    expect(receiptService, contains('replayed: true'));
   });
 
   testWidgets('same subscriber edit payload can be retried after an ambiguous transport response', (tester) async {

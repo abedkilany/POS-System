@@ -520,6 +520,12 @@ void main() {
       Future<void> explicitPrintAction() async {
         await tester.tap(find.text('Print barcodes (1)'));
         await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        final acceptedReplay = find.text('Print labels again?');
+        if (acceptedReplay.evaluate().isNotEmpty) {
+          await tester.tap(find.text('Print again'));
+          await tester.pumpAndSettle(const Duration(milliseconds: 100));
+          return;
+        }
         final dialog = find.byType(AlertDialog).last;
         await tester.tap(
           find.descendant(of: dialog, matching: find.text('Print')),

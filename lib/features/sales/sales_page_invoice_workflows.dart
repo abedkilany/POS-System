@@ -68,6 +68,35 @@ extension _SalesPageInvoiceWorkflows on _SalesPageState {
       );
       freshIntent = false;
       if (!mounted) return;
+      if (PrintIntentReceiptService.isAccepted(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+      )) {
+        final tr = AppLocalizations.of(context);
+        final resend = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const Text('Share invoice again?'),
+            content: const Text(
+              'This invoice share was already accepted. Start a fresh share request?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text('Share again'),
+              ),
+            ],
+          ),
+        );
+        if (!mounted || resend != true) return;
+        freshIntent = true;
+        continue;
+      }
       final outcome = await PrintIntentReceiptService.dispatch(
         scope: scope,
         requestId: requestId,

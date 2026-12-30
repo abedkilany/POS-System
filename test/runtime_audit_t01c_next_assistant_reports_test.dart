@@ -14,18 +14,8 @@ import 'package:ventio/models/product.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/user_role.dart';
 
+import 'helpers/runtime_audit_pdf_text.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
-
-// The package set has no PDF parser that decodes embedded-font CMaps. Keep
-// semantic PDF artifact coverage explicitly NOT_RUN until an approved decoder
-// can read the saved file and compare these values from its extracted text.
-const _assistantPdfSemanticArtifactGate = 'NOT_RUN';
-const _assistantPdfArtifactPath =
-    'test/runtime_audit_t01c_next_assistant_reports_test.dart';
-const _assistantPdfArtifactSelector =
-    'FilePicker.saveFile bytes for the selected sales_summary and sales_invoice_details turn reports';
-const _assistantPdfValuesNotDecoded =
-    'invoice id, invoice total, quantities, currency, and report totals are not decoded from PDF bytes';
 
 class _AssistantReportsPicker extends FilePicker {
   _AssistantReportsPicker(this.path);
@@ -233,14 +223,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(await output.exists(), isTrue);
-    expect(String.fromCharCodes((await output.readAsBytes()).take(5)), '%PDF-');
+    final exportedBytes = await output.readAsBytes();
+    expect(String.fromCharCodes(exportedBytes.take(5)), '%PDF-');
+    final exportedText = decodeRuntimeAuditPdfText(exportedBytes)
+        .replaceAll(RegExp(r'\s+'), ' ');
+    expect(exportedText, contains(sourceSale.id));
+    expect(exportedText,
+        contains('invoiceTotal ${sourceSale.invoiceTotal}'));
+    expect(exportedText,
+        contains('baseAmount ${sourceSale.effectiveBaseAmount}'));
+    expect(exportedText, contains('Selected report product'));
+    expect(exportedText, contains('quantity 3'));
+    expect(exportedText, contains('grossAmount 36'));
+    expect(exportedText, contains('USD'));
     expect(reportData['invoiceCount'], 1);
-    expect(_assistantPdfSemanticArtifactGate, 'NOT_RUN');
-    expect(_assistantPdfArtifactPath,
-        'test/runtime_audit_t01c_next_assistant_reports_test.dart');
-    expect(_assistantPdfArtifactSelector,
-        contains('FilePicker.saveFile bytes'));
-    expect(_assistantPdfValuesNotDecoded,
-        contains('are not decoded from PDF bytes'));
   });
 }

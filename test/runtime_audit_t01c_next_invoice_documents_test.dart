@@ -70,8 +70,11 @@ void main() {
             .readAsStringSync();
     expect(source, contains("'action': 'share_invoice'"));
     expect(source, contains('PrintIntentReceiptService.dispatch('));
+    expect(source, contains('PrintIntentReceiptService.isAccepted('));
     expect(source, contains('InvoicePdfService.shareInvoiceWithOutcome('));
     expect(source, contains('freshIntent = true'));
+    expect(source, contains('Share invoice again?'));
+    expect(source, contains('resend != true'));
     expect(source, contains('PrintDispatchOutcome.rejected'));
     expect(source, contains('_activeSaleInvoiceShares'));
   });

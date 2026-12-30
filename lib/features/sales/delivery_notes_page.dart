@@ -210,6 +210,36 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
         fingerprint: fingerprint,
         freshIntent: freshIntent,
       );
+      freshIntent = false;
+      if (PrintIntentReceiptService.isAccepted(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+      )) {
+        if (!mounted) return;
+        final reprint = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const Text('Print again?'),
+            content: const Text(
+              'This delivery note was already accepted for printing. Send a fresh reprint request?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(AppLocalizations.of(dialogContext).text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text('Reprint'),
+              ),
+            ],
+          ),
+        );
+        if (!mounted || reprint != true) return;
+        freshIntent = true;
+        continue;
+      }
       final outcome = await SimpleReportPdfService.printReportWithIntent(
         scope: scope,
         requestId: requestId,

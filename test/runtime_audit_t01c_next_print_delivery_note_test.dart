@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -62,6 +63,24 @@ Widget _app(Widget home) => MaterialApp(
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test('DLV-004 accepted replay requires an explicit fresh request', () {
+    final source = File('lib/features/sales/delivery_notes_page.dart')
+        .readAsStringSync();
+    final acceptedCheck =
+        source.indexOf('PrintIntentReceiptService.isAccepted(');
+    final dispatch = source.indexOf(
+      'SimpleReportPdfService.printReportWithIntent(',
+      acceptedCheck,
+    );
+    final freshIntent = source.indexOf('freshIntent = true;', acceptedCheck);
+
+    expect(acceptedCheck, greaterThanOrEqualTo(0));
+    expect(dispatch, greaterThan(acceptedCheck));
+    expect(freshIntent, greaterThan(acceptedCheck));
+    expect(source.substring(acceptedCheck, dispatch), contains('showDialog<bool>'));
+    expect(source.substring(acceptedCheck, dispatch), contains('reprint != true'));
+  });
 
   testWidgets(
     'DLV-004 mounted print retries known failure, surfaces unknown and permits explicit reprint',
