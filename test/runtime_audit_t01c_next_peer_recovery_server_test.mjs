@@ -34,8 +34,11 @@ function recoveryBody(requestId, recoveryKey = 'T01C-RECOVERY-KEY') {
   };
 }
 
-function memoryPool() {
-  const database = { receipts: new Map(), devices: new Map(), writes: [] };
+function memoryPool({ failHostClaim = false } = {}) {
+  const database = {
+    receipts: new Map(), devices: new Map(), writes: [],
+    directEnabled: true, storeOwned: true,
+  };
   const keyOf = (account, store, branch, device, request) =>
     [account, store, branch, device, request].join('\u0000');
   const deviceKey = (store, branch, device) => [store, branch, device].join('\u0000');
@@ -45,11 +48,13 @@ function memoryPool() {
     const statement = String(text).trim().toLowerCase();
     if (statement.includes('from auth_sessions')) return { rows: [{ id: 't01c-peer-recovery-session' }] };
     if (statement.startsWith('insert into api_rate_limits')) return { rows: [{ attempts: 1 }] };
-    if (statement.includes('bool_or(direct_sync_enabled)')) return { rows: [{ enabled: true }] };
-    if (statement.includes('from app_stores s')) return { rows: [{
+    if (statement.includes('bool_or(direct_sync_enabled)')) {
+      return { rows: [{ enabled: database.directEnabled }] };
+    }
+    if (statement.includes('from app_stores s')) return { rows: database.storeOwned ? [{
       id: 'ST-T01C', branch_id: 'MAIN', slug: 't01c', name: 'T01C Store',
       owner_account_id: 't01c-owner', username: 'owner', namespace_slug: 't01c',
-    }] };
+    }] : [] };
     if (statement.includes('max(devices_limit)')) return { rows: [{ devices_limit: 2 }] };
     if (statement.includes('count(*)::int as linked')) return { rows: [{ linked: 0 }] };
     return { rows: [] };
@@ -110,6 +115,7 @@ function memoryPool() {
           return { rows: [] };
         }
         if (statement.startsWith('insert into store_devices')) {
+          if (failHostClaim) throw new Error('injected host claim write failure');
           state.devices.set(deviceKey(values[0], values[1], values[2]), {
             store_id: values[0], branch_id: values[1], device_id: values[2],
             role: 'host', host_device_id: values[2], device_token: values[6],
@@ -163,6 +169,17 @@ test('Direct recovery claim receipt replays atomically only while the claimed ho
     assert.equal(replay.body.deviceToken, first.body.deviceToken);
     assert.equal(stub.database.writes.filter((write) => write === 'claim-host').length, 1);
 
+    stub.database.directEnabled = false;
+    const noGrant = responseRecorder();
+    await handler(request(body), noGrant);
+    assert.equal(noGrant.statusCode, 403);
+    stub.database.directEnabled = true;
+    stub.database.storeOwned = false;
+    const ownerChanged = responseRecorder();
+    await handler(request(body), ownerChanged);
+    assert.equal(ownerChanged.statusCode, 404);
+    stub.database.storeOwned = true;
+
     const mismatch = responseRecorder();
     await handler(request(recoveryBody('claim-1', 'OTHER-KEY')), mismatch);
     assert.equal(mismatch.statusCode, 409);
@@ -184,6 +201,21 @@ test('Direct recovery claim receipt replays atomically only while the claimed ho
     await handler(request(body), transferred);
     assert.equal(transferred.statusCode, 409);
     assert.equal(stub.database.writes.filter((write) => write === 'claim-host').length, 2);
+  } finally {
+    stub.restore();
+  }
+});
+
+test('Direct recovery claim rolls back receipt and host state after a late transaction failure', async () => {
+  const stub = memoryPool({ failHostClaim: true });
+  try {
+    const { default: handler } = await import('../server_api/sync/recovery/claim.js');
+    const failed = responseRecorder();
+    await handler(request(recoveryBody('claim-fail')), failed);
+    assert.equal(failed.statusCode, 500);
+    assert.equal(stub.database.receipts.size, 0);
+    assert.equal(stub.database.devices.size, 0);
+    assert.equal(stub.database.writes.length, 0);
   } finally {
     stub.restore();
   }
