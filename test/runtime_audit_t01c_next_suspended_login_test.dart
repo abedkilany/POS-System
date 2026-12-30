@@ -136,6 +136,43 @@ void main() {
     },
   );
 
+  testWidgets(
+    'SEC-014.concurrency discards a delayed resume result after client scope changes',
+    (tester) async {
+      final fixture = await m03OpenClientFixture(tester);
+      await fixture.store.runtime.markSuspendedByHost(reason: 'Host review');
+      final requestedDeviceToken = fixture.store.runtime.identity.deviceToken;
+      final entered = Completer<void>();
+      final release = Completer<UnifiedSyncResult>();
+
+      await tester.pumpWidget(m03App(LoginGatePage(
+        store: fixture.store,
+        child: const Text('protected app route'),
+        onLocaleChanged: (_) {},
+        checkResumeStatus: (store) {
+          expect(store.runtime.identity.deviceToken, requestedDeviceToken);
+          entered.complete();
+          return release.future;
+        },
+      )));
+      await tester.tap(find.byType(FilledButton));
+      await tester.pump();
+      await entered.future;
+
+      await fixture.store.runtime.updateIdentityDuringSetup(
+        fixture.store.runtime.identity.copyWith(deviceToken: 'new-device-token'),
+      );
+      release.complete(
+        const UnifiedSyncResult(ok: true, message: 'Old device resumed'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(fixture.store.runtime.isSuspendedByHost, isTrue);
+      expect(find.text('Old device resumed'), findsNothing);
+      expect(find.text('protected app route'), findsNothing);
+    },
+  );
+
   test('SEC-014 route scope: Direct status, peer sync/ACK and atomic clear; LAN retains active sync behavior', () async {
     final loginSource = await File('lib/features/security/login_gate_page_methods_01.dart')
         .readAsString();
@@ -149,6 +186,11 @@ void main() {
         .readAsString();
 
     expect(loginSource, contains('widget.checkResumeStatus?.call(widget.store)'));
+    expect(loginSource, contains('checkGeneration != _suspensionCheckGeneration'));
+    expect(loginSource, contains('currentIdentity.deviceToken == targetIdentity.deviceToken'));
+    expect(loginSource, contains('if (!isCurrentScope()) return;'));
+    expect(loginSource, contains('if (!isCurrentScope()) {'));
+    expect(loginSource, contains('await LocalDatabaseService.setScalarStringsAtomically(\n                suspensionValues,'));
     final accessCheck = loginSource.indexOf('AccountAuthService().checkDeviceAccess(');
     final peerSync = loginSource.indexOf('UnifiedSyncFactory.activeEngine(widget.store).syncNow()', accessCheck);
     final atomicClear = loginSource.indexOf('setScalarStringsAtomically(', peerSync);
@@ -158,7 +200,7 @@ void main() {
     expect(loginSource, contains('if (result.ok && !result.isDeferred)'));
     expect(loginSource, contains("'client_suspended_by_host_v1': 'false'"));
     expect(loginSource, contains("'client_suspended_by_host_reason_v1': ''"));
-    expect(loginSource, contains("'client_suspended_by_host_updated_at_v1': DateTime.now().toIso8601String()"));
+    expect(loginSource, contains("'client_suspended_by_host_updated_at_v1': resumedAt"));
     expect(loginSource, contains('widget.store.runtime.refreshUi()'));
     expect(loginSource, contains('else {'));
     expect(loginSource, contains('result = await UnifiedSyncFactory.activeEngine(widget.store).syncNow();'));
