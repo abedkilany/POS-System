@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/sync_unified/sync_transport_adapter.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -15,6 +16,16 @@ Future<M03Fixture> m03OpenClientFixture(WidgetTester tester) async =>
       syncMode: SyncMode.lanOnly,
     )))!;
 
+Future<M03Fixture> m03OpenDirectClientFixture(
+  WidgetTester tester, {
+  File? file,
+}) async =>
+    (await tester.runAsync(() => M03Fixture.open(
+      file: file,
+      role: DeviceRole.client,
+      syncMode: SyncMode.directConnected,
+    )))!;
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -22,6 +33,218 @@ void main() {
     await LocalDatabaseService.flushPendingWrites();
     await LocalDatabaseService.resetForTesting();
   });
+
+  testWidgets(
+    'SEC-014.normal and failure_atomicity authorized Direct status waits for peer ACK and retries a late local fault',
+    (tester) async {
+      final directory = await Directory.systemTemp.createTemp(
+        'r18_a03_sec014_direct_resume_',
+      );
+      final databaseFile = File('${directory.path}/sec014-direct.sqlite');
+      M03Fixture? fixture;
+      var accessCalls = 0;
+      var peerAckCalls = 0;
+      final peerAckEntered = Completer<void>();
+      final releasePeerAck = Completer<UnifiedSyncResult>();
+      try {
+        final activeFixture = await m03OpenDirectClientFixture(
+          tester,
+          file: databaseFile,
+        );
+        fixture = activeFixture;
+        await activeFixture.store.runtime.updateIdentityDuringSetup(
+          activeFixture.store.runtime.identity.copyWith(
+            deviceToken: 'sec014-controlled-grant',
+            activeSyncTransport: 'direct',
+          ),
+        );
+        await activeFixture.store.runtime.markSuspendedByHost(reason: 'Host review');
+        final before = <String, String?>{
+          'client_suspended_by_host_v1':
+              LocalDatabaseService.getString('client_suspended_by_host_v1'),
+          'client_suspended_by_host_reason_v1':
+              LocalDatabaseService.getString('client_suspended_by_host_reason_v1'),
+          'client_suspended_by_host_updated_at_v1': LocalDatabaseService.getString(
+            'client_suspended_by_host_updated_at_v1',
+          ),
+        };
+        final database = activeFixture.database;
+        await database.customStatement('''
+          CREATE TEMP TRIGGER r18_sec014_reject_late_resume_write
+          BEFORE INSERT ON settings
+          WHEN NEW.key = 'client_suspended_by_host_reason_v1'
+          BEGIN SELECT RAISE(ABORT, 'R18 Direct resume late local write failure'); END
+        ''');
+        await tester.pumpWidget(m03App(LoginGatePage(
+          store: activeFixture.store,
+          child: const Text('protected app route'),
+          onLocaleChanged: (_) {},
+          checkDeviceAccess: ({
+            required storeId,
+            required branchId,
+            required deviceId,
+            required deviceToken,
+          }) async {
+            accessCalls++;
+            expect(storeId, 'ST-M03AUDIT');
+            expect(branchId, 'BR-M03AUDIT');
+            expect(deviceId, activeFixture.store.sync.deviceId);
+            expect(deviceToken, isNotEmpty);
+            return const AccountDeviceAccessResult(ok: true, authorized: true);
+          },
+          resumeSync: (store) async {
+            peerAckCalls++;
+            expect(store, same(activeFixture.store));
+            if (peerAckCalls == 1) {
+              peerAckEntered.complete();
+              return releasePeerAck.future;
+            }
+            return const UnifiedSyncResult(ok: true, message: 'Peer ACK applied');
+          },
+        )));
+
+        await tester.tap(find.byType(FilledButton));
+        await tester.pump();
+        await peerAckEntered.future;
+        expect(accessCalls, 1);
+        expect(peerAckCalls, 1);
+        expect(activeFixture.store.runtime.isSuspendedByHost, isTrue);
+        releasePeerAck.complete(
+          const UnifiedSyncResult(ok: true, message: 'Peer ACK applied'),
+        );
+        await tester.pumpAndSettle();
+        expect(accessCalls, 1);
+        expect(peerAckCalls, 1);
+        expect(activeFixture.store.runtime.isSuspendedByHost, isTrue);
+        for (final entry in before.entries) {
+          expect(LocalDatabaseService.getString(entry.key), entry.value);
+        }
+        final durablePreimage = await database.customSelect(
+          '''SELECT key, value FROM settings
+             WHERE key IN (
+               'client_suspended_by_host_v1',
+               'client_suspended_by_host_reason_v1',
+               'client_suspended_by_host_updated_at_v1'
+             ) ORDER BY key''',
+        ).get();
+        expect(durablePreimage, hasLength(3));
+        expect(
+          durablePreimage.singleWhere((row) =>
+              row.data['key'] == 'client_suspended_by_host_v1').data['value'],
+          'true',
+        );
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS r18_sec014_reject_late_resume_write',
+        );
+
+        await tester.tap(find.byType(FilledButton));
+        await tester.pumpAndSettle();
+        expect(accessCalls, 2);
+        expect(peerAckCalls, 2);
+        expect(activeFixture.store.runtime.isSuspendedByHost, isFalse);
+        expect(
+          LocalDatabaseService.getString('client_suspended_by_host_v1'),
+          'false',
+        );
+        final durableResume = await database.customSelect(
+          '''SELECT key, value FROM settings
+             WHERE key IN (
+               'client_suspended_by_host_v1',
+               'client_suspended_by_host_reason_v1',
+               'client_suspended_by_host_updated_at_v1'
+             ) ORDER BY key''',
+        ).get();
+        expect(durableResume, hasLength(3));
+        expect(
+          durableResume.singleWhere((row) =>
+              row.data['key'] == 'client_suspended_by_host_v1').data['value'],
+          'false',
+        );
+        expect(
+          durableResume.map((row) => row.data['value'].toString()).join('|'),
+          isNot(contains('sec014-controlled-grant')),
+        );
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await activeFixture.close();
+        fixture = await M03Fixture.open(
+          file: databaseFile,
+          role: DeviceRole.client,
+          syncMode: SyncMode.directConnected,
+          preserveExistingIdentity: true,
+        );
+        expect(fixture!.store.runtime.isSuspendedByHost, isFalse);
+        expect(
+          LocalDatabaseService.getString('client_suspended_by_host_reason_v1'),
+          '',
+        );
+        expect(
+          DateTime.tryParse(LocalDatabaseService.getString(
+                'client_suspended_by_host_updated_at_v1',
+              ) ??
+              ''),
+          isNotNull,
+        );
+      } finally {
+        await fixture?.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      }
+    },
+  );
+
+  testWidgets(
+    'SEC-014.permissions denied Direct status never reaches peer sync or clears suspension',
+    (tester) async {
+      final fixture = await m03OpenDirectClientFixture(tester);
+      await fixture.store.runtime.updateIdentityDuringSetup(
+        fixture.store.runtime.identity.copyWith(
+          deviceToken: 'sec014-denied-grant',
+          activeSyncTransport: 'direct',
+        ),
+      );
+      await fixture.store.runtime.markSuspendedByHost(reason: 'Host review');
+      var accessCalls = 0;
+      var peerAckCalls = 0;
+      await tester.pumpWidget(m03App(LoginGatePage(
+        store: fixture.store,
+        child: const Text('protected app route'),
+        onLocaleChanged: (_) {},
+        checkDeviceAccess: ({
+          required storeId,
+          required branchId,
+          required deviceId,
+          required deviceToken,
+        }) async {
+          accessCalls++;
+          expect(storeId, fixture.store.runtime.identity.storeId);
+          expect(branchId, fixture.store.runtime.identity.branchId);
+          expect(deviceId, fixture.store.sync.deviceId);
+          expect(deviceToken, isNotEmpty);
+          return const AccountDeviceAccessResult(
+            ok: true,
+            authorized: false,
+            suspended: true,
+            message: 'device_suspended',
+          );
+        },
+        resumeSync: (store) async {
+          peerAckCalls++;
+          return const UnifiedSyncResult(ok: true);
+        },
+      )));
+
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+      expect(accessCalls, 1);
+      expect(peerAckCalls, 0);
+      expect(fixture.store.runtime.isSuspendedByHost, isTrue);
+      expect(
+        LocalDatabaseService.getString('client_suspended_by_host_v1'),
+        'true',
+      );
+      expect(find.text('protected app route'), findsNothing);
+    },
+  );
 
   testWidgets(
     'SEC-014.permissions suspended LoginGate exposes only the device status callback',
@@ -186,6 +409,8 @@ void main() {
         .readAsString();
 
     expect(loginSource, contains('widget.checkResumeStatus?.call(widget.store)'));
+    expect(loginSource, contains('widget.checkDeviceAccess!('));
+    expect(loginSource, contains('await widget.resumeSync!(widget.store)'));
     expect(loginSource, contains('checkGeneration != _suspensionCheckGeneration'));
     expect(loginSource, contains('currentIdentity.deviceToken == targetIdentity.deviceToken'));
     expect(loginSource, contains('if (!isCurrentScope()) return;'));
