@@ -1,186 +1,85 @@
 import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
-import 'package:drift/native.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:ventio/core/services/local_database_service.dart';
-import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
-import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
-import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
-import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/product.dart';
 
-const _productId = 'r17-a05-w3-aux004-restart-product';
-const _pendingProductId = 'r17-a05-w3-aux004-restart-pending-product';
+import 'runtime_audit_t01c_m03_fixture.dart';
 
-Future<Map<String, Object?>> _productRow(VentioDriftDatabase db) async {
-  final rows = await db.customSelect(
-    'SELECT id, deleted_at FROM products WHERE id = ?',
-    variables: <Variable<Object>>[Variable<String>(_productId)],
-  ).get();
-  return rows.single.data;
-}
-
-Future<void> _closeStore(AppStore? store) async {
-  if (store != null) {
-    await store.runtime.prepareForShutdown();
-    store.dispose();
-  }
-  await LocalDatabaseService.resetForTesting();
-}
+const _eligible = 'aux004-restart-eligible';
+const _pending = 'aux004-restart-pending';
+const _live = 'aux004-restart-live';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test(
-    'R17-A05-W3-03 AUX-004 cleanup does not persist across SQLite restart',
-    () async {
-      SharedPreferences.setMockInitialValues(const <String, Object>{});
-      await LocalDatabaseService.resetForTesting();
-      const secureStorageChannel =
-          MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
-      final secureStorage = <String, String>{};
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(secureStorageChannel, (call) async {
-        switch (call.method) {
-          case 'read':
-            return secureStorage[call.arguments['key'] as String];
-          case 'write':
-            secureStorage[call.arguments['key'] as String] =
-                call.arguments['value'] as String? ?? '';
-            return null;
-          case 'delete':
-            secureStorage.remove(call.arguments['key'] as String);
-            return null;
-          case 'containsKey':
-            return secureStorage.containsKey(call.arguments['key'] as String);
-          case 'readAll':
-            return secureStorage;
-          case 'deleteAll':
-            secureStorage.clear();
-            return null;
-          default:
-            return null;
-        }
-      });
-
-      final directory =
-          await Directory.systemTemp.createTemp('r17_a05_w3_aux004_restart_');
-      final file = File('${directory.path}/store.sqlite');
-      AppStore? activeStore;
-      addTearDown(() async {
-        await _closeStore(activeStore);
-        if (await directory.exists()) await directory.delete(recursive: true);
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(secureStorageChannel, null);
-      });
-
-      final firstDb = VentioDriftDatabase(NativeDatabase(file));
-      await firstDb.initializeFoundation();
-      await BusinessSqliteStore.markFreshInstallValidated(firstDb);
-      await SyncSqliteStore.markSyncMigrationCompleted(firstDb);
-      final deletedAt = DateTime.utc(2020, 1, 2).toIso8601String();
-      final product = Product(
-        id: _productId,
-        code: 'R17-A05-W3-RESTART',
-        name: 'R17 cleanup restart fixture',
+  test('AUX-004 SQLite reopen retains only the pending tombstone and live rows',
+      () async {
+    final directory = await Directory.systemTemp.createTemp('t01c-aux004-');
+    addTearDown(() async => directory.delete(recursive: true));
+    final file = File('${directory.path}/business.sqlite');
+    final secureValues = <String, String>{};
+    var fixture = await M03Fixture.open(file: file, secureStorageValues: secureValues);
+    final initialDb = fixture.database;
+    final store = fixture.store;
+    for (final id in [_eligible, _pending, _live]) {
+      await store.catalog.addOrUpdateProduct(Product(
+        id: id,
+        code: id,
+        name: id,
         price: 4,
         cost: 2,
         stock: 0,
-        category: 'Audit',
-        deletedAt: DateTime.parse(deletedAt),
-      );
-      await BusinessSqliteStore.upsertEntityPayloads(
-        firstDb,
-        BusinessSqliteStore.productsKey,
-        <Map<String, dynamic>>[product.toJson()],
-        sortIndices: const <int?>[0],
-      );
-      await LocalDatabaseService.useSqliteDatabaseForTesting(firstDb);
-      await LocalDatabaseService.initialize();
-      activeStore = AppStore();
-      await activeStore!.runtime.initialize(hydrateHeavyData: false);
-      await activeStore!.runtime.ensureHeavyDataLoaded(failOnError: true);
+        category: 'Tombstone restart fixture',
+      ));
+    }
+    await store.catalog.deleteProduct(_eligible);
+    await store.sync.markAllChangesSynced();
+    await store.catalog.deleteProduct(_pending);
+    await initialDb.customStatement(
+      'INSERT INTO product_sale_units (id, product_id) VALUES (?, ?), (?, ?)',
+      <Object?>['eligible-unit', _eligible, 'pending-unit', _pending],
+    );
 
-      await activeStore!.catalog.addOrUpdateProduct(
-        Product(
-          id: _pendingProductId,
-          code: 'R17-A05-W3-RESTART-PENDING',
-          name: 'Pending tombstone after reopen',
-          price: 4,
-          cost: 2,
-          stock: 0,
-          category: 'Audit',
-        ),
-      );
-      await activeStore!.catalog.deleteProduct(_pendingProductId);
-
-      final beforeCleanup = await _productRow(firstDb);
-      expect(beforeCleanup['deleted_at'], deletedAt);
-      final removed = await activeStore!.sync.cleanupSoftDeletedRecords(
-        retention: Duration.zero,
-      );
-      expect(removed, 1);
-      expect(
-        activeStore!.catalog.products.any((item) => item.id == _productId),
-        isFalse,
-      );
-      expect(
-        await firstDb.customSelect(
-          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
-          variables: <Variable<Object>>[Variable<String>(_productId)],
-        ).getSingle().then((row) => row.read<int>('c')),
-        0,
-      );
-      expect(
-        await firstDb.customSelect(
-          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
-          variables: <Variable<Object>>[
-            Variable<String>(_pendingProductId),
+    Future<List<Map<String, Object?>>> readRows() async =>
+        (await fixture.database.customSelect(
+          'SELECT id, deleted_at FROM products WHERE id IN (?, ?, ?) ORDER BY id',
+          variables: const <Variable<Object>>[
+            Variable<String>(_eligible),
+            Variable<String>(_pending),
+            Variable<String>(_live),
           ],
-        ).getSingle().then((row) => row.read<int>('c')),
-        1,
-      );
+        ).get()).map((row) => row.data).toList();
 
-      await _closeStore(activeStore);
-      activeStore = null;
-      final reopenedDb = VentioDriftDatabase(NativeDatabase(file));
-      expect(identical(firstDb, reopenedDb), isFalse);
-      await reopenedDb.initializeFoundation();
-      await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDb);
-      await LocalDatabaseService.initialize();
-      activeStore = AppStore();
-      await activeStore!.runtime.initialize(hydrateHeavyData: false);
-      await activeStore!.runtime.ensureHeavyDataLoaded(failOnError: true);
+    Future<List<Map<String, Object?>>> readUnits() async =>
+        (await fixture.database.customSelect(
+          "SELECT id, product_id FROM product_sale_units "
+          "WHERE id IN ('eligible-unit', 'pending-unit') ORDER BY id",
+        ).get()).map((row) => row.data).toList();
 
-      expect(
-        await reopenedDb.customSelect(
-          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
-          variables: <Variable<Object>>[Variable<String>(_productId)],
-        ).getSingle().then((row) => row.read<int>('c')),
-        0,
-      );
-      expect(
-        activeStore!.catalog.products.any((item) => item.id == _productId),
-        isFalse,
-      );
-      expect(
-        activeStore!.catalog.products.any(
-          (item) => item.id == _pendingProductId && item.isDeleted,
-        ),
-        isTrue,
-      );
-      expect(
-        await reopenedDb.customSelect(
-          'SELECT COUNT(*) AS c FROM products WHERE id = ?',
-          variables: <Variable<Object>>[
-            Variable<String>(_pendingProductId),
-          ],
-        ).getSingle().then((row) => row.read<int>('c')),
-        1,
-      );
-    },
-  );
+    final before = await readRows();
+    expect(before, hasLength(3));
+    final expected = before.where((row) => row['id'] != _eligible).toList();
+    final units = await readUnits();
+    expect(units, hasLength(2));
+    final expectedUnits =
+        units.where((row) => row['product_id'] == _pending).toList();
+
+    expect(await store.sync.cleanupSoftDeletedRecords(retention: Duration.zero), 1);
+    expect(await readRows(), expected);
+    expect(await readUnits(), expectedUnits);
+    await fixture.close();
+
+    fixture = await M03Fixture.open(file: file, secureStorageValues: secureValues);
+    expect(identical(fixture.database, initialDb), isFalse);
+    expect(await readRows(), expected);
+    expect(await readUnits(), expectedUnits);
+
+    final cache = fixture.store.catalog.allProductsForDiagnostics
+        .where((item) => [_eligible, _pending, _live].contains(item.id))
+        .toList();
+    expect(cache.map((item) => item.id), unorderedEquals([_pending, _live]));
+    expect(cache.singleWhere((item) => item.id == _pending).isDeleted, isTrue);
+    expect(cache.singleWhere((item) => item.id == _live).isDeleted, isFalse);
+  });
 }
