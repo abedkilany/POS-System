@@ -656,6 +656,7 @@ Future<void> requestHostTransfer({String reason = ''}) =>
             previous['requestingDeviceId'] == _deviceId &&
             previous['storeId'] == appIdentity.storeId &&
             previous['branchId'] == appIdentity.branchId &&
+            previous['hostDeviceId'] == appIdentity.hostDeviceId &&
             previous['reason'] == cleanReason &&
             (previous['requestId']?.toString().trim().isNotEmpty ?? false)) {
           return;
@@ -736,7 +737,8 @@ Future<void> requestHostTransfer({String reason = ''}) =>
         previousRequest['status'] == 'pending' &&
         previousRequest['requestingDeviceId'] == cleanDeviceId &&
         previousRequest['storeId'] == appIdentity.storeId &&
-        previousRequest['branchId'] == appIdentity.branchId;
+        previousRequest['branchId'] == appIdentity.branchId &&
+        previousRequest['hostDeviceId'] == _deviceId;
     var requestId = pendingRequestMatches
         ? previousRequest['requestId']?.toString().trim() ?? ''
         : '';
