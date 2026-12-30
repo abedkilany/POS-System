@@ -106,8 +106,7 @@ extension _AppStoreSyncApplyPayloadAck on AppStore {
         }
         break;
       case 'store_profile':
-        _storeProfile =
-            StoreProfile.fromJson(p).withMergedLogoAssetsFrom(_storeProfile);
+        _storeProfile = _storeProfile.applySyncedProfile(StoreProfile.fromJson(p));
         AccountingService.configureMoneyPolicy(_storeProfile);
         break;
       case 'app_identity':

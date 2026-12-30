@@ -188,10 +188,17 @@ extension _AppStoreRecoveryReset on AppStoreRecoveryService {
               LocalDatabaseService.setString(
                 AppStore._storeProfileKey,
                 jsonEncode(
-                  decoded['storeProfile'] is Map
-                      ? Map<String, dynamic>.from(
-                          decoded['storeProfile'] as Map)
-                      : store._storeProfile.toJson(),
+                  decoded['storeProfile'] is! Map
+                      ? store._storeProfile.toJson()
+                      : preserveLocalIdentityForLanClient
+                          ? store._storeProfile.applySyncedProfile(
+                              StoreProfile.fromJson(Map<String, dynamic>.from(
+                                decoded['storeProfile'] as Map,
+                              )),
+                            ).toJson()
+                          : Map<String, dynamic>.from(
+                              decoded['storeProfile'] as Map,
+                            ),
                 ),
               ),
               LocalDatabaseService.setString(

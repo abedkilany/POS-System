@@ -334,8 +334,8 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     String Function()? resolveOperation,
     required Map<String, dynamic> payload,
     required Future<void> Function() writeBusiness,
-    // Optional authoritative read/decision inside the transaction. Null is
-    // a durable no-op: no business write, sequence reservation or event.
+    // Resolve the authoritative payload inside the transaction. Returning null
+    // skips the published business write, sequence reservation, and event.
     Future<Map<String, dynamic>?> Function()? preparePayload,
   }) async {
     await _ensureSyncDataLoaded();

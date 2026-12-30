@@ -572,6 +572,8 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
         if (db == null) throw StateError('Store profile database is unavailable.');
         final normalizedProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
         final raw = jsonEncode(normalizedProfile.toJson());
+        final syncPayload = normalizedProfile.toSyncJson();
+        final syncRaw = jsonEncode(syncPayload);
         final fingerprint = sha256.convert(utf8.encode(jsonEncode(profile.toJson()))).toString();
         final receiptKey = requestId == null ? null :
             'store_profile_receipt_v1_${sha256.convert(utf8.encode(jsonEncode([storeId, actor, requestId])))}';
@@ -588,12 +590,18 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
           }
         }
         var changed = false;
+        Future<void> writeProfile() async {
+          await BusinessSqliteStore.saveKeyJson(db, AppStore._storeProfileKey, raw);
+          await saveReceipt();
+          changed = true;
+        }
+
         await _persistBusinessAndSync(
           db,
           entityType: 'store_profile',
           entityId: 'store',
           operation: 'update',
-          payload: normalizedProfile.toJson(),
+          payload: syncPayload,
           preparePayload: () async {
             requirePermission(AppPermission.settingsManage);
             if ((_activeUser?.id ?? '') != actor || appIdentity.storeId != storeId) {
@@ -608,17 +616,32 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
                 return null;
               }
             }
-            if (await durableValue(AppStore._storeProfileKey) == raw) {
+            final previous = await durableValue(AppStore._storeProfileKey);
+            if (previous == raw) {
               await saveReceipt();
               return null;
             }
-            return normalizedProfile.toJson();
+            if (previous != null && previous.isNotEmpty) {
+              StoreProfile? previousProfile;
+              try {
+                previousProfile = StoreProfile.fromJson(
+                  jsonDecode(previous) as Map<String, dynamic>,
+                );
+              } on FormatException {
+                // The current profile can replace an invalid stored JSON value.
+              } on TypeError {
+                // A stored value from a different schema is likewise replaceable.
+              }
+              if (previousProfile != null &&
+                  jsonEncode(previousProfile.toSyncJson()) == syncRaw) {
+                // Hardware and output configuration affect only this device.
+                await writeProfile();
+                return null;
+              }
+            }
+            return syncPayload;
           },
-          writeBusiness: () async {
-            await BusinessSqliteStore.saveKeyJson(db, AppStore._storeProfileKey, raw);
-            await saveReceipt();
-            changed = true;
-          },
+          writeBusiness: writeProfile,
         );
         if (!changed) return;
         LocalDatabaseService.publishCommittedStoreProfile(raw);
@@ -632,17 +655,22 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
         throw StateError('Durable store profile replay requires SQLite.');
       }
       final normalizedProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
+      final syncPayload = normalizedProfile.toSyncJson();
+      final syncChanged = jsonEncode(_storeProfile.toSyncJson()) !=
+          jsonEncode(syncPayload);
       if (_wants('storeProfile')) {
         _storeProfile = normalizedProfile;
         AccountingService.configureMoneyPolicy(_storeProfile);
       }
-      _recordSyncChange(
-        entityType: 'store_profile',
-        entityId: 'store',
-        operation: 'update',
-        payload: normalizedProfile.toJson(),
-      );
-      await _saveDirty(storeProfile: true, sync: true);
+      if (syncChanged) {
+        _recordSyncChange(
+          entityType: 'store_profile',
+          entityId: 'store',
+          operation: 'update',
+          payload: syncPayload,
+        );
+      }
+      await _saveDirty(storeProfile: true, sync: syncChanged);
       notifyListeners();
     });
   }
@@ -746,7 +774,7 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
       entityType: 'store_profile',
       entityId: 'store',
       operation: 'update',
-      payload: next.toJson(),
+      payload: next.toSyncJson(),
     );
     await _saveDirty(storeProfile: true, sync: true);
 

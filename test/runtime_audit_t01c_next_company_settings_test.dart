@@ -8,11 +8,14 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/cash_balance_policy_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/print_settings.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/features/settings/organization_logo_input_validation.dart';
 import 'package:ventio/models/store_profile.dart';
@@ -302,6 +305,127 @@ void main() {
         variables: [Variable<String>(issued.id)],
       ).getSingle();
       expect(row.read<String>('invoice_no'), issued.invoiceNo);
+    },
+  );
+
+  test(
+    'SET-012 and SET-015 synchronize company profile and cash policy while preserving each local printer',
+    () async {
+      const hostPrinter = PrintSettings(
+        printers: [
+          PrintPrinterProfile(id: 'host-fixture-printer', name: 'Host printer', url: 'test://host'),
+        ],
+        documents: {
+          PrintDocumentKeys.cashReceipt: PrintDocumentSettings(
+            format: PrintPaperFormats.mm58, printerId: 'host-fixture-printer',
+            directPrint: true, copies: 3,
+          ),
+        },
+      );
+      const clientPrinter = PrintSettings(
+        showOptionsBeforePrint: true,
+        printSalesInvoiceAfterSave: false,
+        printers: [
+          PrintPrinterProfile(id: 'client-fixture-printer', name: 'Client printer', url: 'test://client'),
+        ],
+        documents: {
+          PrintDocumentKeys.cashReceipt: PrintDocumentSettings(
+            format: PrintPaperFormats.a4, printerId: 'client-fixture-printer',
+            copies: 2,
+          ),
+        },
+      );
+
+      final host = await M03Fixture.open(role: DeviceRole.host);
+      final hostId = host.store.runtime.identity.deviceId;
+      await host.store.runtime.updateStoreProfile(
+        host.store.runtime.profile.copyWith(footerNote: 'Audit initial company profile'),
+      );
+      final originalEvents = host.store.sync.changes
+          .where((change) => change.entityType == 'store_profile').length;
+      final originalProfile = host.store.runtime.profile;
+      await host.store.runtime.updateStoreProfile(
+        originalProfile.copyWith(printSettings: hostPrinter),
+      );
+      expect((await _durableProfile()).printSettings.toJson(), hostPrinter.toJson());
+      expect(host.store.sync.changes
+          .where((change) => change.entityType == 'store_profile').length, originalEvents);
+      await host.store.runtime.updateStoreProfile(
+        host.store.runtime.profile.copyWith(
+          legalName: 'Audit company snapshot', footerNote: 'Company footer',
+          allowNegativeCashBalance: true,
+        ),
+      );
+      final chunks = await host.store.sync.exportSnapshotChunks(kind: 'full_store');
+      final snapshot = host.store.sync.snapshotPayloadFromChunks(chunks);
+      expect(snapshot['storeProfile'], isNot(contains('printSettings')));
+      expect(snapshot['storeProfile'], containsPair('allowNegativeCashBalance', true));
+      await host.store.runtime.updateStoreProfile(
+        host.store.runtime.profile.copyWith(
+          legalName: 'Audit company delta', allowNegativeCashBalance: false,
+        ),
+      );
+      final delta = host.store.sync.changes.lastWhere(
+        (change) => change.entityType == 'store_profile',
+      );
+      expect(delta.payload, isNot(contains('printSettings')));
+      final legacyEvent = delta.copyWith(payload: {
+        ...delta.payload,
+        'printSettings': hostPrinter.toJson(),
+      });
+      expect(legacyEvent.toJson()['payload'], isNot(contains('printSettings')));
+      await host.close();
+
+      final client = await M03Fixture.open(
+        role: DeviceRole.client,
+        pairedHostDeviceId: hostId,
+      );
+      await client.store.runtime.updateStoreProfile(
+        client.store.runtime.profile.copyWith(printSettings: clientPrinter),
+      );
+      expect((await _durableProfile()).printSettings.toJson(), clientPrinter.toJson());
+      await client.store.sync.importSnapshotJson(jsonEncode({'snapshotChunks': chunks}));
+      var received = await _durableProfile();
+      expect(received.legalName, 'Audit company snapshot');
+      expect(received.footerNote, 'Company footer');
+      expect(received.printSettings.toJson(), clientPrinter.toJson());
+      expect(received.allowNegativeCashBalance, isTrue);
+
+      await AccountingService.createCashLocation(
+        name: 'Profile sync empty fixture drawer',
+        type: 'cash_drawer',
+        code: 'R18-PROFILE-SYNC',
+      );
+      final location = await client.database.customSelect(
+        "SELECT id FROM cash_locations WHERE code = 'R18-PROFILE-SYNC'",
+      ).getSingle();
+      Future<void> outflow() => CashBalancePolicyService.ensureOutflowAllowed(
+        cashLocationId: location.read<String>('id'),
+        amount: 25,
+        database: client.database,
+      );
+      await outflow();
+      await expectLater(
+        client.store.sync.applyRemoteChanges(
+          [legacyEvent.copyWith(storeId: 'FOREIGN-R18-PROFILE')],
+          markAppliedAsSynced: true,
+        ),
+        throwsStateError,
+      );
+      expect((await _durableProfile()).allowNegativeCashBalance, isTrue);
+      await client.store.sync.applyRemoteChanges(
+        [legacyEvent],
+        markAppliedAsSynced: true,
+      );
+      received = await _durableProfile();
+      expect(received.legalName, 'Audit company delta');
+      expect(received.footerNote, 'Company footer');
+      expect(received.printSettings.toJson(), clientPrinter.toJson());
+      expect(client.store.runtime.profile.printSettings.toJson(), clientPrinter.toJson());
+      expect(received.allowNegativeCashBalance, isFalse);
+      await expectLater(outflow(), throwsA(
+        predicate<Object>((error) => error.toString().contains('Insufficient cash balance')),
+      ));
     },
   );
 

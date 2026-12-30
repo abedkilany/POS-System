@@ -324,7 +324,9 @@ extension _AppStoreSplitSyncApply on AppStore {
     _syncQueue.clear();
     if (!preserveLocalIdentityForLanClient) _syncQueue.addAll(_syncQueue);
     if (_wants('storeProfile')) {
-      _storeProfile = profile.withMergedLogoAssetsFrom(_storeProfile);
+      _storeProfile = preserveLocalIdentityForLanClient
+          ? _storeProfile.applySyncedProfile(profile)
+          : profile.withMergedLogoAssetsFrom(_storeProfile);
       AccountingService.configureMoneyPolicy(_storeProfile);
     }
     if (preserveLocalIdentityForLanClient) {

@@ -68,7 +68,9 @@ class SyncChange {
         'operation': operation,
         'deviceId': deviceId,
         'createdAt': createdAt.toIso8601String(),
-        'payload': payload,
+        'payload': entityType == 'store_profile'
+            ? (Map<String, dynamic>.of(payload)..remove('printSettings'))
+            : payload,
         'storeId': storeId,
         'branchId': branchId,
         'isSynced': isSynced,

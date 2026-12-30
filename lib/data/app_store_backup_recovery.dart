@@ -461,7 +461,7 @@ extension _AppStoreSplitBackupRecovery on AppStore {
           'schemaVersion': 17,
           'invoiceCounter': _invoiceCounter,
           'purchaseCounter': _purchaseCounter,
-          'storeProfile': _storeProfile.toJson(),
+          'storeProfile': _storeProfile.toSyncJson(),
           'appIdentity': appIdentity.toJson(),
           'storeEpoch': appIdentity.storeEpoch,
           'syncGeneratedSequence': _syncChanges.isEmpty

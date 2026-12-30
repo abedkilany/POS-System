@@ -446,6 +446,13 @@ class StoreProfile {
     );
   }
 
+  Map<String, dynamic> toSyncJson() => toJson()..remove('printSettings');
+
+  StoreProfile applySyncedProfile(StoreProfile incoming) =>
+      incoming.withMergedLogoAssetsFrom(this).copyWith(
+        printSettings: printSettings,
+      );
+
   Map<String, dynamic> toJson() => {
         'name': name,
         'phone': phone,

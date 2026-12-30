@@ -132,10 +132,22 @@ extension SqliteSyncStateServiceSplitPart3 on SqliteSyncStateService {
           }
           break;
         case 'store_profile':
+          final row = await db.customSelect(
+            'SELECT value FROM settings WHERE key = ?',
+            variables: [const Variable<String>(_storeProfileKey)],
+          ).getSingleOrNull();
+          final local = row == null
+              ? StoreProfile.defaults
+              : StoreProfile.fromJson(
+                  jsonDecode(row.read<String>('value')) as Map<String, dynamic>,
+                );
+          final merged = local.applySyncedProfile(
+            StoreProfile.fromJson(change.payload),
+          );
           await BusinessSqliteStore.saveKeyJson(
             db,
             _storeProfileKey,
-            _encodePayloadJson(change.payload),
+            _encodePayloadJson(merged.toJson()),
           );
           refreshKeys.add(_storeProfileKey);
           businessChanged = true;
