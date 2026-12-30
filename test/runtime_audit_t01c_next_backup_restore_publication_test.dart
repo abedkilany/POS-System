@@ -148,7 +148,11 @@ Future<({Map<String, dynamic> manifest, Map<String, dynamic> payload})>
   for (var index = 0; index < chunkCount; index++) {
     final response = await endpoint.handleRequest(
       'direct_client_snapshot_chunk',
-      <String, dynamic>{'deviceId': deviceId, 'index': index},
+      <String, dynamic>{
+        'deviceId': deviceId,
+        'index': index,
+        'jobId': manifest['jobId'],
+      },
     );
     chunks.add(Map<String, dynamic>.from(response['chunk'] as Map));
   }
@@ -235,8 +239,27 @@ void main() {
   test(
     'R18 SYS-003.retry_idempotency: same selected-customer merge keeps one durable update on replay',
     () async {
-      final fixture = await M03Fixture.open();
+      final root = await Directory.systemTemp.createTemp('r18-sys003-replay-');
+      addTearDown(() => root.delete(recursive: true));
+      final file = File('${root.path}/store.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+      );
       const customerId = 'r17-a05-sys003-merge-retry-customer';
+      const untouchedProductId = 'r18-a05-sys003-unrelated-product';
+      await fixture.store.catalog.addOrUpdateProduct(
+        Product(
+          id: untouchedProductId,
+          code: 'R18-SYS003-UNTOUCHED',
+          name: 'Unrelated product stays local',
+          price: 33,
+          cost: 17,
+          stock: 4,
+          category: 'SYS-003 unrelated domain',
+        ),
+      );
       await fixture.store.commerce.addOrUpdateCustomer(
         Customer(
           id: customerId,
@@ -327,6 +350,42 @@ void main() {
       expect(durable.phone, '555-0302');
       expect(durable.address, 'Merged customer address');
       expect(durable.updatedAt.toUtc(), DateTime.parse('2099-04-05T06:07:08.000Z'));
+      expect(
+        fixture.store.catalog.productById(untouchedProductId)?.name,
+        'Unrelated product stays local',
+      );
+
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: true,
+      );
+      final reopenedCustomers = await BusinessSqliteStore.readCustomers(
+        fixture.database,
+      );
+      expect(
+        reopenedCustomers.where((customer) => customer.id == customerId),
+        hasLength(1),
+      );
+      final reopenedCustomer = reopenedCustomers.singleWhere(
+        (customer) => customer.id == customerId,
+      );
+      expect(reopenedCustomer.name, 'Incoming customer merge candidate');
+      expect(reopenedCustomer.phone, '555-0302');
+      expect(reopenedCustomer.address, 'Merged customer address');
+      expect(
+        reopenedCustomer.updatedAt.toUtc(),
+        DateTime.parse('2099-04-05T06:07:08.000Z'),
+      );
+      final reopenedProducts = await BusinessSqliteStore.readProducts(
+        fixture.database,
+      );
+      expect(
+        reopenedProducts.singleWhere((product) => product.id == untouchedProductId)
+            .name,
+        'Unrelated product stays local',
+      );
 
       // This is the native selected-customer API contract. No Settings merge
       // route is indexed, and this witness does not invent one. The API does
@@ -443,7 +502,7 @@ void main() {
       final backup = await host.store.recovery.exportBackupJson();
       const unselectedCustomerId = 'r18-a05-sys002-unselected-customer';
       await host.store.commerce.addOrUpdateCustomer(
-        const Customer(
+        Customer(
           id: unselectedCustomerId,
           name: 'Live unselected customer',
           phone: '555-0182',
@@ -460,17 +519,6 @@ void main() {
           stock: 0,
           category: 'R18 controlled receive witness',
         ),
-      );
-      final prewarmedEndpoint = DirectHostSyncEndpoint(host.store);
-      final preRestoreSnapshot = await _readHostSnapshot(
-        host,
-        prewarmedEndpoint,
-        'r18-prewarmed-client',
-      );
-      expect(
-        ((preRestoreSnapshot.payload['products'] as List<dynamic>).single
-            as Map)['name'],
-        'Live pre-restore value',
       );
       await _authorizeMerge(host);
       const selectedProducts = <String>{'products'};
@@ -587,6 +635,28 @@ void main() {
         selectedProducts,
       );
       expect(nextIntentId, isNot(restoreIntentId));
+      await host.store.catalog.addOrUpdateProduct(
+        Product(
+          id: productId,
+          code: 'R18-A05-AUX070-RECEIVER',
+          name: 'Live before second restore',
+          price: 47,
+          cost: 29,
+          stock: 0,
+          category: 'R18 controlled receive witness',
+        ),
+      );
+      final prewarmedEndpoint = DirectHostSyncEndpoint(host.store);
+      final preRestoreSnapshot = await _readHostSnapshot(
+        host,
+        prewarmedEndpoint,
+        'r18-prewarmed-client',
+      );
+      expect(
+        ((preRestoreSnapshot.payload['products'] as List<dynamic>).single
+            as Map)['name'],
+        'Live before second restore',
+      );
       await _authorizeMerge(host);
       await host.store.recovery.importBackupJson(
         backup,
@@ -628,14 +698,37 @@ void main() {
       );
       expect(
         prewarmedAfterRestore.manifest['jobId'],
-        preRestoreSnapshot.manifest['jobId'],
+        isNot(preRestoreSnapshot.manifest['jobId']),
       );
       expect(
         ((prewarmedAfterRestore.payload['products'] as List<dynamic>).single
             as Map)['name'],
-        'Live pre-restore value',
+        'Archived restore value',
       );
-      final freshEndpoint = DirectHostSyncEndpoint(host.store);
+      await expectLater(
+        prewarmedEndpoint.handleRequest(
+          'direct_client_snapshot_chunk',
+          <String, dynamic>{
+            'deviceId': 'r18-prewarmed-client',
+            'index': 0,
+            'jobId': preRestoreSnapshot.manifest['jobId'],
+          },
+        ),
+        throwsA(isA<StateError>().having(
+          (error) => error.message,
+          'message',
+          contains('generation changed'),
+        )),
+      );
+      final legacyChunkResponse = await prewarmedEndpoint.handleRequest(
+        'direct_client_snapshot_chunk',
+        const <String, dynamic>{
+          'deviceId': 'r18-legacy-client',
+          'index': 0,
+        },
+      );
+      expect(legacyChunkResponse['chunk'], isA<Map>());
+      final freshEndpoint = prewarmedEndpoint;
       final freshSnapshot = await _readHostSnapshot(
         host,
         freshEndpoint,
@@ -663,6 +756,7 @@ void main() {
           <String, dynamic>{
             'deviceId': 'r18-controlled-client',
             'index': index,
+            'jobId': manifest['jobId'],
           },
         );
         chunks.add(Map<String, dynamic>.from(response['chunk'] as Map));

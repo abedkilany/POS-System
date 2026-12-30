@@ -40,6 +40,7 @@ class DirectHostSyncEndpoint {
   final SyncSession store;
   final UnifiedSyncCoreService _core;
   List<Map<String, dynamic>>? _snapshotChunks;
+  int? _snapshotSequence;
   final Map<String, _DirectPullJob> _pullJobs = <String, _DirectPullJob>{};
 
   Future<Map<String, dynamic>> handleRequest(
@@ -67,12 +68,19 @@ class DirectHostSyncEndpoint {
   }
 
   Future<Map<String, dynamic>> _handleSnapshotManifest() async {
-    _snapshotChunks ??= await store.sync.exportSnapshotChunks(
-      kind: 'full_store',
-      // WebRTC data channels are not a good place for very large messages.
-      // Keep each response small enough for mobile and desktop peers alike.
-      maxEncodedPayloadBytes: 12 * 1024,
-    );
+    final currentSequence = store.sync.latestStoredAuthoritativeSequence;
+    if (_snapshotChunks == null || _snapshotSequence != currentSequence) {
+      final chunks = await store.sync.exportSnapshotChunks(
+        kind: 'full_store',
+        // WebRTC data channels are not a good place for very large messages.
+        // Keep each response small enough for mobile and desktop peers alike.
+        maxEncodedPayloadBytes: 12 * 1024,
+      );
+      _snapshotChunks = chunks;
+      // Pin the sequence that triggered this manifest. If a write races with
+      // export, the next manifest will refresh the cache again.
+      _snapshotSequence = currentSequence;
+    }
     final chunks = _snapshotChunks!;
     return {
       'totalChunks': chunks.length,
@@ -89,6 +97,14 @@ class DirectHostSyncEndpoint {
     final chunks = _snapshotChunks;
     if (chunks == null) {
       throw StateError('Direct snapshot manifest must be requested first.');
+    }
+    final requestedJobId = payload['jobId']?.toString();
+    final currentJobId =
+        chunks.isEmpty ? '' : chunks.first['jobId']?.toString();
+    if (requestedJobId != null && requestedJobId != currentJobId) {
+      throw StateError(
+        'Direct snapshot generation changed; request a new manifest.',
+      );
     }
     if (index < 0 || index >= chunks.length) {
       throw StateError('Invalid Direct snapshot chunk index: $index.');
@@ -552,7 +568,11 @@ class DirectClientSyncService {
       for (var index = 0; index < total; index++) {
         final response = await session.sendRequest(
           'direct_client_snapshot_chunk',
-          {'deviceId': store.sync.deviceId, 'index': index},
+          {
+            'deviceId': store.sync.deviceId,
+            'index': index,
+            'jobId': manifest['jobId'],
+          },
         );
         final chunk = response['chunk'];
         if (chunk is! Map) throw StateError('Invalid Direct snapshot chunk.');
