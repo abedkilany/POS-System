@@ -1,17 +1,150 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/features/account/store_account_dashboard_page.dart';
 
 import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets(
+    'AUD-T01C-NEXT-A03-SEC-012-FA-02 accepted remote result retries a late local owner write failure',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await M03Fixture.open();
+      final requestIds = <String>[];
+      final receiptByRequestId = <String, Map<String, Object?>>{};
+      var remotePasswordUpdates = 0;
+      final client = MockClient((request) async {
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        final requestId = body['requestId'] as String;
+        requestIds.add(requestId);
+        final existing = receiptByRequestId[requestId];
+        if (existing != null) {
+          return http.Response(jsonEncode(existing), 200);
+        }
+        remotePasswordUpdates++;
+        final result = <String, Object?>{
+          'ok': true,
+          'message': 'Password changed successfully.',
+          'accountId': 'sec012-owner-account',
+          'storeId': 'ST-M03AUDIT',
+          'branchId': 'BR-M03AUDIT',
+          'username': 'owner',
+          'accountType': 'store_owner',
+          'directSyncEnabled': false,
+        };
+        receiptByRequestId[requestId] = result;
+        return http.Response(jsonEncode(result), 200);
+      });
+      addTearDown(client.close);
+      await const VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://sec012-account.invalid',
+      ).save();
+      await AccountAuthCache.save(const AccountAuthCache(
+        mode: 'account',
+        accountId: 'sec012-owner-account',
+        storeId: 'ST-M03AUDIT',
+        branchId: 'BR-M03AUDIT',
+        subscriptionStatus: 'active',
+        username: 'owner',
+        accountType: 'store_owner',
+        accountToken: 'sec012-account-token',
+        refreshToken: 'sec012-refresh-token',
+      ));
+      final cache = AccountAuthCache.load()!;
+      final usersBefore = LocalDatabaseService.getString('users_v1');
+      await fixture.database.customStatement('''
+        CREATE TEMP TRIGGER sec012_reject_local_owner_write
+        BEFORE INSERT ON local_key_values
+        WHEN NEW.key = 'users_v1'
+        BEGIN SELECT RAISE(ABORT, 'SEC-012 injected local owner write failure'); END
+      ''');
+      addTearDown(() => fixture.database.customStatement(
+            'DROP TRIGGER IF EXISTS sec012_reject_local_owner_write',
+          ));
+      await http.runWithClient(() async {
+        await tester.pumpWidget(m03App(StoreAccountDashboardPage(
+          store: fixture.store,
+          cache: cache,
+          hasStoreIdentity: true,
+          hasLocalStoreData: true,
+          canRecoverStoreData: false,
+          onRecoverStoreIdentity: () {},
+          onRecoverStoreData: () async {},
+          onLogout: () async {},
+          onLocaleChanged: (_) {},
+        )));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(OutlinedButton, 'Account Settings'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Change password'));
+        await tester.pumpAndSettle();
+        final fields = find.byType(TextFormField);
+        await tester.enterText(fields.at(0), M03Fixture.ownerPassword);
+        await tester.enterText(fields.at(1), 'OwnerRemoteChanged456');
+        await tester.enterText(fields.at(2), 'OwnerRemoteChanged456');
+        await tester.tap(find.widgetWithText(FilledButton, 'Save password'));
+        await tester.pumpAndSettle();
+
+        expect(remotePasswordUpdates, 1);
+        expect(requestIds, hasLength(1));
+        expect(requestIds.single, isNotEmpty);
+        expect(
+          LocalDatabaseService.getString('account_password_change_pending_v1'),
+          contains(requestIds.single),
+        );
+        expect(
+          LocalDatabaseService.getString('account_password_change_pending_v1'),
+          isNot(contains(M03Fixture.ownerPassword)),
+        );
+        expect(
+          LocalDatabaseService.getString('account_password_change_pending_v1'),
+          isNot(contains('OwnerRemoteChanged456')),
+        );
+        expect(LocalDatabaseService.getString('users_v1'), usersBefore);
+        expect(
+          await fixture.store.security.verifyAdminPassword(M03Fixture.ownerPassword),
+          isTrue,
+        );
+        expect(
+          await fixture.store.security.verifyAdminPassword('OwnerRemoteChanged456'),
+          isFalse,
+        );
+
+        await fixture.database.customStatement(
+          'DROP TRIGGER IF EXISTS sec012_reject_local_owner_write',
+        );
+        await tester.tap(find.widgetWithText(FilledButton, 'Save password'));
+        await tester.pumpAndSettle();
+        expect(remotePasswordUpdates, 1);
+        expect(requestIds, hasLength(2));
+        expect(requestIds[1], requestIds[0]);
+        expect(LocalDatabaseService.getString('account_password_change_pending_v1'), isNull);
+        expect(LocalDatabaseService.getString('users_v1'), isNot(usersBefore));
+        expect(
+          await fixture.store.security.verifyAdminPassword(M03Fixture.ownerPassword),
+          isFalse,
+        );
+        expect(
+          await fixture.store.security.verifyAdminPassword('OwnerRemoteChanged456'),
+          isTrue,
+        );
+      }, () => client);
+    },
+  );
 
   test('AUD-T01C-NEXT-A03-SEC-012-RETRY-01 lost response reuses scoped request after reopen', () async {
     final file = File(

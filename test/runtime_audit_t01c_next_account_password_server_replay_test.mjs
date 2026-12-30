@@ -44,10 +44,27 @@ function invokeHandler(scopedUrl, secret, body, mode = 'concurrent') {
       await handler({ method: 'POST', headers: { authorization: 'Bearer ' + token }, body: payload }, response);
       return { statusCode: response.statusCode, body: response.body };
     }
-    if (${JSON.stringify(mode)} === 'concurrent') {
-      const [first, overlapping] = await Promise.all([call(body), call(body)]);
-      const differentIntent = await call({ ...body, newPassword: 'ChangedAgain456' });
-      process.stdout.write(JSON.stringify({ first, overlapping, differentIntent }));
+    if (${JSON.stringify(mode)} === 'distinct') {
+      const alternateBody = {
+        ...body,
+        requestId: body.requestId + '-competing',
+        newPassword: 'OwnerOther456',
+      };
+      const [first, competing] = await Promise.all([call(body), call(alternateBody)]);
+      const winnerBody = first.statusCode === 200 ? body : alternateBody;
+      const winner = first.statusCode === 200 ? first : competing;
+      const loser = first.statusCode === 401 ? first : competing;
+      const [duplicateA, duplicateB] = await Promise.all([
+        call(winnerBody), call(winnerBody),
+      ]);
+      const differentIntent = await call({
+        ...winnerBody,
+        newPassword: 'ChangedAgain456',
+      });
+      process.stdout.write(JSON.stringify({
+        first, competing, winner, loser, winnerBody,
+        duplicateA, duplicateB, differentIntent,
+      }));
     } else {
       const replay = await call(body);
       process.stdout.write(JSON.stringify({ replay }));
@@ -67,7 +84,7 @@ function invokeHandler(scopedUrl, secret, body, mode = 'concurrent') {
   return JSON.parse(result.stdout);
 }
 
-test('SEC-012 server receipt commits one password update, revokes peers, and replays after process restart', {
+test('SEC-012 distinct concurrent intents select one password update, revoke peers, and replay the receipt after restart', {
   skip: databaseUrl
     ? false
     : 'set R18_TEST_DATABASE_URL to a dedicated disposable Postgres database',
@@ -121,15 +138,24 @@ test('SEC-012 server receipt commits one password update, revokes peers, and rep
       currentPassword: initialPassword,
       newPassword: 'OwnerAfter789',
     };
-    const firstProcess = invokeHandler(scopedUrl, secret, body);
-    assert.equal(firstProcess.first.statusCode, 200);
-    assert.equal(firstProcess.overlapping.statusCode, 200);
-    assert.deepEqual(firstProcess.first.body, firstProcess.overlapping.body);
+    const firstProcess = invokeHandler(scopedUrl, secret, body, 'distinct');
+    assert.equal(firstProcess.winner.statusCode, 200);
+    assert.equal(firstProcess.loser.statusCode, 401);
+    assert.deepEqual(
+      [firstProcess.first.statusCode, firstProcess.competing.statusCode].sort(),
+      [200, 401],
+    );
+    assert.equal(firstProcess.duplicateA.statusCode, 200);
+    assert.equal(firstProcess.duplicateB.statusCode, 200);
+    assert.deepEqual(firstProcess.duplicateA.body, firstProcess.winner.body);
+    assert.deepEqual(firstProcess.duplicateB.body, firstProcess.winner.body);
     assert.equal(firstProcess.differentIntent.statusCode, 409);
 
-    const replayProcess = invokeHandler(scopedUrl, secret, body, 'replay');
+    const replayProcess = invokeHandler(
+      scopedUrl, secret, firstProcess.winnerBody, 'replay',
+    );
     assert.equal(replayProcess.replay.statusCode, 200);
-    assert.deepEqual(replayProcess.replay.body, firstProcess.first.body);
+    assert.deepEqual(replayProcess.replay.body, firstProcess.winner.body);
     const account = await scopedPool.query(
       `select password_hash from app_accounts where id = $1`,
       ['audit-password-owner'],
@@ -138,7 +164,11 @@ test('SEC-012 server receipt commits one password update, revokes peers, and rep
     assert.notEqual(storedHash, `pbkdf2_sha256$120000$${salt}$${hash}`);
     const [, iterations, newSalt, newHash] = storedHash.split('$');
     const changedHash = pbkdf2Sync(
-      body.newPassword, newSalt, Number(iterations), 32, 'sha256',
+      firstProcess.winnerBody.newPassword,
+      newSalt,
+      Number(iterations),
+      32,
+      'sha256',
     ).toString('hex');
     assert.equal(changedHash, newHash);
 
@@ -148,10 +178,15 @@ test('SEC-012 server receipt commits one password update, revokes peers, and rep
     );
     assert.equal(sessions.rows.find((row) => row.id === 'ses-owner-current').revoked_at, null);
     assert.ok(sessions.rows.find((row) => row.id === 'ses-owner-other').revoked_at);
+    const receiptRows = await scopedPool.query(
+      `select request_id from account_password_change_receipts where account_id = $1`,
+      ['audit-password-owner'],
+    );
+    assert.equal(receiptRows.rows.length, 1, 'losing intent does not leave an incomplete receipt');
     const receipts = await scopedPool.query(
       `select request_fingerprint, protected_response from account_password_change_receipts
        where account_id = $1 and request_id = $2`,
-      ['audit-password-owner', body.requestId],
+      ['audit-password-owner', firstProcess.winnerBody.requestId],
     );
     assert.equal(receipts.rows.length, 1);
     assert.equal(receipts.rows[0].protected_response.includes(body.newPassword), false);
