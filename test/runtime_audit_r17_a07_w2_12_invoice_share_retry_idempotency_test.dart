@@ -128,7 +128,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  testWidgets('overlapping invoice share is coalesced and later accepted share is a new intent',
+  testWidgets('SAL-019 mounted share coalesces, reshares fresh, and decodes invoice values',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
@@ -208,6 +208,20 @@ void main() {
     await waitForDispatchCount(2);
     expect(sharedFiles, hasLength(2));
     expect(sharedFiles.every((file) => file['name'] == '${sale.invoiceNo}.pdf'), isTrue);
+    for (final sharedFile in sharedFiles) {
+      final bytes = sharedFile['bytes'];
+      expect(bytes, isA<Uint8List>());
+      final sharedText = decodeRuntimeAuditPdfText(bytes as Uint8List)
+          .replaceAll(RegExp(r'\s+'), ' ');
+      expect(sharedText, contains('Share Retry Fixture هاتف'));
+      expect(sharedText, contains(r'$ 20.00'));
+      expect(sharedText, contains(r'$ 1.25'));
+      expect(sharedText, contains(r'$ 17.05'));
+      expect(sharedText, contains(r'$ 1.70'));
+      expect(sharedText, contains(r'$ 18.75'));
+      expect(sharedText, contains('VAT'));
+      expect(sharedText, contains('USD'));
+    }
 
     final salesAfter = await tester.runAsync(LocalDatabaseService.getSalesFromSqlite);
     final afterSale = salesAfter!.single;

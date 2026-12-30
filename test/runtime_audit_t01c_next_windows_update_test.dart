@@ -10,6 +10,7 @@ import 'package:http/testing.dart';
 import 'package:ventio/app.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/app_update_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart' as m03;
 
@@ -219,6 +220,33 @@ void main() {
       expect(jsonDecode(records.single.read<String>('value')),
           containsPair('installerPath', installerPath));
 
+      // Corrupt the same bytes after process/SQLite reopen. The updater must
+      // reject the durable record by digest instead of restoring a stale path.
+      const staleBytes = <int>[83, 84, 65, 76, 69, 45, 65, 82, 84, 73, 70, 65, 67, 84];
+      await File(installerPath).writeAsBytes(staleBytes, flush: true);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      AppUpdateService.status.value = const AppUpdateUiState();
+      await mountShell();
+
+      expect(manifestRequests, hasLength(3));
+      expect(physicalDownloadRequests, 1,
+          reason: 'restart validation does not automatically fetch a replacement');
+      expect(AppUpdateService.status.value.latest?.displayVersion,
+          '99.8.0+9980');
+      expect(AppUpdateService.status.value.downloadedInstallerPath, isNull);
+      expect(AppUpdateService.status.value.installing, isFalse);
+      expect(find.widgetWithText(FilledButton, tr.text('update_now')),
+          findsNothing);
+      expect(await File(installerPath).readAsBytes(), staleBytes);
+      final rejectedRecord = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = "
+        "'ventio_update_download_record_v1'",
+      ).get();
+      expect(rejectedRecord, isEmpty,
+          reason: 'a digest mismatch clears the invalid durable artifact record');
+      expect(service.launches, isEmpty);
+
       // A genuinely different release identity remains eligible after the
       // completed first release has been read back on reopen.
       releaseVersion = '99.9.0';
@@ -232,7 +260,7 @@ void main() {
       final nextUpdate = find.byTooltip(
         tr.format('update_available_tooltip', {'version': '99.9.0+9990'}),
       );
-      expect(manifestRequests, hasLength(3));
+      expect(manifestRequests, hasLength(4));
       expect(nextUpdate, findsOneWidget);
       await tester.tap(nextUpdate);
       await tester.pumpAndSettle();
@@ -258,6 +286,26 @@ void main() {
       m03.m03UseWideView(tester);
       final fixture = await m03.m03OpenWidgetFixture(tester);
       addTearDown(fixture.close);
+      final installerDirectory = await Directory.systemTemp.createTemp(
+        't01c-next-invalid-manifest-existing-installer-',
+      );
+      addTearDown(() => installerDirectory.delete(recursive: true));
+      final previousBytes = <int>[80, 82, 69, 86, 73, 79, 85, 83, 45, 82, 69, 76, 69, 65, 83, 69];
+      final previousInstaller = File(
+        '${installerDirectory.path}/previous-installer.exe',
+      );
+      await previousInstaller.writeAsBytes(previousBytes, flush: true);
+      final previousRecord = <String, Object?>{
+        'version': '99.7.0',
+        'build': 9970,
+        'installerPath': previousInstaller.path,
+        'sha256': sha256.convert(previousBytes).toString(),
+        'downloadedAt': DateTime.utc(2026, 12, 30).toIso8601String(),
+      };
+      await LocalDatabaseService.setString(
+        'ventio_update_download_record_v1',
+        jsonEncode(previousRecord),
+      );
       final response = Completer<http.Response>();
       var requestCount = 0;
       const payload = <int>[65, 85, 88, 48, 53, 54, 45, 67, 79, 78, 67];
@@ -417,7 +465,14 @@ void main() {
         "SELECT key FROM local_key_values WHERE key = "
         "'ventio_update_download_record_v1'",
       ).get();
-      expect(records, isEmpty);
+      expect(records, hasLength(1));
+      final retainedRecord = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = "
+        "'ventio_update_download_record_v1'",
+      ).getSingle();
+      expect(jsonDecode(retainedRecord.read<String>('value')), previousRecord,
+          reason: 'invalid metadata cannot overwrite a previously validated artifact record');
+      expect(await previousInstaller.readAsBytes(), previousBytes);
     },
     skip: !Platform.isWindows,
   );

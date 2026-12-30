@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/sync_unified/sync_device_state.dart';
 
 import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -217,5 +218,125 @@ void main() {
     expect(result.readSucceeded, isFalse);
     expect(result.devices, isEmpty);
     expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), before);
+  });
+
+  test('AUX-075 retired Direct actions leave persisted LAN links unchanged after reopen',
+      () async {
+    final directory = await Directory.systemTemp.createTemp(
+      't01c-aux075-retired-direct-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final databaseFile = File('${directory.path}/business.sqlite');
+    var fixture = await M03Fixture.open(file: databaseFile);
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    var remoteRequests = 0;
+    server.listen((request) async {
+      remoteRequests++;
+      request.response.statusCode = HttpStatus.ok;
+      request.response.write('{"ok":true}');
+      await request.response.close();
+    });
+
+    final settings = LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8700,
+      autoSyncEnabled: true,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      pairedDevices: const <String, String>{
+        'retained-client': 'lan-device-secret',
+      },
+      hostRegistry: const <String, HostRegistryDevice>{
+        'retained-client': HostRegistryDevice(
+          clientDeviceId: 'retained-client',
+          deviceToken: 'lan-device-secret',
+          hostDeviceId: 'fixture-device',
+          deviceName: 'Retained LAN client',
+          status: 'active',
+          source: 'manual',
+        ),
+      },
+    );
+    await settings.save();
+    final settingsBytes = LocalDatabaseService.getString(LanSyncSettings.storageKey);
+    final before = await fixture.database.customSelect(
+      'SELECT key, value FROM local_key_values ORDER BY key',
+    ).get();
+    final controlPlane = VpsControlPlaneSettings(
+      enabled: true,
+      apiBaseUrl: 'http://${server.address.address}:${server.port}',
+    );
+    final service = DirectControlPlaneService(fixture.store);
+
+    final results = await Future.wait<DirectSyncResult>(<Future<DirectSyncResult>>[
+      service.repairLegacyDirectDeviceLinks(
+        controlPlane,
+        clientDeviceIds: const <String>['retained-client', 'unknown-client'],
+      ),
+      service.repairLegacyDirectDeviceLinks(
+        controlPlane,
+        clientDeviceIds: const <String>['retained-client', 'unknown-client'],
+      ),
+      service.setDeviceSuspended(controlPlane, 'retained-client', suspended: true),
+      service.revokeDevice(controlPlane, 'retained-client'),
+      service.deleteDeviceRecord(controlPlane, 'retained-client'),
+    ]);
+    expect(results.every((result) => !result.ok), isTrue);
+    expect(results.map((result) => result.message), containsAll(<String>[
+      'Legacy Direct device link repair is retired.',
+      'Direct device suspend/resume is retired.',
+      'Direct device revoke is retired.',
+      'Direct device record removal is retired.',
+    ]));
+    expect(remoteRequests, 0,
+        reason: 'retired Direct actions do not call a configured-looking authority');
+    expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), settingsBytes);
+    final after = await fixture.database.customSelect(
+      'SELECT key, value FROM local_key_values ORDER BY key',
+    ).get();
+    expect(after.map((row) => row.data).toList(),
+        before.map((row) => row.data).toList());
+    await fixture.close();
+
+    fixture = await M03Fixture.open(file: databaseFile);
+    final reopened = LanSyncSettings.load();
+    expect(reopened.hostRegistry.keys, contains('retained-client'));
+    expect(reopened.pairedDevices['retained-client'], 'lan-device-secret');
+    expect(reopened.hostRegistry['retained-client']?.deviceName,
+        'Retained LAN client');
+    expect(remoteRequests, 0);
+    await fixture.close();
+  });
+
+  test('A06 LAN monitoring guard persists suspend and resume without Direct authority',
+      () async {
+    final directory = await Directory.systemTemp.createTemp(
+      't01c-a06-lan-monitor-guard-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final databaseFile = File('${directory.path}/business.sqlite');
+    var fixture = await M03Fixture.open(file: databaseFile);
+    const deviceId = 'a06-local-monitor-client';
+
+    expect(SyncDeviceAccessStore.isSuspended(deviceId), isFalse);
+    await SyncDeviceAccessStore.suspend(deviceId);
+    expect(SyncDeviceAccessStore.isSuspended(deviceId), isTrue);
+    await fixture.close();
+
+    fixture = await M03Fixture.open(file: databaseFile);
+    expect(SyncDeviceAccessStore.isSuspended(deviceId), isTrue,
+        reason: 'LAN authorization reads the persisted local suspend guard');
+    await SyncDeviceAccessStore.resume(deviceId);
+    expect(SyncDeviceAccessStore.isSuspended(deviceId), isFalse);
+    await fixture.close();
+
+    final lanAuthority = readDartLibrarySource(
+      'lib/core/services/lan_sync_service_io_methods_01.dart',
+    );
+    expect(lanAuthority, contains('SyncDeviceAccessStore.isSuspended(deviceId)'));
+    expect(lanAuthority, contains('SyncDeviceAccessStore.isDeleted(deviceId)'));
+    expect(lanAuthority, contains('SyncDeviceAccessStore.isWipePending(deviceId)'));
   });
 }
