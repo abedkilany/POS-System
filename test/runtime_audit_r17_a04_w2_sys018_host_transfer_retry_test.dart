@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,49 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('concurrent and reopened Host transfer request reuses one intent', () async {
+    final file = File(
+      '${Directory.systemTemp.path}/sys018-host-request-${DateTime.now().microsecondsSinceEpoch}.sqlite',
+    );
+    var fixture = await M03Fixture.open(
+      file: file,
+      role: DeviceRole.client,
+      syncMode: SyncMode.lanOnly,
+    );
+    addTearDown(() async {
+      await fixture.close();
+      if (file.existsSync()) await file.delete();
+    });
+    const reason = 'R18 one Host transfer request intent';
+
+    await Future.wait(<Future<void>>[
+      fixture.store.sync.requestHostTransfer(reason: reason),
+      fixture.store.sync.requestHostTransfer(reason: reason),
+    ]);
+    final first = fixture.store.sync.pendingHostTransferRequest!;
+    final firstRequestId = first['requestId'] as String;
+    expect(first['status'], 'pending');
+    final firstEvents = await fixture.database.customSelect(
+      "SELECT id FROM sync_events WHERE entity_type = 'host_transfer' AND operation = 'request'",
+    ).get();
+    expect(firstEvents, hasLength(1));
+
+    await fixture.close();
+    fixture = await M03Fixture.open(
+      file: file,
+      role: DeviceRole.client,
+      syncMode: SyncMode.lanOnly,
+    );
+    await fixture.store.sync.requestHostTransfer(reason: reason);
+    final reopened = fixture.store.sync.pendingHostTransferRequest!;
+    expect(reopened['requestId'], firstRequestId);
+    expect(reopened['status'], 'pending');
+    final reopenedEvents = await fixture.database.customSelect(
+      "SELECT id FROM sync_events WHERE entity_type = 'host_transfer' AND operation = 'request'",
+    ).get();
+    expect(reopenedEvents, hasLength(1));
+  });
 
   testWidgets('replaying Settings host-transfer request keeps one intent', (
     tester,
