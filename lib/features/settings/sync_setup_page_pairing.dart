@@ -180,10 +180,35 @@ extension _SyncSetupPairing on _SyncSetupPageState {
                 peerDeviceId: '',
                 setupComplete: false,
               );
+        final db = SqliteMigrationManager.database;
+        if (db == null) {
+          throw StateError(
+            'Cannot restore Direct pairing preimages atomically without SQLite.',
+          );
+        }
+        // The provisional setup writes two independent keys. Restore both
+        // preimages in one SQLite transaction before updating live state, so
+        // a failure between writes cannot leave a mixed identity/settings pair.
+        await db.transaction(() async {
+          await BusinessSqliteStore.saveKeyJson(
+            db,
+            'app_identity_v1',
+            jsonEncode(previousIdentity.toJson()),
+          );
+          await BusinessSqliteStore.saveKeyJson(
+            db,
+            DirectSyncSettings.storageKey,
+            jsonEncode(restoreSettings.toJson()),
+          );
+        });
         await restoreSettings.save();
         await widget.store.runtime.updateIdentityDuringSetup(previousIdentity);
         SyncDiagnosticsLog.add(
-            '[DIRECT_PAIRING] provisional bootstrap rolled back after failed snapshot');
+          '[DIRECT_PAIRING] provisional bootstrap restored local preimages; '
+          'remote claim pending reconciliation '
+          'store=${previousIdentity.storeId} branch=${previousIdentity.branchId} '
+          'device=${previousIdentity.deviceId}',
+        );
       } catch (rollbackError) {
         SyncDiagnosticsLog.add(
             '[DIRECT_PAIRING] provisional bootstrap rollback failed=$rollbackError');

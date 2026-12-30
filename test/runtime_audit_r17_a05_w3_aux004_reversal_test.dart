@@ -4,11 +4,13 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/sensitive_action.dart';
+import 'package:ventio/models/product.dart';
 
-import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 const _productId = 'r17-a05-w3-aux004-reload-product';
+const _liveProductId = 'r17-a05-w3-aux004-live-product';
 
 Future<List<Map<String, Object?>>> _rows(
   String sql, [
@@ -21,12 +23,18 @@ Future<List<Map<String, Object?>>> _rows(
 }
 
 void main() {
-  tearDown(support.shutdownPhase5SqliteStoreForTesting);
-
   test(
     'R17-A05-W3-04 AUX-004 reload recovers the persisted tombstone and history',
     () async {
-      final store = await support.readyPhase5SqliteStore();
+      final fixture = await M03Fixture.open(role: DeviceRole.host);
+      final store = fixture.store;
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.backupRestore,
+          password: M03Fixture.ownerPassword,
+        ),
+        isTrue,
+      );
       await store.catalog.addOrUpdateProduct(
         support.phase5Product(
           id: _productId,
@@ -90,6 +98,18 @@ void main() {
       );
       expect(store.recovery.validateBackupJson(backupJson).isValid, isTrue);
 
+      await store.catalog.addOrUpdateProduct(
+        Product(
+          id: _liveProductId,
+          code: 'R17-A05-W3-LIVE',
+          name: 'Still live after cleanup',
+          price: 9,
+          cost: 3,
+          stock: 2,
+          category: 'Audit',
+        ),
+      );
+
       // Recovery uses the attributable pre-cleanup backup. Cleanup itself has
       // no arbitrary undelete operation and does not rewrite sync history.
       await store.recovery.importBackupJson(backupJson);
@@ -98,6 +118,17 @@ void main() {
       );
       expect(recovered.isDeleted, isTrue);
       expect(recovered.deletedAt?.toIso8601String(), exactTombstone);
+      expect(
+        store.catalog.products.any((product) => product.id == _liveProductId),
+        isTrue,
+      );
+      expect(
+        await _rows(
+          'SELECT id FROM products WHERE id = ?',
+          const <Variable<Object>>[Variable<String>(_liveProductId)],
+        ),
+        hasLength(1),
+      );
       expect(
         await _rows(
           'SELECT id, deleted_at FROM products WHERE id = ?',

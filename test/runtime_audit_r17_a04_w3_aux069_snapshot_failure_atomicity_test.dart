@@ -301,6 +301,14 @@ void main() {
       );
       expect(registeredDevices, hasLength(1),
           reason: 'the successful remote claim has no compensation route');
+      expect(registeredDevices.values.single,
+          'r17-w3-aux069-provisional-token');
+      expect(
+        SyncDiagnosticsLog.lines.value.any(
+          (line) => line.contains('remote claim pending reconciliation'),
+        ),
+        isTrue,
+      );
     },
   );
 }

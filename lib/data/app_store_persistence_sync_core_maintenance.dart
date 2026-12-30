@@ -316,39 +316,41 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
       };
       final db = SqliteMigrationManager.database;
       try {
-        if (db != null) {
-          final createdAt = DateTime.now().toUtc();
-          final backupJson = beforeCleanupBackup;
-          if (backupJson == null) {
-            throw StateError(
-              'Tombstone cleanup cannot delete records without a verified backup.',
+        if (db == null) {
+          throw StateError(
+            'Tombstone cleanup requires SQLite for an atomic physical purge.',
+          );
+        }
+        final createdAt = DateTime.now().toUtc();
+        final backupJson = beforeCleanupBackup;
+        if (backupJson == null) {
+          throw StateError(
+            'Tombstone cleanup cannot delete records without a verified backup.',
+          );
+        }
+        final backupReceipt = jsonEncode(<String, Object?>{
+          'version': 1,
+          'createdAt': createdAt.toIso8601String(),
+          'storeId': appIdentity.storeId,
+          'branchId': appIdentity.branchId,
+          'sha256': sha256.convert(utf8.encode(backupJson)).toString(),
+          'entityIds': deletions.values.expand((ids) => ids).toList()..sort(),
+          'backupJson': backupJson,
+        });
+        await db.transaction(() async {
+          await BusinessSqliteStore.saveKeyJson(
+            db,
+            'tombstone_cleanup_verified_backup_v1',
+            backupReceipt,
+          );
+          for (final entry in deletions.entries) {
+            await BusinessSqliteStore.deleteEntityIds(
+              db,
+              entry.key,
+              entry.value,
             );
           }
-          final backupReceipt = jsonEncode(<String, Object?>{
-            'version': 1,
-            'createdAt': createdAt.toIso8601String(),
-            'storeId': appIdentity.storeId,
-            'branchId': appIdentity.branchId,
-            'sha256': sha256.convert(utf8.encode(backupJson)).toString(),
-            'entityIds': deletions.values.expand((ids) => ids).toList()
-              ..sort(),
-            'backupJson': backupJson,
-          });
-          await db.transaction(() async {
-            await BusinessSqliteStore.saveKeyJson(
-              db,
-              'tombstone_cleanup_verified_backup_v1',
-              backupReceipt,
-            );
-            for (final entry in deletions.entries) {
-              await BusinessSqliteStore.deleteEntityIds(
-                db,
-                entry.key,
-                entry.value,
-              );
-            }
-          });
-        }
+        });
       } catch (_) {
         _products
           ..clear()

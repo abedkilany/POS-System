@@ -8,6 +8,8 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/services/direct_sync_settings.dart';
+import '../../core/storage/sqlite/business_sqlite_store.dart';
+import '../../core/storage/sqlite/sqlite_migration_manager.dart';
 import '../../core/services/lan_sync_service.dart';
 import '../../core/sync_unified/sync_unified.dart';
 import '../../core/services/sync_diagnostics_log.dart';
