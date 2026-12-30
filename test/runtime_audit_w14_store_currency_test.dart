@@ -723,10 +723,22 @@ void main() {
     'AUD-T01C-W14-SET-001-RI-01 AUD-T01C-W14-SET-001-S-01 replaying setup identity keeps the same effective identity',
     () async {
       final store = await support.readyPhase5SqliteStore();
+      await store.sync.ensureLoaded();
+      final database = SqliteMigrationManager.database!;
+      Future<List<Map<String, Object?>>> rows(String table) async =>
+          (await database.customSelect('SELECT * FROM $table ORDER BY rowid').get())
+              .map((row) => row.data)
+              .toList();
+      final beforeEvents = await rows('sync_events');
+      final beforeQueue = await rows('sync_queue');
+      final beforePending = await rows('pending_sync_changes');
+      final beforeSequence = store.sync.sequence;
+      final beforeOutbox = store.sync.changes.map((row) => row.toJson()).toList();
       final requested = store.runtime.identity.copyWith(
         storeId: 'audit-w14-replayed-identity',
         branchId: 'main',
         deviceToken: 'audit-w14-stable-token',
+        deviceName: 'W14 device-local setup name',
       );
 
       await store.runtime.updateIdentityDuringSetup(requested);
@@ -736,8 +748,18 @@ void main() {
       expect(store.runtime.identity.storeId, 'audit-w14-replayed-identity');
       expect(store.runtime.identity.branchId, 'main');
       expect(store.runtime.identity.deviceToken, 'audit-w14-stable-token');
-      expect(store.sync.changes.where((item) => item.entityType == 'app_identity'),
-          isEmpty);
+      expect(store.runtime.identity.deviceName, 'W14 device-local setup name');
+      expect(store.runtime.identity.deviceRole, requested.deviceRole);
+      expect(store.runtime.identity.activeSyncTransportNormalized,
+          requested.activeSyncTransportNormalized);
+      expect(await rows('sync_events'), beforeEvents);
+      expect(await rows('sync_queue'), beforeQueue);
+      expect(await rows('pending_sync_changes'), beforePending);
+      expect(store.sync.sequence, beforeSequence);
+      expect(store.sync.changes.map((row) => row.toJson()).toList(), beforeOutbox);
+      final outgoing = store.sync.exportChangesJson();
+      expect(outgoing, isNot(contains('audit-w14-stable-token')));
+      expect(outgoing, isNot(contains('W14 device-local setup name')));
     },
   );
 
