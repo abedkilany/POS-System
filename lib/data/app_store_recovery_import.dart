@@ -20,6 +20,86 @@ Map<String, Map<String, dynamic>> _backupRestoreIntentReceipts() {
   return <String, Map<String, dynamic>>{};
 }
 
+Future<Map<String, Map<String, dynamic>>> _backupRestoreIntentReceiptsFromSqlite(
+  VentioDriftDatabase db,
+) async {
+  final row = await db.customSelect(
+    'SELECT value FROM local_key_values WHERE key = ?',
+    variables: <Variable<Object>>[
+      const Variable<String>(_backupRestoreIntentReceiptsKey),
+    ],
+  ).getSingleOrNull();
+  if (row == null) return <String, Map<String, dynamic>>{};
+  try {
+    final decoded = jsonDecode(row.read<String>('value'));
+    if (decoded is Map) {
+      return <String, Map<String, dynamic>>{
+        for (final entry in decoded.entries)
+          if (entry.value is Map)
+            entry.key.toString(): Map<String, dynamic>.from(entry.value as Map),
+      };
+    }
+  } catch (_) {
+    return <String, Map<String, dynamic>>{};
+  }
+  return <String, Map<String, dynamic>>{};
+}
+
+Future<Map<String, dynamic>?> _backupRestoreReceiptFromSqlite(
+  VentioDriftDatabase db,
+  String intentId,
+) async {
+  return (await _backupRestoreIntentReceiptsFromSqlite(db))[intentId];
+}
+
+Future<String> _backupRestoreSqliteScalar(
+  VentioDriftDatabase db,
+  String key,
+) async {
+  final row = await db.customSelect(
+    'SELECT value FROM local_key_values WHERE key = ?',
+    variables: <Variable<Object>>[Variable<String>(key)],
+  ).getSingleOrNull();
+  return row?.read<String>('value') ?? '';
+}
+
+Future<void> _validateBackupRestoreReceiptScope(
+  VentioDriftDatabase db,
+  AppStore store,
+  Map<String, dynamic> receipt,
+) async {
+  final currentScope = <String, String>{
+    'storeId': store.appIdentity.storeId,
+    'branchId': store.appIdentity.branchId,
+    'deviceId': store.deviceId,
+    'deviceRole': store.appIdentity.deviceRole.name,
+    'actorId': store.security.activeUser?.id ?? '',
+  };
+  for (final entry in currentScope.entries) {
+    if (receipt[entry.key]?.toString() != entry.value) {
+      throw StateError(
+        'Restore intent scope mismatch for ${entry.key}.',
+      );
+    }
+  }
+  final expectedGeneration = receipt['snapshotGeneration']?.toString() ?? '';
+  final expectedCommand = receipt['restoreCommandId']?.toString() ?? '';
+  if (expectedGeneration.isNotEmpty || expectedCommand.isNotEmpty) {
+    final activeGeneration = await _backupRestoreSqliteScalar(
+      db,
+      AppStore._hostSnapshotGenerationKey,
+    );
+    final activeCommand = await _backupRestoreSqliteScalar(
+      db,
+      AppStore._hostRestoreCommandIdKey,
+    );
+    if (activeGeneration != expectedGeneration ||
+        activeCommand != expectedCommand) {
+      throw StateError('Restore intent was superseded by a newer restore.');
+    }
+  }
+}
+
 String _backupRestoreFingerprint(String rawJson, Set<String>? selectedSections) {
   List<String>? sections;
   if (selectedSections != null) {
@@ -41,6 +121,7 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
     if (store.appIdentity.isClient) {
       throw StateError('Import Backup is only available on the Host device.');
     }
+    final restoreActorId = store.security.activeUser?.id ?? '';
     final stableRestoreIntentId = restoreIntentId?.trim() ?? '';
     if (stableRestoreIntentId.isNotEmpty && stableRestoreIntentId.length > 128) {
       throw ArgumentError('Invalid restore intent ID.');
@@ -61,16 +142,42 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
     final pendingRestoreIntent = stableRestoreIntentId.isEmpty
         ? null
         : LocalDatabaseService.getString(BackupRestoreIntentService.pendingKey);
-    final completedRestoreReceiptsBeforeImport =
-        _backupRestoreIntentReceipts();
-    if (stableRestoreIntentId.isNotEmpty) {
-      final receipt = _backupRestoreIntentReceipts()[stableRestoreIntentId];
-      if (receipt != null) {
-        if (receipt['fingerprint'] != restoreFingerprint) {
+    if (stableRestoreIntentId.isNotEmpty &&
+        pendingRestoreIntent != null &&
+        pendingRestoreIntent.isNotEmpty) {
+      try {
+        final pending = jsonDecode(pendingRestoreIntent) as Map<String, dynamic>;
+        if (pending['id']?.toString().trim() != stableRestoreIntentId ||
+            pending['fingerprint'] != restoreFingerprint) {
           throw StateError(
-            'Restore intent ID was already used for another selection.',
+            'Restore intent does not match the pending archive selection.',
           );
         }
+      } on StateError {
+        rethrow;
+      } catch (_) {
+        throw StateError('Pending restore intent metadata is malformed.');
+      }
+    }
+    if (stableRestoreIntentId.isNotEmpty) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('SQLite database is not initialized.');
+      final receipt = await db.transaction(() async {
+        final stored = await _backupRestoreReceiptFromSqlite(
+          db,
+          stableRestoreIntentId,
+        );
+        if (stored != null) {
+          if (stored['fingerprint'] != restoreFingerprint) {
+            throw StateError(
+              'Restore intent ID was already used for another selection.',
+            );
+          }
+          await _validateBackupRestoreReceiptScope(db, store, stored);
+        }
+        return stored;
+      });
+      if (receipt != null) {
         await store._ensureSyncDataLoaded();
         final commandId = receipt['restoreCommandId']?.toString() ?? '';
         if (store.appIdentity.isHost &&
@@ -91,7 +198,7 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
               'restoredAt': receipt['completedAt'],
               'snapshotGeneration': receipt['snapshotGeneration'],
               'restoreGeneration': receipt['snapshotGeneration'],
-              'reason': 'manual_backup_import',
+              'reason': receipt['reason'] ?? 'manual_backup_import',
               'storeId': receipt['storeId'],
               'branchId': receipt['branchId'],
             },
@@ -164,20 +271,27 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
     var duplicateRestoreIntent = false;
     var intentRestoreGeneration = '';
     var intentRestoreCommandId = '';
+    var completedRestoreReceiptsBeforeImport =
+        <String, Map<String, dynamic>>{};
 
     await StartupTimingService.measure(
       'backup_import.direct_to_sqlite',
       () async {
         await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+          final db = SqliteMigrationManager.database;
+          if (db == null) throw StateError('SQLite database is not initialized.');
+          completedRestoreReceiptsBeforeImport =
+              await _backupRestoreIntentReceiptsFromSqlite(db);
           if (stableRestoreIntentId.isNotEmpty) {
             final receipt =
-                _backupRestoreIntentReceipts()[stableRestoreIntentId];
+                completedRestoreReceiptsBeforeImport[stableRestoreIntentId];
             if (receipt != null) {
               if (receipt['fingerprint'] != restoreFingerprint) {
                 throw StateError(
                   'Restore intent ID was already used for another selection.',
                 );
               }
+              await _validateBackupRestoreReceiptScope(db, store, receipt);
               duplicateRestoreIntent = true;
               return;
             }
@@ -563,8 +677,14 @@ extension _AppStoreRecoveryImport on AppStoreRecoveryService {
               'publicationState': store.appIdentity.isHost
                   ? 'local_ready'
                   : 'local_committed',
+              'reason': restoreFullDeviceBackup
+                  ? 'manual_full_device_backup_import'
+                  : 'manual_backup_import',
               'storeId': store.appIdentity.storeId,
               'branchId': store.appIdentity.branchId,
+              'deviceId': store.deviceId,
+              'deviceRole': store.appIdentity.deviceRole.name,
+              'actorId': restoreActorId,
               'completedAt': DateTime.now().toUtc().toIso8601String(),
             };
             await LocalDatabaseService.setString(
