@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 38
+
+**3,418 / 3,426 applicable accepted as static evidence (99.7665%). 8 open (6 PARTIAL, 2 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH38.csv), [open routing](R18_OPEN_ROUTING_BATCH38.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- Atomic rollback of failed Direct bootstrap and scoped branch pull
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 central resumption — Batch 37
 
 **3,417 / 3,426 applicable accepted as static evidence (99.7373%). 9 open (7 PARTIAL, 2 MISSING).** Execution remains `NOT_RUN`.
