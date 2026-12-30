@@ -148,7 +148,13 @@ class WindowsReleaseCatalogService {
       return WindowsReleaseDispatch.rejected;
     }
     final handler = dispatch;
-    if (handler != null) return handler(uri, filename);
+    if (handler != null) {
+      try {
+        return handler(uri, filename);
+      } catch (_) {
+        return WindowsReleaseDispatch.unknown;
+      }
+    }
     try {
       html.AnchorElement(href: uri.toString())
         ..download = filename
