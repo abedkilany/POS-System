@@ -30,7 +30,8 @@ class PrintIntentReceiptService {
 
   /// Reuses identity for the immutable action scope. The receipt separately
   /// binds the payload fingerprint, so changed content fails closed until an
-  /// explicit fresh intent is requested.
+  /// explicit fresh intent is requested. Accepted commands retain their
+  /// identity so reopening the caller can offer an explicit new print.
   static Future<String> requestId({
     required Map<String, String> scope,
     required String fingerprint,
@@ -83,6 +84,37 @@ class PrintIntentReceiptService {
     await preferences.remove(key);
   }
 
+  static bool isAccepted({
+    required Map<String, String> scope,
+    required String requestId,
+    required String fingerprint,
+  }) =>
+      _matchingState(_receiptKey(scope, requestId.trim()), fingerprint) ==
+      'accepted';
+
+  static String _receiptKey(Map<String, String> scope, String cleanRequestId) {
+    final canonicalScope = jsonEncode(<Object?>[
+      for (final key in scope.keys.toList()..sort()) <String>[key, scope[key]!],
+      cleanRequestId,
+    ]);
+    return
+        'print_dispatch_receipt_v1_${sha256.convert(utf8.encode(canonicalScope))}';
+  }
+
+  static String? _matchingState(String key, String fingerprint) {
+    final raw = LocalDatabaseService.getString(key);
+    if (raw == null) return null;
+    try {
+      final receipt = jsonDecode(raw) as Map<String, dynamic>;
+      if (receipt['version'] == 1 && receipt['fingerprint'] == fingerprint) {
+        return receipt['state'] as String? ?? 'unknown';
+      }
+    } catch (_) {
+      // Corrupt receipts leave dispatch outcome uncertain.
+    }
+    return 'unknown';
+  }
+
   static Future<PrintDispatchOutcome> dispatch({
     required Map<String, String> scope,
     required String requestId,
@@ -93,13 +125,7 @@ class PrintIntentReceiptService {
     if (cleanRequestId.isEmpty) {
       throw ArgumentError.value(requestId, 'requestId', 'Must not be empty.');
     }
-    final canonicalScope = jsonEncode(<Object?>[
-      for (final key in scope.keys.toList()..sort()) <String>[key, scope[key]!],
-      cleanRequestId,
-    ]);
-    final receiptKey =
-        'print_dispatch_receipt_v1_${sha256.convert(utf8.encode(canonicalScope))}';
-    final requestScopeKey = _scopeKey(scope);
+    final receiptKey = _receiptKey(scope, cleanRequestId);
     final pending = _pendingDispatches[receiptKey];
     if (pending != null) {
       if (_pendingDispatchFingerprints[receiptKey] != fingerprint) {
@@ -111,8 +137,6 @@ class PrintIntentReceiptService {
     final operation = _dispatchWithReceipt(
       receiptKey: receiptKey,
       fingerprint: fingerprint,
-      requestScopeKey: requestScopeKey,
-      requestId: cleanRequestId,
       send: send,
     );
     _pendingDispatches[receiptKey] = operation;
@@ -129,31 +153,13 @@ class PrintIntentReceiptService {
   static Future<PrintDispatchOutcome> _dispatchWithReceipt({
     required String receiptKey,
     required String fingerprint,
-    required String requestScopeKey,
-    required String requestId,
     required Future<PrintDispatchOutcome> Function() send,
   }) async {
-    final persisted = LocalDatabaseService.getString(receiptKey);
-    if (persisted != null) {
-      Map<String, dynamic> decoded;
-      try {
-        decoded = jsonDecode(persisted) as Map<String, dynamic>;
-      } catch (_) {
-        return PrintDispatchOutcome.unknown;
-      }
-      if (decoded['version'] != 1 || decoded['fingerprint'] != fingerprint) {
-        return PrintDispatchOutcome.unknown;
-      }
-      switch (decoded['state']) {
-        case 'accepted':
-          await _clearRequestIdByKey(requestScopeKey, requestId);
-          return PrintDispatchOutcome.accepted;
-        case 'dispatching':
-        case 'unknown':
-          return PrintDispatchOutcome.unknown;
-        default:
-          return PrintDispatchOutcome.unknown;
-      }
+    final state = _matchingState(receiptKey, fingerprint);
+    if (state != null) {
+      return state == 'accepted'
+          ? PrintDispatchOutcome.accepted
+          : PrintDispatchOutcome.unknown;
     }
 
     try {
@@ -172,9 +178,6 @@ class PrintIntentReceiptService {
         fingerprint,
         outcome == PrintDispatchOutcome.accepted ? 'accepted' : 'unknown',
       );
-      if (outcome == PrintDispatchOutcome.accepted) {
-        await _clearRequestIdByKey(requestScopeKey, requestId);
-      }
       return outcome;
     } on PrintDispatchUnknown {
       await _writeUnknownReceipt(receiptKey, fingerprint);
@@ -224,14 +227,4 @@ class PrintIntentReceiptService {
 
   static String _newRequestId() =>
       'print-${DateTime.now().microsecondsSinceEpoch}-${_random.nextInt(1 << 32).toRadixString(16)}';
-
-  static Future<void> _clearRequestIdByKey(
-    String key,
-    String expectedRequestId,
-  ) async {
-    final preferences = await SharedPreferences.getInstance();
-    if (preferences.getString(key) == expectedRequestId) {
-      await preferences.remove(key);
-    }
-  }
 }
