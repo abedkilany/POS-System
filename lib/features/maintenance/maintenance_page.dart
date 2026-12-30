@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/services/backup_download_service.dart';
 import '../../core/services/windows_release_catalog.dart';
+import '../../core/services/windows_release_handoff_receipt_service.dart';
 import '../../core/services/windows_release_validation.dart';
 import '../../core/services/page_timing_scope.dart';
 import 'package:ventio/core/contracts/application_session.dart';

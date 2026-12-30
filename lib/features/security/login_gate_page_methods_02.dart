@@ -327,7 +327,7 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                         title: Text(item.name),
                         subtitle: Text(_releaseSubtitle(tr, item)),
                         trailing: FilledButton.icon(
-                          onPressed: () {
+                          onPressed: () async {
                             if (!_canDispatchWindowsRelease()) {
                               _showWindowsReleaseAccessDenied(tr);
                               return;
@@ -351,6 +351,22 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                               return;
                             }
                             final dispatch = releaseCatalog.download(item);
+                            if (dispatch == WindowsReleaseDispatch.accepted) {
+                              try {
+                                await WindowsReleaseHandoffReceiptService
+                                    .recordAccepted(item);
+                              } catch (_) {
+                                if (!mounted) return;
+                                ScaffoldMessenger.of(this.context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Download request was accepted, but its receipt could not be saved.',
+                                    ),
+                                  ),
+                                );
+                              }
+                              return;
+                            }
                             if (dispatch != WindowsReleaseDispatch.accepted &&
                                 mounted) {
                               final message =
