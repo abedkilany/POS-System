@@ -43,6 +43,26 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'fixture marker failure'); END;
       ''');
 
+      var overlapStarted = false;
+      Future<void>? overlap;
+      void overlapDueBackup() {
+        if (overlapStarted || !LocalAutoBackupService.status.value.isRunning) {
+          return;
+        }
+        overlapStarted = true;
+        // The mounted after-login callback owns the first invocation. Enter a
+        // second valid due request while its write is in progress; the service
+        // must coalesce it instead of producing another daily artifact.
+        overlap = LocalAutoBackupService.runDueBackup(
+          fixture.store,
+          now: dueAt,
+        );
+      }
+
+      LocalAutoBackupService.status.addListener(overlapDueBackup);
+      addTearDown(() =>
+          LocalAutoBackupService.status.removeListener(overlapDueBackup));
+
       Future<void> mountAndAdvance() async {
         await tester.pumpWidget(VentioApp(
           store: fixture.store,
@@ -58,6 +78,9 @@ void main() {
       }
 
       await mountAndAdvance();
+      LocalAutoBackupService.status.removeListener(overlapDueBackup);
+      await overlap;
+      expect(overlapStarted, isTrue);
       final artifact = File(
         '${root.path}${Platform.pathSeparator}Daily${Platform.pathSeparator}'
         'ventio_daily_2026_02_12.vtb',
