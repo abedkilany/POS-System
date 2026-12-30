@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/app.dart';
@@ -9,6 +10,19 @@ import 'package:ventio/core/services/local_auto_backup_service.dart';
 import 'package:ventio/core/services/startup_timing_service.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
+
+Future<String?> _readBackupMarker(M03Fixture fixture, String table) async {
+  final tableName = switch (table) {
+    'settings' => 'settings',
+    'local_key_values' => 'local_key_values',
+    _ => throw ArgumentError.value(table, 'table'),
+  };
+  final rows = await fixture.database.customSelect(
+    'SELECT value FROM $tableName '
+    "WHERE key = 'local_auto_backup_last_success_v1'",
+  ).get();
+  return rows.isEmpty ? null : rows.single.read<String>('value');
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -46,6 +60,16 @@ void main() {
             monthlyCount: 3,
           ),
         ),
+      );
+      expect(
+        await tester.runAsync(() => _readBackupMarker(fixture, 'settings')),
+        isNull,
+      );
+      expect(
+        await tester.runAsync(
+          () => _readBackupMarker(fixture, 'local_key_values'),
+        ),
+        isNull,
       );
       await tester.runAsync(
         () => fixture.database.customStatement('''
@@ -89,24 +113,26 @@ void main() {
       }
 
       Future<void> waitForBackupAttemptCount(int count) async {
-        final observed = await tester.runAsync(() async {
-          final timer = Stopwatch()..start();
-          while (timer.elapsed < const Duration(seconds: 5)) {
-            final attempts = StartupTimingService.snapshot()
-                .where((record) =>
-                    record.label ==
-                    'ventio_app.run_local_backup_after_login')
-                .length;
-            if (attempts >= count) return attempts;
-            await Future<void>.delayed(const Duration(milliseconds: 10));
+        for (var attempt = 0; attempt < 500; attempt++) {
+          final observed = StartupTimingService.snapshot()
+              .where((record) =>
+                  record.label == 'ventio_app.run_local_backup_after_login')
+              .length;
+          if (observed >= count) {
+            expect(observed, count);
+            return;
           }
-          throw StateError('After-login backup callback did not complete.');
-        });
-        expect(observed, count);
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+          );
+          await tester.pump(const Duration(milliseconds: 10));
+        }
+        throw StateError('After-login backup callback did not complete.');
       }
 
       await mountAndAdvance();
       await waitForBackupAttemptCount(priorBackupAttemptCount + 1);
+      await tester.pump(const Duration(seconds: 5));
       LocalAutoBackupService.status.removeListener(overlapDueBackup);
       await overlap;
       expect(overlapStarted, isTrue);
@@ -116,6 +142,16 @@ void main() {
       );
       expect(await tester.runAsync(artifact.exists), isTrue);
       expect(LocalAutoBackupService.lastSuccessAt(), isNull);
+      expect(
+        await tester.runAsync(() => _readBackupMarker(fixture, 'settings')),
+        isNull,
+      );
+      expect(
+        await tester.runAsync(
+          () => _readBackupMarker(fixture, 'local_key_values'),
+        ),
+        isNull,
+      );
       final firstBytes = (await tester.runAsync(artifact.readAsBytes))!;
       final firstArchive = ZipDecoder().decodeBytes(firstBytes, verify: true);
       final encrypted = fixture.store.recovery
@@ -144,8 +180,19 @@ void main() {
       ))!;
       await mountAndAdvance();
       await waitForBackupAttemptCount(priorBackupAttemptCount + 2);
+      await tester.pump(const Duration(seconds: 5));
 
       expect(LocalAutoBackupService.lastSuccessAt(), dueAt);
+      expect(
+        await tester.runAsync(() => _readBackupMarker(fixture, 'settings')),
+        dueAt.toIso8601String(),
+      );
+      expect(
+        await tester.runAsync(
+          () => _readBackupMarker(fixture, 'local_key_values'),
+        ),
+        dueAt.toIso8601String(),
+      );
       expect(await tester.runAsync(artifact.readAsBytes), firstBytes);
       expect(
         await tester.runAsync(() =>
