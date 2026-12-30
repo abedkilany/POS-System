@@ -46,7 +46,7 @@ void main() {
 
       final store = await support.readyPhase5SqliteStore();
       await store.commerce.addOrUpdateSupplier(
-        const Supplier(
+        Supplier(
           id: _supplierId,
           name: 'A02 retry supplier',
           phone: '',

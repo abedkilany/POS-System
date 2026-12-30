@@ -517,7 +517,16 @@ void main() {
       await tester.pumpWidget(_productsHost(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+      Future<Map<String, List<Map<String, Object?>>>> physicalPreimage() async => {
+        for (final table in [
+          'products', 'product_prices', 'product_price_history', 'product_costs',
+          'costing_method_history', 'sync_events', 'pending_sync_changes', 'sync_queue',
+        ])
+          table: (await db.customSelect('SELECT * FROM $table ORDER BY rowid').get())
+              .map((row) => row.data).toList(),
+      };
       final before = await durableState();
+      final rowsBefore = await physicalPreimage();
       final cachedIdsBefore = store.catalog.products.map((item) => item.id).toSet();
 
       await db.customStatement('''
@@ -575,12 +584,29 @@ void main() {
       }
 
       expect(await durableState(), before);
-      expect(
-        store.catalog.products.map((item) => item.id).toSet(),
-        cachedIdsBefore,
-      );
+      expect(await physicalPreimage(), rowsBefore);
+      expect(store.catalog.products.map((item) => item.id).toSet(), cachedIdsBefore);
+      expect(find.textContaining('audit mounted derived write failure'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
+      await tester.pump(const Duration(seconds: 5));
+      await db.customStatement("""
+        CREATE TEMP TRIGGER audit_product_form_event_failure
+        BEFORE INSERT ON main.sync_events
+        WHEN NEW.entity_type = 'product' AND NEW.entity_id IN (
+          SELECT id FROM products WHERE name = 'A02 mounted product'
+        )
+        BEGIN SELECT RAISE(ABORT, 'audit mounted product event failure'); END
+      """);
+      try {
+        await submitProductForm();
+        expect(find.textContaining('audit mounted product event failure'), findsOneWidget);
+        expect(await physicalPreimage(), rowsBefore);
+        expect(store.catalog.products.map((item) => item.id).toSet(), cachedIdsBefore);
+      } finally {
+        await db.customStatement('DROP TRIGGER audit_product_form_event_failure');
+      }
+      await tester.pump(const Duration(seconds: 5));
       await submitProductForm();
       final created = await db.customSelect(
         "SELECT id FROM products WHERE name = 'A02 mounted product' AND deleted_at = ''",

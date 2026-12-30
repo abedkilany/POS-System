@@ -29,12 +29,6 @@ Widget _salesHost(AppStore store, {SerializedQuickProductPagesWriter? writer}) =
       home: SalesPage(store: store, quickProductPagesWriter: writer),
     );
 
-Future<int> _tableCount(String table) async =>
-    (await SqliteMigrationManager.database!
-            .customSelect('SELECT COUNT(*) AS count FROM $table')
-            .getSingle())
-        .read<int>('count');
-
 List<Map<String, dynamic>> _storedPages(String raw) {
   final decoded = jsonDecode(raw);
   final rows = decoded is Map && decoded['version'] == 2
@@ -61,13 +55,10 @@ void main() {
       const initial =
           '[{"name":"Initial page","slots":[{"productId":null,"shortName":null}]}]';
       await LocalDatabaseService.setString(_quickPagesKey, initial);
-      final writer = SerializedQuickProductPagesWriter(
-        (snapshot) => LocalDatabaseService.setString(_quickPagesKey, snapshot),
-        readRevision: () =>
-            SerializedQuickProductPagesWriter.revisionFromStoredSnapshot(
-                LocalDatabaseService.getString(_quickPagesKey)),
-        encodeSnapshot: SerializedQuickProductPagesWriter.encodeStoredSnapshot,
-      );
+      Future<String> readLayout() async =>
+          (await SqliteMigrationManager.database!.customSelect(
+            "SELECT value FROM settings WHERE key = '$_quickPagesKey'",
+          ).getSingle()).read<String>('value');
 
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),
@@ -79,10 +70,8 @@ void main() {
         ],
         supportedLocales: const [Locale('en'), Locale('ar')],
         home: Row(children: [
-          Expanded(
-              child: SalesPage(store: store, quickProductPagesWriter: writer)),
-          Expanded(
-              child: SalesPage(store: store, quickProductPagesWriter: writer)),
+          Expanded(child: SalesPage(store: store)),
+          Expanded(child: SalesPage(store: store)),
         ]),
       ));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -108,7 +97,7 @@ void main() {
       }
 
       await addPageAndSave(0);
-      final winningRaw = LocalDatabaseService.getString(_quickPagesKey)!;
+      final winningRaw = await readLayout();
       expect(
         SerializedQuickProductPagesWriter.revisionFromStoredSnapshot(
             winningRaw),
@@ -118,7 +107,8 @@ void main() {
 
       // The second mounted editor loaded revision 0 before the first save.
       await addPageAndSave(1);
-      final afterStaleSave = LocalDatabaseService.getString(_quickPagesKey)!;
+      final afterStaleSave = await readLayout();
+      expect(afterStaleSave, winningRaw);
       expect(
         SerializedQuickProductPagesWriter.revisionFromStoredSnapshot(
             afterStaleSave),
@@ -145,7 +135,7 @@ void main() {
             id: 'a02-sal015-barcode-product',
             code: 'A02-SAL015',
             name: 'Barcode draft probe',
-            stock: 0,
+            stock: 3,
           )
           .copyWith(barcode: barcode);
       await store.catalog.addOrUpdateProduct(product);
@@ -163,16 +153,16 @@ void main() {
           },
         ]),
       );
-      final before = <String, int>{
-        for (final table in <String>[
-          'sales',
-          'sale_items',
-          'stock_movements',
-          'cash_ledger_transactions',
-          'journal_entries',
+      final db = SqliteMigrationManager.database!;
+      Future<Map<String, List<Map<String, Object?>>>> postedRows() async => {
+        for (final table in [
+          'sales', 'sale_items', 'stock_movements', 'cash_ledger_transactions',
+          'journal_entries', 'journal_lines',
         ])
-          table: await _tableCount(table),
+          table: (await db.customSelect('SELECT * FROM $table ORDER BY rowid').get())
+              .map((row) => row.data).toList(),
       };
+      final before = await postedRows();
 
       final lookup =
           await LocalDatabaseService.findSaleBarcodeProductFromSqlite(barcode);
@@ -244,12 +234,10 @@ void main() {
       final afterQuickTile = jsonDecode(afterQuickTileRow.read<String>('value'))
           as Map<String, dynamic>;
       expect((afterQuickTile['items'] as List<dynamic>).single['quantity'], 3);
-      expect(
-        <String, int>{
-          for (final table in before.keys) table: await _tableCount(table),
-        },
-        before,
-      );
+      final finalLine = (afterQuickTile['items'] as List).single as Map;
+      expect(finalLine['productId'], product.id);
+      expect(finalLine['saleUnitId'], lookup['unitId']);
+      expect(await postedRows(), before);
       expect(tester.takeException(), isNull);
     },
   );
