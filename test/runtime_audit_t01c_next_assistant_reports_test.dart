@@ -260,7 +260,11 @@ void main() {
     expect(exportedText,
         contains('baseAmount ${sourceSale.effectiveBaseAmount}'));
     expect(exportedText, contains('Selected report product'));
-    expect(exportedText, contains('quantity 3'));
+    expect(
+      RegExp(r'"quantity"\s*:\s*3(?:\.0)?').hasMatch(exportedText),
+      isTrue,
+      reason: 'invoice items are JSON-encoded in the exported value cell',
+    );
     expect(exportedText, contains('grossAmount 36'));
     expect(exportedText, contains('USD'));
     expect(reportData['invoiceCount'], 1);

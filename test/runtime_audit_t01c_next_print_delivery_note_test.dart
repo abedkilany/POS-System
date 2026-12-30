@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -23,6 +24,8 @@ class _DeliveryNotePrintObserver extends PrintingPlatform {
   int calls = 0;
   bool accepted = true;
   Object? thrown;
+  Completer<void>? dispatchStarted;
+  Completer<bool>? finishDispatch;
   final outputs = <Uint8List>[];
 
   @override
@@ -41,6 +44,9 @@ class _DeliveryNotePrintObserver extends PrintingPlatform {
     final failure = thrown;
     if (failure != null) throw failure;
     outputs.add(await onLayout(format));
+    dispatchStarted?.complete();
+    final pending = finishDispatch;
+    if (pending != null) return pending.future;
     return accepted;
   }
 
@@ -123,26 +129,45 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       Finder printButton() => find.widgetWithText(TextButton, tr.text('print'));
+      observer.dispatchStarted = Completer<void>();
+      observer.finishDispatch = Completer<bool>();
       await tester.tap(printButton());
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+      await observer.dispatchStarted!.future;
+      expect(tester.widget<TextButton>(printButton()).onPressed, isNull);
+      await tester.tap(printButton(), warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 100));
       expect(observer.calls, 1);
+      observer.finishDispatch!.complete(false);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.textContaining('did not start printing'), findsOneWidget);
 
+      observer.dispatchStarted = null;
+      observer.finishDispatch = null;
       observer.accepted = true;
       await tester.tap(printButton());
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(observer.calls, 2,
           reason: 'a known pre-dispatch rejection leaves the same request retryable');
       expect(observer.outputs, hasLength(2));
-      expect(String.fromCharCodes(observer.outputs.single.take(5)), '%PDF-');
+      expect(String.fromCharCodes(observer.outputs.last.take(5)), '%PDF-');
 
       await tester.tap(printButton());
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 2,
+          reason: 'the accepted same intent is suppressed pending confirmation');
+      expect(find.text('Print again?'), findsOneWidget);
+      await tester.tap(find.text('Reprint'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(observer.calls, 3,
-          reason: 'a later print button action starts a fresh intent');
+          reason: 'explicit confirmation starts a new request identity');
 
       observer.thrown = StateError('printer response was lost');
       await tester.tap(printButton());
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 3);
+      expect(find.text('Print again?'), findsOneWidget);
+      await tester.tap(find.text('Reprint'));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(observer.calls, 4);
       expect(find.text('Reprint'), findsOneWidget);

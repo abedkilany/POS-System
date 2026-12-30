@@ -13,6 +13,7 @@ import 'runtime_audit_t01c_m03_fixture.dart' as m03;
 class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
   int fetches = 0;
   int dispatches = 0;
+  final dispatchedItems = <WindowsReleaseItem>[];
 
   @override
   Future<List<WindowsReleaseItem>> fetchReleases() async {
@@ -28,6 +29,7 @@ class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
   @override
   WindowsReleaseDispatch download(WindowsReleaseItem item) {
     dispatches++;
+    dispatchedItems.add(item);
     return WindowsReleaseDispatch.accepted;
   }
 }
@@ -64,6 +66,10 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(catalog.fetches, 1);
       expect(catalog.dispatches, 1);
+      expect(catalog.dispatchedItems, hasLength(1));
+      expect(catalog.dispatchedItems.single.name, 'VentioSetup-audit.exe');
+      expect(catalog.dispatchedItems.single.url,
+          'https://downloads.example.test/VentioSetup-audit.exe');
     },
   );
 
@@ -206,5 +212,24 @@ void main() {
     ).readAsStringSync();
     expect(source, contains('WindowsReleaseDispatch download'));
     expect(source, contains('WindowsReleaseDispatch.rejected'));
+  });
+
+  test('AUX-035 physical download and restart remain external-provider boundaries', () {
+    final web = File(
+      'lib/core/services/windows_release_catalog_web.dart',
+    ).readAsStringSync();
+    final maintenance = File(
+      'lib/features/maintenance/maintenance_page_split_02.dart',
+    ).readAsStringSync();
+    final downloadStart = maintenance.indexOf('Future<void> _showWindowsInstallerReleases()');
+    final downloadEnd = maintenance.indexOf('\n  Future<void> ', downloadStart + 1);
+    final downloadHandler = maintenance.substring(downloadStart, downloadEnd);
+
+    expect(web, contains('Returns accepted when the browser handoff was initiated'));
+    expect(web, contains('cannot observe completion or failure of the external byte transfer'));
+    expect(downloadHandler, contains('releaseCatalog.fetchReleases()'));
+    expect(downloadHandler, contains('releaseCatalog.download(item)'));
+    expect(downloadHandler, isNot(contains('LocalDatabaseService.')));
+    expect(downloadHandler, isNot(contains('ventio_update_download_record_v1')));
   });
 }
