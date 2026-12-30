@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/direct_peer_pairing_service.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/models/app_identity.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -102,6 +103,7 @@ void main() {
       final authoritySource =
           File('server_api/sync/pairing/create.js').readAsStringSync();
       expect(authoritySource, contains('idx_device_pairing_codes_request'));
+      expect(authoritySource, contains('device_pairing_code_requests'));
       expect(authoritySource, contains(r'request_id = ${requestId}'));
       expect(authoritySource, contains('and claimed_at is null'));
       expect(authoritySource,
@@ -118,7 +120,77 @@ void main() {
         settingsActions.indexOf('Future<void> _clearInvalidPendingChanges()'),
       );
       expect(createAction, contains('UnifiedSyncFactory.directEngine(widget.store)'));
-      expect(createAction, contains('.createPairingCode(ttlMinutes: _pairingCodeLifetime.inMinutes)'));
+      expect(createAction, contains('requestId: requestId'));
+      expect(createAction, contains("'direct_pairing_create_intent_v1'"));
+    },
+  );
+
+  test(
+    'SYS-022 Settings action retry reuses an ambiguous intent and starts fresh after success',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.host,
+        syncMode: SyncMode.directConnected,
+      );
+      addTearDown(fixture.close);
+      final requests = <http.Request>[];
+      final recordedCodes = <String, String>{};
+      final pairingService = DirectPeerPairingService(
+        fixture.store,
+        client: MockClient((request) async {
+          requests.add(request);
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          final requestId = body['requestId'] as String;
+          final code = recordedCodes.putIfAbsent(
+            requestId,
+            () => body['code'] as String,
+          );
+          if (requests.length == 1) {
+            throw const SocketException('controlled response lost after create');
+          }
+          return http.Response(
+            jsonEncode(<String, Object?>{
+              'ok': true,
+              'code': code,
+              'expiresAt': DateTime.utc(2032).toIso8601String(),
+              'storeId': fixture.store.runtime.identity.storeId,
+              'branchId': fixture.store.runtime.identity.branchId,
+              'hostDeviceId': fixture.store.runtime.identity.deviceId,
+            }),
+            200,
+            headers: const {'content-type': 'application/json'},
+          );
+        }),
+      );
+      addTearDown(pairingService.dispose);
+      const settings = DirectSyncSettings(
+        apiBaseUrl: 'https://sync.example.test',
+        peerDeviceId: '',
+        setupComplete: true,
+      );
+
+      final ambiguous = await pairingService.createPairingCode(settings);
+      expect(ambiguous.ok, isFalse);
+      final retry = await pairingService.createPairingCode(settings);
+      expect(retry.ok, isTrue);
+      expect(requests[0].body, isNot(requests[1].body));
+      final firstIntent =
+          (jsonDecode(requests[0].body) as Map<String, dynamic>)['requestId'];
+      final retriedIntent =
+          (jsonDecode(requests[1].body) as Map<String, dynamic>)['requestId'];
+      expect(retriedIntent, firstIntent);
+      expect(retry.code, recordedCodes[firstIntent]);
+      expect(
+        LocalDatabaseService.getString('direct_pairing_create_intent_v1'),
+        isNull,
+      );
+
+      final explicitlyNew = await pairingService.createPairingCode(settings);
+      expect(explicitlyNew.ok, isTrue);
+      final newIntent =
+          (jsonDecode(requests[2].body) as Map<String, dynamic>)['requestId'];
+      expect(newIntent, isNot(firstIntent));
+      expect(explicitlyNew.code, isNot(retry.code));
     },
   );
 }

@@ -24,6 +24,19 @@ create unique index if not exists idx_device_pairing_codes_request
 on device_pairing_codes (store_id, branch_id, host_device_id, transport, request_id)
 where request_id <> '';
 
+create table if not exists device_pairing_code_requests (
+  store_id text not null,
+  branch_id text not null,
+  host_device_id text not null,
+  transport text not null check (transport in ('lan', 'direct')),
+  request_id text not null,
+  status text not null check (status in ('active', 'expired', 'consumed')),
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (store_id, branch_id, host_device_id, transport, request_id)
+);
+
 alter table store_devices add column if not exists device_token text default '';
 alter table store_devices add column if not exists revoked boolean not null default false;
 alter table store_devices add column if not exists suspended boolean not null default false;

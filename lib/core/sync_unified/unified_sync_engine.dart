@@ -34,8 +34,14 @@ class UnifiedSyncEngine {
         onProgress: onProgress,
       );
 
-  Future<UnifiedPairingCodeResult> createPairingCode({int ttlMinutes = 5}) =>
-      transport.createPairingCode(ttlMinutes: ttlMinutes);
+  Future<UnifiedPairingCodeResult> createPairingCode({
+    int ttlMinutes = 5,
+    String? requestId,
+  }) =>
+      transport.createPairingCode(
+        ttlMinutes: ttlMinutes,
+        requestId: requestId,
+      );
 
   Future<UnifiedPairingClaimResult> claimPairingCode(String code,
           {void Function(double value, String label)? onProgress}) =>

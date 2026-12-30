@@ -10,7 +10,11 @@ import '../sync_unified/unified_pairing_lifecycle.dart';
 import 'account_auth_service.dart';
 import 'direct_device_identity.dart';
 import 'direct_sync_settings.dart';
+import 'local_database_service.dart';
 import 'sync_diagnostics_log.dart';
+
+const String _directPairingCreateIntentStorageKey =
+    'direct_pairing_create_intent_v1';
 
 class DirectPairingCodeResult {
   const DirectPairingCodeResult({
@@ -94,9 +98,21 @@ class DirectPeerPairingService {
       );
     }
     try {
-      final pairingRequestId = requestId?.trim().isNotEmpty == true
-          ? requestId!.trim()
-          : _newCode();
+      final usesStoredIntent = requestId?.trim().isNotEmpty != true;
+      var pairingRequestId = requestId?.trim() ?? '';
+      if (usesStoredIntent) {
+        pairingRequestId =
+            LocalDatabaseService.getString(_directPairingCreateIntentStorageKey)
+                    ?.trim() ??
+                '';
+        if (pairingRequestId.isEmpty) {
+          pairingRequestId = _newCode();
+          await LocalDatabaseService.setString(
+            _directPairingCreateIntentStorageKey,
+            pairingRequestId,
+          );
+        }
+      }
       final directIdentity = await DirectDeviceIdentity.loadOrCreate();
       final response = await _client
           .post(
@@ -118,12 +134,28 @@ class DirectPeerPairingService {
           .timeout(const Duration(seconds: 10));
       final decoded = _decode(response.body);
       if (response.statusCode < 200 || response.statusCode >= 300) {
+        final storedIntent =
+            LocalDatabaseService.getString(_directPairingCreateIntentStorageKey)
+                    ?.trim() ??
+                '';
+        if (response.statusCode >= 400 &&
+            response.statusCode < 500 &&
+            (usesStoredIntent || storedIntent == pairingRequestId)) {
+          await LocalDatabaseService.deleteString(
+            _directPairingCreateIntentStorageKey,
+          );
+        }
         return DirectPairingCodeResult(
           ok: false,
           message: _serverMessage(response, decoded, 'Direct pairing failed.'),
         );
       }
       final ok = decoded['ok'] == true;
+      if (usesStoredIntent) {
+        await LocalDatabaseService.deleteString(
+          _directPairingCreateIntentStorageKey,
+        );
+      }
       return DirectPairingCodeResult(
         ok: ok,
         message: ok

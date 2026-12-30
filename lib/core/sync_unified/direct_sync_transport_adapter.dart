@@ -320,7 +320,7 @@ class DirectSyncTransportAdapter implements SyncTransportAdapter {
 
   @override
   Future<UnifiedPairingCodeResult> createPairingCode(
-      {int ttlMinutes = 5}) async {
+      {int ttlMinutes = 5, String? requestId}) async {
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] [DIRECT_PAIRING] create start role=${store.runtime.identity.deviceRole.name} ttl=$ttlMinutes');
     // Create the code first: the server can use the Host recovery key to
@@ -330,6 +330,7 @@ class DirectSyncTransportAdapter implements SyncTransportAdapter {
     final result = await _pairing.createPairingCode(
       _pairingSettings,
       ttlMinutes: ttlMinutes,
+      requestId: requestId,
     );
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] [DIRECT_PAIRING] create result ok=${result.ok} transport=direct message=${result.message.replaceAll(RegExp(r'\s+'), ' ').trim()}');

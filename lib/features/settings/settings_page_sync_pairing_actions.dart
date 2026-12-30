@@ -552,6 +552,19 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
     _applyParsedPairingPayload(payload);
   }
 
+  Future<String> _pendingDirectPairingCreateRequestId() async {
+    const storageKey = 'direct_pairing_create_intent_v1';
+    final saved = LocalDatabaseService.getString(storageKey)?.trim() ?? '';
+    if (saved.isNotEmpty) return saved;
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    final random = Random.secure();
+    final requestId =
+        List.generate(32, (_) => alphabet[random.nextInt(alphabet.length)])
+            .join();
+    await LocalDatabaseService.setString(storageKey, requestId);
+    return requestId;
+  }
+
   Future<void> _createDirectPairingCode() => _run(() async {
         var stage = 'validate';
         SyncDiagnosticsLog.add(
@@ -582,8 +595,12 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
             iceCandidatePoolSize: existingDirect.iceCandidatePoolSize,
           ).save();
           stage = 'request_code';
+          final requestId = await _pendingDirectPairingCreateRequestId();
           final result = await UnifiedSyncFactory.directEngine(widget.store)
-              .createPairingCode(ttlMinutes: _pairingCodeLifetime.inMinutes);
+              .createPairingCode(
+                ttlMinutes: _pairingCodeLifetime.inMinutes,
+                requestId: requestId,
+              );
           if (!result.ok) {
             throw StateError(result.message);
           }
@@ -594,6 +611,8 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
               _directPairingCodeStorageKey, result.code);
           await LocalDatabaseService.setString(
               _directPairingExpiryStorageKey, expiresAt.toIso8601String());
+          await LocalDatabaseService.deleteString(
+              'direct_pairing_create_intent_v1');
           if (!mounted) return;
           _directPairingStatusGeneration++;
           _directPairingStatusInFlight = false;

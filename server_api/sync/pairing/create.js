@@ -28,6 +28,20 @@ async function ensurePairingTable() {
   await sql`alter table device_pairing_codes add column if not exists request_id text not null default ''`;
   await sql`create index if not exists idx_device_pairing_codes_store on device_pairing_codes (store_id, branch_id, expires_at desc)`;
   await sql`create unique index if not exists idx_device_pairing_codes_request on device_pairing_codes (store_id, branch_id, host_device_id, transport, request_id) where request_id <> ''`;
+  await sql`
+    create table if not exists device_pairing_code_requests (
+      store_id text not null,
+      branch_id text not null,
+      host_device_id text not null,
+      transport text not null,
+      request_id text not null,
+      status text not null,
+      expires_at timestamptz not null,
+      created_at timestamptz not null default now(),
+      updated_at timestamptz not null default now(),
+      primary key (store_id, branch_id, host_device_id, transport, request_id)
+    )
+  `;
 }
 
 function pairingResponse(row) {
@@ -233,9 +247,20 @@ export default async function handler(req, res) {
       transport,
     });
 
-    // Keep consumed rows until expiry so a replay of the same requestId cannot
-    // mint a second code after the original one has been claimed.
-    await sql`delete from device_pairing_codes where expires_at < now()`;
+    await sql`
+      insert into device_pairing_code_requests (
+        store_id, branch_id, host_device_id, transport, request_id,
+        status, expires_at, updated_at
+      )
+      select store_id, branch_id, host_device_id, transport, request_id,
+        case when claimed_at is null then 'expired' else 'consumed' end,
+        expires_at, now()
+      from device_pairing_codes
+      where request_id <> '' and (expires_at < now() or claimed_at is not null)
+      on conflict (store_id, branch_id, host_device_id, transport, request_id)
+      do update set status = excluded.status, expires_at = excluded.expires_at, updated_at = now()
+    `;
+    await sql`delete from device_pairing_codes where expires_at < now() or claimed_at is not null`;
     if (requestId) {
       const replay = await sql`
         select code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at
@@ -250,6 +275,21 @@ export default async function handler(req, res) {
         limit 1
       `;
       if (replay.length) return res.status(200).json(pairingResponse(replay[0]));
+      const completedIntent = await sql`
+        select status from device_pairing_code_requests
+        where store_id = ${storeId}
+          and branch_id = ${branchId}
+          and host_device_id = ${hostDeviceId}
+          and transport = ${transport}
+          and request_id = ${requestId}
+        limit 1
+      `;
+      if (completedIntent.length) {
+        return res.status(409).json({
+          ok: false,
+          error: `Pairing intent is ${completedIntent[0].status}; request a new code with a new intent.`,
+        });
+      }
     }
     const requestedCode = String(body.code || '').trim();
     const codePattern = /^[A-Za-z0-9]{16}$/;
@@ -277,7 +317,22 @@ export default async function handler(req, res) {
       on conflict do nothing
       returning code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at
     `;
-    if (rows.length) return res.status(200).json(pairingResponse(rows[0]));
+    if (rows.length) {
+      if (requestId) {
+        await sql`
+          insert into device_pairing_code_requests (
+            store_id, branch_id, host_device_id, transport, request_id,
+            status, expires_at, updated_at
+          ) values (
+            ${storeId}, ${branchId}, ${hostDeviceId}, ${transport}, ${requestId},
+            'active', ${rows[0].expires_at}, now()
+          )
+          on conflict (store_id, branch_id, host_device_id, transport, request_id)
+          do nothing
+        `;
+      }
+      return res.status(200).json(pairingResponse(rows[0]));
+    }
     if (requestId) {
       const replay = await sql`
         select code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at
