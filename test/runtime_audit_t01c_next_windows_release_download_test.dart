@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/windows_release_catalog.dart';
+import 'package:ventio/core/services/windows_release_validation.dart';
 import 'package:ventio/features/maintenance/maintenance_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
@@ -23,6 +24,7 @@ class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
 
   final List<WindowsReleaseItem> releases;
   final WindowsReleaseDispatch result;
+  int downloadAttempts = 0;
   int fetches = 0;
   int dispatches = 0;
   final dispatchedItems = <WindowsReleaseItem>[];
@@ -35,6 +37,10 @@ class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
 
   @override
   WindowsReleaseDispatch download(WindowsReleaseItem item) {
+    downloadAttempts++;
+    if (validatedWindowsReleaseUri(name: item.name, url: item.url) == null) {
+      return WindowsReleaseDispatch.rejected;
+    }
     dispatches++;
     dispatchedItems.add(item);
     return result;
@@ -170,12 +176,18 @@ void main() {
   );
 
   testWidgets(
-    'AUX-035 mounted rejected handoff reports no stored success',
+    'AUX-035 malformed release metadata stops before the mounted handoff',
     (tester) async {
       m03.m03UseWideView(tester);
       final fixture = await m03.m03OpenWidgetFixture(tester);
       addTearDown(fixture.close);
       final catalog = _MountedReleaseCatalog(
+        releases: const <WindowsReleaseItem>[
+          WindowsReleaseItem(
+            name: '../bad-installer.exe',
+            url: 'file:///bad-installer.exe',
+          ),
+        ],
         result: WindowsReleaseDispatch.rejected,
       );
       await tester.pumpWidget(
@@ -192,13 +204,14 @@ void main() {
         tr.text('windows_installer_versions'),
       ));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      expect(find.text('VentioSetup-audit.exe'), findsOneWidget);
+      expect(find.text('../bad-installer.exe'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, tr.text('download')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       expect(catalog.fetches, 1);
-      expect(catalog.dispatches, 1);
-      expect(catalog.dispatchedItems.single.name, 'VentioSetup-audit.exe');
+      expect(catalog.downloadAttempts, 1);
+      expect(catalog.dispatches, 0);
+      expect(catalog.dispatchedItems, isEmpty);
       expect(find.text('Download could not be started.'), findsOneWidget);
       expect(
         await fixture.database.customSelect(
@@ -212,10 +225,11 @@ void main() {
   );
 
   test('AUX-035 web release handoff validates before the browser boundary', () {
-    final source = File(
-      'lib/core/services/windows_release_catalog_web.dart',
-    ).readAsStringSync();
-    final download = source.substring(source.indexOf('  WindowsReleaseDispatch download('));
+    final source = File('lib/core/services/windows_release_validation.dart')
+        .readAsStringSync();
+    final web = File('lib/core/services/windows_release_catalog_web.dart')
+        .readAsStringSync();
+    final download = source;
     expect(download, contains("endsWith('.exe')"));
     expect(download, contains("{'http', 'https'}"));
     expect(download, contains('uri.userInfo.isNotEmpty'));
@@ -223,11 +237,21 @@ void main() {
     expect(download, contains("filename.contains('/')"));
     expect(download, contains("filename.contains('\\\\')"));
     expect(download, contains("uri.host.isEmpty"));
-    expect(download.indexOf('WindowsReleaseDispatch.rejected'),
-        lessThan(download.indexOf('final handler = dispatch')));
-    expect(download, contains('handler(uri, filename)'));
-    expect(download, contains('html.AnchorElement'));
-    expect(download, contains('WindowsReleaseDispatch.accepted'));
+    expect(
+      web,
+      contains('validatedWindowsReleaseUri(name: filename, url: item.url)'),
+    );
+    expect(
+      web,
+      contains('if (uri == null) return WindowsReleaseDispatch.rejected'),
+    );
+    expect(
+      web.indexOf('if (uri == null)'),
+      lessThan(web.indexOf('final handler = dispatch')),
+    );
+    expect(web, contains('handler(uri, filename)'));
+    expect(web, contains('html.AnchorElement'));
+    expect(web, contains('WindowsReleaseDispatch.accepted'));
   });
 
   test('AUX-035 LoginGate injects the same catalog for selection and dispatch', () {
