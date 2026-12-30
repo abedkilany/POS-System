@@ -117,6 +117,10 @@ void main() {
     expect(receiptService, contains('on conflict (admin_account_id, operation, request_id) do nothing'));
     expect(receiptService, contains("payload_fingerprint !== payloadFingerprint"));
     expect(receiptService, contains('replayed: true'));
+    expect(subscriberRoute, contains('return await listSubscribers(res)'));
+    expect(subscriberRoute, contains('return await updateSubscriber(req, res, admin)'));
+    expect(subscriberRoute, contains('return await deleteSubscriber(req, res, admin)'));
+    expect(resetRoute, contains('const result = await runAdminRequestReceipt('));
   });
 
   testWidgets('same subscriber edit payload can be retried after an ambiguous transport response', (tester) async {

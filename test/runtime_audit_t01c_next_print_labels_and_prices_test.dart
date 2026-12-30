@@ -1,8 +1,91 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ventio/core/services/print_intent_receipt_service.dart';
+import 'package:ventio/core/services/print_service.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart' as m03;
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('PRD-023 accepted label intent survives preference cache and SQLite reopen', () async {
+    final tempDirectory = await Directory.systemTemp.createTemp(
+      't01c-prd023-print-receipt-',
+    );
+    addTearDown(() => tempDirectory.delete(recursive: true));
+    final databaseFile = File('${tempDirectory.path}/business.sqlite');
+    final firstFixture = await m03.M03Fixture.open(file: databaseFile);
+    const scope = <String, String>{
+      'storeId': 't01c-prd023-store',
+      'branchId': 't01c-prd023-branch',
+      'deviceId': 't01c-prd023-device',
+      'actorId': 't01c-prd023-actor',
+      'documentKey': 'barcode_labels',
+      'action': 'print_product_labels',
+      'documentId': 't01c-prd023-item',
+    };
+    final fingerprint = PrintIntentReceiptService.fingerprintFor(
+      const <String, Object?>{'productId': 't01c-prd023-item', 'quantity': 2},
+    );
+    final requestId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+    );
+    var sends = 0;
+    expect(
+      await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+        send: () async {
+          sends++;
+          return PrintDispatchOutcome.accepted;
+        },
+      ),
+      PrintDispatchOutcome.accepted,
+    );
+    expect(sends, 1);
+    await firstFixture.close();
+
+    // Opening the same SQLite file resets the mocked preferences and all
+    // in-memory service state, so only the durable receipt/intent can replay.
+    final reopenedFixture = await m03.M03Fixture.open(file: databaseFile);
+    final reopenedId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+    );
+    expect(reopenedId, requestId);
+    expect(
+      PrintIntentReceiptService.isAccepted(
+        scope: scope,
+        requestId: reopenedId,
+        fingerprint: fingerprint,
+      ),
+      isTrue,
+    );
+    expect(
+      await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: reopenedId,
+        fingerprint: fingerprint,
+        send: () async {
+          sends++;
+          return PrintDispatchOutcome.accepted;
+        },
+      ),
+      PrintDispatchOutcome.accepted,
+    );
+    expect(sends, 1, reason: 'accepted same-intent replay never re-dispatches');
+    await reopenedFixture.close();
+    final preferences = await SharedPreferences.getInstance();
+    expect(
+      preferences.getKeys().map(preferences.getString).whereType<String>(),
+      isNot(contains(requestId)),
+    );
+  });
+
   test('PRD-023 label and price callers gate accepted replay behind fresh intent', () {
     final labels = File('lib/features/barcode/barcode_labels_page.dart')
         .readAsStringSync();
