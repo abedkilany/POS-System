@@ -148,6 +148,7 @@ void main() {
       final durableIdentityBefore = await _storedValue(fixture, 'app_identity_v1');
       final deviceIdBefore = await _storedValue(fixture, 'sync_device_id_v1');
       final productBefore = await _storedProduct(fixture);
+      const operationId = 'r18-a05-sys008-failure-intent';
 
       await fixture.database.customStatement('''
         CREATE TRIGGER r18_a05_abort_products_reset
@@ -162,7 +163,7 @@ void main() {
       try {
         await store.recovery.factoryResetLocalDevice(
           enforcePermission: false,
-          operationId: 'r18-a05-sys008-failure-intent',
+          operationId: operationId,
         );
       } catch (error) {
         failure = error;
@@ -206,9 +207,47 @@ void main() {
       await fixture.database.customStatement(
         'DROP TRIGGER r18_a05_abort_products_reset',
       );
-      // This is local factory-reset failure evidence only. It does not establish
-      // SYS-007 reset-intent replay, SQL write-mode receipts, or external reset
-      // recovery. Execution remains NOT_RUN.
+      await fixture.store.recovery.factoryResetLocalDevice(
+        enforcePermission: false,
+        operationId: operationId,
+      );
+      final identityAfterRetry = fixture.store.runtime.identity.toJson();
+      expect(fixture.store.runtime.identity.deviceId, isNot(deviceIdBefore));
+      expect(
+        await fixture.database.customSelect(
+          'SELECT id FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_resetProductId)],
+        ).get(),
+        isEmpty,
+      );
+      final receiptIds = jsonDecode(await _storedValue(
+        fixture,
+        'factory_reset_completed_operations_v1',
+      )) as List<dynamic>;
+      expect(receiptIds, equals(<String>[operationId]));
+      final resetAuditCount = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM audit_logs "
+        "WHERE action = 'factory_reset_started'",
+      ).getSingle();
+      expect(resetAuditCount.read<int>('row_count'), 1);
+
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: true,
+      );
+      expect(fixture.store.runtime.identity.toJson(), identityAfterRetry);
+      final durableReceiptIds = jsonDecode(await _storedValue(
+        fixture,
+        'factory_reset_completed_operations_v1',
+      )) as List<dynamic>;
+      expect(durableReceiptIds, equals(<String>[operationId]));
+      final durableResetAuditCount = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM audit_logs "
+        "WHERE action = 'factory_reset_started'",
+      ).getSingle();
+      expect(durableResetAuditCount.read<int>('row_count'), 1);
     },
   );
 
@@ -326,6 +365,139 @@ void main() {
         "WHERE action = 'factory_reset_started'",
       ).getSingle();
       expect(lateReplayAuditCount.read<int>('row_count'), 2);
+    },
+  );
+
+  test(
+    'SYS-007.failure_atomicity: interrupted Host reset intent survives and retries once after reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'r18-sys007-fail-',
+      );
+      final file = File('${directory.path}/factory-reset-intent-failure.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+      );
+      addTearDown(() async {
+        await fixture.close();
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
+      await fixture.store.catalog.addOrUpdateProduct(
+        Product(
+          id: _resetProductId,
+          code: 'R18-A05-RESET-INTENT-FAIL',
+          name: 'Reset intent retry product',
+          price: 23,
+          cost: 9,
+          stock: 4,
+          category: 'R18 reset intent retry witness',
+        ),
+      );
+      final identityBefore = fixture.store.runtime.identity.toJson();
+      final durableIdentityBefore = await _storedValue(fixture, 'app_identity_v1');
+      final deviceIdBefore = await _storedValue(fixture, 'sync_device_id_v1');
+      final productBefore = await _storedProduct(fixture);
+      final operationId = await FactoryResetIntentService.prepare();
+
+      await fixture.database.customStatement('''
+        CREATE TRIGGER r18_a05_abort_intent_retry_reset
+        BEFORE UPDATE ON products
+        WHEN OLD.id = '$_resetProductId' AND NEW.deleted_at != OLD.deleted_at
+        BEGIN
+          SELECT RAISE(ABORT, 'R18 injected reset intent retry failure');
+        END
+      ''');
+      Object? resetFailure;
+      try {
+        await fixture.store.recovery.factoryResetLocalDevice(
+          enforcePermission: false,
+          operationId: operationId,
+        );
+      } catch (error) {
+        resetFailure = error;
+      }
+      expect(resetFailure, isNotNull);
+      expect(
+        resetFailure.toString(),
+        contains('R18 injected reset intent retry failure'),
+      );
+      expect(fixture.store.runtime.identity.toJson(), identityBefore);
+      expect(
+        await _storedValue(fixture, 'app_identity_v1'),
+        durableIdentityBefore,
+      );
+      expect(await _storedValue(fixture, 'sync_device_id_v1'), deviceIdBefore);
+      expect(await _storedProduct(fixture), productBefore);
+      expect(await FactoryResetIntentService.prepare(), operationId);
+      expect(
+        await fixture.database.customSelect(
+          'SELECT value FROM local_key_values '
+          "WHERE key = 'factory_reset_completed_operations_v1'",
+        ).getSingleOrNull(),
+        isNull,
+      );
+
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: true,
+      );
+      expect(await FactoryResetIntentService.prepare(), operationId);
+      expect(fixture.store.runtime.identity.toJson(), identityBefore);
+      expect(
+        await _storedValue(fixture, 'app_identity_v1'),
+        durableIdentityBefore,
+      );
+      expect(await _storedProduct(fixture), productBefore);
+      await fixture.database.customStatement(
+        'DROP TRIGGER r18_a05_abort_intent_retry_reset',
+      );
+
+      await fixture.store.recovery.factoryResetLocalDevice(
+        enforcePermission: false,
+        operationId: operationId,
+      );
+      final identityAfterRetry = fixture.store.runtime.identity.toJson();
+      expect(fixture.store.runtime.identity.deviceId, isNot(deviceIdBefore));
+      expect(
+        await fixture.database.customSelect(
+          'SELECT id FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_resetProductId)],
+        ).get(),
+        isEmpty,
+      );
+      final receiptIds = jsonDecode(await _storedValue(
+        fixture,
+        'factory_reset_completed_operations_v1',
+      )) as List<dynamic>;
+      expect(receiptIds, equals(<String>[operationId]));
+      final resetAuditCount = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM audit_logs "
+        "WHERE action = 'factory_reset_started'",
+      ).getSingle();
+      expect(resetAuditCount.read<int>('row_count'), 1);
+
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: file,
+        secureStorageValues: secureValues,
+        preserveExistingIdentity: true,
+      );
+      expect(fixture.store.runtime.identity.toJson(), identityAfterRetry);
+      expect(await FactoryResetIntentService.prepare(), operationId);
+      final durableReceiptIds = jsonDecode(await _storedValue(
+        fixture,
+        'factory_reset_completed_operations_v1',
+      )) as List<dynamic>;
+      expect(durableReceiptIds, equals(<String>[operationId]));
+      final durableResetAuditCount = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM audit_logs "
+        "WHERE action = 'factory_reset_started'",
+      ).getSingle();
+      expect(durableResetAuditCount.read<int>('row_count'), 1);
     },
   );
 }

@@ -103,7 +103,7 @@ void main() {
           as Map<String, dynamic>;
       expect(receipt['storeId'], store.runtime.identity.storeId);
       expect(receipt['branchId'], store.runtime.identity.branchId);
-      expect(receipt['entityIds'], contains(_productId));
+      expect(receipt['entityIds'], equals(<String>[_productId]));
       expect(receipt['version'], 2);
       final encryptedBackup = receipt['encryptedBackup'] as String;
       expect(receipt['sha256'], sha256.convert(utf8.encode(encryptedBackup)).toString());
