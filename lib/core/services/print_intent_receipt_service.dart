@@ -109,37 +109,6 @@ class PrintIntentReceiptService {
     return 'unknown';
   }
 
-  static bool isAccepted({
-    required Map<String, String> scope,
-    required String requestId,
-    required String fingerprint,
-  }) =>
-      _matchingState(_receiptKey(scope, requestId.trim()), fingerprint) ==
-      'accepted';
-
-  static String _receiptKey(Map<String, String> scope, String cleanRequestId) {
-    final canonicalScope = jsonEncode(<Object?>[
-      for (final key in scope.keys.toList()..sort()) <String>[key, scope[key]!],
-      cleanRequestId,
-    ]);
-    return
-        'print_dispatch_receipt_v1_${sha256.convert(utf8.encode(canonicalScope))}';
-  }
-
-  static String? _matchingState(String key, String fingerprint) {
-    final raw = LocalDatabaseService.getString(key);
-    if (raw == null) return null;
-    try {
-      final receipt = jsonDecode(raw) as Map<String, dynamic>;
-      if (receipt['version'] == 1 && receipt['fingerprint'] == fingerprint) {
-        return receipt['state'] as String? ?? 'unknown';
-      }
-    } catch (_) {
-      // Corrupt receipts leave dispatch outcome uncertain.
-    }
-    return 'unknown';
-  }
-
   static Future<PrintDispatchOutcome> dispatch({
     required Map<String, String> scope,
     required String requestId,
