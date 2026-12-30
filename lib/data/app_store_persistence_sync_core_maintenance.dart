@@ -24,6 +24,7 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
           await _writeFactoryReset(
             enforcePermission: enforcePermission,
             preserveAdminUsers: preserveAdminUsers,
+            deferRecoveryKeyWrite: true,
           );
           await LocalDatabaseService.flushPendingWrites();
           await persistCompletion();
@@ -42,6 +43,7 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<void> _writeFactoryReset({
     required bool enforcePermission,
     required bool preserveAdminUsers,
+    bool deferRecoveryKeyWrite = false,
   }) async {
     await AuditLogger.record(
       entityType: 'database',
@@ -100,7 +102,10 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     await LocalDatabaseService.setString(AppStore._deviceIdKey, _deviceId);
     await LocalDatabaseService.setString(
       AppStore._appIdentityKey,
-      jsonEncode(_appIdentity!.toJson()),
+      jsonEncode((deferRecoveryKeyWrite
+              ? _appIdentity!.copyWith(recoveryKey: '')
+              : _appIdentity!)
+          .toJson()),
     );
     await LocalDatabaseService.setString(AppStore._activeUserKey, '');
     await LocalDatabaseService.setString(AppStore._rememberLoginKey, 'false');

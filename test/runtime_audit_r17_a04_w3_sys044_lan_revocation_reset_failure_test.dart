@@ -69,10 +69,8 @@ void main() {
       final identityMirrorsBefore = await _durableIdentityMirrors(fixture);
       for (final raw in identityMirrorsBefore.values) {
         expect(
-          AppIdentity.fromJson(
-            jsonDecode(raw!) as Map<String, dynamic>,
-          ).toJson(),
-          oldIdentity.copyWith(recoveryKey: '').toJson(),
+          jsonDecode(raw!),
+          oldIdentity.toJson()..remove('recoveryKey'),
         );
       }
 
@@ -140,6 +138,11 @@ void main() {
         expect(result.message, contains('reconciliation remains pending'));
         expect(fixture.store.catalog.productById(productId), isNotNull);
         expect(fixture.store.runtime.identity.deviceId, oldIdentity.deviceId);
+        expect(fixture.store.runtime.identity.recoveryKey, oldIdentity.recoveryKey);
+        expect(
+          await LocalDatabaseService.readSecureStringStrict('app_identity_recovery_key_v1'),
+          oldIdentity.recoveryKey,
+        );
         expect(await _durableIdentityMirrors(fixture), identityMirrorsBefore);
         final completion = await fixture.database.customSelect(
           "SELECT value FROM settings WHERE key = 'lan_sync_wipe_sqlite_completion_v1'",

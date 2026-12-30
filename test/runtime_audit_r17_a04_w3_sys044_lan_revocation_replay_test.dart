@@ -111,12 +111,15 @@ void main() {
       expect(first.message, contains('acknowledgement remains pending'));
       expect(firstResetIdentity.deviceRole, DeviceRole.standalone);
       expect(firstResetIdentity.deviceId, isNot(originalIdentity.deviceId));
+      expect(firstResetIdentity.recoveryKey, isNot(originalIdentity.recoveryKey));
+      expect(
+        await LocalDatabaseService.readSecureStringStrict('app_identity_recovery_key_v1'),
+        firstResetIdentity.recoveryKey,
+      );
       for (final raw in firstIdentityMirrors.values) {
         expect(
-          AppIdentity.fromJson(
-            jsonDecode(raw) as Map<String, dynamic>,
-          ).toJson(),
-          firstResetIdentity.copyWith(recoveryKey: '').toJson(),
+          jsonDecode(raw),
+          firstResetIdentity.toJson()..remove('recoveryKey'),
         );
       }
       expect(fixture.store.catalog.productById(productId), isNull);
@@ -144,10 +147,8 @@ void main() {
       expect(replayResetIdentity.deviceId, firstResetIdentity.deviceId);
       for (final raw in replayIdentityMirrors.values) {
         expect(
-          AppIdentity.fromJson(
-            jsonDecode(raw) as Map<String, dynamic>,
-          ).toJson(),
-          replayResetIdentity.copyWith(recoveryKey: '').toJson(),
+          jsonDecode(raw),
+          replayResetIdentity.toJson()..remove('recoveryKey'),
         );
       }
       final completion = await fixture.database.customSelect(

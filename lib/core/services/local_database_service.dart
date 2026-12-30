@@ -210,6 +210,9 @@ class LocalDatabaseService {
   static Future<void> setSecureStringStrict(String key, String value) =>
       _localDatabaseServiceImplementation.setSecureStringStrict(key, value);
 
+  static Future<void> setAppRecoveryKeyStrict(String value) =>
+      setSecureStringStrict(_secureRecoveryKeyKey, value);
+
   static Future<void> setSecureString(String key, String value) =>
       _localDatabaseServiceImplementation.setSecureString(key, value);
 

@@ -58,9 +58,15 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
         persistCompletion: () async {
           final reset = store.runtime.identity;
           if (reset.deviceRole != DeviceRole.standalone ||
-              reset.deviceId == identity.deviceId) {
+              reset.deviceId == identity.deviceId ||
+              reset.recoveryKey.isEmpty) {
             throw StateError('Local revocation reset did not complete.');
           }
+          receipt['nextRecoveryKey'] = reset.recoveryKey;
+          await LocalDatabaseService.setSecureStringStrict(
+            LanSyncService._wipeReceiptSecureKey,
+            jsonEncode(receipt),
+          );
           await LocalDatabaseService.setString(
             _lanWipeCompletionKey,
             jsonEncode([scope, reset.deviceId]),
@@ -69,11 +75,23 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       );
     }
 
-    receipt['phase'] = 'reset_complete';
-    await LocalDatabaseService.setSecureStringStrict(
-      LanSyncService._wipeReceiptSecureKey,
-      jsonEncode(receipt),
-    );
+    if (receipt['phase'] != 'reset_complete') {
+      final nextRecoveryKey = (receipt['nextRecoveryKey'] as String?) ?? '';
+      if (nextRecoveryKey.isEmpty) {
+        throw StateError('Local revocation recovery material is unavailable.');
+      }
+      await LocalDatabaseService.setAppRecoveryKeyStrict(nextRecoveryKey);
+      if (store.runtime.identity.recoveryKey != nextRecoveryKey) {
+        await store.runtime.reloadAllAfterDatabaseChange();
+      }
+      receipt
+        ..remove('nextRecoveryKey')
+        ..['phase'] = 'reset_complete';
+      await LocalDatabaseService.setSecureStringStrict(
+        LanSyncService._wipeReceiptSecureKey,
+        jsonEncode(receipt),
+      );
+    }
     return _confirmLanWipe(
       receipt['host'] as String,
       port: receipt['port'] as int,
