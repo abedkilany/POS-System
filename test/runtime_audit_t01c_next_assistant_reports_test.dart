@@ -58,6 +58,19 @@ void main() {
     (tester) async {
       m03UseWideView(tester);
       final fixture = await m03OpenWidgetFixture(tester);
+      final history = AssistantChatHistoryStore();
+      final ownerExchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Read the owner-only accounting report.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: ownerExchange.exchangeId,
+        assistantContent: 'Owner-only accounting fixture.',
+        reports: <AssistantJsonMap>[
+          {'name': 'owner-only report', 'data': {'total': 890}},
+        ],
+      );
       await fixture.store.security.applySessionUser(
         activeUser: const AppUser(
           id: 't01c-a06-aux045-no-grants',
@@ -70,6 +83,30 @@ void main() {
         permissions: const <String>{},
         rememberLogin: false,
       );
+      expect(fixture.store.security.canViewSales, isFalse);
+      expect(
+        fixture.store.security.hasPermission(AppPermission.reportsExport),
+        isFalse,
+      );
+      final actorExchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Saved actor conversation.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: actorExchange.exchangeId,
+        assistantContent: 'Actor history fixture.',
+        reports: const <AssistantJsonMap>[],
+      );
+
+      Future<List<Object?>> savedChatRows() async => [
+        (await fixture.database.customSelect(
+          'SELECT * FROM assistant_conversations ORDER BY id',
+        ).get()).map((row) => row.data).toList(),
+        (await fixture.database.customSelect(
+          'SELECT * FROM assistant_chat_turns ORDER BY id',
+        ).get()).map((row) => row.data).toList(),
+      ];
 
       await tester.pumpWidget(m03App(AssistantChatPage(store: fixture.store)));
       await tester.pumpAndSettle();
@@ -77,18 +114,19 @@ void main() {
         tester.element(find.byType(AssistantChatPage)),
       );
       final question = find.byType(TextField);
+      final savedRows = await savedChatRows();
+      expect(find.text('Actor history fixture.'), findsOneWidget);
+      expect(find.text('Owner-only accounting fixture.'), findsNothing);
+      expect(find.text(tr.text('assistant_export_pdf')), findsNothing);
       await tester.enterText(question, 'Transient local draft.');
       await tester.tap(find.byTooltip(tr.text('assistant_new_chat')));
       await tester.pumpAndSettle();
 
       expect(tester.widget<TextField>(question).controller!.text, isEmpty);
-      final counts = await fixture.database.customSelect('''
-        SELECT
-          (SELECT COUNT(*) FROM assistant_conversations) AS conversations,
-          (SELECT COUNT(*) FROM assistant_chat_turns) AS turns
-      ''').getSingle();
-      expect(counts.read<int>('conversations'), 0);
-      expect(counts.read<int>('turns'), 0);
+      expect(find.text('Actor history fixture.'), findsNothing);
+      expect(find.text('Owner-only accounting fixture.'), findsNothing);
+      expect(find.text(tr.text('assistant_export_pdf')), findsNothing);
+      expect(await savedChatRows(), savedRows);
     },
   );
 
