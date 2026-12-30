@@ -414,7 +414,6 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       (mode) => mode.name == saved['originalSyncMode'],
       orElse: () => previousIdentity.syncMode,
     );
-    final originalTransport = previousIdentity.copyWith(syncMode: originalSyncMode);
     final recoveryIntentId = savedRequestId.isNotEmpty
         ? savedRequestId
         : legacyIntent.isNotEmpty ? legacyIntent : _newRelayRequestId();
@@ -521,9 +520,6 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           deviceToken: deviceToken.trim().isEmpty
               ? previousIdentity.deviceToken
               : deviceToken.trim(),
-          recoveryKey: cleanRecoveryKey.isEmpty
-              ? previousIdentity.recoveryKey
-              : cleanRecoveryKey,
           controlPlaneTenantId: controlPlaneTenantId.isEmpty
               ? previousIdentity.controlPlaneTenantId
               : controlPlaneTenantId,
@@ -593,7 +589,23 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         );
       }
       onProgress?.call(1.0, 'Store recovered.');
-      await _restorePreviousSyncMode(originalTransport);
+      final recovered = store.runtime.identity;
+      // The recovery key is secure-storage data. Project a supplied key only
+      // after the SQLite snapshot and its resume receipt have committed.
+      if (recovered.syncMode != originalSyncMode ||
+          (cleanRecoveryKey.isNotEmpty &&
+              recovered.recoveryKey != cleanRecoveryKey)) {
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: recovered.storeId,
+          branchId: recovered.branchId,
+          recoveryKey: cleanRecoveryKey,
+          hostDeviceId: recovered.hostDeviceId,
+          deviceToken: recovered.deviceToken,
+          controlPlaneTenantId: recovered.controlPlaneTenantId,
+          deviceRole: recovered.deviceRole,
+          syncMode: originalSyncMode,
+        );
+      }
       await LocalDatabaseService.deleteString(scopedKey);
       return DirectStoreRecoveryResult(
         ok: true,

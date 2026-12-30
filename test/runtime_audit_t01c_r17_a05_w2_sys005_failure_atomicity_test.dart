@@ -294,7 +294,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-R17-A05-W2-SYS005-PHYS-01 Direct recovery writes identity and product rows visible through independent SQLite reads',
+    'AUD-T01C-R17-A05-W2-SYS005-PHYS-01 Direct recovery writes identity and product rows visible through independent SQLite reads — a late settings write fault preserves the entire prior Store',
     () async {
       final directory = await Directory.systemTemp.createTemp(
         'audit-r17-a05-sys005-physical-',
@@ -400,6 +400,16 @@ void main() {
 
         final identityBefore = await readSetting('app_identity_v1');
         final productBefore = await readProductRow();
+        await LocalDatabaseService.setString(
+          'vps_api_base_url',
+          'https://prior-direct.example.test',
+        );
+        await LocalDatabaseService.setString(
+          'direct_last_pull_cursor',
+          '2026-07-01T10:00:00Z',
+        );
+        final apiBaseBefore = await readSetting('vps_api_base_url');
+        final cursorBefore = await readSetting('direct_last_pull_cursor');
         expect(identityBefore, isNotNull);
         expect(productBefore, isNotNull);
         final durableIdentityBefore = jsonDecode(
@@ -460,21 +470,68 @@ void main() {
           }
         });
 
-        final service = DirectControlPlaneService(
-          store,
-          client: MockClient((request) async => request.url.path ==
-                  '/api/sync/realtime-ticket'
-              ? http.Response('{"ticket":"r17-a05-physical-ticket"}', 200)
-              : http.Response('{"ok":true}', 200)),
+        final claimIds = <String>[];
+        final client = MockClient((request) async {
+          switch (request.url.path) {
+            case '/api/sync/realtime-ticket':
+              return http.Response('{"ticket":"r17-a05-physical-ticket"}', 200);
+            case '/api/sync/recovery/claim':
+              final claim = jsonDecode(request.body) as Map<String, dynamic>;
+              claimIds.add(claim['requestId'] as String);
+              return http.Response(jsonEncode({
+                'ok': true,
+                'branchId': recovered.branchId,
+                'hostDeviceId': recovered.deviceId,
+                'deviceToken': recovered.deviceToken,
+              }), 200);
+            case '/api/sync/host-heartbeat':
+              return http.Response('{"ok":true}', 200);
+            default:
+              return http.Response('{}', 404);
+          }
+        });
+        addTearDown(client.close);
+        final service = DirectControlPlaneService(store, client: client);
+        final settings = VpsControlPlaneSettings(
+          enabled: true,
+          apiBaseUrl: 'http://127.0.0.1:${relayServer.port}',
         );
-        final result = await service.recoverExistingStoreFromDirect(
-          VpsControlPlaneSettings(
-            enabled: true,
-            apiBaseUrl: 'http://127.0.0.1:${relayServer.port}',
-          ),
-          storeId: 'ST-R17-A05-PHYSICAL',
-          branchId: 'BR-R17-A05-PHYSICAL',
+        Future<DirectStoreRecoveryResult> recover() =>
+            service.recoverExistingStoreFromDirect(
+              settings,
+              storeId: recovered.storeId,
+              branchId: recovered.branchId,
+            );
+        final runtimeIdentityBefore = store.runtime.identity.toJson();
+        await db.customStatement('''
+          CREATE TRIGGER abort_claimed_host_recovery_settings
+          BEFORE INSERT ON local_key_values
+          WHEN NEW.key = 'vps_api_base_url'
+          BEGIN SELECT RAISE(ABORT, 'controlled Host settings write failure'); END
+        ''');
+        await db.customStatement('''
+          CREATE TRIGGER abort_claimed_host_recovery_settings_update
+          BEFORE UPDATE ON local_key_values
+          WHEN NEW.key = 'vps_api_base_url'
+          BEGIN SELECT RAISE(ABORT, 'controlled Host settings write failure'); END
+        ''');
+        final failed = await recover();
+        expect(failed.ok, isFalse);
+        expect(failed.message, contains('controlled Host settings write failure'));
+        expect(store.runtime.identity.toJson(), runtimeIdentityBefore);
+        expect(await readSetting('app_identity_v1'), identityBefore);
+        expect(await readSetting('vps_api_base_url'), apiBaseBefore);
+        expect(await readSetting('direct_last_pull_cursor'), cursorBefore);
+        expect(await readProductRow(), productBefore);
+        expect(store.catalog.productById(product.id)?.name,
+            'Physical pre-recovery product');
+        await db.customStatement('DROP TRIGGER abort_claimed_host_recovery_settings');
+        await db.customStatement(
+          'DROP TRIGGER abort_claimed_host_recovery_settings_update',
         );
+        final result = await recover();
+        expect(claimIds, hasLength(2));
+        expect(claimIds.last, claimIds.first);
         await LocalDatabaseService.flushPendingWrites();
 
         final identityAfter = await readSetting('app_identity_v1');
