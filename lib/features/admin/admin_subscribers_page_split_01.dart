@@ -20,17 +20,32 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
   String _statusFilter = 'all';
   Map<String, dynamic> _summary = const <String, dynamic>{};
   List<AdminSubscriber> _subscribers = const <AdminSubscriber>[];
-  final Map<String, String> _pendingAdminIntentIds = <String, String>{};
 
-  String _adminIntentId(String operation, String accountId) =>
-      _pendingAdminIntentIds.putIfAbsent(
-        '$operation:$accountId',
-        () => '$operation-${UniqueKey()}',
+  Future<String> _adminIntentId({
+    required AccountAuthCache cache,
+    required String operation,
+    required String targetAccountId,
+    required String payloadFingerprint,
+  }) =>
+      AdminMutationIntentStore.requestId(
+        adminAccountId: cache.accountId,
+        operation: operation,
+        targetAccountId: targetAccountId,
+        payloadFingerprint: payloadFingerprint,
       );
 
-  void _clearAdminIntentId(String operation, String accountId) {
-    _pendingAdminIntentIds.remove('$operation:$accountId');
-  }
+  Future<void> _clearAdminIntentId({
+    required AccountAuthCache cache,
+    required String operation,
+    required String targetAccountId,
+    required String payloadFingerprint,
+  }) =>
+      AdminMutationIntentStore.clear(
+        adminAccountId: cache.accountId,
+        operation: operation,
+        targetAccountId: targetAccountId,
+        payloadFingerprint: payloadFingerprint,
+      );
 
   @override
   void initState() {
@@ -162,8 +177,6 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
     var directSyncEnabled = subscriber.directSyncEnabled;
     var saving = false;
     String? localError;
-    String? editPayloadFingerprint;
-    String? editRequestId;
 
     final saved = await showDialog<bool>(
       context: context,
@@ -378,30 +391,34 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
                           saving = true;
                           localError = null;
                         });
-                        final payloadFingerprint = Object.hash(
-                          subscriber.accountId,
-                          username.trim().toLowerCase(),
-                          fullNameController.text.trim(),
-                          storeName.trim(),
-                          storeSlug.trim().toLowerCase(),
-                          accountStatus,
-                          plan,
-                          subscriptionStatus,
-                          limit,
-                          directSyncEnabled,
-                          trialEndsAt?.toUtc().toIso8601String() ?? '',
-                        ).toString();
-                        if (editPayloadFingerprint != payloadFingerprint) {
-                          editPayloadFingerprint = payloadFingerprint;
-                          editRequestId =
-                              'subscriber-edit-${UniqueKey()}';
-                        }
                         final cache = AccountAuthCache.load();
+                        final editPayload = <String, Object?>{
+                          'accountId': subscriber.accountId,
+                          'username': username.trim().toLowerCase(),
+                          'fullName': fullNameController.text.trim(),
+                          'storeName': storeName.trim(),
+                          'storeSlug': storeSlug.trim().toLowerCase(),
+                          'accountStatus': accountStatus,
+                          'plan': plan,
+                          'subscriptionStatus': subscriptionStatus,
+                          'devicesLimit': limit,
+                          'directSyncEnabled': directSyncEnabled,
+                          'trialEndsAt':
+                              trialEndsAt?.toUtc().toIso8601String() ?? '',
+                        };
+                        final payloadFingerprint =
+                            AdminMutationIntentStore.fingerprintFor(editPayload);
                         try {
+                          final requestId = await _adminIntentId(
+                            cache: cache,
+                            operation: 'subscriber_edit',
+                            targetAccountId: subscriber.accountId,
+                            payloadFingerprint: payloadFingerprint,
+                          );
                           final result = await _service.updateAdminSubscriber(
                             adminToken: _platformAccessToken(cache),
                             subscriber: subscriber,
-                            requestId: editRequestId!,
+                            requestId: requestId,
                             username: username,
                             fullName: fullNameController.text,
                             storeName: storeName,
@@ -415,12 +432,24 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
                           );
                           if (!context.mounted) return;
                           if (!result.ok) {
+                            await _clearAdminIntentId(
+                              cache: cache,
+                              operation: 'subscriber_edit',
+                              targetAccountId: subscriber.accountId,
+                              payloadFingerprint: payloadFingerprint,
+                            );
                             setDialogState(() {
                               saving = false;
                               localError = result.message;
                             });
                             return;
                           }
+                          await _clearAdminIntentId(
+                            cache: cache,
+                            operation: 'subscriber_edit',
+                            targetAccountId: subscriber.accountId,
+                            payloadFingerprint: payloadFingerprint,
+                          );
                           Navigator.of(dialogContext).pop(true);
                         } catch (error) {
                           if (!context.mounted) return;
@@ -477,12 +506,22 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
     );
     if (confirmed != true) return;
     final cache = AccountAuthCache.load();
+    const operation = 'subscriber_delete';
+    final payloadFingerprint = AdminMutationIntentStore.fingerprintFor(
+      <String, Object?>{'accountId': subscriber.accountId},
+    );
     late final AccountAuthResult result;
     try {
+      final requestId = await _adminIntentId(
+        cache: cache,
+        operation: operation,
+        targetAccountId: subscriber.accountId,
+        payloadFingerprint: payloadFingerprint,
+      );
       result = await _service.deleteAdminSubscriber(
         adminToken: _platformAccessToken(cache),
         subscriber: subscriber,
-        requestId: _adminIntentId('subscriber-delete', subscriber.accountId),
+        requestId: requestId,
       );
     } catch (error) {
       if (!mounted) return;
@@ -496,12 +535,22 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
     }
     if (!mounted) return;
     if (!result.ok) {
-      _clearAdminIntentId('subscriber-delete', subscriber.accountId);
+      await _clearAdminIntentId(
+        cache: cache,
+        operation: operation,
+        targetAccountId: subscriber.accountId,
+        payloadFingerprint: payloadFingerprint,
+      );
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(result.message)));
       return;
     }
-    _clearAdminIntentId('subscriber-delete', subscriber.accountId);
+    await _clearAdminIntentId(
+      cache: cache,
+      operation: operation,
+      targetAccountId: subscriber.accountId,
+      payloadFingerprint: payloadFingerprint,
+    );
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(tr.text('subscriber_deleted'))));
     await _load();
@@ -545,15 +594,27 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
     final reason = reasonController.text.trim();
     reasonController.dispose();
     if (confirmed != true || !mounted) return;
-    final resetIntent = 'subscriber-reset-$reason';
+    const operation = 'subscriber_password_reset';
+    final payloadFingerprint = AdminMutationIntentStore.fingerprintFor(
+      <String, Object?>{
+        'accountId': subscriber.accountId,
+        'reason': reason,
+      },
+    );
     final cache = AccountAuthCache.load();
     late final AccountAuthResult result;
     try {
+      final requestId = await _adminIntentId(
+        cache: cache,
+        operation: operation,
+        targetAccountId: subscriber.accountId,
+        payloadFingerprint: payloadFingerprint,
+      );
       result = await _service.createAdminPasswordReset(
         adminToken: _platformAccessToken(cache),
         subscriber: subscriber,
         reason: reason,
-        requestId: _adminIntentId(resetIntent, subscriber.accountId),
+        requestId: requestId,
       );
     } catch (error) {
       if (!mounted) return;
@@ -566,12 +627,22 @@ class _AdminSubscribersPageState extends State<AdminSubscribersPage> {
     }
     if (!mounted) return;
     if (!result.ok) {
-      _clearAdminIntentId(resetIntent, subscriber.accountId);
+      await _clearAdminIntentId(
+        cache: cache,
+        operation: operation,
+        targetAccountId: subscriber.accountId,
+        payloadFingerprint: payloadFingerprint,
+      );
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(result.message)));
       return;
     }
-    _clearAdminIntentId(resetIntent, subscriber.accountId);
+    await _clearAdminIntentId(
+      cache: cache,
+      operation: operation,
+      targetAccountId: subscriber.accountId,
+      payloadFingerprint: payloadFingerprint,
+    );
     if (result.resetCode.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(result.message)),

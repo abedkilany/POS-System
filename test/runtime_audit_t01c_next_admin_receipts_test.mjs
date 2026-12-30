@@ -171,6 +171,20 @@ test('subscriber edit receipt replays once, rejects payload reuse, and rolls bac
     assert.equal(mismatch.statusCode, 409);
     assert.equal(stub.database.writes.filter((row) => row.startsWith('update ')).length, 3);
 
+
+    const legacyBody = { ...editBody('', 'Legacy Client Owner') };
+    delete legacyBody.requestId;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const legacy = responseRecorder();
+      await handler(adminRequest('PATCH', { ...legacyBody }), legacy);
+      assert.equal(legacy.statusCode, 200);
+    }
+    assert.equal(
+      stub.database.writes.filter((row) => row.startsWith('update ')).length,
+      9,
+      'old clients without request IDs retain independent one-shot behavior',
+    );
+
     stub.restore();
     const failing = memoryPool({ failStatement: 'update app_stores' });
     const { default: failingHandler } = await import('../server_api/admin/subscribers.js?late-failure');

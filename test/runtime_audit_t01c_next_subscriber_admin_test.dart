@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/features/admin/admin_subscribers_page.dart';
+import 'package:ventio/features/admin/admin_mutation_intent_store.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -40,6 +42,54 @@ http.Response _subscriberList({String? fullName}) => http.Response(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('admin request intent survives page reopen in authenticated scope', () async {
+    SharedPreferences.setMockInitialValues(const <String, Object>{});
+    const payload = <String, Object?>{
+      'accountId': 'A02-T01C-SUBSCRIBER',
+      'fullName': 'Owner edit',
+    };
+    final fingerprint = AdminMutationIntentStore.fingerprintFor(payload);
+    final first = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: fingerprint,
+    );
+    final afterPageReopen = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: fingerprint,
+    );
+    expect(afterPageReopen, first);
+
+    final otherActor = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-OTHER-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: fingerprint,
+    );
+    expect(otherActor, isNot(first));
+    final otherIntent = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: AdminMutationIntentStore.fingerprintFor(
+        const <String, Object?>{
+          'accountId': 'A02-T01C-SUBSCRIBER',
+          'fullName': 'Separate edit',
+        },
+      ),
+    );
+    expect(otherIntent, isNot(first));
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getKeys().every((key) =>
+        !key.contains('A02-T01C-ADMIN') &&
+        !key.contains('A02-T01C-SUBSCRIBER')), isTrue);
+    expect(preferences.getKeys().map(preferences.getString).whereType<String>(),
+        everyElement(startsWith('adm-')));
+  });
 
   testWidgets('same subscriber edit payload can be retried after an ambiguous transport response', (tester) async {
     m03UseWideView(tester);

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { sql, withTransaction } from '../_db.js';
 
 export async function ensureAdminRequestReceiptsTable() {
@@ -30,8 +31,10 @@ export async function runAdminRequestReceipt({
   payloadFingerprint,
   execute,
 }) {
-  const cleanRequestId = String(requestId || '').trim();
-  if (!cleanRequestId) throw receiptConflict('A request id is required.');
+  // Older deployed clients did not send request IDs. Keep their one-shot
+  // behavior while scoped idempotency is available to upgraded clients.
+  const cleanRequestId = String(requestId || '').trim() ||
+    `legacy-${randomUUID()}`;
   await ensureAdminRequestReceiptsTable();
   return withTransaction(async (client) => {
     const inserted = await client.query(
