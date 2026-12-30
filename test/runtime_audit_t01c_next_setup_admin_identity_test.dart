@@ -255,11 +255,21 @@ void main() {
       final durableIdentity = await _durableLocalValue('app_identity_v1');
       final queue = await SyncSqliteStore.readSyncQueueJson(database);
       final changes = await SyncSqliteStore.readSyncChangesJson(database);
+      final identityChangeCountBefore = changes
+          .where((change) => change['entityType'] == 'app_identity')
+          .length;
       final events = await _rowCount('sync_events');
+      final identityEventsBefore = await database.customSelect(
+        "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'app_identity' AND entity_id = ?",
+        variables: <Variable<Object>>[
+          Variable<String>(store.sync.deviceId),
+        ],
+      ).getSingle();
       final pending = await _rowCount('pending_sync_changes');
       final state = LocalDatabaseService.getString(
         'host_authoritative_sync_device_state_v1',
       );
+      final session = LocalDatabaseService.getString('active_user_v1');
 
       await database.customStatement('''
         CREATE TEMP TRIGGER r18_a03_reject_device_name
@@ -315,6 +325,11 @@ void main() {
       expect(await SyncSqliteStore.readSyncChangesJson(database), changes);
       expect(await _rowCount('sync_events'), events);
       expect(await _rowCount('pending_sync_changes'), pending);
+      expect(
+        LocalDatabaseService.getString('host_authoritative_sync_device_state_v1'),
+        state,
+      );
+      expect(LocalDatabaseService.getString('active_user_v1'), session);
 
       await store.runtime.updateDeviceName('R18 committed device name');
       expect(store.runtime.identity.deviceName, 'R18 committed device name');
@@ -322,6 +337,51 @@ void main() {
         (await _durableLocalValue('app_identity_v1'))!,
       ) as Map<String, dynamic>;
       expect(committed['deviceName'], 'R18 committed device name');
+      expect(LocalDatabaseService.getString('active_user_v1'), session);
+      expect(
+        LocalDatabaseService.getString('host_authoritative_sync_device_state_v1'),
+        state,
+      );
+      final committedChanges = await SyncSqliteStore.readSyncChangesJson(database);
+      final identityChanges = committedChanges
+          .where((change) =>
+              change['entityType'] == 'app_identity' &&
+              change['entityId'] == store.sync.deviceId)
+          .toList(growable: false);
+      expect(identityChanges, hasLength(identityChangeCountBefore + 1));
+      expect(
+        (identityChanges.last['payload'] as Map<String, dynamic>)['deviceName'],
+        'R18 committed device name',
+      );
+      final committedEvents = await database.customSelect(
+        "SELECT id, payload_json FROM sync_events WHERE entity_type = 'app_identity' AND entity_id = ? ORDER BY sequence",
+        variables: <Variable<Object>>[
+          Variable<String>(store.sync.deviceId),
+        ],
+      ).get();
+      expect(
+        committedEvents,
+        hasLength(identityEventsBefore.read<int>('count') + 1),
+      );
+      expect(await _rowCount('sync_events'), events + 1);
+      expect(
+        committedEvents.last.read<String>('id'),
+        identityChanges.last['id'],
+      );
+      expect(
+        (jsonDecode(committedEvents.last.read<String>('payload_json'))
+            as Map<String, dynamic>)['deviceName'],
+        'R18 committed device name',
+      );
+      final committedQueue = await SyncSqliteStore.readSyncQueueJson(database);
+      expect(committedQueue, hasLength(queue.length + 1));
+      final matchingQueue = committedQueue
+          .where((item) => item['changeId'] == identityChanges.last['id'])
+          .toList(growable: false);
+      expect(
+        matchingQueue,
+        hasLength(1),
+      );
     } finally {
       await store.runtime.prepareForShutdown();
       store.dispose();

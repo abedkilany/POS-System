@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -11,6 +12,7 @@ import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/sync_diagnostics_log.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_identity.dart';
 
@@ -26,6 +28,57 @@ Future<void> _waitFor(WidgetTester tester, bool Function() condition) async {
     );
   }
   fail('Direct pairing status route did not update its receiver state');
+}
+
+Future<Map<String, String?>> _readLanRegistryRows(M03Fixture fixture) async {
+  await LocalDatabaseService.flushPendingWrites();
+  final result = <String, String?>{};
+  for (final table in <String>['settings', 'local_key_values']) {
+    final row = await fixture.database.customSelect(
+      'SELECT value FROM $table WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(LanSyncSettings.storageKey),
+      ],
+    ).getSingleOrNull();
+    result[table] = row?.read<String>('value');
+  }
+  return result;
+}
+
+http.Response _consumedStatus(M03Fixture fixture, String clientId) =>
+    http.Response(
+      jsonEncode(<String, Object?>{
+        'ok': true,
+        'status': 'consumed',
+        'expiresAt': DateTime.now().add(const Duration(hours: 1)).toIso8601String(),
+        'claimedAt': DateTime.now().toIso8601String(),
+        'claimedByDeviceId': clientId,
+        'storeId': fixture.store.runtime.identity.storeId,
+        'branchId': fixture.store.runtime.identity.branchId,
+        'hostDeviceId': fixture.store.sync.deviceId,
+        'transport': 'direct',
+      }),
+      200,
+      headers: const <String, String>{'content-type': 'application/json'},
+    );
+
+Future<void> _mountSyncSettings(WidgetTester tester, M03Fixture fixture) async {
+  await tester.pumpWidget(
+    m03App(
+      SettingsPage(
+        store: fixture.store,
+        themeMode: ThemeMode.light,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+      ),
+    ),
+  );
+  await tester.pump(const Duration(milliseconds: 100));
+  final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+  final syncNav = find.text(tr.text('sync')).first;
+  await tester.ensureVisible(syncNav);
+  await tester.tap(syncNav);
+  await tester.pump(const Duration(milliseconds: 100));
 }
 
 void main() {
@@ -124,7 +177,7 @@ void main() {
   );
 
   testWidgets(
-    'AUD-T01C-NEXT-A04-AUX-077 consumed status updates the mounted Host registry once',
+    'AUD-T01C-NEXT-A04-AUX-077 late registry fault preserves preimage and retry updates once',
     (tester) async {
       final fixture = await M03Fixture.open(role: DeviceRole.host);
       addTearDown(fixture.close);
@@ -140,6 +193,7 @@ void main() {
         enabled: true,
         apiBaseUrl: 'https://pairing-status.invalid',
       ).save();
+      SyncDiagnosticsLog.clear();
       final requests = <http.Request>[];
       final firstResponse = Completer<http.Response>();
 
@@ -174,6 +228,31 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 100));
         expect(LanSyncSettings.load().hostRegistry.containsKey(clientId), isFalse);
+        final registryBeforeFault = LanSyncSettings.load().toJson();
+        final durableRegistryBeforeFault = await _readLanRegistryRows(fixture);
+        await fixture.database.customStatement('''
+          CREATE TEMP TRIGGER aux077_registry_write_fault
+          BEFORE INSERT ON settings
+          WHEN NEW.key = 'lan_sync_settings_v2'
+          BEGIN SELECT RAISE(ABORT, 'AUX-077 registry write fault'); END
+        ''');
+        await tester.pump(const Duration(seconds: 5));
+        await _waitFor(
+          tester,
+          () => SyncDiagnosticsLog.lines.value.any(
+            (line) => line.contains('PAIRING_STATUS') && line.contains('state retained'),
+          ),
+        );
+        await _waitFor(
+          tester,
+          () => requests.length == 2,
+        );
+        expect(LanSyncSettings.load().toJson(), registryBeforeFault);
+        expect(LanSyncSettings.load().hostRegistry.containsKey(clientId), isFalse);
+        expect(await _readLanRegistryRows(fixture), durableRegistryBeforeFault);
+        await fixture.database.customStatement(
+          'DROP TRIGGER IF EXISTS aux077_registry_write_fault',
+        );
         await tester.pump(const Duration(seconds: 5));
         await _waitFor(
           tester,
@@ -181,7 +260,7 @@ void main() {
               .hostRegistry
               .containsKey(clientId),
         );
-        expect(requests, hasLength(2));
+        expect(requests, hasLength(3));
         expect(LanSyncSettings.load().hostRegistry[clientId], isNotNull);
         expect(
           LanSyncSettings.load().hostRegistry[clientId]!.hostDeviceId,
@@ -214,6 +293,69 @@ void main() {
           200,
           headers: const <String, String>{'content-type': 'application/json'},
         );
+      }));
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-NEXT-A04-AUX-077 expired and disposed polling replies cannot mutate the Host registry',
+    (tester) async {
+      final fixture = await M03Fixture.open(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      final firstResponse = Completer<http.Response>();
+      final secondResponse = Completer<http.Response>();
+      final requests = <http.Request>[];
+      await const VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://pairing-status.invalid',
+      ).save();
+      await LocalDatabaseService.setString(
+        'direct_pairing_code_v1',
+        'AUX077-EXPIRES-IN-FLIGHT',
+      );
+      await LocalDatabaseService.setString(
+        'direct_pairing_expires_at_v1',
+        DateTime.now().add(const Duration(milliseconds: 1500)).toIso8601String(),
+      );
+
+      await http.runWithClient(() async {
+        await _mountSyncSettings(tester, fixture);
+        await tester.pump(const Duration(seconds: 1));
+        await _waitFor(tester, () => requests.length == 1);
+        await tester.pump(const Duration(seconds: 1));
+        expect(
+          LanSyncSettings.load().hostRegistry.containsKey('stale-client'),
+          isFalse,
+        );
+        firstResponse.complete(_consumedStatus(fixture, 'stale-client'));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(
+          LanSyncSettings.load().hostRegistry.containsKey('stale-client'),
+          isFalse,
+        );
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await LocalDatabaseService.setString(
+          'direct_pairing_code_v1',
+          'AUX077-DISPOSED-IN-FLIGHT',
+        );
+        await LocalDatabaseService.setString(
+          'direct_pairing_expires_at_v1',
+          DateTime.now().add(const Duration(hours: 1)).toIso8601String(),
+        );
+        await _mountSyncSettings(tester, fixture);
+        await tester.pump(const Duration(seconds: 1));
+        await _waitFor(tester, () => requests.length == 2);
+        await tester.pumpWidget(const SizedBox.shrink());
+        secondResponse.complete(_consumedStatus(fixture, 'disposed-client'));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(
+          LanSyncSettings.load().hostRegistry.containsKey('disposed-client'),
+          isFalse,
+        );
+      }, () => MockClient((request) async {
+        requests.add(request);
+        return requests.length == 1 ? firstResponse.future : secondResponse.future;
       }));
     },
   );
