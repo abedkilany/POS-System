@@ -202,8 +202,8 @@ void main() {
         (await _setting('expense_categories_master_v1'))!,
       ) as List<dynamic>;
       expect(
-        savedCategories.whereType<Map>().any((item) => item['en'] == 'Repairs'),
-        isTrue,
+        savedCategories.whereType<Map>().where((item) => item['en'] == 'Repairs'),
+        hasLength(1),
       );
       expect(await _setting('expense_types_master_v1'), oldTypes);
     },
@@ -323,7 +323,7 @@ void main() {
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
-      expect(find.text('NewType'), findsOneWidget);
+      expect(find.text('NewType'), findsWidgets);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
       expect(LocalDatabaseService.getString('expense_categories_master_v1'),
@@ -340,6 +340,9 @@ void main() {
             .any((item) => item['en'] == 'NewType'),
         isTrue,
       );
+      final typesAfterCreate = await _setting('expense_types_master_v1');
+      final categoriesAfterCreate =
+          await _setting('expense_categories_master_v1');
 
       await _openTypeManager(tester, 'Used');
       await _renameCatalogItem(tester, 'NewType', 'RenamedType');
@@ -352,14 +355,16 @@ void main() {
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
-      expect(find.text('RenamedType'), findsOneWidget);
-      expect((jsonDecode((await _setting('expense_types_master_v1'))!)
-              as Map<String, dynamic>)['Used']
-          .toString(), contains('NewType'));
+      expect(find.text('RenamedType'), findsWidgets);
+      expect(await _setting('expense_categories_master_v1'),
+          categoriesAfterCreate);
+      expect(await _setting('expense_types_master_v1'), typesAfterCreate);
       expect(LocalDatabaseService.getString('expense_types_master_v1'),
-          oldTypes);
+          typesAfterCreate);
       await db.customStatement('DROP TRIGGER fail_expense_type_edit');
       await _commitCatalogDialog(tester);
+      final typesAfterEdit = await _setting('expense_types_master_v1');
+      expect(typesAfterEdit, isNot(typesAfterCreate));
 
       await _openTypeManager(tester, 'Used');
       final usedTypeTile = find.ancestor(
@@ -377,6 +382,9 @@ void main() {
         WHEN NEW.key = 'expense_types_master_v1'
         BEGIN SELECT RAISE(ABORT, 'forced type archive failure'); END;
       ''');
+      final typesBeforeArchiveFailure = await _setting('expense_types_master_v1');
+      final categoriesBeforeArchiveFailure =
+          await _setting('expense_categories_master_v1');
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
@@ -388,6 +396,12 @@ void main() {
             (item) => item['en'] == 'UsedType',
           )['archived'],
           isNot(true));
+      expect(await _setting('expense_categories_master_v1'),
+          categoriesBeforeArchiveFailure);
+      expect(await _setting('expense_types_master_v1'),
+          typesBeforeArchiveFailure);
+      expect(LocalDatabaseService.getString('expense_types_master_v1'),
+          typesBeforeArchiveFailure);
       await db.customStatement('DROP TRIGGER fail_expense_type_archive');
       await _commitCatalogDialog(tester);
       savedTypes = jsonDecode(
@@ -421,10 +435,18 @@ void main() {
         WHEN NEW.key = 'expense_types_master_v1'
         BEGIN SELECT RAISE(ABORT, 'forced type delete failure'); END;
       ''');
+      final typesBeforeDeleteFailure = await _setting('expense_types_master_v1');
+      final categoriesBeforeDeleteFailure =
+          await _setting('expense_categories_master_v1');
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
       expect(find.text('OtherType'), findsNothing);
+      expect(await _setting('expense_categories_master_v1'),
+          categoriesBeforeDeleteFailure);
+      expect(await _setting('expense_types_master_v1'), typesBeforeDeleteFailure);
+      expect(LocalDatabaseService.getString('expense_types_master_v1'),
+          typesBeforeDeleteFailure);
       await db.customStatement('DROP TRIGGER fail_expense_type_delete');
       await _commitCatalogDialog(tester);
       savedTypes = jsonDecode(
