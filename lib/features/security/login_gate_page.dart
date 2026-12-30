@@ -29,6 +29,7 @@ class LoginGatePage extends StatefulWidget {
     required this.child,
     required this.onLocaleChanged,
     this.checkResumeStatus,
+    this.releaseCatalog,
   });
 
   final ApplicationSession store;
@@ -40,6 +41,7 @@ class LoginGatePage extends StatefulWidget {
   /// may provide a peer-backed implementation to observe status and ACK flow.
   final Future<UnifiedSyncResult> Function(ApplicationSession store)?
       checkResumeStatus;
+  final WindowsReleaseCatalogService? releaseCatalog;
 
   @override
   State<LoginGatePage> createState() => _LoginGatePageState();

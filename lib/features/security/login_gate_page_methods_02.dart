@@ -275,6 +275,8 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
 
   Future<void> _showWindowsInstallerReleases() async {
     final tr = AppLocalizations.of(context);
+    final releaseCatalog =
+        widget.releaseCatalog ?? WindowsReleaseCatalogService();
     showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -293,7 +295,7 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
     List<WindowsReleaseItem> releases;
     Object? error;
     try {
-      releases = await WindowsReleaseCatalogService().fetchReleases();
+      releases = await releaseCatalog.fetchReleases();
     } catch (e) {
       releases = const <WindowsReleaseItem>[];
       error = e;
@@ -326,7 +328,7 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                         subtitle: Text(_releaseSubtitle(tr, item)),
                         trailing: FilledButton.icon(
                           onPressed: () {
-                            WindowsReleaseCatalogService().download(item);
+                            releaseCatalog.download(item);
                           },
                           icon: const Icon(Icons.download_outlined),
                           label: Text(tr.text('download')),
