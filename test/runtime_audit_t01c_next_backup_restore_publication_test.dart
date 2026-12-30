@@ -441,6 +441,15 @@ void main() {
         ),
       );
       final backup = await host.store.recovery.exportBackupJson();
+      const unselectedCustomerId = 'r18-a05-sys002-unselected-customer';
+      await host.store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: unselectedCustomerId,
+          name: 'Live unselected customer',
+          phone: '555-0182',
+          address: 'Must survive products-only restore',
+        ),
+      );
       await host.store.catalog.addOrUpdateProduct(
         Product(
           id: productId,
@@ -480,6 +489,16 @@ void main() {
       expect(
         hostDurableProducts.singleWhere((product) => product.id == productId).name,
         'Archived restore value',
+      );
+      expect(
+        hostDurableProducts.where((product) => product.id == productId),
+        hasLength(1),
+      );
+      expect(
+        (await BusinessSqliteStore.readCustomers(host.database))
+            .singleWhere((customer) => customer.id == unselectedCustomerId)
+            .name,
+        'Live unselected customer',
       );
       final firstGeneration = await _localScalar(
         host,
@@ -743,6 +762,16 @@ void main() {
         durableProducts.singleWhere((product) => product.id == productId).name,
         'Archived restore value',
       );
+      expect(
+        durableProducts.where((product) => product.id == productId),
+        hasLength(1),
+      );
+      expect(
+        (await BusinessSqliteStore.readCustomers(client.database))
+            .singleWhere((customer) => customer.id == unselectedCustomerId)
+            .name,
+        'Live unselected customer',
+      );
 
       await client.close();
       final reopenedClient = await M03Fixture.open(
@@ -765,6 +794,12 @@ void main() {
             .singleWhere((product) => product.id == productId)
             .name,
         'Archived restore value',
+      );
+      expect(
+        (await BusinessSqliteStore.readCustomers(reopenedClient.database))
+            .singleWhere((customer) => customer.id == unselectedCustomerId)
+            .name,
+        'Live unselected customer',
       );
     },
   );
