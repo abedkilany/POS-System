@@ -62,6 +62,19 @@ final class _RecoveryDomain implements RecoveryDomainPort {
         restoreIntentId: restoreIntentId,
       );
   @override
+  Future<void> restoreClaimedHostSnapshot(
+    Map<String, dynamic> envelope, {
+    required AppIdentity identity,
+    required Map<String, String> transactionScalars,
+    required Set<String> transactionDeletes,
+  }) =>
+      AppStoreRecoveryService(_store).restoreClaimedHostSnapshot(
+        envelope,
+        identity: identity,
+        transactionScalars: transactionScalars,
+        transactionDeletes: transactionDeletes,
+      );
+  @override
   String exportRecoveryFileJson({String controlPlaneApiUrl = ''}) {
     _store.security.requirePermission(AppPermission.backupExport);
     return _recoveryFiles.exportRecoveryFileJson(

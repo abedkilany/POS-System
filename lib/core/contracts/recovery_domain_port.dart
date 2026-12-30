@@ -1,4 +1,5 @@
 import '../../models/backup_models.dart';
+import '../../models/app_identity.dart';
 
 abstract class RecoveryDomainPort {
   bool get hasLocalStoreData;
@@ -19,6 +20,12 @@ abstract class RecoveryDomainPort {
     String rawJson, {
     Set<String>? selectedSectionIds,
     String? restoreIntentId,
+  });
+  Future<void> restoreClaimedHostSnapshot(
+    Map<String, dynamic> envelope, {
+    required AppIdentity identity,
+    required Map<String, String> transactionScalars,
+    required Set<String> transactionDeletes,
   });
   String exportRecoveryFileJson({String controlPlaneApiUrl = ''});
   Future<Map<String, dynamic>> exportUnifiedSnapshotEnvelope({

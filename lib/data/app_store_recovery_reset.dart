@@ -1,10 +1,49 @@
 part of 'app_store.dart';
 
 extension _AppStoreRecoveryReset on AppStoreRecoveryService {
+  Future<void> restoreClaimedHostSnapshot(
+    Map<String, dynamic> envelope, {
+    required AppIdentity identity,
+    required Map<String, String> transactionScalars,
+    required Set<String> transactionDeletes,
+  }) async {
+    if (!LocalDatabaseService.isSqliteAuthoritative) {
+      throw StateError('Direct Host recovery requires SQLite.');
+    }
+    if (!identity.isHost ||
+        identity.hostDeviceId != store._deviceId ||
+        identity.deviceId != store._deviceId) {
+      throw StateError('The recovery claim does not authorize this Host.');
+    }
+    final payload = store._unifiedSnapshotPayloadFromChunks(
+      (envelope['snapshotChunks'] as List)
+          .map((chunk) => Map<String, dynamic>.from(chunk as Map))
+          .toList(growable: false),
+    );
+    final source = payload['appIdentity'];
+    if (source is Map) {
+      final sourceStore = (source['storeId'] ?? '').toString().trim();
+      final sourceBranch = (source['branchId'] ?? '').toString().trim();
+      if ((sourceStore.isNotEmpty &&
+              sourceStore.toUpperCase() != identity.storeId) ||
+          (sourceBranch.isNotEmpty &&
+              sourceBranch.toUpperCase() != identity.branchId)) {
+        throw StateError('The Host snapshot is outside the recovery scope.');
+      }
+    }
+    payload['appIdentity'] = identity.toJson();
+    await replaceFromSnapshotPayloadDirectToSqlite(
+      payload,
+      transactionScalars: transactionScalars,
+      transactionDeletes: transactionDeletes,
+    );
+  }
+
   Future<void> replaceFromSnapshotPayloadDirectToSqlite(
     Map<String, dynamic> decoded, {
     bool preserveLocalIdentityForLanClient = false,
     Map<String, String> transactionScalars = const <String, String>{},
+    Set<String> transactionDeletes = const <String>{},
   }) async {
     final unifiedChunks = decoded['snapshotChunks'];
     if (unifiedChunks is List) {
@@ -237,6 +276,8 @@ extension _AppStoreRecoveryReset on AppStoreRecoveryService {
               LocalDatabaseService.setString(AppStore._schemaVersionKey, '17'),
               for (final entry in transactionScalars.entries)
                 LocalDatabaseService.setString(entry.key, entry.value),
+              for (final key in transactionDeletes)
+                LocalDatabaseService.deleteString(key),
             ];
 
             if (importedIdentity != null) {

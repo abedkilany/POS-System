@@ -419,17 +419,16 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         ? savedRequestId
         : legacyIntent.isNotEmpty ? legacyIntent : _newRelayRequestId();
 
-    Future<void> saveStage(String stage, {int? pulled}) =>
-        LocalDatabaseService.setString(
-          scopedKey,
-          jsonEncode({
+    String stageValue(String stage, {int? pulled}) =>
+        jsonEncode({
             'requestId': recoveryIntentId,
             'scope': scope,
             'stage': stage,
             'originalSyncMode': originalSyncMode.name,
             if (pulled != null) 'pulled': pulled,
-          }),
-        );
+          });
+    Future<void> saveStage(String stage) =>
+        LocalDatabaseService.setString(scopedKey, stageValue(stage));
 
     if (savedRequestId.isEmpty) {
       await saveStage('claim_pending');
@@ -437,8 +436,6 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         await LocalDatabaseService.deleteString(_directRecoveryIntentStorageKey);
       }
     }
-    var localIdentityPublished = false;
-
     try {
       onProgress?.call(0.10, 'Verifying online account and Store access...');
       final claimResponse = await _client
@@ -521,7 +518,12 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           storeId: cleanStoreId,
           branchId: recoveredBranchId,
           hostDeviceId: claimedHostDeviceId,
-          deviceToken: deviceToken.isEmpty ? previousIdentity.deviceToken : deviceToken,
+          deviceToken: deviceToken.trim().isEmpty
+              ? previousIdentity.deviceToken
+              : deviceToken.trim(),
+          recoveryKey: cleanRecoveryKey.isEmpty
+              ? previousIdentity.recoveryKey
+              : cleanRecoveryKey,
           controlPlaneTenantId: controlPlaneTenantId.isEmpty
               ? previousIdentity.controlPlaneTenantId
               : controlPlaneTenantId,
@@ -552,39 +554,23 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           throw StateError('The recovery account or device scope changed.');
         }
         onProgress?.call(0.84, 'Applying the recovered Store identity and snapshot...');
-        await store.runtime.recoverExistingStoreIdentity(
-          storeId: cleanStoreId,
-          branchId: recoveredBranchId,
-          recoveryKey: cleanRecoveryKey,
-          hostDeviceId: claimedIdentity.hostDeviceId,
-          deviceToken: deviceToken,
-          controlPlaneTenantId: controlPlaneTenantId,
-          deviceRole: DeviceRole.host,
-          syncMode: SyncMode.directConnected,
-        );
-        localIdentityPublished = true;
-        await settings.copyWith(enabled: true, clearLastPullCursor: true).save();
-        final applied = await _applyDirectSnapshotEnvelope(
+        pulled = (envelope['totalChunks'] as num).toInt();
+        await store.recovery.restoreClaimedHostSnapshot(
           envelope,
-          settings: settings,
-          onProgress: onProgress,
-          expectedSnapshotGeneration:
-              (claim['snapshotGeneration'] ?? claim['snapshot_generation'] ?? '')
-                  .toString(),
-          expectedRestoreCommandId:
-              (claim['restoreCommandId'] ?? claim['restore_command_id'] ?? '')
-                  .toString(),
+          identity: claimedIdentity.copyWith(updatedAt: DateTime.now()),
+          transactionScalars: {
+            VpsControlPlaneSettings._apiBaseUrlKey:
+                VpsControlPlaneSettings.normalizeApiBaseUrl(settings.apiBaseUrl),
+            VpsControlPlaneSettings._autoSyncKey:
+                settings.autoSyncEnabled ? 'true' : 'false',
+            VpsControlPlaneSettings._intervalKey:
+                VpsControlPlaneSettings.normalizeIntervalSeconds(
+                        settings.intervalSeconds)
+                    .toString(),
+            scopedKey: stageValue('snapshot_applied', pulled: pulled),
+          },
+          transactionDeletes: {VpsControlPlaneSettings._lastPullCursorKey},
         );
-        if (!applied.ok) {
-          return DirectStoreRecoveryResult(
-            ok: false,
-            message:
-                'Store identity recovered, but snapshot restore failed: ${applied.message}',
-            identity: store.runtime.identity,
-          );
-        }
-        pulled = applied.pulled;
-        await saveStage('snapshot_applied', pulled: pulled);
       }
 
       final deviceLimit = claim['deviceLimit'] is Map
@@ -625,9 +611,6 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         deviceLimit: deviceLimit,
       );
     } catch (error) {
-      if (localIdentityPublished) {
-        await _restorePreviousSyncMode(originalTransport);
-      }
       return DirectStoreRecoveryResult(
           ok: false, message: 'Store recovery failed: $error');
     }
