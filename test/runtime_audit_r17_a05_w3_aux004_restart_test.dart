@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -19,7 +20,11 @@ void main() {
     addTearDown(() async => directory.delete(recursive: true));
     final file = File('${directory.path}/business.sqlite');
     final secureValues = <String, String>{};
-    var fixture = await M03Fixture.open(file: file, secureStorageValues: secureValues);
+    var fixture = await M03Fixture.open(
+      file: file,
+      syncMode: SyncMode.directConnected,
+      secureStorageValues: secureValues,
+    );
     final initialDb = fixture.database;
     final store = fixture.store;
     for (final id in [_eligible, _pending, _live]) {
@@ -34,8 +39,17 @@ void main() {
       ));
     }
     await store.catalog.deleteProduct(_eligible);
-    await store.sync.markAllChangesSynced();
+    await store.sync.markAcknowledged(
+      store.sync.changes.where((row) => row.entityId == _eligible).map((row) => row.id),
+    );
     await store.catalog.deleteProduct(_pending);
+    final pendingDelete = store.sync.changes.singleWhere(
+      (row) => row.entityId == _pending && row.operation == 'delete',
+    );
+    expect(
+      store.sync.pendingQueue.any((row) => row.changeId == pendingDelete.id),
+      isTrue,
+    );
     await initialDb.customStatement(
       'INSERT INTO product_sale_units (id, product_id) VALUES (?, ?), (?, ?)',
       <Object?>['eligible-unit', _eligible, 'pending-unit', _pending],
@@ -70,7 +84,11 @@ void main() {
     expect(await readUnits(), expectedUnits);
     await fixture.close();
 
-    fixture = await M03Fixture.open(file: file, secureStorageValues: secureValues);
+    fixture = await M03Fixture.open(
+      file: file,
+      syncMode: SyncMode.directConnected,
+      secureStorageValues: secureValues,
+    );
     expect(identical(fixture.database, initialDb), isFalse);
     expect(await readRows(), expected);
     expect(await readUnits(), expectedUnits);

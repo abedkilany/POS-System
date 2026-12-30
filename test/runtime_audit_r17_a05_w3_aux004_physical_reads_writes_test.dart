@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -24,7 +25,7 @@ void main() {
   test(
     'R17-A05-W3-02 AUX-004 traces physical tables and preserves pending tombstone',
     () async {
-      final fixture = await M03Fixture.open();
+      final fixture = await M03Fixture.open(syncMode: SyncMode.directConnected);
       final store = fixture.store;
       Future<void> addAndDelete(String id, String code) async {
         await store.catalog.addOrUpdateProduct(
@@ -42,8 +43,17 @@ void main() {
       }
 
       await addAndDelete(_eligibleId, 'R17-A05-W3-ELIGIBLE');
-      await store.sync.markAllChangesSynced();
+      await store.sync.markAcknowledged(
+        store.sync.changes.where((row) => row.entityId == _eligibleId).map((row) => row.id),
+      );
       await addAndDelete(_pendingId, 'R17-A05-W3-PENDING');
+      final pendingDelete = store.sync.changes.singleWhere(
+        (row) => row.entityId == _pendingId && row.operation == 'delete',
+      );
+      expect(
+        store.sync.pendingQueue.any((row) => row.changeId == pendingDelete.id),
+        isTrue,
+      );
 
       const productVariables = <Variable<Object>>[
         Variable<String>(_eligibleId),
