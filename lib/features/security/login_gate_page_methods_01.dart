@@ -130,6 +130,9 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
                 ) ??
                 '';
             await widget.store.runtime.markSuspendedByHost(reason: reason);
+            final markedAt = LocalDatabaseService.getString(
+              'client_suspended_by_host_updated_at_v1',
+            );
             if (!isCurrentScope()) {
               if (LocalDatabaseService.getString(
                         'client_suspended_by_host_reason_v1',
@@ -138,7 +141,11 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
                   LocalDatabaseService.getString(
                         'client_suspended_by_host_v1',
                       ) ==
-                      'true') {
+                      'true' &&
+                  LocalDatabaseService.getString(
+                        'client_suspended_by_host_updated_at_v1',
+                      ) ==
+                      markedAt) {
                 await LocalDatabaseService.setScalarStringsAtomically(
                   <String, String>{
                     'client_suspended_by_host_v1': wasSuspended,
