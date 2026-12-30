@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:drift/native.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,6 +11,7 @@ import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
 
 Future<int> _rowCount(String table) async {
@@ -15,14 +19,6 @@ Future<int> _rowCount(String table) async {
     'SELECT COUNT(*) AS count FROM $table',
   ).get();
   return rows.single.data['count'] as int;
-}
-
-Future<String?> _durableLocalValue(String key) async {
-  final rows = await SqliteMigrationManager.database!.customSelect(
-    'SELECT value FROM local_key_values WHERE key = ?',
-    variables: <Variable<Object>>[Variable<String>(key)],
-  ).get();
-  return rows.isEmpty ? null : rows.single.data['value'] as String?;
 }
 
 Future<void> _openFreshLocalDatabase() async {
@@ -60,8 +56,148 @@ Future<void> _openFreshLocalDatabase() async {
   await database.initializeFoundation();
 }
 
+Future<VentioDriftDatabase> _openFreshFileDatabase(
+  File file,
+  Map<String, String> secureStorage,
+) async {
+  SharedPreferences.setMockInitialValues(const <String, Object>{});
+  const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(channel, (call) async {
+    switch (call.method) {
+      case 'read':
+        return secureStorage[call.arguments['key'] as String];
+      case 'write':
+        secureStorage[call.arguments['key'] as String] =
+            call.arguments['value'] as String? ?? '';
+        return null;
+      case 'delete':
+        secureStorage.remove(call.arguments['key'] as String);
+        return null;
+      case 'containsKey':
+        return secureStorage.containsKey(call.arguments['key'] as String);
+      case 'readAll':
+        return secureStorage;
+      case 'deleteAll':
+        secureStorage.clear();
+        return null;
+    }
+    return null;
+  });
+  LocalDatabaseService.clearInMemoryStoreForTesting();
+  await LocalDatabaseService.resetForTesting();
+  final database = VentioDriftDatabase(NativeDatabase(file));
+  await database.initializeFoundation();
+  await BusinessSqliteStore.markFreshInstallValidated(database);
+  await SyncSqliteStore.markSyncMigrationCompleted(database);
+  SqliteMigrationManager.attachDatabaseOverride(database);
+  await LocalDatabaseService.useSqliteDatabaseForTesting(database);
+  await LocalDatabaseService.initialize();
+  return database;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'AUD-T01C-R18-W1-SEC-001-RI-01 setup request replay survives file-backed SQLite reopen',
+    () async {
+      final directory =
+          await Directory.systemTemp.createTemp('t01c_sec001_replay_');
+      final file = File('${directory.path}/setup-replay.sqlite');
+      final secureStorage = <String, String>{};
+      var database = await _openFreshFileDatabase(file, secureStorage);
+      var store = AppStore();
+      await store.runtime.initialize();
+      addTearDown(() async {
+        await store.runtime.prepareForShutdown();
+        store.dispose();
+        await LocalDatabaseService.resetForTesting();
+        if (await directory.exists()) {
+          await directory.delete(recursive: true);
+        }
+      });
+
+      const requestId = 'AUD-T01C-R18-W1-SEC-001-STABLE-REPLAY';
+      const fullName = 'R18 W1 Replay Administrator';
+      const username = 'r18_w1_replay_admin';
+      const password = 'R18W1ReplayPass123';
+      await store.security.completeInitialAdminSetup(
+        fullName: fullName,
+        username: username,
+        password: password,
+        requestId: requestId,
+      );
+      final identity = store.runtime.identity.toJson();
+      final userRows = (await BusinessSqliteStore.readUsers(database))
+          .map((user) => user.toJson())
+          .toList();
+      final roleRows = (await BusinessSqliteStore.readRoles(database))
+          .map((role) => role.toJson())
+          .toList();
+      final queue = await SyncSqliteStore.readSyncQueueJson(database);
+      final changes = await SyncSqliteStore.readSyncChangesJson(database);
+      final eventCount = (await database.customSelect(
+        'SELECT COUNT(*) AS count FROM sync_events',
+      ).getSingle()).read<int>('count');
+      final sessionId = LocalDatabaseService.getString('active_user_v1');
+      final receiptRows = await database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(
+            'initial_admin_setup_receipt_v1_${sha256.convert(utf8.encode(requestId))}',
+          ),
+        ],
+      ).get();
+      final receipt = receiptRows.single.data['value'];
+      expect(receipt, isNotNull);
+
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      await LocalDatabaseService.resetForTesting();
+      database = await _openFreshFileDatabase(file, secureStorage);
+      store = AppStore();
+      await store.runtime.initialize();
+      await store.security.completeInitialAdminSetup(
+        fullName: fullName,
+        username: username,
+        password: password,
+        requestId: requestId,
+      );
+
+      expect(store.runtime.identity.toJson(), identity);
+      expect(
+        (await BusinessSqliteStore.readUsers(database))
+            .map((user) => user.toJson())
+            .toList(),
+        userRows,
+      );
+      expect(
+        (await BusinessSqliteStore.readRoles(database))
+            .map((role) => role.toJson())
+            .toList(),
+        roleRows,
+      );
+      expect(await SyncSqliteStore.readSyncQueueJson(database), queue);
+      expect(await SyncSqliteStore.readSyncChangesJson(database), changes);
+      expect(
+        (await database.customSelect(
+          'SELECT COUNT(*) AS count FROM sync_events',
+        ).getSingle()).read<int>('count'),
+        eventCount,
+      );
+      expect(LocalDatabaseService.getString('active_user_v1'), sessionId);
+      await expectLater(
+        store.security.completeInitialAdminSetup(
+          fullName: fullName,
+          username: 'different_admin',
+          password: password,
+          requestId: requestId,
+        ),
+        throwsStateError,
+      );
+    },
+  );
 
   test(
     'AUD-T01C-R18-A03-SET-001 setup replays locally without syncing device identity',
