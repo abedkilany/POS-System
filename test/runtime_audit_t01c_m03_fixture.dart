@@ -19,7 +19,8 @@ import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 
 class LostCommitResponseDatabase extends VentioDriftDatabase {
-  LostCommitResponseDatabase() : super(NativeDatabase.memory());
+  LostCommitResponseDatabase({File? file})
+      : super(file == null ? NativeDatabase.memory() : NativeDatabase(file));
 
   bool dropNextResult = false;
 

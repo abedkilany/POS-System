@@ -14,6 +14,7 @@ import '../../core/utils/responsive.dart';
 import '../../core/utils/revision_cache.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/supplier.dart';
+import '../../models/sync_change.dart';
 import '../../models/user_role.dart';
 import '../accounts/account_ledger_widgets.dart';
 import '../accounts/account_statement_actions.dart';
@@ -542,51 +543,85 @@ class _SuppliersPageState extends State<SuppliersPage> {
     }
   }
 
-  Future<void> _openSupplierForm(BuildContext context,
-      {Supplier? supplier}) async {
+  Future<void> _openSupplierForm(BuildContext context, {Supplier? supplier}) async {
     if (!widget.store.security.canManageSuppliers) return;
+    final actor = widget.store.security.activeUser?.id;
+    final identity = widget.store.runtime.identity;
+    bool stillAuthorized() {
+      final current = widget.store.runtime.identity;
+      return context.mounted &&
+          widget.store.security.canManageSuppliers &&
+          widget.store.security.activeUser?.id == actor &&
+          current.storeId == identity.storeId &&
+          current.branchId == identity.branchId &&
+          current.deviceId == identity.deviceId;
+    }
+
     final result = await showDialog<Supplier>(
       context: context,
       builder: (_) => _SupplierDialog(supplier: supplier),
     );
-    if (result != null) {
-      final isDirect =
-          widget.store.runtime.identity.activeSyncTransportNormalized == 'direct';
+    if (result == null || !stillAuthorized()) return;
+    final random = math.Random.secure();
+    final requestId = LocalDatabaseService.isSqliteAuthoritative
+        ? List.generate(16, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()
+        : null;
+    var saving = false;
+    Future<void> save() async {
+      if (saving || !stillAuthorized()) return;
+      saving = true;
       try {
-        await widget.store.commerce.addOrUpdateSupplier(result);
+        await widget.store.commerce.addOrUpdateSupplier(result, requestId: requestId);
       } catch (error) {
         if (context.mounted) {
+          final tr = AppLocalizations.of(context);
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Supplier was not saved: $error')),
+            SnackBar(
+              content: Text('Supplier was not saved: $error'),
+              action: SnackBarAction(
+                label: tr.text('retry'),
+                onPressed: () => unawaited(save()),
+              ),
+            ),
           );
         }
         return;
+      } finally {
+        saving = false;
       }
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(AppLocalizations.of(context).text(
-                supplier == null ? 'supplier_saved' : 'supplier_updated'))));
-        if (isDirect) {
-          await _showDirectSupplierTrace(context, result);
+      if (!stillAuthorized()) return;
+      final tr = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr.text(supplier == null ? 'supplier_saved' : 'supplier_updated')),
+      ));
+      if (requestId != null && identity.activeSyncTransportNormalized == 'direct') {
+        final matching = widget.store.sync.changes.where((change) =>
+            change.entityType == 'supplier' &&
+            change.entityId == result.id &&
+            change.payload['supplierSaveRequestId'] == requestId);
+        if (matching.isNotEmpty) {
+          await _showDirectSupplierTrace(context, result, matching.last);
         }
       }
     }
+
+    await save();
   }
 
-  List<String> _directSupplierTraceLines(String supplierId) {
-    return SyncDiagnosticsLog.lines.value.where((line) {
-      return line.contains('supplierId=$supplierId') ||
-          line.contains('entityId=$supplierId');
-    }).toList(growable: false);
-  }
-
-  String _directSupplierTraceDump(String supplierId) {
-    return _directSupplierTraceLines(supplierId).join('\n');
+  String _directSupplierTraceDump(SyncChange change, Iterable<String> lines) {
+    final id = RegExp.escape(change.id);
+    final entry = RegExp(r'(?:^|\s)(?:id|changeId|requestId|eventId)=' '$id' r'(?:\s|$)');
+    final summary = SyncDiagnosticsLog.summarizeChange(change);
+    return [
+      summary,
+      ...lines.where((line) => entry.hasMatch(line) && !line.endsWith(summary)),
+    ].join('\n');
   }
 
   Future<void> _showDirectSupplierTrace(
     BuildContext context,
     Supplier supplier,
+    SyncChange change,
   ) async {
     final tr = AppLocalizations.of(context);
     await showDialog<void>(
@@ -598,32 +633,19 @@ class _SuppliersPageState extends State<SuppliersPage> {
           height: 440,
           child: ValueListenableBuilder<List<String>>(
             valueListenable: SyncDiagnosticsLog.lines,
-            builder: (context, lines, _) {
-              final scopedLines = lines.where((line) {
-                return line.contains('supplierId=${supplier.id}') ||
-                    line.contains('entityId=${supplier.id}');
-              });
-              final text = scopedLines.isEmpty
-                  ? tr.text('waiting_for_direct_sync_trace')
-                  : scopedLines.join('\n');
-              return SingleChildScrollView(
-                child: SelectableText(
-                  text,
-                  style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
-                ),
-              );
-            },
+            builder: (context, lines, _) => SingleChildScrollView(
+              child: SelectableText(
+                _directSupplierTraceDump(change, lines),
+                style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+              ),
+            ),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () {
-              final trace = _directSupplierTraceDump(supplier.id);
-              Clipboard.setData(ClipboardData(
-                text: trace.isEmpty
-                    ? tr.text('waiting_for_direct_sync_trace')
-                    : trace,
-              ));
+              final trace = _directSupplierTraceDump(change, SyncDiagnosticsLog.lines.value);
+              Clipboard.setData(ClipboardData(text: trace));
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(tr.text('sync_trace_copied'))),
               );
@@ -638,6 +660,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
       ),
     );
   }
+
 }
 
 class _SupplierQueryResult {

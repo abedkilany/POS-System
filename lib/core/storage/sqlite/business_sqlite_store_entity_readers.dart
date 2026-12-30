@@ -44,6 +44,19 @@ Future<List<Supplier>> readSuppliers(VentioDriftDatabase db) async {
       .map((row) => Supplier.fromJson(Map<String, dynamic>.from(row.data)))
       .toList(growable: false);
 }
+Future<Supplier?> readSupplierById(VentioDriftDatabase db, String id) async {
+  final row = await db.customSelect('''
+      SELECT id, name, name_en AS nameEn, name_ar AS nameAr, phone, address,
+             notes, created_at AS createdAt, updated_at AS updatedAt,
+             deleted_at AS deletedAt, device_id AS deviceId,
+             sync_status AS syncStatus, store_id AS storeId,
+             branch_id AS branchId, version,
+             last_modified_by_device_id AS lastModifiedByDeviceId
+      FROM suppliers
+      WHERE id = ?
+    ''', variables: [Variable<String>(id)]).getSingleOrNull();
+  return row == null ? null : Supplier.fromJson(row.data);
+}
 
 Future<Expense?> readExpenseById(
   VentioDriftDatabase db,

@@ -301,6 +301,9 @@ class BusinessSqliteStore {
   static Future<List<Supplier>> readSuppliers(VentioDriftDatabase db) =>
       impl.readSuppliers(db);
 
+  static Future<Supplier?> readSupplierById(VentioDriftDatabase db, String id) =>
+      impl.readSupplierById(db, id);
+
   static Future<Expense?> readExpenseById(VentioDriftDatabase db, String id) =>
       impl.readExpenseById(db, id);
 

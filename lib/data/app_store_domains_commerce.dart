@@ -103,9 +103,9 @@ final class _CommerceDomain implements CommerceDomainPort {
   Future<void> deleteCustomer(String id) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store).deleteCustomer(id);
   @override
-  Future<void> addOrUpdateSupplier(Supplier supplier) =>
+  Future<void> addOrUpdateSupplier(Supplier supplier, {String? requestId}) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store)
-          .addOrUpdateSupplier(supplier);
+          .addOrUpdateSupplier(supplier, requestId: requestId);
   @override
   Future<void> deleteSupplier(String id) =>
       _AppStoreCatalogPartiesExpensesCatalogParties(_store).deleteSupplier(id);

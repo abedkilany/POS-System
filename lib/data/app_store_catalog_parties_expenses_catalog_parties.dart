@@ -70,12 +70,22 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     notifyListeners();
   }
 
-  Future<void> addOrUpdateSupplier(Supplier supplier) =>
+  Future<void> addOrUpdateSupplier(Supplier supplier, {String? requestId}) =>
       _serializeDraftBusinessMutation(() async {
     final section = 'supplier.addOrUpdate';
     requirePermission(AppPermission.suppliersManage);
     if (supplier.name.trim().isEmpty) {
       throw ArgumentError('Supplier name is required.');
+    }
+    final db = LocalDatabaseService.isSqliteAuthoritative
+        ? SqliteMigrationManager.database
+        : null;
+    if (db != null) {
+      await _persistSupplierEdit(db, supplier, requestId);
+      return;
+    }
+    if (requestId != null) {
+      throw StateError('Durable supplier replay requires SQLite.');
     }
     final normalizedName = supplier.name.trim().toLowerCase();
     final duplicateId = _supplierIdByNormalizedName[normalizedName];
@@ -177,6 +187,164 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     notifyListeners();
   });
 
+
+  Future<void> _persistSupplierEdit(
+    VentioDriftDatabase db,
+    Supplier supplier,
+    String? requestId,
+  ) async {
+    final identity = appIdentity;
+    final actor = _activeUser?.id ?? '';
+    final draft = supplier.copyWith(name: supplier.name.trim());
+    final requestKey = _createIntentKey('supplier_save:${identity.branchId}', requestId);
+    final fingerprint = _createIntentFingerprint([
+      draft.id, draft.name, draft.nameEn, draft.nameAr,
+      draft.phone, draft.address, draft.notes,
+    ]);
+    late Supplier committed;
+    var isCreate = false;
+    var replayed = false;
+    final now = DateTime.now();
+    final changed = await _persistBusinessAndSync(
+      db,
+      entityType: 'supplier',
+      entityId: draft.id,
+      operation: 'update',
+      resolveOperation: () => isCreate ? 'create' : 'update',
+      payload: const {},
+      preparePayload: () async {
+        requirePermission(AppPermission.suppliersManage);
+        if ((_activeUser?.id ?? '') != actor ||
+            appIdentity.storeId != identity.storeId ||
+            appIdentity.branchId != identity.branchId ||
+            appIdentity.deviceId != identity.deviceId) {
+          throw StateError('Supplier save session changed.');
+        }
+        if (await _isCommittedCreateIntent(db, requestKey, fingerprint)) {
+          replayed = true;
+          return null;
+        }
+        final current = await BusinessSqliteStore.readSupplierById(db, draft.id);
+        final duplicateId = _supplierIdByNormalizedName[draft.name.toLowerCase()];
+        final duplicateRow = await db.customSelect(
+          "SELECT id FROM suppliers WHERE id <> ? AND deleted_at = '' "
+          'AND lower(trim(name)) = ? LIMIT 1',
+          variables: [Variable<String>(draft.id), Variable<String>(draft.name.toLowerCase())],
+        ).getSingleOrNull();
+        if ((duplicateId != null && duplicateId != draft.id) || duplicateRow != null) {
+          throw ArgumentError(
+            'Supplier name already exists on this device. Sync duplicates will be reported as conflicts.',
+          );
+        }
+        if (current != null &&
+            !current.isDeleted &&
+            current.name == draft.name &&
+            current.nameEn == draft.nameEn &&
+            current.nameAr == draft.nameAr &&
+            current.phone == draft.phone &&
+            current.address == draft.address &&
+            current.notes == draft.notes) {
+          if (requestKey != null) await _saveCreateIntent(db, requestKey, fingerprint);
+          return null;
+        }
+        isCreate = current == null;
+        committed = draft.copyWith(
+          createdAt: current?.createdAt ?? now,
+          updatedAt: now,
+          deviceId: identity.deviceId,
+          syncStatus: 'pending',
+          storeId: identity.storeId,
+          branchId: identity.branchId,
+          version: current == null ? draft.version : current.version + 1,
+          lastModifiedByDeviceId: identity.deviceId,
+          clearDeletedAt: true,
+        );
+        return {
+          ...committed.toJson(),
+          if (requestId != null) 'supplierSaveRequestId': requestId,
+        };
+      },
+      writeBusiness: () async {
+        await BusinessSqliteStore.upsertEntityPayload(
+          db, BusinessSqliteStore.suppliersKey, committed.toJson(),
+        );
+        if (requestKey != null) await _saveCreateIntent(db, requestKey, fingerprint);
+        await AuditLogger.record(
+          transactionDatabase: db,
+          entityType: 'supplier',
+          entityId: committed.id,
+          action: isCreate ? 'create' : 'update',
+          summary: isCreate ? 'Supplier created' : 'Supplier updated',
+          details: jsonEncode(committed.toJson()),
+          userId: actor,
+          userName: _actorName(),
+          storeId: identity.storeId,
+          branchId: identity.branchId,
+          sessionId: identity.deviceId,
+          traceId: requestId ?? identity.deviceId,
+          deviceId: identity.deviceId,
+          sourceModule: 'suppliers',
+          isImportant: true,
+        );
+      },
+    );
+
+    if (replayed) {
+      // Lost acknowledgements may leave the in-memory store behind SQLite.
+      // Reload the committed row and event views without writing them again.
+      final current = await BusinessSqliteStore.readSupplierById(db, draft.id);
+      if (current != null) _publishCommittedSupplier(current);
+      _syncChanges
+        ..clear()
+        ..addAll(await _loadSyncChanges());
+      final queue = jsonDecode(await SyncSqliteStore.readSyncQueueJson(db)) as List<dynamic>;
+      _syncQueue
+        ..clear()
+        ..addAll(queue.map((item) => SyncQueueItem.fromJson(
+          Map<String, dynamic>.from(item as Map),
+        )));
+      final sequence = int.tryParse(await SyncSqliteStore.readSyncSequence(db));
+      if (sequence != null && sequence > _syncSequence) _syncSequence = sequence;
+      notifyListeners();
+      return;
+    }
+    if (!changed) return;
+    _publishCommittedSupplier(committed);
+    final event = _syncChanges.lastWhere((change) =>
+        change.entityType == 'supplier' &&
+        change.entityId == committed.id &&
+        change.payload['version'] == committed.version &&
+        change.payload['supplierSaveRequestId'] == requestId);
+    SyncDiagnosticsLog.add('[SUPPLIER_SAVE] ${SyncDiagnosticsLog.summarizeChange(event)}');
+    unawaited(AppLogger.info(
+      area: 'suppliers',
+      action: isCreate ? 'create_supplier' : 'update_supplier',
+      message: isCreate ? 'Supplier created successfully.' : 'Supplier updated successfully.',
+      details: 'supplierId=${committed.id}',
+      userId: actor,
+      storeId: identity.storeId,
+      branchId: identity.branchId,
+      sessionId: identity.deviceId,
+      traceId: requestId ?? identity.deviceId,
+      devicePlatform: identity.platform.name,
+      deviceModel: identity.deviceName.isNotEmpty ? identity.deviceName : identity.deviceId,
+      isImportant: true,
+    ));
+    notifyListeners();
+  }
+
+  void _publishCommittedSupplier(Supplier supplier) {
+    final index = _supplierIndexById[supplier.id];
+    if (index == null) {
+      _suppliers.add(supplier);
+      _indexSupplierAt(_suppliers.length - 1, supplier);
+    } else {
+      final previous = _suppliers[index];
+      _suppliers[index] = supplier;
+      _indexSupplierAt(index, supplier, previousSupplier: previous);
+    }
+    _touchDataRevisions(suppliers: true);
+  }
 
   Future<void> deleteSupplier(String id) async {
     requirePermission(AppPermission.suppliersManage);

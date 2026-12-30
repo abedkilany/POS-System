@@ -47,7 +47,7 @@ abstract class CommerceDomainPort {
   String sanitizeSelectedCustomerId(String? customerId);
   Future<void> addOrUpdateCustomer(Customer customer);
   Future<void> deleteCustomer(String id);
-  Future<void> addOrUpdateSupplier(Supplier supplier);
+  Future<void> addOrUpdateSupplier(Supplier supplier, {String? requestId});
   Future<void> deleteSupplier(String id);
   List<SupplierProductPrice> supplierProductPricesForProduct(
     String productId,
