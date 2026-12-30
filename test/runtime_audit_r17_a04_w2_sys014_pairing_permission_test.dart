@@ -20,9 +20,9 @@ void main() {
     m03UseWideView(tester);
     // Pairing controls are rendered for an unconfigured client. The shared
     // fixture defaults to a host, so open the intended role explicitly.
-    final fixture = await tester.runAsync(
+    final fixture = (await tester.runAsync(
       () => M03Fixture.open(role: DeviceRole.client),
-    )!;
+    ))!;
     addTearDown(fixture.close);
     await tester.runAsync(() => fixture.store.security.applySessionUser(
           activeUser: const AppUser(
