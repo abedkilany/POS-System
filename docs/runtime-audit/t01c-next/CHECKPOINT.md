@@ -1,6 +1,6 @@
 # R18 CENTRAL RESUMPTION — Batch 28
 
-**3,278 / 3,426 applicable accepted as static evidence (95.6801%); 148 open (85 PARTIAL, 63 MISSING).** All execution NOT_RUN.
+**3,293 / 3,426 applicable accepted as static evidence (96.1179%); 133 open (76 PARTIAL, 57 MISSING).** All execution NOT_RUN.
 
 - Central branch `audit/t01c/next/r18-batch28-central` resumes from `0682c619818ed82069763349de25ae1f6fd8944c`. Saved W1/W2/W3 deliveries are integrated at `a845f3669bb965d290306bd8ba7abaa7001019a3`.
 - [Current acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH28.csv) and [remaining routing](R18_OPEN_ROUTING_BATCH28.csv) reconcile with the [ledger](requirements.csv) and [summary](summary.json). Apply the existing [case contracts](R18_ASSIGNMENT_PLAN_BATCH27.csv) to remaining keys.
