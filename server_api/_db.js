@@ -94,8 +94,9 @@ export async function createAuthSession({
   storeId = '',
   branchId = '',
   accountType = 'store_owner',
+  client = null,
 }) {
-  await ensureAuthSessionsTable();
+  if (!client) await ensureAuthSessionsTable();
   const sessionId = `ses_${crypto.randomBytes(18).toString('hex')}`;
   const refreshToken = `ref_${crypto.randomBytes(32).toString('base64url')}`;
   const now = Math.floor(Date.now() / 1000);
@@ -117,11 +118,63 @@ export async function createAuthSession({
     ? signToken({ ...common, type: 'platform_admin' }, adminSigningSecret())
     : '';
   const expiresAt = new Date((now + REFRESH_TOKEN_TTL_SECONDS) * 1000).toISOString();
-  await sql`
-    insert into auth_sessions (id, account_id, refresh_token_hash, expires_at, last_used_at)
-    values (${sessionId}, ${accountId}, ${hashRefreshToken(refreshToken)}, ${expiresAt}, now())
-  `;
+  if (client) {
+    await client.query(
+      `insert into auth_sessions (id, account_id, refresh_token_hash, expires_at, last_used_at)
+       values ($1, $2, $3, $4, now())`,
+      [sessionId, accountId, hashRefreshToken(refreshToken), expiresAt],
+    );
+  } else {
+    await sql`
+      insert into auth_sessions (id, account_id, refresh_token_hash, expires_at, last_used_at)
+      values (${sessionId}, ${accountId}, ${hashRefreshToken(refreshToken)}, ${expiresAt}, now())
+    `;
+  }
   return { accountToken, adminToken, refreshToken, sessionId };
+}
+
+function sessionRefreshReceiptKey() {
+  return crypto
+    .createHmac('sha256', accountSigningSecret())
+    .update('ventio:auth-session-refresh-receipt:v1')
+    .digest();
+}
+
+export function protectSessionRefreshReceipt(value) {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv(
+    'aes-256-gcm',
+    sessionRefreshReceiptKey(),
+    iv,
+  );
+  const ciphertext = Buffer.concat([
+    cipher.update(JSON.stringify(value), 'utf8'),
+    cipher.final(),
+  ]);
+  return JSON.stringify({
+    version: 1,
+    iv: iv.toString('base64url'),
+    tag: cipher.getAuthTag().toString('base64url'),
+    data: ciphertext.toString('base64url'),
+  });
+}
+
+export function unprotectSessionRefreshReceipt(value) {
+  const envelope = JSON.parse(String(value || ''));
+  if (!envelope || envelope.version !== 1) {
+    throw new Error('Unsupported authentication receipt format.');
+  }
+  const decipher = crypto.createDecipheriv(
+    'aes-256-gcm',
+    sessionRefreshReceiptKey(),
+    Buffer.from(String(envelope.iv || ''), 'base64url'),
+  );
+  decipher.setAuthTag(Buffer.from(String(envelope.tag || ''), 'base64url'));
+  const plaintext = Buffer.concat([
+    decipher.update(Buffer.from(String(envelope.data || ''), 'base64url')),
+    decipher.final(),
+  ]).toString('utf8');
+  return JSON.parse(plaintext);
 }
 
 export async function findRefreshSession(refreshToken) {

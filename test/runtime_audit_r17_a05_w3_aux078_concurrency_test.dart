@@ -81,12 +81,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'R17-A05-W3-10 AUX-078 overlapping Settings entries share one coherent cache',
+    'R17-A05-W3-10 AUX-078 overlapping Settings entries share one refresh request',
     (tester) async {
       m03UseWideView(tester);
       final requests = <http.Request>[];
       final firstResponse = Completer<http.Response>();
-      final secondResponse = Completer<http.Response>();
       late M03Fixture fixture;
 
       Future<http.Response> respond(http.Request request) async {
@@ -95,7 +94,6 @@ void main() {
         expect(request.url.path, '/api/auth/session');
         final call = requests.length;
         if (call == 1) return firstResponse.future;
-        if (call == 2) return secondResponse.future;
         return http.Response(
           '{"ok":false,"error":"unexpected extra session refresh"}',
           500,
@@ -152,28 +150,18 @@ void main() {
         // The first Settings entry remains in flight while a fresh entry
         // starts its own entitlement refresh against the same stored token.
         await _enterSync(tester, fixture, const ValueKey<String>('second-entry'));
-        await _waitFor(tester, () => requests.length == 2);
-        expect(requests, hasLength(2));
-        expect(
-          requests.map((request) => jsonDecode(request.body)).toList(),
-          equals(<Map<String, String>>[
-            <String, String>{'refreshToken': 'r17-a05-w3-old-refresh-token'},
-            <String, String>{'refreshToken': 'r17-a05-w3-old-refresh-token'},
-          ]),
-        );
+        await _waitFor(tester, () => requests.length == 1);
+        expect(requests, hasLength(1));
+        final requestBody =
+            jsonDecode(requests.single.body) as Map<String, dynamic>;
+        expect(requestBody['refreshToken'], 'r17-a05-w3-old-refresh-token');
+        expect(requestBody['requestId'], isNotEmpty);
+        expect(requestBody['accountId'], 'r17-a05-w3-account');
+        expect(requestBody['storeId'], 'ST-M03AUDIT');
+        expect(requestBody['branchId'], 'BR-M03AUDIT');
 
-        // Complete the newer entry first, then let the unmounted older entry
-        // finish. Both controlled responses carry the same token pair; server
-        // token-rotation/deduplication semantics remain outside this witness.
-        secondResponse.complete(await success());
-        await _waitFor(
-          tester,
-          () => SyncDiagnosticsLog.lines.value.any(
-            (line) =>
-                line.contains('directPlanAccess:final') &&
-                line.contains('allowed=true'),
-          ),
-        );
+        // Both mounted Settings entries share one pending intent, so only one
+        // server response can publish a token rotation.
         firstResponse.complete(await success());
         await _waitFor(
           tester,
@@ -185,7 +173,7 @@ void main() {
         );
         await LocalDatabaseService.flushPendingWrites();
 
-        expect(requests, hasLength(2));
+        expect(requests, hasLength(1));
         expect(
           fixture.store.security.hasPermission(AppPermission.syncManage),
           isTrue,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:http/http.dart' as http;
 
@@ -117,6 +118,7 @@ class AccountAuthCache {
     this.adminToken = '',
     this.accountToken = '',
     this.refreshToken = '',
+    this.pendingRefreshRequestId = '',
     this.directSyncEnabled = false,
     this.lastVerifiedAt,
   });
@@ -125,6 +127,9 @@ class AccountAuthCache {
   static const _adminTokenSecureKey = 'account_auth_admin_token_v1';
   static const _accountTokenSecureKey = 'account_auth_account_token_v1';
   static const _refreshTokenSecureKey = 'account_auth_refresh_token_v1';
+  static final Random _requestIdRandom = Random.secure();
+  static final Map<String, Future<String>> _pendingRefreshRequestIds =
+      <String, Future<String>>{};
 
   final String mode;
   final String accountId;
@@ -141,6 +146,7 @@ class AccountAuthCache {
   final String adminToken;
   final String accountToken;
   final String refreshToken;
+  final String pendingRefreshRequestId;
   final bool directSyncEnabled;
   final DateTime? lastVerifiedAt;
 
@@ -162,6 +168,7 @@ class AccountAuthCache {
     String? adminToken,
     String? accountToken,
     String? refreshToken,
+    String? pendingRefreshRequestId,
     bool? directSyncEnabled,
     DateTime? lastVerifiedAt,
     bool clearLastVerifiedAt = false,
@@ -183,6 +190,8 @@ class AccountAuthCache {
       adminToken: adminToken ?? this.adminToken,
       accountToken: accountToken ?? this.accountToken,
       refreshToken: refreshToken ?? this.refreshToken,
+      pendingRefreshRequestId:
+          pendingRefreshRequestId ?? this.pendingRefreshRequestId,
       directSyncEnabled: directSyncEnabled ?? this.directSyncEnabled,
       lastVerifiedAt:
           clearLastVerifiedAt ? null : lastVerifiedAt ?? this.lastVerifiedAt,
@@ -204,6 +213,7 @@ class AccountAuthCache {
         'devicesLimit': devicesLimit,
         'lastVerifiedAt': lastVerifiedAt?.toIso8601String() ?? '',
         'directSyncEnabled': directSyncEnabled,
+        'pendingRefreshRequestId': pendingRefreshRequestId,
       };
 
   static AccountAuthCache? load() {
@@ -235,6 +245,8 @@ class AccountAuthCache {
         refreshToken:
             LocalDatabaseService.getSecureString(_refreshTokenSecureKey) ??
                 (json['refreshToken'] ?? '').toString(),
+        pendingRefreshRequestId:
+            (json['pendingRefreshRequestId'] ?? '').toString(),
         directSyncEnabled: json['directSyncEnabled'] == true ||
             json['direct_sync_enabled'] == true,
       );
@@ -259,6 +271,33 @@ class AccountAuthCache {
       ),
     ]);
     await LocalDatabaseService.setString(key, jsonEncode(cache.toJson()));
+  }
+
+  static Future<String> ensurePendingRefreshRequestId(
+    AccountAuthCache cache,
+  ) {
+    final existing = cache.pendingRefreshRequestId.trim();
+    if (existing.isNotEmpty) return Future<String>.value(existing);
+    final key = '${cache.accountId}\u0000${cache.refreshToken}';
+    final pending = _pendingRefreshRequestIds[key];
+    if (pending != null) return pending;
+    late final Future<String> created;
+    created = _persistPendingRefreshRequestId(cache).whenComplete(() {
+      if (identical(_pendingRefreshRequestIds[key], created)) {
+        _pendingRefreshRequestIds.remove(key);
+      }
+    });
+    _pendingRefreshRequestIds[key] = created;
+    return created;
+  }
+
+  static Future<String> _persistPendingRefreshRequestId(
+    AccountAuthCache cache,
+  ) async {
+    final requestId = 'session-refresh-${DateTime.now().microsecondsSinceEpoch}-'
+        '${_requestIdRandom.nextInt(1 << 32).toRadixString(16)}';
+    await save(cache.copyWith(pendingRefreshRequestId: requestId));
+    return requestId;
   }
 
   /// Moves tokens written by older builds out of the local database and into
@@ -503,6 +542,10 @@ class AccountAuthService {
   Future<AccountAuthResult> refreshSession({
     required String accountToken,
     String refreshToken = '',
+    String requestId = '',
+    String accountId = '',
+    String storeId = '',
+    String branchId = '',
   }) async {
     if (accountToken.trim().isEmpty && refreshToken.trim().isEmpty) {
       return const AccountAuthResult(
@@ -514,7 +557,13 @@ class AccountAuthService {
         ? await _client.post(
             _endpoint('/api/auth/session'),
             headers: const {'Content-Type': 'application/json'},
-            body: jsonEncode({'refreshToken': refreshToken.trim()}),
+            body: jsonEncode({
+              'refreshToken': refreshToken.trim(),
+              if (requestId.trim().isNotEmpty) 'requestId': requestId.trim(),
+              if (requestId.trim().isNotEmpty) 'accountId': accountId.trim(),
+              if (requestId.trim().isNotEmpty) 'storeId': storeId.trim(),
+              if (requestId.trim().isNotEmpty) 'branchId': branchId.trim(),
+            }),
           )
         : await _client.get(
             _endpoint('/api/auth/session'),
@@ -859,6 +908,7 @@ class AccountAuthService {
       accountToken: result.accountToken,
       refreshToken: result.refreshToken,
       directSyncEnabled: result.directSyncEnabled,
+      pendingRefreshRequestId: '',
     );
   }
 

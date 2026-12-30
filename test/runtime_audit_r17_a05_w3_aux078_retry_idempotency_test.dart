@@ -151,13 +151,17 @@ void main() {
             'https://entitlement.invalid/api/auth/session',
           ],
         );
-        expect(
-          requests.map((request) => jsonDecode(request.body)).toList(),
-          <Map<String, String>>[
-            <String, String>{'refreshToken': _stableRefreshToken},
-            <String, String>{'refreshToken': _stableRefreshToken},
-          ],
-        );
+        final requestBodies = requests
+            .map((request) => jsonDecode(request.body) as Map<String, dynamic>)
+            .toList();
+        expect(requestBodies, hasLength(2));
+        expect(requestBodies[0]['refreshToken'], _stableRefreshToken);
+        expect(requestBodies[1]['refreshToken'], _stableRefreshToken);
+        expect(requestBodies[0]['accountId'], 'r17-a05-w3-retry-account');
+        expect(requestBodies[0]['storeId'], 'ST-M03AUDIT');
+        expect(requestBodies[0]['branchId'], 'BR-M03AUDIT');
+        expect(requestBodies[0]['requestId'], isNotEmpty);
+        expect(requestBodies[1]['requestId'], isNot(requestBodies[0]['requestId']));
 
         final afterSecond = await _cacheRow(fixture);
         expect(afterSecond['key'], AccountAuthCache.key);
@@ -174,6 +178,7 @@ void main() {
           expect(secondCache[key], firstCache[key], reason: key);
         }
         expect(secondCache['directSyncEnabled'], isTrue);
+        expect(secondCache['pendingRefreshRequestId'], '');
         expect(secondCache.containsKey('accountToken'), isFalse);
         expect(secondCache.containsKey('refreshToken'), isFalse);
         expect(secondCache.containsKey('adminToken'), isFalse);
