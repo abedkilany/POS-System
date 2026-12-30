@@ -205,12 +205,11 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
           'locale': tr.locale.languageCode,
         },
       );
-      final requestId = await PrintIntentReceiptService.requestId(
+      var requestId = await PrintIntentReceiptService.requestId(
         scope: scope,
         fingerprint: fingerprint,
         freshIntent: freshIntent,
       );
-      freshIntent = false;
       if (PrintIntentReceiptService.isAccepted(
         scope: scope,
         requestId: requestId,
@@ -237,9 +236,13 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
           ),
         );
         if (!mounted || reprint != true) return;
-        freshIntent = true;
-        continue;
+        requestId = await PrintIntentReceiptService.requestId(
+          scope: scope,
+          fingerprint: fingerprint,
+          freshIntent: true,
+        );
       }
+      if (!mounted) return;
       final outcome = await SimpleReportPdfService.printReportWithIntent(
         scope: scope,
         requestId: requestId,
