@@ -267,6 +267,10 @@ void main() {
       },
     );
     await settings.save();
+    await LocalDatabaseService.setString(
+      'account_auth_cache_v1',
+      '{"accountToken":"fixture-configured-host-grant","directSyncEnabled":true}',
+    );
     final settingsBytes = LocalDatabaseService.getString(LanSyncSettings.storageKey);
     final before = await fixture.database.customSelect(
       'SELECT key, value FROM local_key_values ORDER BY key',
@@ -283,6 +287,7 @@ void main() {
       enabled: true,
       apiBaseUrl: 'http://${server.address.address}:${server.port}',
     );
+    expect(controlPlane.isConfigured, isTrue);
     final service = DirectControlPlaneService(fixture.store);
 
     final results = await Future.wait<DirectSyncResult>(<Future<DirectSyncResult>>[
