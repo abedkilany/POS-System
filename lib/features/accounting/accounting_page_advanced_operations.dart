@@ -301,6 +301,34 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
     }
   }
 
+  Future<void> _representCheque(AdvancedAccountingItem item) async {
+    final now = DateTime.now();
+    final dueDate = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateTime(now.year, now.month, now.day),
+      lastDate: DateTime(now.year + 5, 12, 31),
+      helpText: _accountingUiText(
+        context, 'موعد إعادة تقديم الشيك',
+        'Choose the new cheque presentation date',
+        'Choisir la date de nouvelle présentation',
+      ),
+    );
+    if (!mounted || dueDate == null) return;
+    try {
+      await AccountingService.representBouncedCheque(
+        authorization: widget.store,
+        chequeId: item.id,
+        dueDate: dueDate,
+      );
+      if (mounted) _refresh(force: true);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+    }
+  }
+
   Future<void> _compensateDrawerClose(AdvancedAccountingItem item) async {
     final tr = AppLocalizations.of(context);
     var reason = '';

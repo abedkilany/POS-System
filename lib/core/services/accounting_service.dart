@@ -933,6 +933,16 @@ class AccountingService {
           notes: notes,
           storeId: storeId,
           branchId: branchId);
+  static Future<String> representBouncedCheque({
+    required BusinessSessionContext authorization,
+    required String chequeId,
+    required DateTime dueDate,
+  }) =>
+      impl.representBouncedCheque(
+        authorization: authorization,
+        chequeId: chequeId,
+        dueDate: dueDate,
+      );
   static Future<void> settleCheque(
           {required String chequeId, String settledBy = ''}) =>
       impl.settleCheque(chequeId: chequeId, settledBy: settledBy);

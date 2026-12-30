@@ -588,6 +588,84 @@ Future<void> createCheque({
   _notifyMutation();
 }
 
+/// Creates a new presentation linked to the bounced presentation's audit record.
+Future<String> representBouncedCheque({
+  required BusinessSessionContext authorization,
+  required String chequeId,
+  required DateTime dueDate,
+}) async {
+  authorization.requirePermission(AppPermission.accountingManage);
+  if (!isAvailable) throw StateError('Accounting database is unavailable.');
+  final identity = authorization.appIdentity;
+  final actor = authorization.activeUser;
+  if (actor == null || identity.storeId.isEmpty) {
+    throw StateError('Cheque re-presentation requires a signed-in company actor.');
+  }
+  final db = _db;
+  final id = await db.transaction(() async {
+    final cheque = await db.customSelect(
+      "SELECT cheque_no FROM cheques WHERE id = ? AND status = 'bounced' "
+      'AND store_id = ? AND branch_id = ?',
+      variables: [
+        Variable(chequeId),
+        Variable(identity.storeId),
+        Variable(identity.branchId),
+      ],
+    ).getSingleOrNull();
+    if (cheque == null) throw StateError('Select a bounced cheque in this branch.');
+    await _assertDateNotInClosedPeriod(
+      DateTime.now(), identity.branchId, database: db,
+    );
+    final existing = await db.customSelect(
+      "SELECT entity_id FROM accounting_audit_log WHERE action = 'represent_cheque' "
+      "AND reference_type = 'cheque' AND reference_id = ? AND store_id = ?",
+      variables: [Variable(chequeId), Variable(identity.storeId)],
+    ).getSingleOrNull();
+    if (existing != null) {
+      throw StateError('A new presentation already exists for this bounced cheque.');
+    }
+
+    final now = DateTime.now().toUtc().toIso8601String();
+    final newId = _newId('chq');
+    // The existing cheque workflow posts no journal until a separate financial
+    // operation occurs. Re-presentation creates only a pending cheque.
+    final inserted = await db.customInsert(
+      '''
+      INSERT INTO cheques
+        (id, cheque_no, direction, party_type, party_id, party_name, bank_name,
+         due_date, amount, status, created_at, updated_at, store_id, branch_id)
+      SELECT ?, cheque_no, direction, party_type, party_id, party_name, bank_name,
+             ?, amount, 'pending', ?, ?, store_id, branch_id
+      FROM cheques WHERE id = ? AND status = 'bounced'
+      ''',
+      variables: [
+        Variable(newId),
+        Variable(dueDate.toUtc().toIso8601String()),
+        Variable(now),
+        Variable(now),
+        Variable(chequeId),
+      ],
+    );
+    if (inserted <= 0) throw StateError('The new cheque presentation was not recorded.');
+    await _writeAuditLogInTransaction(
+      db,
+      action: 'represent_cheque',
+      entityType: 'cheque',
+      entityId: newId,
+      referenceType: 'cheque',
+      referenceId: chequeId,
+      details: cheque.read<String>('cheque_no'),
+      createdBy: actor.fullName,
+      storeId: identity.storeId,
+      branchId: identity.branchId,
+      createdAt: now,
+    );
+    return newId;
+  });
+  _notifyMutation();
+  return id;
+}
+
 Future<void> settleCheque(
     {required String chequeId, String settledBy = ''}) async {
   if (!isAvailable) return;

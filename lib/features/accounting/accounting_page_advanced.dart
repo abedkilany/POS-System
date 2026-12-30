@@ -346,7 +346,18 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
                               icon: const Icon(Icons.cancel_outlined),
                               label: Text(tr.text('bounce'))),
                         ]
-                      : const <Widget>[]
+                      : item.status == 'bounced'
+                          ? [
+                              TextButton.icon(
+                                onPressed: () => _representCheque(item),
+                                icon: const Icon(Icons.replay),
+                                label: Text(_accountingUiText(
+                                  context, 'إعادة تقديم الشيك',
+                                  'Re-present cheque', 'Présenter à nouveau',
+                                )),
+                              ),
+                            ]
+                          : const <Widget>[]
                   : null,
             ),
             _AdvancedSection(

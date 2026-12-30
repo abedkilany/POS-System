@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'runtime_audit_t01c_m03_fixture.dart';
 import 'support/test_business_session_context.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/cash_operation_service.dart';
@@ -1063,6 +1064,70 @@ void main() {
       final count = await db.customSelect(
         "SELECT COUNT(*) AS n FROM cheques WHERE cheque_no='W04-REPLAY'").getSingle();
       expect(count.read<int>('n'), 1);
+    });
+
+    test('ACC-013 re-presented cheque keeps the bounced original and creates one linked intent',
+        () async {
+      final fixture = await M03Fixture.open();
+      final db = fixture.database;
+      final identity = fixture.store.runtime.identity;
+      final dueDate = DateTime.now().toUtc().add(const Duration(days: 1));
+      await AccountingService.createCheque(
+        chequeNo: 'ACC013-LINKED',
+        direction: 'received',
+        partyType: 'customer',
+        partyId: 'customer-acc013',
+        partyName: 'ACC-013 customer',
+        bankName: 'ACC-013 bank',
+        dueDate: dueDate,
+        amount: 75,
+        storeId: identity.storeId,
+        branchId: identity.branchId,
+      );
+      final originalId = (await db.customSelect(
+        "SELECT id FROM cheques WHERE cheque_no = 'ACC013-LINKED'",
+      ).getSingle()).read<String>('id');
+      await AccountingService.bounceCheque(
+        chequeId: originalId,
+        reason: 'Returned by the bank',
+      );
+      Future<Map<String, Object?>> original() async =>
+          (await db.customSelect(
+            'SELECT * FROM cheques WHERE id = ?',
+            variables: [Variable(originalId)],
+          ).getSingle()).data;
+
+      final bounced = await original();
+      final journalsBefore = await db.customSelect('SELECT id FROM journal_entries').get();
+      final newDueDate = dueDate.add(const Duration(days: 14));
+      Future<String> represent() => AccountingService.representBouncedCheque(
+        authorization: fixture.store,
+        chequeId: originalId,
+        dueDate: newDueDate,
+      );
+      final freshId = await represent();
+      await expectLater(represent(), throwsStateError);
+      expect(freshId, isNot(originalId));
+      expect(await original(), bounced);
+      expect(bounced['status'], 'bounced');
+      expect(bounced['notes'], contains('Returned by the bank'));
+      final pending = await db.customSelect(
+        "SELECT * FROM cheques WHERE status = 'pending' AND cheque_no = 'ACC013-LINKED'",
+      ).getSingle();
+      expect(pending.read<String>('id'), freshId);
+      expect(pending.read<String>('due_date'), newDueDate.toIso8601String());
+      expect(pending.read<double>('amount'), 75);
+      final link = await db.customSelect(
+        "SELECT reference_id FROM accounting_audit_log WHERE action = 'represent_cheque' "
+        "AND reference_type = 'cheque' AND entity_id = ?",
+        variables: [Variable(freshId)],
+      ).getSingle();
+      expect(link.read<String>('reference_id'), originalId);
+      expect(
+        (await db.customSelect('SELECT id FROM journal_entries').get())
+            .map((row) => row.data).toList(),
+        journalsBefore.map((row) => row.data).toList(),
+      );
     });
 
     test('settled or bounced cheques cannot transition twice', () async {
