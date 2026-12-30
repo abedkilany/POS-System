@@ -6,28 +6,103 @@ final Map<String, Future<void>> _activeSaleInvoiceShares =
 
 extension _SalesPageInvoiceWorkflows on _SalesPageState {
   Future<void> _shareSaleInvoice(Sale sale) {
-    // Coalesce only overlapping shares for this store/sale. Once the share
-    // future completes, a later button press is a new user intent.
-    final requestKey = '${widget.store.runtime.identity.storeId}:${sale.id}';
+    // Coalesce only overlapping shares in the immutable actor/device/branch
+    // scope. Once the future completes, a later press is a new user intent.
+    final identity = widget.store.runtime.identity;
+    final actorId = widget.store.security.activeUser?.id ?? identity.deviceId;
+    final requestKey =
+        '${identity.storeId}:${identity.branchId}:${identity.deviceId}:$actorId:${sale.id}';
     final existingRequest = _activeSaleInvoiceShares[requestKey];
     if (existingRequest != null) return existingRequest;
 
-    final request = _handleInvoiceAction(() async {
-      final accepted = await InvoicePdfService.shareInvoice(
-        sale: sale,
-        profile: widget.store.runtime.profile,
-        locale: AppLocalizations.of(context).locale,
-      );
-      if (!accepted) {
-        throw StateError('The operating system did not accept the share request.');
-      }
-    });
+    final request = _handleInvoiceAction(() => _dispatchSaleInvoiceShare(sale));
     _activeSaleInvoiceShares[requestKey] = request;
     return request.whenComplete(() {
       if (identical(_activeSaleInvoiceShares[requestKey], request)) {
         _activeSaleInvoiceShares.remove(requestKey);
       }
     });
+  }
+
+  Future<void> _dispatchSaleInvoiceShare(Sale sale) async {
+    final locale = AppLocalizations.of(context).locale;
+    final identity = widget.store.runtime.identity;
+    final scope = <String, String>{
+      'storeId': identity.storeId,
+      'branchId': identity.branchId,
+      'deviceId': identity.deviceId,
+      'actorId': widget.store.security.activeUser?.id ?? identity.deviceId,
+      'documentKey': 'sales_invoice',
+      'action': 'share_invoice',
+      'documentId': sale.id,
+    };
+    final fingerprint = PrintIntentReceiptService.fingerprintFor(
+      <String, Object?>{
+        'saleId': sale.id,
+        'invoiceNo': sale.invoiceNo,
+        'customerName': sale.customerName,
+        'date': sale.date.toIso8601String(),
+        'status': sale.status,
+        'discount': sale.discount,
+        'invoiceCurrency': sale.invoiceCurrency,
+        'total': sale.invoiceTotal,
+        'locale': locale.toLanguageTag(),
+        'profileName': widget.store.runtime.profile.name,
+        'items': sale.items
+            .map((item) => <String, Object?>{
+                  'productId': item.productId,
+                  'productName': item.productName,
+                  'unitName': item.unitName,
+                  'quantity': item.quantity,
+                  'unitPrice': item.unitPrice,
+                })
+            .toList(growable: false),
+      },
+    );
+    var freshIntent = false;
+    while (mounted) {
+      final requestId = await PrintIntentReceiptService.requestId(
+        scope: scope,
+        fingerprint: fingerprint,
+        freshIntent: freshIntent,
+      );
+      freshIntent = false;
+      if (!mounted) return;
+      final outcome = await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+        send: () => InvoicePdfService.shareInvoiceWithOutcome(
+          sale: sale,
+          profile: widget.store.runtime.profile,
+          locale: locale,
+        ),
+      );
+      if (outcome == PrintDispatchOutcome.accepted || !mounted) return;
+      if (outcome == PrintDispatchOutcome.rejected) {
+        throw StateError('The operating system rejected the invoice share.');
+      }
+      final tr = AppLocalizations.of(context);
+      final resend = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(tr.text('print_outcome_unknown')),
+          content: Text(tr.text('print_outcome_unknown_desc')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(tr.text('cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(tr.text('print_again')),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || resend != true) return;
+      freshIntent = true;
+    }
   }
 
   Widget _totalLine(String title, String value, {bool isBold = false}) {

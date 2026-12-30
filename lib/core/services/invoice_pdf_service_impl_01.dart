@@ -137,6 +137,34 @@ extension _InvoicePdfServicePart1 on _InvoicePdfServiceImplementation {
     );
   }
 
+  Future<PrintDispatchOutcome> shareInvoiceWithOutcome({
+    required Sale sale,
+    required StoreProfile profile,
+    Locale locale = const Locale('en'),
+  }) async {
+    late final Uint8List bytes;
+    try {
+      bytes = await buildInvoicePdf(
+        sale: sale,
+        profile: profile,
+        locale: locale,
+      );
+    } catch (_) {
+      return PrintDispatchOutcome.rejected;
+    }
+    try {
+      final accepted = await Printing.sharePdf(
+        bytes: bytes,
+        filename: '${sale.invoiceNo}.pdf',
+      );
+      return accepted
+          ? PrintDispatchOutcome.accepted
+          : PrintDispatchOutcome.rejected;
+    } catch (_) {
+      return PrintDispatchOutcome.unknown;
+    }
+  }
+
   Future<void> printSaleReturn({
     BuildContext? context,
     required CreditNote creditNote,

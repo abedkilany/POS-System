@@ -28,11 +28,21 @@ class PrintIntentReceiptService {
     return 'print_intent_v1_${sha256.convert(utf8.encode(jsonEncode(canonical)))}';
   }
 
+  /// Reuses identity for the immutable action scope. The receipt separately
+  /// binds the payload fingerprint, so changed content fails closed until an
+  /// explicit fresh intent is requested.
   static Future<String> requestId({
     required Map<String, String> scope,
     required String fingerprint,
     bool freshIntent = false,
   }) async {
+    if (fingerprint.trim().isEmpty) {
+      throw ArgumentError.value(
+        fingerprint,
+        'fingerprint',
+        'Must not be empty.',
+      );
+    }
     final key = _scopeKey(scope);
     if (freshIntent) {
       _pendingRequestIds.remove(key);
@@ -59,6 +69,13 @@ class PrintIntentReceiptService {
     required Map<String, String> scope,
     required String fingerprint,
   }) async {
+    if (fingerprint.trim().isEmpty) {
+      throw ArgumentError.value(
+        fingerprint,
+        'fingerprint',
+        'Must not be empty.',
+      );
+    }
     final key = _scopeKey(scope);
     final pending = _pendingRequestIds[key];
     if (pending != null) await pending;
