@@ -109,6 +109,18 @@ void main() {
     await tester.tap(authorizedConnectButtons.at(1));
     await tester.pumpAndSettle();
     expect(find.text(tr.text('connect_to_store_desc')), findsOneWidget);
+    final directModeSelector = find.byWidgetPredicate(
+      (widget) =>
+          widget is SegmentedButton<SyncMode> &&
+          widget.selected.contains(SyncMode.directConnected),
+    );
+    expect(directModeSelector, findsOneWidget);
+    final directSelector =
+        tester.widget<SegmentedButton<SyncMode>>(directModeSelector);
+    expect(
+      directSelector.segments.map((segment) => segment.value),
+      containsAll(<SyncMode>{SyncMode.lanOnly, SyncMode.directConnected}),
+    );
     expect(fixture.store.runtime.identity.toJson(), identityBefore);
     expect(LanSyncSettings.load().toJson(), lanBefore);
     expect(DirectSyncSettings.load().toJson(), directBefore);
