@@ -440,7 +440,6 @@ class SettingsBackupActions {
             : VpsControlPlaneSettings.bundledApiBaseUrl,
         clearLastPullCursor: true,
       );
-      await recoverySettings.save();
       final recoveryClient = http.Client();
       late final DirectStoreRecoveryResult result;
       try {

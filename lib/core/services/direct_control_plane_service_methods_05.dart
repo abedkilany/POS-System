@@ -395,6 +395,7 @@ extension DirectControlPlaneServiceSplitPart5 on DirectControlPlaneService {
     String snapshotKind = 'full_store',
     String rebuildRequestId = '',
     int requiredMinSequence = 0,
+    AppIdentity? identityOverride,
   }) async {
     final transport = _DirectRelaySnapshotPullTransport(
       service: this,
@@ -402,6 +403,7 @@ extension DirectControlPlaneServiceSplitPart5 on DirectControlPlaneService {
       snapshotKind: snapshotKind,
       rebuildRequestId: rebuildRequestId,
       requiredMinSequence: requiredMinSequence,
+      identityOverride: identityOverride,
     );
     try {
       return await const UnifiedSnapshotTransferService().downloadEnvelope(

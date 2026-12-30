@@ -250,9 +250,11 @@ extension DirectControlPlaneServiceSplitPart3 on DirectControlPlaneService {
     );
   }
 
-  Map<String, String> _headers(VpsControlPlaneSettings settings,
-      {bool includeAccountTokenForClient = false}) {
-    final identity = store.runtime.identity;
+  Map<String, String> _headers(VpsControlPlaneSettings settings, {
+    bool includeAccountTokenForClient = false,
+    AppIdentity? identityOverride,
+  }) {
+    final identity = identityOverride ?? store.runtime.identity;
     return {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
@@ -261,7 +263,7 @@ extension DirectControlPlaneServiceSplitPart3 on DirectControlPlaneService {
       if ((includeAccountTokenForClient || !identity.isClient) &&
           settings.accountToken.trim().isNotEmpty)
         'Authorization': 'Bearer ${settings.accountToken.trim()}',
-      'X-Device-Id': store.sync.deviceId,
+      'X-Device-Id': identityOverride?.deviceId ?? store.sync.deviceId,
       'X-Device-Token': identity.deviceToken,
       'X-Device-Role': identity.deviceRole.name,
       'X-Sync-Transport': identity.transportType,
@@ -281,8 +283,9 @@ extension DirectControlPlaneServiceSplitPart3 on DirectControlPlaneService {
   Future<_RealtimeChannelSession> _openRealtimeChannel(
     VpsControlPlaneSettings settings, {
     bool includeSequenceHint = true,
+    AppIdentity? identityOverride,
   }) async {
-    final identity = store.runtime.identity;
+    final identity = identityOverride ?? store.runtime.identity;
     final state = SyncDeviceStateStore.load(identity);
     final ticketQuery = <String, String>{
       'store_id': identity.storeId,
@@ -291,7 +294,7 @@ extension DirectControlPlaneServiceSplitPart3 on DirectControlPlaneService {
     };
     final ticketResponse = await _client
         .get(settings.endpoint('/api/sync/realtime-ticket', ticketQuery),
-            headers: _headers(settings))
+            headers: _headers(settings, identityOverride: identityOverride))
         .timeout(const Duration(seconds: 8));
     if (ticketResponse.statusCode < 200 || ticketResponse.statusCode >= 300) {
       throw StateError(

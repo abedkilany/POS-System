@@ -6,10 +6,18 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 const _recoveryIntentKey = 'direct_recovery_claim_intent_v1';
+
+Future<Map<String, dynamic>> _pendingIntent() async {
+  final rows = await SqliteMigrationManager.database!.customSelect(
+    "SELECT value FROM settings WHERE key LIKE '${_recoveryIntentKey}_%'",
+  ).get();
+  return jsonDecode(rows.single.read<String>('value')) as Map<String, dynamic>;
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -55,7 +63,7 @@ void main() {
       final firstIntent = claimBodies.single['requestId'];
       expect(firstIntent, isA<String>());
       expect(firstIntent, isNotEmpty);
-      expect(LocalDatabaseService.getString(_recoveryIntentKey), firstIntent);
+      expect((await _pendingIntent())['requestId'], firstIntent);
 
       await firstClient.close();
       await fixture.close();
@@ -63,7 +71,7 @@ void main() {
         file: database,
         secureStorageValues: secureValues,
       );
-      expect(LocalDatabaseService.getString(_recoveryIntentKey), firstIntent);
+      expect((await _pendingIntent())['requestId'], firstIntent);
 
       final secondClient = MockClient((request) async {
         expect(request.url.path, '/api/sync/recovery/claim');
@@ -89,7 +97,8 @@ void main() {
       expect(claimBodies, hasLength(2));
       expect(claimBodies[1]['requestId'], firstIntent);
       expect(claimBodies[1], claimBodies[0]);
-      expect(LocalDatabaseService.getString(_recoveryIntentKey), firstIntent);
+      expect((await _pendingIntent())['stage'], 'claim_pending');
+      expect((await _pendingIntent())['requestId'], firstIntent);
       await secondClient.close();
     },
   );

@@ -954,7 +954,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-R17-A05-W2-SYS005-REV-01 failed snapshot manifest leaves recovered identity fields without applying business data',
+    'AUD-T01C-R17-A05-W2-SYS005-REV-01 failed manifest preserves local preimages and retains a resumable claim',
     () async {
       final directory = await Directory.systemTemp.createTemp(
         'audit-r17-a05-sys005-reversal-',
@@ -1061,11 +1061,23 @@ void main() {
           }
         });
         var claimRequests = 0;
+        final claimIntents = <String>[];
+        List<String?> storedControlPlaneSettings() => [
+          for (final key in const [
+            'vps_api_base_url',
+            'direct_last_pull_cursor',
+            'direct_control_auto_sync_enabled',
+            'direct_control_auto_sync_interval_seconds',
+          ]) LocalDatabaseService.getString(key),
+        ];
+        final settingsBefore = storedControlPlaneSettings();
         final service = DirectControlPlaneService(
           store,
           client: MockClient((request) async {
             if (request.url.path == '/api/sync/recovery/claim') {
               claimRequests++;
+              final requestId = (jsonDecode(request.body) as Map)['requestId'] as String;
+              claimIntents.add(requestId);
               return http.Response(
                 '{"ok":true,"branchId":"BR-R17-A05-RECOVERED","deviceToken":"r17-a05-reversal-device-token","hostDeviceId":"DV-R17-A05-W2-REVERSAL"}',
                 200,
@@ -1111,12 +1123,28 @@ void main() {
         ) as Map<String, dynamic>;
         expect(runtimeIdentityBefore['storeId'], 'ST-R17-A05-OLD');
         expect(identityBefore['storeId'], 'ST-R17-A05-OLD');
-        expect(identityAfter['storeId'], 'ST-R17-A05-RECOVERED');
-        expect(identityAfter['branchId'], 'BR-R17-A05-RECOVERED');
-        expect(identityAfter['deviceToken'], 'r17-a05-reversal-device-token');
-        expect(identityAfter['syncMode'], SyncMode.localOnly.name);
-        expect(store.runtime.identity.storeId, 'ST-R17-A05-RECOVERED');
-        expect(store.runtime.identity.syncMode, SyncMode.localOnly);
+        expect(identityAfter, identityBefore);
+        expect(store.runtime.identity.toJson(), runtimeIdentityBefore);
+        expect(storedControlPlaneSettings(), settingsBefore);
+        final stageRow = await db.customSelect(
+          "SELECT value FROM settings WHERE key LIKE 'direct_recovery_claim_intent_v1_%'",
+        ).getSingle();
+        final stage = jsonDecode(stageRow.read<String>('value')) as Map;
+        expect(stage['stage'], 'snapshot_pending');
+        expect(stage['requestId'], claimIntents.single);
+        expect(stageRow.read<String>('value'), isNot(contains('r17-a05-reversal-device-token')));
+        final retry = await service.recoverExistingStoreFromDirect(
+          VpsControlPlaneSettings(
+            enabled: true,
+            apiBaseUrl: 'http://127.0.0.1:${relayServer.port}',
+          ),
+          storeId: 'ST-R17-A05-RECOVERED',
+          branchId: 'BR-R17-A05-RECOVERED',
+        );
+        expect(retry.ok, isFalse);
+        expect(claimIntents, [stage['requestId'], stage['requestId']]);
+        expect(store.runtime.identity.toJson(), runtimeIdentityBefore);
+        expect(storedControlPlaneSettings(), settingsBefore);
         expect(productAfter, productBefore);
         expect(productAfter['name'], 'Pre-recovery business value');
         expect(store.catalog.productById(product.id)?.name,

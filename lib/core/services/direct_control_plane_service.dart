@@ -10,6 +10,7 @@ import '../app_brand.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/app_identity.dart';
 import '../../models/sync_change.dart';
+import 'account_auth_service.dart';
 import 'local_database_service.dart';
 import 'sync_diagnostics_log.dart';
 import 'direct_sync_settings.dart';
@@ -307,10 +308,12 @@ class _RealtimeRelaySession {
     DirectControlPlaneService service,
     VpsControlPlaneSettings settings, {
     bool includeSequenceHint = false,
+    AppIdentity? identityOverride,
   }) async {
     final channelSession = await service._openRealtimeChannel(
       settings,
       includeSequenceHint: includeSequenceHint,
+      identityOverride: identityOverride,
     );
     return _RealtimeRelaySession._(service, channelSession);
   }
@@ -783,16 +786,19 @@ class _DirectRelaySnapshotPullTransport
     String snapshotKind = 'full_store',
     String rebuildRequestId = '',
     int requiredMinSequence = 0,
+    AppIdentity? identityOverride,
   })  : _service = service,
         _snapshotKind = snapshotKind,
         _rebuildRequestId = rebuildRequestId,
-        _requiredMinSequence = requiredMinSequence;
+        _requiredMinSequence = requiredMinSequence,
+        _identityOverride = identityOverride;
 
   final DirectControlPlaneService _service;
   final VpsControlPlaneSettings settings;
   final String _snapshotKind;
   final String _rebuildRequestId;
   final int _requiredMinSequence;
+  final AppIdentity? _identityOverride;
   String _jobId = '';
   _RealtimeRelaySession? _relaySession;
   Future<_RealtimeRelaySession>? _relaySessionFuture;
@@ -804,6 +810,7 @@ class _DirectRelaySnapshotPullTransport
       _service,
       settings,
       includeSequenceHint: false,
+      identityOverride: _identityOverride,
     );
     try {
       _relaySession = await _relaySessionFuture!;
@@ -851,11 +858,11 @@ class _DirectRelaySnapshotPullTransport
   @override
   Future<UnifiedSnapshotManifestResponse> requestManifest(
       {bool force = false}) async {
-    final identity = _service.store.runtime.identity;
+    final identity = _identityOverride ?? _service.store.runtime.identity;
     final response = await _request('direct_snapshot_manifest', {
       'storeId': identity.storeId,
       'branchId': identity.branchId,
-      'deviceId': _service.store.sync.deviceId,
+      'deviceId': _identityOverride?.deviceId ?? _service.store.sync.deviceId,
       'snapshotKind': _snapshotKind,
       'force': force,
       if (_rebuildRequestId.trim().isNotEmpty)

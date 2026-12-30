@@ -395,16 +395,37 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           message: 'Online account session is required. Please sign in again.');
     }
 
-    var recoveryIntentId =
-        LocalDatabaseService.getString(_directRecoveryIntentStorageKey)?.trim() ??
-            '';
-    if (recoveryIntentId.isEmpty) {
-      recoveryIntentId = _newRelayRequestId();
-      await LocalDatabaseService.setString(
-        _directRecoveryIntentStorageKey,
-        recoveryIntentId,
-      );
+    final accountId = AccountAuthCache.load()?.accountId.trim() ?? '';
+    final scope = <String>[
+      cleanStoreId, cleanBranchId, previousIdentity.deviceId, accountId,
+    ];
+    final scopedKey = '${_directRecoveryIntentStorageKey}_'
+        '${base64Url.encode(utf8.encode(jsonEncode(scope)))}';
+    final existing = LocalDatabaseService.getString(scopedKey);
+    final saved = existing == null || existing.isEmpty
+        ? const <String, dynamic>{}
+        : Map<String, dynamic>.from(jsonDecode(existing) as Map);
+    final legacyIntent = previousIdentity.storeId == cleanStoreId &&
+            (cleanBranchId.isEmpty || previousIdentity.branchId == cleanBranchId)
+        ? LocalDatabaseService.getString(_directRecoveryIntentStorageKey)?.trim() ?? ''
+        : '';
+    final savedRequestId = saved['requestId']?.toString().trim() ?? '';
+    final recoveryIntentId = savedRequestId.isNotEmpty
+        ? savedRequestId
+        : legacyIntent.isNotEmpty ? legacyIntent : _newRelayRequestId();
+
+    Future<void> saveStage(String stage) => LocalDatabaseService.setString(
+      scopedKey,
+      jsonEncode({'requestId': recoveryIntentId, 'scope': scope, 'stage': stage}),
+    );
+
+    if (savedRequestId.isEmpty) {
+      await saveStage('claim_pending');
+      if (legacyIntent.isNotEmpty) {
+        await LocalDatabaseService.deleteString(_directRecoveryIntentStorageKey);
+      }
     }
+    var localIdentityPublished = false;
 
     try {
       onProgress?.call(0.10, 'Verifying online account and Store access...');
@@ -430,10 +451,12 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           .timeout(const Duration(seconds: 15));
 
       if (claimResponse.statusCode < 200 || claimResponse.statusCode >= 300) {
-        if (claimResponse.statusCode >= 400 && claimResponse.statusCode < 500) {
-          await LocalDatabaseService.deleteString(
-            _directRecoveryIntentStorageKey,
-          );
+        if (claimResponse.statusCode >= 400 &&
+            claimResponse.statusCode < 500 &&
+            claimResponse.statusCode != 408 &&
+            claimResponse.statusCode != 429 &&
+            (saved['stage'] ?? 'claim_pending') == 'claim_pending') {
+          await LocalDatabaseService.deleteString(scopedKey);
         }
         return DirectStoreRecoveryResult(
             ok: false,
@@ -442,9 +465,9 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       }
       final claim = jsonDecode(claimResponse.body) as Map<String, dynamic>;
       if (claim['ok'] != true) {
-        await LocalDatabaseService.deleteString(
-          _directRecoveryIntentStorageKey,
-        );
+        if ((saved['stage'] ?? 'claim_pending') == 'claim_pending') {
+          await LocalDatabaseService.deleteString(scopedKey);
+        }
         return DirectStoreRecoveryResult(
             ok: false,
             message: claim['error']?.toString() ?? 'Store recovery failed.');
@@ -469,25 +492,26 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           (claim['controlPlaneTenantId'] ?? claim['direct_tenant_id'] ?? '')
               .toString();
 
-      onProgress?.call(0.25, 'Recovering permanent Store identity...');
-      await store.runtime.recoverExistingStoreIdentity(
+      await saveStage('snapshot_pending');
+      final claimedIdentity = previousIdentity.copyWith(
         storeId: cleanStoreId,
         branchId: recoveredBranchId,
-        recoveryKey: cleanRecoveryKey,
-        hostDeviceId: hostDeviceId.isEmpty ? store.sync.deviceId : hostDeviceId,
-        deviceToken: deviceToken,
-        controlPlaneTenantId: controlPlaneTenantId,
+        hostDeviceId: hostDeviceId.isEmpty ? previousIdentity.deviceId : hostDeviceId,
+        deviceToken: deviceToken.isEmpty ? previousIdentity.deviceToken : deviceToken,
+        controlPlaneTenantId: controlPlaneTenantId.isEmpty
+            ? previousIdentity.controlPlaneTenantId
+            : controlPlaneTenantId,
         deviceRole: DeviceRole.host,
         syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
       );
-      await settings.copyWith(enabled: true, clearLastPullCursor: true).save();
-      await VpsControlPlaneSettings.clearSavedPullCursor();
-
       onProgress?.call(
-          0.45, 'Downloading the latest Direct snapshot through the relay...');
+        0.45, 'Downloading the latest Direct snapshot through the relay...',
+      );
       final envelope = await _downloadDirectSnapshotEnvelopeViaRelay(
         settings.copyWith(clearLastPullCursor: true),
         force: true,
+        identityOverride: claimedIdentity,
         onProgress: (value, label) {
           onProgress?.call(
             (0.45 + value * 0.40).clamp(0.45, 0.88).toDouble(),
@@ -495,6 +519,27 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           );
         },
       );
+      final current = store.runtime.identity;
+      if (current.deviceId != previousIdentity.deviceId ||
+          current.storeId != previousIdentity.storeId ||
+          current.branchId != previousIdentity.branchId ||
+          current.storeEpoch != previousIdentity.storeEpoch ||
+          (AccountAuthCache.load()?.accountId.trim() ?? '') != accountId) {
+        throw StateError('The recovery account or device scope changed.');
+      }
+      onProgress?.call(0.84, 'Applying the recovered Store identity and snapshot...');
+      await store.runtime.recoverExistingStoreIdentity(
+        storeId: cleanStoreId,
+        branchId: recoveredBranchId,
+        recoveryKey: cleanRecoveryKey,
+        hostDeviceId: claimedIdentity.hostDeviceId,
+        deviceToken: deviceToken,
+        controlPlaneTenantId: controlPlaneTenantId,
+        deviceRole: DeviceRole.host,
+        syncMode: SyncMode.directConnected,
+      );
+      localIdentityPublished = true;
+      await settings.copyWith(enabled: true, clearLastPullCursor: true).save();
       final applied = await _applyDirectSnapshotEnvelope(
         envelope,
         settings: settings,
@@ -528,7 +573,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       await sendHostHeartbeat(settings);
       onProgress?.call(1.0, 'Store recovered.');
       await _restorePreviousSyncMode(previousIdentity);
-      await LocalDatabaseService.deleteString(_directRecoveryIntentStorageKey);
+      await LocalDatabaseService.deleteString(scopedKey);
       return DirectStoreRecoveryResult(
         ok: true,
         message: 'Current Store recovered successfully.',
@@ -544,7 +589,9 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         deviceLimit: deviceLimit,
       );
     } catch (error) {
-      await _restorePreviousSyncMode(previousIdentity);
+      if (localIdentityPublished) {
+        await _restorePreviousSyncMode(previousIdentity);
+      }
       return DirectStoreRecoveryResult(
           ok: false, message: 'Store recovery failed: $error');
     }
