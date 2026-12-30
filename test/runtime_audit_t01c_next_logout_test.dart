@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -117,6 +118,133 @@ void main() {
         LocalDatabaseService.getSecureString('account_auth_admin_token_v1'),
         isNull,
       );
+      expect(notificationCount, 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-NEXT-A03-SEC-003-FA-02 secure token delete failure restores logout preimage',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      await const VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://logout.invalid',
+      ).save();
+      await AccountAuthCache.save(
+        const AccountAuthCache(
+          mode: 'login',
+          accountId: 'audit-logout-secure-fault',
+          storeId: 'ST-PHASE5',
+          branchId: 'BR-PHASE5',
+          subscriptionStatus: 'active',
+          adminToken: 'logout-admin-token',
+          accountToken: 'logout-account-token',
+          refreshToken: 'logout-refresh-token',
+        ),
+      );
+      const secureStorageChannel =
+          MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+      final secure = <String, String>{
+        'account_auth_admin_token_v1':
+            (await LocalDatabaseService.readSecureStringStrict(
+              'account_auth_admin_token_v1',
+            ))!,
+        'account_auth_account_token_v1':
+            (await LocalDatabaseService.readSecureStringStrict(
+              'account_auth_account_token_v1',
+            ))!,
+        'account_auth_refresh_token_v1':
+            (await LocalDatabaseService.readSecureStringStrict(
+              'account_auth_refresh_token_v1',
+            ))!,
+      };
+      var rejectAccountDelete = true;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(secureStorageChannel, (call) async {
+        final key = call.arguments['key'] as String;
+        switch (call.method) {
+          case 'read':
+            return secure[key];
+          case 'write':
+            secure[key] = call.arguments['value'] as String? ?? '';
+            return null;
+          case 'delete':
+            if (key == 'account_auth_account_token_v1' &&
+                rejectAccountDelete) {
+              rejectAccountDelete = false;
+              throw PlatformException(
+                code: 'injected_secure_delete_failure',
+              );
+            }
+            secure.remove(key);
+            return null;
+          case 'containsKey':
+            return secure.containsKey(key);
+          case 'readAll':
+            return secure;
+          case 'deleteAll':
+            secure.clear();
+            return null;
+          default:
+            return null;
+        }
+      });
+
+      final userBefore = store.security.activeUser;
+      final activeMarkerBefore =
+          LocalDatabaseService.getString('active_user_v1');
+      final rememberMarkerBefore =
+          LocalDatabaseService.getString('remember_login_v1');
+      final durableActiveMarkerBefore =
+          await _sqliteLocalValue('active_user_v1');
+      final durableRememberMarkerBefore =
+          await _sqliteLocalValue('remember_login_v1');
+      final cacheBefore = LocalDatabaseService.getString(AccountAuthCache.key);
+      final secureBefore = Map<String, String>.of(secure);
+      var notificationCount = 0;
+      void listener() => notificationCount++;
+      store.addListener(listener);
+      addTearDown(() => store.removeListener(listener));
+
+      await http.runWithClient(() async {
+        await expectLater(
+          store.security.logout(),
+          throwsA(
+            predicate<Object>(
+              (error) => error.toString().contains(
+                'injected_secure_delete_failure',
+              ),
+            ),
+          ),
+        );
+      }, () => MockClient((_) async => http.Response('{"ok":true}', 200)));
+
+      expect(store.security.activeUser?.id, userBefore?.id);
+      expect(LocalDatabaseService.getString('active_user_v1'), activeMarkerBefore);
+      expect(
+        LocalDatabaseService.getString('remember_login_v1'),
+        rememberMarkerBefore,
+      );
+      expect(await _sqliteLocalValue('active_user_v1'), durableActiveMarkerBefore);
+      expect(
+        await _sqliteLocalValue('remember_login_v1'),
+        durableRememberMarkerBefore,
+      );
+      expect(LocalDatabaseService.getString(AccountAuthCache.key), cacheBefore);
+      expect(secure, secureBefore);
+      expect(AccountAuthCache.load()?.accountToken, 'logout-account-token');
+      expect(notificationCount, 0);
+
+      await http.runWithClient(() async {
+        await store.security.logout();
+      }, () => MockClient((_) async => http.Response('{"ok":true}', 200)));
+      await AppLogger.flushPending();
+      expect(store.security.activeUser, isNull);
+      expect(await _sqliteLocalValue('active_user_v1'), '');
+      expect(await _sqliteLocalValue('remember_login_v1'), 'false');
+      expect(AccountAuthCache.load(), isNull);
+      expect(secure, isEmpty);
       expect(notificationCount, 1);
     },
   );

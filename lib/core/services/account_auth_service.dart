@@ -303,6 +303,59 @@ class AccountAuthCache {
     ]);
     await LocalDatabaseService.deleteString(key);
   }
+
+  /// Clears authentication credentials without publishing a partial secure
+  /// storage deletion. Callers that also publish session state should use this
+  /// strict path and keep that state unchanged when it throws.
+  static Future<void> clearStrict() async {
+    const tokenKeys = <String>[
+      _adminTokenSecureKey,
+      _accountTokenSecureKey,
+      _refreshTokenSecureKey,
+    ];
+    final before = <String, String?>{};
+    for (final tokenKey in tokenKeys) {
+      before[tokenKey] =
+          await LocalDatabaseService.readSecureStringStrict(tokenKey);
+    }
+    final cacheBefore = LocalDatabaseService.getString(key);
+
+    try {
+      for (final tokenKey in tokenKeys) {
+        await LocalDatabaseService.setSecureStringStrict(tokenKey, '');
+      }
+      await LocalDatabaseService.deleteString(key);
+    } catch (error, stackTrace) {
+      Object? rollbackError;
+      for (final tokenKey in tokenKeys) {
+        try {
+          await LocalDatabaseService.setSecureStringStrict(
+            tokenKey,
+            before[tokenKey] ?? '',
+          );
+        } catch (error) {
+          rollbackError ??= error;
+        }
+      }
+      if (cacheBefore != null) {
+        try {
+          await LocalDatabaseService.setString(key, cacheBefore);
+        } catch (error) {
+          rollbackError ??= error;
+        }
+      }
+      if (rollbackError != null) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Authentication cleanup failed and its preimage could not be '
+            'fully restored: $rollbackError',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
 }
 
 class AdminSubscribersResult {
@@ -685,6 +738,7 @@ class AccountAuthService {
 
   Future<AccountAuthResult> updateAdminSubscriber({
     required String adminToken,
+    required String requestId,
     required AdminSubscriber subscriber,
     required String username,
     required String fullName,
@@ -708,6 +762,7 @@ class AccountAuthService {
         'Authorization': 'Bearer ${adminToken.trim()}',
       },
       body: jsonEncode({
+        'requestId': requestId,
         'accountId': subscriber.accountId,
         'username': username.trim().toLowerCase(),
         'fullName': fullName.trim(),
@@ -726,6 +781,7 @@ class AccountAuthService {
 
   Future<AccountAuthResult> createAdminPasswordReset({
     required String adminToken,
+    required String requestId,
     required AdminSubscriber subscriber,
     String reason = '',
   }) async {
@@ -740,6 +796,7 @@ class AccountAuthService {
         'Authorization': 'Bearer ${adminToken.trim()}',
       },
       body: jsonEncode({
+        'requestId': requestId,
         'accountId': subscriber.accountId,
         'reason': reason.trim(),
       }),
@@ -749,6 +806,7 @@ class AccountAuthService {
 
   Future<AccountAuthResult> deleteAdminSubscriber({
     required String adminToken,
+    required String requestId,
     required AdminSubscriber subscriber,
   }) async {
     if (adminToken.trim().isEmpty) {
@@ -761,7 +819,10 @@ class AccountAuthService {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ${adminToken.trim()}',
       },
-      body: jsonEncode({'accountId': subscriber.accountId}),
+      body: jsonEncode({
+        'requestId': requestId,
+        'accountId': subscriber.accountId,
+      }),
     );
     return _decode(response);
   }
