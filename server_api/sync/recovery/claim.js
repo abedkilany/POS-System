@@ -7,6 +7,8 @@ import {
   assertStoreAllowed,
   enforceRateLimit,
   getClientDeviceLimitStatus,
+  protectReplayReceipt,
+  unprotectReplayReceipt,
   requestIp,
   sendError,
 } from '../../_db.js';
@@ -57,9 +59,13 @@ async function ensureRecoveryClaimTable() {
       request_fingerprint text not null,
       response_json text,
       created_at timestamptz not null default now(),
+      expires_at timestamptz not null default (now() + interval '30 days'),
       primary key (account_id, store_id, branch_id, device_id, request_id)
     )
   `;
+  await sql`alter table store_recovery_claims
+    add column if not exists expires_at timestamptz
+    not null default (now() + interval '30 days')`;
 }
 
 export default async function handler(req, res) {
@@ -122,6 +128,7 @@ export default async function handler(req, res) {
     const slug = String(store.slug || store.namespace_slug || account.namespace || '');
     const requestFingerprint = createHash('sha256')
       .update(JSON.stringify({
+        accountId: String(account.accountId || ''),
         storeId,
         branchId,
         deviceId,
@@ -143,7 +150,7 @@ export default async function handler(req, res) {
           requestId, requestFingerprint],
       );
       const receipts = await client.query(
-        `select request_fingerprint, response_json
+        `select request_fingerprint, response_json, expires_at
          from store_recovery_claims
          where account_id = $1 and store_id = $2 and branch_id = $3
            and device_id = $4 and request_id = $5
@@ -156,8 +163,36 @@ export default async function handler(req, res) {
         return { conflict: true };
       }
       if (inserted.rowCount === 0) {
-        if (!receipt.response_json) return { conflict: true };
-        return { response: JSON.parse(receipt.response_json) };
+        const expiresAt = new Date(receipt.expires_at || '').getTime();
+        if (!receipt.response_json || !Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+          return { conflict: true };
+        }
+        const context = {
+          operation: 'direct_recovery_claim',
+          scopeKey: JSON.stringify([
+            String(account.accountId || ''), storeId, branchId, deviceId, requestId,
+          ]),
+        };
+        let response;
+        try {
+          response = unprotectReplayReceipt(receipt.response_json, context);
+        } catch (_) {
+          return { conflict: true };
+        }
+        const currentHost = await client.query(
+          `select device_id, role, host_device_id, device_token, revoked, suspended, wipe_pending
+           from store_devices
+           where store_id = $1 and branch_id = $2 and device_id = $3
+           for update`,
+          [storeId, branchId, deviceId],
+        );
+        const host = currentHost.rows[0];
+        if (!host || host.role !== 'host' || host.host_device_id !== deviceId ||
+            host.device_token !== response.deviceToken || host.revoked || host.suspended ||
+            host.wipe_pending) {
+          return { conflict: true };
+        }
+        return { response };
       }
 
       const previousHosts = await client.query(
@@ -224,7 +259,12 @@ export default async function handler(req, res) {
          where account_id = $1 and store_id = $2 and branch_id = $3
            and device_id = $4 and request_id = $5`,
         [String(account.accountId || ''), storeId, branchId, deviceId,
-          requestId, JSON.stringify(response)],
+          requestId, protectReplayReceipt(response, {
+            operation: 'direct_recovery_claim',
+            scopeKey: JSON.stringify([
+              String(account.accountId || ''), storeId, branchId, deviceId, requestId,
+            ]),
+          })],
       );
       return { response };
     });
