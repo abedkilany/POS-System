@@ -62,6 +62,7 @@ class _LoginGatePageState extends State<LoginGatePage> {
   bool _showRegister = false;
   bool _showPassword = false;
   bool _checkingSuspension = false;
+  int _suspensionCheckGeneration = 0;
   bool _firstBuildMarked = false;
   bool _firstReadyMarked = false;
   String _onlineSessionPassword = '';
@@ -84,6 +85,8 @@ class _LoginGatePageState extends State<LoginGatePage> {
   void didUpdateWidget(covariant LoginGatePage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.store != widget.store) {
+      _suspensionCheckGeneration++;
+      _checkingSuspension = false;
       oldWidget.store.removeListener(_storeListener);
       widget.store.addListener(_storeListener);
     }
@@ -91,6 +94,7 @@ class _LoginGatePageState extends State<LoginGatePage> {
 
   @override
   void dispose() {
+    _suspensionCheckGeneration++;
     StartupTimingService.markPageExited(
       'LoginGatePage',
       pageLabel: 'Login gate',

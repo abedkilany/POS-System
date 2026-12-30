@@ -66,6 +66,25 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
 
   Future<void> _checkSuspensionStatus() async {
     if (!widget.store.runtime.identity.isClient) return;
+    final checkGeneration = ++_suspensionCheckGeneration;
+    final targetStore = widget.store;
+    final targetIdentity = targetStore.runtime.identity;
+    final targetDeviceId = targetStore.sync.deviceId;
+    bool isCurrentScope() {
+      if (!mounted ||
+          checkGeneration != _suspensionCheckGeneration ||
+          !identical(widget.store, targetStore)) {
+        return false;
+      }
+      final currentIdentity = targetStore.runtime.identity;
+      return currentIdentity.isClient &&
+          currentIdentity.storeId == targetIdentity.storeId &&
+          currentIdentity.branchId == targetIdentity.branchId &&
+          currentIdentity.deviceToken == targetIdentity.deviceToken &&
+          currentIdentity.activeSyncTransportNormalized ==
+              targetIdentity.activeSyncTransportNormalized &&
+          targetStore.sync.deviceId == targetDeviceId;
+    }
     final tr = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _checkingSuspension = true);
@@ -75,6 +94,7 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
       if (widget.checkResumeStatus != null) {
         // Preserve the controlled peer-backed seam used by focused callers.
         result = await widget.checkResumeStatus!(widget.store);
+        if (!isCurrentScope()) return;
       } else if (identity.activeSyncTransportNormalized == 'direct') {
         final access = await AccountAuthService().checkDeviceAccess(
           storeId: identity.storeId,
@@ -82,6 +102,7 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
           deviceId: widget.store.sync.deviceId,
           deviceToken: identity.deviceToken,
         );
+        if (!isCurrentScope()) return;
         if (!access.ok ||
             !access.authorized ||
             access.revoked ||
@@ -96,7 +117,39 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
                       ? 'device_suspended'
                       : access.message;
           if (access.ok || access.authorizationDenied) {
+            final wasSuspended = LocalDatabaseService.getString(
+                  'client_suspended_by_host_v1',
+                ) ??
+                'true';
+            final previousReason = LocalDatabaseService.getString(
+                  'client_suspended_by_host_reason_v1',
+                ) ??
+                '';
+            final previousUpdatedAt = LocalDatabaseService.getString(
+                  'client_suspended_by_host_updated_at_v1',
+                ) ??
+                '';
             await widget.store.runtime.markSuspendedByHost(reason: reason);
+            if (!isCurrentScope()) {
+              if (LocalDatabaseService.getString(
+                        'client_suspended_by_host_reason_v1',
+                      ) ==
+                      reason &&
+                  LocalDatabaseService.getString(
+                        'client_suspended_by_host_v1',
+                      ) ==
+                      'true') {
+                await LocalDatabaseService.setScalarStringsAtomically(
+                  <String, String>{
+                    'client_suspended_by_host_v1': wasSuspended,
+                    'client_suspended_by_host_reason_v1': previousReason,
+                    'client_suspended_by_host_updated_at_v1': previousUpdatedAt,
+                  },
+                );
+                targetStore.runtime.refreshUi();
+              }
+              return;
+            }
           }
           if (!mounted) return;
           messenger.showSnackBar(SnackBar(
@@ -109,19 +162,52 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
         // Access status is not a peer acknowledgement. Keep the suspension
         // marker until the active peer sync itself succeeds.
         result = await UnifiedSyncFactory.activeEngine(widget.store).syncNow();
+        if (!isCurrentScope()) return;
         if (result.ok && !result.isDeferred) {
+          final suspendedBefore = LocalDatabaseService.getString(
+                'client_suspended_by_host_v1',
+              ) ??
+              'true';
+          final reasonBefore = LocalDatabaseService.getString(
+                'client_suspended_by_host_reason_v1',
+              ) ??
+              '';
+          final updatedAtBefore = LocalDatabaseService.getString(
+                'client_suspended_by_host_updated_at_v1',
+              ) ??
+              '';
+          final resumedAt = DateTime.now().toIso8601String();
           await LocalDatabaseService.setScalarStringsAtomically(
             <String, String>{
               'client_suspended_by_host_v1': 'false',
               'client_suspended_by_host_reason_v1': '',
-              'client_suspended_by_host_updated_at_v1':
-                  DateTime.now().toIso8601String(),
+              'client_suspended_by_host_updated_at_v1': resumedAt,
             },
           );
+          if (!isCurrentScope()) {
+            final suspensionValues = <String, String>{
+              'client_suspended_by_host_v1': suspendedBefore,
+              'client_suspended_by_host_reason_v1': reasonBefore,
+              'client_suspended_by_host_updated_at_v1': updatedAtBefore,
+            };
+            if (LocalDatabaseService.getString('client_suspended_by_host_v1') ==
+                    'false' &&
+                LocalDatabaseService.getString(
+                      'client_suspended_by_host_updated_at_v1',
+                    ) ==
+                    resumedAt) {
+              await LocalDatabaseService.setScalarStringsAtomically(
+                suspensionValues,
+              );
+              targetStore.runtime.refreshUi();
+            }
+            return;
+          }
           widget.store.runtime.refreshUi();
         }
       } else {
         result = await UnifiedSyncFactory.activeEngine(widget.store).syncNow();
+        if (!isCurrentScope()) return;
       }
       if (!mounted) return;
       if (result.ok && !widget.store.runtime.isSuspendedByHost) {
@@ -139,7 +225,9 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
         messenger.showSnackBar(SnackBar(content: Text(error.toString())));
       }
     } finally {
-      if (mounted) setState(() => _checkingSuspension = false);
+      if (mounted && checkGeneration == _suspensionCheckGeneration) {
+        setState(() => _checkingSuspension = false);
+      }
     }
   }
 
