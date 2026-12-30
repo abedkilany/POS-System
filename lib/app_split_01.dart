@@ -550,7 +550,8 @@ class MainShell extends StatefulWidget {
       required this.store,
       this.onSyncSettingsChanged,
       this.onLogout,
-      this.onExitGuardChanged});
+      this.onExitGuardChanged,
+      this.updateService});
 
   final ValueChanged<Locale> onLocaleChanged;
   final ValueChanged<ThemeMode> onThemeModeChanged;
@@ -559,6 +560,8 @@ class MainShell extends StatefulWidget {
   final Future<void> Function()? onSyncSettingsChanged;
   final Future<void> Function()? onLogout;
   final ValueChanged<Future<bool> Function()?>? onExitGuardChanged;
+  @visibleForTesting
+  final AppUpdateService? updateService;
 
   @override
   State<MainShell> createState() => _MainShellState();

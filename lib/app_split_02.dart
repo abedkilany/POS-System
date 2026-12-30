@@ -9,7 +9,8 @@ class _MainShellState extends State<MainShell> {
   bool _drawerNavigationLocked = false;
   Future<bool> Function()? _salesExitGuard;
   bool _firstBuildMarked = false;
-  late final AppUpdateService _updateService = getAppUpdateService();
+  late final AppUpdateService _updateService =
+      widget.updateService ?? getAppUpdateService();
   late final VoidCallback _updateStatusListener;
   late final VoidCallback _storeListener;
   VoidCallback? _cancelDownloadUpdate;
