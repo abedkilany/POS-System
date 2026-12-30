@@ -11,17 +11,23 @@ The architect resumed the central branch at `68affb913cb3d1f273ef5cd738060b23694
 
 Three workers ran with `gpt-6-luna` at `high`. W1 handled account recovery, credential migration, entitlement and outbox evidence. W2 handled backup, restore and recovery evidence. W3 handled pairing, sync transport and monitoring. The architect reviewed the ledger, integrated selected source and witnesses, and implemented the inventory retry and accounting changes.
 
+## Implemented decisions
+
+| Requirement | Central integration |
+| --- | --- |
+| ACC-012.reversal | Future cheque clearances post and link a settlement journal using configured bank and receivables/payables roles. Reversal appends a compensating journal against the linked entry. Historical cleared cheques without an attributable original posting remain untouched. [Cheque workflow](../../../lib/core/services/accounting_service_cash_transfers.dart) |
+| INV-002.sync | The branch sale warehouse setting travels with the incremental pull only on the authorized Direct peer scope. The receiver commits the selection and stable event before acknowledging it. [Direct protocol](../../../lib/core/services/direct_sync_protocol_service.dart) · [Branch selection](../../../lib/core/services/branch_sale_warehouse.dart) |
+| AUX-069.cross_module | The active Sync Setup wizard restores the prior SQLite identity, Direct settings and transport progress after an initial snapshot failure before commit. Protected data allows a retry of the same consumed claim. When imported data has already committed, the durable snapshot receipt supports acknowledgement retry. [Setup wizard](../../../lib/features/settings/sync_setup_page_pairing.dart) |
+
 ## Open decisions and dependencies
 
 | Requirement | Source boundary and evidence needed |
 | --- | --- |
-| ACC-012.reversal | `settleCheque` changes the cheque status and writes an audit row. The active route never writes `settlement_entry_id` or posts a linked settlement journal. The owner authorized linked settlement posting for future clearances using configured roles. Existing historical cleared cheques without a link need an attributable original posting before any correction. [Cheque workflow](../../../lib/core/services/accounting_service_cash_transfers.dart) |
-| INV-002.sync | The setting is already branch-keyed locally. The generic incremental export has no authenticated recipient-branch parameter. A receiver-only guard would still send a branch setting to recipients outside that branch. The route needs branch-aware delivery and a durable receiver readback. [Setter](../../../lib/data/app_store_core_loading.dart) · [Incremental export](../../../lib/data/app_store_backup_recovery_snapshot_crypto.dart) |
 | AUX-063.reversal | The startup transaction commits batch cutover and the costing lock together. An exact pre-cutover database or an approved attributable repair preserving posted history is needed. [Cutover service](../../../lib/core/services/unified_batch_phase4_closure_service.dart) |
 | AUX-073.reversal | Startup normalization deletes superseded rows and creates the one-active-row constraint. The typed export contains the active cost, without the original duplicate row IDs. Recovery needs the pre-normalization database or an approved isolated recovery scope. [Normalization](../../../lib/core/storage/sqlite/ventio_drift_database_methods_01.dart) |
 | AUX-074.reversal | The foundation startup routine seeds defaults and updates system labels and drawer/location links. A prospective archive would capture current values. Recovery of already-rewritten values requires the verified earlier database or attributable source values. [Foundation migrations](../../../lib/core/storage/sqlite/ventio_drift_database_methods_08.dart) |
 | SYS-036.retry_idempotency | The existing SQL editor transaction is not keyed to a stable operation or verified backup artifact. A verified pre-write image needs to cover the exact tables changed by supported write statements, and the durable receipt must commit with the authorized write. [SQL editor service](../../../lib/core/services/database_sql_editor_service.dart) |
-| AUX-034.reversal | The installed-version recovery contract needs the approved previous installer and a compatible verified pre-update backup. The Windows browser handoff receipt provides accepted dispatch metadata. [Recovery review](R18_A05_W2_PROGRESS.md) |
+| AUX-034.reversal | The archived build 63 installer matches the historical release manifest. Installed-version recovery still needs verified pre-update data compatible with the target build and a supported rollback pathway. [Recovery review](R18_A05_W2_PROGRESS.md) |
 
 ## Historical artifact search
 

@@ -59,6 +59,7 @@ class DirectHostSyncEndpoint {
         authorization?.storeId == identity.storeId &&
         authorization?.branchId == identity.branchId &&
         authorization?.storeEpoch == identity.storeEpoch &&
+        payload['storeEpoch'] == identity.storeEpoch &&
         identity.isHost;
   }
 
@@ -437,6 +438,7 @@ class DirectClientSyncService {
     while (true) {
       final response = await session.sendRequest('direct_client_pull', {
         'deviceId': store.sync.deviceId,
+        'storeEpoch': store.runtime.identity.storeEpoch,
         'since': currentCursor?.toIso8601String(),
         'sinceSequence': currentSequence,
       });
@@ -498,6 +500,7 @@ class DirectClientSyncService {
       final ackWatch = Stopwatch()..start();
       await session.sendRequest('direct_client_ack', {
         'deviceId': store.sync.deviceId,
+        'storeEpoch': store.runtime.identity.storeEpoch,
         'appliedCursor': generatedAt.toIso8601String(),
         'ackCursor': generatedAt.toIso8601String(),
         'appliedSequence': generatedSequence,

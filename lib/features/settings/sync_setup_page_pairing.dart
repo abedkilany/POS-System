@@ -49,6 +49,10 @@ class _DirectBootstrapPreimage {
       ..remove('createdAt');
     return jsonEncode(stable(a)) == jsonEncode(stable(b));
   }
+
+  bool get scalarsRestored => scalars.entries.every(
+        (entry) => LocalDatabaseService.getString(entry.key) == entry.value,
+      );
 }
 
 extension _SyncSetupPairing on _SyncSetupPageState {
@@ -69,9 +73,9 @@ extension _SyncSetupPairing on _SyncSetupPageState {
 
   Future<void> _restoreUncommittedDirectSetup(_DirectBootstrapPreimage? preimage) async {
     if (preimage == null || _snapshotWasCommitted(preimage.provisional) ||
-        _DirectBootstrapPreimage.sameIdentity(
+        (preimage.scalarsRestored && _DirectBootstrapPreimage.sameIdentity(
           widget.store.runtime.identity, preimage.previous,
-        )) {
+        ))) {
       return;
     }
     await UnifiedSyncFactory.disposeDirect(widget.store);
@@ -329,6 +333,7 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         protectedPreimageAvailable = preimage != null;
       }
       if (preimage != null &&
+          preimage.scalarsRestored &&
           _DirectBootstrapPreimage.sameIdentity(previousIdentity, preimage.previous) &&
           _matchesPendingDirectBootstrapScope(preimage.provisional, preimage.direct)) {
         if (_directPairingCodeController.text.trim().isNotEmpty) {
@@ -342,7 +347,10 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         await widget.store.runtime.updateIdentityDuringSetup(preimage.provisional);
         await preimage.direct.save();
       } else if (preimage != null &&
-          !_DirectBootstrapPreimage.sameIdentity(previousIdentity, preimage.provisional)) {
+          (!pendingDirectBootstrap ||
+              !_DirectBootstrapPreimage.sameIdentity(
+                previousIdentity, preimage.provisional,
+              ))) {
         throw StateError('The pending Direct authorization is for a different setup.');
       }
       if (hasProvisionalDirectBootstrap && !pendingDirectBootstrap) {

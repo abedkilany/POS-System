@@ -126,7 +126,11 @@ void main() {
       expect(await tester.runAsync(() => _readKey(host, unrelatedKey)),
           'unchanged-host-branch-warehouse');
 
-      final request = {'deviceId': clientIdentity.deviceId, 'since': cursor.toIso8601String()};
+      final request = {
+        'deviceId': clientIdentity.deviceId,
+        'storeEpoch': hostIdentity.storeEpoch,
+        'since': cursor.toIso8601String(),
+      };
       final sameScope = (
         storeId: hostIdentity.storeId,
         branchId: hostIdentity.branchId,
@@ -153,6 +157,10 @@ void main() {
           'direct_client_pull', {...request, 'deviceId': 'unknown-device'},
         );
         expect(impersonated.containsKey('branchSaleWarehouse'), isFalse);
+        final staleEpoch = await eligible.handleRequest(
+          'direct_client_pull', {...request, 'storeEpoch': hostIdentity.storeEpoch + 1},
+        );
+        expect(staleEpoch.containsKey('branchSaleWarehouse'), isFalse);
         return first;
       }))!;
       final event = Map<String, dynamic>.from(captured['branchSaleWarehouse'] as Map);
