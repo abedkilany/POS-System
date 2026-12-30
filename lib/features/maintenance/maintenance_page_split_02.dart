@@ -314,6 +314,9 @@ class _MaintenancePageState extends State<MaintenancePage> {
   }
 
   Future<void> _showWindowsInstallerReleases() async {
+    if (!widget.store.security.canManageMaintenance) return;
+    final releaseCatalog =
+        widget.releaseCatalog ?? WindowsReleaseCatalogService();
     final tr = AppLocalizations.of(context);
     showDialog<void>(
       context: context,
@@ -333,7 +336,7 @@ class _MaintenancePageState extends State<MaintenancePage> {
     List<WindowsReleaseItem> releases;
     Object? error;
     try {
-      releases = await WindowsReleaseCatalogService().fetchReleases();
+      releases = await releaseCatalog.fetchReleases();
     } catch (e) {
       releases = const <WindowsReleaseItem>[];
       error = e;
@@ -366,7 +369,25 @@ class _MaintenancePageState extends State<MaintenancePage> {
                         subtitle: Text(_releaseSubtitle(tr, item)),
                         trailing: FilledButton.icon(
                           onPressed: () {
-                            WindowsReleaseCatalogService().download(item);
+                            if (!widget.store.security.canManageMaintenance) {
+                              ScaffoldMessenger.of(this.context).showSnackBar(
+                                SnackBar(
+                                  content: Text(tr.text('access_denied')),
+                                ),
+                              );
+                              return;
+                            }
+                            final dispatch = releaseCatalog.download(item);
+                            if (dispatch != WindowsReleaseDispatch.accepted &&
+                                mounted) {
+                              final message =
+                                  dispatch == WindowsReleaseDispatch.rejected
+                                      ? 'Download could not be started.'
+                                      : 'Download status is unknown.';
+                              ScaffoldMessenger.of(this.context).showSnackBar(
+                                SnackBar(content: Text(message)),
+                              );
+                            }
                           },
                           icon: const Icon(Icons.download_outlined),
                           label: Text(tr.text('download')),

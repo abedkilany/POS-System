@@ -6,10 +6,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:printing/printing.dart';
 
 import '../../core/localization/app_localizations.dart';
 import '../../core/services/barcode_label_pdf_service.dart';
+import '../../core/services/print_intent_receipt_service.dart';
+import '../../core/services/print_service.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/product.dart';
 import '../../models/store_profile.dart';
@@ -233,48 +234,115 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     required Locale locale,
     required BarcodeLabelPrintOptions options,
   }) async {
+    final identity = widget.store.runtime.identity;
+    final scope = <String, String>{
+      'storeId': identity.storeId,
+      'branchId': identity.branchId,
+      'deviceId': identity.deviceId,
+      'actorId': widget.store.security.activeUser?.id ?? identity.deviceId,
+      'documentKey': 'barcode_labels',
+      'action': 'print_product_labels',
+      'documentId': PrintIntentReceiptService.fingerprintFor(
+        items
+            .map((item) => <String, Object?>{
+                  'productId': item.product.id,
+                  'barcode': item.effectiveBarcode,
+                  'quantity': item.quantity,
+                })
+            .toList(growable: false),
+      ),
+    };
+    final fingerprint = PrintIntentReceiptService.fingerprintFor(
+      <String, Object?>{
+        'items': items
+            .map((item) => <String, Object?>{
+                  'productId': item.product.id,
+                  'barcode': item.effectiveBarcode,
+                  'unitName': item.unitName,
+                  'quantity': item.quantity,
+                  'price': item.price,
+                  'priceCurrency': item.priceCurrency,
+                })
+            .toList(growable: false),
+        'profileName': widget.store.runtime.profile.name,
+        'locale': locale.toLanguageTag(),
+        'options': <String, Object?>{
+          'width': options.labelWidthMm,
+          'height': options.labelHeightMm,
+          'margin': options.marginMm,
+          'fontSize': options.fontSize,
+          'barcodeHeight': options.barcodeHeight,
+          'barcodeWidth': options.barcodeWidth,
+          'logoWidth': options.logoWidth,
+          'productionDate': options.productionDate,
+          'expiryDate': options.expiryDate,
+          'weight': options.weight,
+          'showPrice': options.showPrice,
+          'logoBytes': options.logoBytes == null
+              ? null
+              : base64Encode(options.logoBytes!),
+          'elementOffsets': <String, Object?>{
+            for (final entry in options.elementOffsets.entries)
+              entry.key: <String, double>{
+                'dx': entry.value.dx,
+                'dy': entry.value.dy,
+              },
+          },
+        },
+      },
+    );
+    var freshIntent = false;
     while (mounted) {
-      var layoutProduced = false;
-      try {
-        await BarcodeLabelPdfService.printLabels(
+      final requestId = await PrintIntentReceiptService.requestId(
+        scope: scope,
+        fingerprint: fingerprint,
+        freshIntent: freshIntent,
+      );
+      freshIntent = false;
+      final outcome = await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+        send: () => BarcodeLabelPdfService.printLabelsWithOutcome(
           context: context,
           items: items,
           profile: widget.store.runtime.profile,
           locale: locale,
           options: options,
-          onLayoutProduced: () => layoutProduced = true,
-        );
+        ),
+      );
+      if (outcome == PrintDispatchOutcome.accepted) {
         return;
-      } catch (_) {
-        if (!mounted) return;
-        final tr = AppLocalizations.of(context);
-        if (!layoutProduced) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(tr.text('barcode_print_failed_before_dispatch')),
-            ),
-          );
-          return;
-        }
-        final retry = await showDialog<bool>(
-          context: context,
-          builder: (dialogContext) => AlertDialog(
-            title: Text(tr.text('barcode_print_outcome_unknown')),
-            content: Text(tr.text('barcode_print_outcome_unknown_desc')),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(tr.text('cancel')),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(tr.text('barcode_print_again')),
-              ),
-            ],
+      }
+      if (!mounted) return;
+      final tr = AppLocalizations.of(context);
+      if (outcome == PrintDispatchOutcome.rejected) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(tr.text('barcode_print_failed_before_dispatch')),
           ),
         );
-        if (!mounted || retry != true) return;
+        return;
       }
+      final retry = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(tr.text('barcode_print_outcome_unknown')),
+          content: Text(tr.text('barcode_print_outcome_unknown_desc')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(tr.text('cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(tr.text('barcode_print_again')),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || retry != true) return;
+      freshIntent = true;
     }
   }
 
@@ -333,36 +401,76 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
 
   Future<void> _saveLastPrintOptions(BarcodeLabelPrintOptions options) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-        'barcode_label_production_date', options.productionDate);
-    await prefs.setDouble('barcode_label_margin_mm', options.marginMm);
-    await prefs.setDouble('barcode_label_font_size', options.fontSize);
-    await prefs.setDouble('barcode_label_height', options.barcodeHeight);
-    await prefs.setDouble('barcode_label_width', options.barcodeWidth);
-    await prefs.setDouble('barcode_label_logo_width', options.logoWidth);
-    await prefs.setString(
-      'barcode_label_element_offsets',
-      jsonEncode(options.elementOffsets.map(
+    final values = <String, Object>{
+      'barcode_label_production_date': options.productionDate,
+      'barcode_label_margin_mm': options.marginMm,
+      'barcode_label_font_size': options.fontSize,
+      'barcode_label_height': options.barcodeHeight,
+      'barcode_label_width': options.barcodeWidth,
+      'barcode_label_logo_width': options.logoWidth,
+      'barcode_label_element_offsets': jsonEncode(options.elementOffsets.map(
         (key, value) =>
             MapEntry(key, <String, double>{'dx': value.dx, 'dy': value.dy}),
       )),
-    );
-    await prefs.setString('barcode_label_expiry_date', options.expiryDate);
-    await prefs.setString('barcode_label_weight', options.weight);
-    await prefs.setBool('barcode_label_show_price', options.showPrice);
-    if (options.logoBytes != null && options.logoBytes!.isNotEmpty) {
-      final directory = await getApplicationSupportDirectory();
-      await Directory(directory.path).create(recursive: true);
-      final logoFile =
-          File(path.join(directory.path, 'barcode_label_logo.png'));
-      await logoFile.writeAsBytes(options.logoBytes!, flush: true);
-    } else {
-      final directory = await getApplicationSupportDirectory();
-      final logoFile =
-          File(path.join(directory.path, 'barcode_label_logo.png'));
-      if (await logoFile.exists()) await logoFile.delete();
+      'barcode_label_expiry_date': options.expiryDate,
+      'barcode_label_weight': options.weight,
+      'barcode_label_show_price': options.showPrice,
+    };
+    final previousValues = <String, Object?>{
+      for (final key in values.keys) key: prefs.get(key),
+      'barcode_label_logo_base64': prefs.get('barcode_label_logo_base64'),
+    };
+    final directory = await getApplicationSupportDirectory();
+    await Directory(directory.path).create(recursive: true);
+    final logoFile = File(path.join(directory.path, 'barcode_label_logo.png'));
+    final previousLogo =
+        await logoFile.exists() ? await logoFile.readAsBytes() : null;
+    try {
+      for (final entry in values.entries) {
+        final value = entry.value;
+        final stored = value is String
+            ? await prefs.setString(entry.key, value)
+            : value is double
+                ? await prefs.setDouble(entry.key, value)
+                : await prefs.setBool(entry.key, value as bool);
+        if (!stored) throw StateError('Could not save barcode label options.');
+      }
+      if (options.logoBytes != null && options.logoBytes!.isNotEmpty) {
+        final temporary = File('${logoFile.path}.pending');
+        await temporary.writeAsBytes(options.logoBytes!, flush: true);
+        if (await logoFile.exists()) await logoFile.delete();
+        await temporary.rename(logoFile.path);
+      } else if (await logoFile.exists()) {
+        await logoFile.delete();
+      }
+      final removedLegacyLogo = await prefs.remove('barcode_label_logo_base64');
+      if (!removedLegacyLogo && prefs.containsKey('barcode_label_logo_base64')) {
+        throw StateError('Could not save barcode label options.');
+      }
+    } catch (_) {
+      for (final entry in previousValues.entries) {
+        try {
+          final previous = entry.value;
+          if (previous == null) {
+            await prefs.remove(entry.key);
+          } else if (previous is String) {
+            await prefs.setString(entry.key, previous);
+          } else if (previous is double) {
+            await prefs.setDouble(entry.key, previous);
+          } else if (previous is bool) {
+            await prefs.setBool(entry.key, previous);
+          }
+        } catch (_) {}
+      }
+      try {
+        if (previousLogo == null) {
+          if (await logoFile.exists()) await logoFile.delete();
+        } else {
+          await logoFile.writeAsBytes(previousLogo, flush: true);
+        }
+      } catch (_) {}
+      rethrow;
     }
-    await prefs.remove('barcode_label_logo_base64');
   }
 
   @override

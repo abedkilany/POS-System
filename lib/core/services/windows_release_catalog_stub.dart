@@ -1,3 +1,10 @@
+enum WindowsReleaseDispatch { accepted, rejected, unknown }
+
+typedef WindowsReleaseDispatchHandler = WindowsReleaseDispatch Function(
+  Uri uri,
+  String filename,
+);
+
 class WindowsReleaseItem {
   const WindowsReleaseItem({
     required this.name,
@@ -19,8 +26,13 @@ class WindowsReleaseItem {
 }
 
 class WindowsReleaseCatalogService {
+  WindowsReleaseCatalogService({this.dispatch});
+
+  final WindowsReleaseDispatchHandler? dispatch;
+
   Future<List<WindowsReleaseItem>> fetchReleases() async =>
       const <WindowsReleaseItem>[];
 
-  void download(WindowsReleaseItem item) {}
+  WindowsReleaseDispatch download(WindowsReleaseItem item) =>
+      WindowsReleaseDispatch.rejected;
 }

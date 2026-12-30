@@ -79,7 +79,7 @@ Future<void> _renameCatalogItem(
 ) async {
   final tr = _tr(tester);
   final tile = find.ancestor(
-    of: find.text(oldName).first,
+    of: _activeCatalogDialogText(tester, oldName).first,
     matching: find.byType(ListTile),
   ).first;
   await tester.tap(find.descendant(
@@ -113,6 +113,11 @@ Finder _activeCatalogDialogText(WidgetTester tester, String value) {
     matching: find.text(value, skipOffstage: false),
     skipOffstage: false,
   );
+}
+
+Future<void> _settleCatalogFailureFeedback(WidgetTester tester) async {
+  await tester.pump(const Duration(seconds: 6));
+  await tester.pumpAndSettle(const Duration(milliseconds: 100));
 }
 
 Future<void> _pumpTwoExpensePages(WidgetTester tester, AppStore store) async {
@@ -198,6 +203,7 @@ void main() {
       await db.customStatement(
           'DROP TRIGGER fail_expense_catalog_second_write');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
       final savedCategories = jsonDecode(
         (await _setting('expense_categories_master_v1'))!,
       ) as List<dynamic>;
@@ -253,7 +259,7 @@ void main() {
 
       // With an empty Arabic label, the tile title and English subtitle are
       // both rendered as "Facilities".
-      expect(find.text('Facilities'), findsWidgets);
+      expect(_activeCatalogDialogText(tester, 'Facilities'), findsWidgets);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
@@ -265,6 +271,7 @@ void main() {
 
       await db.customStatement('DROP TRIGGER fail_expense_rename_second_write');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
       final savedCategories = jsonDecode(
         (await _setting('expense_categories_master_v1'))!,
       ) as List<dynamic>;
@@ -323,7 +330,7 @@ void main() {
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
-      expect(find.text('NewType'), findsWidgets);
+      expect(_activeCatalogDialogText(tester, 'NewType'), findsWidgets);
       expect(await _setting('expense_categories_master_v1'), oldCategories);
       expect(await _setting('expense_types_master_v1'), oldTypes);
       expect(LocalDatabaseService.getString('expense_categories_master_v1'),
@@ -331,6 +338,7 @@ void main() {
       expect(LocalDatabaseService.getString('expense_types_master_v1'), oldTypes);
       await db.customStatement('DROP TRIGGER fail_expense_type_create');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
       var savedTypes = jsonDecode(
         (await _setting('expense_types_master_v1'))!,
       ) as Map<String, dynamic>;
@@ -355,7 +363,7 @@ void main() {
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
-      expect(find.text('RenamedType'), findsWidgets);
+      expect(_activeCatalogDialogText(tester, 'RenamedType'), findsWidgets);
       expect(await _setting('expense_categories_master_v1'),
           categoriesAfterCreate);
       expect(await _setting('expense_types_master_v1'), typesAfterCreate);
@@ -363,12 +371,13 @@ void main() {
           typesAfterCreate);
       await db.customStatement('DROP TRIGGER fail_expense_type_edit');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
       final typesAfterEdit = await _setting('expense_types_master_v1');
       expect(typesAfterEdit, isNot(typesAfterCreate));
 
       await _openTypeManager(tester, 'Used');
       final usedTypeTile = find.ancestor(
-        of: find.text('UsedType').first,
+        of: _activeCatalogDialogText(tester, 'UsedType').first,
         matching: find.byType(ListTile),
       ).first;
       await tester.tap(find.descendant(
@@ -388,7 +397,7 @@ void main() {
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
-      expect(find.text('UsedType'), findsNothing);
+      expect(_activeCatalogDialogText(tester, 'UsedType'), findsNothing);
       savedTypes = jsonDecode(
         (await _setting('expense_types_master_v1'))!,
       ) as Map<String, dynamic>;
@@ -404,6 +413,7 @@ void main() {
           typesBeforeArchiveFailure);
       await db.customStatement('DROP TRIGGER fail_expense_type_archive');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
       savedTypes = jsonDecode(
         (await _setting('expense_types_master_v1'))!,
       ) as Map<String, dynamic>;
@@ -421,7 +431,7 @@ void main() {
 
       await _openTypeManager(tester, 'Used');
       final otherTypeTile = find.ancestor(
-        of: find.text('OtherType').first,
+        of: _activeCatalogDialogText(tester, 'OtherType').first,
         matching: find.byType(ListTile),
       ).first;
       await tester.tap(find.descendant(
@@ -441,7 +451,7 @@ void main() {
       await _commitCatalogDialog(tester);
       expect(find.textContaining('Expense catalog save failed:'),
           findsOneWidget);
-      expect(find.text('OtherType'), findsNothing);
+      expect(_activeCatalogDialogText(tester, 'OtherType'), findsNothing);
       expect(await _setting('expense_categories_master_v1'),
           categoriesBeforeDeleteFailure);
       expect(await _setting('expense_types_master_v1'), typesBeforeDeleteFailure);
@@ -449,6 +459,7 @@ void main() {
           typesBeforeDeleteFailure);
       await db.customStatement('DROP TRIGGER fail_expense_type_delete');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
       savedTypes = jsonDecode(
         (await _setting('expense_types_master_v1'))!,
       ) as Map<String, dynamic>;
@@ -512,7 +523,7 @@ void main() {
       // Complete the first through its mounted actions while the second
       // expense form remains open above it.
       final hiddenRemoveMe = find.ancestor(
-        of: find.text('RemoveMe', skipOffstage: false).last,
+        of: _activeCatalogDialogText(tester, 'RemoveMe').last,
         matching: find.byType(ListTile, skipOffstage: false),
       ).last;
       final hiddenDelete = find.descendant(
@@ -530,7 +541,7 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       expect(find.text(tr.text('manage_expense_categories')), findsOneWidget);
-      expect(find.text('RemoveMe'), findsNothing);
+      expect(_activeCatalogDialogText(tester, 'RemoveMe'), findsNothing);
       final savedCategories = jsonDecode(
         (await _setting('expense_categories_master_v1'))!,
       ) as List<dynamic>;
@@ -581,7 +592,7 @@ void main() {
       await _openTypeManager(tester, 'Office');
 
       final removableTile = find.ancestor(
-        of: find.text('Removable', skipOffstage: false).last,
+        of: _activeCatalogDialogText(tester, 'Removable').last,
         matching: find.byType(ListTile, skipOffstage: false),
       ).last;
       final removeButton = find.descendant(
@@ -599,8 +610,8 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       expect(find.text(tr.text('manage_expense_types')), findsOneWidget);
-      expect(find.text('Removable'), findsNothing);
-      expect(find.text('KeepType'), findsWidgets);
+      expect(_activeCatalogDialogText(tester, 'Removable'), findsNothing);
+      expect(_activeCatalogDialogText(tester, 'KeepType'), findsWidgets);
       await _commitCatalogDialog(tester);
       await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')).first);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -652,7 +663,7 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       final usedTypeTile = find.ancestor(
-        of: find.text('UsedType').first,
+        of: _activeCatalogDialogText(tester, 'UsedType').first,
         matching: find.byType(ListTile),
       ).first;
       await tester.tap(find.descendant(
@@ -661,7 +672,7 @@ void main() {
       ));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final oldTypeTile = find.ancestor(
-        of: find.text('OldType').first,
+        of: _activeCatalogDialogText(tester, 'OldType').first,
         matching: find.byType(ListTile),
       ).first;
       await tester.tap(find.descendant(
@@ -688,7 +699,7 @@ void main() {
       final beforeTypesForArchive = await _setting('expense_types_master_v1');
       await _openCategoryManager(tester);
       final usedCategoryTile = find.ancestor(
-        of: find.text('Used').first,
+        of: _activeCatalogDialogText(tester, 'Used').first,
         matching: find.byType(ListTile),
       ).first;
       await tester.tap(find.descendant(
@@ -713,6 +724,7 @@ void main() {
       expect(await _setting('expense_types_master_v1'), beforeTypesForArchive);
       await db.customStatement('DROP TRIGGER fail_expense_category_archive');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
       final archivedCategories = jsonDecode(
         (await _setting('expense_categories_master_v1'))!,
       ) as List<dynamic>;
@@ -733,7 +745,7 @@ void main() {
 
       await _openCategoryManager(tester);
       final unusedTile = find.ancestor(
-        of: find.text('Unused').first,
+        of: _activeCatalogDialogText(tester, 'Unused').first,
         matching: find.byType(ListTile),
       ).first;
       await tester.tap(find.descendant(
@@ -761,6 +773,7 @@ void main() {
       expect(await _setting('expense_types_master_v1'), beforeTypesForDelete);
       await db.customStatement('DROP TRIGGER fail_expense_category_delete');
       await _commitCatalogDialog(tester);
+      await _settleCatalogFailureFeedback(tester);
 
       final savedCategories = jsonDecode(
         (await _setting('expense_categories_master_v1'))!,

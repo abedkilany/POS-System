@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { sql, sendError, adminSigningSecret, isAuthSessionActive } from '../_db.js';
+import { runAdminRequestReceipt } from './admin_request_receipts.js';
 
 async function verifyAdminToken(token) {
   const secret = adminSigningSecret();
@@ -20,7 +21,9 @@ async function verifyAdminToken(token) {
     if (payload?.type !== 'platform_admin') return false;
     if (String(payload?.namespace || '') !== 'ventio') return false;
     if (Number(payload?.exp || 0) < Math.floor(Date.now() / 1000)) return false;
-    return await isAuthSessionActive(payload.sessionId, payload.accountId);
+    return await isAuthSessionActive(payload.sessionId, payload.accountId)
+      ? payload
+      : false;
   } catch (_) {
     return false;
   }
@@ -29,11 +32,13 @@ async function verifyAdminToken(token) {
 async function assertAdmin(req) {
   const header = req.headers.authorization || req.headers.Authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-  if (!(await verifyAdminToken(token))) {
+  const admin = await verifyAdminToken(token);
+  if (!admin) {
     const err = new Error('Admin access is required. Sign in as admin@ventio.');
     err.statusCode = 401;
     throw err;
   }
+  return admin;
 }
 
 function bodyOf(req) {
@@ -126,24 +131,9 @@ async function listSubscribers(res) {
   return res.status(200).json({ ok: true, subscribers: rows, summary: summaryRows[0] || {} });
 }
 
-async function updateSubscriber(req, res) {
+async function updateSubscriber(req, res, admin) {
   const body = bodyOf(req);
   const accountId = requireText(body.accountId || body.account_id, 'Account id');
-  const accountRows = await sql`
-    select a.id, a.account_type, s.id as store_id, s.slug as store_slug, sub.id as subscription_id
-    from app_accounts a
-    left join app_stores s on s.owner_account_id = a.id
-    left join app_subscriptions sub on sub.store_id = s.id
-    where a.id = ${accountId}
-    limit 1
-  `;
-  if (!accountRows.length) return res.status(404).json({ ok: false, error: 'Subscriber was not found.' });
-  if (String(accountRows[0].account_type || '') === 'platform_admin') {
-    return res.status(403).json({ ok: false, error: 'Platform admin accounts cannot be edited here.' });
-  }
-  const storeId = String(accountRows[0].store_id || '');
-  const subscriptionId = String(accountRows[0].subscription_id || '');
-
   const username = cleanSimple(body.username);
   const fullName = String(body.fullName ?? body.full_name ?? '').trim();
   const accountStatus = cleanSimple(body.accountStatus ?? body.account_status ?? 'active') || 'active';
@@ -163,90 +153,137 @@ async function updateSubscriber(req, res) {
   if (!storeSlug) return res.status(400).json({ ok: false, error: 'Store slug is invalid.' });
   if (storeSlug === 'ventio') return res.status(400).json({ ok: false, error: 'ventio is reserved for platform accounts.' });
 
-  const userDuplicate = await sql`
-    select id from app_accounts
-    where username = ${username} and namespace_slug = ${storeSlug} and id <> ${accountId}
-    limit 1
-  `;
-  if (userDuplicate.length) return res.status(409).json({ ok: false, error: 'This username already exists for the selected store.' });
-
-  const storeDuplicate = await sql`
-    select id from app_stores
-    where slug = ${storeSlug} and id <> ${storeId}
-    limit 1
-  `;
-  if (storeDuplicate.length) return res.status(409).json({ ok: false, error: 'Store name is already used by another subscriber.' });
-
-  await sql`
-    update app_accounts
-    set username = ${username},
-        namespace_slug = ${storeSlug},
-        full_name = ${fullName},
-        status = ${accountStatus},
-        updated_at = now()
-    where id = ${accountId}
-  `;
-  if (storeId) {
-    await sql`
-      update app_stores
-      set name = ${storeName}, slug = ${storeSlug}, status = ${storeStatus}, updated_at = now()
-      where id = ${storeId}
-    `;
-  }
-  if (subscriptionId) {
-    if (trialEndsAtRaw) {
-      await sql`
-        update app_subscriptions
-        set plan = ${plan}, status = ${subscriptionStatus}, devices_limit = ${devicesLimit}, direct_sync_enabled = ${directSyncEnabled}, trial_ends_at = ${trialEndsAtRaw}::timestamptz, updated_at = now()
-        where id = ${subscriptionId}
-      `;
-    } else {
-      await sql`
-        update app_subscriptions
-        set plan = ${plan}, status = ${subscriptionStatus}, devices_limit = ${devicesLimit}, direct_sync_enabled = ${directSyncEnabled}, trial_ends_at = null, updated_at = now()
-        where id = ${subscriptionId}
-      `;
-    }
-  }
-  return res.status(200).json({ ok: true, message: 'Subscriber updated.' });
+  const payload = {
+    accountId, username, fullName, accountStatus, storeName, storeSlug,
+    storeStatus, plan, subscriptionStatus, devicesLimit, directSyncEnabled,
+    trialEndsAtRaw,
+  };
+  const result = await runAdminRequestReceipt({
+    adminAccountId: String(admin.accountId || ''),
+    operation: 'subscriber_edit',
+    requestId: body.requestId,
+    targetAccountId: accountId,
+    payloadFingerprint: crypto.createHash('sha256')
+      .update(JSON.stringify(payload), 'utf8').digest('hex'),
+    execute: async (client) => {
+      const accountRows = await client.query(
+        `select a.id, a.account_type, s.id as store_id,
+                sub.id as subscription_id
+           from app_accounts a
+           left join app_stores s on s.owner_account_id = a.id
+           left join app_subscriptions sub on sub.store_id = s.id
+          where a.id = $1 limit 1 for update of a`,
+        [accountId],
+      );
+      if (!accountRows.rows.length) {
+        return { statusCode: 404, body: { ok: false, error: 'Subscriber was not found.' } };
+      }
+      if (String(accountRows.rows[0].account_type || '') === 'platform_admin') {
+        return { statusCode: 403, body: { ok: false, error: 'Platform admin accounts cannot be edited here.' } };
+      }
+      const storeId = String(accountRows.rows[0].store_id || '');
+      const subscriptionId = String(accountRows.rows[0].subscription_id || '');
+      const userDuplicate = await client.query(
+        `select id from app_accounts
+          where username = $1 and namespace_slug = $2 and id <> $3 limit 1`,
+        [username, storeSlug, accountId],
+      );
+      if (userDuplicate.rows.length) {
+        return { statusCode: 409, body: { ok: false, error: 'This username already exists for the selected store.' } };
+      }
+      const storeDuplicate = await client.query(
+        `select id from app_stores where slug = $1 and id <> $2 limit 1`,
+        [storeSlug, storeId],
+      );
+      if (storeDuplicate.rows.length) {
+        return { statusCode: 409, body: { ok: false, error: 'Store name is already used by another subscriber.' } };
+      }
+      await client.query(
+        `update app_accounts
+            set username = $1, namespace_slug = $2, full_name = $3,
+                status = $4, updated_at = now()
+          where id = $5`,
+        [username, storeSlug, fullName, accountStatus, accountId],
+      );
+      if (storeId) {
+        await client.query(
+          `update app_stores set name = $1, slug = $2, status = $3,
+                  updated_at = now() where id = $4`,
+          [storeName, storeSlug, storeStatus, storeId],
+        );
+      }
+      if (subscriptionId) {
+        await client.query(
+          `update app_subscriptions
+              set plan = $1, status = $2, devices_limit = $3,
+                  direct_sync_enabled = $4, trial_ends_at = $5::timestamptz,
+                  updated_at = now()
+            where id = $6`,
+          [plan, subscriptionStatus, devicesLimit, directSyncEnabled,
+            trialEndsAtRaw || null, subscriptionId],
+        );
+      }
+      return {
+        statusCode: 200,
+        body: { ok: true, message: 'Subscriber updated.' },
+      };
+    },
+  });
+  return res.status(result.statusCode).json(result.body);
 }
 
-async function deleteSubscriber(req, res) {
+async function deleteSubscriber(req, res, admin) {
   const body = bodyOf(req);
   const accountId = requireText(body.accountId || body.account_id, 'Account id');
-  const rows = await sql`
-    select a.id, a.account_type, s.id as store_id
-    from app_accounts a
-    left join app_stores s on s.owner_account_id = a.id
-    where a.id = ${accountId}
-    limit 1
-  `;
-  if (!rows.length) return res.status(404).json({ ok: false, error: 'Subscriber was not found.' });
-  if (String(rows[0].account_type || '') === 'platform_admin') {
-    return res.status(403).json({ ok: false, error: 'Platform admin accounts cannot be deleted here.' });
-  }
-  const storeId = String(rows[0].store_id || '');
-  if (storeId) {
-    await sql`delete from bootstrap_snapshot_sections where store_id = ${storeId}`;
-    await sql`delete from bootstrap_snapshot_jobs where store_id = ${storeId}`;
-    await sql`delete from device_pairing_codes where store_id = ${storeId}`;
-    await sql`delete from host_transfer_requests where store_id = ${storeId}`;
-    await sql`delete from store_devices where store_id = ${storeId}`;
-    await sql`delete from store_host_heartbeats where store_id = ${storeId}`;
-    await sql`delete from store_recovery_keys where store_id = ${storeId}`;
-    await sql`delete from unified_snapshot_chunks where store_id = ${storeId}`;
-  }
-  await sql`delete from app_accounts where id = ${accountId}`;
-  return res.status(200).json({ ok: true, message: 'Subscriber deleted.' });
+  const result = await runAdminRequestReceipt({
+    adminAccountId: String(admin.accountId || ''),
+    operation: 'subscriber_delete',
+    requestId: body.requestId,
+    targetAccountId: accountId,
+    payloadFingerprint: crypto.createHash('sha256')
+      .update(JSON.stringify({ accountId }), 'utf8').digest('hex'),
+    execute: async (client) => {
+      const rows = await client.query(
+        `select a.id, a.account_type, s.id as store_id
+           from app_accounts a
+           left join app_stores s on s.owner_account_id = a.id
+          where a.id = $1 limit 1 for update of a`,
+        [accountId],
+      );
+      if (!rows.rows.length) {
+        return { statusCode: 404, body: { ok: false, error: 'Subscriber was not found.' } };
+      }
+      if (String(rows.rows[0].account_type || '') === 'platform_admin') {
+        return { statusCode: 403, body: { ok: false, error: 'Platform admin accounts cannot be deleted here.' } };
+      }
+      const storeId = String(rows.rows[0].store_id || '');
+      if (storeId) {
+        for (const table of [
+          'bootstrap_snapshot_sections', 'bootstrap_snapshot_jobs',
+          'device_pairing_codes', 'host_transfer_requests', 'store_devices',
+          'store_host_heartbeats', 'store_recovery_keys',
+          'unified_snapshot_chunks',
+        ]) {
+          await client.query(`delete from ${table} where store_id = $1`, [storeId]);
+        }
+      }
+      await client.query('delete from app_accounts where id = $1', [accountId]);
+      return {
+        statusCode: 200,
+        body: { ok: true, message: 'Subscriber deleted.' },
+      };
+    },
+  });
+  return res.status(result.statusCode).json(result.body);
 }
 
 export default async function handler(req, res) {
   try {
     await ensureTables();
-    await assertAdmin(req);
+    const admin = await assertAdmin(req);
     if (req.method === 'GET') return listSubscribers(res);
-    if (req.method === 'PATCH' || req.method === 'PUT') return updateSubscriber(req, res);
-    if (req.method === 'DELETE') return deleteSubscriber(req, res);
+    if (req.method === 'PATCH' || req.method === 'PUT') return updateSubscriber(req, res, admin);
+    if (req.method === 'DELETE') return deleteSubscriber(req, res, admin);
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   } catch (error) {
     return sendError(res, error);

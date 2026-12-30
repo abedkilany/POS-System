@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart' show Locale;
@@ -5,23 +6,17 @@ import 'package:flutter/rendering.dart' show Rect;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/src/interface.dart';
+import 'package:ventio/core/services/print_service.dart';
 import 'package:ventio/core/services/invoice_pdf_service.dart';
 import 'package:ventio/models/sale.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/store_profile.dart';
 
-// The checked-in package set has no PDF reader capable of decoding TTF subset
-// CMaps. The captured print/share bytes therefore do not prove text values.
-const _invoicePdfSemanticArtifactGate = 'NOT_RUN';
-const _invoicePdfArtifactPath =
-    'test/runtime_audit_t01c_next_invoice_documents_test.dart';
-const _invoicePdfArtifactSelector =
-    '_InvoiceDocumentCapturePlatform.printedBytes and sharedBytes';
-const _invoicePdfValuesNotDecoded =
-    'formatted item lines, tax/discount labels, currency rounding, and totals are not decoded from the PDF artifact';
+import 'helpers/runtime_audit_pdf_text.dart';
 
 class _InvoiceDocumentCapturePlatform extends PrintingPlatform {
   bool shareAccepted = true;
+  Object? shareThrown;
   Uint8List? printedBytes;
   Uint8List? sharedBytes;
   String? sharedFilename;
@@ -57,6 +52,7 @@ class _InvoiceDocumentCapturePlatform extends PrintingPlatform {
     shareDispatches += 1;
     sharedBytes = bytes;
     sharedFilename = filename;
+    if (shareThrown != null) throw shareThrown!;
     return shareAccepted;
   }
 
@@ -67,7 +63,20 @@ class _InvoiceDocumentCapturePlatform extends PrintingPlatform {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('print and share dispatch the invoice artifact; semantic text remains NOT_RUN',
+  test('SAL-019 sales caller scopes replay and requires explicit fresh re-share',
+      () {
+    final source =
+        File('lib/features/sales/sales_page_invoice_workflows.dart')
+            .readAsStringSync();
+    expect(source, contains("'action': 'share_invoice'"));
+    expect(source, contains('PrintIntentReceiptService.dispatch('));
+    expect(source, contains('InvoicePdfService.shareInvoiceWithOutcome('));
+    expect(source, contains('freshIntent = true'));
+    expect(source, contains('PrintDispatchOutcome.rejected'));
+    expect(source, contains('_activeSaleInvoiceShares'));
+  });
+
+  test('print and share preserve invoice calculations in the PDF artifact',
       () async {
     final defaults = StoreProfile.defaults;
     final profile = defaults.copyWith(
@@ -142,6 +151,28 @@ void main() {
       expect(platform.shareDispatches, 1);
       expect(platform.sharedFilename, 'T01C-A06-INVOICE.pdf');
       expect(String.fromCharCodes(platform.sharedBytes!.take(5)), '%PDF-');
+      final sharedText = decodeRuntimeAuditPdfText(platform.sharedBytes!);
+      expect(sharedText, contains('Fixture Coffee'));
+      expect(sharedText, contains('Fixture Tea'));
+      expect(sharedText, contains('10.01'));
+      expect(sharedText, contains('20.02'));
+      expect(sharedText, contains('33.55'));
+      expect(sharedText, contains('3.21'));
+      expect(sharedText, contains('30.34'));
+      expect(sharedText, contains('31000'));
+      expect(sharedText, contains('21000'));
+      expect(sharedText, contains('51000'));
+      expect(sharedText, contains('5000'));
+      expect(sharedText, contains('46000'));
+
+      expect(
+        await InvoicePdfService.shareInvoiceWithOutcome(
+          sale: sale,
+          profile: profile,
+          locale: const Locale('en'),
+        ),
+        PrintDispatchOutcome.accepted,
+      );
 
       platform.shareAccepted = false;
       expect(
@@ -153,13 +184,24 @@ void main() {
         isFalse,
       );
       expect(platform.shareDispatches, 2);
-      expect(_invoicePdfSemanticArtifactGate, 'NOT_RUN');
-      expect(_invoicePdfArtifactPath,
-          'test/runtime_audit_t01c_next_invoice_documents_test.dart');
-      expect(_invoicePdfArtifactSelector,
-          contains('printedBytes and sharedBytes'));
-      expect(_invoicePdfValuesNotDecoded,
-          contains('are not decoded from the PDF artifact'));
+      expect(
+        await InvoicePdfService.shareInvoiceWithOutcome(
+          sale: sale,
+          profile: profile,
+          locale: const Locale('en'),
+        ),
+        PrintDispatchOutcome.rejected,
+      );
+      platform.shareThrown = StateError('share response was lost');
+      expect(
+        await InvoicePdfService.shareInvoiceWithOutcome(
+          sale: sale,
+          profile: profile,
+          locale: const Locale('en'),
+        ),
+        PrintDispatchOutcome.unknown,
+      );
+      expect(platform.shareDispatches, 5);
     } finally {
       PrintingPlatform.instance = previousPlatform;
     }

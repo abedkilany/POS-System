@@ -104,6 +104,35 @@ class PriceListPdfService {
     );
   }
 
+  static Future<PrintDispatchOutcome> printPriceListWithOutcome({
+    BuildContext? context,
+    required List<Product> products,
+    required StoreProfile profile,
+    required String title,
+    List<String> fields = const <String>[],
+    String Function(Product product, String field)? valueResolver,
+    bool arabic = false,
+  }) =>
+      PrintService.printPdfWithOutcome(
+        context: context,
+        profile: profile,
+        documentKey: PrintDocumentKeys.priceList,
+        bytesBuilder: (selection) => build(
+          products: products,
+          profile: profile,
+          title: title,
+          fields: fields,
+          valueResolver: valueResolver,
+          arabic: arabic,
+          pageFormat: PrintService.pageFormatFor(
+            selection.format,
+            fallback: PdfPageFormat.a4,
+          ),
+        ),
+        name: 'price-list',
+        defaultFormat: PdfPageFormat.a4,
+      );
+
   static String _fieldLabel(String field, bool arabic) {
     switch (field) {
       case 'name':

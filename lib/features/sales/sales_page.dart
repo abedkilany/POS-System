@@ -16,6 +16,8 @@ import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/services/barcode_feedback_service.dart';
 import '../../core/services/page_timing_scope.dart';
 import '../../core/services/invoice_pdf_service.dart';
+import '../../core/services/print_intent_receipt_service.dart';
+import '../../core/services/print_service.dart';
 import '../../core/services/accounting_service.dart';
 import '../../core/services/local_database_service.dart';
 import '../../core/utils/currency_utils.dart';

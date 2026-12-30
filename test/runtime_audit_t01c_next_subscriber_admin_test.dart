@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/features/admin/admin_subscribers_page.dart';
+import 'package:ventio/features/admin/admin_mutation_intent_store.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -40,6 +42,54 @@ http.Response _subscriberList({String? fullName}) => http.Response(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('admin request intent survives page reopen in authenticated scope', () async {
+    SharedPreferences.setMockInitialValues(const <String, Object>{});
+    const payload = <String, Object?>{
+      'accountId': 'A02-T01C-SUBSCRIBER',
+      'fullName': 'Owner edit',
+    };
+    final fingerprint = AdminMutationIntentStore.fingerprintFor(payload);
+    final first = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: fingerprint,
+    );
+    final afterPageReopen = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: fingerprint,
+    );
+    expect(afterPageReopen, first);
+
+    final otherActor = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-OTHER-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: fingerprint,
+    );
+    expect(otherActor, isNot(first));
+    final otherIntent = await AdminMutationIntentStore.requestId(
+      adminAccountId: 'A02-T01C-ADMIN',
+      operation: 'subscriber_edit',
+      targetAccountId: 'A02-T01C-SUBSCRIBER',
+      payloadFingerprint: AdminMutationIntentStore.fingerprintFor(
+        const <String, Object?>{
+          'accountId': 'A02-T01C-SUBSCRIBER',
+          'fullName': 'Separate edit',
+        },
+      ),
+    );
+    expect(otherIntent, isNot(first));
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getKeys().every((key) =>
+        !key.contains('A02-T01C-ADMIN') &&
+        !key.contains('A02-T01C-SUBSCRIBER')), isTrue);
+    expect(preferences.getKeys().map(preferences.getString).whereType<String>(),
+        everyElement(startsWith('adm-')));
+  });
 
   testWidgets('same subscriber edit payload can be retried after an ambiguous transport response', (tester) async {
     m03UseWideView(tester);
@@ -104,6 +154,11 @@ void main() {
     expect(patchBodies, hasLength(2));
     expect(patchBodies[1], patchBodies[0],
         reason: 'an unchanged retry uses the same canonical payload key at the API');
+    final firstPatch = jsonDecode(patchBodies[0]) as Map<String, dynamic>;
+    final replayedPatch = jsonDecode(patchBodies[1]) as Map<String, dynamic>;
+    expect(firstPatch['requestId'], isA<String>());
+    expect((firstPatch['requestId'] as String).trim(), isNotEmpty);
+    expect(replayedPatch['requestId'], firstPatch['requestId']);
     expect(find.byType(AlertDialog), findsNothing);
     expect(getRequests, 2, reason: 'the page performs a fresh read after the retry succeeds');
   });
@@ -158,14 +213,14 @@ void main() {
   testWidgets('reset issuance ambiguity does not display or claim a reset code', (tester) async {
     m03UseWideView(tester);
     await m03OpenWidgetFixture(tester);
-    var resetRequests = 0;
+    final resetBodies = <String>[];
     final service = AccountAuthService(
       client: MockClient((request) async {
         if (request.method == 'GET' && request.url.path == '/api/admin/subscribers') {
           return _subscriberList(fullName: 'Store Owner');
         }
         if (request.method == 'POST' && request.url.path == '/api/admin/password-reset') {
-          resetRequests += 1;
+          resetBodies.add(request.body);
           throw http.ClientException('reset response lost after receiver commit');
         }
         return http.Response('unexpected request', 500);
@@ -190,8 +245,24 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, tr.text('issue_password_reset')));
     await tester.pumpAndSettle();
 
-    expect(resetRequests, 1);
+    expect(resetBodies, hasLength(1));
+    final firstReset = jsonDecode(resetBodies.single) as Map<String, dynamic>;
+    expect(firstReset['requestId'], isA<String>());
+    expect((firstReset['requestId'] as String).trim(), isNotEmpty);
     expect(find.textContaining('Reset request result could not be confirmed:'), findsOneWidget);
+    expect(find.byType(SelectableText), findsNothing);
+
+    await tester.tap(
+      find.widgetWithText(FilledButton, tr.text('issue_password_reset')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(FilledButton, tr.text('issue_password_reset')),
+    );
+    await tester.pumpAndSettle();
+    expect(resetBodies, hasLength(2));
+    final replayedReset = jsonDecode(resetBodies[1]) as Map<String, dynamic>;
+    expect(replayedReset['requestId'], firstReset['requestId']);
     expect(find.byType(SelectableText), findsNothing);
   });
 }

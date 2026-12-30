@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { sql, sendError, adminSigningSecret, isAuthSessionActive } from '../_db.js';
+import { runAdminRequestReceipt } from './admin_request_receipts.js';
 
 function bodyOf(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -16,10 +17,11 @@ async function verifyAdminToken(token) {
   try {
     if (!crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return false;
     const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
-    return payload?.type === 'platform_admin' &&
+    const active = payload?.type === 'platform_admin' &&
       String(payload?.namespace || '') === 'ventio' &&
       Number(payload?.exp || 0) >= Math.floor(Date.now() / 1000) &&
       await isAuthSessionActive(payload.sessionId, payload.accountId);
+    return active ? payload : false;
   } catch (_) {
     return false;
   }
@@ -65,50 +67,72 @@ export async function ensurePasswordResetTables() {
 export default async function handler(req, res) {
   try {
     if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed.' });
-    if (!(await requireAdmin(req))) return res.status(401).json({ ok: false, error: 'Admin access is required.' });
+    const admin = await requireAdmin(req);
+    if (!admin) return res.status(401).json({ ok: false, error: 'Admin access is required.' });
     await ensurePasswordResetTables();
     const body = bodyOf(req);
     const accountId = String(body.accountId || body.account_id || '').trim();
     const reason = String(body.reason || '').trim().slice(0, 500);
     if (!accountId) return res.status(400).json({ ok: false, error: 'Account id is required.' });
 
-    const rows = await sql`
-      select a.id, a.username, a.namespace_slug, a.account_type,
-             s.id as store_id, s.slug as store_slug, s.name as store_name
-      from app_accounts a
-      left join app_stores s on s.owner_account_id = a.id
-      where a.id = ${accountId}
-      limit 1
-    `;
-    if (!rows.length) return res.status(404).json({ ok: false, error: 'Account was not found.' });
-    if (String(rows[0].account_type || '') === 'platform_admin') {
-      return res.status(403).json({ ok: false, error: 'Platform admin password resets are not issued here.' });
-    }
-
-    const code = resetCode();
-    const grantId = `rst_${crypto.randomBytes(16).toString('hex')}`;
-    await sql`
-      with created_grant as (
-        insert into password_reset_grants(id, account_id, code_hash, reason, created_by, expires_at)
-        values (${grantId}, ${accountId}, ${hashCode(code)}, ${reason}, 'platform_admin', now() + interval '15 minutes')
-        returning id
-      )
-      update password_reset_grants
-      set used_at = now()
-      where account_id = ${accountId}
-        and used_at is null
-        and id <> (select id from created_grant)
-    `;
-    return res.status(200).json({
-      ok: true,
-      message: 'Password reset permission created.',
-      resetCode: code,
-      expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
-      accountId: rows[0].id,
-      username: rows[0].username || '',
-      storeSlug: rows[0].store_slug || rows[0].namespace_slug || '',
-      storeName: rows[0].store_name || '',
+    const result = await runAdminRequestReceipt({
+      adminAccountId: String(admin.accountId || ''),
+      operation: 'subscriber_password_reset',
+      requestId: body.requestId,
+      targetAccountId: accountId,
+      payloadFingerprint: crypto.createHash('sha256')
+        .update(JSON.stringify({ accountId, reason }), 'utf8').digest('hex'),
+      execute: async (client) => {
+        const rows = await client.query(
+          `select a.id, a.username, a.namespace_slug, a.account_type,
+                  s.id as store_id, s.slug as store_slug, s.name as store_name
+             from app_accounts a
+             left join app_stores s on s.owner_account_id = a.id
+            where a.id = $1 limit 1 for update of a`,
+          [accountId],
+        );
+        if (!rows.rows.length) {
+          return { statusCode: 404, body: { ok: false, error: 'Account was not found.' } };
+        }
+        if (String(rows.rows[0].account_type || '') === 'platform_admin') {
+          return { statusCode: 403, body: { ok: false, error: 'Platform admin password resets are not issued here.' } };
+        }
+        const code = resetCode();
+        const grantId = `rst_${crypto.randomBytes(16).toString('hex')}`;
+        await client.query(
+          `insert into password_reset_grants
+             (id, account_id, code_hash, reason, created_by, expires_at)
+           values ($1, $2, $3, $4, 'platform_admin', now() + interval '15 minutes')`,
+          [grantId, accountId, hashCode(code), reason],
+        );
+        await client.query(
+          `update password_reset_grants set used_at = now()
+            where account_id = $1 and used_at is null and id <> $2`,
+          [accountId, grantId],
+        );
+        const response = {
+          ok: true,
+          message: 'Password reset permission created.',
+          resetCode: code,
+          expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+          accountId: rows.rows[0].id,
+          username: rows.rows[0].username || '',
+          storeSlug: rows.rows[0].store_slug || rows.rows[0].namespace_slug || '',
+          storeName: rows.rows[0].store_name || '',
+        };
+        return {
+          statusCode: 200,
+          body: response,
+          receiptBody: {
+            ok: true,
+            replayed: true,
+            message: 'This reset request already issued a grant. Start a new request to issue a replacement code.',
+            accountId: rows.rows[0].id,
+          },
+        };
+      },
     });
+    return res.status(result.statusCode).json(result.body);
   } catch (error) {
     return sendError(res, error);
   }

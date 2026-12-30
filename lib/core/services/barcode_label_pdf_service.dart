@@ -7,6 +7,7 @@ import 'package:printing/printing.dart';
 import '../../models/product.dart';
 import '../../models/store_profile.dart';
 import 'pdf_font_loader.dart';
+import 'print_service.dart';
 
 class BarcodeLabelItem {
   const BarcodeLabelItem({
@@ -143,6 +144,45 @@ class BarcodeLabelPdfService {
       dynamicLayout: false,
       usePrinterSettings: false,
     );
+  }
+
+  /// Dispatches labels with an outcome that distinguishes a known rejection
+  /// before transport from an exception after the PDF layout was supplied.
+  static Future<PrintDispatchOutcome> printLabelsWithOutcome({
+    required BuildContext context,
+    required List<BarcodeLabelItem> items,
+    required StoreProfile profile,
+    Locale locale = const Locale('en'),
+    BarcodeLabelPrintOptions options = const BarcodeLabelPrintOptions(),
+  }) async {
+    var layoutProduced = false;
+    try {
+      final accepted = await Printing.layoutPdf(
+        onLayout: (_) async {
+          final bytes = await buildPdf(
+            items: items,
+            profile: profile,
+            locale: locale,
+            options: options,
+          );
+          layoutProduced = true;
+          return bytes;
+        },
+        name: 'barcode-labels',
+        format: PdfPageFormat(
+          options.labelWidthMm * PdfPageFormat.mm,
+          options.labelHeightMm * PdfPageFormat.mm,
+        ),
+        dynamicLayout: false,
+        usePrinterSettings: false,
+      );
+      return accepted
+          ? PrintDispatchOutcome.accepted
+          : PrintDispatchOutcome.rejected;
+    } catch (error) {
+      if (layoutProduced) throw PrintDispatchUnknown(error);
+      return PrintDispatchOutcome.rejected;
+    }
   }
 
   static bool _isValidEan13(String value) {
