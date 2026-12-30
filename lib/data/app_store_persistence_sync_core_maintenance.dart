@@ -158,6 +158,41 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     Duration retention = const Duration(days: 30),
   }) async {
     final cutoff = DateTime.now().subtract(retention);
+    bool expired(DateTime? deletedAt) =>
+        deletedAt != null && deletedAt.isBefore(cutoff);
+    final hasExpiredTombstones = <DateTime?>[
+      ..._products.map((item) => item.deletedAt),
+      ..._customers.map((item) => item.deletedAt),
+      ..._suppliers.map((item) => item.deletedAt),
+      ..._supplierProductPrices.map((item) => item.deletedAt),
+      ..._expenses.map((item) => item.deletedAt),
+      ..._categories.map((item) => item.deletedAt),
+      ..._brands.map((item) => item.deletedAt),
+      ..._units.map((item) => item.deletedAt),
+      ..._sales.map((item) => item.deletedAt),
+      ..._purchases.map((item) => item.deletedAt),
+    ].any(expired);
+    if (!hasExpiredTombstones) return 0;
+    final dbBeforeBackup = SqliteMigrationManager.database;
+    final identityBeforeBackup = appIdentity;
+    final recoveryKey = identityBeforeBackup.recoveryKey.trim();
+    // Background sync can continue without purging when this device cannot
+    // produce an attributable, verified recovery backup.
+    if (dbBeforeBackup == null ||
+        !hasPermission(AppPermission.backupExport) ||
+        recoveryKey.length < 8) {
+      return 0;
+    }
+    final encryptedBackup = await recovery.exportEncryptedBackupJson(recoveryKey);
+    final backupJson = recovery.decryptBackupJson(encryptedBackup, recoveryKey);
+    if (!recovery.validateBackupJson(backupJson).isValid ||
+        !identical(SqliteMigrationManager.database, dbBeforeBackup) ||
+        appIdentity.storeId != identityBeforeBackup.storeId ||
+        appIdentity.branchId != identityBeforeBackup.branchId ||
+        appIdentity.recoveryKey.trim() != recoveryKey) {
+      throw StateError('Tombstone cleanup backup or store scope could not be verified.');
+    }
+
     final productsBefore = List<Product>.of(_products);
     final customersBefore = List<Customer>.of(_customers);
     final suppliersBefore = List<Supplier>.of(_suppliers);
@@ -178,29 +213,6 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     var expensesChanged = false;
     var salesChanged = false;
     var purchasesChanged = false;
-
-    bool expired(DateTime? deletedAt) =>
-        deletedAt != null && deletedAt.isBefore(cutoff);
-    final hasExpiredTombstones = <DateTime?>[
-      ..._products.map((item) => item.deletedAt),
-      ..._customers.map((item) => item.deletedAt),
-      ..._suppliers.map((item) => item.deletedAt),
-      ..._supplierProductPrices.map((item) => item.deletedAt),
-      ..._expenses.map((item) => item.deletedAt),
-      ..._categories.map((item) => item.deletedAt),
-      ..._brands.map((item) => item.deletedAt),
-      ..._units.map((item) => item.deletedAt),
-      ..._sales.map((item) => item.deletedAt),
-      ..._purchases.map((item) => item.deletedAt),
-    ].any(expired);
-    final beforeCleanupBackup =
-        SqliteMigrationManager.database != null && hasExpiredTombstones
-            ? await recovery.exportBackupJson()
-            : null;
-    if (beforeCleanupBackup != null &&
-        !recovery.validateBackupJson(beforeCleanupBackup).isValid) {
-      throw StateError('Tombstone cleanup backup could not be verified.');
-    }
 
     final beforeProducts = _products.length;
     _products.removeWhere(
@@ -365,20 +377,14 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
           );
         }
         final createdAt = DateTime.now().toUtc();
-        final backupJson = beforeCleanupBackup;
-        if (backupJson == null) {
-          throw StateError(
-            'Tombstone cleanup cannot delete records without a verified backup.',
-          );
-        }
         final backupReceipt = jsonEncode(<String, Object?>{
-          'version': 1,
+          'version': 2,
           'createdAt': createdAt.toIso8601String(),
-          'storeId': appIdentity.storeId,
-          'branchId': appIdentity.branchId,
-          'sha256': sha256.convert(utf8.encode(backupJson)).toString(),
+          'storeId': identityBeforeBackup.storeId,
+          'branchId': identityBeforeBackup.branchId,
+          'sha256': sha256.convert(utf8.encode(encryptedBackup)).toString(),
           'entityIds': deletions.values.expand((ids) => ids).toList()..sort(),
-          'backupJson': backupJson,
+          'encryptedBackup': encryptedBackup,
         });
         await db.transaction(() async {
           await BusinessSqliteStore.saveKeyJson(
