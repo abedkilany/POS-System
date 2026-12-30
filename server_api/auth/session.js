@@ -4,10 +4,10 @@ import {
   createAuthSession,
   ensureAuthSessionsTable,
   findRefreshSession,
-  protectSessionRefreshReceipt,
+  protectReplayReceipt,
   revokeAuthSession,
   sql,
-  unprotectSessionRefreshReceipt,
+  unprotectReplayReceipt,
   withTransaction,
 } from '../_db.js';
 
@@ -23,12 +23,18 @@ async function ensureRefreshReceiptTable() {
       request_id_hash text primary key,
       request_fingerprint text not null,
       account_id text not null,
+      store_id text not null default '',
+      branch_id text not null default '',
       result_session_id text not null,
       encrypted_result text not null,
       expires_at timestamptz not null,
       created_at timestamptz not null default now()
     )
   `;
+  await sql`alter table auth_session_refresh_receipts
+    add column if not exists store_id text not null default ''`;
+  await sql`alter table auth_session_refresh_receipts
+    add column if not exists branch_id text not null default ''`;
   await sql`create index if not exists idx_auth_session_refresh_receipts_expiry
     on auth_session_refresh_receipts (expires_at)`;
 }
@@ -92,7 +98,7 @@ async function refreshWithReceipt({ refreshToken, requestId, requestPayload }) {
       [requestIdHash],
     );
     const receiptResult = await client.query(
-      `select request_fingerprint, account_id, result_session_id, encrypted_result, expires_at
+      `select request_fingerprint, account_id, store_id, branch_id, result_session_id, encrypted_result, expires_at
        from auth_session_refresh_receipts
        where request_id_hash = $1
        limit 1`,
@@ -128,7 +134,16 @@ async function refreshWithReceipt({ refreshToken, requestId, requestPayload }) {
         error.statusCode = 403;
         throw error;
       }
-      const cached = unprotectSessionRefreshReceipt(receipt.encrypted_result);
+      const scopeKey = JSON.stringify([
+        receipt.account_id,
+        receipt.store_id,
+        receipt.branch_id,
+        requestIdHash,
+      ]);
+      const cached = unprotectReplayReceipt(receipt.encrypted_result, {
+        operation: 'auth_session_refresh',
+        scopeKey,
+      });
       if (cached.accountId !== String(requestPayload?.accountId || cached.accountId) ||
           cached.storeId !== (profile.store_id || '') ||
           cached.branchId !== (profile.branch_id || '') ||
@@ -195,13 +210,30 @@ async function refreshWithReceipt({ refreshToken, requestId, requestPayload }) {
       [oldSession.id],
     );
     const result = refreshResult(profile, tokens);
-    const protectedResult = protectSessionRefreshReceipt(result);
+    const scopeKey = JSON.stringify([
+      profileRow.account_id,
+      profileRow.store_id || '',
+      profileRow.branch_id || '',
+      requestIdHash,
+    ]);
+    const protectedResult = protectReplayReceipt(result, {
+      operation: 'auth_session_refresh',
+      scopeKey,
+    });
     await client.query(
       `insert into auth_session_refresh_receipts
-         (request_id_hash, request_fingerprint, account_id, result_session_id, encrypted_result, expires_at)
-       select $1, $2, $3, $4, $5, expires_at
-       from auth_sessions where id = $4`,
-      [requestIdHash, requestFingerprint, profileRow.account_id, tokens.sessionId, protectedResult],
+         (request_id_hash, request_fingerprint, account_id, store_id, branch_id, result_session_id, encrypted_result, expires_at)
+       select $1, $2, $3, $4, $5, $6, $7, expires_at
+       from auth_sessions where id = $6`,
+      [
+        requestIdHash,
+        requestFingerprint,
+        profileRow.account_id,
+        profileRow.store_id || '',
+        profileRow.branch_id || '',
+        tokens.sessionId,
+        protectedResult,
+      ],
     );
     return result;
   });

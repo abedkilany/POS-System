@@ -133,42 +133,58 @@ export async function createAuthSession({
   return { accountToken, adminToken, refreshToken, sessionId };
 }
 
-function sessionRefreshReceiptKey() {
+function replayReceiptKey(operation) {
   return crypto
     .createHmac('sha256', accountSigningSecret())
-    .update('ventio:auth-session-refresh-receipt:v1')
+    .update(`ventio:protected-replay-receipt:v1:${operation}`)
     .digest();
 }
 
-export function protectSessionRefreshReceipt(value) {
+function requiredReplayReceiptContext({ operation, scopeKey } = {}) {
+  const cleanOperation = String(operation || '').trim();
+  const cleanScopeKey = String(scopeKey || '').trim();
+  if (!cleanOperation || !cleanScopeKey) {
+    throw new Error('Replay receipt operation and scope key are required.');
+  }
+  return { operation: cleanOperation, scopeKey: cleanScopeKey };
+}
+
+export function protectReplayReceipt(value, context) {
+  const { operation, scopeKey } = requiredReplayReceiptContext(context);
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv(
     'aes-256-gcm',
-    sessionRefreshReceiptKey(),
+    replayReceiptKey(operation),
     iv,
   );
+  cipher.setAAD(Buffer.from(`${operation}\u0000${scopeKey}`, 'utf8'));
   const ciphertext = Buffer.concat([
     cipher.update(JSON.stringify(value), 'utf8'),
     cipher.final(),
   ]);
   return JSON.stringify({
     version: 1,
+    operation,
+    scopeHash: crypto.createHash('sha256').update(scopeKey).digest('hex'),
     iv: iv.toString('base64url'),
     tag: cipher.getAuthTag().toString('base64url'),
     data: ciphertext.toString('base64url'),
   });
 }
 
-export function unprotectSessionRefreshReceipt(value) {
+export function unprotectReplayReceipt(value, context) {
+  const { operation, scopeKey } = requiredReplayReceiptContext(context);
   const envelope = JSON.parse(String(value || ''));
-  if (!envelope || envelope.version !== 1) {
+  if (!envelope || envelope.version !== 1 || envelope.operation !== operation ||
+      envelope.scopeHash !== crypto.createHash('sha256').update(scopeKey).digest('hex')) {
     throw new Error('Unsupported authentication receipt format.');
   }
   const decipher = crypto.createDecipheriv(
     'aes-256-gcm',
-    sessionRefreshReceiptKey(),
+    replayReceiptKey(operation),
     Buffer.from(String(envelope.iv || ''), 'base64url'),
   );
+  decipher.setAAD(Buffer.from(`${operation}\u0000${scopeKey}`, 'utf8'));
   decipher.setAuthTag(Buffer.from(String(envelope.tag || ''), 'base64url'));
   const plaintext = Buffer.concat([
     decipher.update(Buffer.from(String(envelope.data || ''), 'base64url')),
