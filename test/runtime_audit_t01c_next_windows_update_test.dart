@@ -11,7 +11,7 @@ import 'package:ventio/app.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/app_update_service.dart';
 
-import 'runtime_audit_t01c_m03_fixture.dart';
+import 'runtime_audit_t01c_m03_fixture.dart' as m03;
 
 /// A06's approved reversal boundary is deliberately narrow: automatic update
 /// checking and browser/download dispatch never roll back an installed version.
@@ -100,13 +100,14 @@ void main() {
   testWidgets(
     'AUX-056 normal, cross-module, physical readback, restart, and retry keep one validated release artifact',
     (tester) async {
-      m03UseWideView(tester);
-      final fixture = await m03OpenWidgetFixture(tester);
-      addTearDown(fixture.close);
-      final installerDirectory = await Directory.systemTemp.createTemp(
-        't01c-next-windows-update-installer-',
+      m03.m03UseWideView(tester);
+      final databaseDirectory = await Directory.systemTemp.createTemp(
+        't01c-next-windows-update-db-',
       );
-      addTearDown(() => installerDirectory.delete(recursive: true));
+      addTearDown(() => databaseDirectory.delete(recursive: true));
+      final databaseFile = File('${databaseDirectory.path}/business.sqlite');
+      var fixture = await m03.M03Fixture.open(file: databaseFile);
+      addTearDown(fixture.close);
       const payload = <int>[82, 49, 56, 45, 65, 85, 88, 48, 53, 54];
       const nextPayload = <int>[82, 49, 56, 45, 65, 85, 88, 48, 53, 55];
       final digest = sha256.convert(payload).toString();
@@ -149,7 +150,7 @@ void main() {
 
       Future<void> mountShell() async {
         await tester.pumpWidget(
-          m03App(
+          m03.m03App(
             MainShell(
               onLocaleChanged: (_) {},
               onThemeModeChanged: (_) {},
@@ -198,6 +199,8 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
       AppUpdateService.status.value = const AppUpdateUiState();
+      await fixture.close();
+      fixture = await m03.M03Fixture.open(file: databaseFile);
       await mountShell();
 
       expect(manifestRequests, hasLength(2));
@@ -250,13 +253,34 @@ void main() {
   );
 
   testWidgets(
-    'AUX-056 concurrency: two mounted MainShells share one startup result',
+    'AUX-056 concurrency: two mounted MainShells share one download artifact',
     (tester) async {
-      m03UseWideView(tester);
-      final fixture = await m03OpenWidgetFixture(tester);
+      m03.m03UseWideView(tester);
+      final fixture = await m03.m03OpenWidgetFixture(tester);
       addTearDown(fixture.close);
       final response = Completer<http.Response>();
       var requestCount = 0;
+      const payload = <int>[65, 85, 88, 48, 53, 54, 45, 67, 79, 78, 67];
+      final digest = sha256.convert(payload).toString();
+      final downloadServer =
+          await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => downloadServer.close(force: true));
+      var physicalDownloadRequests = 0;
+      final downloadStarted = Completer<void>();
+      final finishDownload = Completer<void>();
+      addTearDown(() {
+        if (!finishDownload.isCompleted) finishDownload.complete();
+      });
+      downloadServer.listen((request) async {
+        expect(request.uri.path, '/concurrent-installer.exe');
+        physicalDownloadRequests++;
+        if (!downloadStarted.isCompleted) downloadStarted.complete();
+        await finishDownload.future;
+        request.response.statusCode = HttpStatus.ok;
+        request.response.contentLength = payload.length;
+        request.response.add(payload);
+        await request.response.close();
+      });
       final client = MockClient((request) {
         requestCount++;
         return response.future;
@@ -265,7 +289,7 @@ void main() {
       setAppUpdateServiceForTesting(AppUpdateService(client: client));
 
       await tester.pumpWidget(
-        m03App(
+        m03.m03App(
           IndexedStack(
             children: <Widget>[
               MainShell(
@@ -293,8 +317,10 @@ void main() {
           'version': '99.9.0',
           'build': 9990,
           'windows': <String, Object?>{
-            'url': 'https://updates.example.invalid/ventio-99.9.0.exe',
-            'size': 1024,
+            'url':
+                'http://127.0.0.1:${downloadServer.port}/concurrent-installer.exe',
+            'sha256': digest,
+            'size': payload.length,
           },
         }),
         HttpStatus.ok,
@@ -306,6 +332,40 @@ void main() {
           '99.9.0+9990');
       expect(AppUpdateService.status.value.downloadedInstallerPath, isNull);
       expect(AppUpdateService.status.value.installing, isFalse);
+      final tr = AppLocalizations.of(tester.element(find.byType(MainShell)));
+
+      final updateAvailable = find.byTooltip(
+        tr.format('update_available_tooltip', {'version': '99.9.0+9990'}),
+      );
+      expect(updateAvailable, findsNWidgets(2));
+      await tester.tap(updateAvailable.first);
+      await tester.pump();
+      await tester.runAsync(() => downloadStarted.future);
+      await tester.pump();
+      expect(physicalDownloadRequests, 1);
+
+      await tester.tap(updateAvailable.last);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(physicalDownloadRequests, 1,
+          reason: 'the other shell cannot start a second physical download');
+      finishDownload.complete();
+      await tester.pumpAndSettle();
+
+      expect(physicalDownloadRequests, 1);
+      final installerPath =
+          AppUpdateService.status.value.downloadedInstallerPath;
+      expect(installerPath, isNotNull);
+      expect(await File(installerPath!).readAsBytes(), payload);
+      final records = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = "
+        "'ventio_update_download_record_v1'",
+      ).get();
+      expect(records, hasLength(1));
+      final record = jsonDecode(records.single.read<String>('value')) as Map;
+      expect(record['version'], '99.9.0');
+      expect(record['build'], 9990);
+      expect(record['installerPath'], installerPath);
+      expect(record['sha256'], digest);
     },
     skip: !Platform.isWindows,
   );
@@ -313,8 +373,8 @@ void main() {
   testWidgets(
     'AUX-056 invalid boundary: mounted startup rejects an invalid manifest without promoting a release',
     (tester) async {
-      m03UseWideView(tester);
-      final fixture = await m03OpenWidgetFixture(tester);
+      m03.m03UseWideView(tester);
+      final fixture = await m03.m03OpenWidgetFixture(tester);
       addTearDown(fixture.close);
       var requestCount = 0;
       final client = MockClient((request) async {
@@ -334,7 +394,7 @@ void main() {
       setAppUpdateServiceForTesting(AppUpdateService(client: client));
 
       await tester.pumpWidget(
-        m03App(
+        m03.m03App(
           MainShell(
             onLocaleChanged: (_) {},
             onThemeModeChanged: (_) {},

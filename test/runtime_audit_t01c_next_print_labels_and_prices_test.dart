@@ -106,6 +106,148 @@ void main() {
     }
   });
 
+  test('PRD-023 price-list intent persists accepted replay and separates unknown retry', () async {
+    final tempDirectory = await Directory.systemTemp.createTemp(
+      't01c-prd023-price-receipt-',
+    );
+    addTearDown(() => tempDirectory.delete(recursive: true));
+    final databaseFile = File('${tempDirectory.path}/business.sqlite');
+    var fixture = await m03.M03Fixture.open(file: databaseFile);
+    const scope = <String, String>{
+      'storeId': 't01c-prd023-store',
+      'branchId': 't01c-prd023-branch',
+      'deviceId': 't01c-prd023-device',
+      'actorId': 't01c-prd023-actor',
+      'documentKey': 'price_list',
+      'action': 'print_price_list',
+      'documentId': 't01c-prd023-selected-products',
+    };
+    final fingerprint = PrintIntentReceiptService.fingerprintFor(
+      const <String, Object?>{
+        'title': 'Price List',
+        'fields': <String>['code', 'price'],
+        'products': <String>['product-a', 'product-b'],
+      },
+    );
+    final firstId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+    );
+    var sends = 0;
+    expect(
+      await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: firstId,
+        fingerprint: fingerprint,
+        send: () async {
+          sends++;
+          return PrintDispatchOutcome.unknown;
+        },
+      ),
+      PrintDispatchOutcome.unknown,
+    );
+    expect(sends, 1);
+    final freshId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+      freshIntent: true,
+    );
+    expect(freshId, isNot(firstId));
+    expect(
+      await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: freshId,
+        fingerprint: fingerprint,
+        send: () async {
+          sends++;
+          return PrintDispatchOutcome.accepted;
+        },
+      ),
+      PrintDispatchOutcome.accepted,
+    );
+    expect(sends, 2);
+    await fixture.close();
+
+    fixture = await m03.M03Fixture.open(file: databaseFile);
+    final reopenedId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+    );
+    expect(reopenedId, freshId);
+    expect(
+      PrintIntentReceiptService.isAccepted(
+        scope: scope,
+        requestId: reopenedId,
+        fingerprint: fingerprint,
+      ),
+      isTrue,
+    );
+    expect(
+      await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: reopenedId,
+        fingerprint: fingerprint,
+        send: () async {
+          sends++;
+          return PrintDispatchOutcome.accepted;
+        },
+      ),
+      PrintDispatchOutcome.accepted,
+    );
+    expect(sends, 2, reason: 'reopen does not replay the accepted price list');
+    await fixture.close();
+
+    final source = File('lib/features/products/products_page_methods_02.dart')
+        .readAsStringSync();
+    expect(source, contains('PriceListPdfService.printPriceListWithOutcome('));
+    expect(source, contains("'documentKey': 'price_list'"));
+    expect(source, contains("'action': 'print_price_list'"));
+  });
+
+  test('PRD-023 definite price-list preflight rejection keeps same request retryable', () async {
+    final fixture = await m03.M03Fixture.open();
+    addTearDown(fixture.close);
+    const scope = <String, String>{
+      'storeId': 't01c-prd023-reject-store',
+      'documentKey': 'price_list',
+      'action': 'print_price_list',
+      'documentId': 't01c-prd023-reject-products',
+    };
+    final fingerprint = PrintIntentReceiptService.fingerprintFor(
+      const <String>['preflight-rejection-fixture'],
+    );
+    final requestId = await PrintIntentReceiptService.requestId(
+      scope: scope,
+      fingerprint: fingerprint,
+    );
+    var sends = 0;
+    expect(
+      await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+        send: () async {
+          sends++;
+          return PrintDispatchOutcome.rejected;
+        },
+      ),
+      PrintDispatchOutcome.rejected,
+    );
+    expect(
+      await PrintIntentReceiptService.dispatch(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
+        send: () async {
+          sends++;
+          return PrintDispatchOutcome.accepted;
+        },
+      ),
+      PrintDispatchOutcome.accepted,
+    );
+    expect(sends, 2, reason: 'definite pre-dispatch rejection permits same-intent retry');
+  });
+
   test('BAR-002 saves label settings before external print dispatch', () {
     final source = File('lib/features/barcode/barcode_labels_page.dart')
         .readAsStringSync();
