@@ -121,7 +121,8 @@ void main() {
       );
       expect(createAction, contains('UnifiedSyncFactory.directEngine(widget.store)'));
       expect(createAction, contains('requestId: requestId'));
-      expect(settingsActions, contains("'direct_pairing_create_intent_v1'"));
+      expect(settingsActions,
+          contains('DirectPairingIntentStore.loadOrCreate(widget.store)'));
     },
   );
 
@@ -174,7 +175,9 @@ void main() {
       final firstIntent = (jsonDecode(requests[0].body)
           as Map<String, dynamic>)['requestId'];
       expect(
-        LocalDatabaseService.getString('direct_pairing_create_intent_v1'),
+        LocalDatabaseService.getString(
+          DirectPairingIntentStore.storageKeyFor(fixture.store),
+        ),
         firstIntent,
       );
       final retry = await pairingService.createPairingCode(settings);
@@ -185,7 +188,9 @@ void main() {
       expect(retriedIntent, firstIntent);
       expect(retry.code, recordedCodes[firstIntent]);
       expect(
-        LocalDatabaseService.getString('direct_pairing_create_intent_v1'),
+        LocalDatabaseService.getString(
+          DirectPairingIntentStore.storageKeyFor(fixture.store),
+        ),
         isNull,
       );
 
@@ -197,4 +202,53 @@ void main() {
       expect(explicitlyNew.code, isNot(retry.code));
     },
   );
+
+  test('SYS-022 rate-limited create retry preserves the same intent', () async {
+    final fixture = await M03Fixture.open(
+      role: DeviceRole.host,
+      syncMode: SyncMode.directConnected,
+    );
+    addTearDown(fixture.close);
+    final requests = <http.Request>[];
+    final pairingService = DirectPeerPairingService(
+      fixture.store,
+      client: MockClient((request) async {
+        requests.add(request);
+        if (requests.length == 1) {
+          return http.Response(
+            '{"ok":false,"error":"rate limited"}',
+            429,
+            headers: const {'content-type': 'application/json'},
+          );
+        }
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': true,
+            'code': body['code'],
+            'expiresAt': DateTime.utc(2032).toIso8601String(),
+            'storeId': fixture.store.runtime.identity.storeId,
+            'branchId': fixture.store.runtime.identity.branchId,
+            'hostDeviceId': fixture.store.runtime.identity.deviceId,
+          }),
+          200,
+          headers: const {'content-type': 'application/json'},
+        );
+      }),
+    );
+    addTearDown(pairingService.dispose);
+    const settings = DirectSyncSettings(
+      apiBaseUrl: 'https://sync.example.test',
+      peerDeviceId: '',
+      setupComplete: true,
+    );
+
+    expect((await pairingService.createPairingCode(settings)).ok, isFalse);
+    expect((await pairingService.createPairingCode(settings)).ok, isTrue);
+    final firstIntent =
+        (jsonDecode(requests[0].body) as Map<String, dynamic>)['requestId'];
+    final retryIntent =
+        (jsonDecode(requests[1].body) as Map<String, dynamic>)['requestId'];
+    expect(retryIntent, firstIntent);
+  });
 }

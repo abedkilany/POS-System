@@ -18,6 +18,7 @@ import '../../core/services/backup_download_service.dart';
 import '../../core/services/backup_restore_intent_service.dart';
 import '../../core/services/barcode_feedback_service.dart';
 import '../../core/services/direct_control_plane_service.dart';
+import '../../core/services/direct_peer_pairing_service.dart';
 import '../../core/services/direct_sync_settings.dart';
 import '../../core/services/factory_reset_intent_service.dart';
 import '../../core/services/account_auth_service.dart';

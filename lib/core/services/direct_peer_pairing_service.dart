@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 import '../app_brand.dart';
@@ -13,8 +14,43 @@ import 'direct_sync_settings.dart';
 import 'local_database_service.dart';
 import 'sync_diagnostics_log.dart';
 
-const String _directPairingCreateIntentStorageKey =
-    'direct_pairing_create_intent_v1';
+class DirectPairingIntentStore {
+  const DirectPairingIntentStore._();
+
+  static String storageKeyFor(SyncSession store) {
+    final identity = store.runtime.identity;
+    final actorId = store.security.activeUser?.id.trim() ?? '';
+    final scope = <String>[
+      identity.storeId.trim().toUpperCase(),
+      identity.branchId.trim().toUpperCase(),
+      store.sync.deviceId.trim(),
+      identity.storeEpoch.toString(),
+      actorId,
+    ].join('\u0000');
+    return 'direct_pairing_create_intent_v1_${sha256.convert(utf8.encode(scope))}';
+  }
+
+  static Future<String> loadOrCreate(SyncSession store) async {
+    final storageKey = storageKeyFor(store);
+    final saved = LocalDatabaseService.getString(storageKey)?.trim() ?? '';
+    if (saved.isNotEmpty) return saved;
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    final random = Random.secure();
+    final requestId =
+        List.generate(32, (_) => alphabet[random.nextInt(alphabet.length)])
+            .join();
+    await LocalDatabaseService.setString(storageKey, requestId);
+    return requestId;
+  }
+
+  static Future<void> clear(SyncSession store, String requestId) async {
+    final storageKey = storageKeyFor(store);
+    final saved = LocalDatabaseService.getString(storageKey)?.trim() ?? '';
+    if (saved == requestId.trim()) {
+      await LocalDatabaseService.deleteString(storageKey);
+    }
+  }
+}
 
 class DirectPairingCodeResult {
   const DirectPairingCodeResult({
@@ -101,17 +137,7 @@ class DirectPeerPairingService {
       final usesStoredIntent = requestId?.trim().isNotEmpty != true;
       var pairingRequestId = requestId?.trim() ?? '';
       if (usesStoredIntent) {
-        pairingRequestId =
-            LocalDatabaseService.getString(_directPairingCreateIntentStorageKey)
-                    ?.trim() ??
-                '';
-        if (pairingRequestId.isEmpty) {
-          pairingRequestId = _newCode();
-          await LocalDatabaseService.setString(
-            _directPairingCreateIntentStorageKey,
-            pairingRequestId,
-          );
-        }
+        pairingRequestId = await DirectPairingIntentStore.loadOrCreate(store);
       }
       final directIdentity = await DirectDeviceIdentity.loadOrCreate();
       final response = await _client
@@ -134,16 +160,16 @@ class DirectPeerPairingService {
           .timeout(const Duration(seconds: 10));
       final decoded = _decode(response.body);
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        final storedIntent =
-            LocalDatabaseService.getString(_directPairingCreateIntentStorageKey)
-                    ?.trim() ??
-                '';
         if (response.statusCode >= 400 &&
             response.statusCode < 500 &&
-            (usesStoredIntent || storedIntent == pairingRequestId)) {
-          await LocalDatabaseService.deleteString(
-            _directPairingCreateIntentStorageKey,
-          );
+            response.statusCode != 408 &&
+            response.statusCode != 429 &&
+            (usesStoredIntent ||
+                LocalDatabaseService.getString(
+                      DirectPairingIntentStore.storageKeyFor(store),
+                    )?.trim() ==
+                    pairingRequestId)) {
+          await DirectPairingIntentStore.clear(store, pairingRequestId);
         }
         return DirectPairingCodeResult(
           ok: false,
@@ -152,9 +178,7 @@ class DirectPeerPairingService {
       }
       final ok = decoded['ok'] == true;
       if (usesStoredIntent) {
-        await LocalDatabaseService.deleteString(
-          _directPairingCreateIntentStorageKey,
-        );
+        await DirectPairingIntentStore.clear(store, pairingRequestId);
       }
       return DirectPairingCodeResult(
         ok: ok,

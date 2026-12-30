@@ -183,7 +183,7 @@ void main() {
       expect(generate, contains('!identity.isHost'));
       expect(generate, contains('settings.apiBaseUrl.trim().isEmpty'));
       expect(generate, contains('UnifiedSyncFactory.directEngine(widget.store)'));
-      expect(generate, contains('_pendingDirectPairingCreateRequestId()'));
+      expect(generate, contains('DirectPairingIntentStore.loadOrCreate(widget.store)'));
       expect(generate, contains('requestId: requestId'));
       expect(generate, contains('_directPairingCodeStorageKey'));
       expect(generate, contains('_directPairingExpiryStorageKey'));
