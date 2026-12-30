@@ -826,13 +826,13 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
                   onPressed: _loading || !widget.store.security.hasPermission(AppPermission.maintenanceManage)
                       ? null : _cleanupOldLogs,
                   icon: const Icon(Icons.cleaning_services_outlined),
-                  label: Text(tr.text('clear_non_important_technical_logs')),
+                  label: Text(tr.text('delete_old_non_important_logs')),
                 ),
                 OutlinedButton.icon(
                   onPressed: _loading || !widget.store.security.hasPermission(AppPermission.maintenanceManage)
                       ? null : () => _clearTechnicalLogs(),
                   icon: const Icon(Icons.delete_outline),
-                  label: Text(tr.text('delete_old_non_important_logs')),
+                  label: Text(tr.text('clear_non_important_technical_logs')),
                 ),
                 OutlinedButton.icon(
                   onPressed: _loading ? null : _verifyAuditIntegrity,

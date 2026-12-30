@@ -37,6 +37,10 @@ void main() {
       expect(clearAction, contains('includeImportant = false'));
       expect(clearAction, contains('showDialog<bool>'));
       expect(clearAction, contains('if (!confirmed || !mounted) return'));
+      expect(diagnostics,
+          contains("label: Text(tr.text('delete_old_non_important_logs'))"));
+      expect(diagnostics,
+          contains("label: Text(tr.text('clear_non_important_technical_logs'))"));
       expect(clearAction, contains('AppLogger.deleteAll(includeImportant: includeImportant)'));
       expect(clearAction, isNot(contains('restore')));
       expect(clearAction, isNot(contains('undo')));
