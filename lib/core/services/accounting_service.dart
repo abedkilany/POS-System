@@ -534,6 +534,20 @@ class AccountingService {
           createdBy: createdBy,
           storeId: storeId,
           branchId: branchId);
+  static Future<String> postClosedPeriodManualJournalCorrection({
+    required String originalEntryId,
+    required DateTime correctionDate,
+    required String reason,
+    required String createdBy,
+    required String storeId,
+  }) =>
+      impl.postClosedPeriodManualJournalCorrection(
+        originalEntryId: originalEntryId,
+        correctionDate: correctionDate,
+        reason: reason,
+        createdBy: createdBy,
+        storeId: storeId,
+      );
   static Future<String> editManualJournalEntry(
           {required String activeEntryId,
           required DateTime entryDate,

@@ -997,6 +997,98 @@ void main() {
   );
 
   test(
+    'ACC-014 forward correction preserves the closed period and original journal',
+    () async {
+      const storeId = 'ACC-014-STORE';
+      const branchId = 'ACC-014-BRANCH';
+      final originalDate = DateTime.utc(2025, 4, 10, 12);
+      final correctionDate = DateTime.utc(2025, 5, 10, 12);
+      await AccountingService.createManualJournalEntry(
+        entryDate: originalDate,
+        description: 'ACC-014 closed-period original',
+        storeId: storeId,
+        branchId: branchId,
+        lines: const [
+          JournalLineDraft(accountId: 'acc_rent_expense', debit: 91, credit: 0),
+          JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 91),
+        ],
+      );
+      final original = await database.customSelect(
+        "SELECT * FROM journal_entries WHERE description = 'ACC-014 closed-period original'",
+      ).getSingle();
+      final originalId = original.read<String>('id');
+      Future<List<Map<String, Object?>>> lines(String id) async {
+        final rows = await database.customSelect(
+          'SELECT account_id, debit, credit FROM journal_lines '
+          'WHERE entry_id = ? ORDER BY line_no',
+          variables: [Variable(id)],
+        ).get();
+        return rows.map((row) => row.data).toList();
+      }
+
+      final originalLines = await lines(originalId);
+      await AccountingService.createAccountingPeriod(
+        name: 'ACC-014 April',
+        startDate: DateTime.utc(2025, 4, 1),
+        endDate: DateTime.utc(2025, 4, 30, 23, 59, 59),
+        storeId: storeId,
+        branchId: branchId,
+      );
+      final period = await database.customSelect(
+        "SELECT id FROM accounting_periods WHERE name = 'ACC-014 April'",
+      ).getSingle();
+      await AccountingService.closeAccountingPeriod(
+        periodId: period.read<String>('id'),
+        closedBy: 'ACC-014 supervisor',
+      );
+      Future<Map<String, Object?>> closedPeriod() async =>
+          (await database.customSelect(
+            "SELECT * FROM accounting_periods WHERE name = 'ACC-014 April'",
+          ).getSingle()).data;
+      final closed = await closedPeriod();
+      expect(closed['status'], 'closed');
+      await AccountingService.createAccountingPeriod(
+        name: 'ACC-014 May',
+        startDate: DateTime.utc(2025, 5, 1),
+        endDate: DateTime.utc(2025, 5, 31, 23, 59, 59),
+        storeId: storeId,
+        branchId: branchId,
+      );
+
+      Future<String> correct(DateTime date) =>
+          AccountingService.postClosedPeriodManualJournalCorrection(
+            originalEntryId: originalId,
+            correctionDate: date,
+            reason: 'ACC-014 correct original while keeping April closed',
+            createdBy: 'ACC-014 supervisor',
+            storeId: storeId,
+          );
+      await expectLater(correct(originalDate), throwsStateError);
+      final correctionId = await correct(correctionDate);
+      await expectLater(correct(correctionDate), throwsStateError);
+      final correction = await database.customSelect(
+        "SELECT * FROM journal_entries WHERE reference_type = 'closed_period_correction'",
+      ).getSingle();
+      expect(correction.read<String>('id'), correctionId);
+      expect(correction.read<String>('reference_id'), originalId);
+      expect(correction.read<String>('reference_no'), original.read<String>('entry_no'));
+      expect(correction.read<String>('entry_date'), correctionDate.toIso8601String());
+      expect(correction.read<String>('status'), 'posted');
+      expect(await lines(correctionId), [
+        {'account_id': 'acc_rent_expense', 'debit': 0, 'credit': 91},
+        {'account_id': 'acc_cash', 'debit': 91, 'credit': 0},
+      ]);
+      expect(await closedPeriod(), closed);
+      expect(await lines(originalId), originalLines);
+      final originalAfter = await database.customSelect(
+        'SELECT * FROM journal_entries WHERE id = ?',
+        variables: [Variable(originalId)],
+      ).getSingle();
+      expect(originalAfter.data, original.data);
+    },
+  );
+
+  test(
     'closed period blocks reversal without changing the original journal',
     () async {
       final now = DateTime.now().toUtc();

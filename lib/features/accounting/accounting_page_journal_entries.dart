@@ -52,6 +52,57 @@ class _JournalEntriesTabState extends State<_JournalEntriesTab> {
     });
   }
 
+  Future<void> _postForwardCorrection(JournalEntrySummaryReport entry) async {
+    widget.store.security.requirePermission(AppPermission.accountingManage);
+    final identity = widget.store.runtime.identity;
+    final actor = widget.store.security.activeUser;
+    final tr = AppLocalizations.of(context);
+    var reason = '';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_accountingUiText(
+          dialogContext,
+          'ترحيل تصحيح في الفترة الحالية',
+          'Post a current-period correction',
+          'Corriger dans la période en cours',
+        )),
+        content: TextFormField(
+          onChanged: (value) => reason = value,
+          decoration: InputDecoration(labelText: tr.text('reason')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(tr.text('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(tr.text('save')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true || reason.trim().isEmpty) return;
+    if (widget.store.runtime.identity.storeId != identity.storeId ||
+        widget.store.security.activeUser?.id != actor?.id) return;
+    try {
+      widget.store.security.requirePermission(AppPermission.accountingManage);
+      await AccountingService.postClosedPeriodManualJournalCorrection(
+        originalEntryId: entry.id,
+        correctionDate: DateTime.now(),
+        reason: reason,
+        createdBy: actor?.fullName ?? '',
+        storeId: identity.storeId,
+      );
+      if (mounted) setState(() {});
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+    }
+  }
+
   Future<void> _editManualJournal(JournalEntrySummaryReport summary) async {
     widget.store.security.requirePermission(AppPermission.accountingManage);
     final tr = AppLocalizations.of(context);
@@ -448,6 +499,21 @@ class _JournalEntriesTabState extends State<_JournalEntriesTab> {
                               ),
                               onPressed: () => _editManualJournal(entry),
                               icon: const Icon(Icons.edit_outlined),
+                            ),
+                          if (entry.referenceType == 'manual_journal' &&
+                              entry.source == 'manual' &&
+                              entry.status == 'posted' &&
+                              widget.store.security.hasPermission(
+                                  AppPermission.accountingManage))
+                            IconButton(
+                              tooltip: _accountingUiText(
+                                context,
+                                'تصحيح فترة مغلقة',
+                                'Correct closed-period entry',
+                                'Corriger une écriture de période clôturée',
+                              ),
+                              onPressed: () => _postForwardCorrection(entry),
+                              icon: const Icon(Icons.playlist_add_outlined),
                             ),
                           IconButton(
                             tooltip: _accountingUiText(context, 'عرض القيد',

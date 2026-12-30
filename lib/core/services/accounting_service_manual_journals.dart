@@ -25,6 +25,82 @@ Future<void> createManualJournalEntry({
   _notifyMutation();
 }
 
+/// Offsets a closed-period manual posting while retaining the original journal.
+Future<String> postClosedPeriodManualJournalCorrection({
+  required String originalEntryId,
+  required DateTime correctionDate,
+  required String reason,
+  required String createdBy,
+  required String storeId,
+}) async {
+  if (!isAvailable) throw StateError('Accounting database is unavailable.');
+  if (reason.trim().isEmpty || storeId.trim().isEmpty) {
+    throw ArgumentError('A correction needs a reason and a store.');
+  }
+  final db = _db;
+  final correctionId = await db.transaction(() async {
+    final closed = await db.customSelect(
+      '''
+      SELECT ap.end_date
+      FROM journal_entries je
+      JOIN accounting_periods ap ON
+        datetime(je.entry_date) BETWEEN datetime(ap.start_date) AND datetime(ap.end_date)
+        AND (ap.branch_id = '' OR ap.branch_id = je.branch_id)
+        AND (ap.store_id = '' OR ap.store_id = je.store_id)
+      WHERE je.id = ? AND je.store_id = ? AND je.reference_type = 'manual_journal'
+        AND je.source = 'manual' AND je.status = 'posted' AND je.deleted_at = ''
+        AND ap.status IN ('closed', 'locked')
+      ORDER BY datetime(ap.end_date) DESC
+      LIMIT 1
+      ''',
+      variables: [Variable(originalEntryId), Variable(storeId)],
+    ).getSingleOrNull();
+    if (closed == null) {
+      throw StateError('Select a posted manual journal in a closed period.');
+    }
+    if (!correctionDate.isAfter(_parseDate(closed.data['end_date']))) {
+      throw StateError('The correction must be dated after the closed period.');
+    }
+    final details = await journalEntryDetails(entryId: originalEntryId);
+    final original = details.single;
+    const referenceType = 'closed_period_correction';
+    if (await _hasActiveEntryForReference(db, referenceType, originalEntryId)) {
+      throw StateError('A forward correction was already posted for this journal.');
+    }
+    final posted = await createPostedEntry(
+      JournalEntryDraft(
+        entryDate: correctionDate,
+        referenceType: referenceType,
+        referenceId: originalEntryId,
+        referenceNo: original.entryNo,
+        description: reason.trim(),
+        source: 'manual',
+        createdBy: createdBy,
+        storeId: storeId,
+        branchId: original.branchId,
+        lines: original.lines.map((line) => JournalLineDraft(
+          accountId: line.accountId,
+          debit: line.credit,
+          credit: line.debit,
+          memo: line.memo,
+          partyType: line.partyType,
+          partyId: line.partyId,
+          partyName: line.partyName,
+          costCenterId: line.costCenterId,
+        )).toList(),
+      ),
+      database: db,
+      withinExistingTransaction: true,
+    );
+    if (posted.isEmpty) {
+      throw StateError('The forward correction was not posted.');
+    }
+    return posted;
+  });
+  _notifyMutation();
+  return correctionId;
+}
+
 /// Safely edits an already-posted manual journal. System-generated journal
 /// entries are intentionally excluded: they must be edited from their
 /// owning business document so operational and accounting state stay aligned.
