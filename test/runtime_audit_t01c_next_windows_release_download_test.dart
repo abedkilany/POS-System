@@ -5,20 +5,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/windows_release_catalog.dart';
 import 'package:ventio/features/maintenance/maintenance_page.dart';
+import 'package:ventio/models/app_user.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart' as m03;
 
 class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
+  int fetches = 0;
   int dispatches = 0;
 
   @override
-  Future<List<WindowsReleaseItem>> fetchReleases() async =>
-      const <WindowsReleaseItem>[
+  Future<List<WindowsReleaseItem>> fetchReleases() async {
+    fetches++;
+    return const <WindowsReleaseItem>[
         WindowsReleaseItem(
           name: 'VentioSetup-audit.exe',
           url: 'https://downloads.example.test/VentioSetup-audit.exe',
         ),
       ];
+  }
 
   @override
   WindowsReleaseDispatch download(WindowsReleaseItem item) {
@@ -33,6 +37,7 @@ void main() {
     (tester) async {
       m03.m03UseWideView(tester);
       final fixture = await m03.m03OpenWidgetFixture(tester);
+      addTearDown(fixture.close);
       final catalog = _MountedReleaseCatalog();
       await tester.pumpWidget(
         m03.m03App(
@@ -56,7 +61,46 @@ void main() {
       );
       await tester.tap(itemButton);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(catalog.fetches, 1);
       expect(catalog.dispatches, 1);
+    },
+  );
+
+  testWidgets(
+    'AUX-035 denied maintenance role cannot open the release picker',
+    (tester) async {
+      m03.m03UseWideView(tester);
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final catalog = _MountedReleaseCatalog();
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 't01c-a06-aux035-denied',
+          fullName: 'AUX-035 denied actor',
+          username: 'aux035-denied',
+          passwordHash: '',
+          roleId: 'aux035-denied',
+        ),
+        currentRole: 'AUX-035 denied actor',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+      await tester.pumpWidget(
+        m03.m03App(
+          MaintenancePage(store: fixture.store, releaseCatalog: catalog),
+        ),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(MaintenancePage)),
+      );
+      final picker = find.widgetWithText(
+        OutlinedButton,
+        tr.text('windows_installer_versions'),
+      );
+
+      expect(tester.widget<OutlinedButton>(picker).onPressed, isNull);
+      expect(catalog.fetches, 0);
+      expect(catalog.dispatches, 0);
     },
   );
 
