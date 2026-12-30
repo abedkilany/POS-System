@@ -328,7 +328,17 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                         subtitle: Text(_releaseSubtitle(tr, item)),
                         trailing: FilledButton.icon(
                           onPressed: () {
-                            releaseCatalog.download(item);
+                            final dispatch = releaseCatalog.download(item);
+                            if (dispatch != WindowsReleaseDispatch.accepted &&
+                                mounted) {
+                              final message =
+                                  dispatch == WindowsReleaseDispatch.rejected
+                                      ? 'Download could not be started.'
+                                      : 'Download status is unknown.';
+                              ScaffoldMessenger.of(this.context).showSnackBar(
+                                SnackBar(content: Text(message)),
+                              );
+                            }
                           },
                           icon: const Icon(Icons.download_outlined),
                           label: Text(tr.text('download')),
