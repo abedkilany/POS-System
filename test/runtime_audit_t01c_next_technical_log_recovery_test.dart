@@ -47,7 +47,7 @@ void main() {
     },
   );
 
-  test('AUX-040/041 cleanup and confirmed clear preserve append-only audit history',
+  test('AUX-040 scheduled retention and confirmed clear preserve important/audit logs without undo',
       () async {
     final fixture = await M03Fixture.open();
     addTearDown(fixture.close);
@@ -113,6 +113,12 @@ void main() {
       ).get(),
       isEmpty,
     );
+    audits = await db.customSelect(
+      "SELECT COUNT(*) AS count FROM audit_logs WHERE entity_id = 'AUX-040-041'",
+    ).getSingle();
+    expect(audits.data['count'], 1);
+    expect(await AuditLogger.cleanup(retention: Duration.zero), 0);
+    await expectLater(AuditLogger.deleteAll(), throwsStateError);
     audits = await db.customSelect(
       "SELECT COUNT(*) AS count FROM audit_logs WHERE entity_id = 'AUX-040-041'",
     ).getSingle();
