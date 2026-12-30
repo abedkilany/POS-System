@@ -52,6 +52,7 @@ void main() {
     final requests = <String>[];
     var claimCount = 0;
     var authorizedSnapshotRequests = 0;
+    final hostRegisteredDevices = <String, Map<String, String>>{};
     final chunks = snapshot!['snapshotChunks'] as List<dynamic>;
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
@@ -68,6 +69,12 @@ void main() {
           request.response.write('{"ok":false,"error":"invalid claim"}');
         } else {
           claimCount++;
+          hostRegisteredDevices[clientDeviceId] = <String, String>{
+            'storeId': hostIdentity.storeId,
+            'branchId': hostIdentity.branchId,
+            'hostDeviceId': hostIdentity.deviceId,
+            'deviceToken': clientToken,
+          };
           request.response.write(jsonEncode(<String, Object?>{
             'ok': true,
             'storeId': hostIdentity.storeId,
@@ -124,6 +131,13 @@ void main() {
 
     expect(result.ok, isTrue);
     expect(claimCount, 1);
+    expect(hostRegisteredDevices, hasLength(1));
+    expect(hostRegisteredDevices[clientDeviceId], <String, String>{
+      'storeId': hostIdentity.storeId,
+      'branchId': hostIdentity.branchId,
+      'hostDeviceId': hostIdentity.deviceId,
+      'deviceToken': clientToken,
+    });
     expect(requests.first, '/pairing/claim');
     expect(authorizedSnapshotRequests, chunks.length + 1);
     expect(client.store.runtime.identity.deviceToken, clientToken);
@@ -154,6 +168,13 @@ void main() {
     );
     expect(replay.ok, isFalse);
     expect(claimCount, 1);
+    expect(hostRegisteredDevices, hasLength(1));
+    expect(hostRegisteredDevices[clientDeviceId], <String, String>{
+      'storeId': hostIdentity.storeId,
+      'branchId': hostIdentity.branchId,
+      'hostDeviceId': hostIdentity.deviceId,
+      'deviceToken': clientToken,
+    });
     expect(requests.length, requestCountBeforeReplay + 1);
     expect(requests.last, '/pairing/claim');
     expect(client.store.runtime.identity.deviceToken, clientToken);

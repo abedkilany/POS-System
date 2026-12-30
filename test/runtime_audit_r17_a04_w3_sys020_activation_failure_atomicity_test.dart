@@ -188,10 +188,10 @@ void main() {
       // local durable activation once after the receiver has reopened.
       await fixture.store.sync.activateApprovedHostTransfer();
       expect(fixture.store.runtime.identity.deviceRole, DeviceRole.host);
-      expect(fixture.store.runtime.identity.hostDeviceId, deviceId);
+      expect(fixture.store.runtime.identity.hostDeviceId, isEmpty);
       expect(
         LocalDatabaseService.getString('host_transfer_approved_device_v1'),
-        deviceId,
+        isEmpty,
       );
       final retriedState = await _durableTransferState(fixture);
       final activatedIdentityRow = await fixture.database.customSelect(
@@ -202,14 +202,65 @@ void main() {
             as Map<String, dynamic>,
       );
       expect(activatedIdentity.deviceRole, DeviceRole.host);
-      expect(activatedIdentity.hostDeviceId, deviceId);
+      expect(activatedIdentity.hostDeviceId, isEmpty);
+      final activatedReceiptRow = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'host_transfer_request_v1'",
+      ).getSingle();
+      final activatedReceipt =
+          jsonDecode(activatedReceiptRow.read<String>('value'))
+              as Map<String, dynamic>;
+      expect(activatedReceipt['status'], 'activated');
+      expect(activatedReceipt['activatedDeviceId'], deviceId);
+      expect(activatedReceipt['requestId'], isNotEmpty);
+      final activationEvents = await fixture.database.customSelect(
+        "SELECT id, entity_id, operation FROM sync_events WHERE entity_type = 'host_transfer' AND operation IN ('activate', 'new_host_activated', 'HOST_CHANGED') ORDER BY sequence",
+      ).get();
+      expect(
+        activationEvents.map((row) => row.read<String>('operation')).toList(),
+        <String>['activate', 'new_host_activated', 'HOST_CHANGED'],
+      );
+      expect(
+        activationEvents.every((row) => row.read<String>('entity_id') == deviceId),
+        isTrue,
+      );
+      final activationEventIds = activationEvents
+          .map((row) => row.read<String>('id'))
+          .toSet();
+      final pendingActivationEvents = await fixture.database.customSelect(
+        "SELECT event_id FROM pending_sync_changes WHERE entity_type = 'host_transfer' AND operation IN ('activate', 'new_host_activated', 'HOST_CHANGED')",
+      ).get();
+      final queuedActivationChanges = await fixture.database.customSelect(
+        '''
+        SELECT q.change_id FROM sync_queue q
+        JOIN pending_sync_changes p ON p.id = q.change_id
+        WHERE p.entity_type = 'host_transfer'
+          AND p.operation IN ('activate', 'new_host_activated', 'HOST_CHANGED')
+        ''',
+      ).get();
+      expect(
+        pendingActivationEvents.map((row) => row.read<String>('event_id')).toSet(),
+        activationEventIds,
+      );
+      expect(
+        queuedActivationChanges,
+        hasLength(3),
+      );
+      final queuedEventIds = <String>{};
+      for (final row in queuedActivationChanges) {
+        final pending = await fixture.database.customSelect(
+          'SELECT event_id FROM pending_sync_changes WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(row.read<String>('change_id'))],
+        ).getSingle();
+        queuedEventIds.add(pending.read<String>('event_id'));
+      }
+      expect(queuedEventIds, activationEventIds);
       expect(
         (retriedState['sync_events']! as List<Object?>).length,
-        (durableBefore['sync_events']! as List<Object?>).length + 1,
+        (durableBefore['sync_events']! as List<Object?>).length + 3,
       );
       expect(
         (retriedState['sync_queue']! as List<Object?>).length,
-        (durableBefore['sync_queue']! as List<Object?>).length + 1,
+        (durableBefore['sync_queue']! as List<Object?>).length + 3,
       );
     },
   );
