@@ -180,7 +180,9 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
           expired(item.deletedAt) &&
           item.id != 'walk_in' &&
           !_hasPendingSyncFor('customer', item.id) &&
-          !_sales.any((sale) => sale.customerId == item.id),
+          !_sales.any((sale) => sale.customerId == item.id) &&
+          !_saleQuotations.any((quote) => quote.customerId == item.id) &&
+          !_deliveryNotes.any((note) => note.customerId == item.id),
     );
     removed += beforeCustomers - _customers.length;
     customersChanged = customersChanged || beforeCustomers != _customers.length;
@@ -209,7 +211,10 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     final beforeExpenses = _expenses.length;
     _expenses.removeWhere(
       (item) =>
-          expired(item.deletedAt) && !_hasPendingSyncFor('expense', item.id),
+          expired(item.deletedAt) &&
+          !_hasPendingSyncFor('expense', item.id) &&
+          !_accountTransactions
+              .any((transaction) => transaction.referenceId == item.id),
     );
     removed += beforeExpenses - _expenses.length;
     expensesChanged = expensesChanged || beforeExpenses != _expenses.length;

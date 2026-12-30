@@ -12,7 +12,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'R17-A05-W3-01 AUX-004 cleanup persistence failure splits memory and SQLite',
+    'R17-A05-W3-01 AUX-004 cleanup failure restores preimage and permits retry',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await store.catalog.addOrUpdateProduct(
@@ -39,10 +39,23 @@ void main() {
       final tombstonePreimage = durablePreimage['deleted_at'];
       expect(tombstonePreimage, isA<String>());
       expect(tombstonePreimage as String, isNotEmpty);
+      final eventPreimage = (await db.customSelect(
+        "SELECT * FROM sync_events WHERE entity_type = 'product' "
+        'AND entity_id = ? ORDER BY sequence, created_at, id',
+        variables: <Variable<Object>>[Variable<String>(_productId)],
+      ).get()).map((row) => row.data).toList();
+      final queuePreimage = (await db.customSelect(
+        "SELECT q.* FROM sync_queue q JOIN sync_events e ON e.id = q.change_id "
+        "WHERE e.entity_type = 'product' AND e.entity_id = ? ORDER BY q.id",
+        variables: <Variable<Object>>[Variable<String>(_productId)],
+      ).get()).map((row) => row.data).toList();
+      final legacyMirrorPreimage = (await db.customSelect(
+        "SELECT key, value FROM local_key_values WHERE key = 'products_v4'",
+      ).get()).map((row) => row.data).toList();
 
       await db.customStatement('''
         CREATE TRIGGER r17_a05_w3_abort_cleanup_delete
-        BEFORE DELETE ON products
+        AFTER DELETE ON products
         WHEN OLD.id = '$_productId'
         BEGIN
           SELECT RAISE(ABORT, 'R17-A05-W3 injected typed-delete failure');
@@ -74,6 +87,47 @@ void main() {
       expect(
         persisted.single.read<String>('deleted_at'),
         equals(tombstonePreimage),
+      );
+      expect(
+        (await db.customSelect(
+          "SELECT * FROM sync_events WHERE entity_type = 'product' "
+          'AND entity_id = ? ORDER BY sequence, created_at, id',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).get()).map((row) => row.data).toList(),
+        equals(eventPreimage),
+      );
+      expect(
+        (await db.customSelect(
+          "SELECT q.* FROM sync_queue q JOIN sync_events e ON e.id = q.change_id "
+          "WHERE e.entity_type = 'product' AND e.entity_id = ? ORDER BY q.id",
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).get()).map((row) => row.data).toList(),
+        equals(queuePreimage),
+      );
+      expect(
+        (await db.customSelect(
+          "SELECT key, value FROM local_key_values WHERE key = 'products_v4'",
+        ).get()).map((row) => row.data).toList(),
+        equals(legacyMirrorPreimage),
+      );
+
+      await db.customStatement(
+        'DROP TRIGGER r17_a05_w3_abort_cleanup_delete',
+      );
+      expect(
+        await store.sync.cleanupSoftDeletedRecords(retention: Duration.zero),
+        1,
+      );
+      expect(
+        store.catalog.products.any((product) => product.id == _productId),
+        isFalse,
+      );
+      expect(
+        await db.customSelect(
+          'SELECT id FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(_productId)],
+        ).get(),
+        isEmpty,
       );
     },
   );

@@ -17,7 +17,7 @@ String _method(String source, String declarationPrefix) =>
 
 void main() {
   test(
-    'R17-A04-W1-03 AUX-011.permissions allows configured background sync without manual sync permission',
+    'R17-A04-W1-03 AUX-011.permissions blocks background sync without syncManage',
     () async {
       final app = _library('lib/app_split_01.dart');
       final startup = _method(app, 'Future<void> _startSyncAfterLogin()');
@@ -55,13 +55,19 @@ void main() {
       expect(logout, contains('await _autoSyncController.stop()'));
       expect(logout, contains('_autoDirectSyncController.stop()'));
 
-      // Background sync is authorized by the selected device role, configured
-      // client mode, and auto-sync setting. Human-triggered sync and setting
-      // changes remain gated by sync.manage in the settings route.
+      // The automatic parent and both child routes require the current
+      // sync.manage grant in addition to the selected role and mode.
+      expect(
+        _method(lanController, 'bool _lanAllowedForCurrentRole('),
+        contains('store.security.hasPermission(AppPermission.syncManage)'),
+      );
       expect(runClientSync, contains('_lanAllowedForCurrentRole(settings)'));
       expect(runClientSync, contains('!settings.autoSyncEnabled'));
       expect(runClientSync, contains('!settings.isClient'));
-      expect(runClientSync, isNot(contains('security.requirePermission')));
+      expect(
+        runClientSync,
+        contains('store.security.hasPermission(AppPermission.syncManage)'),
+      );
       expect(
         manualSync,
         contains('widget.store.security.requirePermission(AppPermission.syncManage)'),
@@ -71,9 +77,8 @@ void main() {
         contains('widget.store.security.requirePermission(AppPermission.syncManage)'),
       );
 
-      // A configured background Client has no foreground action to authorize.
-      // An authenticated view-only actor cannot manage sync, yet the already
-      // configured automatic transport remains allowed to perform its work.
+      // A configured client cannot use timers or store notifications to
+      // bypass a denied sync.manage grant.
       final fixture = await M03Fixture.open(
         role: DeviceRole.client,
         syncMode: SyncMode.lanOnly,
@@ -124,7 +129,7 @@ void main() {
       );
       await controller.runClientSync();
 
-      expect(runnerCalls, 1);
+      expect(runnerCalls, 0);
       expect(LocalDatabaseService.getString(LanSyncSettings.storageKey), settingsBefore);
       expect(LocalDatabaseService.getString('app_identity_v1'), identityBefore);
     },

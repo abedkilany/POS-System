@@ -4,10 +4,12 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:crypto/crypto.dart';
 
 import '../../core/localization/app_localizations.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/services/direct_sync_settings.dart';
+import '../../core/services/local_database_service.dart';
 import '../../core/storage/sqlite/business_sqlite_store.dart';
 import '../../core/storage/sqlite/sqlite_migration_manager.dart';
 import '../../core/services/lan_sync_service.dart';

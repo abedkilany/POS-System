@@ -70,6 +70,12 @@ void main() {
         'AND entity_id IN (?, ?) ORDER BY id',
         productVariables,
       );
+      await SqliteMigrationManager.database!.customStatement(
+        "INSERT INTO product_sale_units (id, product_id) VALUES "
+        "('r17-a05-w3-eligible-unit', ?), "
+        "('r17-a05-w3-pending-unit', ?)",
+        <Object?>[_eligibleId, _pendingId],
+      );
       final syncQueuePreimage = await _rows(
         "SELECT q.* FROM sync_queue q JOIN sync_events e ON e.id = q.change_id "
         "WHERE e.entity_type = 'product' AND e.entity_id IN (?, ?) ORDER BY q.id",
@@ -77,6 +83,11 @@ void main() {
       );
       final sequencePreimage = await _rows(
         "SELECT key, value FROM migration_meta WHERE key = 'sync_sequence_v1'",
+      );
+      final dependentPreimage = await _rows(
+        'SELECT product_id, id FROM product_sale_units '
+        'WHERE product_id IN (?, ?) ORDER BY product_id, id',
+        productVariables,
       );
 
       final removed = await store.sync.cleanupSoftDeletedRecords(
@@ -106,6 +117,16 @@ void main() {
           productVariables,
         )).single['id'],
         _pendingId,
+      );
+      expect(
+        await _rows(
+          'SELECT product_id, id FROM product_sale_units '
+          'WHERE product_id IN (?, ?) ORDER BY product_id, id',
+          productVariables,
+        ),
+        dependentPreimage
+            .where((row) => row['product_id'] == _pendingId)
+            .toList(),
       );
       expect(
         await _rows(

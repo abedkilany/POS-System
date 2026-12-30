@@ -286,6 +286,28 @@ void main() {
       for (final key in identityAndSettingsKeys) {
         expect(durableAfterFailure?[key], durableBefore[key]);
       }
+      final pendingReceipt = jsonDecode(
+        LocalDatabaseService.getString(
+          'direct_pairing_pending_reconciliation_v1',
+        ),
+      ) as Map<String, dynamic>;
+      expect(pendingReceipt['status'], 'pending_reconciliation');
+      expect(pendingReceipt['storeId'], identityBefore.storeId);
+      expect(pendingReceipt['branchId'], identityBefore.branchId);
+      expect(pendingReceipt['deviceId'], identityBefore.deviceId);
+      expect(pendingReceipt.containsKey('code'), isFalse);
+      expect(
+        (pendingReceipt['codeFingerprint'] as String).contains(pairingCode),
+        isFalse,
+      );
+      await tester.enterText(codeField, 'R17W3AUX069NEW0002');
+      await tester.tap(button);
+      await tester.pump();
+      expect(
+        claims,
+        hasLength(1),
+        reason: 'a new claim is blocked while the prior claim is pending',
+      );
       final importedProduct = await tester.runAsync(() => fixture.database
           .customSelect(
             'SELECT payload_json FROM products WHERE id = ?',

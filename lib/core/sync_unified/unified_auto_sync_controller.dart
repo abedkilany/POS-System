@@ -22,6 +22,7 @@ typedef AutoLanSyncRunner = Future<UnifiedSyncResult> Function(
   void Function(double value, String label)? onProgress,
 );
 typedef AutoDirectSyncRunner = Future<UnifiedSyncResult> Function();
+typedef AutoDirectRealtimeSignalWaiter = Future<bool> Function();
 
 typedef _SignalLoopWaitResult = ({
   bool changed,
@@ -434,10 +435,13 @@ class UnifiedAutoDirectSyncController {
   UnifiedAutoDirectSyncController(
     this.store, {
     AutoDirectSyncRunner? syncRunner,
-  }) : _syncRunner = syncRunner;
+    AutoDirectRealtimeSignalWaiter? realtimeSignalWaiter,
+  })  : _syncRunner = syncRunner,
+        _realtimeSignalWaiter = realtimeSignalWaiter;
 
   final SyncSession store;
   final AutoDirectSyncRunner? _syncRunner;
+  final AutoDirectRealtimeSignalWaiter? _realtimeSignalWaiter;
   Timer? _timer;
   Timer? _localPushDebounce;
   bool _running = false;
@@ -486,8 +490,10 @@ class UnifiedAutoDirectSyncController {
           continue;
         }
         try {
-          final changed = await UnifiedSyncFactory.directEngine(store)
-              .waitForRealtimeSignal();
+          final changed = _realtimeSignalWaiter == null
+              ? await UnifiedSyncFactory.directEngine(store)
+                  .waitForRealtimeSignal()
+              : await _realtimeSignalWaiter!();
           if (changed && !_disposed) {
             await tick();
           } else if (!_disposed) {

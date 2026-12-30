@@ -1,6 +1,8 @@
 // ignore_for_file: invalid_use_of_protected_member
 part of 'sync_setup_page.dart';
 
+const _pendingDirectPairingKey = 'direct_pairing_pending_reconciliation_v1';
+
 extension _SyncSetupPairing on _SyncSetupPageState {
   Future<void> _scanQr() async {
     final code = await Navigator.of(context).push<String>(
@@ -165,6 +167,7 @@ extension _SyncSetupPairing on _SyncSetupPageState {
     final previousIdentity = widget.store.runtime.identity;
     final previousDirectSettings = DirectSyncSettings.load();
     var provisionalPairingCreated = false;
+    String? pendingReceiptJson;
 
     Future<void> rollbackProvisionalPairing() async {
       if (!provisionalPairingCreated) return;
@@ -200,6 +203,13 @@ extension _SyncSetupPairing on _SyncSetupPageState {
             DirectSyncSettings.storageKey,
             jsonEncode(restoreSettings.toJson()),
           );
+          if (pendingReceiptJson != null) {
+            await BusinessSqliteStore.saveKeyJson(
+              db,
+              _pendingDirectPairingKey,
+              pendingReceiptJson!,
+            );
+          }
         });
         await restoreSettings.save();
         await widget.store.runtime.updateIdentityDuringSetup(previousIdentity);
@@ -223,6 +233,23 @@ extension _SyncSetupPairing on _SyncSetupPageState {
             type: _SetupStatus.warning);
         return;
       }
+      final codeFingerprint = sha256
+          .convert(utf8.encode(
+              '${previousIdentity.storeId}/${previousIdentity.branchId}/'
+              '${previousIdentity.deviceId}/$code'))
+          .toString();
+      final existingPending =
+          LocalDatabaseService.getString(_pendingDirectPairingKey).trim();
+      if (existingPending.isNotEmpty) {
+        final pending = jsonDecode(existingPending) as Map<String, dynamic>;
+        if (pending['codeFingerprint'] != codeFingerprint) {
+          _setStatus(
+            'A previous Direct pairing claim is still pending. Re-enter that same pairing code to reconcile it before starting another claim.',
+            type: _SetupStatus.error,
+          );
+          return;
+        }
+      }
       final pairingEngine = UnifiedSyncFactory.directEngine(widget.store);
       final claim = await pairingEngine.claimPairingCode(code,
           onProgress: (value, label) {
@@ -235,6 +262,20 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         return;
       }
       provisionalPairingCreated = true;
+      pendingReceiptJson = jsonEncode(<String, Object?>{
+        'version': 1,
+        'status': 'pending_reconciliation',
+        'createdAt': DateTime.now().toUtc().toIso8601String(),
+        'storeId': previousIdentity.storeId,
+        'branchId': previousIdentity.branchId,
+        'deviceId': previousIdentity.deviceId,
+        'hostDeviceId': claim.identity?.hostDeviceId ?? '',
+        'codeFingerprint': codeFingerprint,
+      });
+      await LocalDatabaseService.setString(
+        _pendingDirectPairingKey,
+        pendingReceiptJson!,
+      );
       final syncEngine = UnifiedSyncFactory.directEngine(widget.store);
       final snapshot = await syncEngine.rebuildFromHostSnapshot(
         onProgress: (value, label) {
@@ -252,6 +293,7 @@ extension _SyncSetupPairing on _SyncSetupPageState {
       }
       provisionalPairingCreated = false;
       await _finishSuccessfulConnection('Direct connection completed.');
+      await LocalDatabaseService.deleteString(_pendingDirectPairingKey);
     } catch (error) {
       await rollbackProvisionalPairing();
       provisionalPairingCreated = false;
