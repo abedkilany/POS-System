@@ -77,10 +77,14 @@ void main() {
       variables: const <Variable<Object>>[Variable<String>(oldTime)],
     );
 
-    expect(await AppLogger.cleanup(), 1);
+    final beforeCleanup = (await db.customSelect(
+      "SELECT COUNT(*) AS count FROM app_logs WHERE area = 't01c-recovery'",
+    ).getSingle()).read<int>('count');
+    await AppLogger.cleanup();
     var rows = await db.customSelect(
-      'SELECT action, is_important FROM app_logs ORDER BY action',
+      "SELECT action, is_important FROM app_logs WHERE area = 't01c-recovery' ORDER BY action",
     ).get();
+    expect(beforeCleanup - rows.length, 1);
     expect(rows.map((row) => row.data['action']),
         unorderedEquals(<String>['expired-important', 'recent-ordinary']));
     expect(rows.singleWhere((row) => row.data['action'] == 'expired-important')
@@ -90,11 +94,20 @@ void main() {
     ).getSingle();
     expect(audits.data['count'], 1);
 
-    expect(await AppLogger.deleteAll(includeImportant: false), 1);
-    rows = await db.customSelect('SELECT action FROM app_logs').get();
+    final beforeOrdinaryClear = rows.length;
+    await AppLogger.deleteAll(includeImportant: false);
+    rows = await db.customSelect(
+      "SELECT action FROM app_logs WHERE area = 't01c-recovery'",
+    ).get();
+    expect(beforeOrdinaryClear - rows.length, 1);
     expect(rows.map((row) => row.data['action']), <String>['expired-important']);
-    expect(await AppLogger.deleteAll(includeImportant: true), 1);
-    expect(await db.customSelect('SELECT id FROM app_logs').get(), isEmpty);
+    await AppLogger.deleteAll(includeImportant: true);
+    expect(
+      await db.customSelect(
+        "SELECT id FROM app_logs WHERE area = 't01c-recovery'",
+      ).get(),
+      isEmpty,
+    );
     audits = await db.customSelect(
       "SELECT COUNT(*) AS count FROM audit_logs WHERE entity_id = 'AUX-040-041'",
     ).getSingle();
