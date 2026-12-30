@@ -720,6 +720,19 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<void> updateTaxConfiguration({
     required List<TaxProfile> profiles,
     required String defaultTaxProfileId,
+    String? requestId,
+  }) =>
+      _writeTaxConfiguration(
+        profiles: profiles,
+        defaultTaxProfileId: defaultTaxProfileId,
+        requestId: requestId,
+      );
+
+  Future<void> _writeTaxConfiguration({
+    required List<TaxProfile> profiles,
+    required String defaultTaxProfileId,
+    required String? requestId,
+    double? requestedStandardRate,
   }) async {
     requirePermission(AppPermission.accountingManage);
     if (profiles.isEmpty) {
@@ -764,80 +777,193 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     if (defaultProfile == null) {
       throw ArgumentError('Default tax profile must be active and available.');
     }
-    final activeProfileIds = normalized
-        .where((profile) => profile.isActive)
-        .map((profile) => profile.id)
-        .toSet();
-    String orphanedProfileId = '';
-    String orphanedProductCode = '';
-    final sqliteDb = SqliteMigrationManager.database;
-    if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
-      final rows = await sqliteDb.customSelect(
-        '''
-        SELECT code, tax_profile_id
-        FROM products
-        WHERE deleted_at = '' AND is_active = 1 AND tax_profile_id <> ''
-        ''',
-      ).get();
-      for (final row in rows) {
-        final assigned = row.data['tax_profile_id']?.toString().trim() ?? '';
-        if (assigned.isNotEmpty && !activeProfileIds.contains(assigned)) {
-          orphanedProfileId = assigned;
-          orphanedProductCode = row.data['code']?.toString() ?? '';
-          break;
-        }
-      }
-    } else {
-      for (final product in _products) {
-        if (product.isDeleted || !product.isActive) continue;
-        final assigned = product.taxProfileId.trim();
-        if (assigned.isNotEmpty && !activeProfileIds.contains(assigned)) {
-          orphanedProfileId = assigned;
-          orphanedProductCode = product.code;
-          break;
-        }
-      }
+    final defaultId = defaultProfile.id;
+    final actor = _activeUser?.id ?? '';
+    final identity = appIdentity;
+    final cleanedRequestId = requestId?.trim();
+    if (cleanedRequestId != null &&
+        (cleanedRequestId.isEmpty || cleanedRequestId.length > 128)) {
+      throw ArgumentError('Invalid tax configuration request ID.');
     }
-    if (orphanedProfileId.isNotEmpty) {
-      throw StateError(
-        'Tax profile $orphanedProfileId is still assigned to product '
-        '$orphanedProductCode. Reassign the product before removing or '
-        'deactivating that tax profile.',
-      );
-    }
-    final next = _storeProfile.copyWith(
-      taxProfiles: List<TaxProfile>.unmodifiable(normalized),
-      defaultTaxProfileId: defaultProfile.id,
-      taxConfigurationVersion: 1,
-    );
-    _storeProfile = next;
-    AccountingService.configureMoneyPolicy(next);
-    _recordSyncChange(
-      entityType: 'store_profile',
-      entityId: 'store',
-      operation: 'update',
-      payload: next.toSyncJson(),
-    );
-    await _saveDirty(storeProfile: true, sync: true);
+    final operationPayload = requestedStandardRate == null
+        ? [
+            'configure',
+            defaultId,
+            normalized.map((profile) => profile.toJson()).toList(),
+          ]
+        : ['standardRate', requestedStandardRate];
+    final fingerprint = sha256.convert(utf8.encode(jsonEncode(operationPayload))).toString();
 
-    TaxProfile? standard;
-    for (final profile in normalized) {
-      if (profile.id == TaxProfile.standardId &&
-          profile.treatment == TaxTreatment.standard) {
-        standard = profile;
-        break;
+    void requireCurrentActor() {
+      requirePermission(AppPermission.accountingManage);
+      if ((_activeUser?.id ?? '') != actor ||
+          appIdentity.storeId != identity.storeId ||
+          appIdentity.branchId != identity.branchId) {
+        throw StateError('Tax configuration session changed.');
       }
     }
-    if (standard != null) {
-      await AccountingService.updateDefaultVatRatePercent(
-        standard.ratePercent,
-        authorization: this,
+
+    await _serializeSyncMaintenance(() async {
+      requireCurrentActor();
+      final sqliteDb = LocalDatabaseService.isSqliteAuthoritative
+          ? SqliteMigrationManager.database
+          : null;
+      Future<void> validateAssignments() async {
+        final activeProfileIds = normalized
+            .where((profile) => profile.isActive)
+            .map((profile) => profile.id)
+            .toSet();
+        String orphanedProfileId = '';
+        String orphanedProductCode = '';
+        if (sqliteDb != null) {
+          final rows = await sqliteDb.customSelect(
+            '''
+            SELECT code, tax_profile_id
+            FROM products
+            WHERE deleted_at = '' AND is_active = 1 AND tax_profile_id <> ''
+            ''',
+          ).get();
+          for (final row in rows) {
+            final assigned = row.data['tax_profile_id']?.toString().trim() ?? '';
+            if (assigned.isNotEmpty && !activeProfileIds.contains(assigned)) {
+              orphanedProfileId = assigned;
+              orphanedProductCode = row.data['code']?.toString() ?? '';
+              break;
+            }
+          }
+        } else {
+          for (final product in _products) {
+            if (product.isDeleted || !product.isActive) continue;
+            final assigned = product.taxProfileId.trim();
+            if (assigned.isNotEmpty && !activeProfileIds.contains(assigned)) {
+              orphanedProfileId = assigned;
+              orphanedProductCode = product.code;
+              break;
+            }
+          }
+        }
+        if (orphanedProfileId.isNotEmpty) {
+          throw StateError(
+            'Tax profile $orphanedProfileId is still assigned to product '
+            '$orphanedProductCode. Reassign the product before removing or '
+            'deactivating that tax profile.',
+          );
+        }
+
+      }
+
+      final next = _storeProfile.copyWith(
+        taxProfiles: List<TaxProfile>.unmodifiable(normalized),
+        defaultTaxProfileId: defaultId,
+        taxConfigurationVersion: 1,
       );
-    }
-    notifyListeners();
+      final standard = normalized.where(
+        (profile) => profile.id == TaxProfile.standardId &&
+            profile.treatment == TaxTreatment.standard,
+      ).firstOrNull;
+      final payload = next.toSyncJson();
+      if (sqliteDb == null) {
+        if (cleanedRequestId != null) {
+          throw StateError('Durable tax configuration replay requires SQLite.');
+        }
+        await validateAssignments();
+        _storeProfile = next;
+        AccountingService.configureMoneyPolicy(next);
+        _recordSyncChange(
+          entityType: 'store_profile',
+          entityId: 'store',
+          operation: 'update',
+          payload: payload,
+        );
+        await _saveDirty(storeProfile: true, sync: true);
+        if (standard != null) {
+          await AccountingService.updateDefaultVatRatePercent(
+            standard.ratePercent, authorization: this,
+          );
+        }
+        notifyListeners();
+        return;
+      }
+
+      final scope = jsonEncode([identity.storeId, identity.branchId, actor, cleanedRequestId]);
+      final receiptKey = cleanedRequestId == null
+          ? null
+          : 'tax_configuration_receipt_v1_${sha256.convert(utf8.encode(scope))}';
+      final raw = jsonEncode(next.toJson());
+      var replay = false;
+      final changed = await _persistBusinessAndSync(
+        sqliteDb,
+        entityType: 'store_profile',
+        entityId: 'store',
+        operation: 'update',
+        payload: payload,
+        preparePayload: () async {
+          requireCurrentActor();
+          if (receiptKey != null) {
+            final prior = await sqliteDb.customSelect(
+              'SELECT value FROM settings WHERE key = ?',
+              variables: [Variable<String>(receiptKey)],
+            ).getSingleOrNull();
+            if (prior != null) {
+              if (prior.read<String>('value') != fingerprint) {
+                throw StateError('Tax configuration request ID already used for different data.');
+              }
+              replay = true;
+              return null;
+            }
+          }
+          await validateAssignments();
+          return payload;
+        },
+        writeBusiness: () async {
+          await BusinessSqliteStore.saveKeyJson(sqliteDb, AppStore._storeProfileKey, raw);
+          if (standard != null) {
+            await AccountingService.updateDefaultVatRatePercent(
+              standard.ratePercent,
+              authorization: this,
+              transactionDatabase: sqliteDb,
+            );
+          }
+          if (receiptKey != null) {
+            await BusinessSqliteStore.saveKeyJson(sqliteDb, receiptKey, fingerprint);
+          }
+        },
+      );
+      if (!changed && !replay) return;
+      var committedProfile = next;
+      var committedRaw = raw;
+      if (replay) {
+        final row = await sqliteDb.customSelect(
+          'SELECT value FROM settings WHERE key = ?',
+          variables: [const Variable<String>(AppStore._storeProfileKey)],
+        ).getSingle();
+        committedRaw = row.read<String>('value');
+        committedProfile = StoreProfile.fromJson(
+          jsonDecode(committedRaw) as Map<String, dynamic>,
+        );
+        _syncChanges
+          ..clear()
+          ..addAll(await _loadSyncChanges());
+        final pending = jsonDecode(await SyncSqliteStore.readSyncQueueJson(sqliteDb))
+            as List<dynamic>;
+        _syncQueue
+          ..clear()
+          ..addAll(pending.map((item) => SyncQueueItem.fromJson(
+            Map<String, dynamic>.from(item as Map),
+          )));
+        final sequence = int.tryParse(await SyncSqliteStore.readSyncSequence(sqliteDb));
+        if (sequence != null && sequence > _syncSequence) _syncSequence = sequence;
+      }
+      LocalDatabaseService.publishCommittedStoreProfile(committedRaw);
+      _storeProfile = committedProfile;
+      AccountingService.configureMoneyPolicy(committedProfile);
+      _touchDataRevisions(storeProfile: true);
+      AccountingService.notifyCommittedSettingsMutation(notify: changed);
+      notifyListeners();
+    });
   }
 
-  Future<void> updateDefaultTaxRatePercent(double ratePercent) async {
+  Future<void> updateDefaultTaxRatePercent(double ratePercent, {String? requestId}) async {
     requirePermission(AppPermission.accountingManage);
     final normalizedRate =
         ratePercent.isFinite ? ratePercent.clamp(0, 100).toDouble() : 0.0;
@@ -861,8 +987,10 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
         TaxProfile.standardZero.copyWith(ratePercent: normalizedRate),
       );
     }
-    await updateTaxConfiguration(
+    await _writeTaxConfiguration(
       profiles: profiles,
+      requestId: requestId,
+      requestedStandardRate: normalizedRate,
       defaultTaxProfileId: _storeProfile.defaultTaxProfileId.trim().isEmpty
           ? TaxProfile.standardId
           : _storeProfile.defaultTaxProfileId,

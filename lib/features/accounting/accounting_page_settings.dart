@@ -12,6 +12,7 @@ class _AccountingSettingsTab extends StatefulWidget {
 class _AccountingSettingsTabState extends State<_AccountingSettingsTab> {
   late Future<_AccountingSettingsData> _future;
   int _lastSeenRevision = -1;
+  bool _savingTaxConfiguration = false;
   static final RevisionKeyCache<Future<_AccountingSettingsData>> _futureCache =
       RevisionKeyCache<Future<_AccountingSettingsData>>();
 
@@ -55,38 +56,70 @@ class _AccountingSettingsTabState extends State<_AccountingSettingsTab> {
     );
   }
 
-  Future<void> _updateVatRate(double ratePercent) async {
-    widget.store.security.requirePermission(AppPermission.accountingManage);
-    await widget.store.accounting.updateDefaultTaxRatePercent(ratePercent);
-    if (!mounted) return;
-    _refresh(force: true);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          AppLocalizations.of(context).text('accounting_setting_updated'),
+  Future<void> _updateVatRate(double ratePercent) => _saveTaxIntent(
+        (requestId) => widget.store.accounting.updateDefaultTaxRatePercent(
+          ratePercent,
+          requestId: requestId,
         ),
-      ),
-    );
-  }
+      );
 
   Future<void> _updateDefaultTaxProfile(
     _AccountingSettingsData data,
     String profileId,
-  ) async {
-    widget.store.security.requirePermission(AppPermission.accountingManage);
-    await widget.store.accounting.updateTaxConfiguration(
-      profiles: data.profiles,
-      defaultTaxProfileId: profileId,
-    );
-    if (!mounted) return;
-    _refresh(force: true);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          AppLocalizations.of(context).text('accounting_setting_updated'),
+  ) =>
+      _saveTaxIntent(
+        (requestId) => widget.store.accounting.updateTaxConfiguration(
+          profiles: data.profiles,
+          defaultTaxProfileId: profileId,
+          requestId: requestId,
         ),
-      ),
-    );
+      );
+
+  Future<void> _saveTaxIntent(
+    Future<void> Function(String?) save, {
+    String? existingRequestId,
+  }) async {
+    if (_savingTaxConfiguration || !mounted) return;
+    widget.store.security.requirePermission(AppPermission.accountingManage);
+    final actor = widget.store.security.activeUser?.id;
+    final identity = widget.store.runtime.identity;
+    final random = Random.secure();
+    final requestId = LocalDatabaseService.isSqliteAuthoritative
+        ? existingRequestId ??
+            List.generate(16, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()
+        : null;
+    _savingTaxConfiguration = true;
+    try {
+      await save(requestId);
+      if (!mounted) return;
+      _refresh(force: true);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).text('accounting_setting_updated'))),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      final tr = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString()),
+          action: SnackBarAction(
+            label: tr.text('retry'),
+            onPressed: () {
+              final currentIdentity = widget.store.runtime.identity;
+              if (mounted &&
+                  currentIdentity.storeId == identity.storeId &&
+                  currentIdentity.branchId == identity.branchId &&
+                  widget.store.security.activeUser?.id == actor &&
+                  widget.store.security.hasPermission(AppPermission.accountingManage)) {
+                _saveTaxIntent(save, existingRequestId: requestId);
+              }
+            },
+          ),
+        ),
+      );
+    } finally {
+      _savingTaxConfiguration = false;
+    }
   }
 
   Future<_AccountingSettingsData> _loadCached() {

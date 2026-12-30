@@ -1,38 +1,18 @@
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Variable;
-import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
-import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 
 import 'runtime_audit_r17_a01_w3_acc008_retry_test.dart' as acc008;
 import 'runtime_audit_r17_a01_w3_acc010_retry_test.dart' as acc010;
 import 'runtime_audit_t01c_m03_fixture.dart';
 
-class _LostCommitResponseDatabase extends VentioDriftDatabase {
-  _LostCommitResponseDatabase() : super(NativeDatabase.memory());
-
-  bool dropNextResult = false;
-
-  @override
-  Future<T> transaction<T>(
-    Future<T> Function() action, {
-    bool requireNew = false,
-  }) async {
-    final dropResult = dropNextResult;
-    if (dropResult) dropNextResult = false;
-    final result = await super.transaction(action, requireNew: requireNew);
-    if (dropResult) throw StateError('Fixture discarded committed result');
-    return result;
-  }
-}
-
 Future<AppLocalizations> _mountAccounting(
   WidgetTester tester,
-  _LostCommitResponseDatabase database,
+  LostCommitResponseDatabase database,
 ) async {
   m03UseWideView(tester);
   final fixture = (await tester.runAsync(
@@ -72,7 +52,7 @@ void main() {
   testWidgets(
     'ACC-008 mounted drawer retry after lost commit result retains one location, account and audit',
     (tester) async {
-      final database = _LostCommitResponseDatabase();
+      final database = LostCommitResponseDatabase();
       final tr = await _mountAccounting(tester, database);
       await _openEditor(tester, tr.text('create_cash_drawer'));
       final fields = _editorControl(TextField);
@@ -116,7 +96,7 @@ void main() {
   testWidgets(
     'ACC-010 mounted payment retry keeps one account and rejects changed payload under its original intent',
     (tester) async {
-      final database = _LostCommitResponseDatabase();
+      final database = LostCommitResponseDatabase();
       final tr = await _mountAccounting(tester, database);
       await _openEditor(tester, tr.text('payment_account'));
       final name = _editorControl(TextField);

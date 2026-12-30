@@ -18,6 +18,24 @@ import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 
+class LostCommitResponseDatabase extends VentioDriftDatabase {
+  LostCommitResponseDatabase() : super(NativeDatabase.memory());
+
+  bool dropNextResult = false;
+
+  @override
+  Future<T> transaction<T>(
+    Future<T> Function() action, {
+    bool requireNew = false,
+  }) async {
+    final dropResult = dropNextResult;
+    if (dropResult) dropNextResult = false;
+    final result = await super.transaction(action, requireNew: requireNew);
+    if (dropResult) throw StateError('Fixture discarded committed result');
+    return result;
+  }
+}
+
 class M03Fixture {
   M03Fixture._(this.store, this.database, this._close);
 

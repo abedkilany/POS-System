@@ -142,10 +142,19 @@ class AccountingService {
       impl.deleteAccount(accountId);
   static Future<double> readDefaultVatRatePercent() =>
       impl.readDefaultVatRatePercent();
-  static Future<void> updateDefaultVatRatePercent(double ratePercent,
-          {required BusinessSessionContext authorization}) =>
-      impl.updateDefaultVatRatePercent(ratePercent,
-          authorization: authorization);
+  static Future<void> updateDefaultVatRatePercent(
+    double ratePercent, {
+    required BusinessSessionContext authorization,
+    VentioDriftDatabase? transactionDatabase,
+  }) =>
+      impl.updateDefaultVatRatePercent(
+        ratePercent,
+        authorization: authorization,
+        transactionDatabase: transactionDatabase,
+      );
+
+  static void notifyCommittedSettingsMutation({bool notify = true}) =>
+      impl.notifyCommittedSettingsMutation(notify: notify);
   static Future<Map<String, String>> readDefaultAccountMap() =>
       impl.readDefaultAccountMap();
   static Future<Map<String, String>> readAccountRoleMap() =>

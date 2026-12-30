@@ -57,13 +57,15 @@ final class _AccountingDomain implements AccountingDomainPort {
   Future<void> updateTaxConfiguration({
     required List<TaxProfile> profiles,
     required String defaultTaxProfileId,
+    String? requestId,
   }) =>
       _AppStorePersistenceSyncCoreMaintenance(_store).updateTaxConfiguration(
         profiles: profiles,
         defaultTaxProfileId: defaultTaxProfileId,
+        requestId: requestId,
       );
   @override
-  Future<void> updateDefaultTaxRatePercent(double ratePercent) =>
+  Future<void> updateDefaultTaxRatePercent(double ratePercent, {String? requestId}) =>
       _AppStorePersistenceSyncCoreMaintenance(_store)
-          .updateDefaultTaxRatePercent(ratePercent);
+          .updateDefaultTaxRatePercent(ratePercent, requestId: requestId);
 }

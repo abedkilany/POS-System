@@ -29,6 +29,7 @@ abstract class AccountingDomainPort {
   Future<void> updateTaxConfiguration({
     required List<TaxProfile> profiles,
     required String defaultTaxProfileId,
+    String? requestId,
   });
-  Future<void> updateDefaultTaxRatePercent(double ratePercent);
+  Future<void> updateDefaultTaxRatePercent(double ratePercent, {String? requestId});
 }
