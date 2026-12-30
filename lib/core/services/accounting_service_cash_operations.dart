@@ -353,7 +353,8 @@ Future<List<AdvancedAccountingItem>> listCheques() async {
   final rows = await _db.customSelect(
     '''
       SELECT id, cheque_no AS name, direction AS type, party_name AS account_name,
-             amount AS balance, status, due_date AS notes
+             amount AS balance, status, due_date AS notes,
+             settlement_entry_id AS reference_id
       FROM cheques
       ORDER BY due_date ASC, created_at DESC
       LIMIT 100

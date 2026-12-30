@@ -673,18 +673,90 @@ Future<void> settleCheque(
   var settled = false;
   await _db.transaction(() async {
     final row = await _db.customSelect(
-      "SELECT cheque_no, store_id, branch_id FROM cheques WHERE id = ? AND status = 'pending' LIMIT 1",
+      "SELECT cheque_no, direction, party_type, party_id, party_name, amount, store_id, branch_id "
+      "FROM cheques WHERE id = ? AND status = 'pending' LIMIT 1",
       variables: <Variable<Object>>[Variable<String>(chequeId)],
     ).getSingleOrNull();
     if (row == null) return;
+
+    final direction = row.data['direction']?.toString() ?? '';
+    if (direction != 'received' && direction != 'issued') {
+      throw StateError('Cheque direction is invalid.');
+    }
+    final bankAccountId = await _requireExplicitChequeAccount(_db, 'bank');
+    final counterpartyAccountId = await _requireExplicitChequeAccount(
+      _db,
+      direction == 'received' ? 'accounts_receivable' : 'accounts_payable',
+    );
+    if (bankAccountId == counterpartyAccountId) {
+      throw StateError('Cheque settlement requires two distinct configured accounts.');
+    }
+    final amount = _roundMoney(_num(row.data['amount']));
+    if (amount <= 0) throw StateError('Cheque amount must be greater than zero.');
+    final storeId = row.data['store_id']?.toString() ?? '';
+    final branchId = row.data['branch_id']?.toString() ?? '';
+    final chequeNo = row.data['cheque_no']?.toString() ?? '';
+    final partyType = row.data['party_type']?.toString() ?? '';
+    final partyId = row.data['party_id']?.toString() ?? '';
+    final partyName = row.data['party_name']?.toString() ?? '';
+    final entryDate = DateTime.now().toUtc();
+    await _assertDateNotInClosedPeriod(entryDate, branchId, database: _db);
+    final settlementEntryId = await createPostedEntry(
+      JournalEntryDraft(
+        entryDate: entryDate,
+        referenceType: 'cheque_settlement',
+        referenceId: chequeId,
+        referenceNo: chequeNo,
+        description: direction == 'received'
+            ? 'Clear received cheque $chequeNo'
+            : 'Clear issued cheque $chequeNo',
+        source: 'system',
+        createdBy: settledBy,
+        storeId: storeId,
+        branchId: branchId,
+        lines: <JournalLineDraft>[
+          JournalLineDraft(
+            accountId: direction == 'received'
+                ? bankAccountId
+                : counterpartyAccountId,
+            debit: amount,
+            credit: 0,
+            memo: 'Cheque settlement $chequeNo',
+            partyType: partyType,
+            partyId: partyId,
+            partyName: partyName,
+          ),
+          JournalLineDraft(
+            accountId: direction == 'received'
+                ? counterpartyAccountId
+                : bankAccountId,
+            debit: 0,
+            credit: amount,
+            memo: 'Cheque settlement $chequeNo',
+            partyType: partyType,
+            partyId: partyId,
+            partyName: partyName,
+          ),
+        ],
+      ),
+      database: _db,
+      withinExistingTransaction: true,
+    );
+    if (settlementEntryId.isEmpty) {
+      throw StateError('Cheque settlement already has a journal entry.');
+    }
     final updated = await _db.customUpdate(
-      "UPDATE cheques SET status = 'cleared', updated_at = ? WHERE id = ? AND status = 'pending'",
+      "UPDATE cheques SET status = 'cleared', settlement_entry_id = ?, updated_at = ? "
+      "WHERE id = ? AND status = 'pending'",
       variables: <Variable<Object>>[
+        Variable<String>(settlementEntryId),
         Variable<String>(now),
         Variable<String>(chequeId)
       ],
     );
-    if (updated == 0) return;
+    if (updated == 0) {
+      throw StateError('Cheque settlement status changed during posting.');
+    }
     await _writeAuditLogInTransaction(
       _db,
       action: 'clear_cheque',
@@ -700,6 +772,114 @@ Future<void> settleCheque(
   });
   if (!settled) return;
   _notifyMutation();
+}
+
+Future<String> _requireExplicitChequeAccount(
+  VentioDriftDatabase database,
+  String roleKey,
+) async {
+  final setting = await database.customSelect(
+    'SELECT account_id FROM accounting_settings WHERE key = ? LIMIT 1',
+    variables: <Variable<Object>>[
+      Variable<String>('role_${roleKey}_account_id'),
+    ],
+  ).getSingleOrNull();
+  final accountId = setting?.data['account_id']?.toString().trim() ?? '';
+  if (accountId.isEmpty) {
+    throw StateError(
+      'Select an active postable account for the $roleKey role in Accounting Roles before clearing this cheque.',
+    );
+  }
+  final account = await _accountSnapshot(database, accountId);
+  if (!account.isActive || !account.isPostable) {
+    throw StateError(
+      'The configured $roleKey cheque settlement account is inactive or not postable.',
+    );
+  }
+  return account.id;
+}
+
+Future<void> reverseChequeSettlement({
+  required String chequeId,
+  String reason = '',
+  String actor = '',
+}) async {
+  if (!isAvailable) return;
+  var reversed = false;
+  final db = _db;
+  await db.transaction(() async {
+    final cheque = await db.customSelect(
+      "SELECT settlement_entry_id, store_id, branch_id FROM cheques "
+      "WHERE id = ? AND status = 'cleared' LIMIT 1",
+      variables: <Variable<Object>>[Variable<String>(chequeId)],
+    ).getSingleOrNull();
+    if (cheque == null) return;
+    final settlementEntryId =
+        cheque.data['settlement_entry_id']?.toString().trim() ?? '';
+    if (settlementEntryId.isEmpty) {
+      throw StateError('This cleared cheque has no linked settlement journal.');
+    }
+    final branchId = cheque.data['branch_id']?.toString() ?? '';
+    await _assertDateNotInClosedPeriod(DateTime.now(), branchId, database: db);
+    final original = await db.customSelect(
+      "SELECT id FROM journal_entries WHERE id = ? "
+      "AND reference_type = 'cheque_settlement' AND reference_id = ? "
+      "AND status = 'posted' AND deleted_at = '' LIMIT 1",
+      variables: <Variable<Object>>[
+        Variable<String>(settlementEntryId),
+        Variable<String>(chequeId),
+      ],
+    ).getSingleOrNull();
+    if (original == null) {
+      throw StateError('The linked cheque settlement journal is not active.');
+    }
+    await reverseEntryForReference(
+      referenceType: 'cheque_settlement',
+      referenceId: chequeId,
+      reason: reason,
+      createdBy: actor,
+      adjustCashLocationBalance: false,
+      notifyChange: false,
+      withinExistingTransaction: true,
+    );
+    final reversal = await db.customSelect(
+      "SELECT id FROM journal_entries WHERE reversed_entry_id = ? "
+      "AND status = 'posted' AND deleted_at = '' LIMIT 1",
+      variables: <Variable<Object>>[
+        Variable<String>(settlementEntryId),
+      ],
+    ).getSingleOrNull();
+    if (reversal == null) {
+      throw StateError('Cheque settlement reversal was not recorded.');
+    }
+    final updated = await db.customUpdate(
+      "UPDATE cheques SET status = 'pending', updated_at = ? "
+      "WHERE id = ? AND status = 'cleared' AND settlement_entry_id = ?",
+      variables: <Variable<Object>>[
+        Variable<String>(DateTime.now().toUtc().toIso8601String()),
+        Variable<String>(chequeId),
+        Variable<String>(settlementEntryId),
+      ],
+    );
+    if (updated != 1) {
+      throw StateError('Cheque status changed during settlement reversal.');
+    }
+    await _writeAuditLogInTransaction(
+      db,
+      action: 'reverse_cheque_settlement',
+      entityType: 'cheque',
+      entityId: chequeId,
+      referenceType: 'cheque_settlement',
+      referenceId: chequeId,
+      details: reason,
+      createdBy: actor,
+      storeId: cheque.data['store_id']?.toString() ?? '',
+      branchId: branchId,
+      createdAt: DateTime.now().toUtc().toIso8601String(),
+    );
+    reversed = true;
+  });
+  if (reversed) _notifyMutation();
 }
 
 Future<void> bounceCheque(

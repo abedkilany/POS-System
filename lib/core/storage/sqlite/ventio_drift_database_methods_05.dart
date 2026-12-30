@@ -807,6 +807,16 @@ extension VentioDriftDatabaseMethods5 on VentioDriftDatabase {
         'CREATE INDEX IF NOT EXISTS idx_cheques_status_due ON cheques(status, due_date);');
     await customStatement(
         'CREATE INDEX IF NOT EXISTS idx_cheques_party ON cheques(party_type, party_id);');
+    await _addColumnIfMissing(
+      'cheques',
+      'journal_entry_id',
+      "TEXT NOT NULL DEFAULT ''",
+    );
+    await _addColumnIfMissing(
+      'cheques',
+      'settlement_entry_id',
+      "TEXT NOT NULL DEFAULT ''",
+    );
 
     await customStatement(r'''
       CREATE TABLE IF NOT EXISTS accounting_periods (

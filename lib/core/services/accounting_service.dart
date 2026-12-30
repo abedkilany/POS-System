@@ -946,6 +946,16 @@ class AccountingService {
   static Future<void> settleCheque(
           {required String chequeId, String settledBy = ''}) =>
       impl.settleCheque(chequeId: chequeId, settledBy: settledBy);
+  static Future<void> reverseChequeSettlement({
+    required String chequeId,
+    String reason = '',
+    String actor = '',
+  }) =>
+      impl.reverseChequeSettlement(
+        chequeId: chequeId,
+        reason: reason,
+        actor: actor,
+      );
   static Future<void> bounceCheque(
           {required String chequeId, String reason = '', String actor = ''}) =>
       impl.bounceCheque(chequeId: chequeId, reason: reason, actor: actor);

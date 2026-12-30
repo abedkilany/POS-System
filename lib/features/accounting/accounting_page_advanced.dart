@@ -357,6 +357,21 @@ class _AdvancedAccountingTabState extends State<_AdvancedAccountingTab> {
                                 )),
                               ),
                             ]
+                          : item.status == 'cleared' &&
+                                  item.referenceId.trim().isNotEmpty
+                              ? [
+                                  TextButton.icon(
+                                    onPressed: () =>
+                                        _reverseChequeSettlement(item),
+                                    icon: const Icon(Icons.undo_outlined),
+                                    label: Text(_accountingUiText(
+                                      context,
+                                      'عكس تسوية الشيك',
+                                      'Reverse settlement',
+                                      'Annuler le règlement',
+                                    )),
+                                  ),
+                                ]
                           : const <Widget>[]
                   : null,
             ),

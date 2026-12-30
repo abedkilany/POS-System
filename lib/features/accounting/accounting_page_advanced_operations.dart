@@ -267,8 +267,71 @@ extension _AdvancedOperations on _AdvancedAccountingTabState {
       ),
     );
     if (confirmed == true) {
-      await AccountingService.settleCheque(chequeId: item.id);
+      try {
+        await AccountingService.settleCheque(
+          chequeId: item.id,
+          settledBy: widget.store.security.activeUser?.fullName ?? '',
+        );
+        if (mounted) _refresh();
+      } catch (error) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(error.toString())),
+          );
+        }
+      }
+    }
+  }
+
+  Future<void> _reverseChequeSettlement(AdvancedAccountingItem item) async {
+    widget.store.security.requirePermission(AppPermission.accountingManage);
+    final tr = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(_accountingUiText(
+          context,
+          'عكس تسوية الشيك',
+          'Reverse cheque settlement',
+          'Annuler le règlement du chèque',
+        )),
+        content: Text(_accountingUiText(
+          context,
+          'سيُرحّل قيد عكسي في الفترة المفتوحة ويعاد الشيك إلى معلق.',
+          'A reversal journal will be posted in the open period and the cheque will return to pending.',
+          'Une écriture d’annulation sera passée dans la période ouverte et le chèque redeviendra en attente.',
+        )),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr.text('cancel')),
+          ),
+          FilledButton.tonal(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(_accountingUiText(
+              context,
+              'عكس',
+              'Reverse',
+              'Annuler',
+            )),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await AccountingService.reverseChequeSettlement(
+        chequeId: item.id,
+        reason: 'Cheque settlement reversal',
+        actor: widget.store.security.activeUser?.fullName ?? '',
+      );
       if (mounted) _refresh();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(error.toString())),
+        );
+      }
     }
   }
 
