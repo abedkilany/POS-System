@@ -2637,6 +2637,7 @@
   "entity_type": "Entity type",
   "all_entities": "All entities",
   "delete_old_non_important_logs": "Delete old non-important logs",
+  "clear_non_important_technical_logs": "Clear ordinary technical logs (important logs and audit history are retained)",
   "clear_all_technical_logs": "Clear all technical logs",
   "clear_audit_logs": "Clear audit logs",
   "no_technical_logs_found": "No technical logs found.",

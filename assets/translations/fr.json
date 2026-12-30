@@ -2631,6 +2631,7 @@
   "entity_type": "Type d'entité",
   "all_entities": "Toutes les entités",
   "delete_old_non_important_logs": "Supprimer les anciens journaux non importants",
+  "clear_non_important_technical_logs": "Effacer les journaux techniques ordinaires (les journaux importants et l’audit sont conservés)",
   "clear_all_technical_logs": "Effacer tous les journaux techniques",
   "clear_audit_logs": "Effacer les journaux d'audit",
   "no_technical_logs_found": "Aucun journal technique trouvé.",

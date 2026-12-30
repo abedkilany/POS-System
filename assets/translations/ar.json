@@ -2637,6 +2637,7 @@
   "entity_type": "نوع السجل",
   "all_entities": "جميع الأنواع",
   "delete_old_non_important_logs": "حذف السجلات القديمة غير المهمة",
+  "clear_non_important_technical_logs": "مسح السجلات التقنية العادية (مع الاحتفاظ بالسجلات المهمة وسجل التدقيق)",
   "clear_all_technical_logs": "مسح جميع السجلات التقنية",
   "clear_audit_logs": "مسح سجلات التدقيق",
   "no_technical_logs_found": "لم يتم العثور على سجلات تقنية.",
