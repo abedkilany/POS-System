@@ -17,7 +17,12 @@ void main() {
     'AUX-012.sync / AUX-013.retry_idempotency: archive preserves local sync state and checkpoint replay is stable',
     () async {
       final root = await Directory.systemTemp.createTemp('r18-a05-archive-');
-      final fixture = await M03Fixture.open();
+      final databaseFile = File('${root.path}/checkpoint.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = await M03Fixture.open(
+        file: databaseFile,
+        secureStorageValues: secureValues,
+      );
       addTearDown(() async {
         await fixture.close();
         if (await root.exists()) await root.delete(recursive: true);
@@ -116,6 +121,28 @@ void main() {
         'SELECT COUNT(*) AS row_count FROM sync_queue',
       ).getSingle();
       expect(syncRows.read<int>('row_count'), queuedBefore.read<int>('row_count'));
+
+      final firstPath = first.path;
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: databaseFile,
+        secureStorageValues: secureValues,
+      );
+      final afterReopen = await DisasterRecoveryService(fixture.store)
+          .createVerifiedCheckpoint(operationId: firstIntent);
+      expect(afterReopen.path, firstPath);
+      final reopenedCheckpoints = await Directory(
+        '${root.path}${Platform.pathSeparator}Recovery checkpoints',
+      )
+          .list(followLinks: false)
+          .where((entry) => entry is File && entry.path.endsWith('.vtb'))
+          .toList();
+      expect(reopenedCheckpoints, hasLength(2));
+      final reopenedAuditCount = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM audit_logs "
+        "WHERE action = 'recovery_checkpoint_created'",
+      ).getSingle();
+      expect(reopenedAuditCount.read<int>('row_count'), 2);
     },
   );
 }
