@@ -365,8 +365,8 @@ extension _OrganizationActions on SettingsPage {
                               final file = picked.files.single;
                               final bytes = file.bytes;
                               const maxLogoBytes = 2 * 1024 * 1024;
-                              switch (validateOrganizationLogoByteLength(
-                                bytes?.length,
+                              switch (await validateOrganizationLogoImage(
+                                bytes,
                                 maxBytes: maxLogoBytes,
                               )) {
                                 case OrganizationLogoInputValidation.unavailable:
@@ -377,6 +377,15 @@ extension _OrganizationActions on SettingsPage {
                                       .showSnackBar(
                                     SnackBar(
                                       content: Text(tr.text('logo_too_large')),
+                                    ),
+                                  );
+                                  return;
+                                case OrganizationLogoInputValidation.invalidImage:
+                                  if (!dialogContext.mounted) return;
+                                  ScaffoldMessenger.of(dialogContext)
+                                      .showSnackBar(
+                                    SnackBar(
+                                      content: Text(tr.text('save_failed')),
                                     ),
                                   );
                                   return;
