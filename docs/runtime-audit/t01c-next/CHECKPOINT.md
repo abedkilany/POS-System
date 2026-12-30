@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 31
+
+**3,392 / 3,426 applicable accepted as static evidence (99.0076%). 34 open (21 PARTIAL, 13 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH31.csv), [open routing](R18_OPEN_ROUTING_BATCH31.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- Central implementation adds a linked forward correction for closed-period manual journals. Manufacturing-cost outbox changes are pending independent witness review.
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 central resumption — Batch 30
 
 **3,391 / 3,426 applicable accepted as static evidence (98.9784%). 35 open (22 PARTIAL, 13 MISSING).** Execution remains `NOT_RUN`.

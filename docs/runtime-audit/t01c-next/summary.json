@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3391,
-    "PARTIAL": 22,
+    "ACCEPTED_NOT_RUN": 3392,
+    "PARTIAL": 21,
     "MISSING": 13,
     "NOT_APPLICABLE_OWNER_APPROVED": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 98.9207,
-  "newly_accepted": 2068,
+  "accepted_percent_after": 98.9498,
+  "newly_accepted": 2069,
   "reopened_or_unanchored": 0,
-  "net_change": 2068,
-  "open_mandatory": 35,
+  "net_change": 2069,
+  "open_mandatory": 34,
   "open_historical_planning": 16,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -44,10 +44,10 @@
   },
   "remaining_by_responsibility": {
     "M02": 11,
-    "M01": 5,
+    "M01": 4,
     "M03": 19
   },
-  "accepted_distinct_witnesses_now": 2190,
+  "accepted_distinct_witnesses_now": 2191,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
@@ -90,9 +90,9 @@
   },
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
-  "activity_verification": "Central review added inventory intent and recovery evidence. ACKs in the selected-restore witness are tied to the served snapshot sequence and cursor.",
-  "round_status": "OPEN / R18 central acceptance batch 30; execution NOT_RUN",
-  "final_checkpoint": "Batch 30 approved 9 scoped static evidence claims and reanchored 2 existing acceptances. 35 applicable gaps remain open. Execution NOT_RUN.",
+  "activity_verification": "Central implementation adds a linked forward correction for closed-period manual journals. Manufacturing-cost outbox changes are pending independent witness review.",
+  "round_status": "OPEN / R18 central acceptance batch 31; execution NOT_RUN",
+  "final_checkpoint": "Batch 31 approved 1 scoped static evidence claims and reanchored 0 existing acceptances. 34 applicable gaps remain open. Execution NOT_RUN.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -121,11 +121,11 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 894,
-        "PARTIAL": 2,
+        "ACCEPTED_NOT_RUN": 895,
+        "PARTIAL": 1,
         "MISSING": 3,
         "BLOCKED": 0,
-        "open": 5,
+        "open": 4,
         "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M03": {
@@ -187,7 +187,7 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 27,
+      "UNRESOLVED": 26,
       "IMPLEMENTATION_DEFECT": 3,
       "ENVIRONMENT": 1,
       "FUNCTIONAL_DECISION": 3,
@@ -568,7 +568,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 98.9784,
+  "accepted_percent_applicable": 99.0076,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -799,5 +799,17 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH30.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH30.csv"
+  },
+  "central_review_batch31": {
+    "acceptance_baseline": "d26f52020c96901ff2e911d39191594ed92a134f",
+    "accepted": 1,
+    "accepted_ids": [
+      "ACC-014.reversal"
+    ],
+    "reanchored_ids": [],
+    "remaining_open": 34,
+    "execution": "NOT_RUN",
+    "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH31.csv",
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH31.csv"
   }
 }
