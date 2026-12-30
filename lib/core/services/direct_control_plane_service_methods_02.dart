@@ -500,6 +500,8 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       final hostDeviceId =
           (claim['hostDeviceId'] ?? claim['host_device_id'] ?? store.sync.deviceId)
               .toString();
+      final claimedHostDeviceId =
+          hostDeviceId.isEmpty ? previousIdentity.deviceId : hostDeviceId;
       final controlPlaneTenantId =
           (claim['controlPlaneTenantId'] ?? claim['direct_tenant_id'] ?? '')
               .toString();
@@ -508,7 +510,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       if (saved['stage'] == 'snapshot_applied') {
         if (previousIdentity.storeId != cleanStoreId ||
             previousIdentity.branchId != recoveredBranchId ||
-            previousIdentity.hostDeviceId != hostDeviceId ||
+            previousIdentity.hostDeviceId != claimedHostDeviceId ||
             !previousIdentity.isHost) {
           throw StateError('The recovered snapshot receipt is outside this identity.');
         }
@@ -518,7 +520,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         final claimedIdentity = previousIdentity.copyWith(
           storeId: cleanStoreId,
           branchId: recoveredBranchId,
-          hostDeviceId: hostDeviceId.isEmpty ? previousIdentity.deviceId : hostDeviceId,
+          hostDeviceId: claimedHostDeviceId,
           deviceToken: deviceToken.isEmpty ? previousIdentity.deviceToken : deviceToken,
           controlPlaneTenantId: controlPlaneTenantId.isEmpty
               ? previousIdentity.controlPlaneTenantId
