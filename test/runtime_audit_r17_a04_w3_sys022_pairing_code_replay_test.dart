@@ -121,7 +121,7 @@ void main() {
       );
       expect(createAction, contains('UnifiedSyncFactory.directEngine(widget.store)'));
       expect(createAction, contains('requestId: requestId'));
-      expect(createAction, contains("'direct_pairing_create_intent_v1'"));
+      expect(settingsActions, contains("'direct_pairing_create_intent_v1'"));
     },
   );
 
@@ -171,11 +171,15 @@ void main() {
 
       final ambiguous = await pairingService.createPairingCode(settings);
       expect(ambiguous.ok, isFalse);
+      final firstIntent = (jsonDecode(requests[0].body)
+          as Map<String, dynamic>)['requestId'];
+      expect(
+        LocalDatabaseService.getString('direct_pairing_create_intent_v1'),
+        firstIntent,
+      );
       final retry = await pairingService.createPairingCode(settings);
       expect(retry.ok, isTrue);
       expect(requests[0].body, isNot(requests[1].body));
-      final firstIntent =
-          (jsonDecode(requests[0].body) as Map<String, dynamic>)['requestId'];
       final retriedIntent =
           (jsonDecode(requests[1].body) as Map<String, dynamic>)['requestId'];
       expect(retriedIntent, firstIntent);
