@@ -21,6 +21,7 @@ class SyncMonitoringSection extends StatefulWidget {
 class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
   Future<_DirectMonitoringSnapshot>? _directMonitoringFuture;
   StreamSubscription<SyncPeerLiveEvent>? _liveSubscription;
+  bool _directRegistryWriteFailed = false;
 
   ApplicationSession get store => widget.store;
   DirectControlPlaneService get _controlPlaneService =>
@@ -88,7 +89,13 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
     );
     final devices = result.devices;
     if (result.readSucceeded) {
-      await _adoptDirectRegistryDevices(devices);
+      try {
+        await _adoptDirectRegistryDevices(devices);
+      } catch (_) {
+        if (mounted) setState(() => _directRegistryWriteFailed = true);
+        rethrow;
+      }
+      if (mounted) setState(() => _directRegistryWriteFailed = false);
     }
     return _DirectMonitoringSnapshot(
       devices: devices,
@@ -375,6 +382,16 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
               controlPlaneSettings: controlPlaneSettings,
               onRefresh: _refresh,
             ),
+          if (_directRegistryWriteFailed && isHost) ...[
+            const SizedBox(height: 8),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                'Device registry update failed. Refresh to retry.',
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           _SyncTraceDiagnosticsPanel(store: store),
         ],
