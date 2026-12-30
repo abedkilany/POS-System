@@ -1,0 +1,55 @@
+{
+  "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
+  "execution": "NOT_RUN",
+  "accepted": [
+    {
+      "requirement_id": "AUX-067.failure_atomicity",
+      "manager": "M03",
+      "head": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
+      "witness_ref": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
+      "test_path": "test/runtime_audit_r17_a04_w3_aux067_listener_failure_atomicity_test.dart",
+      "selector": "R17-A04-W3-03 AUX-067 Direct listener retry preserves Host state across the failed start",
+      "reason": "The adapter requests the real loopback ICE endpoint, receives a 500, schedules its two-second retry and reconnects. The witness compares durable products, identity and sync tables before failure and after recovery. WebRTC negotiation is outside this scoped check. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Scoped static review only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 44,
+      "end_line": 44,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "739212eda3e88f6b52ed4ab526be0f580e3a6ca7c3b14d50527cc77552072dd9"
+    },
+    {
+      "requirement_id": "SYS-005.physical_reads_writes",
+      "manager": "M03",
+      "head": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
+      "witness_ref": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
+      "test_path": "test/runtime_audit_t01c_r17_a05_w2_sys005_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-R17-A05-W2-SYS005-PHYS-01 Direct recovery writes identity and product rows visible through independent SQLite reads",
+      "reason": "The recovery service receives a controlled claim and relay snapshot. Independent SQLite queries inspect identity, its mirror, API URL, cleared cursor and product payload against the recovered state. External provider delivery is simulated. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Scoped static review only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 297,
+      "end_line": 297,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "35a7127dc16c3ec1fc9e4ccce72068d6d10f6653369a1d5e292faf51861d9d87"
+    },
+    {
+      "requirement_id": "SYS-005.restart",
+      "manager": "M03",
+      "head": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
+      "witness_ref": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
+      "test_path": "test/runtime_audit_t01c_r17_a05_w2_sys005_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-R17-A05-W2-SYS005-RESTART-01 recovered identity and product survive reopening the same SQLite file",
+      "reason": "After controlled Direct recovery, the witness flushes writes, closes the database, opens the same SQLite file and initializes a new AppStore. It checks identity and product in both SQLite and the reopened store. OS process restart is not claimed. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Scoped static review only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 539,
+      "end_line": 539,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "35a7127dc16c3ec1fc9e4ccce72068d6d10f6653369a1d5e292faf51861d9d87"
+    }
+  ],
+  "remaining_open": 212
+}

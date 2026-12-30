@@ -1,3 +1,13 @@
+# CURRENT RESUME — R17 / batch 26 (2026-12-30)
+
+**3428 indexed pairs / 3214 ACCEPTED_NOT_RUN (93.7573% original; 93.8120% applicable) / 2 owner-approved non-applicable / 212 open (114 PARTIAL, 98 MISSING).** T01c remains OPEN. All execution NOT_RUN.
+
+- [Batch 26 decisions](CENTRAL_ACCEPTANCE_BATCH_26_2026-12-30.json), [per-key dispositions](r17/R17_CENTRAL_TRIAGE_BATCH26.csv), [review](R17_CENTRAL_REVIEW_BATCH26.md), [routing](R17_OPEN_ROUTING_BATCH26.csv).
+- Remaining M01 59, M02 51, M03 102. Review completed for the previous 215-key queue, with 3 scoped static acceptances. Remaining evidence and implementation dependencies are open.
+- No tests, Analyzer, build, app, Actions, PR or main merge. No active worker state is asserted.
+
+---
+
 # CURRENT RESUME — R17 / batch 23 (2026-12-30)
 
 **3428 indexed pairs / 3173 ACCEPTED_NOT_RUN (92.5613% original; 92.6153% applicable) / 2 owner-approved non-applicable / 253 open (151 PARTIAL, 102 MISSING, 0 BLOCKED).** T01c OPEN. All execution NOT_RUN.
