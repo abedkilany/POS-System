@@ -113,6 +113,26 @@ void main() {
       expect(permanentDelete.indexOf('if (!result.ok)'),
           lessThan(permanentDelete.indexOf('_permanentlyDeleteDeviceRecord(')));
     }
+
+    // Pin the actual Settings caller to the shared monitoring widget and the
+    // active refresh method. The retired repair method is not part of this
+    // mounted route; its existing service witness below covers the rejected
+    // configured-authority call and durable no-mutation readback.
+    final settingsSections = readDartLibrarySource(
+      'lib/features/settings/settings_page_sections.dart',
+    );
+    final syncCards = _method(
+      'lib/features/settings/settings_page_sections.dart',
+      'List<Widget> _syncCards(',
+    );
+    expect(settingsSections, contains('SyncMonitoringSection(store: store)'));
+    expect(syncCards, contains('SyncMonitoringSection(store: store)'));
+    final activeRefresh = _method(
+      'lib/features/shared/sync_monitoring_section_split_01.dart',
+      'void _refreshDirectDevices()',
+    );
+    expect(activeRefresh, contains('_loadAndAdoptDirectDevices(controlPlaneSettings)'));
+    expect(activeRefresh, isNot(contains('repairLegacyDirectDeviceLinks(')));
   });
 
   test('registry adoption is host and permission scoped, staged, and serialized', () {
