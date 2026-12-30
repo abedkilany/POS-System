@@ -8,6 +8,8 @@ import '../../models/sale.dart';
 import '../../models/user_role.dart';
 import '../../models/print_settings.dart';
 import '../../core/services/simple_report_pdf_service.dart';
+import '../../core/services/print_intent_receipt_service.dart';
+import '../../core/services/print_service.dart';
 
 class DeliveryNotesPage extends StatefulWidget {
   const DeliveryNotesPage({super.key, required this.store});
@@ -158,25 +160,88 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
     if (confirm == true) await widget.store.commerce.deleteDeliveryNote(note.id);
   }
 
-  Future<void> _printNote(DeliveryNote note) async {
+  Future<void> _printNote(DeliveryNote note, {bool freshIntent = false}) async {
     if (!mounted || _printingNoteIds.contains(note.id)) return;
     setState(() => _printingNoteIds.add(note.id));
     try {
       final tr = AppLocalizations.of(context);
-      await SimpleReportPdfService.printReport(
+      final identity = widget.store.runtime.identity;
+      final scope = <String, String>{
+        'storeId': identity.storeId.trim(),
+        'branchId': identity.branchId.trim(),
+        'deviceId': identity.deviceId.trim(),
+        'actorId': widget.store.security.activeUser?.id.trim().isNotEmpty == true
+            ? widget.store.security.activeUser!.id.trim()
+            : identity.deviceId.trim(),
+        'documentKey': PrintDocumentKeys.deliveryNote,
+        'action': 'print_delivery_note',
+        'documentId': note.id,
+      };
+      final lines = <String>[
+        '${tr.text('customer')}: ${note.customerName}',
+        '${tr.text('invoice')}: ${note.invoiceNo}',
+        '${tr.text('status')}: ${_statusLabel(tr, note.status)}',
+        ...note.items.map((item) =>
+            '${item.productName} • ${item.quantity} ${item.unitName}'.trim()),
+      ];
+      final fingerprint = PrintIntentReceiptService.fingerprintFor(
+        <String, Object?>{
+          'noteId': note.id,
+          'deliveryNo': note.deliveryNo,
+          'invoiceNo': note.invoiceNo,
+          'customerName': note.customerName,
+          'status': note.status,
+          'date': note.date.toUtc().toIso8601String(),
+          'items': note.items
+              .map((item) => <String, Object?>{
+                    'productId': item.productId,
+                    'name': item.productName,
+                    'quantity': item.quantity,
+                    'unitName': item.unitName,
+                    'unitPrice': item.unitPrice,
+                  })
+              .toList(growable: false),
+          'profile': widget.store.runtime.profile.toJson(),
+          'locale': tr.locale.languageCode,
+        },
+      );
+      final requestId = await PrintIntentReceiptService.requestId(
+        scope: scope,
+        fingerprint: fingerprint,
+        freshIntent: freshIntent,
+      );
+      final outcome = await SimpleReportPdfService.printReportWithIntent(
+        scope: scope,
+        requestId: requestId,
+        fingerprint: fingerprint,
         context: context,
         profile: widget.store.runtime.profile,
         documentKey: PrintDocumentKeys.deliveryNote,
         title: '${tr.text('delivery_note')} ${note.deliveryNo}',
         arabic: tr.locale.languageCode == 'ar',
-        lines: [
-          '${tr.text('customer')}: ${note.customerName}',
-          '${tr.text('invoice')}: ${note.invoiceNo}',
-          '${tr.text('status')}: ${_statusLabel(tr, note.status)}',
-          ...note.items.map((item) =>
-              '${item.productName} • ${item.quantity} ${item.unitName}'.trim()),
-        ],
+        lines: lines,
       );
+      if (!mounted || outcome == PrintDispatchOutcome.accepted) return;
+      final message = outcome == PrintDispatchOutcome.unknown
+          ? 'The delivery note may have printed. Choose Reprint to send a new request.'
+          : 'The delivery note did not start printing. Try again to retry this request.';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          action: outcome == PrintDispatchOutcome.unknown
+              ? SnackBarAction(
+                  label: 'Reprint',
+                  onPressed: () => _printNote(note, freshIntent: true),
+                )
+              : null,
+        ),
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Delivery note print request failed: $error')),
+        );
+      }
     } finally {
       if (mounted) {
         setState(() => _printingNoteIds.remove(note.id));
