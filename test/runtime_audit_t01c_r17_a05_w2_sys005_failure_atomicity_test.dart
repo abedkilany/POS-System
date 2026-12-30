@@ -728,7 +728,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-R17-A05-W2-SYS005-RETRY-01 replaying identical Direct recovery repeats remote effects and leaves one coherent local state',
+    'AUD-T01C-R17-A05-W2-SYS005-RETRY-01 resumes Host publication without applying another snapshot',
     () async {
       final directory = await Directory.systemTemp.createTemp(
         'audit-r17-a05-sys005-retry-',
