@@ -142,7 +142,9 @@ class WindowsReleaseCatalogService {
     final uri = Uri.base.resolveUri(parsed);
     if (!const <String>{'http', 'https'}.contains(uri.scheme.toLowerCase()) ||
         uri.host.isEmpty ||
-        uri.userInfo.isNotEmpty) {
+        uri.userInfo.isNotEmpty ||
+        uri.pathSegments.isEmpty ||
+        !uri.pathSegments.last.toLowerCase().endsWith('.exe')) {
       return WindowsReleaseDispatch.rejected;
     }
     final handler = dispatch;

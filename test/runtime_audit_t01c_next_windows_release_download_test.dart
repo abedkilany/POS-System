@@ -1,8 +1,65 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/windows_release_catalog.dart';
+import 'package:ventio/features/maintenance/maintenance_page.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart' as m03;
+
+class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
+  int dispatches = 0;
+
+  @override
+  Future<List<WindowsReleaseItem>> fetchReleases() async =>
+      const <WindowsReleaseItem>[
+        WindowsReleaseItem(
+          name: 'VentioSetup-audit.exe',
+          url: 'https://downloads.example.test/VentioSetup-audit.exe',
+        ),
+      ];
+
+  @override
+  WindowsReleaseDispatch download(WindowsReleaseItem item) {
+    dispatches++;
+    return WindowsReleaseDispatch.accepted;
+  }
+}
 
 void main() {
+  testWidgets(
+    'AUX-035 authorized Maintenance selection reaches the injected handoff once',
+    (tester) async {
+      m03.m03UseWideView(tester);
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      final catalog = _MountedReleaseCatalog();
+      await tester.pumpWidget(
+        m03.m03App(
+          MaintenancePage(store: fixture.store, releaseCatalog: catalog),
+        ),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(MaintenancePage)),
+      );
+      final picker = find.widgetWithText(
+        OutlinedButton,
+        tr.text('windows_installer_versions'),
+      );
+      expect(tester.widget<OutlinedButton>(picker).onPressed, isNotNull);
+      await tester.tap(picker);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final itemButton = find.widgetWithText(
+        FilledButton,
+        tr.text('download'),
+      );
+      await tester.tap(itemButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(catalog.dispatches, 1);
+    },
+  );
+
   test('AUX-035 web release handoff validates before the browser boundary', () {
     final source = File(
       'lib/core/services/windows_release_catalog_web.dart',
@@ -11,6 +68,7 @@ void main() {
     expect(download, contains("endsWith('.exe')"));
     expect(download, contains("{'http', 'https'}"));
     expect(download, contains('uri.userInfo.isNotEmpty'));
+    expect(download, contains("uri.pathSegments.last.toLowerCase().endsWith('.exe')"));
     expect(download.indexOf('WindowsReleaseDispatch.rejected'),
         lessThan(download.indexOf('final handler = dispatch')));
     expect(download, contains('handler(uri, filename)'));
@@ -29,6 +87,20 @@ void main() {
     expect(page, contains('final WindowsReleaseCatalogService? releaseCatalog'));
     expect(handler, contains('widget.releaseCatalog ?? WindowsReleaseCatalogService()'));
     expect(handler, contains('releaseCatalog.fetchReleases()'));
+    expect(handler, contains('releaseCatalog.download(item)'));
+    expect(handler, contains('AppPermission.maintenanceManage'));
+    expect(handler, contains('_canDispatchWindowsRelease()'));
+  });
+
+  test('AUX-035 Maintenance allows and rechecks the authorized dispatch route', () {
+    final page = File(
+      'lib/features/maintenance/maintenance_page_split_01.dart',
+    ).readAsStringSync();
+    final handler = File(
+      'lib/features/maintenance/maintenance_page_split_02.dart',
+    ).readAsStringSync();
+    expect(page, contains('final WindowsReleaseCatalogService? releaseCatalog'));
+    expect(handler, contains('widget.store.security.canManageMaintenance'));
     expect(handler, contains('releaseCatalog.download(item)'));
   });
 
