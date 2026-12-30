@@ -79,7 +79,7 @@ class DirectHostSyncEndpoint {
       case 'direct_client_ack':
         return _handleAck(payload);
       case 'direct_client_snapshot_manifest':
-        return _handleSnapshotManifest();
+        return _handleSnapshotManifest(payload);
       case 'direct_client_snapshot_chunk':
         return _handleSnapshotChunk(payload);
       default:
@@ -87,7 +87,34 @@ class DirectHostSyncEndpoint {
     }
   }
 
-  Future<Map<String, dynamic>> _handleSnapshotManifest() async {
+  static const issuedSnapshotKeyPrefix = 'direct_snapshot_issued_v1_';
+
+  bool _isAuthenticatedSnapshotPeer(String deviceId) {
+    final identity = store.runtime.identity;
+    return identity.isHost && deviceId.isNotEmpty &&
+        authenticatedDeviceId == deviceId &&
+        authorization?.storeId == identity.storeId &&
+        authorization?.branchId == identity.branchId &&
+        authorization?.storeEpoch == identity.storeEpoch;
+  }
+
+  String _issuedSnapshotKey(String deviceId) {
+    final identity = store.runtime.identity;
+    final scope = base64Url.encode(utf8.encode(jsonEncode([
+      identity.storeId, identity.branchId, identity.storeEpoch,
+      identity.deviceId, deviceId,
+    ])));
+    return '$issuedSnapshotKeyPrefix$scope';
+  }
+
+  Future<Map<String, dynamic>> _handleSnapshotManifest(
+      Map<String, dynamic> payload) async {
+    final deviceId = payload['deviceId']?.toString().trim() ?? '';
+    if (authenticatedDeviceId != null && !_isAuthenticatedSnapshotPeer(deviceId)) {
+      throw StateError('Direct snapshot is outside the authenticated peer scope.');
+    }
+    final receiptKey = _isAuthenticatedSnapshotPeer(deviceId)
+        ? _issuedSnapshotKey(deviceId) : null;
     final currentSequence = store.sync.latestStoredAuthoritativeSequence;
     if (_snapshotChunks == null || _snapshotSequence != currentSequence) {
       final chunks = await store.sync.exportSnapshotChunks(
@@ -102,23 +129,47 @@ class DirectHostSyncEndpoint {
       _snapshotSequence = currentSequence;
     }
     final chunks = _snapshotChunks!;
+    if (receiptKey != null) {
+      if (!_isAuthenticatedSnapshotPeer(deviceId) ||
+          receiptKey != _issuedSnapshotKey(deviceId) || chunks.isEmpty) {
+        throw StateError('Direct snapshot scope changed during export.');
+      }
+      final snapshotJson = jsonEncode(store.sync.snapshotPayloadFromChunks(chunks));
+      final cursor = store.sync.snapshotGeneratedAtFromJson(snapshotJson);
+      final sequence = store.sync.snapshotGeneratedSequenceFromJson(snapshotJson);
+      final jobId = chunks.first['jobId']?.toString() ?? '';
+      if (jobId.isEmpty) throw StateError('Direct snapshot job is missing.');
+      // Persist before handing the manifest to the peer. One current issued
+      // generation per authenticated peer survives a connection/process restart.
+      await LocalDatabaseService.setString(receiptKey, jsonEncode({
+        'jobId': jobId, 'cursor': cursor.toIso8601String(), 'sequence': sequence,
+      }));
+    }
     return {
       'totalChunks': chunks.length,
       'jobId': chunks.isEmpty ? '' : chunks.first['jobId'],
       'generatedAt': chunks.isEmpty ? '' : chunks.first['generatedAt'],
       'snapshotKind': 'full_store',
+      if (receiptKey != null) 'snapshotAckContract': 1,
     };
   }
 
   Future<Map<String, dynamic>> _handleSnapshotChunk(
     Map<String, dynamic> payload,
   ) async {
+    final deviceId = payload['deviceId']?.toString().trim() ?? '';
+    if (authenticatedDeviceId != null && !_isAuthenticatedSnapshotPeer(deviceId)) {
+      throw StateError('Direct snapshot chunk is outside the authenticated peer scope.');
+    }
     final index = int.tryParse(payload['index']?.toString() ?? '') ?? -1;
     final chunks = _snapshotChunks;
     if (chunks == null) {
       throw StateError('Direct snapshot manifest must be requested first.');
     }
     final requestedJobId = payload['jobId']?.toString();
+    if (authenticatedDeviceId != null && (requestedJobId == null || requestedJobId.isEmpty)) {
+      throw StateError('Direct snapshot chunk requires the issued job ID.');
+    }
     final currentJobId =
         chunks.isEmpty ? '' : chunks.first['jobId']?.toString();
     if (requestedJobId != null && requestedJobId != currentJobId) {
@@ -309,6 +360,25 @@ class DirectHostSyncEndpoint {
     final ackCursor = DateTime.tryParse(
       payload['ackCursor']?.toString() ?? '',
     );
+    final snapshotJobId = payload['snapshotJobId']?.toString().trim() ?? '';
+    if (snapshotJobId.isNotEmpty) {
+      if (!_isAuthenticatedSnapshotPeer(deviceId)) {
+        throw StateError('Direct snapshot ACK is outside the authenticated peer scope.');
+      }
+      final raw = LocalDatabaseService.getString(_issuedSnapshotKey(deviceId));
+      if (raw == null || raw.isEmpty) {
+        throw StateError('Direct snapshot ACK has no issued Host manifest.');
+      }
+      final issued = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      final issuedCursor = DateTime.tryParse(issued['cursor']?.toString() ?? '');
+      if (issued['jobId'] != snapshotJobId || issued['sequence'] != appliedSequence ||
+          issued['sequence'] != ackSequence || issuedCursor == null ||
+          appliedCursor == null || ackCursor == null ||
+          !appliedCursor.isAtSameMomentAs(issuedCursor) ||
+          !ackCursor.isAtSameMomentAs(issuedCursor)) {
+        throw StateError('Direct snapshot ACK does not match the issued manifest.');
+      }
+    }
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] host ack received device=$deviceId appliedSequence=$appliedSequence ackSequence=$ackSequence');
     if (deviceId.isNotEmpty) {
@@ -334,6 +404,7 @@ class DirectHostSyncEndpoint {
     return {
       'appliedSequence': appliedSequence,
       'ackSequence': ackSequence,
+      if (snapshotJobId.isNotEmpty) 'snapshotJobId': snapshotJobId,
       if (warehouseAck != null) 'saleWarehouseEventId': warehouseAck,
     };
   }
@@ -650,6 +721,7 @@ class DirectClientSyncService {
       final marker = <String, dynamic>{
         ..._snapshotAckScope(),
         'jobId': jobId,
+        if (manifest['snapshotAckContract'] == 1) 'snapshotAckContract': 1,
         'cursor': snapshotCursor.toIso8601String(),
         'sequence': snapshotSequence,
       };
@@ -759,6 +831,13 @@ class DirectClientSyncService {
       'appliedSequence': sequence,
       'ackSequence': sequence,
     });
+    if (marker['snapshotAckContract'] == 1) {
+      return response['ok'] == true &&
+          response['snapshotJobId'] == marker['jobId'] &&
+          int.tryParse(response['ackSequence']?.toString() ?? '') == sequence;
+    }
+    // Preserve interoperability with older peers that did not advertise the
+    // exact snapshot ACK contract. Such a receipt is not exact-job evidence.
     return response['ok'] == true &&
         (response['ackSequence'] == null ||
             int.tryParse(response['ackSequence'].toString()) == sequence);

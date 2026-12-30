@@ -93,6 +93,8 @@ extension _AppStoreSplitBackupRecovery on AppStore {
     for (final key in deviceBoundSecrets) {
       entries.remove(key);
     }
+    // Direct Host issuance is bound to a specific device/peer generation.
+    entries.removeWhere((key, _) => key.startsWith('direct_snapshot_issued_v1_'));
 
     final accountCache = entries[AccountAuthCache.key];
     if (accountCache != null && accountCache.trim().isNotEmpty) {
