@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/product.dart';
 
+import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 const _resetProductId = 'r18-a05-reset-atomicity-product';
@@ -31,6 +32,48 @@ Future<Map<String, Object?>> _storedProduct(M03Fixture fixture) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'SYS-008 clear and Host reset routes share the guarded factory-reset boundary',
+    () {
+      final backupActions = File(
+        'lib/features/settings/settings_page_backup.dart',
+      ).readAsStringSync();
+      final settingsActions = File(
+        'lib/features/settings/settings_page_data_actions.dart',
+      ).readAsStringSync();
+      final clearLocal = extractDartMethodSource(
+        backupActions,
+        'static Future<void> clearLocalData(',
+      );
+      final hostReset = extractDartMethodSource(
+        backupActions,
+        'static Future<void> resetBusinessData(',
+      );
+      final settingsReset = extractDartMethodSource(
+        settingsActions,
+        'Future<void> _resetBusinessData(BuildContext context)',
+      );
+
+      for (final route in [clearLocal, hostReset]) {
+        expect(route, contains('requestSensitiveActionAuthorization('));
+        expect(route, contains('SensitiveAction.databaseDestructive'));
+        expect(route, contains('store.recovery.factoryResetLocalDevice()'));
+        expect(route, isNot(contains('store.recovery.resetBusinessData(')));
+      }
+      expect(settingsReset, contains('verifyAdminPassword('));
+      expect(settingsReset, contains('authorizeSensitiveAction('));
+      expect(settingsReset, contains('SensitiveAction.databaseDestructive'));
+      expect(settingsReset, contains('store.recovery.factoryResetLocalDevice()'));
+      expect(settingsReset, isNot(contains('store.recovery.resetBusinessData(')));
+      expect(
+        hostReset.indexOf('requestSensitiveActionAuthorization('),
+        lessThan(hostReset.indexOf('store.recovery.factoryResetLocalDevice()')),
+      );
+      expect(hostReset, contains("hostSafety = 'no_connected_devices'"));
+      expect(hostReset, contains("hostSafety = 'other_host_ready'"));
+    },
+  );
 
   test(
     'SYS-008.failure_atomicity: late local factory reset failure retains identity and business preimages',
