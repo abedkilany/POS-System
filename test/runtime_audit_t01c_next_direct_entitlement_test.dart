@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -8,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/sync_diagnostics_log.dart';
 import 'package:ventio/features/settings/settings_page.dart';
@@ -254,10 +256,171 @@ void main() {
         expect(distinctRequest['requestId'], isNot(requestId));
         expect(distinctRequest['refreshToken'], 'refresh-token-1');
         expect(serverRotations, 2);
+        expect(await AccountAuthCache.loadPendingRefreshRequestId(), isEmpty);
         expect(AccountAuthCache.load()?.accountToken, 'account-token-2');
         expect(AccountAuthCache.load()?.refreshToken, 'refresh-token-2');
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
+      }, () => MockClient(respond));
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-NEXT-AUX-078 overlapping Settings refreshes ignore stale rotated response',
+    (tester) async {
+      m03UseWideView(tester);
+      final databaseFile = File(
+        '${Directory.systemTemp.path}/t01c-entitlement-overlap-${DateTime.now().microsecondsSinceEpoch}.sqlite',
+      );
+      final secure = <String, String>{};
+      final requests = <http.Request>[];
+      final firstRequestEntered = Completer<void>();
+      final releaseOldResponse = Completer<http.Response>();
+      var serverRotations = 0;
+      late M03Fixture fixture;
+
+      http.Response responseForRotation(int rotation) => http.Response(
+            jsonEncode(<String, Object?>{
+              'ok': true,
+              'accountId': 't01c-entitlement-overlap-account',
+              'storeId': 'ST-M03AUDIT',
+              'branchId': 'BR-M03AUDIT',
+              'username': 'owner',
+              'subscriptionStatus': 'active',
+              'directSyncEnabled': true,
+              'adminToken': 'overlap-admin-$rotation',
+              'accountToken': 'overlap-account-$rotation',
+              'refreshToken': 'overlap-refresh-$rotation',
+            }),
+            200,
+            headers: const <String, String>{
+              'content-type': 'application/json',
+            },
+          );
+
+      Future<http.Response> respond(http.Request request) async {
+        requests.add(request);
+        expect(request.url.path, '/api/auth/session');
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        final refreshToken = body['refreshToken'] as String;
+        expect(body['requestId'], isNotEmpty);
+        if (refreshToken == 'overlap-refresh-0') {
+          serverRotations++;
+          if (!firstRequestEntered.isCompleted) {
+            firstRequestEntered.complete();
+          }
+          return releaseOldResponse.future;
+        }
+        if (refreshToken == 'overlap-refresh-1') {
+          serverRotations++;
+          return responseForRotation(2);
+        }
+        throw StateError('Unexpected refresh token in overlapping refresh.');
+      }
+
+      fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secure,
+        ),
+      ))!;
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await fixture.close();
+        if (databaseFile.existsSync()) await databaseFile.delete();
+      });
+
+      await http.runWithClient(() async {
+        await tester.runAsync(() async {
+          await const VpsControlPlaneSettings(
+            enabled: true,
+            apiBaseUrl: 'https://entitlement-overlap.invalid',
+          ).save();
+          await AccountAuthCache.saveStrict(
+            const AccountAuthCache(
+              mode: 'login',
+              accountId: 't01c-entitlement-overlap-account',
+              storeId: 'ST-M03AUDIT',
+              branchId: 'BR-M03AUDIT',
+              subscriptionStatus: 'active',
+              adminToken: 'overlap-admin-0',
+              accountToken: 'overlap-account-0',
+              refreshToken: 'overlap-refresh-0',
+              directSyncEnabled: false,
+            ),
+          );
+        });
+
+        SyncDiagnosticsLog.clear();
+        await _enterSettings(tester, fixture);
+        await tester.runAsync(() => firstRequestEntered.future);
+        final firstBody =
+            jsonDecode(requests.single.body) as Map<String, dynamic>;
+        final firstRequestId = firstBody['requestId'] as String;
+
+        // A second mounted Settings entry for the same token shares the pending
+        // refresh future and does not issue a duplicate server rotation.
+        await _enterSettings(tester, fixture);
+        expect(requests, hasLength(1));
+
+        // Model a newer authorized rotation reaching the durable cache while
+        // the older request response is still in flight. The third Settings
+        // entry submits the new token; its response returns before the old one.
+        await tester.runAsync(() async {
+          await AccountAuthCache.saveStrict(
+            const AccountAuthCache(
+              mode: 'login',
+              accountId: 't01c-entitlement-overlap-account',
+              storeId: 'ST-M03AUDIT',
+              branchId: 'BR-M03AUDIT',
+              subscriptionStatus: 'active',
+              adminToken: 'overlap-admin-1',
+              accountToken: 'overlap-account-1',
+              refreshToken: 'overlap-refresh-1',
+              directSyncEnabled: false,
+            ),
+          );
+        });
+        await _enterSettings(tester, fixture);
+        await _waitFor(
+          tester,
+          () => SyncDiagnosticsLog.lines.value.any(
+            (line) =>
+                line.contains('directPlanAccess:final') &&
+                line.contains('allowed=true'),
+          ),
+        );
+        expect(requests, hasLength(2));
+        final newestBody =
+            jsonDecode(requests.last.body) as Map<String, dynamic>;
+        expect(newestBody['refreshToken'], 'overlap-refresh-1');
+        expect(newestBody['requestId'], isNot(firstRequestId));
+        expect(serverRotations, 2);
+        expect(AccountAuthCache.load()?.accountToken, 'overlap-account-2');
+        expect(AccountAuthCache.load()?.refreshToken, 'overlap-refresh-2');
+        expect(secure[_adminTokenKey], 'overlap-admin-2');
+        expect(secure[_accountTokenKey], 'overlap-account-2');
+        expect(secure[_refreshTokenKey], 'overlap-refresh-2');
+
+        releaseOldResponse.complete(responseForRotation(1));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+        expect(AccountAuthCache.load()?.accountToken, 'overlap-account-2');
+        expect(AccountAuthCache.load()?.refreshToken, 'overlap-refresh-2');
+        expect(secure[_adminTokenKey], 'overlap-admin-2');
+        expect(secure[_accountTokenKey], 'overlap-account-2');
+        expect(secure[_refreshTokenKey], 'overlap-refresh-2');
+        final durableRow = await _cacheRow(fixture);
+        final durableJson = jsonDecode(durableRow['value']! as String)
+            as Map<String, dynamic>;
+        expect(durableJson['directSyncEnabled'], isTrue);
+        expect(durableJson['accountId'], 't01c-entitlement-overlap-account');
+        expect(durableJson['storeId'], 'ST-M03AUDIT');
+        expect(durableJson['branchId'], 'BR-M03AUDIT');
+        expect(durableJson.containsKey('accountToken'), isFalse);
+        expect(durableJson.containsKey('refreshToken'), isFalse);
       }, () => MockClient(respond));
     },
   );
