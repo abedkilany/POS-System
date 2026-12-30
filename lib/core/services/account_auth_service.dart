@@ -840,10 +840,37 @@ class AccountAuthService {
     return _decode(response);
   }
 
+  static String _supportResetIntentKey(String loginName) =>
+      'support_password_reset_intent_v1_'
+      '${sha256.convert(utf8.encode(loginName.trim().toLowerCase()))}';
+
+  static Future<String> pendingSupportPasswordResetIntent(String loginName) async {
+    final key = _supportResetIntentKey(loginName);
+    final saved = LocalDatabaseService.getString(key)?.trim() ?? '';
+    if (saved.isNotEmpty) return saved;
+    final random = Random.secure();
+    final requestId = List.generate(24, (_) => random.nextInt(256))
+        .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
+        .join();
+    await LocalDatabaseService.setString(key, requestId);
+    return requestId;
+  }
+
+  static Future<void> completeSupportPasswordResetIntent({
+    required String loginName,
+    required String requestId,
+  }) async {
+    final key = _supportResetIntentKey(loginName);
+    if (LocalDatabaseService.getString(key) == requestId) {
+      await LocalDatabaseService.deleteString(key);
+    }
+  }
+
   Future<AccountAuthResult> confirmSupportPasswordReset({
     required String loginName,
     required String resetCode,
     required String newPassword,
+    String requestId = '',
   }) async {
     final response = await _client.post(
       _endpoint('/api/auth/password-reset'),
@@ -852,9 +879,22 @@ class AccountAuthService {
         'loginName': loginName.trim().toLowerCase(),
         'resetCode': resetCode.trim().toUpperCase(),
         'newPassword': newPassword,
+        if (requestId.isNotEmpty) 'requestId': requestId,
       }),
     );
-    return _decode(response);
+    final result = _decode(response);
+    if (!result.ok &&
+        requestId.isNotEmpty &&
+        response.statusCode >= 400 &&
+        response.statusCode < 500 &&
+        response.statusCode != 408 &&
+        response.statusCode != 429) {
+      await completeSupportPasswordResetIntent(
+        loginName: loginName,
+        requestId: requestId,
+      );
+    }
+    return result;
   }
 
   Future<void> logout(

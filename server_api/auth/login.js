@@ -22,7 +22,7 @@ function parseLoginName(value) {
 }
 
 
-function verifyPassword(password, encoded) {
+export function verifyPassword(password, encoded) {
   const parts = String(encoded || '').split('$');
   if (parts.length !== 4 || parts[0] !== 'pbkdf2_sha256') return false;
   const iterations = Number(parts[1]);

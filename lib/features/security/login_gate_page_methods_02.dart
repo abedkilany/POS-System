@@ -118,10 +118,14 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
     if (draft == null || !mounted) return;
     setState(() => _loggingIn = true);
     try {
+      final requestId = await AccountAuthService.pendingSupportPasswordResetIntent(
+        draft.loginName,
+      );
       final result = await AccountAuthService().confirmSupportPasswordReset(
         loginName: draft.loginName,
         resetCode: draft.code,
         newPassword: draft.password,
+        requestId: requestId,
       );
       if (!mounted) return;
       if (!result.ok) {
@@ -129,10 +133,26 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
             .showSnackBar(SnackBar(content: Text(result.message)));
         return;
       }
+      final identity = widget.store.runtime.identity;
+      final sameStore = result.storeId.trim().isNotEmpty &&
+          result.storeId.trim().toUpperCase() == identity.storeId.trim().toUpperCase() &&
+          result.branchId.trim().toUpperCase() == identity.branchId.trim().toUpperCase();
       final localUsername = draft.loginName.split('@').first;
-      await widget.store.security.applySupportPasswordResetToLocalUser(
-        username: localUsername,
-        newPassword: draft.password,
+      final applied = sameStore &&
+          await widget.store.security.applySupportPasswordResetToLocalUser(
+            username: localUsername,
+            newPassword: draft.password,
+          );
+      if (!mounted) return;
+      if (!applied) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Online reset confirmed. Sign in to finish local account recovery.'),
+        ));
+        return;
+      }
+      await AccountAuthService.completeSupportPasswordResetIntent(
+        loginName: draft.loginName,
+        requestId: requestId,
       );
       if (!mounted) return;
       _usernameController.text = localUsername;

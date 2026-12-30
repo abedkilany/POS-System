@@ -373,33 +373,36 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
   Future<bool> applySupportPasswordResetToLocalUser({
     required String username,
     required String newPassword,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     final normalized = username.trim().toLowerCase();
     final cleanPassword = newPassword.trim();
     if (normalized.isEmpty || cleanPassword.length < 6) return false;
     final index = _users.indexWhere(
-      (user) =>
-          user.isActive && user.username.trim().toLowerCase() == normalized,
+      (user) => user.isActive && user.username.trim().toLowerCase() == normalized,
     );
     if (index < 0) return false;
     final current = _users[index];
-    _users[index] = current.copyWith(
+    if (await _verifyPasswordAsync(cleanPassword, current.passwordHash)) {
+      return true;
+    }
+
+    final next = current.copyWith(
       passwordHash: await _hashPasswordAsync(cleanPassword),
       updatedAt: DateTime.now(),
     );
     try {
-      await _saveRolesAndUsers();
+      await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+        _users[index] = next;
+        await _saveRolesAndUsers();
+      });
     } catch (_) {
-      // A failed durable write must not leave the in-memory credential ahead
-      // of the stored owner row. The remote reset is already complete at this
-      // point; callers still receive the write error so they can report that
-      // local reconciliation failed without implying remote compensation.
       _users[index] = current;
+      await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
       rethrow;
     }
     notifyListeners();
     return true;
-  }
+  });
 
   Future<bool> verifyAdminPassword(String password) async {
     final user = _activeUser;
