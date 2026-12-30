@@ -11,6 +11,18 @@ import 'package:ventio/models/user_role.dart';
 import 'runtime_audit_t01c_m03_fixture.dart' as m03;
 
 class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
+  _MountedReleaseCatalog({
+    this.releases = const <WindowsReleaseItem>[
+      WindowsReleaseItem(
+        name: 'VentioSetup-audit.exe',
+        url: 'https://downloads.example.test/VentioSetup-audit.exe',
+      ),
+    ],
+    this.result = WindowsReleaseDispatch.accepted,
+  });
+
+  final List<WindowsReleaseItem> releases;
+  final WindowsReleaseDispatch result;
   int fetches = 0;
   int dispatches = 0;
   final dispatchedItems = <WindowsReleaseItem>[];
@@ -18,19 +30,14 @@ class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
   @override
   Future<List<WindowsReleaseItem>> fetchReleases() async {
     fetches++;
-    return const <WindowsReleaseItem>[
-        WindowsReleaseItem(
-          name: 'VentioSetup-audit.exe',
-          url: 'https://downloads.example.test/VentioSetup-audit.exe',
-        ),
-      ];
+    return releases;
   }
 
   @override
   WindowsReleaseDispatch download(WindowsReleaseItem item) {
     dispatches++;
     dispatchedItems.add(item);
-    return WindowsReleaseDispatch.accepted;
+    return result;
   }
 }
 
@@ -162,6 +169,48 @@ void main() {
     },
   );
 
+  testWidgets(
+    'AUX-035 mounted rejected handoff reports no stored success',
+    (tester) async {
+      m03.m03UseWideView(tester);
+      final fixture = await m03.m03OpenWidgetFixture(tester);
+      addTearDown(fixture.close);
+      final catalog = _MountedReleaseCatalog(
+        result: WindowsReleaseDispatch.rejected,
+      );
+      await tester.pumpWidget(
+        m03.m03App(
+          MaintenancePage(store: fixture.store, releaseCatalog: catalog),
+        ),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(MaintenancePage)),
+      );
+      await tester.tap(find.widgetWithText(
+        OutlinedButton,
+        tr.text('windows_installer_versions'),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('VentioSetup-audit.exe'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('download')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(catalog.fetches, 1);
+      expect(catalog.dispatches, 1);
+      expect(catalog.dispatchedItems.single.name, 'VentioSetup-audit.exe');
+      expect(find.text('Download could not be started.'), findsOneWidget);
+      expect(
+        await fixture.database.customSelect(
+          "SELECT key FROM local_key_values WHERE key = "
+          "'ventio_update_download_record_v1'",
+        ).get(),
+        isEmpty,
+        reason: 'rejected external handoff creates no updater success record',
+      );
+    },
+  );
+
   test('AUX-035 web release handoff validates before the browser boundary', () {
     final source = File(
       'lib/core/services/windows_release_catalog_web.dart',
@@ -171,6 +220,9 @@ void main() {
     expect(download, contains("{'http', 'https'}"));
     expect(download, contains('uri.userInfo.isNotEmpty'));
     expect(download, contains("uri.pathSegments.last.toLowerCase().endsWith('.exe')"));
+    expect(download, contains("filename.contains('/')"));
+    expect(download, contains("filename.contains('\\\\')"));
+    expect(download, contains("uri.host.isEmpty"));
     expect(download.indexOf('WindowsReleaseDispatch.rejected'),
         lessThan(download.indexOf('final handler = dispatch')));
     expect(download, contains('handler(uri, filename)'));
@@ -231,5 +283,26 @@ void main() {
     expect(downloadHandler, contains('releaseCatalog.download(item)'));
     expect(downloadHandler, isNot(contains('LocalDatabaseService.')));
     expect(downloadHandler, isNot(contains('ventio_update_download_record_v1')));
+  });
+
+  test('AUX-034 reversal stays outside the updater launch and trusted artifact boundary', () {
+    final shell = File('lib/app_split_02.dart').readAsStringSync();
+    final appUpdate = File('lib/core/services/app_update_service_io.dart')
+        .readAsStringSync();
+    final launchStart = appUpdate.indexOf('Future<void> launchInstaller(');
+    final launchEnd = appUpdate.indexOf('Future<String> downloadAndInstall(', launchStart);
+    final launchMethod = appUpdate.substring(launchStart, launchEnd);
+
+    expect(shell, contains('await _updateService.launchInstaller(installerPath)'));
+    expect(shell, isNot(contains('restoreFromBackup')));
+    expect(shell, isNot(contains('rollbackToPreviousVersion')));
+    expect(launchMethod, contains('await getDownloadedInstallerPath(update)'));
+    expect(launchMethod, contains('verifiedPath != installerPath'));
+    expect(launchMethod, contains('await Process.start('));
+    expect(launchMethod, isNot(contains('restoreFromBackup')));
+    expect(launchMethod, isNot(contains('previousInstaller')));
+    expect(_aux034ExternalRecoveryBoundary['status'], 'EXTERNAL_ONLY_NOT_RUN');
+    expect(_aux034ExternalRecoveryBoundary['requiredRecovery'],
+        'trusted previous installer and verified compatible pre-update backup');
   });
 }
