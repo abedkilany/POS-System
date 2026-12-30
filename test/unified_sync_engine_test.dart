@@ -63,7 +63,7 @@ class _FakeTransport implements SyncTransportAdapter {
 
   @override
   Future<UnifiedPairingCodeResult> createPairingCode(
-          {int ttlMinutes = 5}) async =>
+          {int ttlMinutes = 5, String requestId = ''}) async =>
       const UnifiedPairingCodeResult(ok: true, message: 'ok');
 
   @override

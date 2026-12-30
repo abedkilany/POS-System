@@ -84,6 +84,7 @@ class DirectPeerPairingService {
   Future<DirectPairingCodeResult> createPairingCode(
     DirectSyncSettings settings, {
     int ttlMinutes = 5,
+    String requestId = '',
   }) async {
     final identity = store.runtime.identity;
     if (!identity.isHost || settings.apiBaseUrl.trim().isEmpty) {
@@ -105,6 +106,8 @@ class DirectPeerPairingService {
               'hostDeviceName': identity.deviceName,
               'transport': 'direct',
               'code': _newCode(),
+              if (requestId.trim().isNotEmpty)
+                'requestId': requestId.trim(),
               'ttlMinutes': ttlMinutes,
               'recoveryKey': identity.recoveryKey,
               'devicePublicKey': directIdentity.publicKeyEncoded,

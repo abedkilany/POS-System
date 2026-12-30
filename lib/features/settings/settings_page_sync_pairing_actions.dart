@@ -1,6 +1,8 @@
 // ignore_for_file: invalid_use_of_protected_member
 part of 'settings_page.dart';
 
+const _directPairingRequestIdStorageKey = 'direct_pairing_request_id_v1';
+
 extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
   Future<void> _refreshHostIpAddresses() async {
     if (_detectingHostIp) return;
@@ -555,9 +557,32 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
             iceCandidatePoolSize: existingDirect.iceCandidatePoolSize,
           ).save();
           stage = 'request_code';
+          var requestId = LocalDatabaseService.getString(
+                _directPairingRequestIdStorageKey,
+              ) ??
+              '';
+          if (requestId.trim().isEmpty) {
+            final random = Random.secure();
+            requestId = List<int>.generate(
+              16,
+              (_) => random.nextInt(256),
+            ).map((byte) => byte.toRadixString(16).padLeft(2, '0')).join();
+            await LocalDatabaseService.setString(
+              _directPairingRequestIdStorageKey,
+              requestId,
+            );
+          }
           final result = await UnifiedSyncFactory.directEngine(widget.store)
-              .createPairingCode(ttlMinutes: _pairingCodeLifetime.inMinutes);
+              .createPairingCode(
+                ttlMinutes: _pairingCodeLifetime.inMinutes,
+                requestId: requestId,
+              );
           if (!result.ok) {
+            if (result.message.contains('intent is no longer eligible')) {
+              await LocalDatabaseService.deleteString(
+                _directPairingRequestIdStorageKey,
+              );
+            }
             throw StateError(result.message);
           }
           final expiresAt =
@@ -567,6 +592,9 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
               _directPairingCodeStorageKey, result.code);
           await LocalDatabaseService.setString(
               _directPairingExpiryStorageKey, expiresAt.toIso8601String());
+          await LocalDatabaseService.deleteString(
+            _directPairingRequestIdStorageKey,
+          );
           if (!mounted) return;
           setState(() {
             _latestPairingTransport = 'direct';

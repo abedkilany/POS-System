@@ -24,6 +24,8 @@ async function ensurePairingTable() {
       created_at timestamptz not null default now()
     )
   `;
+  await sql`alter table device_pairing_codes add column if not exists request_id text`;
+  await sql`create unique index if not exists idx_device_pairing_codes_request on device_pairing_codes (store_id, branch_id, host_device_id, transport, request_id)`;
   await sql`create index if not exists idx_device_pairing_codes_store on device_pairing_codes (store_id, branch_id, expires_at desc)`;
 }
 
@@ -198,6 +200,7 @@ export default async function handler(req, res) {
       : '';
     if (!transport) return res.status(400).json({ ok: false, error: 'transport must be lan or direct.' });
     const ttlMinutes = Math.min(Math.max(Number(body.ttlMinutes || body.ttl_minutes || 5), 1), 30);
+    const requestId = String(body.requestId || body.request_id || '').trim();
     const recoveryKey = normalizeRecoveryKey(body.recoveryKey || body.recovery_key);
     if (!storeId) return res.status(400).json({ ok: false, error: 'storeId is required.' });
     if (!hostDeviceId) return res.status(400).json({ ok: false, error: 'hostDeviceId is required.' });
@@ -212,6 +215,38 @@ export default async function handler(req, res) {
       recoveryKey,
       transport,
     });
+
+    if (requestId) {
+      const existingIntent = await sql`
+        select code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at, claimed_at
+        from device_pairing_codes
+        where store_id = ${storeId}
+          and branch_id = ${branchId}
+          and host_device_id = ${hostDeviceId}
+          and transport = ${transport}
+          and request_id = ${requestId}
+        limit 1
+      `;
+      if (existingIntent.length) {
+        const row = existingIntent[0];
+        if (row.claimed_at || new Date(row.expires_at).getTime() <= Date.now()) {
+          return res.status(409).json({
+            ok: false,
+            error: 'Pairing generation intent is no longer eligible. Request a fresh code.',
+          });
+        }
+        return res.status(200).json({
+          ok: true,
+          code: row.code,
+          storeId: row.store_id,
+          branchId: row.branch_id,
+          hostDeviceId: row.host_device_id,
+          hostDeviceName: row.host_device_name || '',
+          transport: row.transport,
+          expiresAt: row.expires_at instanceof Date ? row.expires_at.toISOString() : new Date(row.expires_at).toISOString(),
+        });
+      }
+    }
 
     await sql`delete from device_pairing_codes where expires_at < now() or claimed_at is not null`;
     const requestedCode = String(body.code || '').trim();
@@ -235,10 +270,40 @@ export default async function handler(req, res) {
     }
 
     const rows = await sql`
-      insert into device_pairing_codes (code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at)
-      values (${code}, ${storeId}, ${branchId}, ${hostDeviceId}, ${hostDeviceName}, ${transport}, now() + (${ttlMinutes} || ' minutes')::interval)
+      insert into device_pairing_codes (code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at, request_id)
+      values (${code}, ${storeId}, ${branchId}, ${hostDeviceId}, ${hostDeviceName}, ${transport}, now() + (${ttlMinutes} || ' minutes')::interval, ${requestId || null})
+      on conflict (store_id, branch_id, host_device_id, transport, request_id) do nothing
       returning code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at
     `;
+    if (!rows.length && requestId) {
+      const racedIntent = await sql`
+        select code, store_id, branch_id, host_device_id, host_device_name, transport, expires_at, claimed_at
+        from device_pairing_codes
+        where store_id = ${storeId}
+          and branch_id = ${branchId}
+          and host_device_id = ${hostDeviceId}
+          and transport = ${transport}
+          and request_id = ${requestId}
+        limit 1
+      `;
+      if (!racedIntent.length || racedIntent[0].claimed_at || new Date(racedIntent[0].expires_at).getTime() <= Date.now()) {
+        return res.status(409).json({
+          ok: false,
+          error: 'Pairing generation intent is no longer eligible. Request a fresh code.',
+        });
+      }
+      const row = racedIntent[0];
+      return res.status(200).json({
+        ok: true,
+        code: row.code,
+        storeId: row.store_id,
+        branchId: row.branch_id,
+        hostDeviceId: row.host_device_id,
+        hostDeviceName: row.host_device_name || '',
+        transport: row.transport,
+        expiresAt: row.expires_at instanceof Date ? row.expires_at.toISOString() : new Date(row.expires_at).toISOString(),
+      });
+    }
     const row = rows[0];
     return res.status(200).json({
       ok: true,

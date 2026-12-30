@@ -223,7 +223,10 @@ abstract class SyncTransportAdapter {
     void Function(double value, String label)? onProgress,
   });
 
-  Future<UnifiedPairingCodeResult> createPairingCode({int ttlMinutes = 5});
+  Future<UnifiedPairingCodeResult> createPairingCode({
+    int ttlMinutes = 5,
+    String requestId = '',
+  });
 
   Future<UnifiedPairingClaimResult> claimPairingCode(String code,
       {void Function(double value, String label)? onProgress});

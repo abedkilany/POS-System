@@ -186,8 +186,10 @@ class LanSyncTransportAdapter implements SyncTransportAdapter {
   }
 
   @override
-  Future<UnifiedPairingCodeResult> createPairingCode(
-      {int ttlMinutes = 5}) async {
+  Future<UnifiedPairingCodeResult> createPairingCode({
+    int ttlMinutes = 5,
+    String requestId = '',
+  }) async {
     final savedSettings = LanSyncSettings.load();
     final lanEnabled = UnifiedSyncPolicy.canCreateLanPairingCode(
       _service.store.runtime.identity,
