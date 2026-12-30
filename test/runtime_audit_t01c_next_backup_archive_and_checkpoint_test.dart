@@ -4,8 +4,11 @@ import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/maintenance/disaster_recovery_service.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/sync_change.dart';
+import 'package:ventio/models/sync_queue_item.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -56,12 +59,51 @@ void main() {
           monthlyCount: 3,
         ),
       );
+      final syncAt = DateTime.utc(2026, 2, 13, 2, 55);
+      const syncId = 'r18-a05-aux012-local-sync-change';
+      await LocalDatabaseService.upsertSyncChange(
+        SyncChange(
+          id: syncId,
+          entityType: 'customer',
+          entityId: 'r18-a05-aux012-customer',
+          operation: 'update',
+          deviceId: fixture.store.runtime.identity.deviceId,
+          storeId: fixture.store.runtime.identity.storeId,
+          branchId: fixture.store.runtime.identity.branchId,
+          createdAt: syncAt,
+          payload: const <String, dynamic>{
+            'id': 'r18-a05-aux012-customer',
+            'name': 'Archived local sync state',
+          },
+        ),
+      );
+      await LocalDatabaseService.upsertSyncQueueItem(
+        SyncQueueItem(
+          id: 'r18-a05-aux012-local-sync-queue',
+          changeId: syncId,
+          target: 'host',
+          status: 'pending',
+          attempts: 0,
+          createdAt: syncAt,
+          updatedAt: syncAt,
+        ),
+      );
+      await fixture.store.runtime.refreshAfterDatabaseChange('sync_changes_v1');
+      await fixture.store.runtime.refreshAfterDatabaseChange('sync_queue_v1');
       final expectedChanges = fixture.store.sync.changes
           .map((change) => change.toJson())
           .toList();
       final expectedQueue = fixture.store.sync.queue
           .map((entry) => entry.toJson())
           .toList();
+      expect(
+        expectedChanges.map((change) => change['id']),
+        contains(syncId),
+      );
+      expect(
+        expectedQueue.map((item) => item['changeId']),
+        contains(syncId),
+      );
       final queuedBefore = await fixture.database.customSelect(
         'SELECT COUNT(*) AS row_count FROM sync_queue',
       ).getSingle();
@@ -89,6 +131,16 @@ void main() {
       expect(payload['syncChanges'], expectedChanges);
       expect(payload['syncQueue'], expectedQueue);
       expect(fixture.store.recovery.validateBackupJson(clear).isValid, isTrue);
+      final localBackupSource = await File(
+        'lib/core/services/local_auto_backup_service_io.dart',
+      ).readAsString();
+      expect(
+        localBackupSource,
+        contains('store.recovery.exportEncryptedBackupJson'),
+      );
+      expect(localBackupSource, isNot(contains('DirectControlPlaneService')));
+      expect(localBackupSource, isNot(contains('UnifiedSyncFactory')));
+      expect(localBackupSource, isNot(contains('sendHostHeartbeat')));
 
       final recovery = DisasterRecoveryService(fixture.store);
       const firstIntent = 'r18-a05-checkpoint-intent-one';
