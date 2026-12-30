@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -17,7 +18,126 @@ String _source(String path) => readDartLibrarySource(path);
 String _method(String source, String prefix) =>
     extractDartMethodSource(source, prefix);
 
+Future<String> _jsonRows(
+  dynamic db,
+  String query,
+  List<Variable<Object>> variables,
+) async {
+  final rows = await db.customSelect(query, variables: variables).get();
+  return jsonEncode(rows.map((row) => row.data).toList(growable: false));
+}
+
+Future<Map<String, String>> _seedLegacySnapshots(
+  File file,
+  Map<String, String> secureValues, {
+  bool failPurchaseBackfill = false,
+}) async {
+  final fixture = await M03Fixture.open(
+    file: file,
+    secureStorageValues: secureValues,
+  );
+  try {
+    final product = Product(
+      id: 't01c-backfill-product',
+      code: 'T01C-BACKFILL',
+      name: 'Backfill product',
+      price: 12,
+      cost: 5,
+      stock: 10,
+      category: 'Audit',
+    );
+    await fixture.store.catalog.addOrUpdateProduct(product);
+    final supplier = Supplier(
+      id: 't01c-backfill-supplier',
+      name: 'Backfill supplier',
+      phone: '',
+      address: '',
+      notes: '',
+    );
+    await fixture.store.commerce.addOrUpdateSupplier(supplier);
+    final sale = await fixture.store.commerce.createSale(
+      customerName: 'Backfill customer',
+      paymentMethod: 'Credit',
+      paymentStatus: 'unpaid',
+      paidAmount: 0,
+      items: <SaleItem>[
+        SaleItem(
+          productId: product.id,
+          productName: product.name,
+          unitPrice: 12,
+          quantity: 1,
+        ),
+      ],
+    );
+    final purchase = await fixture.store.commerce.createPurchase(
+      supplierId: supplier.id,
+      supplierName: supplier.name,
+      paymentMethod: 'Credit',
+      paymentStatus: 'unpaid',
+      paidAmount: 0,
+      items: <PurchaseItem>[
+        PurchaseItem(productId: product.id, productName: product.name,
+            quantity: 2, unitCost: 5),
+      ],
+    );
+    final saleId = sale.id;
+    final purchaseId = purchase.id;
+    final db = fixture.database;
+    final preimage = <String, String>{
+      'sale': await _jsonRows(
+        db,
+        'SELECT * FROM sales WHERE id = ?',
+        <Variable<Object>>[Variable<String>(saleId)],
+      ),
+      'purchase': await _jsonRows(
+        db,
+        'SELECT * FROM purchases WHERE id = ?',
+        <Variable<Object>>[Variable<String>(purchaseId)],
+      ),
+      'stock': await _jsonRows(
+        db,
+        'SELECT * FROM stock_movements WHERE reference_id IN (?, ?) ORDER BY id',
+        <Variable<Object>>[Variable<String>(saleId), Variable<String>(purchaseId)],
+      ),
+      'journal': await _jsonRows(
+        db,
+        'SELECT * FROM journal_entries WHERE reference_id IN (?, ?) ORDER BY id',
+        <Variable<Object>>[Variable<String>(saleId), Variable<String>(purchaseId)],
+      ),
+      'audit': await _jsonRows(
+        db,
+        'SELECT * FROM audit_logs WHERE entity_id IN (?, ?) ORDER BY id',
+        <Variable<Object>>[Variable<String>(saleId), Variable<String>(purchaseId)],
+      ),
+    };
+    await db.customUpdate(
+      "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+      variables: <Variable<Object>>[Variable<String>(saleId)],
+    );
+    await db.customUpdate(
+      "UPDATE purchases SET posted_snapshot_json = '' WHERE id = ?",
+      variables: <Variable<Object>>[Variable<String>(purchaseId)],
+    );
+    if (failPurchaseBackfill) {
+      await db.customStatement('''
+        CREATE TRIGGER fail_purchase_snapshot_backfill
+        BEFORE UPDATE OF posted_snapshot_json ON purchases
+        WHEN OLD.posted_snapshot_json = ''
+        BEGIN SELECT RAISE(ABORT, 'fixture purchase snapshot failure'); END;
+      ''');
+    }
+    return <String, String>{
+      'saleId': saleId,
+      'purchaseId': purchaseId,
+      for (final entry in preimage.entries) 'pre_${entry.key}': entry.value,
+    };
+  } finally {
+    await fixture.close();
+  }
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test(
     'AUD-T01C-R18-A05-SNAPSHOT-BACKFILL-01 sales and purchase snapshots publish only after the paired SQL transaction',
     () {
@@ -59,89 +179,61 @@ void main() {
     },
   );
 
-  test('AUX-068 sale and purchase snapshot backfill rolls back together and retries once',
+  test('AUX-068 failed purchase backfill rolls the staged sale snapshot back',
       () async {
     final directory = await Directory.systemTemp.createTemp('t01c-backfill-');
     addTearDown(() async {
       if (await directory.exists()) await directory.delete(recursive: true);
     });
     final file = File('${directory.path}/backfill.sqlite');
-    var fixture = await M03Fixture.open(file: file);
-    final product = Product(
-      id: 't01c-backfill-product',
-      code: 'T01C-BACKFILL',
-      name: 'Backfill product',
-      price: 12,
-      cost: 5,
-      stock: 10,
-      category: 'Audit',
+    final secureValues = <String, String>{};
+    final seeded = await _seedLegacySnapshots(
+      file,
+      secureValues,
+      failPurchaseBackfill: true,
     );
-    await fixture.store.catalog.addOrUpdateProduct(product);
-    final supplier = Supplier(
-      id: 't01c-backfill-supplier',
-      name: 'Backfill supplier',
-      phone: '',
-      address: '',
-      notes: '',
+    await expectLater(
+      M03Fixture.open(file: file, secureStorageValues: secureValues),
+      throwsA(predicate<Object>((error) =>
+          error.toString().contains('fixture purchase snapshot failure'))),
     );
-    await fixture.store.commerce.addOrUpdateSupplier(supplier);
-    final sale = await fixture.store.commerce.createSale(
-      customerName: 'Backfill customer',
-      items: <SaleItem>[
-        SaleItem(productId: product.id, productName: product.name,
-            unitPrice: 12, quantity: 1),
-      ],
-    );
-    final purchase = await fixture.store.commerce.createPurchase(
-      supplierId: supplier.id,
-      supplierName: supplier.name,
-      items: <PurchaseItem>[
-        PurchaseItem(productId: product.id, productName: product.name,
-            quantity: 2, unitCost: 5),
-      ],
-    );
-    final saleId = sale.id;
-    final purchaseId = purchase.id;
-    final db = fixture.database;
-    await db.customUpdate(
-      "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
-      variables: <Variable<Object>>[Variable<String>(saleId)],
-    );
-    await db.customUpdate(
-      "UPDATE purchases SET posted_snapshot_json = '' WHERE id = ?",
-      variables: <Variable<Object>>[Variable<String>(purchaseId)],
-    );
-    await db.customStatement('''
-      CREATE TRIGGER fail_purchase_snapshot_backfill
-      BEFORE UPDATE OF posted_snapshot_json ON purchases
-      WHEN OLD.posted_snapshot_json = ''
-      BEGIN SELECT RAISE(ABORT, 'fixture purchase snapshot failure'); END;
-    ''');
-    await fixture.close();
-
-    await expectLater(M03Fixture.open(file: file), throwsA(anything));
     await LocalDatabaseService.resetForTesting();
     final raw = sqlite3.sqlite3.open(file.path);
     try {
       final failedSales = raw.select(
         'SELECT posted_snapshot_json FROM sales WHERE id = ?',
-        <Object?>[saleId],
+        <Object?>[seeded['saleId']],
       );
       final failedPurchases = raw.select(
         'SELECT posted_snapshot_json FROM purchases WHERE id = ?',
-        <Object?>[purchaseId],
+        <Object?>[seeded['purchaseId']],
       );
       expect(failedSales.single['posted_snapshot_json'], '');
       expect(failedPurchases.single['posted_snapshot_json'], '');
-      raw.execute('DROP TRIGGER fail_purchase_snapshot_backfill');
     } finally {
       raw.dispose();
     }
+  });
 
-    fixture = await M03Fixture.open(file: file);
-    final recoveredSale = (await fixture.store.commerce.sales)
+  test('AUX-068 retry backfills once while preserving posted document effects',
+      () async {
+    final directory = await Directory.systemTemp.createTemp('t01c-backfill-retry-');
+    addTearDown(() async {
+      if (await directory.exists()) await directory.delete(recursive: true);
+    });
+    final file = File('${directory.path}/backfill-retry.sqlite');
+    final secureValues = <String, String>{};
+    final seeded = await _seedLegacySnapshots(file, secureValues);
+    final fixture = await M03Fixture.open(
+      file: file,
+      secureStorageValues: secureValues,
+    );
+    try {
+    final saleId = seeded['saleId']!;
+    final purchaseId = seeded['purchaseId']!;
+    final recoveredSale = fixture.store.commerce.sales
         .singleWhere((row) => row.id == saleId);
-    final recoveredPurchase = (await fixture.store.commerce.purchases)
+    final recoveredPurchase = fixture.store.commerce.purchases
         .singleWhere((row) => row.id == purchaseId);
     expect(recoveredSale.postedSnapshot, isNotNull);
     expect(recoveredPurchase.postedSnapshot, isNotNull);
@@ -155,6 +247,44 @@ void main() {
     ).getSingle()).read<String>('posted_snapshot_json');
     expect(saleSnapshot, isNotEmpty);
     expect(purchaseSnapshot, isNotEmpty);
+    final currentPreimage = <String, String>{
+      'sale': await _jsonRows(
+        fixture.database,
+        'SELECT * FROM sales WHERE id = ?',
+        <Variable<Object>>[Variable<String>(saleId)],
+      ),
+      'purchase': await _jsonRows(
+        fixture.database,
+        'SELECT * FROM purchases WHERE id = ?',
+        <Variable<Object>>[Variable<String>(purchaseId)],
+      ),
+      'stock': await _jsonRows(
+        fixture.database,
+        'SELECT * FROM stock_movements WHERE reference_id IN (?, ?) ORDER BY id',
+        <Variable<Object>>[Variable<String>(saleId), Variable<String>(purchaseId)],
+      ),
+      'journal': await _jsonRows(
+        fixture.database,
+        'SELECT * FROM journal_entries WHERE reference_id IN (?, ?) ORDER BY id',
+        <Variable<Object>>[Variable<String>(saleId), Variable<String>(purchaseId)],
+      ),
+      'audit': await _jsonRows(
+        fixture.database,
+        'SELECT * FROM audit_logs WHERE entity_id IN (?, ?) ORDER BY id',
+        <Variable<Object>>[Variable<String>(saleId), Variable<String>(purchaseId)],
+      ),
+    };
+    for (final entry in currentPreimage.entries) {
+      if (entry.key == 'sale' || entry.key == 'purchase') {
+        final before = (jsonDecode(seeded['pre_${entry.key}']!) as List)
+            .single as Map;
+        final after = (jsonDecode(entry.value) as List).single as Map;
+        expect(after..remove('posted_snapshot_json'),
+            Map<String, dynamic>.from(before)..remove('posted_snapshot_json'));
+      } else {
+        expect(entry.value, seeded['pre_${entry.key}']);
+      }
+    }
     await fixture.store.runtime.ensureHeavyDataLoaded(failOnError: true);
     expect((await fixture.database.customSelect(
       'SELECT posted_snapshot_json FROM sales WHERE id = ?',
@@ -164,5 +294,8 @@ void main() {
       'SELECT posted_snapshot_json FROM purchases WHERE id = ?',
       variables: <Variable<Object>>[Variable<String>(purchaseId)],
     ).getSingle()).read<String>('posted_snapshot_json'), purchaseSnapshot);
+    } finally {
+      await fixture.close();
+    }
   });
 }
