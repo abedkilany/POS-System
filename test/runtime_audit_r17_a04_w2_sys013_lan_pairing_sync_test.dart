@@ -53,6 +53,7 @@ void main() {
     var claimCount = 0;
     var authorizedSnapshotRequests = 0;
     final acknowledgements = <Map<String, dynamic>>[];
+    var acknowledgementAttempts = 0;
     var durableReceiverReadbackInsideAck = false;
     final hostRegisteredDevices = <String, Map<String, String>>{};
     final chunks = snapshot!['snapshotChunks'] as List<dynamic>;
@@ -148,7 +149,13 @@ void main() {
         );
         durableReceiverReadbackInsideAck = true;
         acknowledgements.add(body);
-        request.response.write('{"ok":true}');
+        acknowledgementAttempts += 1;
+        if (acknowledgementAttempts == 1) {
+          request.response.statusCode = HttpStatus.serviceUnavailable;
+          request.response.write('{"ok":false,"error":"retry ack"}');
+        } else {
+          request.response.write('{"ok":true}');
+        }
       } else {
         request.response.statusCode = HttpStatus.notFound;
         request.response.write('{"error":"not found"}');
@@ -157,6 +164,21 @@ void main() {
     });
 
     final service = LanSyncService(client.store);
+    final firstResult = await service.claimPairingCode(
+      '127.0.0.1',
+      port: server.port,
+      code: pairingCode,
+    );
+    expect(firstResult.ok, isFalse);
+    expect(acknowledgements, hasLength(1));
+    expect(
+      LocalDatabaseService.getString('lan_pairing_ack_pending_v1'),
+      isNotNull,
+    );
+    expect(LanSyncSettings.load().setupComplete, isFalse);
+
+    // The one-time claim is consumed and the snapshot is already durable, so
+    // retry the stored Host ACK instead of claiming or importing again.
     final result = await service.claimPairingCode(
       '127.0.0.1',
       port: server.port,
@@ -164,10 +186,15 @@ void main() {
     );
 
     expect(result.ok, isTrue);
+    expect(LanSyncSettings.load().setupComplete, isTrue);
     expect(claimCount, 1);
-    expect(acknowledgements, hasLength(1));
+    expect(acknowledgements, hasLength(2));
     expect(durableReceiverReadbackInsideAck, isTrue);
     expect(requests.last, '/changes/ack');
+    expect(
+      LocalDatabaseService.getString('lan_pairing_ack_pending_v1'),
+      isNull,
+    );
     expect(hostRegisteredDevices, hasLength(1));
     expect(hostRegisteredDevices[clientDeviceId], <String, String>{
       'storeId': hostIdentity.storeId,
@@ -205,7 +232,7 @@ void main() {
     );
     expect(replay.ok, isFalse);
     expect(claimCount, 1);
-    expect(acknowledgements, hasLength(1));
+    expect(acknowledgements, hasLength(2));
     expect(hostRegisteredDevices, hasLength(1));
     expect(hostRegisteredDevices[clientDeviceId], <String, String>{
       'storeId': hostIdentity.storeId,
@@ -260,5 +287,17 @@ void main() {
           as Map<String, dynamic>)['name'],
       'R17 LAN Host snapshot marker',
     );
+    expect(
+      LocalDatabaseService.getString('lan_pairing_ack_pending_v1'),
+      isNull,
+    );
+    final channelsSource = File(
+      'lib/features/settings/settings_page_sync_channels.dart',
+    ).readAsStringSync();
+    expect(channelsSource, contains('(!lanConfigured'));
+    final connectDialogSource = File(
+      'lib/features/settings/settings_page_sync_connect_dialog.dart',
+    ).readAsStringSync();
+    expect(connectDialogSource, contains('if (!result.ok) throw Exception(result.message)'));
   });
 }

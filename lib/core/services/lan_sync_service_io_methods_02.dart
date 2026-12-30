@@ -1,5 +1,8 @@
 part of 'lan_sync_service_io.dart';
 
+const String _lanPairingAckPendingStorageKey =
+    'lan_pairing_ack_pending_v1';
+
 extension LanSyncServiceSplitPart2 on LanSyncService {
   Future<void> _handleRequest(HttpRequest request) async {
     try {
@@ -568,6 +571,73 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         message: 'Enter a LAN pairing code.',
       );
     }
+    final pendingAckRaw =
+        LocalDatabaseService.getString(_lanPairingAckPendingStorageKey);
+    if (pendingAckRaw != null && pendingAckRaw.trim().isNotEmpty) {
+      Map<String, dynamic> pendingAck;
+      try {
+        pendingAck = jsonDecode(pendingAckRaw) as Map<String, dynamic>;
+      } catch (_) {
+        return const LanSyncResult(
+          ok: false,
+          message: 'Pending LAN pairing acknowledgement is invalid.',
+        );
+      }
+      final matchesCurrentClient = pendingAck['host'] == host.trim() &&
+          pendingAck['port'] == port &&
+          pendingAck['deviceId'] == store.sync.deviceId &&
+          pendingAck['storeId'] == identity.storeId &&
+          pendingAck['branchId'] == identity.branchId &&
+          pendingAck['hostDeviceId'] == identity.hostDeviceId &&
+          pendingAck['storeEpoch'] == identity.storeEpoch;
+      if (!matchesCurrentClient) {
+        return const LanSyncResult(
+          ok: false,
+          message:
+              'A previous LAN pairing acknowledgement is pending for this device.',
+        );
+      }
+      final cursor = DateTime.tryParse(
+        pendingAck['cursor']?.toString() ?? '',
+      );
+      final sequence =
+          int.tryParse(pendingAck['sequence']?.toString() ?? '') ?? 0;
+      if (cursor == null || sequence <= 0) {
+        return const LanSyncResult(
+          ok: false,
+          message: 'Pending LAN pairing acknowledgement is incomplete.',
+        );
+      }
+      final acknowledged = await _sendLanAck(
+        host,
+        port: port,
+        token: identity.deviceToken,
+        cursor: cursor,
+        sequence: sequence,
+      );
+      if (!acknowledged) {
+        return LanSyncResult(
+          ok: false,
+          message:
+              'LAN snapshot is already applied locally; Host acknowledgement is still pending.',
+          identity: identity,
+        );
+      }
+      await LanSyncSettings.load().copyWith(
+        host: host.trim(),
+        port: port,
+        mode: LanSyncDeviceMode.client,
+        hostModeEnabled: false,
+        setupComplete: true,
+        autoSyncEnabled: true,
+      ).save();
+      await LocalDatabaseService.deleteString(_lanPairingAckPendingStorageKey);
+      return LanSyncResult(
+        ok: true,
+        message: 'LAN pairing completed.',
+        identity: identity,
+      );
+    }
     // A Client may configure both LAN and Direct transports. Pairing LAN only
     // prepares another delivery method; the active transport still decides
     // which one auto-sync runs.
@@ -673,6 +743,20 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
           sequence: sequence,
         ),
       );
+      await LocalDatabaseService.setString(
+        _lanPairingAckPendingStorageKey,
+        jsonEncode(<String, Object?>{
+          'host': host.trim(),
+          'port': port,
+          'deviceId': store.sync.deviceId,
+          'storeId': store.runtime.identity.storeId,
+          'branchId': store.runtime.identity.branchId,
+          'hostDeviceId': store.runtime.identity.hostDeviceId,
+          'storeEpoch': store.runtime.identity.storeEpoch,
+          'cursor': applied.cursor.toIso8601String(),
+          'sequence': applied.sequence,
+        }),
+      );
       final acknowledged = await _sendLanAck(
         host,
         port: port,
@@ -681,13 +765,15 @@ extension LanSyncServiceSplitPart2 on LanSyncService {
         sequence: applied.sequence,
       );
       if (!acknowledged) {
+        await LanSyncSettings.load().copyWith(setupComplete: false).save();
         return LanSyncResult(
           ok: false,
           message:
-              'LAN snapshot was applied locally, but Host acknowledgement could not be confirmed.',
+              'LAN snapshot is already applied locally; Host acknowledgement is still pending.',
           identity: store.runtime.identity,
         );
       }
+      await LocalDatabaseService.deleteString(_lanPairingAckPendingStorageKey);
       onProgress?.call(1.0, 'LAN snapshot is ready.');
       return LanSyncResult(
         ok: true,
