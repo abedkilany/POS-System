@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3418,
-    "PARTIAL": 6,
+    "ACCEPTED_NOT_RUN": 3420,
+    "PARTIAL": 4,
     "NOT_APPLICABLE_OWNER_APPROVED": 2,
     "MISSING": 2
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 99.7083,
-  "newly_accepted": 2095,
+  "accepted_percent_after": 99.7666,
+  "newly_accepted": 2097,
   "reopened_or_unanchored": 0,
-  "net_change": 2095,
-  "open_mandatory": 8,
-  "open_historical_planning": 16,
+  "net_change": 2097,
+  "open_mandatory": 6,
+  "open_historical_planning": 1,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -38,27 +38,27 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 893,
-    "M02": 627,
-    "M03": 606
+    "M01": 898,
+    "M02": 641,
+    "M03": 632
   },
   "remaining_by_responsibility": {
-    "M03": 5,
+    "M03": 3,
     "M02": 2,
     "M01": 1
   },
-  "accepted_distinct_witnesses_now": 2212,
+  "accepted_distinct_witnesses_now": 2213,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 893,
-      "PARTIAL": 2,
-      "MISSING": 4,
+      "ACCEPTED_NOT_RUN": 898,
+      "PARTIAL": 1,
+      "MISSING": 0,
       "BLOCKED": 0,
-      "open": 6,
+      "open": 1,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 0
@@ -66,11 +66,11 @@
     "m02": {
       "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
       "total": 644,
-      "ACCEPTED_NOT_RUN": 627,
-      "PARTIAL": 6,
-      "MISSING": 10,
+      "ACCEPTED_NOT_RUN": 641,
+      "PARTIAL": 1,
+      "MISSING": 1,
       "BLOCKED": 0,
-      "open": 16,
+      "open": 2,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 1
@@ -78,11 +78,11 @@
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 606,
-      "PARTIAL": 20,
-      "MISSING": 9,
+      "ACCEPTED_NOT_RUN": 632,
+      "PARTIAL": 2,
+      "MISSING": 1,
       "BLOCKED": 0,
-      "open": 29,
+      "open": 3,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 1
@@ -91,8 +91,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Atomic rollback of failed Direct bootstrap and scoped branch pull",
-  "round_status": "OPEN / R18 central acceptance batch 38; execution NOT_RUN",
-  "final_checkpoint": "Batch 38 approved 1 scoped static evidence claims and reanchored 1 existing acceptances. 8 applicable gaps remain open. Execution NOT_RUN.",
+  "round_status": "OPEN / R18 central acceptance batch 39; execution NOT_RUN",
+  "final_checkpoint": "Batch 39 approved 2 scoped static evidence claims. 6 applicable gaps remain open. Execution NOT_RUN.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -130,11 +130,11 @@
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 630,
-        "PARTIAL": 4,
+        "ACCEPTED_NOT_RUN": 632,
+        "PARTIAL": 2,
         "MISSING": 1,
         "BLOCKED": 0,
-        "open": 5,
+        "open": 3,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
@@ -187,8 +187,8 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 6,
-      "FUNCTIONAL_DECISION": 2
+      "UNRESOLVED": 5,
+      "FUNCTIONAL_DECISION": 1
     },
     "triage_is_provisional": true,
     "prior_summary_preserved_at": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -565,7 +565,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 99.7665,
+  "accepted_percent_applicable": 99.8249,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -925,5 +925,18 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH38.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH38.csv"
+  },
+  "central_review_batch39": {
+    "acceptance_baseline": "4a599a99245e7b54c318149b74f501133d0afa28",
+    "accepted": 2,
+    "accepted_ids": [
+      "AUX-076.permissions",
+      "AUX-076.failure_atomicity"
+    ],
+    "reanchored_ids": [],
+    "remaining_open": 6,
+    "execution": "NOT_RUN",
+    "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH39.csv",
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH39.csv"
   }
 }

@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 39
+
+**3,420 / 3,426 applicable accepted as static evidence (99.8249%). 6 open (4 PARTIAL, 2 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH39.csv), [open routing](R18_OPEN_ROUTING_BATCH39.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- Integrated supported Direct registry refresh permission and local atomicity repair from `4a599a99245e7b54c318149b74f501133d0afa28`, with mounted Settings and Account Dashboard witnesses. No runtime PASS or retired route revival.
+- Remaining: SYS-005.sync, SYS-036.retry_idempotency, AUX-034.reversal, AUX-063.reversal, AUX-073.reversal, AUX-074.reversal. Historical preimages and compatible trusted Windows rollback input are not established; no historical proof invented.
+
+---
+
 # R18 central resumption — Batch 38
 
 **3,418 / 3,426 applicable accepted as static evidence (99.7665%). 8 open (6 PARTIAL, 2 MISSING).** Execution remains `NOT_RUN`.
