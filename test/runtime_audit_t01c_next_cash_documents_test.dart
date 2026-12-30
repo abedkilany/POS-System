@@ -1,11 +1,18 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:printing/src/interface.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/services/cash_ledger_service.dart';
 import 'package:ventio/core/services/cash_receipt_pdf_service.dart';
+import 'package:ventio/core/services/print_service.dart';
 import 'package:ventio/core/services/cash_shift_report_pdf_service.dart';
 import 'package:ventio/models/cash_ledger_transaction.dart';
 import 'package:ventio/models/store_profile.dart';
+
+import 'helpers/runtime_audit_pdf_text.dart';
+import 'helpers/runtime_audit_print_observer.dart';
+import 'runtime_audit_t01c_m03_fixture.dart';
 
 String _source(String path) => File(path).readAsStringSync();
 
@@ -15,11 +22,14 @@ void _expectPdfArtifact(List<int> bytes) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('CSH-011 shift report caller passes the selected session and movements', () {
     final source = _source('lib/features/cash/cash_page_methods_04.dart');
     for (final contract in <String>[
       '_loadAllShiftMovements',
-      'CashShiftReportPdfService.printShift(',
+      'CashShiftReportPdfService',
+      '.printShift(',
       'session: session,',
       'movements: movements,',
       'detailed: printDetailed,',
@@ -55,17 +65,31 @@ void main() {
       difference: counted - independentlyExpected, notes: '', openedBy: 'cashier',
       closedBy: 'manager', branchId: 'main',
     );
-    final summary = await CashShiftReportPdfService.buildShiftPdf(
-      session: session, movements: movements, detailed: false,
-      profile: StoreProfile.defaults,
-    );
-    final detail = await CashShiftReportPdfService.buildShiftPdf(
-      session: session, movements: movements, detailed: true,
-      profile: StoreProfile.defaults,
-    );
-    _expectPdfArtifact(summary);
-    _expectPdfArtifact(detail);
-    expect(detail.length, greaterThan(summary.length));
+    final observer = RuntimeAuditPrintObserver();
+    final previousPrinter = PrintingPlatform.instance;
+    PrintingPlatform.instance = observer;
+    addTearDown(() => PrintingPlatform.instance = previousPrinter);
+    for (final detailed in [false, true]) {
+      await CashShiftReportPdfService.printShift(
+        session: session,
+        movements: movements,
+        detailed: detailed,
+        profile: StoreProfile.defaults,
+      );
+    }
+    expect(observer.outputs, hasLength(2));
+    for (final bytes in observer.outputs) {
+      _expectPdfArtifact(bytes);
+      final text = decodeRuntimeAuditPdfText(bytes);
+      for (final amount in ['40.00', '25.00', '6.75', '58.25', '58.00', '-0.25']) {
+        expect(text.split(RegExp(r'\s+')), contains(amount));
+      }
+      expect(text, contains('CSH-011'));
+    }
+    final detail = decodeRuntimeAuditPdfText(observer.outputs.last);
+    for (final amount in ['18.75', '6.25', '4.50', '2.25']) {
+      expect(detail.split(RegExp(r'\s+')), contains(amount));
+    }
   });
 
   test('CSH-012 receipt route uses the selected persisted transaction', () {
@@ -82,20 +106,37 @@ void main() {
   });
 
   test('CSH-012 receipt fields preserve persisted amount, currency, direction and reference', () async {
-    final transaction = CashLedgerTransaction(
-      id: 'receipt-1', type: 'receipt', direction: 'in', amount: 37.5,
-      currency: 'EUR', cashLocationId: 'drawer', referenceType: 'receipt_voucher',
-      referenceId: 'voucher-id', referenceNumber: 'CSH-012-RC',
-      partyType: 'customer', partyId: 'customer-1', partyName: 'Customer',
+    final fixture = await M03Fixture.open();
+    await fixture.database.customStatement(
+      "INSERT INTO cash_ledger_transactions "
+      "(id, type, direction, amount, currency, cash_location_id, "
+      "reference_type, reference_id, reference_number, party_name, occurred_at, created_at, updated_at) "
+      "VALUES ('receipt-1', 'receipt', 'in', 37.5, 'EUR', 'drawer', "
+      "'receipt_voucher', 'voucher-id', 'CSH-012-RC', 'Audit receipt customer', ?, ?, ?)",
+      <Object?>['2037-10-01T09:00:00Z', '2037-10-01T09:00:00Z', '2037-10-01T09:00:00Z'],
     );
-    final fields = CashReceiptPdfFields.fromTransaction(transaction);
-    expect(fields.amountText, '37.50 EUR');
-    expect(fields.reference, 'CSH-012-RC • voucher-id');
-    expect(fields.isCashIn, isTrue);
-    final pdf = await CashReceiptPdfService.buildReceiptPdf(
-      transaction: transaction, profile: StoreProfile.defaults,
+    final transaction = (await CashLedgerService(fixture.database).findById('receipt-1'))!;
+    final observer = RuntimeAuditPrintObserver();
+    final previousPrinter = PrintingPlatform.instance;
+    PrintingPlatform.instance = observer;
+    addTearDown(() => PrintingPlatform.instance = previousPrinter);
+
+    expect(
+      await CashReceiptPdfService.printReceipt(
+        transaction: transaction,
+        profile: StoreProfile.defaults,
+      ),
+      PrintDispatchOutcome.accepted,
     );
-    _expectPdfArtifact(pdf);
+    final bytes = observer.outputs.single;
+    _expectPdfArtifact(bytes);
+    final text = decodeRuntimeAuditPdfText(bytes).replaceAll(RegExp(r'\s+'), ' ');
+    expect(text, contains('37.50 EUR'));
+    expect(text, contains('CSH-012-RC'));
+    expect(text, contains('voucher-id'));
+    expect(text, contains('Audit receipt customer'));
+    expect(text, contains(RegExp(r'\bDirection\s+In\b')));
+
   });
 
   test('CSH-012 retry boundaries surface unknown outcomes and require a fresh user intent', () {
