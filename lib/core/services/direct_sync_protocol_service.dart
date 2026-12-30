@@ -600,8 +600,8 @@ class DirectClientSyncService {
         );
         final acked = await _acknowledgeSnapshot(pendingAck);
         if (!acked) throw StateError('Host did not confirm Direct snapshot ACK.');
-        await _clearPendingSnapshotAck(pendingAck);
         await _completeDirectSetup();
+        await _clearPendingSnapshotAck(pendingAck);
         return _snapshotSuccess(
           DateTime.parse(pendingAck['cursor'] as String),
           (pendingAck['sequence'] as num).toInt(),
@@ -688,8 +688,8 @@ class DirectClientSyncService {
       if (!await _acknowledgeSnapshot(marker)) {
         throw StateError('Host did not confirm Direct snapshot ACK.');
       }
-      await _clearPendingSnapshotAck(marker);
       await _completeDirectSetup();
+      await _clearPendingSnapshotAck(marker);
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] client snapshot complete sequence=${applied.sequence}');
       return _snapshotSuccess(applied.cursor, applied.sequence);

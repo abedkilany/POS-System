@@ -20,6 +20,11 @@ abstract class AppRuntimeDomainPort {
   int get dashboardRevision;
   int get reportsRevision;
   Future<void> updateIdentityDuringSetup(AppIdentity identity);
+  Future<void> restoreDirectBootstrapPreimage({
+    required AppIdentity provisional,
+    required AppIdentity previous,
+    required Map<String, String?> scalarPreimages,
+  });
   Future<void> updateIdentity(AppIdentity identity);
   Future<void> updateDeviceName(String deviceName);
   Future<void> updateStoreProfile(StoreProfile profile, {String? requestId});

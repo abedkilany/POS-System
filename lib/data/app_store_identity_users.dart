@@ -527,6 +527,55 @@ Future<void> updateAppIdentityDuringSetup(AppIdentity identity) =>
       }
     });
 
+Future<void> restoreDirectBootstrapPreimage({
+  required AppIdentity provisional,
+  required AppIdentity previous,
+  required Map<String, String?> scalarPreimages,
+}) =>
+    _serializeSyncMaintenance(() async {
+      final current = appIdentity;
+      if (!LocalDatabaseService.isSqliteAuthoritative ||
+          !current.isClient ||
+          !previous.isClient ||
+          current.deviceId != previous.deviceId ||
+          current.deviceId != provisional.deviceId ||
+          current.storeId != provisional.storeId ||
+          current.branchId != provisional.branchId ||
+          current.storeEpoch != provisional.storeEpoch ||
+          current.syncMode != provisional.syncMode ||
+          current.activeSyncTransportNormalized !=
+              provisional.activeSyncTransportNormalized ||
+          current.hostDeviceId != provisional.hostDeviceId ||
+          current.deviceToken != provisional.deviceToken ||
+          !scalarPreimages.keys.every(const {
+            'direct_sync_settings_v1',
+            'host_authoritative_sync_device_state_v1',
+          }.contains)) {
+        throw StateError('The provisional Direct setup scope changed.');
+      }
+      try {
+        await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+          for (final entry in scalarPreimages.entries) {
+            final value = entry.value;
+            if (value == null) {
+              await LocalDatabaseService.deleteString(entry.key);
+            } else {
+              await LocalDatabaseService.setString(entry.key, value);
+            }
+          }
+          await LocalDatabaseService.setString(
+            AppStore._appIdentityKey,
+            jsonEncode(previous.toJson()),
+          );
+        });
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        rethrow;
+      }
+      _appIdentity = previous;
+      notifyListeners();
+    });
+
 Future<void> updateAppIdentity(AppIdentity identity) async {
     requirePermission(AppPermission.settingsManage);
     final normalized = _normalizedLocalIdentity(identity);

@@ -37,10 +37,16 @@ enum _ClientPairingState {
 }
 
 class SyncSetupPage extends StatefulWidget {
-  const SyncSetupPage({super.key, required this.store, required this.onDone});
+  const SyncSetupPage({
+    super.key,
+    required this.store,
+    required this.onDone,
+    this.directEngineBuilder,
+  });
 
   final ApplicationSession store;
   final Future<void> Function() onDone;
+  final UnifiedSyncEngine Function(SyncSession)? directEngineBuilder;
 
   @override
   State<SyncSetupPage> createState() => _SyncSetupPageState();

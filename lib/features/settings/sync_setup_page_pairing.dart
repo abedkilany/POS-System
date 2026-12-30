@@ -3,8 +3,85 @@ part of 'sync_setup_page.dart';
 
 const _pendingDirectPairingBootstrapKey =
     'direct_pairing_pending_bootstrap_v1';
+const _secureDirectBootstrapKey = 'direct_pairing_bootstrap_resume_v1';
+const _directDeviceProgressKey = 'host_authoritative_sync_device_state_v1';
+
+class _DirectBootstrapPreimage {
+  const _DirectBootstrapPreimage({
+    required this.previous,
+    required this.provisional,
+    required this.direct,
+    required this.scalars,
+  });
+
+  final AppIdentity previous;
+  final AppIdentity provisional;
+  final DirectSyncSettings direct;
+  final Map<String, String?> scalars;
+
+  static Future<_DirectBootstrapPreimage?> read() async {
+    final raw = await LocalDatabaseService.readSecureStringStrict(
+      _secureDirectBootstrapKey,
+    );
+    if (raw == null || raw.isEmpty) return null;
+    final value = jsonDecode(raw) as Map<String, dynamic>;
+    return _DirectBootstrapPreimage(
+      previous: AppIdentity.fromJson(value['previous'] as Map<String, dynamic>),
+      provisional: AppIdentity.fromJson(value['provisional'] as Map<String, dynamic>),
+      direct: DirectSyncSettings.fromJson(value['direct'] as Map<String, dynamic>),
+      scalars: Map<String, String?>.from(value['scalars'] as Map),
+    );
+  }
+
+  Future<void> save() => LocalDatabaseService.setSecureStringStrict(
+        _secureDirectBootstrapKey,
+        jsonEncode({
+          'previous': previous.toJson(),
+          'provisional': provisional.toJson(),
+          'direct': direct.toJson(),
+          'scalars': scalars,
+        }),
+      );
+
+  static bool sameIdentity(AppIdentity a, AppIdentity b) {
+    Map<String, dynamic> stable(AppIdentity identity) => identity.toJson()
+      ..remove('updatedAt')
+      ..remove('createdAt');
+    return jsonEncode(stable(a)) == jsonEncode(stable(b));
+  }
+}
 
 extension _SyncSetupPairing on _SyncSetupPageState {
+  UnifiedSyncEngine _directBootstrapEngine() =>
+      widget.directEngineBuilder?.call(widget.store) ??
+      UnifiedSyncFactory.directEngine(widget.store);
+
+  bool _snapshotWasCommitted(AppIdentity provisional) {
+    final raw = LocalDatabaseService.getString('direct_snapshot_pending_ack_v1');
+    if (raw == null || raw.isEmpty) return false;
+    final receipt = jsonDecode(raw) as Map<String, dynamic>;
+    return receipt['deviceId'] == provisional.deviceId &&
+        receipt['storeId'] == provisional.storeId &&
+        receipt['branchId'] == provisional.branchId &&
+        receipt['storeEpoch'] == provisional.storeEpoch &&
+        receipt['hostDeviceId'] == provisional.hostDeviceId;
+  }
+
+  Future<void> _restoreUncommittedDirectSetup(_DirectBootstrapPreimage? preimage) async {
+    if (preimage == null || _snapshotWasCommitted(preimage.provisional) ||
+        _DirectBootstrapPreimage.sameIdentity(
+          widget.store.runtime.identity, preimage.previous,
+        )) {
+      return;
+    }
+    await UnifiedSyncFactory.disposeDirect(widget.store);
+    await widget.store.runtime.restoreDirectBootstrapPreimage(
+      provisional: preimage.provisional,
+      previous: preimage.previous,
+      scalarPreimages: preimage.scalars,
+    );
+  }
+
   bool _matchesPendingDirectBootstrapScope(
     AppIdentity identity,
     DirectSyncSettings settings,
@@ -219,6 +296,17 @@ extension _SyncSetupPairing on _SyncSetupPageState {
     _beginConnectionAttempt('Connecting directly to Host...');
     final previousIdentity = widget.store.runtime.identity;
     final previousDirectSettings = DirectSyncSettings.load();
+    final scalarPreimages = <String, String?>{
+      DirectSyncSettings.storageKey: LocalDatabaseService.getString(
+        DirectSyncSettings.storageKey,
+      ),
+      _directDeviceProgressKey: LocalDatabaseService.getString(
+        _directDeviceProgressKey,
+      ),
+    };
+    _DirectBootstrapPreimage? preimage;
+    var protectedPreimageAvailable = false;
+    var snapshotCompleted = false;
     var provisionalPairingCreated = false;
     final hasProvisionalDirectBootstrap = previousIdentity.isClient &&
         previousIdentity.activeSyncTransportNormalized == 'direct' &&
@@ -228,13 +316,35 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         previousDirectSettings.peerDeviceId.trim() ==
             previousIdentity.hostDeviceId.trim() &&
         !previousDirectSettings.setupComplete;
-    final pendingDirectBootstrap = hasProvisionalDirectBootstrap &&
+    var pendingDirectBootstrap = hasProvisionalDirectBootstrap &&
         _matchesPendingDirectBootstrapScope(
           previousIdentity,
           previousDirectSettings,
         );
 
     try {
+      if (LocalDatabaseService.isSqliteAuthoritative &&
+          LocalDatabaseService.getString(_pendingDirectPairingBootstrapKey) != null) {
+        preimage = await _DirectBootstrapPreimage.read();
+        protectedPreimageAvailable = preimage != null;
+      }
+      if (preimage != null &&
+          _DirectBootstrapPreimage.sameIdentity(previousIdentity, preimage.previous) &&
+          _matchesPendingDirectBootstrapScope(preimage.provisional, preimage.direct)) {
+        if (_directPairingCodeController.text.trim().isNotEmpty) {
+          _setStatus(
+            'Direct snapshot setup is still pending. Retry before entering a new code.',
+            type: _SetupStatus.error,
+          );
+          return;
+        }
+        pendingDirectBootstrap = true;
+        await widget.store.runtime.updateIdentityDuringSetup(preimage.provisional);
+        await preimage.direct.save();
+      } else if (preimage != null &&
+          !_DirectBootstrapPreimage.sameIdentity(previousIdentity, preimage.provisional)) {
+        throw StateError('The pending Direct authorization is for a different setup.');
+      }
       if (hasProvisionalDirectBootstrap && !pendingDirectBootstrap) {
         _setStatus(
           'A Direct setup is pending for a different profile. Restore its saved profile and retry before changing pairing scope.',
@@ -258,7 +368,7 @@ extension _SyncSetupPairing on _SyncSetupPageState {
               type: _SetupStatus.warning);
           return;
         }
-        final pairingEngine = UnifiedSyncFactory.directEngine(widget.store);
+        final pairingEngine = _directBootstrapEngine();
         final claim = await pairingEngine.claimPairingCode(code,
             onProgress: (value, label) {
           _addConnectionLog('DIRECT ${(value * 100).round()}%: $label');
@@ -274,8 +384,18 @@ extension _SyncSetupPairing on _SyncSetupPageState {
           widget.store.runtime.identity,
           DirectSyncSettings.load(),
         );
+        if (LocalDatabaseService.isSqliteAuthoritative) {
+          preimage = _DirectBootstrapPreimage(
+            previous: previousIdentity,
+            provisional: widget.store.runtime.identity,
+            direct: DirectSyncSettings.load(),
+            scalars: scalarPreimages,
+          );
+          await preimage.save();
+          protectedPreimageAvailable = true;
+        }
       }
-      final syncEngine = UnifiedSyncFactory.directEngine(widget.store);
+      final syncEngine = _directBootstrapEngine();
       final snapshot = await syncEngine.rebuildFromHostSnapshot(
         onProgress: (value, label) {
           _addConnectionLog(
@@ -284,6 +404,7 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         },
       );
       if (!snapshot.ok) {
+        await _restoreUncommittedDirectSetup(preimage);
         _directPairingCodeController.clear();
         SyncDiagnosticsLog.add(
           '[DIRECT_PAIRING] snapshot remains pending; retry will reuse provisional claim',
@@ -295,15 +416,28 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         );
         return;
       }
+      snapshotCompleted = true;
       provisionalPairingCreated = false;
       await LocalDatabaseService.deleteString(
         _pendingDirectPairingBootstrapKey,
       );
+      if (preimage != null) {
+        await LocalDatabaseService.deleteSecureString(_secureDirectBootstrapKey);
+      }
       await _finishSuccessfulConnection('Direct connection completed.');
     } catch (error) {
       final pendingAfterError =
           provisionalPairingCreated || pendingDirectBootstrap;
       if (pendingAfterError) {
+        if (protectedPreimageAvailable && !snapshotCompleted) {
+          try {
+            await _restoreUncommittedDirectSetup(preimage);
+          } catch (restoreError) {
+            SyncDiagnosticsLog.add(
+              '[DIRECT_PAIRING] local setup rollback failed: $restoreError',
+            );
+          }
+        }
         SyncDiagnosticsLog.add(
           '[DIRECT_PAIRING] snapshot remains pending; retry will reuse provisional claim',
         );

@@ -73,6 +73,18 @@ final class _AppRuntimeDomain implements AppRuntimeDomainPort {
           .updateAppIdentityDuringSetup(identity);
 
   @override
+  Future<void> restoreDirectBootstrapPreimage({
+    required AppIdentity provisional,
+    required AppIdentity previous,
+    required Map<String, String?> scalarPreimages,
+  }) =>
+      _AppStoreSplitIdentityUsers(_store).restoreDirectBootstrapPreimage(
+        provisional: provisional,
+        previous: previous,
+        scalarPreimages: scalarPreimages,
+      );
+
+  @override
   Future<void> updateIdentity(AppIdentity identity) =>
       _AppStoreSplitIdentityUsers(_store).updateAppIdentity(identity);
 
