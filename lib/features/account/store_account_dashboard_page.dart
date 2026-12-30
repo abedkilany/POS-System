@@ -58,6 +58,8 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
   }
 
   Future<void> _changePassword() async {
+    final requestId =
+        await AccountAuthService.loadOrCreateRequestId('owner_password_change');
     final currentController = TextEditingController();
     final newController = TextEditingController();
     final confirmController = TextEditingController();
@@ -92,6 +94,7 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
                 accountToken: cache.accountToken,
                 currentPassword: currentController.text,
                 newPassword: newController.text,
+                requestId: requestId,
               );
               if (!dialogContext.mounted) return;
               setDialogState(() => saving = false);
@@ -130,6 +133,8 @@ class _StoreAccountDashboardPageState extends State<StoreAccountDashboardPage> {
                   setDialogState(() => saving = false);
                   return;
                 }
+                if (!dialogContext.mounted) return;
+                await AccountAuthService.clearRequestId('owner_password_change');
                 if (!dialogContext.mounted) return;
                 Navigator.of(dialogContext).pop();
                 ScaffoldMessenger.of(context).showSnackBar(

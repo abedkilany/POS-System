@@ -1,5 +1,9 @@
 import crypto from 'crypto';
+import pg from 'pg';
 import { accountTokenFromRequest, sql } from '../_db.js';
+
+const { Pool } = pg;
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 function sendError(res, error) {
   const status = Number(error?.statusCode || error?.status || 500);
@@ -66,6 +70,7 @@ export default async function handler(req, res) {
     }
 
     const body = req.body || {};
+    const requestId = String(req.headers?.['idempotency-key'] || body.requestId || '').trim();
     const username = normalizePart(body.username);
     const fullName = String(body.fullName || body.full_name || '').trim() || 'Administrator';
     const newPassword = String(body.newPassword || body.new_password || '').trim();
@@ -75,6 +80,9 @@ export default async function handler(req, res) {
     if (!accountId || !storeId) {
       return res.status(401).json({ ok: false, error: 'Owner account session is incomplete.' });
     }
+    if (!requestId || requestId.length > 160) {
+      return res.status(400).json({ ok: false, error: 'A valid owner-profile request ID is required.' });
+    }
     if (username.includes('@') || !isValidUsername(username)) {
       return res.status(400).json({ ok: false, error: 'Username must be 3-32 characters: letters, numbers, underscore, or hyphen. No spaces.' });
     }
@@ -82,59 +90,110 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: 'New password must be at least 6 characters.' });
     }
 
-    const rows = await sql`
-      select a.id, a.namespace_slug, a.account_type, a.status, s.id as store_id, s.slug as store_slug,
-      s.name as store_name, s.branch_id, sub.direct_sync_enabled
-      from app_accounts a
-      join app_stores s on s.owner_account_id = a.id
-      left join app_subscriptions sub on sub.store_id = s.id
-      where a.id = ${accountId}
-        and s.id = ${storeId}
-      limit 1
+    await sql`
+      create table if not exists auth_operation_receipts (
+        account_id text not null,
+        operation text not null,
+        request_id text not null,
+        request_fingerprint text not null,
+        response_json jsonb not null,
+        created_at timestamptz not null default now(),
+        primary key (account_id, operation, request_id)
+      )
     `;
-    if (!rows.length) return res.status(404).json({ ok: false, error: 'Owner account was not found.' });
-    const row = rows[0];
-    if (String(row.status || '') !== 'active') return res.status(403).json({ ok: false, error: 'Owner account is not active.' });
-    if (String(row.account_type || '') !== 'store_owner') return res.status(403).json({ ok: false, error: 'Only the Store Owner can update this protected account.' });
+    const fingerprint = crypto.createHash('sha256')
+      .update(JSON.stringify({ username, fullName, newPassword }), 'utf8').digest('hex');
+    const client = await pool.connect();
+    try {
+      await client.query('begin');
+      const rows = await client.query(`
+        select a.id, a.namespace_slug, a.account_type, a.status,
+               s.id as store_id, s.slug as store_slug, s.name as store_name,
+               s.branch_id, sub.direct_sync_enabled
+        from app_accounts a
+        join app_stores s on s.owner_account_id = a.id
+        left join app_subscriptions sub on sub.store_id = s.id
+        where a.id = $1 and s.id = $2
+        limit 1
+        for update of a
+      `, [accountId, storeId]);
+      if (!rows.rows.length) {
+        await client.query('rollback');
+        return res.status(404).json({ ok: false, error: 'Owner account was not found.' });
+      }
+      const row = rows.rows[0];
+      if (String(row.status || '') !== 'active') {
+        await client.query('rollback');
+        return res.status(403).json({ ok: false, error: 'Owner account is not active.' });
+      }
+      if (String(row.account_type || '') !== 'store_owner') {
+        await client.query('rollback');
+        return res.status(403).json({ ok: false, error: 'Only the Store Owner can update this protected account.' });
+      }
+      const receipts = await client.query(`
+        select request_fingerprint, response_json from auth_operation_receipts
+        where account_id = $1 and operation = 'owner-profile' and request_id = $2
+      `, [accountId, requestId]);
+      if (receipts.rows.length) {
+        await client.query('commit');
+        if (receipts.rows[0].request_fingerprint !== fingerprint) {
+          return res.status(409).json({ ok: false, error: 'Request ID was already used for a different owner-profile update.' });
+        }
+        return res.status(200).json(receipts.rows[0].response_json);
+      }
+      const duplicate = await client.query(`
+        select id from app_accounts
+        where username = $1 and namespace_slug = $2 and id <> $3 limit 1
+      `, [username, String(row.namespace_slug || row.store_slug || ''), accountId]);
+      if (duplicate.rows.length) {
+        await client.query('rollback');
+        return res.status(409).json({ ok: false, error: 'Username already exists for this store.' });
+      }
 
-    const duplicate = await sql`
-      select id from app_accounts
-      where username = ${username}
-        and namespace_slug = ${String(row.namespace_slug || row.store_slug || '')}
-        and id <> ${accountId}
-      limit 1
-    `;
-    if (duplicate.length) return res.status(409).json({ ok: false, error: 'Username already exists for this store.' });
-
-    if (newPassword) {
-      await sql`
-        update app_accounts
-        set username = ${username}, full_name = ${fullName}, password_hash = ${hashPassword(newPassword)},
-            account_type = 'store_owner', status = 'active', updated_at = now()
-        where id = ${accountId}
-      `;
-    } else {
-      await sql`
-        update app_accounts
-        set username = ${username}, full_name = ${fullName},
-            account_type = 'store_owner', status = 'active', updated_at = now()
-        where id = ${accountId}
-      `;
+      const values = [username, fullName, accountId];
+      const passwordSet = newPassword.length > 0;
+      if (passwordSet) {
+        values.push(hashPassword(newPassword));
+        await client.query(`
+          update app_accounts
+          set username = $1, full_name = $2, password_hash = $4,
+              account_type = 'store_owner', status = 'active', updated_at = now()
+          where id = $3
+        `, values);
+      } else {
+        await client.query(`
+          update app_accounts
+          set username = $1, full_name = $2,
+              account_type = 'store_owner', status = 'active', updated_at = now()
+          where id = $3
+        `, values);
+      }
+      const response = {
+        ok: true,
+        message: 'Store Owner updated successfully.',
+        accountId,
+        storeId: row.store_id || storeId,
+        branchId: row.branch_id || String(payload.branchId || ''),
+        username,
+        storeSlug: row.store_slug || row.namespace_slug || '',
+        storeName: row.store_name || '',
+        loginName: `${username}@${row.namespace_slug || row.store_slug || ''}`,
+        accountType: 'store_owner',
+        directSyncEnabled: row.direct_sync_enabled === true,
+        operationRequestId: requestId,
+      };
+      await client.query(`
+        insert into auth_operation_receipts (account_id, operation, request_id, request_fingerprint, response_json)
+        values ($1, 'owner-profile', $2, $3, $4::jsonb)
+      `, [accountId, requestId, fingerprint, JSON.stringify(response)]);
+      await client.query('commit');
+      return res.status(200).json(response);
+    } catch (error) {
+      await client.query('rollback');
+      throw error;
+    } finally {
+      client.release();
     }
-
-    return res.status(200).json({
-      ok: true,
-      message: 'Store Owner updated successfully.',
-      accountId,
-      storeId: row.store_id || storeId,
-      branchId: row.branch_id || String(payload.branchId || ''),
-      username,
-      storeSlug: row.store_slug || row.namespace_slug || '',
-      storeName: row.store_name || '',
-      loginName: `${username}@${row.namespace_slug || row.store_slug || ''}`,
-      accountType: 'store_owner',
-      directSyncEnabled: row.direct_sync_enabled === true,
-    });
   } catch (error) {
     return sendError(res, error);
   }

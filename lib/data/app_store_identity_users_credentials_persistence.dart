@@ -281,6 +281,11 @@ extension _AppStoreIdentityUsersCredentialsPersistence on AppStore {
       sourceModule: 'security',
       isImportant: true,
     );
+    if (editingStoreOwner) {
+      // The control-plane helper has already matched its operation ID; keep
+      // the local request identity until all owner projections are durable.
+      await AccountAuthService.clearRequestId('owner_profile_update');
+    }
     notifyListeners();
   }
 

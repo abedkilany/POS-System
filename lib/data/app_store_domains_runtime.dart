@@ -65,6 +65,9 @@ final class _AppRuntimeDomain implements AppRuntimeDomainPort {
   int get reportsRevision => _store._reportsRevisionReadImpl;
 
   @override
+  // Setup initializes this device's identity locally. Device identity, role,
+  // transport and credentials stay out of the business sync outbox; company
+  // registration and business snapshots use their separate authorized flows.
   Future<void> updateIdentityDuringSetup(AppIdentity identity) =>
       _AppStoreSplitIdentityUsers(_store)
           .updateAppIdentityDuringSetup(identity);

@@ -3,6 +3,9 @@ part of 'login_gate_page.dart';
 
 extension _LoginGatePageStatePart2 on _LoginGatePageState {
   Future<void> _openSupportPasswordReset() async {
+    final requestId = await AccountAuthService.loadOrCreateRequestId(
+      'support_password_reset',
+    );
     final cache = _authCache ?? AccountAuthCache.load();
     final suggestedLogin = _usernameController.text.trim().contains('@')
         ? _usernameController.text.trim().toLowerCase()
@@ -122,6 +125,7 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
         loginName: draft.loginName,
         resetCode: draft.code,
         newPassword: draft.password,
+        requestId: requestId,
       );
       if (!mounted) return;
       if (!result.ok) {
@@ -134,6 +138,7 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
         username: localUsername,
         newPassword: draft.password,
       );
+      await AccountAuthService.clearRequestId('support_password_reset');
       if (!mounted) return;
       _usernameController.text = localUsername;
       _passwordController.clear();
@@ -152,6 +157,8 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
   }
 
   Future<void> _completeInitialSetup() async {
+    final requestId =
+        await AccountAuthService.loadOrCreateRequestId('initial_registration');
     final password = _passwordController.text.trim();
     final username = _normalizeLoginPart(_usernameController.text);
     final storeName = _normalizeLoginPart(_storeNameController.text);
@@ -195,17 +202,13 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
         password: password,
         fullName: 'Administrator',
         storeName: storeName,
+        requestId: requestId,
       );
       if (!onlineResult.ok) {
         throw StateError(onlineResult.message.isEmpty
             ? tr.text('online_register_failed')
             : onlineResult.message);
       }
-      final cached = await AccountAuthService.cacheOnlineResult(
-        onlineResult,
-        mode: 'registered_local',
-      );
-      _setAuthCache(cached);
       await widget.store.security.recoverOnlineStoreOwnerIdentity(
         storeId: onlineResult.storeId,
         branchId: onlineResult.branchId,
@@ -218,8 +221,14 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
         // that would briefly reveal the dashboard before logout completes.
         activateUser: false,
       );
+      final cached = await AccountAuthService.cacheOnlineResult(
+        onlineResult,
+        mode: 'registered_local',
+      );
+      _setAuthCache(cached);
 
       await widget.store.security.logout();
+      await AccountAuthService.clearRequestId('initial_registration');
       if (mounted) {
         setState(() {
           _showRegister = false;

@@ -1,9 +1,30 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:http/http.dart' as http;
 
 import 'direct_control_plane_service.dart';
 import 'local_database_service.dart';
+
+class AccountDeviceAccessResult {
+  const AccountDeviceAccessResult({
+    required this.ok,
+    this.authorized = false,
+    this.suspended = false,
+    this.revoked = false,
+    this.wipeRequired = false,
+    this.authorizationDenied = false,
+    this.message = '',
+  });
+
+  final bool ok;
+  final bool authorized;
+  final bool suspended;
+  final bool revoked;
+  final bool wipeRequired;
+  final bool authorizationDenied;
+  final String message;
+}
 
 class AccountAuthResult {
   const AccountAuthResult({
@@ -25,6 +46,7 @@ class AccountAuthResult {
     this.refreshToken = '',
     this.directSyncEnabled = false,
     this.resetCode = '',
+    this.operationRequestId = '',
   });
 
   final bool ok;
@@ -45,6 +67,7 @@ class AccountAuthResult {
   final String refreshToken;
   final bool directSyncEnabled;
   final String resetCode;
+  final String operationRequestId;
 
   factory AccountAuthResult.fromJson(Map<String, dynamic> json) {
     return AccountAuthResult(
@@ -76,6 +99,9 @@ class AccountAuthResult {
       directSyncEnabled: json['directSyncEnabled'] == true ||
           json['direct_sync_enabled'] == true,
       resetCode: (json['resetCode'] ?? json['reset_code'] ?? '').toString(),
+      operationRequestId:
+          (json['operationRequestId'] ?? json['operation_request_id'] ?? '')
+              .toString(),
     );
   }
 }
@@ -105,6 +131,7 @@ class AccountAuthCache {
   static const _adminTokenSecureKey = 'account_auth_admin_token_v1';
   static const _accountTokenSecureKey = 'account_auth_account_token_v1';
   static const _refreshTokenSecureKey = 'account_auth_refresh_token_v1';
+  static const _legacySecretMigrationKey = 'account_auth_secret_migration_v1';
 
   final String mode;
   final String accountId;
@@ -260,6 +287,10 @@ class AccountAuthCache {
       final refresh =
           LocalDatabaseService.getSecureString(_refreshTokenSecureKey) ??
               (json['refreshToken'] ?? '').toString();
+      await LocalDatabaseService.setString(
+        _legacySecretMigrationKey,
+        'secure_write_pending',
+      );
       json
         ..remove('adminToken')
         ..remove('accountToken')
@@ -269,7 +300,21 @@ class AccountAuthCache {
         LocalDatabaseService.setSecureString(_accountTokenSecureKey, account),
         LocalDatabaseService.setSecureString(_refreshTokenSecureKey, refresh),
       ]);
+      if ((LocalDatabaseService.getSecureString(_adminTokenSecureKey) ?? '') !=
+              admin ||
+          (LocalDatabaseService.getSecureString(_accountTokenSecureKey) ??
+                  '') !=
+              account ||
+          (LocalDatabaseService.getSecureString(_refreshTokenSecureKey) ??
+                  '') !=
+              refresh) {
+        throw StateError('Secure authentication token verification failed.');
+      }
       await LocalDatabaseService.setString(key, jsonEncode(json));
+      await LocalDatabaseService.setString(
+        _legacySecretMigrationKey,
+        'complete',
+      );
     } catch (_) {
       // Keep authentication unavailable rather than exposing or guessing tokens.
     }
@@ -384,6 +429,27 @@ class AccountAuthService {
 
   final http.Client _client;
 
+  /// Creates an opaque request identity for a single deliberate auth intent.
+  /// Callers must retain it while retrying that intent and mint another for a
+  /// separate user action.
+  static String newRequestId() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(24, (_) => random.nextInt(256));
+    return base64Url.encode(bytes).replaceAll('=', '');
+  }
+
+  static Future<String> loadOrCreateRequestId(String key) async {
+    final storageKey = 'auth_operation_request_id_$key';
+    final saved = LocalDatabaseService.getString(storageKey)?.trim() ?? '';
+    if (saved.isNotEmpty) return saved;
+    final created = newRequestId();
+    await LocalDatabaseService.setString(storageKey, created);
+    return created;
+  }
+
+  static Future<void> clearRequestId(String key) => LocalDatabaseService
+      .setString('auth_operation_request_id_$key', '');
+
   Uri _endpoint(String path) {
     final settings = VpsControlPlaneSettings.load();
     final baseUrl = settings.apiBaseUrl.trim().isEmpty
@@ -397,10 +463,14 @@ class AccountAuthService {
     required String password,
     required String fullName,
     required String storeName,
+    String? requestId,
   }) async {
     final response = await _client.post(
       _endpoint('/api/auth/register'),
-      headers: const {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': requestId ?? newRequestId(),
+      },
       body: jsonEncode({
         'username': username.trim().toLowerCase(),
         'password': password,
@@ -457,10 +527,14 @@ class AccountAuthService {
     required String loginName,
     required String resetCode,
     required String newPassword,
+    String? requestId,
   }) async {
     final response = await _client.post(
       _endpoint('/api/auth/password-reset'),
-      headers: const {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': requestId ?? newRequestId(),
+      },
       body: jsonEncode({
         'loginName': loginName.trim().toLowerCase(),
         'resetCode': resetCode.trim().toUpperCase(),
@@ -488,6 +562,7 @@ class AccountAuthService {
     required String accountToken,
     required String currentPassword,
     required String newPassword,
+    String? requestId,
   }) async {
     if (accountToken.trim().isEmpty) {
       return const AccountAuthResult(
@@ -500,6 +575,7 @@ class AccountAuthService {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ${accountToken.trim()}',
+        'Idempotency-Key': requestId ?? newRequestId(),
       },
       body: jsonEncode({
         'currentPassword': currentPassword,
@@ -514,6 +590,7 @@ class AccountAuthService {
     required String username,
     required String fullName,
     String? newPassword,
+    String? requestId,
   }) async {
     if (accountToken.trim().isEmpty) {
       return const AccountAuthResult(
@@ -532,10 +609,83 @@ class AccountAuthService {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ${accountToken.trim()}',
+        'Idempotency-Key': requestId ?? newRequestId(),
       },
       body: jsonEncode(body),
     );
     return _decode(response);
+  }
+
+  /// Reads only this Client's access status using its pairing device grant.
+  /// This endpoint does not mutate the registry or return protected data.
+  Future<AccountDeviceAccessResult> checkDeviceAccess({
+    required String storeId,
+    required String branchId,
+    required String deviceId,
+    required String deviceToken,
+  }) async {
+    final cleanStoreId = storeId.trim();
+    final cleanBranchId = branchId.trim();
+    final cleanDeviceId = deviceId.trim();
+    final cleanDeviceToken = deviceToken.trim();
+    if (cleanStoreId.isEmpty ||
+        cleanBranchId.isEmpty ||
+        cleanDeviceId.isEmpty ||
+        cleanDeviceToken.isEmpty) {
+      return const AccountDeviceAccessResult(
+        ok: false,
+        message: 'Device access status requires the paired device identity.',
+      );
+    }
+    try {
+      final response = await _client.post(
+        _endpoint('/api/sync/device-access'),
+        headers: const {'Content-Type': 'application/json'},
+        body: jsonEncode(<String, String>{
+          'storeId': cleanStoreId,
+          'branchId': cleanBranchId,
+          'deviceId': cleanDeviceId,
+          'deviceToken': cleanDeviceToken,
+        }),
+      ).timeout(const Duration(seconds: 10));
+      Map<String, dynamic> body;
+      try {
+        final decoded = jsonDecode(response.body);
+        body = decoded is Map ? Map<String, dynamic>.from(decoded) : {};
+      } catch (_) {
+        body = <String, dynamic>{};
+      }
+      if (response.statusCode < 200 ||
+          response.statusCode >= 300 ||
+          body['ok'] != true) {
+        return AccountDeviceAccessResult(
+          ok: false,
+          authorized: body['authorized'] == true,
+          suspended: body['suspended'] == true,
+          revoked: body['revoked'] == true,
+          wipeRequired: body['wipeRequired'] == true,
+          authorizationDenied: response.statusCode == 401 ||
+              response.statusCode == 403 ||
+              body['authorized'] == false,
+          message: (body['error'] ??
+                  'Device access status failed (${response.statusCode}).')
+              .toString(),
+        );
+      }
+      return AccountDeviceAccessResult(
+        ok: true,
+        authorized: body['authorized'] == true,
+        suspended: body['suspended'] == true,
+        revoked: body['revoked'] == true,
+        wipeRequired: body['wipeRequired'] == true,
+        message: (body['reason'] ?? '').toString(),
+      );
+    } catch (error) {
+      return AccountDeviceAccessResult(
+        ok: false,
+        message: 'Device access status failed: $error',
+      );
+    }
   }
 
   Future<AdminSubscribersResult> fetchAdminSubscribers(

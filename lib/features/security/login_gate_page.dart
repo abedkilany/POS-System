@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../../core/localization/app_localizations.dart';
 import '../../core/app_brand.dart';
 import '../../core/services/account_auth_service.dart';
+import '../../core/services/local_database_service.dart';
 import '../../core/services/direct_control_plane_service.dart';
 import '../../core/services/direct_sync_settings.dart';
 import '../../core/services/sync_diagnostics_log.dart';
@@ -27,11 +28,18 @@ class LoginGatePage extends StatefulWidget {
     required this.store,
     required this.child,
     required this.onLocaleChanged,
+    this.checkResumeStatus,
   });
 
   final ApplicationSession store;
   final Widget child;
   final ValueChanged<Locale> onLocaleChanged;
+
+  /// Optional controlled boundary for the suspended Client's status check.
+  /// The production path continues to use the active sync transport; callers
+  /// may provide a peer-backed implementation to observe status and ACK flow.
+  final Future<UnifiedSyncResult> Function(ApplicationSession store)?
+      checkResumeStatus;
 
   @override
   State<LoginGatePage> createState() => _LoginGatePageState();

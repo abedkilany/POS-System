@@ -70,8 +70,59 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _checkingSuspension = true);
     try {
-      final result =
-          await UnifiedSyncFactory.activeEngine(widget.store).syncNow();
+      final identity = widget.store.runtime.identity;
+      UnifiedSyncResult result;
+      if (widget.checkResumeStatus != null) {
+        // Preserve the controlled peer-backed seam used by focused callers.
+        result = await widget.checkResumeStatus!(widget.store);
+      } else if (identity.activeSyncTransportNormalized == 'direct') {
+        final access = await AccountAuthService().checkDeviceAccess(
+          storeId: identity.storeId,
+          branchId: identity.branchId,
+          deviceId: widget.store.sync.deviceId,
+          deviceToken: identity.deviceToken,
+        );
+        if (!access.ok ||
+            !access.authorized ||
+            access.revoked ||
+            access.wipeRequired ||
+            access.suspended ||
+            access.authorizationDenied) {
+          final reason = access.wipeRequired
+              ? 'wipe_required'
+              : access.revoked
+                  ? 'device_revoked'
+                  : access.suspended
+                      ? 'device_suspended'
+                      : access.message;
+          if (access.ok || access.authorizationDenied) {
+            await widget.store.runtime.markSuspendedByHost(reason: reason);
+          }
+          if (!mounted) return;
+          messenger.showSnackBar(SnackBar(
+            content: Text(access.message.isEmpty
+                ? tr.text('client_still_suspended')
+                : localizeRuntimeMessage(access.message, tr)),
+          ));
+          return;
+        }
+        // Access status is not a peer acknowledgement. Keep the suspension
+        // marker until the active peer sync itself succeeds.
+        result = await UnifiedSyncFactory.activeEngine(widget.store).syncNow();
+        if (result.ok && !result.isDeferred) {
+          await LocalDatabaseService.setScalarStringsAtomically(
+            <String, String>{
+              'client_suspended_by_host_v1': 'false',
+              'client_suspended_by_host_reason_v1': '',
+              'client_suspended_by_host_updated_at_v1':
+                  DateTime.now().toIso8601String(),
+            },
+          );
+          widget.store.runtime.refreshUi();
+        }
+      } else {
+        result = await UnifiedSyncFactory.activeEngine(widget.store).syncNow();
+      }
       if (!mounted) return;
       if (result.ok && !widget.store.runtime.isSuspendedByHost) {
         messenger.showSnackBar(

@@ -227,8 +227,27 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
             accountToken: authCache.accountToken,
             refreshToken: authCache.refreshToken,
           );
-        } catch (_) {
-          // Local logout must still complete when the control plane is offline.
+        } catch (error) {
+          // Report the remote best-effort failure without exposing credential
+          // material or preventing the local atomic logout from completing.
+          try {
+            await AppLogger.warning(
+              area: 'login',
+              action: 'remote_logout_failed_local_continued',
+              message:
+                  'Remote sign-out failed; local logout continued.',
+              details: 'errorType=${error.runtimeType}',
+              storeId: appIdentity.storeId,
+              branchId: appIdentity.branchId,
+              devicePlatform: appIdentity.platform.name,
+              deviceModel: appIdentity.deviceName.isNotEmpty
+                  ? appIdentity.deviceName
+                  : _deviceId,
+              isImportant: true,
+            );
+          } catch (_) {
+            // The diagnostic sink is also best-effort; local logout proceeds.
+          }
         }
       }
     }
@@ -846,11 +865,14 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     final cleanName = desired.fullName.trim().isEmpty
         ? 'Administrator'
         : desired.fullName.trim();
+    final requestId =
+        await AccountAuthService.loadOrCreateRequestId('owner_profile_update');
     final result = await authService.updateOwnerProfile(
       accountToken: token,
       username: normalizedUsername,
       fullName: cleanName,
       newPassword: password,
+      requestId: requestId,
     );
     if (!result.ok) {
       final msg = result.message.toLowerCase();
@@ -866,6 +888,11 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
         result.message.isEmpty
             ? 'The account service rejected the Store Owner update. Local changes were not saved.'
             : result.message,
+      );
+    }
+    if (requestId.isEmpty || result.operationRequestId != requestId) {
+      throw const AppStoreActionException(
+        'The account service returned an uncorrelated Store Owner update receipt. Local changes were not saved.',
       );
     }
     cache = AccountAuthCache.load();
