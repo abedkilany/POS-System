@@ -275,6 +275,8 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
 
   Future<void> _showWindowsInstallerReleases() async {
     final tr = AppLocalizations.of(context);
+    final releaseCatalog =
+        widget.releaseCatalog ?? WindowsReleaseCatalogService();
     showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -293,7 +295,7 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
     List<WindowsReleaseItem> releases;
     Object? error;
     try {
-      releases = await WindowsReleaseCatalogService().fetchReleases();
+      releases = await releaseCatalog.fetchReleases();
     } catch (e) {
       releases = const <WindowsReleaseItem>[];
       error = e;
@@ -326,7 +328,27 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
                         subtitle: Text(_releaseSubtitle(tr, item)),
                         trailing: FilledButton.icon(
                           onPressed: () {
-                            WindowsReleaseCatalogService().download(item);
+                            if (!_canDispatchWindowsRelease()) {
+                              _showWindowsReleaseAccessDenied(tr);
+                              return;
+                            }
+                            // Recheck at the handoff boundary before any
+                            // browser-facing dispatch can occur.
+                            if (!_canDispatchWindowsRelease()) {
+                              _showWindowsReleaseAccessDenied(tr);
+                              return;
+                            }
+                            final dispatch = releaseCatalog.download(item);
+                            if (dispatch != WindowsReleaseDispatch.accepted &&
+                                mounted) {
+                              final message =
+                                  dispatch == WindowsReleaseDispatch.rejected
+                                      ? 'Download could not be started.'
+                                      : 'Download status is unknown.';
+                              ScaffoldMessenger.of(this.context).showSnackBar(
+                                SnackBar(content: Text(message)),
+                              );
+                            }
                           },
                           icon: const Icon(Icons.download_outlined),
                           label: Text(tr.text('download')),
@@ -343,6 +365,17 @@ extension _LoginGatePageStatePart2 on _LoginGatePageState {
           ),
         ],
       ),
+    );
+  }
+
+  bool _canDispatchWindowsRelease() =>
+      widget.store.security.activeUser != null &&
+      widget.store.security.hasPermission(AppPermission.maintenanceManage);
+
+  void _showWindowsReleaseAccessDenied(AppLocalizations tr) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(tr.text('access_denied'))),
     );
   }
 }

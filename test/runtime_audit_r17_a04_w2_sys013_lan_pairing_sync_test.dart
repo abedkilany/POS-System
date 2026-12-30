@@ -13,7 +13,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('LAN pairing imports an authenticated Host snapshot and rejects replay',
+  test('LAN pairing imports authenticated Host snapshot, restarts, and rejects replay',
       () async {
     final host = await M03Fixture.open(role: DeviceRole.host);
     final hostIdentity = host.store.runtime.identity;
@@ -34,11 +34,18 @@ void main() {
     expect(snapshot, isNotNull);
     await host.close();
 
-    final client = await M03Fixture.open(
+    final clientFile = File(
+      '${Directory.systemTemp.path}/sys013-lan-client-${DateTime.now().microsecondsSinceEpoch}.sqlite',
+    );
+    var client = await M03Fixture.open(
+      file: clientFile,
       role: DeviceRole.client,
       syncMode: SyncMode.localOnly,
     );
-    addTearDown(client.close);
+    addTearDown(() async {
+      await client.close();
+      if (clientFile.existsSync()) await clientFile.delete();
+    });
     final clientDeviceId = client.store.runtime.identity.deviceId;
     const pairingCode = 'R17-W2-LAN-PAIR';
     const clientToken = 'r17-w2-lan-client-token';
@@ -153,6 +160,26 @@ void main() {
     expect(
       jsonDecode(LocalDatabaseService.getString('app_identity_v1')!),
       persistedIdentity,
+    );
+
+    await client.close();
+    client = await M03Fixture.open(
+      file: clientFile,
+      role: DeviceRole.client,
+      syncMode: SyncMode.localOnly,
+    );
+    expect(
+      client.store.catalog.productById(productId)?.name,
+      'R17 LAN Host snapshot marker',
+    );
+    final reopenedProduct = await client.database.customSelect(
+      'SELECT payload_json FROM products WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(productId)],
+    ).getSingle();
+    expect(
+      (jsonDecode(reopenedProduct.read<String>('payload_json'))
+          as Map<String, dynamic>)['name'],
+      'R17 LAN Host snapshot marker',
     );
   });
 }

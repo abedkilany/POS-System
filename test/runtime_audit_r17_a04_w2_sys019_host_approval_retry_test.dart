@@ -22,7 +22,10 @@ void main() {
     addTearDown(fixture.close);
     const requestingDeviceId = 'r17-w2-transfer-replay-client';
 
-    await fixture.store.sync.approveHostTransfer(requestingDeviceId);
+    await Future.wait(<Future<void>>[
+      fixture.store.sync.approveHostTransfer(requestingDeviceId),
+      fixture.store.sync.approveHostTransfer(requestingDeviceId),
+    ]);
     final afterFirst = fixture.store.sync.changes
           .where(
             (change) =>

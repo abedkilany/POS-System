@@ -16,6 +16,7 @@ import '../../core/utils/responsive.dart';
 import '../../core/sync_unified/sync_unified.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/app_identity.dart';
+import '../../models/user_role.dart';
 import '../settings/sync_setup_page.dart';
 import '../account/store_account_dashboard_page.dart';
 import '../admin/admin_subscribers_page.dart';
@@ -29,6 +30,7 @@ class LoginGatePage extends StatefulWidget {
     required this.child,
     required this.onLocaleChanged,
     this.checkResumeStatus,
+    this.releaseCatalog,
   });
 
   final ApplicationSession store;
@@ -40,6 +42,7 @@ class LoginGatePage extends StatefulWidget {
   /// may provide a peer-backed implementation to observe status and ACK flow.
   final Future<UnifiedSyncResult> Function(ApplicationSession store)?
       checkResumeStatus;
+  final WindowsReleaseCatalogService? releaseCatalog;
 
   @override
   State<LoginGatePage> createState() => _LoginGatePageState();

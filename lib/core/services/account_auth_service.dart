@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 import 'direct_control_plane_service.dart';
@@ -125,6 +127,10 @@ class AccountAuthCache {
   static const _adminTokenSecureKey = 'account_auth_admin_token_v1';
   static const _accountTokenSecureKey = 'account_auth_account_token_v1';
   static const _refreshTokenSecureKey = 'account_auth_refresh_token_v1';
+  static const _pendingRefreshRequestKey = 'account_auth_refresh_pending_v1';
+  static final Random _requestIdRandom = Random.secure();
+  static final Map<String, Future<String>> _pendingRefreshRequestIds =
+      <String, Future<String>>{};
 
   final String mode;
   final String accountId;
@@ -261,6 +267,163 @@ class AccountAuthCache {
     await LocalDatabaseService.setString(key, jsonEncode(cache.toJson()));
   }
 
+  static Future<void> saveStrict(AccountAuthCache cache) async {
+    const tokenKeys = <String>[
+      _adminTokenSecureKey,
+      _accountTokenSecureKey,
+      _refreshTokenSecureKey,
+    ];
+    final before = <String, String?>{};
+    for (final tokenKey in tokenKeys) {
+      before[tokenKey] =
+          await LocalDatabaseService.readSecureStringStrict(tokenKey);
+    }
+    final cacheBefore = LocalDatabaseService.getString(key);
+    try {
+      await LocalDatabaseService.setSecureStringStrict(
+        _adminTokenSecureKey,
+        cache.adminToken,
+      );
+      await LocalDatabaseService.setSecureStringStrict(
+        _accountTokenSecureKey,
+        cache.accountToken,
+      );
+      await LocalDatabaseService.setSecureStringStrict(
+        _refreshTokenSecureKey,
+        cache.refreshToken,
+      );
+      await LocalDatabaseService.setString(key, jsonEncode(cache.toJson()));
+    } catch (error, stackTrace) {
+      Object? rollbackError;
+      for (final tokenKey in tokenKeys) {
+        try {
+          await LocalDatabaseService.setSecureStringStrict(
+            tokenKey,
+            before[tokenKey] ?? '',
+          );
+        } catch (error) {
+          rollbackError ??= error;
+        }
+      }
+      try {
+        if (cacheBefore == null) {
+          await LocalDatabaseService.deleteString(key);
+        } else {
+          await LocalDatabaseService.setString(key, cacheBefore);
+        }
+      } catch (error) {
+        rollbackError ??= error;
+      }
+      if (rollbackError != null) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Authentication cache publication failed and its preimage could '
+            'not be fully restored: $rollbackError',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  static Future<String> ensurePendingRefreshRequestId(
+    AccountAuthCache cache,
+  ) {
+    final scopeKey = _refreshRequestScopeKey(cache);
+    var stored = _readPendingRefreshRequest();
+    if (stored == null) {
+      final legacyRequestId = _legacyPendingRefreshRequestId();
+      if (legacyRequestId.isNotEmpty) {
+        stored = <String, dynamic>{
+          'scopeKey': scopeKey,
+          'requestId': legacyRequestId,
+        };
+        return LocalDatabaseService.setString(
+          _pendingRefreshRequestKey,
+          jsonEncode(stored),
+        ).then((_) => legacyRequestId);
+      }
+    }
+    if (stored?['scopeKey'] == scopeKey &&
+        (stored?['requestId'] ?? '').toString().trim().isNotEmpty) {
+      return Future<String>.value(stored!['requestId'].toString());
+    }
+    final pending = _pendingRefreshRequestIds[scopeKey];
+    if (pending != null) return pending;
+    late final Future<String> created;
+    created = _persistPendingRefreshRequestId(scopeKey).whenComplete(() {
+      if (identical(_pendingRefreshRequestIds[scopeKey], created)) {
+        _pendingRefreshRequestIds.remove(scopeKey);
+      }
+    });
+    _pendingRefreshRequestIds[scopeKey] = created;
+    return created;
+  }
+
+  static Future<String> _persistPendingRefreshRequestId(String scopeKey) async {
+    final stored = _readPendingRefreshRequest();
+    if (stored?['scopeKey'] == scopeKey &&
+        (stored?['requestId'] ?? '').toString().trim().isNotEmpty) {
+      return stored!['requestId'].toString();
+    }
+    final requestId = 'session-refresh-${DateTime.now().microsecondsSinceEpoch}-'
+        '${_requestIdRandom.nextInt(1 << 32).toRadixString(16)}';
+    await LocalDatabaseService.setString(
+      _pendingRefreshRequestKey,
+      jsonEncode(<String, String>{
+        'scopeKey': scopeKey,
+        'requestId': requestId,
+      }),
+    );
+    return requestId;
+  }
+
+  static String _refreshRequestScopeKey(AccountAuthCache cache) =>
+      jsonEncode(<String>[
+        cache.accountId,
+        cache.storeId,
+        cache.branchId,
+        sha256.convert(utf8.encode(cache.refreshToken)).toString(),
+      ]);
+
+  static Map<String, dynamic>? _readPendingRefreshRequest() {
+    final raw = LocalDatabaseService.getString(_pendingRefreshRequestKey);
+    if (raw == null || raw.trim().isEmpty) return null;
+    try {
+      final value = jsonDecode(raw);
+      return value is Map ? Map<String, dynamic>.from(value) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static String _legacyPendingRefreshRequestId() {
+    final raw = LocalDatabaseService.getString(key);
+    if (raw == null || raw.trim().isEmpty) return '';
+    try {
+      final value = jsonDecode(raw);
+      return value is Map
+          ? (value['pendingRefreshRequestId'] ?? '').toString().trim()
+          : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  static Future<String> loadPendingRefreshRequestId() async =>
+      (_readPendingRefreshRequest()?['requestId'] ?? '').toString();
+
+  static Future<void> clearPendingRefreshRequestId({String requestId = ''}) async {
+    final stored = _readPendingRefreshRequest();
+    if (stored == null) return;
+    if (requestId.trim().isNotEmpty &&
+        stored['requestId'].toString() != requestId.trim()) {
+      return;
+    }
+    await LocalDatabaseService.deleteString(_pendingRefreshRequestKey);
+  }
+
   /// Moves tokens written by older builds out of the local database and into
   /// platform secure storage. This routine is idempotent.
   static Future<void> migrateLegacySecrets() async {
@@ -319,12 +482,15 @@ class AccountAuthCache {
           await LocalDatabaseService.readSecureStringStrict(tokenKey);
     }
     final cacheBefore = LocalDatabaseService.getString(key);
+    final pendingBefore =
+        LocalDatabaseService.getString(_pendingRefreshRequestKey);
 
     try {
       for (final tokenKey in tokenKeys) {
         await LocalDatabaseService.setSecureStringStrict(tokenKey, '');
       }
       await LocalDatabaseService.deleteString(key);
+      await LocalDatabaseService.deleteString(_pendingRefreshRequestKey);
     } catch (error, stackTrace) {
       Object? rollbackError;
       for (final tokenKey in tokenKeys) {
@@ -343,6 +509,18 @@ class AccountAuthCache {
         } catch (error) {
           rollbackError ??= error;
         }
+      }
+      try {
+        if (pendingBefore == null) {
+          await LocalDatabaseService.deleteString(_pendingRefreshRequestKey);
+        } else {
+          await LocalDatabaseService.setString(
+            _pendingRefreshRequestKey,
+            pendingBefore,
+          );
+        }
+      } catch (error) {
+        rollbackError ??= error;
       }
       if (rollbackError != null) {
         Error.throwWithStackTrace(
@@ -503,6 +681,10 @@ class AccountAuthService {
   Future<AccountAuthResult> refreshSession({
     required String accountToken,
     String refreshToken = '',
+    String requestId = '',
+    String accountId = '',
+    String storeId = '',
+    String branchId = '',
   }) async {
     if (accountToken.trim().isEmpty && refreshToken.trim().isEmpty) {
       return const AccountAuthResult(
@@ -514,7 +696,13 @@ class AccountAuthService {
         ? await _client.post(
             _endpoint('/api/auth/session'),
             headers: const {'Content-Type': 'application/json'},
-            body: jsonEncode({'refreshToken': refreshToken.trim()}),
+            body: jsonEncode({
+              'refreshToken': refreshToken.trim(),
+              if (requestId.trim().isNotEmpty) 'requestId': requestId.trim(),
+              if (requestId.trim().isNotEmpty) 'accountId': accountId.trim(),
+              if (requestId.trim().isNotEmpty) 'storeId': storeId.trim(),
+              if (requestId.trim().isNotEmpty) 'branchId': branchId.trim(),
+            }),
           )
         : await _client.get(
             _endpoint('/api/auth/session'),
@@ -738,6 +926,7 @@ class AccountAuthService {
 
   Future<AccountAuthResult> updateAdminSubscriber({
     required String adminToken,
+    required String requestId,
     required AdminSubscriber subscriber,
     required String username,
     required String fullName,
@@ -761,6 +950,7 @@ class AccountAuthService {
         'Authorization': 'Bearer ${adminToken.trim()}',
       },
       body: jsonEncode({
+        'requestId': requestId,
         'accountId': subscriber.accountId,
         'username': username.trim().toLowerCase(),
         'fullName': fullName.trim(),
@@ -779,6 +969,7 @@ class AccountAuthService {
 
   Future<AccountAuthResult> createAdminPasswordReset({
     required String adminToken,
+    required String requestId,
     required AdminSubscriber subscriber,
     String reason = '',
   }) async {
@@ -793,6 +984,7 @@ class AccountAuthService {
         'Authorization': 'Bearer ${adminToken.trim()}',
       },
       body: jsonEncode({
+        'requestId': requestId,
         'accountId': subscriber.accountId,
         'reason': reason.trim(),
       }),
@@ -802,6 +994,7 @@ class AccountAuthService {
 
   Future<AccountAuthResult> deleteAdminSubscriber({
     required String adminToken,
+    required String requestId,
     required AdminSubscriber subscriber,
   }) async {
     if (adminToken.trim().isEmpty) {
@@ -814,7 +1007,10 @@ class AccountAuthService {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ${adminToken.trim()}',
       },
-      body: jsonEncode({'accountId': subscriber.accountId}),
+      body: jsonEncode({
+        'requestId': requestId,
+        'accountId': subscriber.accountId,
+      }),
     );
     return _decode(response);
   }
@@ -857,6 +1053,7 @@ class AccountAuthService {
   static Future<AccountAuthCache> cacheOnlineResult(
     AccountAuthResult result, {
     required String mode,
+    String completedRefreshRequestId = '',
   }) async {
     final existing = AccountAuthCache.load();
     final cache = AccountAuthCache(
@@ -884,7 +1081,10 @@ class AccountAuthService {
       directSyncEnabled: result.directSyncEnabled,
       lastVerifiedAt: DateTime.now(),
     );
-    await AccountAuthCache.save(cache);
+    await AccountAuthCache.saveStrict(cache);
+    await AccountAuthCache.clearPendingRefreshRequestId(
+      requestId: completedRefreshRequestId,
+    );
     return cache;
   }
 }

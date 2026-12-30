@@ -9,6 +9,10 @@ Future<AccountAuthResult> _refreshDirectEntitlementSession(
   AccountAuthService service,
   String accountToken,
   String refreshToken,
+  String requestId,
+  String accountId,
+  String storeId,
+  String branchId,
 ) {
   final key = refreshToken.trim().isNotEmpty
       ? refreshToken.trim()
@@ -18,6 +22,10 @@ Future<AccountAuthResult> _refreshDirectEntitlementSession(
   final pending = service.refreshSession(
     accountToken: accountToken,
     refreshToken: refreshToken,
+    requestId: requestId,
+    accountId: accountId,
+    storeId: storeId,
+    branchId: branchId,
   );
   _directEntitlementRefreshes[key] = pending;
   unawaited(
@@ -73,8 +81,17 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
       if (cache != null && (token.isNotEmpty || refreshToken.isNotEmpty) &&
           cache.storeId == identityAtStart.storeId &&
           cache.branchId == identityAtStart.branchId) {
+        final requestId = refreshToken.isNotEmpty
+            ? await AccountAuthCache.ensurePendingRefreshRequestId(cache)
+            : '';
         final result = await _refreshDirectEntitlementSession(
-          AccountAuthService(), token, refreshToken,
+          AccountAuthService(),
+          token,
+          refreshToken,
+          requestId,
+          cache.accountId,
+          cache.storeId,
+          cache.branchId,
         );
         final latest = AccountAuthCache.load();
         SyncDiagnosticsLog.add(
@@ -87,7 +104,11 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
             result.accountId == cache.accountId &&
             result.storeId == identityAtStart.storeId &&
             result.branchId == identityAtStart.branchId) {
-          await AccountAuthService.cacheOnlineResult(result, mode: cache.mode);
+          await AccountAuthService.cacheOnlineResult(
+            result,
+            mode: cache.mode,
+            completedRefreshRequestId: requestId,
+          );
           if (current()) planAllowed = result.directSyncEnabled;
         }
       }

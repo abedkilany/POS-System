@@ -97,8 +97,9 @@ void main() {
         });
 
         final beforeRaw = await tester.runAsync(() => _rawCache(fixture));
+        final beforeJson = jsonDecode(beforeRaw!) as Map<String, dynamic>;
         final beforeSecure = Map<String, String>.of(secure);
-        expect(jsonDecode(beforeRaw!), <String, Object?>{
+        expect(beforeJson, <String, Object?>{
           'mode': 'login',
           'accountId': 'r17-a05-w3-failure-account',
           'storeId': 'ST-M03AUDIT',
@@ -163,12 +164,22 @@ void main() {
           requests.single.url.toString(),
           'https://entitlement.invalid/api/auth/session',
         );
-        expect(jsonDecode(requests.single.body), <String, String>{
-          'refreshToken': 'r17-a05-w3-failure-refresh-token',
-        });
+        final failedRequest =
+            jsonDecode(requests.single.body) as Map<String, dynamic>;
+        expect(failedRequest['refreshToken'],
+            'r17-a05-w3-failure-refresh-token');
+        expect(failedRequest['requestId'], isNotEmpty);
+        expect(failedRequest['accountId'], 'r17-a05-w3-failure-account');
+        expect(failedRequest['storeId'], 'ST-M03AUDIT');
+        expect(failedRequest['branchId'], 'BR-M03AUDIT');
 
         await LocalDatabaseService.flushPendingWrites();
-        expect(await _rawCache(fixture), beforeRaw);
+        final failedRaw = await _rawCache(fixture);
+        final failedJson = jsonDecode(failedRaw) as Map<String, dynamic>;
+        final pendingRequestId =
+            await AccountAuthCache.loadPendingRefreshRequestId();
+        expect(pendingRequestId, isNotEmpty);
+        expect(failedJson, beforeJson);
         expect(secure, beforeSecure);
         final loaded = AccountAuthCache.load();
         expect(loaded?.accountToken, 'r17-a05-w3-failure-account-token');
@@ -208,6 +219,10 @@ void main() {
           (line) => line.contains('directPlanAccess:final') && line.contains('allowed=true'),
         ));
         expect(requests, hasLength(2));
+        expect(
+          (jsonDecode(requests.last.body) as Map<String, dynamic>)['requestId'],
+          pendingRequestId,
+        );
         expect(requests.every((request) => request.url.path == '/api/auth/session'), isTrue);
         expect(tester.widget<Switch>(switchFinder).onChanged, isNotNull);
         expect(AccountAuthCache.load()?.directSyncEnabled, isTrue);

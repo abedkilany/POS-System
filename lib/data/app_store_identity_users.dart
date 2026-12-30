@@ -1,5 +1,22 @@
 part of 'app_store.dart';
 
+final Expando<Future<void>> _hostTransferOperations = Expando<Future<void>>();
+
+Future<T> _serializeHostTransfer<T>(
+  AppStore store,
+  Future<T> Function() action,
+) async {
+  final previous = _hostTransferOperations[store];
+  final completed = Completer<void>();
+  _hostTransferOperations[store] = completed.future;
+  try {
+    if (previous != null) await previous;
+    return await action();
+  } finally {
+    completed.complete();
+  }
+}
+
 extension _AppStoreSplitIdentityUsers on AppStore {
   Future<void> _commitHostTransferState({
     required Map<String, String> scalarValues,
@@ -15,6 +32,7 @@ extension _AppStoreSplitIdentityUsers on AppStore {
   }) async {
     final sequenceBefore = _syncSequence;
     var sequenceAfter = sequenceBefore;
+    var preparedAllChanges = false;
     final staged = <({SyncChange change, SyncQueueItem? queue})>[];
     try {
       for (final event in events) {
@@ -28,6 +46,7 @@ extension _AppStoreSplitIdentityUsers on AppStore {
         );
       }
       sequenceAfter = _syncSequence;
+      preparedAllChanges = true;
       final nextChanges = <SyncChange>[
         ..._syncChanges,
         ...staged.map((item) => item.change),
@@ -54,7 +73,9 @@ extension _AppStoreSplitIdentityUsers on AppStore {
         },
       );
     } catch (_) {
-      if (_syncSequence == sequenceAfter) _syncSequence = sequenceBefore;
+      if (!preparedAllChanges || _syncSequence == sequenceAfter) {
+        _syncSequence = sequenceBefore;
+      }
       rethrow;
     }
     for (final item in staged) {
@@ -616,7 +637,8 @@ Future<void> _retargetPendingClientSyncQueue(String activeTransport) async {
     if (changed) await _saveSyncStateOnly();
   }
 
-Future<void> requestHostTransfer({String reason = ''}) async {
+Future<void> requestHostTransfer({String reason = ''}) =>
+    _serializeHostTransfer(this, () async {
     requirePermission(AppPermission.syncManage);
     if (!appIdentity.isClient) {
       throw StateError('Only a Client device can request Host transfer.');
@@ -634,6 +656,7 @@ Future<void> requestHostTransfer({String reason = ''}) async {
             previous['requestingDeviceId'] == _deviceId &&
             previous['storeId'] == appIdentity.storeId &&
             previous['branchId'] == appIdentity.branchId &&
+            previous['hostDeviceId'] == appIdentity.hostDeviceId &&
             previous['reason'] == cleanReason &&
             (previous['requestId']?.toString().trim().isNotEmpty ?? false)) {
           return;
@@ -675,9 +698,10 @@ Future<void> requestHostTransfer({String reason = ''}) async {
           ],
     );
     notifyListeners();
-  }
+  });
 
-  Future<void> approveHostTransfer(String requestingDeviceId) async {
+  Future<void> approveHostTransfer(String requestingDeviceId) =>
+      _serializeHostTransfer(this, () async {
     requirePermission(AppPermission.syncManage);
     final cleanDeviceId = requestingDeviceId.trim();
     if (!appIdentity.isHost) {
@@ -699,17 +723,25 @@ Future<void> requestHostTransfer({String reason = ''}) async {
         previousRequest = <String, dynamic>{};
       }
     }
-    final activationRequestId =
-        previousRequest['requestId']?.toString().trim().isNotEmpty == true
-            ? previousRequest['requestId'].toString().trim()
-            : 'host-transfer-activation-$_deviceId-$oldHostDeviceId';
-    var requestId = previousRequest['requestId']?.toString().trim() ?? '';
+    final previousRequestId =
+        previousRequest['requestId']?.toString().trim() ?? '';
     if (previousRequest['requestingDeviceId'] == cleanDeviceId &&
         previousRequest['status'] == 'approved_pending_activation' &&
-        requestId.isNotEmpty &&
-        previousRequest['approvedByHostDeviceId'] == _deviceId) {
+        previousRequestId.isNotEmpty &&
+        previousRequest['approvedByHostDeviceId'] == _deviceId &&
+        previousRequest['storeId'] == appIdentity.storeId &&
+        previousRequest['branchId'] == appIdentity.branchId) {
       return;
     }
+    final pendingRequestMatches =
+        previousRequest['status'] == 'pending' &&
+        previousRequest['requestingDeviceId'] == cleanDeviceId &&
+        previousRequest['storeId'] == appIdentity.storeId &&
+        previousRequest['branchId'] == appIdentity.branchId &&
+        previousRequest['hostDeviceId'] == _deviceId;
+    var requestId = pendingRequestMatches
+        ? previousRequest['requestId']?.toString().trim() ?? ''
+        : '';
     requestId = requestId.isNotEmpty
         ? requestId
         : 'host-transfer-approval-$cleanDeviceId-${DateTime.now().microsecondsSinceEpoch}';
@@ -761,9 +793,10 @@ Future<void> requestHostTransfer({String reason = ''}) async {
           ],
     );
     notifyListeners();
-  }
+      });
 
-  Future<void> activateApprovedHostTransfer() async {
+  Future<void> activateApprovedHostTransfer() =>
+      _serializeHostTransfer(this, () async {
     requirePermission(AppPermission.syncManage);
     if (!appIdentity.isClient) {
       final previousRaw = LocalDatabaseService.getString(
@@ -873,7 +906,7 @@ Future<void> requestHostTransfer({String reason = ''}) async {
     );
     _appIdentity = next;
     notifyListeners();
-  }
+      });
 
   Future<List<UserRole>> _loadRoles() async {
     final db = SqliteMigrationManager.database;

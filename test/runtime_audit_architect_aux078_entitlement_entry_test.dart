@@ -46,7 +46,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'AUD-T01C-ARCH-AUX078 Settings refresh and fallback preserve exact entitlement cache and secure tokens',
+    'AUD-T01C-ARCH-AUX078 active session refresh retains cache and reuses pending intent on failure',
     (tester) async {
       m03UseWideView(tester);
       final secure = <String, String>{};
@@ -113,7 +113,7 @@ void main() {
         expect(secure['account_auth_account_token_v1'], 'm03-old-account');
         expect(secure['account_auth_refresh_token_v1'], 'm03-old-refresh');
 
-        Future<void> enterSync({required bool allowed}) async {
+        Future<void> enterSync({required bool? allowed}) async {
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump();
           SyncDiagnosticsLog.clear();
@@ -136,7 +136,7 @@ void main() {
           await _waitFor(tester, () =>
               SyncDiagnosticsLog.lines.value.any((line) =>
                   line.contains('directPlanAccess:final') &&
-                  line.contains('allowed=$allowed')) &&
+                  line.contains('allowed=${allowed ?? 'unknown'}')) &&
               _directTile().evaluate().length == 1);
           final tile = _directTile();
           final control = find.descendant(of: tile, matching: find.byType(Switch));
@@ -158,8 +158,13 @@ void main() {
         expect(requests.map((r) => r.url.path).toList(),
             ['/api/auth/session']);
         expect(requests.single.method, 'POST');
-        expect(jsonDecode(requests.single.body),
-            {'refreshToken': 'm03-old-refresh'});
+        final firstRequest =
+            jsonDecode(requests.single.body) as Map<String, dynamic>;
+        expect(firstRequest['refreshToken'], 'm03-old-refresh');
+        expect(firstRequest['requestId'], isNotEmpty);
+        expect(firstRequest['accountId'], 'm03-entitlement-account');
+        expect(firstRequest['storeId'], 'ST-M03AUDIT');
+        expect(firstRequest['branchId'], 'BR-M03AUDIT');
         final successRaw = (await tester.runAsync(() => _rawCache(fixture)))!;
         final success = jsonDecode(successRaw) as Map<String, dynamic>;
         expect(success['directSyncEnabled'], isTrue);
@@ -174,34 +179,45 @@ void main() {
         expect(secure['account_auth_admin_token_v1'], 'm03-admin-retained');
         expect(AccountAuthCache.load()?.accountToken, 'm03-fresh-account');
 
-        final device = fixture.store.runtime.identity;
-        void assertFallbackRequest() {
+        void assertOnlySessionRequest() {
           expect(requests.map((r) => r.url.path).toList(),
-              ['/api/auth/session', '/api/sync/entitlement']);
+              ['/api/auth/session']);
           expect(requests.first.method, 'POST');
-          expect(jsonDecode(requests.first.body),
-              {'refreshToken': 'm03-fresh-refresh'});
-          final fallback = requests.last;
-          expect(fallback.method, 'GET');
-          expect(fallback.url.host, 'entitlement.invalid');
-          expect(fallback.url.queryParameters,
-              {'store_id': device.storeId, 'branch_id': device.branchId});
-          expect(fallback.headers['x-device-id'], device.deviceId);
-          expect(fallback.headers['x-device-token'], device.deviceToken);
+          final body = jsonDecode(requests.first.body) as Map<String, dynamic>;
+          expect(body['refreshToken'], 'm03-fresh-refresh');
+          expect(body['requestId'], isNotEmpty);
+          expect(body['accountId'], 'm03-entitlement-account');
+          expect(body['storeId'], 'ST-M03AUDIT');
+          expect(body['branchId'], 'BR-M03AUDIT');
         }
 
-        // A transport exception used to skip the entitlement fallback.
+        // A transport failure never falls back to the retired Direct endpoint.
         phase = 'fallback';
-        await enterSync(allowed: true);
-        assertFallbackRequest();
-        expect(await tester.runAsync(() => _rawCache(fixture)), successRaw);
+        await enterSync(allowed: null);
+        assertOnlySessionRequest();
+        final afterFailureRaw =
+            (await tester.runAsync(() => _rawCache(fixture)))!;
+        final successCache = jsonDecode(successRaw) as Map<String, dynamic>;
+        final failureCache = jsonDecode(afterFailureRaw) as Map<String, dynamic>;
+        expect(failureCache, successCache);
+        final pendingRequestId =
+            await AccountAuthCache.loadPendingRefreshRequestId();
+        expect(pendingRequestId, isNotEmpty);
         expect(secure['account_auth_account_token_v1'], 'm03-fresh-account');
 
-        // A denied live fallback must override previously cached entitlement.
+        // A denied retry retains the last valid cache and the same intent ID.
         phase = 'denied';
-        await enterSync(allowed: false);
-        assertFallbackRequest();
-        expect(await tester.runAsync(() => _rawCache(fixture)), successRaw);
+        await enterSync(allowed: null);
+        assertOnlySessionRequest();
+        final deniedBody =
+            jsonDecode(requests.single.body) as Map<String, dynamic>;
+        expect(deniedBody['requestId'], pendingRequestId);
+        final afterDenied =
+            jsonDecode((await tester.runAsync(() => _rawCache(fixture)))!)
+                as Map<String, dynamic>;
+        expect(afterDenied, successCache);
+        expect(await AccountAuthCache.loadPendingRefreshRequestId(),
+            pendingRequestId);
         expect(secure['account_auth_refresh_token_v1'], 'm03-fresh-refresh');
         expect(secure['account_auth_admin_token_v1'], 'm03-admin-retained');
         expect(tester.takeException(), isNull);

@@ -67,6 +67,7 @@ void main() {
 
       final result = await service.createAdminPasswordReset(
         adminToken: 'platform-admin-token',
+        requestId: 'audit-reset-intent-1',
         subscriber: subscriber,
         reason: '  owner requested recovery  ',
       );
@@ -78,6 +79,7 @@ void main() {
       expect(captured!.url.path, '/api/admin/password-reset');
       expect(captured!.headers['Authorization'], 'Bearer platform-admin-token');
       expect(jsonDecode(captured!.body), <String, dynamic>{
+        'requestId': 'audit-reset-intent-1',
         'accountId': 'audit-platform-reset-account',
         'reason': 'owner requested recovery',
       });
@@ -119,6 +121,7 @@ void main() {
 
       final result = await service.updateAdminSubscriber(
         adminToken: ' platform-admin-token ',
+        requestId: 'audit-update-intent-1',
         subscriber: subscriber,
         username: '  New_Name ',
         fullName: ' New Subscriber ',
@@ -139,6 +142,7 @@ void main() {
       expect(captured!.headers['Authorization'], 'Bearer platform-admin-token');
       final body = jsonDecode(captured!.body) as Map<String, dynamic>;
       expect(body, <String, dynamic>{
+        'requestId': 'audit-update-intent-1',
         'accountId': 'audit-platform-account',
         'username': 'new_name',
         'fullName': 'New Subscriber',
