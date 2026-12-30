@@ -574,18 +574,33 @@ extension _ProductsPageStatePart2 on _ProductsPageState {
     );
     if (result == null) return;
     try {
-      await widget.store.catalog.addOrUpdateProduct(
-        result.product,
-        requestId: product == null ? result.product.id : null,
-      );
-      if (result.priceSave != null) {
-        await result.priceSave!();
+      Future<void> persistProductForm() async {
+        await widget.store.catalog.addOrUpdateProduct(
+          result.product,
+          requestId: product == null ? result.product.id : null,
+        );
+        if (result.priceSave != null) {
+          await result.priceSave!();
+        }
+        if (result.supplierPriceSave != null) {
+          await result.supplierPriceSave!();
+        }
+        if (result.addToQuickProducts) {
+          await _addProductToQuickProducts(result.product, tr);
+        }
       }
-      if (result.supplierPriceSave != null) {
-        await result.supplierPriceSave!();
-      }
-      if (result.addToQuickProducts) {
-        await _addProductToQuickProducts(result.product, tr);
+
+      if (LocalDatabaseService.isSqliteAuthoritative) {
+        try {
+          await LocalDatabaseService.runSqliteAuthoritativeTransaction(
+              persistProductForm);
+        } catch (_) {
+          await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+          await widget.store.runtime.reloadAllAfterDatabaseChange();
+          rethrow;
+        }
+      } else {
+        await persistProductForm();
       }
       if (mounted) {
         _invalidateProductViewCaches();
@@ -610,14 +625,31 @@ extension _ProductsPageStatePart2 on _ProductsPageState {
       Product product, AppLocalizations tr) async {
     const storageKey = 'sale_quick_product_pages_v1';
     List<dynamic> pages;
+    var revision = 0;
     try {
       final raw = LocalDatabaseService.getString(storageKey);
-      pages = raw == null || raw.trim().isEmpty
-          ? <dynamic>[]
-          : jsonDecode(raw) as List<dynamic>;
+      if (raw == null || raw.trim().isEmpty) {
+        pages = <dynamic>[];
+      } else {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map && decoded['version'] == 2) {
+          revision = (decoded['revision'] as num?)?.toInt() ?? 0;
+          pages = decoded['pages'] as List<dynamic>? ?? <dynamic>[];
+        } else {
+          pages = decoded as List<dynamic>;
+        }
+      }
     } catch (_) {
       pages = <dynamic>[];
     }
+    Future<void> persistPages() => LocalDatabaseService.setString(
+          storageKey,
+          jsonEncode(<String, Object?>{
+            'version': 2,
+            'revision': revision + 1,
+            'pages': pages,
+          }),
+        );
     if (pages.isEmpty) {
       pages = [
         {
@@ -662,7 +694,7 @@ extension _ProductsPageStatePart2 on _ProductsPageState {
             'shortName':
                 shortName.length > 14 ? shortName.substring(0, 14) : shortName
           };
-          await LocalDatabaseService.setString(storageKey, jsonEncode(pages));
+          await persistPages();
           return;
         }
       }
@@ -678,6 +710,6 @@ extension _ProductsPageStatePart2 on _ProductsPageState {
         });
       }
     }
-    await LocalDatabaseService.setString(storageKey, jsonEncode(pages));
+    await persistPages();
   }
 }

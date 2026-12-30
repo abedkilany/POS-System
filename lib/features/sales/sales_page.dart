@@ -125,6 +125,10 @@ class _SalesPageState extends State<SalesPage> {
       SerializedQuickProductPagesWriter(
     (snapshot) =>
         LocalDatabaseService.setString(_quickPagesStorageKey, snapshot),
+    readRevision: () =>
+        SerializedQuickProductPagesWriter.revisionFromStoredSnapshot(
+            LocalDatabaseService.getString(_quickPagesStorageKey)),
+    encodeSnapshot: SerializedQuickProductPagesWriter.encodeStoredSnapshot,
   );
 
   SerializedQuickProductPagesWriter get quickPagesWriter =>
@@ -193,6 +197,8 @@ class _SalesPageState extends State<SalesPage> {
   double _quickPanelFraction = 0.4;
 
   List<_QuickProductPage>? _quickPagesEditSnapshot;
+
+  int _quickPagesRevision = 0;
 
   int _selectedQuickPageIndex = 0;
 

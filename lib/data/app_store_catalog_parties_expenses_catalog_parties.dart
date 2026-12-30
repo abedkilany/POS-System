@@ -70,7 +70,8 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     notifyListeners();
   }
 
-  Future<void> addOrUpdateSupplier(Supplier supplier) async {
+  Future<void> addOrUpdateSupplier(Supplier supplier) =>
+      _serializeDraftBusinessMutation(() async {
     final section = 'supplier.addOrUpdate';
     requirePermission(AppPermission.suppliersManage);
     if (supplier.name.trim().isEmpty) {
@@ -88,6 +89,18 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
     final cleanedSupplier = supplier.copyWith(name: supplier.name.trim());
     final index = _supplierIndexById[cleanedSupplier.id];
     final isCreate = index == null;
+    if (index != null) {
+      final existing = _suppliers[index];
+      final hasSameBusinessFields =
+          existing.name == cleanedSupplier.name &&
+          existing.nameEn == cleanedSupplier.nameEn &&
+          existing.nameAr == cleanedSupplier.nameAr &&
+          existing.phone == cleanedSupplier.phone &&
+          existing.address == cleanedSupplier.address &&
+          existing.notes == cleanedSupplier.notes &&
+          existing.deletedAt == null;
+      if (hasSameBusinessFields) return;
+    }
     final syncedSupplier = _withSyncMeta<Supplier>(
       cleanedSupplier,
       now,
@@ -162,7 +175,7 @@ extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
       ),
     );
     notifyListeners();
-  }
+  });
 
 
   Future<void> deleteSupplier(String id) async {

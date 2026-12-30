@@ -1,5 +1,11 @@
 part of 'app_store.dart';
 
+typedef PurchaseReturnRefundEntitlementBarrierForTesting =
+    Future<void> Function();
+
+PurchaseReturnRefundEntitlementBarrierForTesting?
+    purchaseReturnRefundEntitlementBarrierForTesting;
+
 extension _AppStoreWarehouseCashTransfersRefunds on AppStore {
   Future<void> transferStock({
     required String productId,
@@ -676,21 +682,35 @@ extension _AppStoreWarehouseCashTransfersRefunds on AppStore {
         ? 'Cash refund for purchase return ${returned.purchaseNo}'
         : notes.trim();
     final paymentService = PaymentVoucherService(sqliteDb);
-    final receipt = await paymentService.readPurchaseReturnCashRefundReceipt(
-      purchaseReturnId: returned.id,
-      requestedAmount: amount,
-      currency: storeProfile.baseCurrency,
-      notes: normalizedNotes,
-      refundKey: refundKey,
-      date: date,
-    );
-    if (receipt != null) {
-      await _refreshAccountTransactionsFromSqlite();
-      await refreshAfterDatabaseChange(AppStore._purchasesKey);
+    Future<double?> readCommittedReceipt() async {
+      final receipt = await paymentService.readPurchaseReturnCashRefundReceipt(
+        purchaseReturnId: returned.id,
+        requestedAmount: amount,
+        currency: storeProfile.baseCurrency,
+        notes: normalizedNotes,
+        refundKey: refundKey,
+        date: date,
+      );
+      if (receipt != null) {
+        await _refreshAccountTransactionsFromSqlite();
+        await refreshAfterDatabaseChange(AppStore._purchasesKey);
+      }
       return receipt;
     }
+
+    final receipt = await readCommittedReceipt();
+    if (receipt != null) return receipt;
+    if (LocalDatabaseService.isSqliteDatabaseForTesting) {
+      await purchaseReturnRefundEntitlementBarrierForTesting?.call();
+    }
     final refundable = await refundablePurchaseReturnCashAmount(returned.id);
-    if (refundable <= 0.000001) return 0;
+    if (refundable <= 0.000001) {
+      // Another caller can commit this exact intent after the first receipt
+      // read above and consume all entitlement while this caller computes it.
+      // Re-read the durable receipt before interpreting exhausted entitlement
+      // as a distinct, zero-value refund.
+      return await readCommittedReceipt() ?? 0;
+    }
     final context = await _openCashVoucherContext();
     final refunded =
         await paymentService.refundPurchaseReturnCash(
@@ -711,7 +731,9 @@ extension _AppStoreWarehouseCashTransfersRefunds on AppStore {
       refundKey: refundKey,
       date: date,
     );
-    if (refunded <= 0.000001) return 0;
+    if (refunded <= 0.000001) {
+      return await readCommittedReceipt() ?? 0;
+    }
     await _refreshAccountTransactionsFromSqlite();
     await refreshAfterDatabaseChange(AppStore._purchasesKey);
     return refunded;

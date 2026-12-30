@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { sql, sendError, adminSigningSecret, isAuthSessionActive } from '../_db.js';
+import { ensurePasswordResetTables } from './password-reset.js';
 
 async function verifyAdminToken(token) {
   const secret = adminSigningSecret();
@@ -72,6 +73,19 @@ async function ensureTables() {
   await sql`alter table app_stores alter column slug set not null`;
   await sql`create unique index if not exists app_stores_slug_key on app_stores(slug)`;
   await sql`alter table app_subscriptions add column if not exists direct_sync_enabled boolean not null default false`;
+  await sql`
+    create table if not exists admin_request_receipts (
+      account_id text not null,
+      operation text not null,
+      request_id text not null,
+      operation_nonce text not null,
+      payload_hash text not null,
+      response_json jsonb,
+      created_at timestamptz not null default now(),
+      primary key (account_id, operation, request_id)
+    )
+  `;
+  await sql`alter table admin_request_receipts add column if not exists operation_nonce text not null default ''`;
 }
 
 async function listSubscribers(res) {
@@ -158,6 +172,31 @@ async function updateSubscriber(req, res) {
     body.direct_sync_enabled === true ||
     String(body.directSyncEnabled ?? body.direct_sync_enabled ?? '').toLowerCase() === 'true';
   const trialEndsAtRaw = String(body.trialEndsAt ?? body.trial_ends_at ?? '').trim();
+  const requestPayload = {
+    accountId,
+    username,
+    fullName,
+    accountStatus,
+    storeName,
+    storeSlug,
+    storeStatus,
+    plan,
+    subscriptionStatus,
+    devicesLimit,
+    directSyncEnabled,
+    trialEndsAt: trialEndsAtRaw,
+  };
+  const payloadHash = crypto.createHash('sha256')
+    .update(JSON.stringify(requestPayload))
+    .digest('hex');
+  const suppliedRequestId = String(body.requestId || body.request_id || '').trim();
+  if (suppliedRequestId.length > 128) {
+    return res.status(400).json({ ok: false, error: 'Request id is too long.' });
+  }
+  // Existing clients do not yet send an ID. A canonical payload key keeps
+  // exact repeated PATCH bodies idempotent while a changed body is a new edit.
+  const requestId = suppliedRequestId || `auto-${payloadHash}`;
+  const operationNonce = crypto.randomBytes(16).toString('hex');
 
   if (!username) return res.status(400).json({ ok: false, error: 'Username is required.' });
   if (!storeSlug) return res.status(400).json({ ok: false, error: 'Store slug is invalid.' });
@@ -177,67 +216,181 @@ async function updateSubscriber(req, res) {
   `;
   if (storeDuplicate.length) return res.status(409).json({ ok: false, error: 'Store name is already used by another subscriber.' });
 
-  await sql`
-    update app_accounts
-    set username = ${username},
-        namespace_slug = ${storeSlug},
-        full_name = ${fullName},
-        status = ${accountStatus},
-        updated_at = now()
-    where id = ${accountId}
-  `;
-  if (storeId) {
-    await sql`
-      update app_stores
+  const updateRows = await sql`
+    with target as (
+      select id from app_accounts
+      where id = ${accountId} and account_type <> 'platform_admin'
+      for update
+    ),
+    receipt as (
+      insert into admin_request_receipts
+        (account_id, operation, request_id, operation_nonce, payload_hash, response_json)
+      select ${accountId}, 'subscriber.update', ${requestId}, ${operationNonce}, ${payloadHash},
+             jsonb_build_object('ok', true, 'message', 'Subscriber updated.', 'accountId', ${accountId})
+      from target
+      on conflict (account_id, operation, request_id)
+      do update set request_id = admin_request_receipts.request_id
+      returning operation_nonce, payload_hash, response_json
+    ),
+    updated_account as (
+      update app_accounts a
+      set username = ${username},
+          namespace_slug = ${storeSlug},
+          full_name = ${fullName},
+          status = ${accountStatus},
+          updated_at = now()
+      where a.id = ${accountId}
+        and exists (
+          select 1 from receipt r
+          where r.operation_nonce = ${operationNonce} and r.payload_hash = ${payloadHash}
+        )
+        and (a.username, a.namespace_slug, a.full_name, a.status)
+          is distinct from (${username}, ${storeSlug}, ${fullName}, ${accountStatus})
+      returning a.id
+    ),
+    updated_store as (
+      update app_stores s
       set name = ${storeName}, slug = ${storeSlug}, status = ${storeStatus}, updated_at = now()
-      where id = ${storeId}
-    `;
+      where s.id = ${storeId}
+        and exists (
+          select 1 from receipt r
+          where r.operation_nonce = ${operationNonce} and r.payload_hash = ${payloadHash}
+        )
+        and (s.name, s.slug, s.status)
+          is distinct from (${storeName}, ${storeSlug}, ${storeStatus})
+      returning s.id
+    ),
+    updated_subscription as (
+      update app_subscriptions sub
+      set plan = ${plan}, status = ${subscriptionStatus},
+          devices_limit = ${devicesLimit}, direct_sync_enabled = ${directSyncEnabled},
+          trial_ends_at = case
+            when ${trialEndsAtRaw} = '' then null
+            else ${trialEndsAtRaw}::timestamptz
+          end,
+          updated_at = now()
+      where sub.id = ${subscriptionId}
+        and exists (
+          select 1 from receipt r
+          where r.operation_nonce = ${operationNonce} and r.payload_hash = ${payloadHash}
+        )
+        and (sub.plan, sub.status, sub.devices_limit, sub.direct_sync_enabled, sub.trial_ends_at)
+          is distinct from (
+            ${plan}, ${subscriptionStatus}, ${devicesLimit}, ${directSyncEnabled},
+            case when ${trialEndsAtRaw} = '' then null else ${trialEndsAtRaw}::timestamptz end
+          )
+      returning sub.id
+    )
+    select r.payload_hash,
+           r.response_json,
+           t.id as target_id
+    from target t
+    join receipt r on true
+    limit 1
+  `;
+  const update = updateRows[0];
+  if (!update) return res.status(404).json({ ok: false, error: 'Subscriber was not found.' });
+  if (String(update.payload_hash || '') !== payloadHash) {
+    return res.status(409).json({ ok: false, error: 'Request id was already used for a different subscriber edit.' });
   }
-  if (subscriptionId) {
-    if (trialEndsAtRaw) {
-      await sql`
-        update app_subscriptions
-        set plan = ${plan}, status = ${subscriptionStatus}, devices_limit = ${devicesLimit}, direct_sync_enabled = ${directSyncEnabled}, trial_ends_at = ${trialEndsAtRaw}::timestamptz, updated_at = now()
-        where id = ${subscriptionId}
-      `;
-    } else {
-      await sql`
-        update app_subscriptions
-        set plan = ${plan}, status = ${subscriptionStatus}, devices_limit = ${devicesLimit}, direct_sync_enabled = ${directSyncEnabled}, trial_ends_at = null, updated_at = now()
-        where id = ${subscriptionId}
-      `;
-    }
+  if (!update.response_json) {
+    return res.status(500).json({ ok: false, error: 'Subscriber update could not be confirmed.' });
   }
-  return res.status(200).json({ ok: true, message: 'Subscriber updated.' });
+  return res.status(200).json(update.response_json);
 }
 
 async function deleteSubscriber(req, res) {
   const body = bodyOf(req);
   const accountId = requireText(body.accountId || body.account_id, 'Account id');
+  await ensurePasswordResetTables();
   const rows = await sql`
-    select a.id, a.account_type, s.id as store_id
-    from app_accounts a
-    left join app_stores s on s.owner_account_id = a.id
-    where a.id = ${accountId}
-    limit 1
+    with target as (
+      select a.id, a.account_type, s.id as store_id
+      from app_accounts a
+      left join app_stores s on s.owner_account_id = a.id
+      where a.id = ${accountId}
+      limit 1
+      for update of a
+    ),
+    deleted_snapshot_sections as (
+      delete from bootstrap_snapshot_sections x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_snapshot_jobs as (
+      delete from bootstrap_snapshot_jobs x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_pairing_codes as (
+      delete from device_pairing_codes x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_transfer_requests as (
+      delete from host_transfer_requests x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_devices as (
+      delete from store_devices x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_heartbeats as (
+      delete from store_host_heartbeats x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_recovery_keys as (
+      delete from store_recovery_keys x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_snapshot_chunks as (
+      delete from unified_snapshot_chunks x using target t
+      where t.account_type <> 'platform_admin'
+        and t.store_id is not null and x.store_id = t.store_id returning 1
+    ),
+    deleted_auth_sessions as (
+      delete from auth_sessions x using target t
+      where t.account_type <> 'platform_admin' and x.account_id = t.id returning 1
+    ),
+    deleted_reset_grants as (
+      delete from password_reset_grants x using target t
+      where t.account_type <> 'platform_admin' and x.account_id = t.id returning 1
+    ),
+    deleted_request_receipts as (
+      delete from admin_request_receipts x using target t
+      where t.account_type <> 'platform_admin' and x.account_id = t.id returning 1
+    ),
+    deleted_account as (
+      delete from app_accounts a using target t
+      where a.id = t.id and t.account_type <> 'platform_admin'
+        and (select count(*) from deleted_snapshot_sections) >= 0
+        and (select count(*) from deleted_snapshot_jobs) >= 0
+        and (select count(*) from deleted_pairing_codes) >= 0
+        and (select count(*) from deleted_transfer_requests) >= 0
+        and (select count(*) from deleted_devices) >= 0
+        and (select count(*) from deleted_heartbeats) >= 0
+        and (select count(*) from deleted_recovery_keys) >= 0
+        and (select count(*) from deleted_snapshot_chunks) >= 0
+        and (select count(*) from deleted_auth_sessions) >= 0
+        and (select count(*) from deleted_reset_grants) >= 0
+        and (select count(*) from deleted_request_receipts) >= 0
+      returning a.id
+    )
+    select exists (select 1 from target) as target_found,
+           exists (select 1 from deleted_account) as deleted
   `;
-  if (!rows.length) return res.status(404).json({ ok: false, error: 'Subscriber was not found.' });
-  if (String(rows[0].account_type || '') === 'platform_admin') {
+  if (rows[0]?.target_found && !rows[0]?.deleted) {
     return res.status(403).json({ ok: false, error: 'Platform admin accounts cannot be deleted here.' });
   }
-  const storeId = String(rows[0].store_id || '');
-  if (storeId) {
-    await sql`delete from bootstrap_snapshot_sections where store_id = ${storeId}`;
-    await sql`delete from bootstrap_snapshot_jobs where store_id = ${storeId}`;
-    await sql`delete from device_pairing_codes where store_id = ${storeId}`;
-    await sql`delete from host_transfer_requests where store_id = ${storeId}`;
-    await sql`delete from store_devices where store_id = ${storeId}`;
-    await sql`delete from store_host_heartbeats where store_id = ${storeId}`;
-    await sql`delete from store_recovery_keys where store_id = ${storeId}`;
-    await sql`delete from unified_snapshot_chunks where store_id = ${storeId}`;
-  }
-  await sql`delete from app_accounts where id = ${accountId}`;
-  return res.status(200).json({ ok: true, message: 'Subscriber deleted.' });
+  return res.status(200).json({
+    ok: true,
+    alreadyAbsent: !rows[0]?.target_found,
+    message: rows[0]?.target_found ? 'Subscriber deleted.' : 'Subscriber was already absent.',
+  });
 }
 
 export default async function handler(req, res) {

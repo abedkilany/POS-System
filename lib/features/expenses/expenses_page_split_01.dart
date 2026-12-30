@@ -817,6 +817,9 @@ class _ExpensesPageState extends State<ExpensesPage> {
     try {
       await widget.store.commerce.addOrUpdateExpense(
         draft,
+        // The dialog-created ID is the request identity and is captured by
+        // this retry closure, so a response-loss retry reaches the same
+        // SQLite create receipt instead of minting another draft.
         requestId: draft.id,
       );
       if (!context.mounted) return;

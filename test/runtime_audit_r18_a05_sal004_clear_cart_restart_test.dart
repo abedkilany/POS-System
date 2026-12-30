@@ -14,8 +14,11 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 
 const _activeSaleDraftKey = 'sale_active_draft_v1';
 const _quickPagesKey = 'sale_quick_product_pages_v1';
+const _heldSalesKey = 'sale_held_carts_v1';
 
-Widget _salesHost(AppStore store) => MaterialApp(
+Widget _salesHost(AppStore store,
+        {ValueChanged<Future<bool> Function()?>? onExitGuardChanged}) =>
+    MaterialApp(
       locale: const Locale('en'),
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -24,7 +27,10 @@ Widget _salesHost(AppStore store) => MaterialApp(
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: const [Locale('en'), Locale('ar')],
-      home: SalesPage(store: store),
+      home: SalesPage(
+        store: store,
+        onExitGuardChanged: onExitGuardChanged,
+      ),
     );
 
 Future<Map<String, int>> _businessCounts() async {
@@ -58,6 +64,7 @@ void main() {
 
       var store = await support.readyPhase5SqliteStore();
       addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      Future<bool> Function()? exitGuard;
       final product = support.phase5Product(
         id: 'r18-a05-sal004-clear-restart-product',
         code: 'R18-A05-SAL004',
@@ -80,7 +87,10 @@ void main() {
         ]),
       );
 
-      await tester.pumpWidget(_salesHost(store));
+      await tester.pumpWidget(_salesHost(
+        store,
+        onExitGuardChanged: (guard) => exitGuard = guard,
+      ));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
       final businessBefore = await _businessCounts();
@@ -90,6 +100,30 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
       expect((await _activeDraft())['items'], hasLength(1));
+
+      expect(exitGuard, isNotNull);
+      final held = exitGuard!();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(OutlinedButton, tr.text('hold_cart')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+      await held;
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
+      final heldBeforeClear = jsonDecode(
+        LocalDatabaseService.getString(_heldSalesKey)!,
+      ) as List<dynamic>;
+      expect(heldBeforeClear, hasLength(1));
+      expect(
+        ((heldBeforeClear.single as Map<String, dynamic>)['items']
+                as List<dynamic>)
+            .single['productId'],
+        product.id,
+      );
+
+      await tester.tap(find.text(product.name).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(TextButton, tr.text('clear_cart')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -124,6 +158,16 @@ void main() {
           AppLocalizations.of(tester.element(find.byType(SalesPage)));
       expect(find.text('${reopenedTr.text('items')}: 0'), findsOneWidget);
       expect((await _activeDraft())['items'], isEmpty);
+      final heldAfterReopen = jsonDecode(
+        LocalDatabaseService.getString(_heldSalesKey)!,
+      ) as List<dynamic>;
+      expect(heldAfterReopen, hasLength(1));
+      expect(
+        ((heldAfterReopen.single as Map<String, dynamic>)['items']
+                as List<dynamic>)
+            .single['productId'],
+        product.id,
+      );
       expect(await _businessCounts(), businessBefore);
       expect(tester.takeException(), isNull);
     },

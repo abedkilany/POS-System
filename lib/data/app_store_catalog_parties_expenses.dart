@@ -164,45 +164,123 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
         'isCreate': isCreate
       },
     );
+    var sqliteDerivedDataPersisted = false;
     if (LocalDatabaseService.isSqliteAuthoritative) {
       if (sqliteDb == null) {
         throw StateError('Product database is unavailable.');
       }
-      final committed = await _persistBusinessAndSync(
-        sqliteDb,
-        entityType: 'product',
-        entityId: syncedProduct.id,
-        operation: isCreate ? 'create' : 'update',
-        payload: syncedProduct.toJson(),
-        writeBusiness: () async {
-          await BusinessSqliteStore.upsertEntityPayloads(
-            sqliteDb,
-            AppStore._productsKey,
-            <Map<String, dynamic>>[syncedProduct.toJson()],
-          );
-          if (isCreate && createIntentKey != null) {
-            await _saveCreateIntent(
+      List<PriceList>? previousPriceLists;
+      List<ProductPrice>? previousProductPrices;
+      List<ProductCost>? previousProductCosts;
+      List<CostingMethodHistory>? previousCostingHistory;
+      Map<String, ProductPrice>? previousPriceLookup;
+      Map<String, ProductCost>? previousCostLookup;
+      Map<String, int>? previousCostIndex;
+      void restoreDerivedCache() {
+        if (previousPriceLists == null) return;
+        _priceLists
+          ..clear()
+          ..addAll(previousPriceLists!);
+        _productPrices
+          ..clear()
+          ..addAll(previousProductPrices!);
+        _productCosts
+          ..clear()
+          ..addAll(previousProductCosts!);
+        _costingMethodHistory
+          ..clear()
+          ..addAll(previousCostingHistory!);
+        _productPriceByLookupKey
+          ..clear()
+          ..addAll(previousPriceLookup!);
+        _productCostByProductId
+          ..clear()
+          ..addAll(previousCostLookup!);
+        _productCostIndexByProductId
+          ..clear()
+          ..addAll(previousCostIndex!);
+      }
+
+      late final bool committed;
+      try {
+        committed = await _persistBusinessAndSync(
+          sqliteDb,
+          entityType: 'product',
+          entityId: syncedProduct.id,
+          operation: isCreate ? 'create' : 'update',
+          payload: syncedProduct.toJson(),
+          writeBusiness: () async {
+            previousPriceLists = List<PriceList>.of(_priceLists);
+            previousProductPrices = List<ProductPrice>.of(_productPrices);
+            previousProductCosts = List<ProductCost>.of(_productCosts);
+            previousCostingHistory =
+                List<CostingMethodHistory>.of(_costingMethodHistory);
+            previousPriceLookup =
+                Map<String, ProductPrice>.of(_productPriceByLookupKey);
+            previousCostLookup =
+                Map<String, ProductCost>.of(_productCostByProductId);
+            previousCostIndex = Map<String, int>.of(_productCostIndexByProductId);
+
+            _ensureDefaultProductPriceEntries(product: syncedProduct);
+            _ensureProductCostEntries(product: syncedProduct);
+            _ensureCostingMethodHistory();
+
+            await BusinessSqliteStore.upsertEntityPayloads(
               sqliteDb,
-              createIntentKey,
-              createIntentFingerprint,
+              AppStore._productsKey,
+              <Map<String, dynamic>>[syncedProduct.toJson()],
             );
-          }
-        },
-        preparePayload: () async => await _isCommittedCreateIntent(
-                  sqliteDb,
-                  createIntentKey,
-                  createIntentFingerprint,
-                )
-            ? null
-            : syncedProduct.toJson(),
-      );
+            await BusinessSqliteStore.upsertEntityPayloads(
+              sqliteDb,
+              AppStore._priceListsKey,
+              _priceLists.map((item) => item.toJson()).toList(growable: false),
+            );
+            await BusinessSqliteStore.upsertEntityPayloads(
+              sqliteDb,
+              AppStore._productPricesKey,
+              _productPrices.map((item) => item.toJson()).toList(growable: false),
+            );
+            await BusinessSqliteStore.upsertEntityPayloads(
+              sqliteDb,
+              AppStore._productCostsKey,
+              _productCosts.map((item) => item.toJson()).toList(growable: false),
+            );
+            await BusinessSqliteStore.upsertEntityPayloads(
+              sqliteDb,
+              AppStore._costingMethodHistoryKey,
+              _costingMethodHistory
+                  .map((item) => item.toJson())
+                  .toList(growable: false),
+            );
+            if (isCreate && createIntentKey != null) {
+              await _saveCreateIntent(
+                sqliteDb,
+                createIntentKey,
+                createIntentFingerprint,
+              );
+            }
+          },
+          preparePayload: () async => await _isCommittedCreateIntent(
+                    sqliteDb,
+                    createIntentKey,
+                    createIntentFingerprint,
+                  )
+              ? null
+              : syncedProduct.toJson(),
+        );
+      } catch (_) {
+        restoreDerivedCache();
+        rethrow;
+      }
       if (!committed) {
+        restoreDerivedCache();
         await runtime.refreshAfterDatabaseChange(AppStore._productsKey);
         if (!_products.any((item) => item.id == product.id)) {
           throw StateError('Committed product create intent has no product row.');
         }
         return;
       }
+      sqliteDerivedDataPersisted = true;
     }
     if (isCreate) {
       _products.add(syncedProduct);
@@ -216,14 +294,17 @@ extension _AppStoreSplitCatalogPartiesExpenses on AppStore {
         previousProduct: previousProduct,
       );
     }
-    _traceSync(section, 'ensure_price_entries', () {
-      _ensureDefaultProductPriceEntries(product: syncedProduct);
-    }, metadata: <String, Object?>{'productId': syncedProduct.id});
-    _traceSync(section, 'ensure_cost_entries', () {
-      _ensureProductCostEntries(product: syncedProduct);
-    }, metadata: <String, Object?>{'productId': syncedProduct.id});
-    _traceSync(section, 'ensure_costing_history', _ensureCostingMethodHistory);
-    if (LocalDatabaseService.isSqliteAuthoritative) {
+    if (!sqliteDerivedDataPersisted) {
+      _traceSync(section, 'ensure_price_entries', () {
+        _ensureDefaultProductPriceEntries(product: syncedProduct);
+      }, metadata: <String, Object?>{'productId': syncedProduct.id});
+      _traceSync(section, 'ensure_cost_entries', () {
+        _ensureProductCostEntries(product: syncedProduct);
+      }, metadata: <String, Object?>{'productId': syncedProduct.id});
+      _traceSync(section, 'ensure_costing_history', _ensureCostingMethodHistory);
+    }
+    if (LocalDatabaseService.isSqliteAuthoritative &&
+        !sqliteDerivedDataPersisted) {
       await _traceAsync(
         section,
         'save_derived_dirty',
