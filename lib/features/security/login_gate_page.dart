@@ -12,6 +12,7 @@ import '../../core/services/sync_diagnostics_log.dart';
 import '../../core/services/page_timing_scope.dart';
 import '../../core/services/startup_timing_service.dart';
 import '../../core/services/windows_release_catalog.dart';
+import '../../core/services/windows_release_handoff_receipt_service.dart';
 import '../../core/services/windows_release_validation.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/sync_unified/sync_unified.dart';

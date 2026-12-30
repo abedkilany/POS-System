@@ -368,7 +368,7 @@ class _MaintenancePageState extends State<MaintenancePage> {
                         title: Text(item.name),
                         subtitle: Text(_releaseSubtitle(tr, item)),
                         trailing: FilledButton.icon(
-                          onPressed: () {
+                          onPressed: () async {
                             if (!widget.store.security.canManageMaintenance) {
                               ScaffoldMessenger.of(this.context).showSnackBar(
                                 SnackBar(
@@ -390,6 +390,22 @@ class _MaintenancePageState extends State<MaintenancePage> {
                               return;
                             }
                             final dispatch = releaseCatalog.download(item);
+                            if (dispatch == WindowsReleaseDispatch.accepted) {
+                              try {
+                                await WindowsReleaseHandoffReceiptService
+                                    .recordAccepted(item);
+                              } catch (_) {
+                                if (!mounted) return;
+                                ScaffoldMessenger.of(this.context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Download was started; handoff details could not be saved.',
+                                    ),
+                                  ),
+                                );
+                              }
+                              return;
+                            }
                             if (dispatch != WindowsReleaseDispatch.accepted &&
                                 mounted) {
                               final message =

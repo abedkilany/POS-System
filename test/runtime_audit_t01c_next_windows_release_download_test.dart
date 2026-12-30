@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -49,8 +50,20 @@ void main() {
     'AUX-035 authorized Maintenance selection reaches the injected handoff once',
     (tester) async {
       m03.m03UseWideView(tester);
-      final fixture = await m03.m03OpenWidgetFixture(tester);
-      addTearDown(fixture.close);
+      final tempDirectory = await Directory.systemTemp.createTemp('aux035-release-');
+      addTearDown(() => tempDirectory.delete(recursive: true));
+      final databaseFile = File(
+        '${tempDirectory.path}${Platform.pathSeparator}handoff.sqlite',
+      );
+      final fixture = (await tester.runAsync(
+        () => m03.M03Fixture.open(file: databaseFile),
+      ))!;
+      var fixtureClosed = false;
+      var fixtureDatabaseClosed = false;
+      addTearDown(() async {
+        if (!fixtureClosed) await fixture.close();
+        if (!fixtureDatabaseClosed) await fixture.database.close();
+      });
       final catalog = _MountedReleaseCatalog();
       await tester.pumpWidget(
         m03.m03App(
@@ -80,6 +93,35 @@ void main() {
       expect(catalog.dispatchedItems.single.name, 'VentioSetup-audit.exe');
       expect(catalog.dispatchedItems.single.url,
           'https://downloads.example.test/VentioSetup-audit.exe');
+      final receiptRow = await fixture.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = "
+        "'windows_release_handoff_receipt_v1'",
+      ).getSingle();
+      final receipt = jsonDecode(receiptRow.read<String>('value')) as Map;
+      expect(receipt['schemaVersion'], 1);
+      expect(receipt['name'], 'VentioSetup-audit.exe');
+      expect(receipt['url'], 'https://downloads.example.test/VentioSetup-audit.exe');
+      expect(receipt['dispatchResult'], 'accepted');
+      expect(receipt['externalTransferCompletionObserved'], false);
+
+      await fixture.close();
+      fixtureClosed = true;
+      await fixture.database.close();
+      fixtureDatabaseClosed = true;
+      final reopened = (await tester.runAsync(
+        () => m03.M03Fixture.open(file: databaseFile),
+      ))!;
+      var reopenedClosed = false;
+      var reopenedDatabaseClosed = false;
+      addTearDown(() async {
+        if (!reopenedClosed) await reopened.close();
+        if (!reopenedDatabaseClosed) await reopened.database.close();
+      });
+      final reopenedReceipt = await reopened.database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = "
+        "'windows_release_handoff_receipt_v1'",
+      ).getSingle();
+      expect(jsonDecode(reopenedReceipt.read<String>('value')), receipt);
     },
   );
 
@@ -213,7 +255,7 @@ void main() {
       expect(
         await fixture.database.customSelect(
           "SELECT key FROM local_key_values WHERE key = "
-          "'ventio_update_download_record_v1'",
+          "'windows_release_handoff_receipt_v1'",
         ).get(),
         isEmpty,
         reason: 'rejected external handoff creates no updater success record',
@@ -301,6 +343,9 @@ void main() {
     final web = File(
       'lib/core/services/windows_release_catalog_web.dart',
     ).readAsStringSync();
+    final receipt = File(
+      'lib/core/services/windows_release_handoff_receipt_service.dart',
+    ).readAsStringSync();
     final maintenance = File(
       'lib/features/maintenance/maintenance_page_split_02.dart',
     ).readAsStringSync();
@@ -313,7 +358,11 @@ void main() {
     expect(downloadHandler, contains('releaseCatalog.fetchReleases()'));
     expect(downloadHandler, contains('releaseCatalog.download(item)'));
     expect(downloadHandler, isNot(contains('LocalDatabaseService.')));
-    expect(downloadHandler, isNot(contains('ventio_update_download_record_v1')));
+    expect(downloadHandler, contains('WindowsReleaseHandoffReceiptService'));
+    expect(receipt, contains("'dispatchResult': 'accepted'"));
+    expect(receipt, contains("'externalTransferCompletionObserved': false"));
+    expect(receipt, contains('LocalDatabaseService.setString('));
+    expect(receipt, contains("'windows_release_handoff_receipt_v1'"));
   });
 
   test('AUX-034 reversal stays outside the updater launch and trusted artifact boundary', () {
