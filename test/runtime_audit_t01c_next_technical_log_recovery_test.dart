@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:ventio/core/services/app_logging_service.dart';
 import 'package:ventio/features/maintenance/diagnostics_page.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -119,6 +120,10 @@ void main() {
     (tester) async {
       m03UseWideView(tester);
       final fixture = await tester.runAsync(M03Fixture.open);
+      expect(
+        fixture!.store.security.hasPermission(AppPermission.maintenanceManage),
+        isTrue,
+      );
       addTearDown(() async {
         await tester.pumpWidget(const SizedBox.shrink());
         await fixture!.close();
