@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 29
+
+**3,382 / 3,426 applicable accepted as static evidence (98.7157%). 44 open (25 PARTIAL, 19 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH29.csv), [open routing](R18_OPEN_ROUTING_BATCH29.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- Three Luna 6 High workers were launched. Restore and credential receipts were reviewed against the latest integrated source.
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 CENTRAL RESUMPTION — Batch 28
 
 **3,375 / 3,426 applicable accepted as static evidence (98.5114%); 51 open (28 PARTIAL, 23 MISSING).** All execution NOT_RUN.
