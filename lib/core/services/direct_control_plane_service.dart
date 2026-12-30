@@ -705,6 +705,7 @@ class DirectStoreRecoveryResult {
       this.loginName = '',
       this.storeName = '',
       this.storeSlug = '',
+      this.requestId = '',
       this.directSyncEnabled = false,
       this.deviceLimit});
   final bool ok;
@@ -716,6 +717,7 @@ class DirectStoreRecoveryResult {
   final String loginName;
   final String storeName;
   final String storeSlug;
+  final String requestId;
   final bool directSyncEnabled;
   final DirectDeviceLimitStatus? deviceLimit;
 }

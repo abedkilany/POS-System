@@ -382,6 +382,7 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
         'deviceLimit=${result.deviceLimit?.allowed ?? -1}',
       );
       if (result.ok) {
+        var localProjectionComplete = false;
         final recoveryCache = _authCache ?? AccountAuthCache.load();
         final recoveryUsername = recoveryCache == null
             ? ''
@@ -405,7 +406,7 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
             controlPlaneTenantId: result.identity?.controlPlaneTenantId ?? '',
             deviceRole: DeviceRole.host,
             syncMode: previousIdentity.syncMode,
-            recoveryRequestId: recoveryService.pendingRecoveryIntentId,
+            recoveryRequestId: result.requestId,
           );
           final updatedCache = recoveryCache.copyWith(
             mode: 'login',
@@ -431,13 +432,23 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
           );
           await AccountAuthCache.save(updatedCache);
           _setAuthCache(updatedCache);
+          localProjectionComplete = true;
         } else {
-          await _persistRecoveredStoreAuthCache(
-            storeId: result.identity?.storeId ?? storeId,
-            branchId: result.identity?.branchId ?? branchId,
+          if (recoveryCache != null) {
+            await _persistRecoveredStoreAuthCache(
+              storeId: result.identity?.storeId ?? storeId,
+              branchId: result.identity?.branchId ?? branchId,
+            );
+          }
+        }
+        if (localProjectionComplete && result.requestId.isNotEmpty) {
+          await recoveryService.clearIdentityRecoveryIntent(
+            requestId: result.requestId,
+            storeId: storeId,
+            branchId: branchId,
+            deviceId: widget.store.sync.deviceId,
           );
         }
-        await recoveryService.clearPendingRecoveryIntent();
       }
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

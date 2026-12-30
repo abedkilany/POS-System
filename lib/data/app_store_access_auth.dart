@@ -269,6 +269,16 @@ extension _AppStoreSplitAccessAuth on AppStore {
     if (cleanRequestId.length > 128) {
       throw ArgumentError('Owner recovery request ID must be at most 128 characters.');
     }
+    final role = deviceRole ?? DeviceRole.host;
+    final expectedHostDeviceId = hostDeviceId?.trim().isNotEmpty == true
+        ? hostDeviceId!.trim()
+        : role == DeviceRole.host
+            ? _deviceId
+            : appIdentity.hostDeviceId;
+    final expectedDeviceToken = deviceToken?.trim().isNotEmpty == true
+        ? deviceToken!.trim()
+        : appIdentity.deviceToken;
+    final expectedSyncMode = syncMode ?? SyncMode.localOnly;
     final receiptKey = cleanRequestId.isEmpty
         ? null
         : '$_ownerRecoveryReceiptPrefix${sha256.convert(utf8.encode(cleanRequestId))}';
@@ -285,11 +295,25 @@ extension _AppStoreSplitAccessAuth on AppStore {
             (receipt['branchId'] ?? '').toString() != cleanBranchId ||
             (receipt['storeName'] ?? '').toString() != storeName.trim() ||
             (receipt['username'] ?? '').toString() != cleanUsername ||
+            (receipt['deviceRole'] ?? '').toString() != role.name ||
+            (receipt['hostDeviceId'] ?? '').toString() !=
+                expectedHostDeviceId ||
+            (receipt['deviceId'] ?? '').toString() != _deviceId ||
+            (receipt['syncMode'] ?? '').toString() != expectedSyncMode.name ||
+            receipt['activateUser'] != activateUser ||
             user == null ||
+            roleById('admin') == null ||
             !user.isActive ||
+            user.roleId != 'admin' ||
+            !user.isSystem ||
             user.username.trim().toLowerCase() != cleanUsername ||
             appIdentity.storeId != cleanStoreId ||
             appIdentity.branchId != cleanBranchId ||
+            appIdentity.deviceRole != role ||
+            appIdentity.hostDeviceId != expectedHostDeviceId ||
+            appIdentity.deviceId != _deviceId ||
+            appIdentity.syncMode != expectedSyncMode ||
+            appIdentity.deviceToken != expectedDeviceToken ||
             !await _verifyPasswordAsync(cleanPassword, user.passwordHash)) {
           throw StateError(
             'Owner recovery request ID was already used for another result.',
@@ -330,7 +354,6 @@ extension _AppStoreSplitAccessAuth on AppStore {
     final rolesBefore = List<UserRole>.from(_roles);
     final activeUserBefore = _activeUser;
     final currentRoleBefore = _currentRole;
-    final role = deviceRole ?? DeviceRole.host;
     final recoveredIdentity = _normalizedLocalIdentity(
       appIdentity.copyWith(
         storeId: cleanStoreId,
@@ -343,11 +366,8 @@ extension _AppStoreSplitAccessAuth on AppStore {
         syncMode: syncMode ?? SyncMode.localOnly,
         activeSyncTransport:
             syncMode == SyncMode.directConnected ? 'direct' : '',
-        hostDeviceId: hostDeviceId ??
-            (role == DeviceRole.host ? _deviceId : appIdentity.hostDeviceId),
-        deviceToken: (deviceToken == null || deviceToken.trim().isEmpty)
-            ? appIdentity.deviceToken
-            : deviceToken.trim(),
+        hostDeviceId: expectedHostDeviceId,
+        deviceToken: expectedDeviceToken,
         controlPlaneTenantId: (controlPlaneTenantId == null ||
                 controlPlaneTenantId.trim().isEmpty)
             ? appIdentity.controlPlaneTenantId
@@ -379,10 +399,14 @@ extension _AppStoreSplitAccessAuth on AppStore {
         : _users[existingIndex].copyWith(
             passwordHash: passwordHash,
             roleId: 'admin',
+            isActive: true,
+            isSystem: true,
             updatedAt: now,
             lastLoginAt: now,
           );
     try {
+      // The owner projection is limited to identity, profile, owner and session
+      // fields so they commit as one local recovery boundary.
       await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
         _appIdentity = recoveredIdentity;
         await LocalDatabaseService.setString(
@@ -404,6 +428,18 @@ extension _AppStoreSplitAccessAuth on AppStore {
         } else {
           _users[existingIndex] = recoveredUser;
         }
+        if (_roles.indexWhere((item) => item.id == 'admin') == -1) {
+          _roles.add(
+            UserRole(
+              id: 'admin',
+              name: 'Admin',
+              permissions: Set<String>.from(AppPermission.all),
+              isSystem: true,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+        }
         _activeUser = activateUser ? recoveredUser : null;
         _currentRole = activateUser ? 'Admin' : currentRoleBefore;
         await LocalDatabaseService.setString(
@@ -418,12 +454,17 @@ extension _AppStoreSplitAccessAuth on AppStore {
         if (receiptKey != null) {
           await LocalDatabaseService.setString(
             receiptKey,
-            jsonEncode(<String, String>{
+            jsonEncode(<String, Object>{
               'storeId': cleanStoreId,
               'branchId': cleanBranchId,
               'storeName': cleanStoreName,
               'username': cleanUsername,
               'userId': recoveredUser.id,
+              'deviceRole': role.name,
+              'hostDeviceId': recoveredIdentity.hostDeviceId,
+              'deviceId': recoveredIdentity.deviceId,
+              'syncMode': recoveredIdentity.syncMode.name,
+              'activateUser': activateUser,
             }),
           );
         }

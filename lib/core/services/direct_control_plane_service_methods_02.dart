@@ -2,25 +2,70 @@ part of 'direct_control_plane_service.dart';
 
 const String _directRecoveryIntentStorageKey =
     'direct_recovery_claim_intent_v1';
+const String _directIdentityRecoveryIntentPrefix =
+    'direct_identity_recovery_intent_v1_';
 
 extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
 
-  String get pendingRecoveryIntentId =>
-      LocalDatabaseService.getString(_directRecoveryIntentStorageKey)?.trim() ?? '';
+  String _identityRecoveryIntentKey(
+    String storeId,
+    String branchId,
+    String deviceId,
+  ) =>
+      '$_directIdentityRecoveryIntentPrefix${base64Url.encode(utf8.encode(jsonEncode(<String>[storeId, branchId, deviceId])))}';
 
-  Future<void> clearPendingRecoveryIntent() =>
-      LocalDatabaseService.deleteString(_directRecoveryIntentStorageKey);
-
-  Future<String> _ensurePendingRecoveryIntentId() async {
-    var requestId = pendingRecoveryIntentId;
-    if (requestId.isEmpty) {
-      requestId = _newRelayRequestId();
-      await LocalDatabaseService.setString(
-        _directRecoveryIntentStorageKey,
-        requestId,
-      );
+  Future<String> _ensureIdentityRecoveryIntentId({
+    required String storeId,
+    required String branchId,
+    required String deviceId,
+  }) async {
+    final key = _identityRecoveryIntentKey(storeId, branchId, deviceId);
+    final raw = LocalDatabaseService.getString(key);
+    if (raw != null && raw.isNotEmpty) {
+      try {
+        final stored = jsonDecode(raw) as Map<String, dynamic>;
+        final requestId = (stored['requestId'] ?? '').toString().trim();
+        if (requestId.isNotEmpty &&
+            stored['storeId'] == storeId &&
+            stored['branchId'] == branchId &&
+            stored['deviceId'] == deviceId) {
+          return requestId;
+        }
+      } catch (_) {
+        // Replace only this malformed scope record with a new request identity.
+      }
     }
+
+    final requestId = _newRelayRequestId();
+    await LocalDatabaseService.setString(
+      key,
+      jsonEncode(<String, String>{
+        'requestId': requestId,
+        'storeId': storeId,
+        'branchId': branchId,
+        'deviceId': deviceId,
+      }),
+    );
     return requestId;
+  }
+
+  Future<void> clearIdentityRecoveryIntent({
+    required String requestId,
+    required String storeId,
+    required String branchId,
+    required String deviceId,
+  }) async {
+    final key = _identityRecoveryIntentKey(storeId, branchId, deviceId);
+    final raw = LocalDatabaseService.getString(key);
+    if (raw == null || raw.isEmpty) return;
+    try {
+      final stored = jsonDecode(raw) as Map<String, dynamic>;
+      if ((stored['requestId'] ?? '').toString() == requestId) {
+        await LocalDatabaseService.deleteString(key);
+      }
+    } catch (_) {
+      await LocalDatabaseService.deleteString(key);
+    }
   }
 
   Future<DirectPairingClaimResult> claimPairingCode(
@@ -350,7 +395,16 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           message: 'Online account session is required. Please sign in again.');
     }
 
-    final recoveryIntentId = await _ensurePendingRecoveryIntentId();
+    var recoveryIntentId =
+        LocalDatabaseService.getString(_directRecoveryIntentStorageKey)?.trim() ??
+            '';
+    if (recoveryIntentId.isEmpty) {
+      recoveryIntentId = _newRelayRequestId();
+      await LocalDatabaseService.setString(
+        _directRecoveryIntentStorageKey,
+        recoveryIntentId,
+      );
+    }
 
     try {
       onProgress?.call(0.10, 'Verifying online account and Store access...');
@@ -523,7 +577,12 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           message: 'Online account session is required. Please sign in again.');
     }
 
-    final recoveryIntentId = await _ensurePendingRecoveryIntentId();
+    final deviceId = store.sync.deviceId;
+    final recoveryIntentId = await _ensureIdentityRecoveryIntentId(
+      storeId: cleanStoreId,
+      branchId: cleanBranchId,
+      deviceId: deviceId,
+    );
 
     try {
       onProgress?.call(0.10, 'Verifying online account and Store access...');
@@ -551,7 +610,12 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
 
       if (claimResponse.statusCode < 200 || claimResponse.statusCode >= 300) {
         if (claimResponse.statusCode >= 400 && claimResponse.statusCode < 500) {
-          await clearPendingRecoveryIntent();
+          await clearIdentityRecoveryIntent(
+            requestId: recoveryIntentId,
+            storeId: cleanStoreId,
+            branchId: cleanBranchId,
+            deviceId: deviceId,
+          );
         }
         return DirectStoreRecoveryResult(
             ok: false,
@@ -560,7 +624,12 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
       }
       final claim = jsonDecode(claimResponse.body) as Map<String, dynamic>;
       if (claim['ok'] != true) {
-        await clearPendingRecoveryIntent();
+        await clearIdentityRecoveryIntent(
+          requestId: recoveryIntentId,
+          storeId: cleanStoreId,
+          branchId: cleanBranchId,
+          deviceId: deviceId,
+        );
         return DirectStoreRecoveryResult(
             ok: false,
             message: claim['error']?.toString() ??
@@ -614,6 +683,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         loginName: (claim['loginName'] ?? claim['login_name'] ?? '').toString(),
         storeName: (claim['storeName'] ?? claim['store_name'] ?? '').toString(),
         storeSlug: (claim['storeSlug'] ?? claim['store_slug'] ?? '').toString(),
+        requestId: recoveryIntentId,
         directSyncEnabled: claim['directSyncEnabled'] == true ||
             claim['direct_sync_enabled'] == true,
         deviceLimit: deviceLimit,
