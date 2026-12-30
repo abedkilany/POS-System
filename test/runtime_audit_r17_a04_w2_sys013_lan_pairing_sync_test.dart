@@ -188,6 +188,7 @@ void main() {
       file: clientFile,
       role: DeviceRole.client,
       syncMode: SyncMode.localOnly,
+      preserveExistingIdentity: true,
     );
     // Treat the reopened fixture as an independent receiver process: the
     // imported snapshot and the claimed pairing identity must both survive

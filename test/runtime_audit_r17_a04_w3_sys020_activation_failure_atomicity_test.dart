@@ -210,6 +210,7 @@ void main() {
         file: databaseFile,
         role: DeviceRole.client,
         syncMode: SyncMode.directConnected,
+        preserveExistingIdentity: true,
       );
       expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
       expect(

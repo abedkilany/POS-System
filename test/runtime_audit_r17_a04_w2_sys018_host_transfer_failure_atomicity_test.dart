@@ -14,11 +14,18 @@ void main() {
   test(
     'AUD-T01C-NEXT-A04-SYS-018 queue fault preserves preimage and retry commits once',
       () async {
-    final fixture = await M03Fixture.open(
+    final databaseFile = File(
+      '${Directory.systemTemp.path}/sys018-host-request-failure-${DateTime.now().microsecondsSinceEpoch}.sqlite',
+    );
+    var fixture = await M03Fixture.open(
+      file: databaseFile,
       role: DeviceRole.client,
       syncMode: SyncMode.lanOnly,
     );
-    addTearDown(fixture.close);
+    addTearDown(() async {
+      await fixture.close();
+      if (databaseFile.existsSync()) await databaseFile.delete();
+    });
     await LanSyncSettings(
       host: '127.0.0.1',
       port: 8787,
@@ -86,6 +93,16 @@ void main() {
       await fixture.database.customStatement(
         'DROP TRIGGER IF EXISTS r17_fail_host_transfer_queue_write',
       );
+      await fixture.close();
+      fixture = await M03Fixture.open(
+        file: databaseFile,
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+        preserveExistingIdentity: true,
+      );
+      expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
+      expect(fixture.store.sync.pendingHostTransferRequest, isNull);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
       await fixture.store.sync.requestHostTransfer(
         reason: 'R17 queue failure boundary',
       );
