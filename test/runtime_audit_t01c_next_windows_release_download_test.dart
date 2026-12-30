@@ -38,9 +38,6 @@ class _MountedReleaseCatalog extends WindowsReleaseCatalogService {
   @override
   WindowsReleaseDispatch download(WindowsReleaseItem item) {
     downloadAttempts++;
-    if (validatedWindowsReleaseUri(name: item.name, url: item.url) == null) {
-      return WindowsReleaseDispatch.rejected;
-    }
     dispatches++;
     dispatchedItems.add(item);
     return result;
@@ -266,6 +263,11 @@ void main() {
     expect(handler, contains('widget.releaseCatalog ?? WindowsReleaseCatalogService()'));
     expect(handler, contains('releaseCatalog.fetchReleases()'));
     expect(handler, contains('releaseCatalog.download(item)'));
+    expect(handler, contains('validatedWindowsReleaseUri('));
+    expect(
+      handler.indexOf('validatedWindowsReleaseUri('),
+      lessThan(handler.indexOf('releaseCatalog.download(item)')),
+    );
     expect(handler, contains('AppPermission.maintenanceManage'));
     expect(handler, contains('_canDispatchWindowsRelease()'));
   });
@@ -279,6 +281,11 @@ void main() {
     ).readAsStringSync();
     expect(page, contains('final WindowsReleaseCatalogService? releaseCatalog'));
     expect(handler, contains('widget.store.security.canManageMaintenance'));
+    expect(handler, contains('validatedWindowsReleaseUri('));
+    expect(
+      handler.indexOf('validatedWindowsReleaseUri('),
+      lessThan(handler.indexOf('releaseCatalog.download(item)')),
+    );
     expect(handler, contains('releaseCatalog.download(item)'));
   });
 
