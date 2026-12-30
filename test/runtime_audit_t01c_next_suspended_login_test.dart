@@ -314,6 +314,75 @@ void main() {
   );
 
   testWidgets(
+    'SEC-014.retry_idempotency suppresses an overlapping Direct status check and allows a later genuine check',
+    (tester) async {
+      final fixture = await m03OpenDirectClientFixture(tester);
+      await fixture.store.runtime.updateIdentityDuringSetup(
+        fixture.store.runtime.identity.copyWith(
+          deviceToken: 'sec014-retry-grant',
+          activeSyncTransport: 'direct',
+        ),
+      );
+      await fixture.store.runtime.markSuspendedByHost(reason: 'Host review');
+      final peerAckEntered = Completer<void>();
+      final releasePeerAck = Completer<UnifiedSyncResult>();
+      var accessCalls = 0;
+      var peerAckCalls = 0;
+
+      await tester.pumpWidget(m03App(LoginGatePage(
+        store: fixture.store,
+        child: const Text('protected app route'),
+        onLocaleChanged: (_) {},
+        checkDeviceAccess: ({
+          required storeId,
+          required branchId,
+          required deviceId,
+          required deviceToken,
+        }) async {
+          accessCalls++;
+          expect(storeId, fixture.store.runtime.identity.storeId);
+          expect(branchId, fixture.store.runtime.identity.branchId);
+          expect(deviceId, fixture.store.sync.deviceId);
+          expect(deviceToken, isNotEmpty);
+          return const AccountDeviceAccessResult(ok: true, authorized: true);
+        },
+        resumeSync: (store) {
+          peerAckCalls++;
+          if (peerAckCalls == 1) {
+            peerAckEntered.complete();
+            return releasePeerAck.future;
+          }
+          return Future<UnifiedSyncResult>.value(
+            const UnifiedSyncResult(ok: true),
+          );
+        },
+      )));
+
+      await tester.tap(find.byType(FilledButton));
+      await tester.pump();
+      await peerAckEntered.future;
+      await tester.tap(find.byType(FilledButton));
+      await tester.pump();
+      expect(accessCalls, 1);
+      expect(peerAckCalls, 1);
+      expect(fixture.store.runtime.isSuspendedByHost, isTrue);
+      releasePeerAck.complete(const UnifiedSyncResult(ok: true));
+      await tester.pumpAndSettle();
+      expect(accessCalls, 1);
+      expect(peerAckCalls, 1);
+      expect(fixture.store.runtime.isSuspendedByHost, isFalse);
+
+      await fixture.store.runtime.markSuspendedByHost(reason: 'New host review');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+      expect(accessCalls, 2);
+      expect(peerAckCalls, 2);
+      expect(fixture.store.runtime.isSuspendedByHost, isFalse);
+    },
+  );
+
+  testWidgets(
     'SEC-014.concurrency rejects overlapping status taps and failure leaves the suspension intact for retry',
     (tester) async {
       final fixture = await m03OpenClientFixture(tester);
