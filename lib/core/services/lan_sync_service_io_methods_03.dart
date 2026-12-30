@@ -1,36 +1,100 @@
 part of 'lan_sync_service_io.dart';
 
+final _lanWipeOperations = Expando<Future<void>>();
+const _lanWipeCompletionKey = 'lan_sync_wipe_sqlite_completion_v1';
+
 extension LanSyncServiceSplitPart3 on LanSyncService {
-  Future<void> _resumePendingLanWipeAcknowledgement() async {
-    final raw = LocalDatabaseService.getSecureString(_wipeReceiptSecureKey);
-    if (raw == null || raw.trim().isEmpty) return;
+  Future<T> _serializeLanWipe<T>(Future<T> Function() action) async {
+    final previous = _lanWipeOperations[store];
+    final completed = Completer<void>();
+    _lanWipeOperations[store] = completed.future;
     try {
-      final receipt = Map<String, dynamic>.from(jsonDecode(raw) as Map);
-      if (receipt['phase'] == 'reset_pending') {
-        // Reset is safe to resume from its durable receipt after an interrupted
-        // process. The receipt lives in secure storage, outside the business DB.
-        await store.recovery.factoryResetLocalDevice(enforcePermission: false);
-        receipt['phase'] = 'reset_complete';
-        await LocalDatabaseService.setSecureString(
-          _wipeReceiptSecureKey,
-          jsonEncode(receipt),
-        );
+      if (previous != null) await previous;
+      return await action();
+    } finally {
+      completed.complete();
+    }
+  }
+
+  Future<Map<String, dynamic>?> _readLanWipeReceipt() async {
+    final raw = await LocalDatabaseService.readSecureStringStrict(
+      LanSyncService._wipeReceiptSecureKey,
+    );
+    return raw == null ? null : Map<String, dynamic>.from(jsonDecode(raw) as Map);
+  }
+
+  String _lanWipeScope(Map<String, dynamic> receipt) => jsonEncode([
+        receipt['storeId'],
+        receipt['branchId'],
+        receipt['deviceId'],
+        receipt['hostDeviceId'],
+        receipt['commandId'],
+        receipt['host'],
+        receipt['port'],
+      ]);
+
+  Future<bool> _completeAndAcknowledgeLanWipe(
+    Map<String, dynamic> receipt,
+  ) async {
+    if (!LocalDatabaseService.isSqliteAuthoritative) {
+      throw StateError('SQLite is unavailable for LAN revocation.');
+    }
+    final scope = _lanWipeScope(receipt);
+    final identity = store.runtime.identity;
+    final completion = LocalDatabaseService.getString(_lanWipeCompletionKey);
+    final committed = identity.deviceRole == DeviceRole.standalone &&
+        completion == jsonEncode([scope, identity.deviceId]);
+    if (!committed) {
+      if (receipt['phase'] != 'reset_pending' ||
+          !identity.isClient ||
+          receipt['deviceId'] != identity.deviceId ||
+          receipt['storeId'] != identity.storeId ||
+          receipt['branchId'] != identity.branchId ||
+          receipt['hostDeviceId'] != identity.hostDeviceId) {
+        throw StateError('LAN revocation does not match this paired device.');
       }
-      if (receipt['phase'] != 'reset_complete') return;
-      await _confirmLanWipe(
-        (receipt['host'] ?? '').toString(),
-        port: int.tryParse((receipt['port'] ?? '').toString()) ?? 8787,
-        token: (receipt['hostToken'] ?? '').toString(),
-        storeId: (receipt['storeId'] ?? '').toString(),
-        branchId: (receipt['branchId'] ?? '').toString(),
-        deviceId: (receipt['deviceId'] ?? '').toString(),
-        deviceToken: (receipt['deviceToken'] ?? '').toString(),
-        commandId: (receipt['commandId'] ?? '').toString(),
+      await store.recovery.factoryResetLocalDevice(
+        enforcePermission: false,
+        persistCompletion: () async {
+          final reset = store.runtime.identity;
+          if (reset.deviceRole != DeviceRole.standalone ||
+              reset.deviceId == identity.deviceId) {
+            throw StateError('Local revocation reset did not complete.');
+          }
+          await LocalDatabaseService.setString(
+            _lanWipeCompletionKey,
+            jsonEncode([scope, reset.deviceId]),
+          );
+        },
       );
-      // Keep the nonsecret completion marker after ACK so a repeated Host
-      // response cannot trigger a second local reset. A later command replaces it.
+    }
+
+    receipt['phase'] = 'reset_complete';
+    await LocalDatabaseService.setSecureStringStrict(
+      LanSyncService._wipeReceiptSecureKey,
+      jsonEncode(receipt),
+    );
+    return _confirmLanWipe(
+      receipt['host'] as String,
+      port: receipt['port'] as int,
+      token: receipt['hostToken'] as String,
+      storeId: receipt['storeId'] as String,
+      branchId: receipt['branchId'] as String,
+      deviceId: receipt['deviceId'] as String,
+      deviceToken: receipt['deviceToken'] as String,
+      commandId: receipt['commandId'] as String,
+    );
+  }
+
+  Future<void> _resumePendingLanWipeAcknowledgement() async {
+    try {
+      await _serializeLanWipe(() async {
+        if (!store.runtime.isReady) return;
+        final receipt = await _readLanWipeReceipt();
+        if (receipt != null) await _completeAndAcknowledgeLanWipe(receipt);
+      });
     } catch (_) {
-      // Keep the secure receipt for the next service initialization.
+      // Leave the durable receipt available for the next matching revocation.
     }
   }
 
@@ -241,88 +305,74 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     if (body.trim().isEmpty) return null;
     try {
       final decoded = jsonDecode(body) as Map<String, dynamic>;
-      if (decoded['wipeRequired'] == true ||
+      if (statusCode == HttpStatus.gone &&
+          decoded['wipeRequired'] == true &&
           decoded['action'] == 'wipe_local_data') {
-        final wipedDeviceId = store.sync.deviceId;
-        final wipedStoreId = store.runtime.identity.storeId;
-        final wipedBranchId = store.runtime.identity.branchId;
-        final wipedToken = store.runtime.identity.deviceToken;
-        final commandId = (decoded['wipeCommandId'] ?? '').toString().trim();
-        if (commandId.isEmpty) {
-          return const LanSyncResult(
-            ok: false,
-            message:
-                'Host revocation omitted its stable command ID; local reset was not started.',
-          );
-        }
-        final priorRaw = LocalDatabaseService.getSecureString(
-          _wipeReceiptSecureKey,
-        );
-        if (priorRaw != null && priorRaw.trim().isNotEmpty) {
-          try {
-            final prior = Map<String, dynamic>.from(
-              jsonDecode(priorRaw) as Map,
+        return await _serializeLanWipe(() async {
+          final commandId = (decoded['wipeCommandId'] ?? '').toString().trim();
+          if (commandId.isEmpty) {
+            return const LanSyncResult(
+              ok: false,
+              message: 'Host revocation omitted its stable command ID.',
             );
-            if (prior['commandId'] == commandId &&
-                prior['phase'] == 'reset_complete') {
-              final acknowledged = await _confirmLanWipe(
-                (prior['host'] ?? host).toString(),
-                port: int.tryParse((prior['port'] ?? port).toString()) ?? port,
-                token: (prior['hostToken'] ?? token).toString(),
-                storeId: (prior['storeId'] ?? wipedStoreId).toString(),
-                branchId: (prior['branchId'] ?? wipedBranchId).toString(),
-                deviceId: (prior['deviceId'] ?? wipedDeviceId).toString(),
-                deviceToken: (prior['deviceToken'] ?? wipedToken).toString(),
-                commandId: commandId,
-              );
-              return LanSyncResult(
-                ok: false,
-                message: acknowledged
-                    ? 'Device revocation was already applied; the same command was acknowledged again.'
-                    : 'Device revocation was already applied; acknowledgement remains pending.',
-              );
-            }
-          } catch (_) {
-            // Replace an unreadable receipt with the authenticated command.
           }
-        }
-        final receipt = <String, dynamic>{
-          'phase': 'reset_pending',
-          'commandId': commandId,
-          'host': host.trim(),
-          'port': port,
-          'hostToken': token,
-          'storeId': wipedStoreId,
-          'branchId': wipedBranchId,
-          'deviceId': wipedDeviceId,
-          'deviceToken': wipedToken,
-        };
-        await LocalDatabaseService.setSecureString(
-          _wipeReceiptSecureKey,
-          jsonEncode(receipt),
-        );
-        await store.recovery.factoryResetLocalDevice(enforcePermission: false);
-        receipt['phase'] = 'reset_complete';
-        await LocalDatabaseService.setSecureString(
-          _wipeReceiptSecureKey,
-          jsonEncode(receipt),
-        );
-        final wipeAcknowledged = await _confirmLanWipe(
-          host,
-            port: port,
-            token: token,
-            storeId: wipedStoreId,
-            branchId: wipedBranchId,
-            deviceId: wipedDeviceId,
-          deviceToken: wipedToken,
-          commandId: commandId,
-        );
-        return LanSyncResult(
+          final prior = await _readLanWipeReceipt();
+          if (prior != null &&
+              prior['commandId'] == commandId &&
+              prior['host'] == host.trim() &&
+              prior['port'] == port) {
+            final acknowledged = await _completeAndAcknowledgeLanWipe(prior);
+            return LanSyncResult(
+              ok: false,
+              message: acknowledged
+                  ? 'Device revocation completed and acknowledged.'
+                  : 'Device revocation completed; acknowledgement remains pending.',
+            );
+          }
+
+          final identity = store.runtime.identity;
+          final pairing = LanSyncSettings.load();
+          if (!identity.isClient ||
+              identity.hostDeviceId.isEmpty ||
+              identity.deviceToken.isEmpty ||
+              !pairing.isClient ||
+              pairing.host.trim() != host.trim() ||
+              pairing.port != port) {
+            return const LanSyncResult(
+              ok: false,
+              message: 'Host revocation does not match the active LAN pairing.',
+            );
+          }
+          if (prior != null && prior['phase'] == 'reset_pending') {
+            return const LanSyncResult(
+              ok: false,
+              message: 'An earlier LAN revocation still requires reconciliation.',
+            );
+          }
+          final receipt = <String, dynamic>{
+            'phase': 'reset_pending',
+            'commandId': commandId,
+            'host': host.trim(),
+            'port': port,
+            'hostToken': token,
+            'storeId': identity.storeId,
+            'branchId': identity.branchId,
+            'deviceId': identity.deviceId,
+            'deviceToken': identity.deviceToken,
+            'hostDeviceId': identity.hostDeviceId,
+          };
+          await LocalDatabaseService.setSecureStringStrict(
+            LanSyncService._wipeReceiptSecureKey,
+            jsonEncode(receipt),
+          );
+          final acknowledged = await _completeAndAcknowledgeLanWipe(receipt);
+          return LanSyncResult(
             ok: false,
-          message: wipeAcknowledged
-              ? 'Device deleted by Host. Local data was wiped and acknowledged.'
-              : 'Device deleted by Host. Local data was wiped; acknowledgement is pending.',
-        );
+            message: acknowledged
+                ? 'Device revocation completed and acknowledged.'
+                : 'Device revocation completed; acknowledgement remains pending.',
+          );
+        });
       }
       if (decoded['suspended'] == true || decoded['action'] == 'suspended') {
         final reason =
@@ -349,8 +399,8 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
     required String deviceToken,
     required String commandId,
   }) async {
+    final client = _client();
     try {
-      final client = _client();
       final request = await client.post(host.trim(), port, '/device-wipe-ack');
       _attachToken(request, token);
       request.headers.contentType = ContentType.json;
@@ -366,11 +416,18 @@ extension LanSyncServiceSplitPart3 on LanSyncService {
       final response = await request.close().timeout(
         const Duration(seconds: 10),
       );
-      await response.drain<void>();
-      client.close(force: true);
-      return response.statusCode >= 200 && response.statusCode < 300;
+      final body = await utf8.decoder.bind(response).join().timeout(
+        const Duration(seconds: 10),
+      );
+      if (response.statusCode < 200 || response.statusCode >= 300) return false;
+      final decoded = jsonDecode(body);
+      return decoded is Map &&
+          decoded['ok'] == true &&
+          decoded['wipeConfirmed'] == true;
     } catch (_) {
       return false;
+    } finally {
+      client.close(force: true);
     }
   }
 

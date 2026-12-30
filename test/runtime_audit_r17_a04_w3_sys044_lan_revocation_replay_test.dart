@@ -31,7 +31,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'R17-A04-W3-13 SYS-044 same LAN wipe response resets and acknowledges twice',
+    'R17-A04-W3-13 SYS-044 lost LAN wipe acknowledgement reuses the completed command',
     () async {
       // The repeated destructive command is confined to an isolated M03
       // fixture database and loopback Host.
@@ -57,12 +57,20 @@ void main() {
       addTearDown(() => server.close(force: true));
       final acknowledgements = <Map<String, dynamic>>[];
       final requestPaths = <String>[];
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: server.port,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+      ).save();
       server.listen((request) async {
         requestPaths.add(request.uri.path);
         if (request.method == 'GET' &&
             request.uri.path.startsWith('/changes/pull')) {
           request.response
-            ..statusCode = HttpStatus.forbidden
+            ..statusCode = HttpStatus.gone
             ..headers.contentType = ContentType.json
             ..write(
               jsonEncode(<String, Object?>{
@@ -84,8 +92,10 @@ void main() {
             DeviceRole.standalone,
           );
           request.response
-            ..statusCode = HttpStatus.ok
-            ..write('{"ok":true}');
+            ..statusCode = acknowledgements.length == 1
+                ? HttpStatus.serviceUnavailable
+                : HttpStatus.ok
+            ..write('{"ok":true,"wipeConfirmed":true}');
           await request.response.close();
           return;
         }
@@ -98,6 +108,7 @@ void main() {
       final firstResetIdentity = fixture.store.runtime.identity;
       final firstIdentityMirrors = await _durableIdentityMirrors(fixture);
       expect(first.ok, isFalse);
+      expect(first.message, contains('acknowledgement remains pending'));
       expect(firstResetIdentity.deviceRole, DeviceRole.standalone);
       expect(firstResetIdentity.deviceId, isNot(originalIdentity.deviceId));
       for (final raw in firstIdentityMirrors.values) {
@@ -105,7 +116,7 @@ void main() {
           AppIdentity.fromJson(
             jsonDecode(raw) as Map<String, dynamic>,
           ).toJson(),
-          firstResetIdentity.toJson(),
+          firstResetIdentity.copyWith(recoveryKey: '').toJson(),
         );
       }
       expect(fixture.store.catalog.productById(productId), isNull);
@@ -115,6 +126,7 @@ void main() {
       final replayIdentityMirrors = await _durableIdentityMirrors(fixture);
 
       expect(replay.ok, isFalse);
+      expect(replay.message, 'Device revocation completed and acknowledged.');
       expect(acknowledgements, hasLength(2));
       expect(requestPaths, <String>[
         '/changes/pull',
@@ -135,9 +147,15 @@ void main() {
           AppIdentity.fromJson(
             jsonDecode(raw) as Map<String, dynamic>,
           ).toJson(),
-          replayResetIdentity.toJson(),
+          replayResetIdentity.copyWith(recoveryKey: '').toJson(),
         );
       }
+      final completion = await fixture.database.customSelect(
+        "SELECT value FROM settings WHERE key = 'lan_sync_wipe_sqlite_completion_v1'",
+      ).getSingle();
+      final durable = jsonDecode(completion.read<String>('value')) as List;
+      expect((jsonDecode(durable.first as String) as List)[4], 'r17-sys044-command-1');
+      expect(durable.last, firstResetIdentity.deviceId);
       expect(fixture.store.catalog.allProductsForDiagnostics, isEmpty);
       expect(
         fixture.store.runtime.identity.deviceId,

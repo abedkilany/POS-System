@@ -4,11 +4,45 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
   Future<void> factoryResetLocalDevice({
     bool enforcePermission = true,
     bool preserveAdminUsers = false,
+    Future<void> Function()? persistCompletion,
   }) async {
     if (enforcePermission) {
       requirePermission(AppPermission.settingsManage);
       _requireSensitiveActionAuthorization(SensitiveAction.databaseDestructive);
     }
+    if (persistCompletion == null) {
+      await _writeFactoryReset(
+        enforcePermission: enforcePermission,
+        preserveAdminUsers: preserveAdminUsers,
+      );
+    } else {
+      final previousDeviceId = _deviceId;
+      final previousUser = _activeUser;
+      await LocalDatabaseService.flushPendingWrites();
+      try {
+        await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+          await _writeFactoryReset(
+            enforcePermission: enforcePermission,
+            preserveAdminUsers: preserveAdminUsers,
+          );
+          await LocalDatabaseService.flushPendingWrites();
+          await persistCompletion();
+        });
+      } catch (_) {
+        await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+        _deviceId = previousDeviceId;
+        _activeUser = previousUser;
+        await _reloadAllAfterDatabaseChange();
+        rethrow;
+      }
+    }
+    notifyListeners();
+  }
+
+  Future<void> _writeFactoryReset({
+    required bool enforcePermission,
+    required bool preserveAdminUsers,
+  }) async {
     await AuditLogger.record(
       entityType: 'database',
       entityId: appIdentity.storeId,
@@ -90,7 +124,6 @@ extension _AppStorePersistenceSyncCoreMaintenance on AppStore {
     );
     _invalidateDerivedDataCaches();
     await _saveAll();
-    notifyListeners();
   }
 
   bool _hasPendingSyncFor(String entityType, String entityId) {

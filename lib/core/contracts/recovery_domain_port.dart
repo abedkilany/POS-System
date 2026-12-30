@@ -29,6 +29,7 @@ abstract class RecoveryDomainPort {
   Future<void> factoryResetLocalDevice({
     bool enforcePermission = true,
     bool preserveAdminUsers = false,
+    Future<void> Function()? persistCompletion,
   });
   Future<void> resetBusinessData({bool keepStoreProfile = true});
 }

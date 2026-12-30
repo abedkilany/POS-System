@@ -43,7 +43,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'R17-A04-W3-12 SYS-044 isolated LAN revocation ACK precedes failed local reset write',
+    'R17-A04-W3-12 SYS-044 LAN revocation withholds ACK after a late durable reset fault',
     () async {
       // This destructive path is exercised only against the dedicated M03
       // fixture database; it never targets a live installation.
@@ -72,7 +72,7 @@ void main() {
           AppIdentity.fromJson(
             jsonDecode(raw!) as Map<String, dynamic>,
           ).toJson(),
-          oldIdentity.toJson(),
+          oldIdentity.copyWith(recoveryKey: '').toJson(),
         );
       }
 
@@ -80,12 +80,20 @@ void main() {
       addTearDown(() => server.close(force: true));
       final acknowledgements = <Map<String, dynamic>>[];
       final requestPaths = <String>[];
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: server.port,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+      ).save();
       server.listen((request) async {
         requestPaths.add(request.uri.path);
         if (request.method == 'GET' &&
             request.uri.path.startsWith('/changes/pull')) {
           request.response
-            ..statusCode = HttpStatus.forbidden
+            ..statusCode = HttpStatus.gone
             ..headers.contentType = ContentType.json
             ..write(
               jsonEncode(<String, Object?>{
@@ -104,7 +112,7 @@ void main() {
           acknowledgements.add(jsonDecode(body) as Map<String, dynamic>);
           request.response
             ..statusCode = HttpStatus.ok
-            ..write('{"ok":true}');
+            ..write('{"ok":true,"wipeConfirmed":true}');
           await request.response.close();
           return;
         }
@@ -118,8 +126,9 @@ void main() {
         WHEN OLD.id = '$productId' AND NEW.deleted_at != OLD.deleted_at
         BEGIN SELECT RAISE(ABORT, 'R17 SYS-044 products reset persistence fault'); END
       ''');
+      final lan = LanSyncService(fixture.store);
       try {
-        final result = await LanSyncService(fixture.store).pullChangesOnly(
+        final result = await lan.pullChangesOnly(
           '127.0.0.1',
           port: server.port,
           token: 'R17-SYS044-lan-token',
@@ -128,7 +137,14 @@ void main() {
         expect(result.ok, isFalse);
         expect(requestPaths, <String>['/changes/pull']);
         expect(acknowledgements, isEmpty);
-        expect(fixture.store.catalog.productById(productId), isNull);
+        expect(result.message, contains('reconciliation remains pending'));
+        expect(fixture.store.catalog.productById(productId), isNotNull);
+        expect(fixture.store.runtime.identity.deviceId, oldIdentity.deviceId);
+        expect(await _durableIdentityMirrors(fixture), identityMirrorsBefore);
+        final completion = await fixture.database.customSelect(
+          "SELECT value FROM settings WHERE key = 'lan_sync_wipe_sqlite_completion_v1'",
+        ).get();
+        expect(completion, isEmpty);
         final durableProductAfter = await _durableProduct(fixture, productId);
         expect(durableProductAfter, durableProductPreimage);
         final receipt = LocalDatabaseService.getSecureString(
@@ -142,6 +158,17 @@ void main() {
           'DROP TRIGGER IF EXISTS r17_sys044_abort_products_reset',
         );
       }
+
+      final retry = await lan.pullChangesOnly(
+        '127.0.0.1',
+        port: server.port,
+        token: 'R17-SYS044-lan-token',
+      );
+      expect(retry.message, 'Device revocation completed and acknowledged.');
+      expect(acknowledgements.single['commandId'], 'r17-sys044-failure-command');
+      expect(fixture.store.runtime.identity.deviceRole, DeviceRole.standalone);
+      final finished = await _durableProduct(fixture, productId);
+      expect(finished['deleted_at'], isNotEmpty);
     },
   );
 }
