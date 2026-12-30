@@ -126,6 +126,8 @@ final class _InventoryDomain implements InventoryDomainPort {
     required double quantityDelta,
     required String reason,
     String adjustmentCategory = 'other',
+    String? requestId,
+    int? expectedBalanceVersion,
   }) =>
       _AppStoreInventoryCountReversalBatches(_store).adjustExpiryBatchStock(
         productId: productId,
@@ -134,6 +136,8 @@ final class _InventoryDomain implements InventoryDomainPort {
         quantityDelta: quantityDelta,
         reason: reason,
         adjustmentCategory: adjustmentCategory,
+        requestId: requestId,
+        expectedBalanceVersion: expectedBalanceVersion,
       );
   @override
   Future<int> manualStockAdjustmentVersion(String operationReferenceId) =>

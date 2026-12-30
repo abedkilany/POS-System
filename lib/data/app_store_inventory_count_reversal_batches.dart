@@ -460,6 +460,8 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
     required double quantityDelta,
     required String reason,
     String adjustmentCategory = 'other',
+    String? requestId,
+    int? expectedBalanceVersion,
   }) async {
     requirePermission(AppPermission.inventoryCorrectionsManage);
     if (quantityDelta == 0) return;
@@ -474,9 +476,26 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
       throw const LocalizedDomainException('error_batch_database_required',
           fallback: 'Batch management requires the local database.');
     }
-    final now = DateTime.now();
-    final operationId = '${now.microsecondsSinceEpoch}-$batchId-batch-adjust';
+    final id = requestId?.trim();
+    if (id != null &&
+        (id.isEmpty || id.length > 128 || expectedBalanceVersion == null)) {
+      throw ArgumentError('A batch adjustment request needs an ID and a balance version.');
+    }
+    final identity = appIdentity;
+    final actor = _activeUser?.id ?? '';
     final warehouse = _resolveWarehouseForPurchase(warehouseId: warehouseId);
+    final now = DateTime.now();
+    final operationId = id == null
+        ? '${now.microsecondsSinceEpoch}-$batchId-batch-adjust'
+        : 'batch-adjust-${sha256.convert(utf8.encode(jsonEncode([
+            identity.storeId, identity.branchId, identity.deviceId,
+            identity.storeEpoch, actor, id,
+          ])))}';
+    final receiptKey = 'batch_adjustment_receipt_v1_$operationId';
+    final fingerprint = jsonEncode([
+      productId, warehouse.id, batchId, quantityDelta, reason,
+      adjustmentCategory, expectedBalanceVersion,
+    ]);
     var movement = StockMovement(
       id: operationId,
       productId: product.id,
@@ -503,13 +522,48 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
       lastModifiedByDeviceId: _deviceId,
     );
     final batchService = BatchInventoryService(db);
+    var replayed = false;
     await db.transaction(() async {
+      requirePermission(AppPermission.inventoryCorrectionsManage);
+      if (appIdentity.storeId != identity.storeId ||
+          appIdentity.branchId != identity.branchId ||
+          appIdentity.deviceId != identity.deviceId ||
+          appIdentity.storeEpoch != identity.storeEpoch ||
+          (_activeUser?.id ?? '') != actor) {
+        throw StateError('Batch adjustment session changed.');
+      }
+      if (id != null) {
+        final receipt = await db.customSelect(
+          'SELECT value FROM settings WHERE key = ?',
+          variables: [Variable(receiptKey)],
+        ).getSingleOrNull();
+        if (receipt != null) {
+          if (receipt.read<String>('value') != fingerprint) {
+            throw StateError('Batch adjustment request ID already used for other data.');
+          }
+          replayed = true;
+          return;
+        }
+      }
       await _ensureUnifiedBatchCutoverForProductInTransaction(
         db,
         product: product,
         warehouseId: warehouse.id,
         at: now,
       );
+      if (expectedBalanceVersion != null) {
+        final balance = await db.customSelect(
+          'SELECT version FROM inventory_batch_balances '
+          'WHERE store_id = ? AND warehouse_id = ? AND product_id = ? AND batch_id = ?',
+          variables: [
+            Variable(identity.storeId), Variable(warehouse.id),
+            Variable(productId), Variable(batchId),
+          ],
+        ).getSingleOrNull();
+        if (balance?.read<int>('version') != expectedBalanceVersion) {
+          throw StateError('Batch balance changed. Refresh and enter the adjustment again.');
+        }
+      }
       final batchRow = await db.customSelect(
         '''
         SELECT unit_cost
@@ -619,19 +673,28 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
         warehouseId: warehouse.id,
         storeId: appIdentity.storeId,
       );
+      if (id != null) {
+        await BusinessSqliteStore.saveKeyJson(db, receiptKey, fingerprint);
+      }
     });
-    _mirrorAuthoritativeStockMovements(<StockMovement>[movement]);
+    if (replayed) {
+      await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
+    } else {
+      _mirrorAuthoritativeStockMovements(<StockMovement>[movement]);
+    }
     await _refreshProductStockCompatibilityCache(<String>[productId]);
     _inventoryCostLayers
       ..clear()
       ..addAll(await BusinessSqliteStore.readInventoryCostLayers(db));
     _rebuildInventoryCostLayerLookupCache();
-    _recordSyncChange(
-      entityType: 'stock_movement',
-      entityId: movement.id,
-      operation: 'adjust_batch',
-      payload: movement.toJson(),
-    );
+    if (!replayed) {
+      _recordSyncChange(
+        entityType: 'stock_movement',
+        entityId: movement.id,
+        operation: 'adjust_batch',
+        payload: movement.toJson(),
+      );
+    }
     notifyListeners();
   }
 }

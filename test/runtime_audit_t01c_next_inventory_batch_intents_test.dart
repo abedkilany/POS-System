@@ -161,4 +161,128 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'INV-009 mounted count retry and stale balance protect movement and journal linkage',
+    (tester) async {
+      m03UseWideView(tester);
+      final database = LostCommitResponseDatabase();
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(databaseOverride: database),
+      ))!;
+      const productId = 'r18-batch-count-product';
+      final seeded = (await tester.runAsync(() async {
+        await fixture.store.catalog.addOrUpdateProduct(
+          support.phase5Product(id: productId, code: 'R18-COUNT', stock: 0),
+        );
+        final warehouse = await fixture.store.inventory.createWarehouse(
+          name: 'R18 count warehouse',
+          code: 'R18-BC',
+        );
+        await fixture.store.inventory.adjustStock(
+          productId: productId,
+          warehouseId: warehouse.id,
+          quantityDelta: 5,
+          reason: 'Opening stock',
+          operationReferenceId: 'r18-count-opening',
+        );
+        final row = await database.customSelect(
+          'SELECT b.id, bb.version FROM inventory_batches b '
+          'JOIN inventory_batch_balances bb ON bb.batch_id = b.id '
+          "WHERE b.source_id = 'r18-count-opening'",
+        ).getSingle();
+        return (warehouse.id, row.read<String>('id'), row.read<int>('version'));
+      }))!;
+      final (warehouseId, batchId, version) = seeded;
+
+      Future<Map<String, Object?>> balance() async {
+        final row = await database.customSelect(
+          'SELECT quantity, version FROM inventory_batch_balances '
+          'WHERE batch_id = ? AND warehouse_id = ?',
+          variables: [Variable(batchId), Variable(warehouseId)],
+        ).getSingle();
+        return row.data;
+      }
+
+      Future<List<Map<String, Object?>>> postings() async {
+        final rows = await database.customSelect(
+          'SELECT m.id, m.quantity, m.unit_cost, j.id AS journal_id '
+          'FROM stock_movements m JOIN journal_entries j '
+          'ON j.reference_id = m.movement_group_id '
+          "WHERE m.batch_id = ? AND m.id LIKE 'batch-adjust-%' "
+          "AND j.reference_type = 'inventory_adjustment' AND j.status = 'posted' "
+          'ORDER BY m.id',
+          variables: [Variable(batchId)],
+        ).get();
+        return rows.map((row) => row.data).toList();
+      }
+
+      await tester.pumpWidget(
+        m03App(Scaffold(body: InventoryPage(store: fixture.store))),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(InventoryPage)),
+      );
+      final batches = find.widgetWithText(Tab, tr.text('unified_batch'));
+      await tester.ensureVisible(batches);
+      await tester.tap(batches);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tr.text('batch_count')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        '3',
+      );
+      database.dropNextResult = true;
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle();
+      final retry = find.widgetWithText(SnackBarAction, tr.text('retry'));
+      expect(retry, findsOneWidget);
+      final first = (await tester.runAsync(postings))!.single;
+      expect(first['quantity'], -2);
+      expect(first['unit_cost'], 7);
+      expect(first['journal_id'], isNotEmpty);
+      expect(await tester.runAsync(balance), {
+        'quantity': 3,
+        'version': version + 1,
+      });
+
+      await tester.tap(retry);
+      await tester.pumpAndSettle();
+      expect(await tester.runAsync(postings), [first]);
+      expect(await tester.runAsync(balance), {
+        'quantity': 3,
+        'version': version + 1,
+      });
+
+      Future<void> adjust(String id, int expected) =>
+          fixture.store.inventory.adjustExpiryBatchStock(
+            productId: productId,
+            warehouseId: warehouseId,
+            batchId: batchId,
+            quantityDelta: 1,
+            reason: 'Independent authorized count',
+            adjustmentCategory: 'stock_count_adjustment',
+            requestId: id,
+            expectedBalanceVersion: expected,
+          );
+      await tester.runAsync(() async {
+        await expectLater(adjust('r18-stale-count', version), throwsStateError);
+        expect(await postings(), [first]);
+        await adjust('r18-new-count', version + 1);
+        await adjust('r18-new-count', version + 1);
+        final after = await postings();
+        expect(after, hasLength(2));
+        expect(after, contains(first));
+        expect(after.singleWhere((row) => row['id'] != first['id'])['quantity'], 1);
+        expect(await balance(), {'quantity': 4, 'version': version + 2});
+      });
+    },
+  );
 }

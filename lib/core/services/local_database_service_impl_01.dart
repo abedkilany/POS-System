@@ -709,6 +709,7 @@ extension _LocalDatabaseServiceImplPart1
              b.source_line_id AS sourceLineId, b.received_at AS receivedAt,
              bb.warehouse_id AS warehouseId, bb.quantity,
              bb.reserved_quantity AS reservedQuantity,
+             bb.version AS balanceVersion,
              p.expiry_tracking_enabled AS expiryTrackingEnabled,
              p.expiry_alert_days AS alertDays,
              CASE WHEN b.unit_cost > 0 THEN b.unit_cost ELSE p.usd_cost END AS unitCost

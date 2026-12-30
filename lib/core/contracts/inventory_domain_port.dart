@@ -58,6 +58,8 @@ abstract class InventoryDomainPort {
     required double quantityDelta,
     required String reason,
     String adjustmentCategory = 'other',
+    String? requestId,
+    int? expectedBalanceVersion,
   });
   Future<int> manualStockAdjustmentVersion(String operationReferenceId);
   Future<void> editStockAdjustment({

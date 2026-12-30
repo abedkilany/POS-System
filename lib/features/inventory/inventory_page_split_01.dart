@@ -150,17 +150,18 @@ class _InventoryBatchesTabState extends State<_InventoryBatchesTab> {
     Map<String, dynamic> row, {
     required bool dispose,
   }) async {
-    final controller = TextEditingController(
-      text: dispose ? (row['quantity'] as num? ?? 0).toString() : '',
-    );
+    final identity = widget.store.runtime.identity;
+    final actor = widget.store.security.activeUser?.id;
+    var enteredQuantity = dispose ? (row['quantity'] as num? ?? 0).toString() : '';
     final tr = AppLocalizations.of(context);
     final value = await showDialog<double>(
       context: context,
       builder: (context) => AlertDialog(
         title:
             Text(dispose ? tr.text('dispose_batch') : tr.text('batch_count')),
-        content: TextField(
-          controller: controller,
+        content: TextFormField(
+          initialValue: enteredQuantity,
+          onChanged: (value) => enteredQuantity = value,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(labelText: tr.text('quantity')),
         ),
@@ -170,30 +171,61 @@ class _InventoryBatchesTabState extends State<_InventoryBatchesTab> {
               child: Text(tr.text('cancel'))),
           FilledButton(
             onPressed: () =>
-                Navigator.pop(context, double.tryParse(controller.text.trim())),
+                Navigator.pop(context, double.tryParse(enteredQuantity.trim())),
             child: Text(tr.text('save')),
           ),
         ],
       ),
     );
-    controller.dispose();
-    if (value == null || value < 0) return;
+    if (value == null || !value.isFinite || value < 0) return;
     final current = (row['quantity'] as num? ?? 0).toDouble();
     final delta = dispose ? -value : value - current;
     if (delta == 0) return;
-    await widget.store.inventory.adjustExpiryBatchStock(
-      productId: row['productId'].toString(),
-      warehouseId: row['warehouseId'].toString(),
-      batchId: row['batchId'].toString(),
-      quantityDelta: delta,
-      reason: dispose ? 'Expired batch disposal' : 'Batch stock count',
-      adjustmentCategory: dispose ? 'expired' : 'stock_count_adjustment',
-    );
-    if (dispose && value >= current) {
-      await widget.store.inventory
-          .setExpiryBatchStatus(row['batchId'].toString(), 'disposed');
+    final random = math.Random.secure();
+    final requestId = List.generate(16, (_) => random.nextInt(256))
+        .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
+        .join();
+    final batchId = row['batchId'].toString();
+
+    Future<void> save() async {
+      final active = widget.store.runtime.identity;
+      if (!mounted ||
+          active.storeId != identity.storeId ||
+          active.branchId != identity.branchId ||
+          active.deviceId != identity.deviceId ||
+          active.storeEpoch != identity.storeEpoch ||
+          widget.store.security.activeUser?.id != actor) {
+        return;
+      }
+      try {
+        await widget.store.inventory.adjustExpiryBatchStock(
+          productId: row['productId'].toString(),
+          warehouseId: row['warehouseId'].toString(),
+          batchId: batchId,
+          quantityDelta: delta,
+          reason: dispose ? 'Expired batch disposal' : 'Batch stock count',
+          adjustmentCategory: dispose ? 'expired' : 'stock_count_adjustment',
+          requestId: requestId,
+          expectedBalanceVersion: (row['balanceVersion'] as num).toInt(),
+        );
+        if (dispose && value >= current) {
+          await widget.store.inventory.setExpiryBatchStatus(
+            batchId,
+            'disposed',
+            requestId: '$requestId-dispose',
+          );
+        }
+        if (mounted) setState(() {});
+      } catch (error) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(localizedErrorText(tr, error)),
+          action: SnackBarAction(label: tr.text('retry'), onPressed: save),
+        ));
+      }
     }
-    if (mounted) setState(() {});
+
+    await save();
   }
 
   Future<void> _reverseLatestBatchAdjustment(Map<String, dynamic> row) async {
