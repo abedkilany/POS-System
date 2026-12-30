@@ -527,6 +527,8 @@ extension _AppStoreSplitStartupMigrations on AppStore {
     final db = SqliteMigrationManager.database;
     if (db == null) return;
 
+    final backfilledSales = <int, Sale>{};
+    final backfilledPurchases = <int, Purchase>{};
     await db.transaction(() async {
       for (var index = 0; index < _sales.length; index += 1) {
         final sale = _sales[index];
@@ -553,7 +555,7 @@ extension _AppStoreSplitStartupMigrations on AppStore {
           ],
         );
         if (updated > 0) {
-          _sales[index] = backfilledSale;
+          backfilledSales[index] = backfilledSale;
         }
       }
 
@@ -586,9 +588,19 @@ extension _AppStoreSplitStartupMigrations on AppStore {
           ],
         );
         if (updated > 0) {
-          _purchases[index] = backfilledPurchase;
+          backfilledPurchases[index] = backfilledPurchase;
         }
       }
     });
+
+    // Publish cache changes only after the SQL transaction commits. A late
+    // purchase write failure rolls the sale writes back; keeping the in-memory
+    // snapshot in lockstep avoids exposing a document the database rejected.
+    for (final entry in backfilledSales.entries) {
+      _sales[entry.key] = entry.value;
+    }
+    for (final entry in backfilledPurchases.entries) {
+      _purchases[entry.key] = entry.value;
+    }
   }
 }
