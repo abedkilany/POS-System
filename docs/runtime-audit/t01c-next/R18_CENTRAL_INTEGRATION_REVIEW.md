@@ -88,3 +88,8 @@ All held changes are preserved on their original branches; do not cherry-pick th
 - INTEGRATED `test/runtime_audit_r17_a07_w2_11_invoice_share_calculation_test.dart` — `def15476e1c70200c64a309ae8a8fe13797eee48` / `97e0d44dfc5828ce100ce14844183e3e613bc191`
 
 Next: resolve held groups and review the exact integrated evidence for acceptance. Existing central ledger remains authoritative. No main merge.
+
+
+## Subsequent central acceptance — batch 27
+
+Six eligible function-axis pairs were accepted after scoped static review; see [acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH27.csv) and [remaining routing](R18_OPEN_ROUTING_BATCH27.csv). Five security witnesses were corrected for fixture disposal, event table selection, row-value comparison and rollback preimages. No other cases accepted; held implementation groups, SAL-004 pending widget/fixture validation and other incomplete evidence remain open. All execution NOT_RUN.

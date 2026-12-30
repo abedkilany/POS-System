@@ -1,3 +1,11 @@
+# R18 CENTRAL ACCEPTANCE — batch 27 — 2026-12-30
+
+**3,220 / 3,426 applicable accepted as static evidence (93.9872%); 206 open (111 PARTIAL, 95 MISSING).** 3,428 indexed pairs, 2 owner-approved N/A. All execution NOT_RUN.
+
+Central review approved six exact function-axis pairs after integration and minimal test-only evidence corrections. See [batch 27 acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH27.csv) and [remaining routing](R18_OPEN_ROUTING_BATCH27.csv). The previously held four implementation groups and all other unproven cases remain open. No tests, Analyzer, Build, app, Actions or main merge. Historical planning remains separate. Integration record below is historical, not the current count.
+
+---
+
 # R18 CENTRAL INTEGRATION — 2026-12-30
 
 Six architect deliveries reviewed against batch 26. Compatible files integrated; four implementation/witness groups held for concrete compatibility defects. See [integration review and exact manifest](R18_CENTRAL_INTEGRATION_REVIEW.md). Central acceptance ledger is unchanged and all execution remains NOT_RUN. Review and integration are incomplete for the held groups. No main merge.
