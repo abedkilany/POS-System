@@ -281,9 +281,9 @@ export default async function handler(req, res) {
   try {
     await ensureTables();
     const admin = await assertAdmin(req);
-    if (req.method === 'GET') return listSubscribers(res);
-    if (req.method === 'PATCH' || req.method === 'PUT') return updateSubscriber(req, res, admin);
-    if (req.method === 'DELETE') return deleteSubscriber(req, res, admin);
+    if (req.method === 'GET') return await listSubscribers(res);
+    if (req.method === 'PATCH' || req.method === 'PUT') return await updateSubscriber(req, res, admin);
+    if (req.method === 'DELETE') return await deleteSubscriber(req, res, admin);
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   } catch (error) {
     return sendError(res, error);

@@ -194,7 +194,9 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
       create trigger reject_subscriber_store_update before update on app_stores
       for each row execute function reject_subscriber_store_update();
     `);
-    const failed = invokePatch(scopedUrl, editBody('t01c-a02-aux021-edit-fail', 'Must roll back'));
+    const failedIntent = 't01c-a02-aux021-edit-fail';
+    const failedBody = editBody(failedIntent, 'Must roll back');
+    const failed = invokePatch(scopedUrl, failedBody);
     assert.equal(failed.statusCode, 500);
     const rolledBack = await scopedPool.query(
       `select a.full_name, count(r.request_id)::int as receipt_count
@@ -211,6 +213,27 @@ test('AUX-021 receipt replay survives process reopen and late failure rolls back
     );
     assert.equal(rolledBack.rows[0].full_name, 'A06 committed owner edit');
     assert.equal(rolledBack.rows[0].receipt_count, 0);
+    await scopedPool.query(`
+      drop trigger reject_subscriber_store_update on app_stores;
+      drop function reject_subscriber_store_update();
+    `);
+    const retried = invokePatch(scopedUrl, failedBody);
+    assert.equal(retried.statusCode, 200);
+    const afterSuccessfulRetry = await scopedPool.query(
+      `select a.full_name, count(r.request_id)::int as receipt_count
+         from app_accounts a
+         left join admin_mutation_receipts r
+           on r.admin_account_id = $3 and r.operation = 'subscriber_edit'
+          and r.request_id = $2
+        where a.id = $1 group by a.full_name`,
+      [
+        't01c-subscriber-receipt-target',
+        failedIntent,
+        't01c-subscriber-receipt-admin',
+      ],
+    );
+    assert.equal(afterSuccessfulRetry.rows[0].full_name, 'Must roll back');
+    assert.equal(afterSuccessfulRetry.rows[0].receipt_count, 1);
   } finally {
     if (scopedPool) await scopedPool.end();
     await adminPool.query(`drop schema if exists "${schema}" cascade`);
