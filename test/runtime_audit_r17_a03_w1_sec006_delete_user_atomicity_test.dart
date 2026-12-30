@@ -24,6 +24,13 @@ void main() {
     await store.security.authorizeSensitiveAction(
       action: SensitiveAction.usersManage, password: 'OwnerPass123');
 
+    final changesBefore = store.sync.changes.length;
+    final queueBefore = store.sync.queue.length;
+    final sequenceBefore = store.sync.sequence;
+    final pendingBefore = (await db.customSelect(
+      'SELECT COUNT(*) AS count FROM pending_sync_changes',
+    ).get()).single.data['count'];
+
     await db.customStatement("""
       CREATE TEMP TRIGGER r17_sec006_audit_fail BEFORE INSERT ON audit_logs
       WHEN NEW.entity_type = 'user' AND NEW.entity_id = 'r17-sec006-user'
@@ -38,10 +45,16 @@ void main() {
       expect((await BusinessSqliteStore.readUsers(db))
           .any((item) => item.id == user.id), isTrue);
       final failedDeleteEvents = await db.customSelect(
-        "SELECT * FROM pending_sync_changes WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+        "SELECT * FROM sync_events WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
         variables: <Variable<Object>>[Variable<String>(user.id)],
       ).get();
       expect(failedDeleteEvents, isEmpty);
+      expect(store.sync.changes.length, changesBefore);
+      expect(store.sync.queue.length, queueBefore);
+      expect(store.sync.sequence, sequenceBefore);
+      expect((await db.customSelect(
+        'SELECT COUNT(*) AS count FROM pending_sync_changes',
+      ).get()).single.data['count'], pendingBefore);
     } finally {
       await db.customStatement('DROP TRIGGER IF EXISTS r17_sec006_audit_fail');
     }
@@ -53,7 +66,7 @@ void main() {
     expect((await BusinessSqliteStore.readUsers(db))
         .any((item) => item.id == user.id), isFalse);
     final deleteEvents = await db.customSelect(
-      "SELECT operation, payload_json FROM pending_sync_changes WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+      "SELECT operation, payload_json FROM sync_events WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
       variables: <Variable<Object>>[Variable<String>(user.id)],
     ).get();
     expect(deleteEvents, hasLength(1));

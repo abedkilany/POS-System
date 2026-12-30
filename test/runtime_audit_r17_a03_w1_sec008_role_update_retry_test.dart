@@ -32,7 +32,7 @@ void main() {
     }
     Future<List<Map<String, Object?>>> events() async =>
       (await db.customSelect(
-        "SELECT operation, payload_json FROM pending_sync_changes WHERE entity_type = 'role' AND entity_id = ? AND operation = 'update'",
+        "SELECT operation, payload_json FROM sync_events WHERE entity_type = 'role' AND entity_id = ? AND operation = 'update'",
         variables: <Variable<Object>>[Variable<String>(initial.id)],
       ).get()).map((row) => row.data).toList();
 
@@ -59,7 +59,7 @@ void main() {
     expect(await events(), firstEvents);
 
     await store.runtime.prepareForShutdown();
-    store.dispose();
+    // The fixture retains ownership of the original store until tearDown.
     final reopened = AppStore();
     await reopened.runtime.initialize();
     await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
@@ -71,7 +71,8 @@ void main() {
       "SELECT * FROM audit_logs WHERE entity_type = 'role' AND entity_id = ? AND action = 'update'",
       variables: <Variable<Object>>[Variable<String>(initial.id)],
     ).get();
-    expect(reopenedAudit, firstAudit);
+    expect(reopenedAudit.map((row) => row.data).toList(),
+        firstAudit.map((row) => row.data).toList());
 
     await update(reopened, edited.copyWith(name: 'Intentional later edit'),
         'r17-role-edit-new-intent');

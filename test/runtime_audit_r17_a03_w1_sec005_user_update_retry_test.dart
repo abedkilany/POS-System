@@ -61,7 +61,7 @@ void main() {
     );
 
     await store.runtime.prepareForShutdown();
-    store.dispose();
+    // The fixture retains ownership of the original store until tearDown.
     final reopened = AppStore();
     await reopened.runtime.initialize();
     await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);

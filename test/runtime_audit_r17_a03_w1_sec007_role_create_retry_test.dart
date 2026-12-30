@@ -26,7 +26,7 @@ void main() {
     }
     Future<List<Map<String, Object?>>> events() async =>
       (await db.customSelect(
-        "SELECT entity_id, operation FROM pending_sync_changes WHERE entity_type = 'role' AND entity_id IN (SELECT id FROM user_roles WHERE name = 'R17 Replay Role')",
+        "SELECT entity_id, operation FROM sync_events WHERE entity_type = 'role' AND entity_id IN (SELECT id FROM user_roles WHERE name = 'R17 Replay Role')",
       ).get()).map((row) => row.data).toList();
     Future<List<UserRole>> roles() => BusinessSqliteStore.readRoles(db);
 
@@ -55,7 +55,7 @@ void main() {
     expect(await events(), firstEvents);
 
     await store.runtime.prepareForShutdown();
-    store.dispose();
+    // The fixture retains ownership of the original store until tearDown.
     final reopened = AppStore();
     await reopened.runtime.initialize();
     await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
@@ -66,7 +66,8 @@ void main() {
       "SELECT * FROM audit_logs WHERE entity_type = 'role' AND entity_id = ? AND action = 'create'",
       variables: <Variable<Object>>[Variable<String>(original.id)],
     ).get();
-    expect(reopenedAudit, firstAudit);
+    expect(reopenedAudit.map((row) => row.data).toList(),
+        firstAudit.map((row) => row.data).toList());
 
     await create(reopened, 'r17-role-create-distinct-intent');
     final distinct = (await roles()).where((item) => item.name == role.name).toList();
