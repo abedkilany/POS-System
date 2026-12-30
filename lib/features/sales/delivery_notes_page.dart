@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
 
 import '../../core/localization/app_localizations.dart';
 import '../../core/services/local_database_service.dart';
@@ -7,7 +12,8 @@ import '../../models/delivery_note.dart';
 import '../../models/sale.dart';
 import '../../models/user_role.dart';
 import '../../models/print_settings.dart';
-import '../../core/services/simple_report_pdf_service.dart';
+import '../../core/services/pdf_font_loader.dart';
+import '../../core/services/print_service.dart';
 
 class DeliveryNotesPage extends StatefulWidget {
   const DeliveryNotesPage({super.key, required this.store});
@@ -163,20 +169,104 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
     setState(() => _printingNoteIds.add(note.id));
     try {
       final tr = AppLocalizations.of(context);
-      await SimpleReportPdfService.printReport(
-        context: context,
-        profile: widget.store.runtime.profile,
+      final profile = widget.store.runtime.profile;
+      final title = '${tr.text('delivery_note')} ${note.deliveryNo}';
+      final lines = <String>[
+        '${tr.text('customer')}: ${note.customerName}',
+        '${tr.text('invoice')}: ${note.invoiceNo}',
+        '${tr.text('status')}: ${_statusLabel(tr, note.status)}',
+        ...note.items.map((item) =>
+            '${item.productName} • ${item.quantity} ${item.unitName}'.trim()),
+      ];
+      final fingerprint = jsonEncode(<String, Object>{
+        'note': note.toJson(),
+        'title': title,
+        'lines': lines,
+        'language': tr.locale.languageCode,
+      });
+      final stableRequestId = 'delivery-note:${note.id}:v${note.version}';
+      var requestId = stableRequestId;
+      final prior = await PrintIntentReceipts.lookup(
+        profile: profile,
         documentKey: PrintDocumentKeys.deliveryNote,
-        title: '${tr.text('delivery_note')} ${note.deliveryNo}',
-        arabic: tr.locale.languageCode == 'ar',
-        lines: [
-          '${tr.text('customer')}: ${note.customerName}',
-          '${tr.text('invoice')}: ${note.invoiceNo}',
-          '${tr.text('status')}: ${_statusLabel(tr, note.status)}',
-          ...note.items.map((item) =>
-              '${item.productName} • ${item.quantity} ${item.unitName}'.trim()),
-        ],
+        requestId: requestId,
+        intentFingerprint: fingerprint,
       );
+      if (prior != null) {
+        final acceptedBefore = prior == PrintDispatchOutcome.accepted;
+        final fresh = await _confirmFreshDeliveryNotePrint(
+          acceptedBefore: acceptedBefore,
+        );
+        if (!fresh) return;
+        requestId = '$stableRequestId:reprint:${DateTime.now().microsecondsSinceEpoch}';
+      }
+
+      while (mounted) {
+        PrintDispatchOutcome outcome;
+        try {
+          final fonts = await PdfFontLoader.loadArabicFonts();
+          if (!mounted) return;
+          outcome = await PrintService.printPdfWithOutcome(
+            context: context,
+            profile: profile,
+            documentKey: PrintDocumentKeys.deliveryNote,
+            requestId: requestId,
+            intentFingerprint: fingerprint,
+            name: title,
+            defaultFormat: PdfPageFormat.a4,
+            bytesBuilder: (selection) async {
+              final pdf = pw.Document(
+                theme: pw.ThemeData.withFont(
+                  base: fonts.regular,
+                  bold: fonts.bold,
+                ),
+              );
+              pdf.addPage(pw.MultiPage(
+                pageFormat: PrintService.pageFormatFor(
+                  selection.format,
+                  fallback: PdfPageFormat.a4,
+                ),
+                textDirection: tr.locale.languageCode == 'ar'
+                    ? pw.TextDirection.rtl
+                    : pw.TextDirection.ltr,
+                build: (_) => [
+                  pw.Text(title,
+                      style: pw.TextStyle(font: fonts.bold, fontSize: 20)),
+                  pw.SizedBox(height: 16),
+                  ...lines.map((line) => pw.Padding(
+                        padding: const pw.EdgeInsets.only(bottom: 8),
+                        child: pw.Text(line),
+                      )),
+                ],
+              ));
+              return Uint8List.fromList(await pdf.save());
+            },
+          );
+        } on PrintDispatchUnknown {
+          final fresh = await _confirmFreshDeliveryNotePrint(
+            acceptedBefore: false,
+          );
+          if (!fresh) return;
+          requestId = '$stableRequestId:reprint:${DateTime.now().microsecondsSinceEpoch}';
+          continue;
+        } catch (_) {
+          final retry = await _confirmDeliveryNoteRetry();
+          if (!retry) return;
+          continue;
+        }
+        if (outcome == PrintDispatchOutcome.accepted) return;
+        if (outcome == PrintDispatchOutcome.unknown) {
+          final fresh = await _confirmFreshDeliveryNotePrint(
+            acceptedBefore: false,
+          );
+          if (!fresh) return;
+          requestId = '$stableRequestId:reprint:${DateTime.now().microsecondsSinceEpoch}';
+          continue;
+        }
+        if (outcome == PrintDispatchOutcome.rejected) {
+          if (!await _confirmDeliveryNoteRetry()) return;
+        }
+      }
     } finally {
       if (mounted) {
         setState(() => _printingNoteIds.remove(note.id));
@@ -184,6 +274,71 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
         _printingNoteIds.remove(note.id);
       }
     }
+  }
+
+  Future<bool> _confirmFreshDeliveryNotePrint({
+    required bool acceptedBefore,
+  }) async {
+    if (!mounted) return false;
+    final tr = AppLocalizations.of(context);
+    final uncertain = !acceptedBefore;
+    return await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(uncertain
+                ? (tr.locale.languageCode == 'ar'
+                    ? 'نتيجة الطباعة غير مؤكدة'
+                    : 'Print result is uncertain')
+                : (tr.locale.languageCode == 'ar'
+                    ? 'طُلبت الطباعة سابقًا'
+                    : 'This print was already accepted')),
+            content: Text(uncertain
+                ? (tr.locale.languageCode == 'ar'
+                    ? 'قد يكون الجهاز استلم المستند. تحقق قبل بدء طباعة جديدة.'
+                    : 'The printer may have received this document. Check it before starting a fresh print.')
+                : (tr.locale.languageCode == 'ar'
+                    ? 'ابدأ طلب طباعة جديدًا لهذا المستند؟'
+                    : 'Start a fresh print request for this document?')),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('print')),
+              ),
+            ],
+          ),
+        ) ==
+        true;
+  }
+
+  Future<bool> _confirmDeliveryNoteRetry() async {
+    if (!mounted) return false;
+    final tr = AppLocalizations.of(context);
+    return await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(tr.locale.languageCode == 'ar'
+                ? 'تعذر بدء الطباعة'
+                : 'Print did not start'),
+            content: Text(tr.locale.languageCode == 'ar'
+                ? 'يمكن إعادة المحاولة بنفس طلب الطباعة.'
+                : 'You can retry the same print request.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('print')),
+              ),
+            ],
+          ),
+        ) ==
+        true;
   }
 
   @override

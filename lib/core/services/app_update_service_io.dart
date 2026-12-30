@@ -192,6 +192,7 @@ class AppUpdateService {
 
   final http.Client _client;
   final HttpClient Function() _downloadClientFactory;
+  Future<AppUpdateInfo?>? _checkInFlight;
 
   bool get isSupported => !kIsWeb && Platform.isWindows;
 
@@ -221,7 +222,18 @@ class AppUpdateService {
     return update;
   }
 
-  Future<AppUpdateInfo?> checkForUpdate() async {
+  Future<AppUpdateInfo?> checkForUpdate() {
+    final pending = _checkInFlight;
+    if (pending != null) return pending;
+    late final Future<AppUpdateInfo?> tracked;
+    tracked = _performUpdateCheck().whenComplete(() {
+      if (identical(_checkInFlight, tracked)) _checkInFlight = null;
+    });
+    _checkInFlight = tracked;
+    return tracked;
+  }
+
+  Future<AppUpdateInfo?> _performUpdateCheck() async {
     status.value = status.value.copyWith(
       checking: true,
       clearLastError: true,
@@ -265,7 +277,12 @@ class AppUpdateService {
       return latest;
     } catch (error) {
       status.value = status.value.copyWith(
+        clearLatest: true,
         checking: false,
+        downloading: false,
+        installing: false,
+        clearDownloadProgress: true,
+        clearDownloadedInstallerPath: true,
         lastCheckedAt: DateTime.now(),
         lastError: error.toString(),
       );

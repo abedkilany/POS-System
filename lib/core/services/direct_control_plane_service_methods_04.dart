@@ -627,55 +627,12 @@ extension DirectControlPlaneServiceSplitPart4 on DirectControlPlaneService {
     VpsControlPlaneSettings settings, {
     required Iterable<String> clientDeviceIds,
   }) async {
-    final identity = store.runtime.identity;
-    if (!UnifiedSyncPolicy.canRepairDirectDeviceLinks(identity)) {
-      return const DirectSyncResult(
-          ok: false, message: 'Only the Host can repair Direct device links.');
-    }
-    if (!settings.isConfigured) {
-      return const DirectSyncResult(
-          ok: false, message: 'Direct API URL and token are required.');
-    }
-    final cleanClientIds = clientDeviceIds
-        .map((id) => id.trim())
-        .where((id) => id.isNotEmpty && id != store.sync.deviceId)
-        .toSet()
-        .toList();
-    if (cleanClientIds.isEmpty) {
-      return const DirectSyncResult(
-          ok: true, message: 'No legacy Direct device links need repair.');
-    }
-    try {
-      final response = await _client
-          .post(
-            settings.endpoint('/api/sync/devices/repair-host-links'),
-            headers: _headers(settings),
-            body: jsonEncode({
-              'storeId': identity.storeId,
-              'branchId': identity.branchId,
-              'hostDeviceId': store.sync.deviceId,
-              'clientDeviceIds': cleanClientIds,
-            }),
-          )
-          .timeout(const Duration(seconds: 10));
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        return DirectSyncResult(
-            ok: false,
-            message:
-                'Direct device link repair failed: ${response.statusCode} ${response.body}');
-      }
-      final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-      final repaired = int.tryParse('${decoded['repaired'] ?? 0}') ?? 0;
-      final checked =
-          int.tryParse('${decoded['checked'] ?? cleanClientIds.length}') ??
-              cleanClientIds.length;
-      return DirectSyncResult(
-          ok: decoded['ok'] == true,
-          message:
-              'Direct device links checked: $checked, repaired: $repaired.');
-    } catch (error) {
-      return DirectSyncResult(
-          ok: false, message: 'Direct device link repair failed: $error');
-    }
+    // This legacy repair route has no supported authoritative receiver or
+    // independent readback. Keep the API as a visible rejection boundary for
+    // older callers; never issue a request or mutate a peer link here.
+    return const DirectSyncResult(
+      ok: false,
+      message: 'Legacy Direct device link repair is retired.',
+    );
   }
 }

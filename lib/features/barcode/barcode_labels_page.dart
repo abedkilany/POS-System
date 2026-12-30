@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'dart:io';
 import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
+import 'package:pdf/pdf.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -234,21 +235,39 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
     required BarcodeLabelPrintOptions options,
   }) async {
     while (mounted) {
-      var layoutProduced = false;
+      var dispatchStarted = false;
       try {
-        await BarcodeLabelPdfService.printLabels(
-          context: context,
+        final bytes = await BarcodeLabelPdfService.buildPdf(
           items: items,
           profile: widget.store.runtime.profile,
           locale: locale,
           options: options,
-          onLayoutProduced: () => layoutProduced = true,
         );
+        dispatchStarted = true;
+        final accepted = await Printing.layoutPdf(
+          onLayout: (_) async => bytes,
+          name: 'barcode-labels',
+          format: PdfPageFormat(
+            options.labelWidthMm * PdfPageFormat.mm,
+            options.labelHeightMm * PdfPageFormat.mm,
+          ),
+          dynamicLayout: false,
+          usePrinterSettings: false,
+        );
+        if (!accepted && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context).text('barcode_print_failed_before_dispatch'),
+              ),
+            ),
+          );
+        }
         return;
       } catch (_) {
         if (!mounted) return;
         final tr = AppLocalizations.of(context);
-        if (!layoutProduced) {
+        if (!dispatchStarted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(tr.text('barcode_print_failed_before_dispatch')),
@@ -333,36 +352,86 @@ class _BarcodeLabelsPageState extends State<BarcodeLabelsPage> {
 
   Future<void> _saveLastPrintOptions(BarcodeLabelPrintOptions options) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-        'barcode_label_production_date', options.productionDate);
-    await prefs.setDouble('barcode_label_margin_mm', options.marginMm);
-    await prefs.setDouble('barcode_label_font_size', options.fontSize);
-    await prefs.setDouble('barcode_label_height', options.barcodeHeight);
-    await prefs.setDouble('barcode_label_width', options.barcodeWidth);
-    await prefs.setDouble('barcode_label_logo_width', options.logoWidth);
-    await prefs.setString(
+    const keys = <String>[
+      'barcode_label_production_date',
+      'barcode_label_margin_mm',
+      'barcode_label_font_size',
+      'barcode_label_height',
+      'barcode_label_width',
+      'barcode_label_logo_width',
       'barcode_label_element_offsets',
-      jsonEncode(options.elementOffsets.map(
-        (key, value) =>
-            MapEntry(key, <String, double>{'dx': value.dx, 'dy': value.dy}),
-      )),
-    );
-    await prefs.setString('barcode_label_expiry_date', options.expiryDate);
-    await prefs.setString('barcode_label_weight', options.weight);
-    await prefs.setBool('barcode_label_show_price', options.showPrice);
-    if (options.logoBytes != null && options.logoBytes!.isNotEmpty) {
-      final directory = await getApplicationSupportDirectory();
+      'barcode_label_expiry_date',
+      'barcode_label_weight',
+      'barcode_label_show_price',
+      'barcode_label_logo_base64',
+    ];
+    final previous = <String, Object?>{
+      for (final key in keys) key: prefs.get(key),
+    };
+    final directory = await getApplicationSupportDirectory();
+    final logoFile = File(path.join(directory.path, 'barcode_label_logo.png'));
+    final previousLogo = await logoFile.exists() ? await logoFile.readAsBytes() : null;
+    try {
+      Future<void> ensureWrite(Future<bool> write) async {
+        if (!await write) throw StateError('Could not save barcode settings.');
+      }
+
+      await ensureWrite(prefs.setString(
+          'barcode_label_production_date', options.productionDate));
+      await ensureWrite(
+          prefs.setDouble('barcode_label_margin_mm', options.marginMm));
+      await ensureWrite(
+          prefs.setDouble('barcode_label_font_size', options.fontSize));
+      await ensureWrite(
+          prefs.setDouble('barcode_label_height', options.barcodeHeight));
+      await ensureWrite(
+          prefs.setDouble('barcode_label_width', options.barcodeWidth));
+      await ensureWrite(
+          prefs.setDouble('barcode_label_logo_width', options.logoWidth));
+      await ensureWrite(prefs.setString(
+        'barcode_label_element_offsets',
+        jsonEncode(options.elementOffsets.map(
+          (key, value) =>
+              MapEntry(key, <String, double>{'dx': value.dx, 'dy': value.dy}),
+        )),
+      ));
+      await ensureWrite(
+          prefs.setString('barcode_label_expiry_date', options.expiryDate));
+      await ensureWrite(
+          prefs.setString('barcode_label_weight', options.weight));
+      await ensureWrite(
+          prefs.setBool('barcode_label_show_price', options.showPrice));
       await Directory(directory.path).create(recursive: true);
-      final logoFile =
-          File(path.join(directory.path, 'barcode_label_logo.png'));
-      await logoFile.writeAsBytes(options.logoBytes!, flush: true);
-    } else {
-      final directory = await getApplicationSupportDirectory();
-      final logoFile =
-          File(path.join(directory.path, 'barcode_label_logo.png'));
-      if (await logoFile.exists()) await logoFile.delete();
+      if (options.logoBytes != null && options.logoBytes!.isNotEmpty) {
+        final temporary = File('${logoFile.path}.pending');
+        await temporary.writeAsBytes(options.logoBytes!, flush: true);
+        await temporary.rename(logoFile.path);
+      } else if (await logoFile.exists()) {
+        await logoFile.delete();
+      }
+      await ensureWrite(prefs.remove('barcode_label_logo_base64'));
+    } catch (_) {
+      for (final entry in previous.entries) {
+        final value = entry.value;
+        if (value == null) {
+          await prefs.remove(entry.key);
+        } else if (value is String) {
+          await prefs.setString(entry.key, value);
+        } else if (value is bool) {
+          await prefs.setBool(entry.key, value);
+        } else if (value is int) {
+          await prefs.setInt(entry.key, value);
+        } else if (value is double) {
+          await prefs.setDouble(entry.key, value);
+        }
+      }
+      if (previousLogo == null) {
+        if (await logoFile.exists()) await logoFile.delete();
+      } else {
+        await logoFile.writeAsBytes(previousLogo, flush: true);
+      }
+      rethrow;
     }
-    await prefs.remove('barcode_label_logo_base64');
   }
 
   @override

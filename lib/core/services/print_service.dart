@@ -1,8 +1,12 @@
+import 'dart:async';
 import 'dart:typed_data';
+import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../localization/app_localizations.dart';
 import '../../models/print_settings.dart';
@@ -24,6 +28,214 @@ class PrintSelection {
 
 enum PrintDispatchOutcome { accepted, rejected, unknown }
 
+/// App-side replay guard for a caller-owned, stable print intent ID.
+/// Accepted and unknown outcomes survive process restarts; rejected and
+/// pre-dispatch failures remain retryable with the same ID.
+class PrintIntentReceipts {
+  static const _storageKey = 'print_intent_receipts_v1';
+  static final Map<String, Future<PrintDispatchOutcome>> _inFlight = {};
+  static final Map<String, String> _inFlightFingerprints = {};
+  static Future<void> _storageTail = Future<void>.value();
+
+  static Future<PrintDispatchOutcome?> lookup({
+    required StoreProfile profile,
+    required String documentKey,
+    required String requestId,
+    required String intentFingerprint,
+  }) async {
+    final scope = _scope(profile, documentKey, requestId);
+    final fingerprint = sha256.convert(utf8.encode(intentFingerprint)).toString();
+    return _withStorageLock(() async {
+      final receipts =
+          _readReceipts(await SharedPreferences.getInstance());
+      final receipt = receipts[scope];
+      if (receipt == null) return null;
+      if (receipt['fingerprint'] != fingerprint) {
+        throw StateError('Print request ID was reused for a different intent.');
+      }
+      if (receipt['outcome'] == PrintDispatchOutcome.accepted.name) {
+        return PrintDispatchOutcome.accepted;
+      }
+      if (receipt['outcome'] == PrintDispatchOutcome.unknown.name ||
+          receipt['outcome'] == 'pending') {
+        return PrintDispatchOutcome.unknown;
+      }
+      return null;
+    });
+  }
+
+  static Future<PrintDispatchOutcome> dispatch({
+    required StoreProfile profile,
+    required String documentKey,
+    required String requestId,
+    required String intentFingerprint,
+    required Future<PrintDispatchOutcome> Function() send,
+  }) {
+    final cleanId = requestId.trim();
+    if (cleanId.isEmpty) throw ArgumentError.value(requestId, 'requestId');
+    final scope = _scope(profile, documentKey, cleanId);
+    final fingerprint = sha256.convert(utf8.encode(intentFingerprint)).toString();
+    final inFlight = _inFlight[scope];
+    if (inFlight != null) {
+      if (_inFlightFingerprints[scope] != fingerprint) {
+        throw StateError('Print request ID was reused for a different intent.');
+      }
+      return inFlight;
+    }
+    final pending = _loadAndDispatch(
+      scope: scope,
+      fingerprint: fingerprint,
+      send: send,
+    );
+    _inFlight[scope] = pending;
+    _inFlightFingerprints[scope] = fingerprint;
+    return pending.whenComplete(() {
+      if (identical(_inFlight[scope], pending)) {
+        _inFlight.remove(scope);
+        _inFlightFingerprints.remove(scope);
+      }
+    });
+  }
+
+  static String _scope(
+    StoreProfile profile,
+    String documentKey,
+    String requestId,
+  ) {
+    final profileScope = sha256
+        .convert(utf8.encode(
+            '${profile.name.trim()}|${profile.phone.trim()}|${profile.address.trim()}'))
+        .toString();
+    return '$profileScope:$documentKey:${requestId.trim()}';
+  }
+
+  static Future<PrintDispatchOutcome> _loadAndDispatch({
+    required String scope,
+    required String fingerprint,
+    required Future<PrintDispatchOutcome> Function() send,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final priorOutcome = await _withStorageLock(() async {
+      final receipts = _readReceipts(prefs);
+      final receipt = receipts[scope];
+      if (receipt != null) {
+        if (receipt['fingerprint'] != fingerprint) {
+          throw StateError('Print request ID was reused for a different intent.');
+        }
+        if (receipt['outcome'] == PrintDispatchOutcome.accepted.name) {
+          return PrintDispatchOutcome.accepted;
+        }
+        if (receipt['outcome'] == PrintDispatchOutcome.unknown.name ||
+            receipt['outcome'] == 'pending') {
+          return PrintDispatchOutcome.unknown;
+        }
+      }
+      receipts[scope] = <String, dynamic>{
+        'fingerprint': fingerprint,
+        'outcome': 'pending',
+      };
+      final stored = await prefs.setString(_storageKey, jsonEncode(receipts));
+      if (!stored) throw StateError('Could not persist the print request receipt.');
+      return null;
+    });
+    if (priorOutcome != null) return priorOutcome;
+    return _sendAndRecord(
+      prefs: prefs,
+      scope: scope,
+      fingerprint: fingerprint,
+      send: send,
+    );
+  }
+
+  static Future<PrintDispatchOutcome> _sendAndRecord({
+    required SharedPreferences prefs,
+    required String scope,
+    required String fingerprint,
+    required Future<PrintDispatchOutcome> Function() send,
+  }) async {
+    try {
+      final outcome = await send();
+      if (outcome == PrintDispatchOutcome.accepted ||
+          outcome == PrintDispatchOutcome.unknown) {
+        try {
+          final stored = await _writeReceipt(
+            prefs: prefs,
+            scope: scope,
+            fingerprint: fingerprint,
+            outcome: outcome.name,
+          );
+          if (!stored) return PrintDispatchOutcome.unknown;
+        } catch (_) {
+          return PrintDispatchOutcome.unknown;
+        }
+      } else {
+        await _writeReceipt(prefs: prefs, scope: scope, outcome: null);
+      }
+      return outcome;
+    } on PrintDispatchUnknown {
+      try {
+        await _writeReceipt(
+          prefs: prefs,
+          scope: scope,
+          fingerprint: fingerprint,
+          outcome: PrintDispatchOutcome.unknown.name,
+        );
+      } catch (_) {}
+      return PrintDispatchOutcome.unknown;
+    } catch (_) {
+      await _writeReceipt(prefs: prefs, scope: scope, outcome: null);
+      rethrow;
+    }
+  }
+
+  static Future<bool> _writeReceipt({
+    required SharedPreferences prefs,
+    required String scope,
+    required String? outcome,
+    String? fingerprint,
+  }) =>
+      _withStorageLock(() async {
+        final receipts = _readReceipts(prefs);
+        if (outcome == null) {
+          receipts.remove(scope);
+        } else {
+          receipts[scope] = <String, dynamic>{
+            'fingerprint': fingerprint,
+            'outcome': outcome,
+          };
+        }
+        return prefs.setString(_storageKey, jsonEncode(receipts));
+      });
+
+  static Future<T> _withStorageLock<T>(Future<T> Function() action) async {
+    final release = Completer<void>();
+    final previous = _storageTail;
+    _storageTail = release.future;
+    await previous;
+    try {
+      return await action();
+    } finally {
+      release.complete();
+    }
+  }
+
+  static Map<String, Map<String, dynamic>> _readReceipts(
+    SharedPreferences prefs,
+  ) {
+    final raw = prefs.getString(_storageKey);
+    if (raw == null || raw.isEmpty) return <String, Map<String, dynamic>>{};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return decoded.map((key, value) => MapEntry(
+            key,
+            Map<String, dynamic>.from(value as Map),
+          ));
+    } catch (_) {
+      return <String, Map<String, dynamic>>{};
+    }
+  }
+}
+
 class PrintDispatchUnknown implements Exception {
   const PrintDispatchUnknown(this.cause);
 
@@ -44,11 +256,13 @@ class PrintService {
     Future<Uint8List> Function(PrintSelection selection)? bytesBuilder,
     required String name,
     required PdfPageFormat defaultFormat,
+    String? requestId,
+    String? intentFingerprint,
     List<String>? allowedFormats,
     void Function()? onLayoutProduced,
     void Function(bool accepted)? onPrintResult,
   }) async {
-    final outcome = await _printPdfWithOutcome(
+    final dispatch = () => _printPdfWithOutcome(
       context: context,
       profile: profile,
       documentKey: documentKey,
@@ -57,9 +271,18 @@ class PrintService {
       name: name,
       defaultFormat: defaultFormat,
       allowedFormats: allowedFormats,
-      mapPlatformExceptionsToUnknown: false,
+      mapPlatformExceptionsToUnknown: requestId != null,
       onLayoutProduced: onLayoutProduced,
     );
+    final outcome = requestId == null
+        ? await dispatch()
+        : await PrintIntentReceipts.dispatch(
+            profile: profile,
+            documentKey: documentKey,
+            requestId: requestId,
+            intentFingerprint: intentFingerprint ?? '',
+            send: dispatch,
+          );
     if (outcome == PrintDispatchOutcome.unknown) {
       throw const PrintDispatchUnknown(
         'The print transport outcome is unknown.',
@@ -109,9 +332,11 @@ class PrintService {
     Future<Uint8List> Function(PrintSelection selection)? bytesBuilder,
     required String name,
     required PdfPageFormat defaultFormat,
+    String? requestId,
+    String? intentFingerprint,
     List<String>? allowedFormats,
-  }) =>
-      _printPdfWithOutcome(
+  }) {
+    final dispatch = () => _printPdfWithOutcome(
         context: context,
         profile: profile,
         documentKey: documentKey,
@@ -122,6 +347,15 @@ class PrintService {
         allowedFormats: allowedFormats,
         mapPlatformExceptionsToUnknown: true,
       );
+    if (requestId == null) return dispatch();
+    return PrintIntentReceipts.dispatch(
+      profile: profile,
+      documentKey: documentKey,
+      requestId: requestId,
+      intentFingerprint: intentFingerprint ?? '',
+      send: dispatch,
+    );
+  }
 
   static Future<PrintDispatchOutcome> _printPdfWithOutcome({
     required BuildContext? context,
