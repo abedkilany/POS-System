@@ -356,7 +356,6 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
             : VpsControlPlaneSettings.bundledApiBaseUrl,
         clearLastPullCursor: true,
       );
-      await recoverySettings.save();
       final recoveryClient = http.Client();
       final recoveryService = DirectControlPlaneService(
         widget.store,
@@ -368,6 +367,7 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
           recoverySettings,
           storeId: storeId,
           branchId: branchId,
+          deferLocalIdentityApply: true,
         );
       } finally {
         recoveryClient.close();
@@ -440,6 +440,14 @@ extension _LoginGatePageStatePart1 on _LoginGatePageState {
               branchId: result.identity?.branchId ?? branchId,
             );
           }
+        }
+        if (localProjectionComplete) {
+          await recoverySettings.save();
+          await VpsControlPlaneSettings.clearSavedPullCursor();
+        } else {
+          throw StateError(
+            'Store recovery is awaiting local owner reconciliation. Retry to finish.',
+          );
         }
         if (localProjectionComplete && result.requestId.isNotEmpty) {
           await recoveryService.clearIdentityRecoveryIntent(

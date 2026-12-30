@@ -26,6 +26,7 @@ void main() {
       const storeName = 'SEC011 Recovery Store';
       const username = 'owner';
       const password = M03Fixture.ownerPassword;
+      final identityBeforeRemoteClaim = fixture.store.runtime.identity.toJson();
       await AccountAuthCache.saveStrict(const AccountAuthCache(
         mode: 'login',
         accountId: 'sec011-account',
@@ -84,6 +85,7 @@ void main() {
         recoverySettings,
         storeId: storeId,
         branchId: branchId,
+        deferLocalIdentityApply: true,
       );
       expect(lost.ok, isFalse);
       final remoteResult =
@@ -91,6 +93,7 @@ void main() {
         recoverySettings,
         storeId: storeId,
         branchId: branchId,
+        deferLocalIdentityApply: true,
       );
       expect(remoteResult.ok, isTrue);
       expect(remoteResult.requestId, isNotEmpty);
@@ -98,6 +101,7 @@ void main() {
       expect(requestIds, hasLength(2));
       expect(requestIds.first, remoteResult.requestId);
       expect(requestIds.last, remoteResult.requestId);
+      expect(fixture.store.runtime.identity.toJson(), identityBeforeRemoteClaim);
       final pendingIntentRows = await fixture.database.customSelect(
         "SELECT value FROM settings WHERE key LIKE 'direct_identity_recovery_intent_v1_%'",
       ).get();
@@ -178,6 +182,7 @@ void main() {
         recoverySettings,
         storeId: storeId,
         branchId: branchId,
+        deferLocalIdentityApply: true,
       );
       expect(replayedRemoteResult.ok, isTrue);
       expect(replayedRemoteResult.requestId, remoteResult.requestId);

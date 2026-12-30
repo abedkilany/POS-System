@@ -555,6 +555,7 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
     required String storeId,
     String recoveryKey = '',
     String? branchId,
+    bool deferLocalIdentityApply = false,
     DirectSyncProgressCallback? onProgress,
   }) async {
     final previousIdentity = store.runtime.identity;
@@ -609,7 +610,10 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           .timeout(const Duration(seconds: 15));
 
       if (claimResponse.statusCode < 200 || claimResponse.statusCode >= 300) {
-        if (claimResponse.statusCode >= 400 && claimResponse.statusCode < 500) {
+        if (claimResponse.statusCode >= 400 &&
+            claimResponse.statusCode < 500 &&
+            claimResponse.statusCode != 408 &&
+            claimResponse.statusCode != 429) {
           await clearIdentityRecoveryIntent(
             requestId: recoveryIntentId,
             storeId: cleanStoreId,
@@ -661,24 +665,58 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
           : null;
 
       onProgress?.call(0.25, 'Recovering permanent Store identity...');
-      await store.runtime.recoverExistingStoreIdentity(
+      final recoveredIdentity = previousIdentity.copyWith(
         storeId: cleanStoreId,
         branchId: recoveredBranchId,
-        recoveryKey: cleanRecoveryKey,
         hostDeviceId: hostDeviceId.isEmpty ? store.sync.deviceId : hostDeviceId,
-        deviceToken: deviceToken,
-        controlPlaneTenantId: controlPlaneTenantId,
+        recoveryKey: cleanRecoveryKey.isEmpty
+            ? previousIdentity.recoveryKey
+            : cleanRecoveryKey,
+        deviceToken: deviceToken.isEmpty
+            ? previousIdentity.deviceToken
+            : deviceToken,
+        controlPlaneTenantId: controlPlaneTenantId.isEmpty
+            ? previousIdentity.controlPlaneTenantId
+            : controlPlaneTenantId,
         deviceRole: DeviceRole.host,
         syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        updatedAt: DateTime.now(),
       );
-      await settings.copyWith(enabled: true, clearLastPullCursor: true).save();
-      await VpsControlPlaneSettings.clearSavedPullCursor();
-      onProgress?.call(1.0, 'Store identity recovered.');
-      await _restorePreviousSyncMode(previousIdentity);
+      if (!deferLocalIdentityApply) {
+        await store.runtime.recoverExistingStoreIdentity(
+          storeId: cleanStoreId,
+          branchId: recoveredBranchId,
+          recoveryKey: cleanRecoveryKey,
+          hostDeviceId:
+              hostDeviceId.isEmpty ? store.sync.deviceId : hostDeviceId,
+          deviceToken: deviceToken,
+          controlPlaneTenantId: controlPlaneTenantId,
+          deviceRole: DeviceRole.host,
+          syncMode: SyncMode.directConnected,
+        );
+        await settings.copyWith(enabled: true, clearLastPullCursor: true).save();
+        await VpsControlPlaneSettings.clearSavedPullCursor();
+        await _restorePreviousSyncMode(previousIdentity);
+        await clearIdentityRecoveryIntent(
+          requestId: recoveryIntentId,
+          storeId: cleanStoreId,
+          branchId: cleanBranchId,
+          deviceId: deviceId,
+        );
+      }
+      onProgress?.call(
+        1.0,
+        deferLocalIdentityApply
+            ? 'Store identity claim confirmed; local recovery is pending.'
+            : 'Store identity recovered.',
+      );
       return DirectStoreRecoveryResult(
         ok: true,
         message: 'Store identity recovered.',
-        identity: store.runtime.identity,
+        identity: deferLocalIdentityApply
+            ? recoveredIdentity
+            : store.runtime.identity,
         username: (claim['username'] ?? '').toString(),
         loginName: (claim['loginName'] ?? claim['login_name'] ?? '').toString(),
         storeName: (claim['storeName'] ?? claim['store_name'] ?? '').toString(),
@@ -689,7 +727,9 @@ extension DirectControlPlaneServiceSplitPart2 on DirectControlPlaneService {
         deviceLimit: deviceLimit,
       );
     } catch (error) {
-      await _restorePreviousSyncMode(previousIdentity);
+      if (!deferLocalIdentityApply) {
+        await _restorePreviousSyncMode(previousIdentity);
+      }
       return DirectStoreRecoveryResult(
           ok: false, message: 'Store identity recovery failed: $error');
     }
