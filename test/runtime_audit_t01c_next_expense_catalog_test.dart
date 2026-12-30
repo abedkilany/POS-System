@@ -97,15 +97,6 @@ Future<void> _commitCatalogDialog(WidgetTester tester) async {
   await tester.pumpAndSettle(const Duration(milliseconds: 100));
 }
 
-Finder _hiddenPageAddButton(WidgetTester tester, int pageIndex) {
-  final page = find.byType(ExpensesPage, skipOffstage: false).at(pageIndex);
-  return find.descendant(
-    of: page,
-    matching: find.byType(FilledButton, skipOffstage: false),
-    skipOffstage: false,
-  );
-}
-
 Finder _activeCatalogDialogText(WidgetTester tester, String value) {
   final dialog = find.byType(AlertDialog, skipOffstage: false).last;
   return find.descendant(
@@ -144,25 +135,43 @@ Future<void> _settleCatalogFailureFeedback(WidgetTester tester) async {
 }
 
 Future<void> _pumpTwoExpensePages(WidgetTester tester, AppStore store) async {
-  await tester.pumpWidget(MaterialApp(
-    locale: const Locale('en'),
-    localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-      AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
-    home: Scaffold(
-      body: Row(
-        children: <Widget>[
-          Expanded(child: ExpensesPage(store: store)),
-          Expanded(child: ExpensesPage(store: store)),
-        ],
-      ),
-    ),
+  tester.view.physicalSize = const Size(2240, 1300);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(Directionality(
+    textDirection: TextDirection.ltr,
+    child: Row(children: [
+      for (final pane in ['first', 'second'])
+        Expanded(child: KeyedSubtree(
+          key: ValueKey('expense-catalog-$pane'),
+          child: m03.m03App(Scaffold(body: ExpensesPage(store: store))),
+        )),
+    ]),
   ));
-  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  await tester.pumpAndSettle();
+}
+
+Finder _expensePane(String pane, Finder child, {bool includeOffstage = false}) =>
+  find.descendant(
+    of: find.byKey(ValueKey('expense-catalog-$pane')),
+    matching: child,
+    skipOffstage: !includeOffstage,
+  );
+
+Future<void> _tapExpenseCatalogItem(
+  WidgetTester tester, String pane, String name, String tooltip,
+) async {
+  final listing = _expensePane(pane, find.byType(ListTile));
+  final tile = listing.evaluate().firstWhere((row) {
+    final widget = row.widget as ListTile;
+    final title = widget.title;
+    return title is Text && title.data == name;
+  });
+  final action = find.descendant(of: find.byElementPredicate((element) => element == tile),
+    matching: find.byTooltip(tooltip));
+  await tester.tap(action);
+  await tester.pumpAndSettle();
 }
 
 Future<String?> _setting(String key) async {
@@ -506,147 +515,108 @@ void main() {
     },
   );
 
-  testWidgets(
-    'EXP-012/015 independent mounted category managers serialize and reload the winner',
-    (tester) async {
-      tester.view.physicalSize = const Size(1600, 1100);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  for (final categoryMode in [true, false]) {
+    testWidgets(
+      categoryMode
+        ? 'EXP-012/015 two mounted catalogs serialize category archive, removal and rename'
+        : 'EXP-018 two mounted catalogs serialize used type archive, removal and edit',
+      (tester) async {
+        final fixture = await m03.m03OpenWidgetFixture(tester);
+        _expenseCatalogTestDb = fixture.database;
+        const categories = '[{"en":"Office","ar":""},{"en":"Used","ar":""},{"en":"Unused","ar":""}]';
+        const types = '{"Office":[{"en":"Rent","ar":""},{"en":"UnusedType","ar":""},{"en":"KeepType","ar":""}],"Used":[{"en":"UsedType","ar":""}],"Unused":[]}';
+        await LocalDatabaseService.setString('expense_categories_master_v1', categories);
+        await LocalDatabaseService.setString('expense_types_master_v1', types);
+        await fixture.store.commerce.addOrUpdateExpense(Expense(
+          id: 't01c-exp-catalog-race',
+          title: categoryMode ? 'UsedType' : 'Rent',
+          category: categoryMode ? 'Used' : 'Office',
+          amount: 20,
+          date: DateTime.utc(2026, 12, 30),
+          notes: 'Catalog history preimage',
+        ));
+        final before = fixture.store.commerce.expenses
+            .singleWhere((item) => item.id == 't01c-exp-catalog-race').toJson();
+        await _pumpTwoExpensePages(tester, fixture.store);
+        final tr = AppLocalizations.of(tester.element(
+          _expensePane('first', find.byType(ExpensesPage)),
+        ));
+        final actionKey = categoryMode ? 'manage_expense_categories' : 'manage_expense_types';
+        for (final pane in ['first', 'second']) {
+          await tester.tap(_expensePane(pane,
+            find.widgetWithText(FilledButton, tr.text('add_expense'))));
+          await tester.pumpAndSettle();
+          if (!categoryMode) {
+            final field = _expensePane(pane,
+              find.byType(DropdownButtonFormField<String>)).first;
+            tester.widget<DropdownButtonFormField<String>>(field).onChanged!('Office');
+            await tester.pumpAndSettle();
+          }
+          await tester.tap(_expensePane(pane, find.byTooltip(tr.text(actionKey))));
+          await tester.pumpAndSettle();
+        }
 
-      final fixture = await m03.m03OpenWidgetFixture(tester);
-      final store = fixture.store;
-      final db = fixture.database;
-      _expenseCatalogTestDb = db;
-      await LocalDatabaseService.setString(
-        'expense_categories_master_v1',
-        '[{"en":"Office","ar":""},{"en":"RemoveMe","ar":""}]',
-      );
-      await LocalDatabaseService.setString(
-        'expense_types_master_v1',
-        '{"Office":[{"en":"Rent","ar":""}],"RemoveMe":[{"en":"UsedType","ar":""}]}',
-      );
-      await store.commerce.addOrUpdateExpense(Expense(
-        id: 't01c-exp-category-concurrency',
-        title: 'UsedType',
-        category: 'RemoveMe',
-        amount: 20,
-        date: DateTime.utc(2026, 12, 30),
-        notes: 'Category removal race',
-      ));
-      await _pumpTwoExpensePages(tester, store);
-      final tr = _tr(tester);
-      final addButtons = find.widgetWithText(FilledButton, tr.text('add_expense'));
-      await tester.tap(addButtons.first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      await _openCategoryManager(tester);
+        final done = find.widgetWithText(FilledButton, tr.text('done'));
+        expect(_expensePane('first', done), findsOneWidget);
+        expect(_expensePane('second', done), findsNothing);
+        final used = categoryMode ? 'Used' : 'Rent';
+        final unused = categoryMode ? 'Unused' : 'UnusedType';
+        await _tapExpenseCatalogItem(tester, 'first', used, tr.text('delete'));
+        await _tapExpenseCatalogItem(tester, 'first', unused, tr.text('delete'));
+        expect(await _setting('expense_categories_master_v1'), categories);
+        expect(await _setting('expense_types_master_v1'), types);
+        await tester.tap(_expensePane('first', done));
+        await tester.pumpAndSettle();
+        expect(_expensePane('first', done), findsNothing);
+        expect(_expensePane('second', done), findsOneWidget);
+        expect(_expensePane('second', find.text(used)), findsNothing);
+        expect(_expensePane('second', find.text(unused)), findsNothing);
 
-      final secondPageAdd = _hiddenPageAddButton(tester, 1);
-      tester.widget<FilledButton>(secondPageAdd.first).onPressed!.call();
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      await tester.tap(find.byTooltip(tr.text('manage_expense_categories')));
-      await tester.pump(const Duration(milliseconds: 100));
+        final rename = categoryMode ? 'Office' : 'KeepType';
+        final renamed = categoryMode ? 'Office edited' : 'Keep type edited';
+        await _tapExpenseCatalogItem(tester, 'second', rename, tr.text('edit'));
+        final name = _expensePane('second', find.byType(TextFormField)).first;
+        await tester.enterText(name, renamed);
+        await tester.tap(_expensePane('second',
+          find.widgetWithText(FilledButton, tr.text('save'))));
+        await tester.pumpAndSettle();
+        expect(_expensePane('second', find.text(renamed)), findsWidgets);
+        await tester.tap(_expensePane('second', done));
+        await tester.pumpAndSettle();
+        expect(_expensePane('second', done), findsNothing);
 
-      // The second manager is queued while the first editor owns the catalog.
-      // Complete the first through its mounted actions while the second
-      // expense form remains open above it.
-      final hiddenRemoveMe = find.ancestor(
-        of: _activeCatalogDialogText(tester, 'RemoveMe').last,
-        matching: find.byType(ListTile, skipOffstage: false),
-      ).last;
-      final hiddenDelete = find.descendant(
-        of: hiddenRemoveMe,
-        matching: find.byTooltip(tr.text('delete'), skipOffstage: false),
-        skipOffstage: false,
-      );
-      tester.widget<IconButton>(hiddenDelete.last).onPressed!.call();
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      final hiddenDone = find.ancestor(
-        of: find.text(tr.text('done'), skipOffstage: false).last,
-        matching: find.byType(FilledButton, skipOffstage: false),
-      ).first;
-      tester.widget<FilledButton>(hiddenDone).onPressed!.call();
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-      expect(find.text(tr.text('manage_expense_categories')), findsOneWidget);
-      expect(_activeCatalogDialogText(tester, 'RemoveMe'), findsNothing);
-      final savedCategories = jsonDecode(
-        (await _setting('expense_categories_master_v1'))!,
-      ) as List<dynamic>;
-      expect(
-        savedCategories.whereType<Map>().singleWhere(
-          (item) => item['en'] == 'RemoveMe',
-        )['archived'],
-        isTrue,
-      );
-      await _commitCatalogDialog(tester);
-      await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')).first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')).first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    },
-  );
-
-  testWidgets(
-    'EXP-018 concurrent mounted type removal reloads before a second editor saves',
-    (tester) async {
-      tester.view.physicalSize = const Size(1600, 1100);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      final fixture = await m03.m03OpenWidgetFixture(tester);
-      final store = fixture.store;
-      final db = fixture.database;
-      _expenseCatalogTestDb = db;
-      await LocalDatabaseService.setString(
-        'expense_categories_master_v1',
-        '[{"en":"Office","ar":""}]',
-      );
-      await LocalDatabaseService.setString(
-        'expense_types_master_v1',
-        '{"Office":[{"en":"Removable","ar":""},{"en":"KeepType","ar":""}]}',
-      );
-      await _pumpTwoExpensePages(tester, store);
-      final tr = _tr(tester);
-      final addButtons = find.widgetWithText(FilledButton, tr.text('add_expense'));
-      await tester.tap(addButtons.first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      await _openTypeManager(tester, 'Office');
-
-      final secondPageAdd = _hiddenPageAddButton(tester, 1);
-      tester.widget<FilledButton>(secondPageAdd.first).onPressed!.call();
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      await _openTypeManager(tester, 'Office');
-
-      final removableTile = find.ancestor(
-        of: _activeCatalogDialogText(tester, 'Removable').last,
-        matching: find.byType(ListTile, skipOffstage: false),
-      ).last;
-      final removeButton = find.descendant(
-        of: removableTile,
-        matching: find.byTooltip(tr.text('delete'), skipOffstage: false),
-        skipOffstage: false,
-      );
-      tester.widget<IconButton>(removeButton.last).onPressed!.call();
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      final firstDone = find.ancestor(
-        of: find.text(tr.text('done'), skipOffstage: false).last,
-        matching: find.byType(FilledButton, skipOffstage: false),
-      ).first;
-      tester.widget<FilledButton>(firstDone).onPressed!.call();
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-      expect(find.text(tr.text('manage_expense_types')), findsOneWidget);
-      expect(_activeCatalogDialogText(tester, 'Removable'), findsNothing);
-      expect(_activeCatalogDialogText(tester, 'KeepType'), findsWidgets);
-      await _commitCatalogDialog(tester);
-      await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')).first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')).first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    },
-  );
+        final storedCategories = (jsonDecode(
+          (await _setting('expense_categories_master_v1'))!,
+        ) as List).cast<Map>();
+        final storedTypes = jsonDecode(
+          (await _setting('expense_types_master_v1'))!,
+        ) as Map;
+        if (categoryMode) {
+          expect(storedCategories.map((item) => item['en']),
+            unorderedEquals(['Office edited', 'Used']));
+          expect(storedCategories.singleWhere((item) => item['en'] == 'Used')['archived'], true);
+          expect(storedTypes.keys, unorderedEquals(['Office edited', 'Used']));
+          expect((storedTypes['Office edited'] as List).map((item) => item['en']),
+            unorderedEquals(['Rent', 'UnusedType', 'KeepType']));
+          expect((storedTypes['Used'] as List).single['en'], 'UsedType');
+        } else {
+          expect(storedCategories.map((item) => item['en']),
+            unorderedEquals(['Office', 'Used', 'Unused']));
+          final office = (storedTypes['Office'] as List).cast<Map>();
+          expect(office.map((item) => item['en']), unorderedEquals(['Rent', 'Keep type edited']));
+          expect(office.singleWhere((item) => item['en'] == 'Rent')['archived'], true);
+          expect((storedTypes['Used'] as List).single['en'], 'UsedType');
+        }
+        final history = await fixture.database.customSelect(
+          "SELECT category, title, amount FROM expenses WHERE id = 't01c-exp-catalog-race'",
+        ).getSingle();
+        expect(history.data, {
+          'category': before['category'], 'title': before['title'], 'amount': before['amount'],
+        });
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+  }
 
   testWidgets(
     'EXP-015/018 used catalog entries archive while unused entries remove cleanly',
