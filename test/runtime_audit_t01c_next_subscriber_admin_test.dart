@@ -104,6 +104,11 @@ void main() {
     expect(patchBodies, hasLength(2));
     expect(patchBodies[1], patchBodies[0],
         reason: 'an unchanged retry uses the same canonical payload key at the API');
+    final firstPatch = jsonDecode(patchBodies[0]) as Map<String, dynamic>;
+    final replayedPatch = jsonDecode(patchBodies[1]) as Map<String, dynamic>;
+    expect(firstPatch['requestId'], isA<String>());
+    expect((firstPatch['requestId'] as String).trim(), isNotEmpty);
+    expect(replayedPatch['requestId'], firstPatch['requestId']);
     expect(find.byType(AlertDialog), findsNothing);
     expect(getRequests, 2, reason: 'the page performs a fresh read after the retry succeeds');
   });
@@ -158,14 +163,14 @@ void main() {
   testWidgets('reset issuance ambiguity does not display or claim a reset code', (tester) async {
     m03UseWideView(tester);
     await m03OpenWidgetFixture(tester);
-    var resetRequests = 0;
+    final resetBodies = <String>[];
     final service = AccountAuthService(
       client: MockClient((request) async {
         if (request.method == 'GET' && request.url.path == '/api/admin/subscribers') {
           return _subscriberList(fullName: 'Store Owner');
         }
         if (request.method == 'POST' && request.url.path == '/api/admin/password-reset') {
-          resetRequests += 1;
+          resetBodies.add(request.body);
           throw http.ClientException('reset response lost after receiver commit');
         }
         return http.Response('unexpected request', 500);
@@ -190,8 +195,24 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, tr.text('issue_password_reset')));
     await tester.pumpAndSettle();
 
-    expect(resetRequests, 1);
+    expect(resetBodies, hasLength(1));
+    final firstReset = jsonDecode(resetBodies.single) as Map<String, dynamic>;
+    expect(firstReset['requestId'], isA<String>());
+    expect((firstReset['requestId'] as String).trim(), isNotEmpty);
     expect(find.textContaining('Reset request result could not be confirmed:'), findsOneWidget);
+    expect(find.byType(SelectableText), findsNothing);
+
+    await tester.tap(
+      find.widgetWithText(FilledButton, tr.text('issue_password_reset')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(FilledButton, tr.text('issue_password_reset')),
+    );
+    await tester.pumpAndSettle();
+    expect(resetBodies, hasLength(2));
+    final replayedReset = jsonDecode(resetBodies[1]) as Map<String, dynamic>;
+    expect(replayedReset['requestId'], firstReset['requestId']);
     expect(find.byType(SelectableText), findsNothing);
   });
 }
