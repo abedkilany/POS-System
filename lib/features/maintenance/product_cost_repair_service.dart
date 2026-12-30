@@ -63,7 +63,7 @@ class ProductCostRepairService {
     var unresolvedBatches = 0;
     var rebuiltProducts = 0;
 
-    await db.transaction(() async {
+    await store.sync.persistBusinessMutations(() async {
       final purchaseRepair = await _repairPurchaseBatches(
         db,
         products: products,
@@ -151,23 +151,48 @@ class ProductCostRepairService {
         );
       }
 
+      final repairedBatchCosts = store.runtime.identity.isHost
+          ? await db.customSelect(
+              '''
+              SELECT id, product_id, source_type, unit_cost, version
+              FROM inventory_batches
+              WHERE store_id = ? AND updated_at = ?
+                AND last_modified_by_device_id = ?
+                AND source_type IN ('purchase', 'manufacturing_output')
+              ORDER BY id
+              ''',
+              variables: [
+                Variable(store.runtime.identity.storeId),
+                Variable(now.toIso8601String()),
+                Variable(store.runtime.identity.deviceId),
+              ],
+            ).get()
+          : const <QueryRow>[];
       rebuiltProducts = productUpdates.length;
+      return <BusinessSyncMutation>[
+        for (final payload in productUpdates)
+          (
+            entityType: 'product',
+            entityId: payload['id'] as String,
+            operation: 'update',
+            payload: payload,
+          ),
+        for (final row in repairedBatchCosts)
+          (
+            entityType: 'inventory_batch_cost',
+            entityId: row.read<String>('id'),
+            operation: 'repair',
+            payload: <String, dynamic>{
+              'productId': row.read<String>('product_id'),
+              'sourceType': row.read<String>('source_type'),
+              'unitCost': row.data['unit_cost'],
+              'version': row.read<int>('version'),
+              'updatedAt': now.toIso8601String(),
+            },
+          ),
+      ];
     });
 
-    // These outbox records are durable, but happen after the repair's business
-    // transaction. If recording an event fails here, the repair remains
-    // committed and a later maintenance retry may not rediscover that delta.
-    // Keep the audit result PARTIAL until the outbox can share the transaction.
-    for (final payload in productUpdates) {
-      final productId = payload['id']?.toString() ?? '';
-      if (productId.isEmpty) continue;
-      await store.sync.recordBusinessChange(
-        entityType: 'product',
-        entityId: productId,
-        operation: 'update',
-        payload: payload,
-      );
-    }
     await store.sync.recordPhase8AccountingMutationForSync();
 
     await store.runtime.refreshAfterDatabaseChange('products_v4');

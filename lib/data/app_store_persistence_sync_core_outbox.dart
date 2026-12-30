@@ -26,7 +26,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     Function()?
     prepareChanges,
   }) async {
-    if (changes.isEmpty) return true;
+    if (changes.isEmpty && prepareChanges == null) return true;
     await _ensureSyncDataLoaded();
     final staged = <({SyncChange change, SyncQueueItem? queue})>[];
     final sequenceBefore = _syncSequence;
@@ -71,6 +71,19 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
       if (item.queue != null) _syncQueue.add(item.queue!);
     }
     return shouldCommit;
+  }
+
+  Future<void> persistBusinessMutations(
+    Future<List<BusinessSyncMutation>> Function() writeAndDescribe,
+  ) async {
+    final db = SqliteMigrationManager.database;
+    if (db == null) throw StateError('SQLite database is not initialized.');
+    await _serializeSyncMaintenance(() => _persistBusinessChangesAndSync(
+      db,
+      changes: const [],
+      prepareChanges: writeAndDescribe,
+      writeBusiness: () async {},
+    ));
   }
 
   Future<void> recordBusinessChange({

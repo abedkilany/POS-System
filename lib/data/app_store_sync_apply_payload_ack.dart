@@ -4,6 +4,9 @@ extension _AppStoreSyncApplyPayloadAck on AppStore {
   Future<void> _applySyncChangePayload(SyncChange change) async {
     final p = change.payload;
     switch (change.entityType) {
+      case 'inventory_batch_cost':
+        await _applyAuthoritativeBatchCost(change);
+        break;
       case 'cash_accounting_delta':
         if (change.storeId.isEmpty || change.storeId != appIdentity.storeId) {
           throw StateError('Accounting delta must belong to the current company.');
@@ -503,6 +506,74 @@ extension _AppStoreSyncApplyPayloadAck on AppStore {
         }
         break;
     }
+  }
+
+  Future<void> _applyAuthoritativeBatchCost(SyncChange change) async {
+    final identity = appIdentity;
+    final db = SqliteMigrationManager.database;
+    if (!identity.isClient ||
+        identity.hostDeviceId.isEmpty ||
+        change.deviceId != identity.hostDeviceId ||
+        change.storeId != identity.storeId ||
+        !LocalDatabaseService.isSqliteAuthoritative ||
+        db == null) {
+      throw StateError('Batch cost repair requires the paired company Host.');
+    }
+    final productId = change.payload['productId'];
+    final sourceType = change.payload['sourceType'];
+    final unitCost = change.payload['unitCost'];
+    final version = change.payload['version'];
+    final updatedAt = DateTime.tryParse(
+      change.payload['updatedAt']?.toString() ?? '',
+    );
+    if (change.operation != 'repair' ||
+        productId is! String ||
+        productId.isEmpty ||
+        sourceType is! String ||
+        (sourceType != 'purchase' && sourceType != 'manufacturing_output') ||
+        unitCost is! num ||
+        !unitCost.isFinite ||
+        unitCost <= 0 ||
+        version is! int ||
+        version < 1 ||
+        updatedAt == null) {
+      throw StateError('Invalid authoritative batch cost repair.');
+    }
+    await db.transaction(() async {
+      final batch = await db.customSelect(
+        'SELECT version, unit_cost FROM inventory_batches '
+        'WHERE id = ? AND store_id = ? AND product_id = ? AND source_type = ?',
+        variables: [
+          Variable(change.entityId),
+          Variable(identity.storeId),
+          Variable(productId),
+          Variable(sourceType),
+        ],
+      ).getSingleOrNull();
+      if (batch == null) {
+        throw StateError('Batch cost repair requires its existing batch.');
+      }
+      final storedVersion = batch.read<int>('version');
+      if (storedVersion > version ||
+          (storedVersion == version &&
+              batch.data['unit_cost'] == unitCost.toDouble())) {
+        return;
+      }
+      await db.customUpdate(
+        'UPDATE inventory_batches SET unit_cost = ?, cost_currency = ?, '
+        'exchange_rate = 1, updated_at = ?, last_modified_by_device_id = ?, '
+        "sync_status = 'synced', version = ? WHERE id = ? AND store_id = ?",
+        variables: [
+          Variable(unitCost.toDouble()),
+          const Variable('USD'),
+          Variable(updatedAt.toUtc().toIso8601String()),
+          Variable(change.deviceId),
+          Variable(version),
+          Variable(change.entityId),
+          Variable(identity.storeId),
+        ],
+      );
+    });
   }
 
   String? _remoteSyncChangeApplyProblem(SyncChange change) {

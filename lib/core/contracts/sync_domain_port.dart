@@ -4,6 +4,13 @@ import '../../models/sync_change.dart';
 import '../../models/sync_queue_item.dart';
 import 'sync_history_policy.dart';
 
+typedef BusinessSyncMutation = ({
+  String entityType,
+  String entityId,
+  String operation,
+  Map<String, dynamic> payload,
+});
+
 abstract class SyncDomainPort {
   Future<List<Map<String, dynamic>>> exportDirectLoginBootstrapSnapshotChunks();
   String get deviceId;
@@ -56,6 +63,9 @@ abstract class SyncDomainPort {
     required String operation,
     required Map<String, dynamic> payload,
   });
+  Future<void> persistBusinessMutations(
+    Future<List<BusinessSyncMutation>> Function() writeAndDescribe,
+  );
   Future<void> recoverPhase8AccountingSyncAfterStartup();
   Future<Map<String, int>> compactSyncedHistoryForMaintenance({
     int keepRecentSyncedChanges = SyncHistoryPolicy.keepRecentChanges,

@@ -164,6 +164,12 @@ final class _SyncDomain implements SyncDomainPort {
       );
 
   @override
+  Future<void> persistBusinessMutations(
+    Future<List<BusinessSyncMutation>> Function() writeAndDescribe,
+  ) => _AppStorePersistenceSyncCoreOutbox(_store)
+      .persistBusinessMutations(writeAndDescribe);
+
+  @override
   Future<void> recoverPhase8AccountingSyncAfterStartup() =>
       _AppStorePersistenceSyncCoreOutbox(_store)
           .recoverPhase8AccountingSyncAfterStartup();
