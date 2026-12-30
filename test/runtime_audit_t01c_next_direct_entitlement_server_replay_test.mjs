@@ -150,7 +150,7 @@ test('AUX-078 refresh replay rotates once, protects receipt, and rechecks scope 
     );
     assert.equal(active.rows.length, 1, 'concurrent retries leave one active rotated session');
     const receipts = await scopedPool.query(
-      `select request_fingerprint, result_session_id, encrypted_result from auth_session_refresh_receipts where request_id_hash = $1`,
+      `select request_fingerprint, result_session_id, encrypted_result, expires_at from auth_session_refresh_receipts where request_id_hash = $1`,
       [createHash('sha256').update(body.requestId).digest('hex')],
     );
     assert.equal(receipts.rows.length, 1);
@@ -159,7 +159,18 @@ test('AUX-078 refresh replay rotates once, protects receipt, and rechecks scope 
       createHash('sha256').update(oldRefreshToken).digest('hex'));
     assert.equal(receipts.rows[0].encrypted_result.includes(result.first.body.refreshToken), false);
     assert.equal(receipts.rows[0].encrypted_result.includes(result.first.body.accountToken), false);
-    assert.equal(JSON.parse(receipts.rows[0].encrypted_result).version, 1);
+    const receiptEnvelope = JSON.parse(receipts.rows[0].encrypted_result);
+    assert.equal(receiptEnvelope.version, 1);
+    assert.equal(receiptEnvelope.operation, 'auth_session_refresh');
+    const accessClaims = JSON.parse(
+      Buffer.from(result.first.body.accountToken.split('.')[1], 'base64url').toString('utf8'),
+    );
+    assert.ok(new Date(receipts.rows[0].expires_at).getTime() <= accessClaims.exp * 1000);
+    const sessionExpiry = await scopedPool.query(
+      `select expires_at from auth_sessions where id = $1`,
+      [active.rows[0].id],
+    );
+    assert.ok(new Date(receipts.rows[0].expires_at) < new Date(sessionExpiry.rows[0].expires_at));
 
     await scopedPool.query(
       `update app_subscriptions set direct_sync_enabled = false, status = 'paused' where id = $1`,
@@ -177,6 +188,25 @@ test('AUX-078 refresh replay rotates once, protects receipt, and rechecks scope 
     );
     const expired = invokeHandler(scopedUrl, 'revalidate', body).replay;
     assert.equal(expired.statusCode, 401, 'receipt replay is denied after result session expiry');
+    await scopedPool.query(
+      `update auth_sessions set expires_at = now() + interval '1 day' where id = $1`,
+      [active.rows[0].id],
+    );
+    await scopedPool.query(
+      `update auth_session_refresh_receipts set expires_at = now() - interval '1 second' where request_id_hash = $1`,
+      [createHash('sha256').update(body.requestId).digest('hex')],
+    );
+    const expiredAccessReceipt = invokeHandler(scopedUrl, 'revalidate', body).replay;
+    assert.equal(
+      expiredAccessReceipt.statusCode,
+      401,
+      'a still-active refresh session does not replay an expired access token',
+    );
+    const stillActive = await scopedPool.query(
+      `select id from auth_sessions where account_id = $1 and revoked_at is null and expires_at > now()`,
+      ['audit-entitlement-account'],
+    );
+    assert.equal(stillActive.rows.length, 1);
   } finally {
     if (scopedPool) await scopedPool.end();
     await adminPool.query(`drop schema if exists "${schema}" cascade`);

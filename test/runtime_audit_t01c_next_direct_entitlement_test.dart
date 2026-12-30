@@ -182,12 +182,20 @@ void main() {
         final requestId = lostRequest['requestId'] as String;
         expect(lostRequest['refreshToken'], 'initial-refresh-token');
         expect(serverRotations, 1);
-        expect(AccountAuthCache.load()?.pendingRefreshRequestId, requestId);
+        expect(await AccountAuthCache.loadPendingRefreshRequestId(), requestId);
         expect(AccountAuthCache.load()?.refreshToken, 'initial-refresh-token');
         final pendingRow = await _cacheRow(fixture);
         final pendingJson = jsonDecode(pendingRow['value']! as String)
             as Map<String, dynamic>;
-        expect(pendingJson['pendingRefreshRequestId'], requestId);
+        final pendingMeta = jsonDecode(
+          LocalDatabaseService.getString('account_auth_refresh_pending_v1')!,
+        ) as Map<String, dynamic>;
+        expect(pendingMeta['requestId'], requestId);
+        expect(
+          LocalDatabaseService.getString('account_auth_refresh_pending_v1'),
+          isNot(contains('initial-refresh-token')),
+        );
+        expect(pendingJson.containsKey('pendingRefreshRequestId'), isFalse);
         expect(pendingJson.containsKey('refreshToken'), isFalse);
         expect(secure[_refreshTokenKey], 'initial-refresh-token');
         await tester.pumpWidget(const SizedBox.shrink());
@@ -215,7 +223,7 @@ void main() {
         expect(replayRequest['requestId'], requestId);
         expect(replayRequest['refreshToken'], 'initial-refresh-token');
         expect(serverRotations, 1);
-        expect(AccountAuthCache.load()?.pendingRefreshRequestId, isEmpty);
+        expect(await AccountAuthCache.loadPendingRefreshRequestId(), isEmpty);
         expect(AccountAuthCache.load()?.accountToken, 'account-token-1');
         expect(AccountAuthCache.load()?.refreshToken, 'refresh-token-1');
         expect(secure[_adminTokenKey], 'admin-token-1');
@@ -225,7 +233,7 @@ void main() {
         final replayedJson = jsonDecode(replayedRow['value']! as String)
             as Map<String, dynamic>;
         expect(replayedJson['directSyncEnabled'], isTrue);
-        expect(replayedJson['pendingRefreshRequestId'], '');
+        expect(replayedJson.containsKey('pendingRefreshRequestId'), isFalse);
         expect(replayedJson.containsKey('refreshToken'), isFalse);
 
         await tester.pumpWidget(const SizedBox.shrink());

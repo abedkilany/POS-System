@@ -199,12 +199,9 @@ void main() {
             (await tester.runAsync(() => _rawCache(fixture)))!;
         final successCache = jsonDecode(successRaw) as Map<String, dynamic>;
         final failureCache = jsonDecode(afterFailureRaw) as Map<String, dynamic>;
-        final successBusinessCache = Map<String, dynamic>.of(successCache)
-          ..remove('pendingRefreshRequestId');
-        final failureBusinessCache = Map<String, dynamic>.of(failureCache)
-          ..remove('pendingRefreshRequestId');
-        expect(failureBusinessCache, successBusinessCache);
-        final pendingRequestId = failureCache['pendingRefreshRequestId'];
+        expect(failureCache, successCache);
+        final pendingRequestId =
+            await AccountAuthCache.loadPendingRefreshRequestId();
         expect(pendingRequestId, isNotEmpty);
         expect(secure['account_auth_account_token_v1'], 'm03-fresh-account');
 
@@ -218,10 +215,9 @@ void main() {
         final afterDenied =
             jsonDecode((await tester.runAsync(() => _rawCache(fixture)))!)
                 as Map<String, dynamic>;
-        expect(afterDenied['pendingRefreshRequestId'], pendingRequestId);
-        final deniedBusinessCache = Map<String, dynamic>.of(afterDenied)
-          ..remove('pendingRefreshRequestId');
-        expect(deniedBusinessCache, successBusinessCache);
+        expect(afterDenied, successCache);
+        expect(await AccountAuthCache.loadPendingRefreshRequestId(),
+            pendingRequestId);
         expect(secure['account_auth_refresh_token_v1'], 'm03-fresh-refresh');
         expect(secure['account_auth_admin_token_v1'], 'm03-admin-retained');
         expect(tester.takeException(), isNull);

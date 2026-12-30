@@ -114,7 +114,6 @@ void main() {
           'devicesLimit': null,
           'lastVerifiedAt': '',
           'directSyncEnabled': true,
-          'pendingRefreshRequestId': '',
         });
         expect(beforeSecure, <String, String>{
           _accountTokenKey: 'r17-a05-w3-failure-account-token',
@@ -177,13 +176,10 @@ void main() {
         await LocalDatabaseService.flushPendingWrites();
         final failedRaw = await _rawCache(fixture);
         final failedJson = jsonDecode(failedRaw) as Map<String, dynamic>;
-        final pendingRequestId = failedJson['pendingRefreshRequestId'];
+        final pendingRequestId =
+            await AccountAuthCache.loadPendingRefreshRequestId();
         expect(pendingRequestId, isNotEmpty);
-        final beforeBusinessCache = Map<String, dynamic>.of(beforeJson)
-          ..remove('pendingRefreshRequestId');
-        final failedBusinessCache = Map<String, dynamic>.of(failedJson)
-          ..remove('pendingRefreshRequestId');
-        expect(failedBusinessCache, beforeBusinessCache);
+        expect(failedJson, beforeJson);
         expect(secure, beforeSecure);
         final loaded = AccountAuthCache.load();
         expect(loaded?.accountToken, 'r17-a05-w3-failure-account-token');

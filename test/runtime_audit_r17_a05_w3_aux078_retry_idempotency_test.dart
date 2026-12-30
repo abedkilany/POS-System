@@ -178,7 +178,7 @@ void main() {
           expect(secondCache[key], firstCache[key], reason: key);
         }
         expect(secondCache['directSyncEnabled'], isTrue);
-        expect(secondCache['pendingRefreshRequestId'], '');
+        expect(await AccountAuthCache.loadPendingRefreshRequestId(), isEmpty);
         expect(secondCache.containsKey('accountToken'), isFalse);
         expect(secondCache.containsKey('refreshToken'), isFalse);
         expect(secondCache.containsKey('adminToken'), isFalse);

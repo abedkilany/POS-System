@@ -87,6 +87,16 @@ function refreshResult(profile, tokens) {
   };
 }
 
+function accessTokenExpiresAt(token) {
+  const encodedPayload = String(token || '').split('.')[1];
+  const payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8'));
+  const expiresAt = Number(payload.exp || 0);
+  if (!Number.isFinite(expiresAt) || expiresAt <= 0) {
+    throw new Error('Refreshed access token has no valid expiry.');
+  }
+  return new Date(expiresAt * 1000).toISOString();
+}
+
 async function refreshWithReceipt({ refreshToken, requestId, requestPayload }) {
   await ensureRefreshReceiptTable();
   const requestIdHash = sha256(requestId);
@@ -220,10 +230,13 @@ async function refreshWithReceipt({ refreshToken, requestId, requestPayload }) {
       operation: 'auth_session_refresh',
       scopeKey,
     });
+    // The receipt contains a 15-minute access token, so it cannot outlive that
+    // token even though the rotated refresh session remains valid longer.
+    const accessExpiresAt = accessTokenExpiresAt(tokens.accountToken);
     await client.query(
       `insert into auth_session_refresh_receipts
          (request_id_hash, request_fingerprint, account_id, store_id, branch_id, result_session_id, encrypted_result, expires_at)
-       select $1, $2, $3, $4, $5, $6, $7, expires_at
+       select $1, $2, $3, $4, $5, $6, $7, least(expires_at, $8::timestamptz)
        from auth_sessions where id = $6`,
       [
         requestIdHash,
@@ -233,6 +246,7 @@ async function refreshWithReceipt({ refreshToken, requestId, requestPayload }) {
         profileRow.branch_id || '',
         tokens.sessionId,
         protectedResult,
+        accessExpiresAt,
       ],
     );
     return result;

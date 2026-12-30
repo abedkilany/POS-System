@@ -104,7 +104,11 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
             result.accountId == cache.accountId &&
             result.storeId == identityAtStart.storeId &&
             result.branchId == identityAtStart.branchId) {
-          await AccountAuthService.cacheOnlineResult(result, mode: cache.mode);
+          await AccountAuthService.cacheOnlineResult(
+            result,
+            mode: cache.mode,
+            completedRefreshRequestId: requestId,
+          );
           if (current()) planAllowed = result.directSyncEnabled;
         }
       }
