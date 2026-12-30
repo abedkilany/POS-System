@@ -218,6 +218,7 @@ extension _SyncPairingActions on _UnifiedSyncSettingsCardState {
 
   Future<void> _adoptConsumedDirectPairingDevice(
       DirectPairingStatusResult result) async {
+    if (!widget.store.security.hasPermission(AppPermission.syncManage)) return;
     final clientDeviceId = result.claimedByDeviceId.trim();
     if (clientDeviceId.isEmpty || !widget.store.runtime.identity.isHost) return;
 

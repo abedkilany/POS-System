@@ -216,6 +216,9 @@ void main() {
         await tester.ensureVisible(syncNav);
         await tester.tap(syncNav);
         await tester.pump(const Duration(seconds: 1));
+        final showCode = find.text(tr.text('show_code'));
+        await tester.tap(showCode.first);
+        await tester.pump(const Duration(milliseconds: 100));
         await _waitFor(tester, () => requests.length == 1);
         expect(LanSyncSettings.load().hostRegistry.containsKey(clientId), isFalse);
         await tester.pump(const Duration(seconds: 5));
@@ -262,6 +265,7 @@ void main() {
         );
         expect(requests, hasLength(3));
         expect(LanSyncSettings.load().hostRegistry[clientId], isNotNull);
+        expect(find.text(tr.text('pairing_status_consumed')), findsOneWidget);
         expect(
           LanSyncSettings.load().hostRegistry[clientId]!.hostDeviceId,
           fixture.store.sync.deviceId,

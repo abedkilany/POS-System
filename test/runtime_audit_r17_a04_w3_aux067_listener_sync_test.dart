@@ -6,6 +6,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/authenticated_peer_session.dart';
 import 'package:ventio/core/services/direct_peer_connection_service.dart';
+import 'package:ventio/core/services/direct_peer_handshake.dart';
 import 'package:ventio/core/services/direct_peer_protocol.dart';
 import 'package:ventio/core/services/direct_peer_signaling_service.dart';
 import 'package:ventio/core/services/direct_sync_protocol_service.dart';
@@ -21,17 +22,36 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 class _LoopbackPeerSession implements SecurePeerSession {
   final StreamController<Map<String, dynamic>> _messages =
       StreamController<Map<String, dynamic>>.broadcast();
+  final List<Map<String, dynamic>> _backlog = <Map<String, dynamic>>[];
   late _LoopbackPeerSession remote;
 
   @override
   String get transportType => 'direct-loopback-fixture';
 
   @override
-  Stream<Map<String, dynamic>> get messages => _messages.stream;
+  Stream<Map<String, dynamic>> get messages => Stream<Map<String, dynamic>>.multi(
+        (controller) {
+          final subscription = _messages.stream.listen(
+            controller.add,
+            onError: controller.addError,
+            onDone: controller.close,
+          );
+          for (final packet in List<Map<String, dynamic>>.from(_backlog)) {
+            controller.add(packet);
+          }
+          _backlog.clear();
+          controller.onCancel = subscription.cancel;
+        },
+      );
 
   @override
   Future<void> send(String type, Map<String, dynamic> payload) async {
-    remote._messages.add(<String, dynamic>{'type': type, ...payload});
+    final packet = <String, dynamic>{'type': type, ...payload};
+    if (remote._messages.hasListener) {
+      remote._messages.add(packet);
+    } else {
+      remote._backlog.add(packet);
+    }
   }
 
   @override
@@ -49,18 +69,40 @@ class _FixtureDirectHostManager extends DirectPeerHostManager {
     required super.onAuthenticated,
     required super.onStopped,
     required this.hostConnection,
+    required this.clientIdentity,
     required this.started,
+    required this.authenticated,
   });
 
   final SecurePeerSession hostConnection;
+  final AppIdentity clientIdentity;
   final Completer<void> started;
+  final Completer<void> authenticated;
   int starts = 0;
 
   @override
   Future<void> start() async {
     starts += 1;
-    await onAuthenticated('DV-R17-A04-DIRECT-CLIENT', hostConnection);
+    unawaited(_authenticatePeer());
     if (!started.isCompleted) started.complete();
+  }
+
+  Future<void> _authenticatePeer() async {
+    final material = await DirectPeerHandshake.authenticateHost(
+      session: hostConnection,
+      identity: store.runtime.identity,
+      expectedClientDeviceId: clientIdentity.deviceId,
+    );
+    await onAuthenticated(
+      clientIdentity.deviceId,
+      AuthenticatedPeerSession(
+        inner: hostConnection,
+        sessionId: material.sessionId,
+        sessionKey: material.sessionKey,
+        expiresAt: material.expiresAt,
+      ),
+    );
+    if (!authenticated.isCompleted) authenticated.complete();
   }
 
   @override
@@ -120,15 +162,24 @@ void main() {
         'Future<void> _onHostClientAuthenticated(',
       );
       expect(authenticated, contains('DirectPeerHostEndpoint('));
-      expect(
-        authenticated,
-        contains('onRequest: DirectHostSyncEndpoint(store).handleRequest'),
+      expect(authenticated, contains('DirectHostSyncEndpoint('));
+      expect(authenticated, contains('.handleRequest'));
+      final connectionSource = readDartLibrarySource(
+        'lib/core/services/direct_peer_connection_service_split_03.dart',
       );
+      final productionHandshake = extractDartMethodSource(
+        connectionSource,
+        'Future<void> _authenticate()',
+      );
+      expect(productionHandshake, contains('DirectPeerHandshake.authenticateHost'));
+      expect(productionHandshake, contains('AuthenticatedPeerSession('));
+      expect(productionHandshake, contains('onAuthenticated('));
 
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
       final firstIceFailure = Completer<void>();
       final managerStarted = Completer<void>();
+      final peerAuthenticated = Completer<void>();
       var iceAttempts = 0;
       server.listen((request) async {
         if (request.uri.path == '/api/sync/ice-config') {
@@ -150,22 +201,16 @@ void main() {
       final clientRaw = _LoopbackPeerSession();
       hostRaw.remote = clientRaw;
       clientRaw.remote = hostRaw;
-      final sessionKey = List<int>.generate(32, (index) => index + 1);
-      final expiresAt = DateTime.now().toUtc().add(const Duration(minutes: 5));
-      final hostConnection = AuthenticatedPeerSession(
-        inner: hostRaw,
-        sessionId: 'r17-w3-aux067-active-session',
-        sessionKey: sessionKey,
-        expiresAt: expiresAt,
+      final hostIdentity = fixture.store.runtime.identity;
+      final clientIdentity = hostIdentity.copyWith(
+        deviceId: 'DV-R17-A04-DIRECT-CLIENT',
+        deviceRole: DeviceRole.client,
+        hostDeviceId: hostIdentity.deviceId,
+        deviceToken: 'r17-w3-aux067-client-token',
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
       );
-      final clientConnection = AuthenticatedPeerSession(
-        inner: clientRaw,
-        sessionId: 'r17-w3-aux067-active-session',
-        sessionKey: sessionKey,
-        expiresAt: expiresAt,
-      );
-      final clientRequests = DirectPeerRequestSession(clientConnection);
-      addTearDown(clientRequests.close);
+      late DirectPeerRequestSession clientRequests;
 
       var managerStarts = 0;
       _FixtureDirectHostManager? activeManager;
@@ -194,8 +239,10 @@ void main() {
             iceCandidatePoolSize: iceCandidatePoolSize,
             onAuthenticated: onAuthenticated,
             onStopped: onStopped,
-            hostConnection: hostConnection,
+            hostConnection: hostRaw,
+            clientIdentity: clientIdentity,
             started: managerStarted,
+            authenticated: peerAuthenticated,
           );
           activeManager = manager;
           managerStarts += 1;
@@ -215,8 +262,25 @@ void main() {
       expect(iceAttempts, 2);
       expect(managerStarts, 1);
       expect(activeManager?.starts, 1);
+      final clientMaterial = await tester.runAsync(
+        () => DirectPeerHandshake.authenticateClient(
+          session: clientRaw,
+          identity: clientIdentity,
+          expectedHostDeviceId: hostIdentity.deviceId,
+        ),
+      );
+      final clientConnection = AuthenticatedPeerSession(
+        inner: clientRaw,
+        sessionId: clientMaterial!.sessionId,
+        sessionKey: clientMaterial.sessionKey,
+        expiresAt: clientMaterial.expiresAt,
+      );
+      clientRequests = DirectPeerRequestSession(clientConnection);
+      addTearDown(clientRequests.close);
+      await tester.runAsync(
+        () => peerAuthenticated.future.timeout(const Duration(seconds: 5)),
+      );
 
-      final hostIdentity = fixture.store.runtime.identity;
       final accepted = _clientProductChange(hostIdentity);
       final foreign = accepted.copyWith(
         id: 'r17-w3-aux067-foreign-command',

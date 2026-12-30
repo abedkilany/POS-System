@@ -1,7 +1,13 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/direct_control_plane_service.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -57,6 +63,10 @@ void main() {
         _directExpiryKey,
         expiresAt.toIso8601String(),
       );
+      await const VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://aux077-view-only.invalid',
+      ).save();
       await LocalDatabaseService.flushPendingWrites();
       final before = await _settingRows(fixture);
       expect(before, hasLength(2));
@@ -69,50 +79,86 @@ void main() {
       ).get();
       expect(mirrorBefore, hasLength(2));
 
-      await tester.pumpWidget(
-        m03App(
-          SettingsPage(
-            store: fixture.store,
-            themeMode: ThemeMode.light,
-            onLocaleChanged: (_) {},
-            onThemeModeChanged: (_) {},
+      var statusRequests = 0;
+      await http.runWithClient(() async {
+        await tester.pumpWidget(
+          m03App(
+            SettingsPage(
+              store: fixture.store,
+              themeMode: ThemeMode.light,
+              onLocaleChanged: (_) {},
+              onThemeModeChanged: (_) {},
+            ),
           ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
-      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
-      await tester.tap(find.text(tr.text('sync')).first);
-      await tester.pump(const Duration(milliseconds: 100));
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        final tr = AppLocalizations.of(
+          tester.element(find.byType(SettingsPage)),
+        );
+        await tester.tap(find.text(tr.text('sync')).first);
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(milliseconds: 100));
 
-      expect(fixture.store.security.hasPermission(AppPermission.syncView), isTrue);
-      expect(fixture.store.security.hasPermission(AppPermission.syncManage), isFalse);
-      final showCode = find.text(tr.text('show_code'));
-      expect(showCode, findsNothing);
-      expect(find.text(_directCode), findsNothing);
-      expect(find.text('Direct pairing status'), findsOneWidget);
-      expect(find.text(tr.text('connection_state_active')), findsOneWidget);
+        expect(
+          fixture.store.security.hasPermission(AppPermission.syncView),
+          isTrue,
+        );
+        expect(
+          fixture.store.security.hasPermission(AppPermission.syncManage),
+          isFalse,
+        );
+        final showCode = find.text(tr.text('show_code'));
+        expect(showCode, findsNothing);
+        expect(find.text(_directCode), findsNothing);
+        expect(find.text('Direct pairing status'), findsOneWidget);
+        expect(find.text(tr.text('pairing_status_consumed')), findsOneWidget);
 
-      // Status access does not reveal the stored one-time secret. The durable
-      // code and expiry remain unchanged for an authorized syncManage actor.
-      expect(LocalDatabaseService.getString(_directCodeKey), _directCode);
-      expect(
-        LocalDatabaseService.getString(_directExpiryKey),
-        expiresAt.toIso8601String(),
-      );
-      await LocalDatabaseService.flushPendingWrites();
-      expect(await _settingRows(fixture), equals(before));
-      final compatibilityRows = await fixture.database.customSelect(
-        'SELECT key, value FROM local_key_values WHERE key IN (?, ?) ORDER BY key',
-        variables: const <Variable<Object>>[
-          Variable<String>(_directCodeKey),
-          Variable<String>(_directExpiryKey),
-        ],
-      ).get();
-      expect(compatibilityRows, hasLength(2));
-      expect(
-        compatibilityRows.map((row) => row.data).toList(growable: false),
-        equals(mirrorBefore.map((row) => row.data).toList(growable: false)),
-      );
+        expect(LocalDatabaseService.getString(_directCodeKey), _directCode);
+        expect(
+          LocalDatabaseService.getString(_directExpiryKey),
+          expiresAt.toIso8601String(),
+        );
+        await LocalDatabaseService.flushPendingWrites();
+        expect(await _settingRows(fixture), equals(before));
+        final compatibilityRows = await fixture.database.customSelect(
+          'SELECT key, value FROM local_key_values WHERE key IN (?, ?) ORDER BY key',
+          variables: const <Variable<Object>>[
+            Variable<String>(_directCodeKey),
+            Variable<String>(_directExpiryKey),
+          ],
+        ).get();
+        expect(compatibilityRows, hasLength(2));
+        expect(
+          compatibilityRows.map((row) => row.data).toList(growable: false),
+          equals(mirrorBefore.map((row) => row.data).toList(growable: false)),
+        );
+        expect(
+          LanSyncSettings.load()
+              .hostRegistry
+              .containsKey('aux077-view-client'),
+          isFalse,
+        );
+      }, () => MockClient((request) async {
+        statusRequests++;
+        expect(request.url.path, '/api/sync/pairing/status');
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': true,
+            'status': 'consumed',
+            'expiresAt': expiresAt.toIso8601String(),
+            'claimedAt': DateTime.now().toIso8601String(),
+            'claimedByDeviceId': 'aux077-view-client',
+            'storeId': fixture.store.runtime.identity.storeId,
+            'branchId': fixture.store.runtime.identity.branchId,
+            'hostDeviceId': fixture.store.sync.deviceId,
+            'transport': 'direct',
+          }),
+          200,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      }));
+
+      expect(statusRequests, 1);
     },
   );
 }
