@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
 import 'package:ventio/core/services/app_logging_service.dart';
+import 'package:ventio/features/maintenance/diagnostics_page.dart';
 
 import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -11,6 +13,8 @@ String _method(String source, String prefix) =>
     extractDartMethodSource(source, prefix);
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test(
     'AUD-T01C-R18-A05-TECHNICAL-LOG-RECOVERY-01 cleanup retention and confirmed clear leave audit history separate',
     () {
@@ -29,6 +33,7 @@ void main() {
       expect(cleanupAction, contains('AppPermission.maintenanceManage'));
       expect(cleanupAction, contains('AppLogger.cleanup()'));
       expect(clearAction, contains('AppPermission.maintenanceManage'));
+      expect(clearAction, contains('includeImportant = false'));
       expect(clearAction, contains('showDialog<bool>'));
       expect(clearAction, contains('if (!confirmed || !mounted) return'));
       expect(clearAction, contains('AppLogger.deleteAll(includeImportant: includeImportant)'));
@@ -95,4 +100,67 @@ void main() {
     ).getSingle();
     expect(audits.data['count'], 1);
   });
+
+  testWidgets(
+    'AUX-041: authorized diagnostics clear asks first and deletes ordinary logs only',
+    (tester) async {
+      final fixture = await tester.runAsync(M03Fixture.open);
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await fixture!.close();
+      });
+      await AppLogger.info(
+        area: 't01c-aux041',
+        action: 'ordinary-probe',
+        message: 'ordinary probe',
+      );
+      await AppLogger.info(
+        area: 't01c-aux041',
+        action: 'important-probe',
+        message: 'important probe',
+        isImportant: true,
+      );
+      await AppLogger.flushPending();
+      await AuditLogger.record(
+        entityType: 'audit_probe',
+        entityId: 'AUX-041-WIDGET',
+        action: 'append_only_probe',
+        summary: 'audit history remains',
+      );
+      await AuditLogger.flushPending();
+
+      await tester.pumpWidget(m03App(DiagnosticsPage(store: fixture!.store)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      expect(find.text('Cancel'), findsOneWidget);
+      expect(find.text('Confirm'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      var rows = await tester.runAsync(
+        () => fixture!.database.customSelect(
+          "SELECT action FROM app_logs WHERE area = 't01c-aux041' ORDER BY action",
+        ).get(),
+      );
+      expect(rows!.map((row) => row.data['action']),
+          unorderedEquals(<String>['important-probe', 'ordinary-probe']));
+
+      await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Confirm'));
+      await tester.pumpAndSettle();
+      rows = await tester.runAsync(
+        () => fixture!.database.customSelect(
+          "SELECT action FROM app_logs WHERE area = 't01c-aux041' ORDER BY action",
+        ).get(),
+      );
+      expect(rows!.map((row) => row.data['action']), <String>['important-probe']);
+      final audit = await tester.runAsync(
+        () => fixture!.database.customSelect(
+          "SELECT COUNT(*) AS count FROM audit_logs WHERE entity_id = 'AUX-041-WIDGET'",
+        ).getSingle(),
+      );
+      expect(audit!.data['count'], 1);
+    },
+  );
 }

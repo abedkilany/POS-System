@@ -81,7 +81,7 @@ void main() {
           '{"receipt":"device-local"}',
         );
         await LocalDatabaseService.setString(
-          'lan_sync_wipe_completion_receipt_v1',
+          'lan_sync_wipe_sqlite_completion_v1',
           '{"device":"old-host"}',
         );
       });
@@ -157,7 +157,7 @@ void main() {
       expect(archivedLocalEntries.containsKey(
           'tombstone_cleanup_verified_backup_v1'), isFalse);
       expect(archivedLocalEntries.containsKey(
-          'lan_sync_wipe_completion_receipt_v1'), isFalse);
+          'lan_sync_wipe_sqlite_completion_v1'), isFalse);
       final archivedProducts = (archivedPayload['products'] as List<dynamic>)
           .whereType<Map>()
           .map((row) => Map<String, dynamic>.from(row))

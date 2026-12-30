@@ -170,32 +170,31 @@ class _DiagnosticsPageState extends State<DiagnosticsPage>
     );
   }
 
-  Future<void> _clearTechnicalLogs({bool includeImportant = true}) async {
+  Future<void> _clearTechnicalLogs({bool includeImportant = false}) async {
     if (!widget.store.security.hasPermission(AppPermission.maintenanceManage)) return;
     final tr = AppLocalizations.of(context);
-    if (includeImportant) {
-      // Important technical logs have no restore path, so require a separate
-      // confirmation before clearing them along with ordinary logs.
-      final confirmed = await showDialog<bool>(
-            context: context,
-            builder: (dialogContext) => AlertDialog(
-              title: Text(tr.text('final_irreversible_warning')),
-              content: Text(tr.text('clear_all_technical_logs')),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(false),
-                  child: Text(tr.text('cancel')),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(true),
-                  child: Text(tr.text('confirm')),
-                ),
-              ],
-            ),
-          ) ??
-          false;
-      if (!confirmed || !mounted) return;
-    }
+    // The indexed clear action preserves important technical logs and audit
+    // history. It still requires explicit confirmation because removed logs
+    // have no restore route.
+    final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(tr.text('final_irreversible_warning')),
+            content: Text(tr.text('clear_all_technical_logs')),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(tr.text('cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(tr.text('confirm')),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirmed || !mounted) return;
     await AppLogger.deleteAll(includeImportant: includeImportant);
     await _refresh();
     if (!mounted) return;
