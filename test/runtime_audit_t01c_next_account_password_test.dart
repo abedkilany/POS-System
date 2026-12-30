@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 
+import 'helpers/dart_library_source.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
@@ -75,6 +76,16 @@ void main() {
 
   test('AUD-T01C-NEXT-A03-SEC-012-ROUTE-01 receipt binds transaction, scope, and protected result', () {
     final source = File('server_api/account/change-password.js').readAsStringSync();
+    final lockedAccount = source.indexOf('for update of a');
+    final receiptInsert = source.indexOf('insert into account_password_change_receipts');
+    final passwordUpdate = source.indexOf('update app_accounts set password_hash');
+    final sessionRevocation = source.indexOf('update auth_sessions set revoked_at');
+    final protectedResult = source.indexOf('protectReplayReceipt(response');
+    expect(lockedAccount, greaterThanOrEqualTo(0));
+    expect(receiptInsert, greaterThan(lockedAccount));
+    expect(passwordUpdate, greaterThan(receiptInsert));
+    expect(sessionRevocation, greaterThan(passwordUpdate));
+    expect(protectedResult, greaterThan(sessionRevocation));
     expect(source, contains('withTransaction(async (client)'));
     expect(source, contains('for update of a'));
     expect(source, contains('update auth_sessions set revoked_at'));
@@ -85,5 +96,26 @@ void main() {
     expect(source, contains('Password change requestId was already used with a different request.'));
     expect(source, isNot(contains('current_password text')));
     expect(source, isNot(contains('new_password text')));
+  });
+
+  test('AUD-T01C-NEXT-A03-SEC-012-FA-01 owner retry ID survives local publication failure path', () {
+    final source = File(
+      'lib/features/account/store_account_dashboard_page.dart',
+    ).readAsStringSync();
+    final submit = extractDartMethodSource(
+      source,
+      'Future<void> _changePassword()',
+    );
+    final cachePublication = submit.indexOf('await AccountAuthService.cacheOnlineResult(');
+    final localOwnerPublication = submit.indexOf(
+      'await widget.store.security.applyStoreOwnerCredentials(',
+    );
+    final requestClear = submit.indexOf(
+      'await AccountAuthService.clearPendingPasswordChangeRequestId();',
+    );
+    expect(cachePublication, greaterThanOrEqualTo(0));
+    expect(localOwnerPublication, greaterThan(cachePublication));
+    expect(requestClear, greaterThan(localOwnerPublication));
+    expect(submit, contains('direct_password_changed_local_owner_not_updated'));
   });
 }
