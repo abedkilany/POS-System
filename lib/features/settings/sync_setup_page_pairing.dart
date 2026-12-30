@@ -1,7 +1,55 @@
 // ignore_for_file: invalid_use_of_protected_member
 part of 'sync_setup_page.dart';
 
+const _pendingDirectPairingBootstrapKey =
+    'direct_pairing_pending_bootstrap_v1';
+
 extension _SyncSetupPairing on _SyncSetupPageState {
+  bool _matchesPendingDirectBootstrapScope(
+    AppIdentity identity,
+    DirectSyncSettings settings,
+  ) {
+    final raw =
+        LocalDatabaseService.getString(_pendingDirectPairingBootstrapKey);
+    if (raw == null || raw.trim().isEmpty) return false;
+    try {
+      final scope = jsonDecode(raw) as Map<String, dynamic>;
+      return scope['apiBaseUrl'] == settings.apiBaseUrl &&
+          scope['storeId'] == identity.storeId &&
+          scope['branchId'] == identity.branchId &&
+          scope['peerDeviceId'] == settings.peerDeviceId &&
+          scope['deviceId'] == identity.deviceId &&
+          scope['hostDeviceId'] == identity.hostDeviceId;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _savePendingDirectBootstrapScope(
+    AppIdentity identity,
+    DirectSyncSettings settings,
+  ) async {
+    if (!identity.isClient ||
+        identity.deviceToken.trim().isEmpty ||
+        identity.hostDeviceId.trim().isEmpty ||
+        settings.peerDeviceId.trim() != identity.hostDeviceId.trim() ||
+        !settings.hasBootstrapConfiguration ||
+        settings.setupComplete) {
+      throw StateError('Direct pairing did not persist a resumable scope.');
+    }
+    await LocalDatabaseService.setString(
+      _pendingDirectPairingBootstrapKey,
+      jsonEncode(<String, Object?>{
+        'apiBaseUrl': settings.apiBaseUrl,
+        'storeId': identity.storeId,
+        'branchId': identity.branchId,
+        'peerDeviceId': settings.peerDeviceId,
+        'deviceId': identity.deviceId,
+        'hostDeviceId': identity.hostDeviceId,
+      }),
+    );
+  }
+
   Future<void> _scanQr() async {
     final code = await Navigator.of(context).push<String>(
       MaterialPageRoute(
@@ -162,51 +210,61 @@ extension _SyncSetupPairing on _SyncSetupPageState {
     final previousIdentity = widget.store.runtime.identity;
     final previousDirectSettings = DirectSyncSettings.load();
     var provisionalPairingCreated = false;
-
-    Future<void> rollbackProvisionalPairing() async {
-      if (!provisionalPairingCreated) return;
-      try {
-        // Snapshot import is atomic. If bootstrap never reaches its successful
-        // ACK/setupComplete point, restore the local role/settings that existed
-        // before claiming the one-time code. This prevents a failed Direct
-        // attempt from turning Connect to Store into the permanent login gate.
-        final restoreSettings = previousIdentity.isClient &&
-                previousIdentity.activeSyncTransportNormalized == 'direct'
-            ? previousDirectSettings
-            : previousDirectSettings.copyWith(
-                peerDeviceId: '',
-                setupComplete: false,
-              );
-        await restoreSettings.save();
-        await widget.store.runtime.updateIdentityDuringSetup(previousIdentity);
-        SyncDiagnosticsLog.add(
-            '[DIRECT_PAIRING] provisional bootstrap rolled back after failed snapshot');
-      } catch (rollbackError) {
-        SyncDiagnosticsLog.add(
-            '[DIRECT_PAIRING] provisional bootstrap rollback failed=$rollbackError');
-      }
-    }
+    final hasProvisionalDirectBootstrap = previousIdentity.isClient &&
+        previousIdentity.activeSyncTransportNormalized == 'direct' &&
+        previousIdentity.deviceToken.trim().isNotEmpty &&
+        previousIdentity.hostDeviceId.trim().isNotEmpty &&
+        previousDirectSettings.hasBootstrapConfiguration &&
+        previousDirectSettings.peerDeviceId.trim() ==
+            previousIdentity.hostDeviceId.trim() &&
+        !previousDirectSettings.setupComplete;
+    final pendingDirectBootstrap = hasProvisionalDirectBootstrap &&
+        _matchesPendingDirectBootstrapScope(
+          previousIdentity,
+          previousDirectSettings,
+        );
 
     try {
-      final code = _directPairingCodeController.text.trim();
-      if (code.isEmpty) {
-        setState(() => _qrStatus = _ClientPairingState.noCode);
-        _setStatus('Direct pairing code is required.',
-            type: _SetupStatus.warning);
+      if (hasProvisionalDirectBootstrap && !pendingDirectBootstrap) {
+        _setStatus(
+          'A Direct setup is pending for a different profile. Restore its saved profile and retry before changing pairing scope.',
+          type: _SetupStatus.error,
+        );
         return;
       }
-      final pairingEngine = UnifiedSyncFactory.directEngine(widget.store);
-      final claim = await pairingEngine.claimPairingCode(code,
-          onProgress: (value, label) {
-        _addConnectionLog('DIRECT ${(value * 100).round()}%: $label');
-        _setSnapshotProgress(value, label);
-      });
-      if (!claim.ok) {
-        _markQrFailed(claim.message);
-        _setStatus(claim.message, type: _SetupStatus.error);
+      if (pendingDirectBootstrap &&
+          _directPairingCodeController.text.trim().isNotEmpty) {
+        _setStatus(
+          'Direct snapshot setup is still pending. Retry it before entering a new pairing code.',
+          type: _SetupStatus.error,
+        );
         return;
       }
-      provisionalPairingCreated = true;
+      if (!pendingDirectBootstrap) {
+        final code = _directPairingCodeController.text.trim();
+        if (code.isEmpty) {
+          setState(() => _qrStatus = _ClientPairingState.noCode);
+          _setStatus('Direct pairing code is required.',
+              type: _SetupStatus.warning);
+          return;
+        }
+        final pairingEngine = UnifiedSyncFactory.directEngine(widget.store);
+        final claim = await pairingEngine.claimPairingCode(code,
+            onProgress: (value, label) {
+          _addConnectionLog('DIRECT ${(value * 100).round()}%: $label');
+          _setSnapshotProgress(value, label);
+        });
+        if (!claim.ok) {
+          _markQrFailed(claim.message);
+          _setStatus(claim.message, type: _SetupStatus.error);
+          return;
+        }
+        provisionalPairingCreated = true;
+        await _savePendingDirectBootstrapScope(
+          widget.store.runtime.identity,
+          DirectSyncSettings.load(),
+        );
+      }
       final syncEngine = UnifiedSyncFactory.directEngine(widget.store);
       final snapshot = await syncEngine.rebuildFromHostSnapshot(
         onProgress: (value, label) {
@@ -216,19 +274,39 @@ extension _SyncSetupPairing on _SyncSetupPageState {
         },
       );
       if (!snapshot.ok) {
-        await rollbackProvisionalPairing();
-        provisionalPairingCreated = false;
+        _directPairingCodeController.clear();
+        SyncDiagnosticsLog.add(
+          '[DIRECT_PAIRING] snapshot remains pending; retry will reuse provisional claim',
+        );
         _markQrFailed(snapshot.message);
-        _setStatus(snapshot.message, type: _SetupStatus.error);
+        _setStatus(
+          '${snapshot.message} Direct setup remains pending; retry to finish.',
+          type: _SetupStatus.error,
+        );
         return;
       }
       provisionalPairingCreated = false;
+      await LocalDatabaseService.deleteString(
+        _pendingDirectPairingBootstrapKey,
+      );
       await _finishSuccessfulConnection('Direct connection completed.');
     } catch (error) {
-      await rollbackProvisionalPairing();
-      provisionalPairingCreated = false;
+      final pendingAfterError =
+          provisionalPairingCreated || pendingDirectBootstrap;
+      if (pendingAfterError) {
+        SyncDiagnosticsLog.add(
+          '[DIRECT_PAIRING] snapshot remains pending; retry will reuse provisional claim',
+        );
+        _directPairingCodeController.clear();
+      }
       _markQrFailed(error.toString());
-      _setStatus('Direct connection failed: $error', type: _SetupStatus.error);
+      final pendingMessage = pendingAfterError
+          ? ' Setup remains pending; retry to finish.'
+          : '';
+      _setStatus(
+        'Direct connection failed: $error$pendingMessage',
+        type: _SetupStatus.error,
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }

@@ -25,6 +25,7 @@ Future<Map<String, Object?>> _readDurableState(M03Fixture fixture) async {
     'app_identity_v1',
     DirectSyncSettings.storageKey,
     'host_authoritative_sync_device_state_v1',
+    'direct_pairing_pending_bootstrap_v1',
   ]) {
     final row = await fixture.database.customSelect(
       'SELECT value FROM local_key_values WHERE key = ?',
@@ -91,7 +92,7 @@ void main() {
             'ok': true,
             'storeId': before.storeId,
             'branchId': before.branchId,
-            'hostDeviceId': before.hostDeviceId,
+            'hostDeviceId': 'r17-w3-aux069-host-device',
             'deviceId': body['deviceId'],
             'deviceToken': 'r17-provisional-token',
             'transport': 'direct',
@@ -196,7 +197,7 @@ void main() {
           () =>
               SyncDiagnosticsLog.lines.value.any(
                 (line) => line.contains(
-                  'provisional bootstrap rolled back after failed snapshot',
+                  'snapshot remains pending; retry will reuse provisional claim',
                 ),
               ) &&
               tester.widget<FilledButton>(button).onPressed != null,
@@ -204,11 +205,43 @@ void main() {
         expect(claims, hasLength(1));
         expect(registrations, hasLength(1));
         expect(doneCalls, 0);
-        expect(_stable(fixture.store.runtime.identity.toJson()),
-            _stable(before.toJson()));
-        expect(DirectSyncSettings.load().toJson(), settingsBefore);
-        expect(await tester.runAsync(() => _readDurableState(fixture)),
-            durableBefore);
+        expect(fixture.store.runtime.identity.isClient, isTrue);
+        expect(fixture.store.runtime.identity.deviceToken,
+            'r17-provisional-token');
+        expect(fixture.store.runtime.identity.hostDeviceId,
+            'r17-w3-aux069-host-device');
+        expect(DirectSyncSettings.load().peerDeviceId,
+            'r17-w3-aux069-host-device');
+        expect(DirectSyncSettings.load().setupComplete, isFalse);
+        final pendingScope = jsonDecode(
+          LocalDatabaseService.getString('direct_pairing_pending_bootstrap_v1')!,
+        ) as Map<String, dynamic>;
+        expect(pendingScope['apiBaseUrl'], 'https://r17-pairing.invalid');
+        expect(pendingScope['storeId'], before.storeId);
+        expect(pendingScope['branchId'], before.branchId);
+        expect(pendingScope['peerDeviceId'], 'r17-w3-aux069-host-device');
+        expect(pendingScope['deviceId'], before.deviceId);
+        expect(pendingScope['hostDeviceId'], 'r17-w3-aux069-host-device');
+        final durableAfterFailure =
+            await tester.runAsync(() => _readDurableState(fixture));
+        expect(durableAfterFailure?['app_identity_v1'],
+            isNot(durableBefore['app_identity_v1']));
+        expect(durableAfterFailure?[DirectSyncSettings.storageKey],
+            isNot(durableBefore[DirectSyncSettings.storageKey]));
+        for (final key in <String>[
+          'host_authoritative_sync_device_state_v1',
+          'sales',
+          'sale_items',
+          'products',
+          'journal_entries',
+          'journal_lines',
+          'sync_events',
+          'pending_sync_changes',
+          'sync_queue',
+        ]) {
+          expect(durableAfterFailure?[key], durableBefore[key], reason: key);
+        }
+        expect(settingsBefore['setupComplete'], isFalse);
       }, () => MockClient(respond));
     },
   );
