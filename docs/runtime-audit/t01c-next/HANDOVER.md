@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 30
+
+**3,391 / 3,426 applicable accepted as static evidence (98.9784%). 35 open (22 PARTIAL, 13 MISSING).** Execution remains `NOT_RUN`.
+
+- [Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH30.csv), [open routing](R18_OPEN_ROUTING_BATCH30.csv), [requirement ledger](requirements.csv), and [summary](summary.json).
+- Central review added inventory intent and recovery evidence. ACKs in the selected-restore witness are tied to the served snapshot sequence and cursor.
+- Prior delivery W1 `e2c0972` and W3 `c21c9bf` are ancestors of the resume point. W2 `9be9883` was absent and its Windows receipt was integrated in `7e498f6`.
+
+---
+
 # R18 central resumption — Batch 29
 
 **3,382 / 3,426 applicable accepted as static evidence (98.7157%). 44 open (25 PARTIAL, 19 MISSING).** Execution remains `NOT_RUN`.
