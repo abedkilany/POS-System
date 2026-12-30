@@ -747,6 +747,13 @@ void main() {
             ['name'],
         'Archived restore value',
       );
+      final servedSnapshotJson = jsonEncode(freshSnapshot.payload);
+      final servedSequence = host.store.sync
+          .snapshotGeneratedSequenceFromJson(servedSnapshotJson);
+      final servedCursor = host.store.sync
+          .snapshotGeneratedAtFromJson(servedSnapshotJson);
+      expect(servedSequence, greaterThan(0));
+      expect(freshSnapshot.payload['syncGeneratedAt'], isNotEmpty);
       final manifest = freshSnapshot.manifest;
       final chunks = <Map<String, dynamic>>[];
       final chunkCount = (manifest['totalChunks'] as num).toInt();
@@ -843,8 +850,10 @@ void main() {
       expect(durableBeforeAck, isTrue);
       final acknowledgement = controlledPeer.acknowledgements.single;
       expect(acknowledgement['deviceId'], client.store.sync.deviceId);
-      expect(acknowledgement['ackSequence'], acknowledgement['appliedSequence']);
-      expect(acknowledgement['appliedCursor'], acknowledgement['ackCursor']);
+      expect(acknowledgement['ackSequence'], servedSequence);
+      expect(acknowledgement['appliedSequence'], servedSequence);
+      expect(acknowledgement['ackCursor'], servedCursor.toIso8601String());
+      expect(acknowledgement['appliedCursor'], servedCursor.toIso8601String());
       expect(
         client.store.catalog.productById(productId)?.name,
         'Archived restore value',
