@@ -1,3 +1,15 @@
+# R18 central resumption — Batch 41
+
+**3,422 / 3,426 applicable accepted as static evidence (99.8832%). Four open (2 PARTIAL, 2 MISSING). All NOT_RUN.**
+
+[Receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH41.csv) · [Open routing](R18_OPEN_ROUTING_BATCH41.csv) · [Recovery evidence inventory](R18_RESUMPTION_REVIEW.md)
+
+Source `c4816902f4dad4949f0dcb90ee064080cb9ab836` supersedes the Batch 40 candidate. SYS-005.sync uses a controlled wire between independent SQLite fixtures. A missing Host issuance record requests a fresh snapshot on the next explicit recovery. SYS-036.retry_idempotency covers the authorized editor route. Identical scripts can check a prior receipt or explicitly execute as a new operation. Full affected-table images are stored locally in the same SQLite transaction, with memory and storage cost. They do not protect against loss of the database. Legacy callers without intent do not gain replay protection.
+
+Remaining AUX-034 needs a trusted rollback installer, compatible pre-update data and an installed-version rollback path. AUX-063, AUX-073 and AUX-074 require authenticated pre-change data for the cutover, duplicate costs and account defaults respectively. No historical values inferred. No new exclusions, runtime verification or Main merge.
+
+---
+
 # R18 central resumption — Batch 40 candidate checkpoint
 
 **3,420 / 3,426 applicable accepted (99.8249%); 6 open (4 PARTIAL, 2 MISSING). NOT_RUN.** No new acceptance since Batch 39.
