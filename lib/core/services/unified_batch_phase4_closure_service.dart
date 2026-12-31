@@ -154,6 +154,65 @@ class UnifiedBatchPhase4ClosureService {
     );
   }
 
+  /// Must be called inside the startup writer transaction, before closure.
+  /// Returns true unless all existing closure metadata, cutover markers and
+  /// costing-history fields would make the closure a semantic no-op.
+  Future<bool> needsRecoveryCheckpoint(String storeId) async {
+    final closed = await _readMeta(closureMetaKey);
+    final at = closed == null ? null : DateTime.tryParse(closed)?.toUtc();
+    if (at == null || await _readMeta(closureStateMetaKey) != 'completed' ||
+        await _readMeta(closureErrorMetaKey) != null ||
+        await _readMeta(legacyLayerModeMetaKey) != 'read_only') return true;
+    final atText = at.toIso8601String();
+    final settings = await _db.customSelect(
+        'SELECT value,updated_at FROM settings WHERE key=?',
+        variables: [const Variable<String>(costingSettingKey)]).getSingleOrNull();
+    if (settings?.data['value'] != 'batch') return true;
+    final missing = await _db.customSelect(
+      '''
+      SELECT 1 FROM warehouse_inventory wi
+      JOIN products p ON p.id=wi.product_id AND p.deleted_at='' AND p.track_stock=1
+      WHERE wi.store_id=? AND trim(wi.warehouse_id)<>'' AND NOT EXISTS (
+        SELECT 1 FROM unified_batch_cutovers uc WHERE uc.store_id=wi.store_id
+          AND uc.warehouse_id=wi.warehouse_id AND uc.product_id=wi.product_id)
+      LIMIT 1
+      ''', variables: [Variable<String>(storeId.trim())]).getSingleOrNull();
+    if (missing != null) return true;
+    final canonicalId = 'unified_batch_phase4_${at.microsecondsSinceEpoch}';
+    final canonical = await _db.customSelect(
+      "SELECT * FROM costing_method_history WHERE id=? AND deleted_at=''",
+      variables: [Variable<String>(canonicalId)]).getSingleOrNull();
+    if (canonical == null) {
+      // The original closure service also accepts precisely one already-open
+      // batch interval when the base ID does not exist. In that case there is
+      // no costing-history write. A base collision can select a fallback ID;
+      // conservatively archive rather than assume its state.
+      final collision = await _db.customSelect(
+          'SELECT id FROM costing_method_history WHERE id=?',
+          variables: [Variable<String>(canonicalId)]).getSingleOrNull();
+      if (collision != null) return true;
+      final open = await _db.customSelect(
+          "SELECT method FROM costing_method_history WHERE deleted_at='' AND trim(effective_to)=''").get();
+      return open.length != 1 ||
+          !const {'batch','unified_batch'}.contains(
+              open.single.data['method']?.toString().trim().toLowerCase());
+    }
+    final row = canonical.data;
+    if (row['store_id'] != storeId.trim() ||
+        !const {'batch','unified_batch'}.contains(row['method']?.toString().trim().toLowerCase()) ||
+        row['effective_from'] != atText || row['effective_to'] != '' ||
+        row['reason'] != 'Unified Batch Phase 4 production cutover' ||
+        (row['branch_id']?.toString().trim() ?? '').isEmpty) return true;
+    final repair = await _db.customSelect(
+      '''
+      SELECT 1 FROM costing_method_history WHERE deleted_at=''
+        AND ((trim(effective_to)='' AND id<>?) OR
+          (trim(effective_to)<>'' AND julianday(effective_to)<julianday(effective_from)))
+      LIMIT 1
+      ''', variables: [Variable<String>(canonicalId)]).getSingleOrNull();
+    return repair != null;
+  }
+
   Future<String> readClosureState() async {
     return (await _readMeta(closureStateMetaKey)) ?? 'pending';
   }

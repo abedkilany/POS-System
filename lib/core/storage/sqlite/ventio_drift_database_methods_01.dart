@@ -201,6 +201,22 @@ extension VentioDriftDatabaseMethods1 on VentioDriftDatabase {
 
     await _normalizeProductCostRows();
 
+    // Record only a completed foundation state. A materially changed state or
+    // an absent marker causes the next native open to archive before migration.
+    final recoveryFingerprint = await FoundationRecoveryFingerprint.calculate((query) async =>
+        (await customSelect(query).get()).map((row) => row.data).toList());
+    final mainFile = (await customSelect('PRAGMA database_list').get())
+        .singleWhere((row) => row.read<String>('name') == 'main')
+        .read<String>('file');
+    final recoveryReceipt = pendingFoundationRecoveryReceipt(mainFile);
+    final recoveryTime = DateTime.now().toUtc().toIso8601String();
+    if (recoveryReceipt != null) {
+      await customStatement('INSERT OR REPLACE INTO migration_meta (key,value,updated_at) VALUES (?,?,?)',
+          ['foundation_recovery_checkpoint_v1', recoveryReceipt, recoveryTime]);
+    }
+    await customStatement('INSERT OR REPLACE INTO migration_meta (key,value,updated_at) VALUES (?,?,?)',
+        [FoundationRecoveryFingerprint.metaKey, recoveryFingerprint, recoveryTime]);
+
     await customInsert(
       'INSERT OR REPLACE INTO migration_meta (key, value, updated_at) VALUES (?, ?, ?)',
       variables: <Variable<Object>>[

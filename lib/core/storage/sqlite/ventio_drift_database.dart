@@ -6,6 +6,7 @@ import '../../accounting/accounting_account_role.dart';
 import '../../security/audit_integrity.dart';
 import '../../security/audit_insert_guard.dart';
 import 'sqlite_database_connection.dart';
+import 'foundation_recovery_fingerprint.dart';
 
 part 'ventio_drift_database_methods_01.dart';
 part 'ventio_drift_database_methods_02.dart';
@@ -55,5 +56,10 @@ class VentioDriftDatabase extends GeneratedDatabase {
 
   Future<void> initializeFoundation() async {
     await _applyFoundationSchema();
+    final mainFile = (await customSelect('PRAGMA database_list').get())
+        .singleWhere((row) => row.read<String>('name') == 'main')
+        .read<String>('file');
+    final receipt = pendingFoundationRecoveryReceipt(mainFile);
+    if (receipt != null) acknowledgeFoundationRecoveryReceipt(mainFile, receipt);
   }
 }

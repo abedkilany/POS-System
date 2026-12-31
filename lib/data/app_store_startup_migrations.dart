@@ -79,12 +79,47 @@ extension _AppStoreSplitStartupMigrations on AppStore {
           if (db != null) {
             final phase4Service = UnifiedBatchPhase4ClosureService(db);
             try {
-              final closure = await phase4Service.close(
-                storeId: initializedIdentity.storeId,
-                branchId: initializedIdentity.branchId,
-                deviceId: _deviceId,
-                allowNegativeStock: _storeProfile.allowNegativeStock,
-              );
+              await LocalDatabaseService.flushPendingWrites();
+              final closure = await db.transaction(() async {
+                // Take SQLite's writer reservation before reading the exact
+                // preimage; it prevents another writer from changing the
+                // committed state between backup and the cutover transaction.
+                await db.customStatement(
+                  'UPDATE migration_meta SET value=value WHERE key=?',
+                  [UnifiedBatchPhase4ClosureService.closureStateMetaKey],
+                );
+                String? recoveryCheckpoint;
+                if (await phase4Service.needsRecoveryCheckpoint(initializedIdentity.storeId)) {
+                  final mainFile = (await db.customSelect('PRAGMA database_list').get())
+                      .singleWhere((row) => row.read<String>('name') == 'main')
+                      .read<String>('file');
+                  recoveryCheckpoint = await captureNativeRecoveryCheckpoint('unified-batch-phase4-before-close',
+                    sourcePath: mainFile,
+                    context: {
+                      'storeId': initializedIdentity.storeId,
+                      'branchId': initializedIdentity.branchId,
+                      'deviceId': _deviceId,
+                      'storeEpoch': initializedIdentity.storeEpoch,
+                    },
+                  );
+                }
+                final closed = await phase4Service.close(
+                  storeId: initializedIdentity.storeId,
+                  branchId: initializedIdentity.branchId,
+                  deviceId: _deviceId,
+                  allowNegativeStock: _storeProfile.allowNegativeStock,
+                  alreadyInTransaction: true,
+                );
+                if (recoveryCheckpoint != null) {
+                  await db.customStatement(
+                    'INSERT OR REPLACE INTO migration_meta (key,value,updated_at) VALUES (?,?,?)',
+                    ['unified_batch_phase4_recovery_checkpoint_v1',
+                      recoveryCheckpoint.split(RegExp(r'[/\\]')).last,
+                      DateTime.now().toUtc().toIso8601String()],
+                  );
+                }
+                return closed;
+              });
               debugPrint(
                 'Unified Batch Phase 4 closed: ${closure.cutoversCreated} cutover(s) created, ${closure.productWarehousePairs} inventory pair(s) verified.',
               );

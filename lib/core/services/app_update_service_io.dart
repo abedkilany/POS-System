@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 
 import '../app_brand.dart';
 import 'local_database_service.dart';
+import '../storage/sqlite/sqlite_database_connection.dart';
+import '../storage/sqlite/sqlite_migration_manager.dart';
 
 class AppUpdateInfo {
   const AppUpdateInfo({
@@ -492,8 +494,35 @@ class AppUpdateService {
     final verifiedPath = update == null
         ? null
         : await getDownloadedInstallerPath(update);
-    if (verifiedPath == null || verifiedPath != installerPath) {
+    if (update == null || !update.isNewerThan(AppBrand.versionName, AppBrand.buildNumber) ||
+        verifiedPath == null || verifiedPath != installerPath) {
       throw StateError('Downloaded update installer is missing or failed validation.');
+    }
+    // Keep the exact pre-dispatch business database and target release identity.
+    // This is a local recovery point; it does not authorize a downgrade.
+    await LocalDatabaseService.flushPendingWrites();
+    final db = SqliteMigrationManager.database;
+    if (db == null) throw StateError('No SQLite store to protect before update.');
+    await db.transaction(() async {
+      await db.customStatement('UPDATE migration_meta SET value=value WHERE key=?',
+          ['sqlite_foundation_version']);
+      final mainFile = (await db.customSelect('PRAGMA database_list').get())
+          .singleWhere((row) => row.read<String>('name') == 'main')
+          .read<String>('file');
+      final checkpoint = await captureNativeRecoveryCheckpoint('windows-before-installer',
+        sourcePath: mainFile, context: {
+          'targetVersion': update.version,
+          'targetBuild': update.build,
+          'targetSha256': update.sha256,
+          'targetSize': update.sizeBytes,
+        });
+      await db.customStatement(
+          'INSERT OR REPLACE INTO migration_meta (key,value,updated_at) VALUES (?,?,?)',
+          ['windows_update_recovery_checkpoint_v1', checkpoint.split(RegExp(r'[/\\]')).last,
+            DateTime.now().toUtc().toIso8601String()]);
+    });
+    if (await getDownloadedInstallerPath(update) != installerPath) {
+      throw StateError('Installer changed while creating the recovery checkpoint.');
     }
     final file = File(verifiedPath);
     status.value = status.value.copyWith(
