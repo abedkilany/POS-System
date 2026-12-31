@@ -50,6 +50,7 @@ import '../core/services/unified_batch_phase4_closure_service.dart';
 import '../core/snapshot/unified_snapshot.dart';
 import '../core/storage/sqlite/business_sqlite_store.dart';
 import '../core/storage/sqlite/sqlite_migration_manager.dart';
+import '../core/storage/sqlite/sqlite_database_connection.dart';
 import '../core/storage/sqlite/sync_sqlite_store.dart';
 import '../core/storage/sqlite/ventio_drift_database.dart';
 import '../core/sync_unified/sync_device_state.dart';

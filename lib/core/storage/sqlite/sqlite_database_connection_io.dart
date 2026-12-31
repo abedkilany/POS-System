@@ -6,12 +6,14 @@ import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../app_brand.dart';
+import 'physical_recovery_archive.dart';
+
 QueryExecutor openVentioSqliteConnection() {
   return LazyDatabase(() async {
     final file =
         File(p.join(await getVentioSqliteDirectoryPath(), 'ventio.sqlite'));
-    await file.parent.create(recursive: true);
-    return NativeDatabase.createInBackground(file);
+    return openVentioNativeDatabase(file);
   });
 }
 
@@ -49,4 +51,35 @@ Future<String> getVentioSqliteDirectoryPath() async {
   final dir = Directory(p.join(appSupportDir.path, 'ventio'));
   await dir.create(recursive: true);
   return dir.path;
+}
+
+/// Called before Drift can trigger onCreate/onUpgrade or initializeFoundation.
+/// Explicit file injection allows the same boundary to be checked in fixtures.
+Future<QueryExecutor> openVentioNativeDatabase(File file) async {
+  await file.parent.create(recursive: true);
+  if (await file.exists() && await file.length() > 0) {
+    await PhysicalRecoveryArchive.capture(
+      source: file,
+      vault: Directory(p.join(file.parent.path, 'migration-recovery')),
+      operation: 'foundation-before-initialization',
+      appVersion: AppBrand.version,
+    );
+  }
+  return NativeDatabase.createInBackground(file);
+}
+
+/// Startup and installer paths call this before their first scoped mutation.
+Future<String> captureNativeRecoveryCheckpoint(
+    String operation, {required String sourcePath, Map<String, Object?> context = const {}}) async {
+  if (sourcePath.trim().isEmpty) throw StateError('No physical SQLite database.');
+  final source = File(sourcePath).absolute;
+  final root = source.parent.path;
+  final folder = await PhysicalRecoveryArchive.capture(
+    source: source,
+    vault: Directory(p.join(root, 'migration-recovery')),
+    operation: operation,
+    appVersion: AppBrand.version,
+    context: context,
+  );
+  return folder.path;
 }

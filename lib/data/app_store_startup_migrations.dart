@@ -79,6 +79,19 @@ extension _AppStoreSplitStartupMigrations on AppStore {
           if (db != null) {
             final phase4Service = UnifiedBatchPhase4ClosureService(db);
             try {
+              await LocalDatabaseService.flushPendingWrites();
+              final mainFile = (await db.customSelect('PRAGMA database_list').get())
+                  .singleWhere((row) => row.read<String>('name') == 'main')
+                  .read<String>('file');
+              await captureNativeRecoveryCheckpoint('unified-batch-phase4-before-close',
+                sourcePath: mainFile,
+                context: {
+                  'storeId': initializedIdentity.storeId,
+                  'branchId': initializedIdentity.branchId,
+                  'deviceId': _deviceId,
+                  'storeEpoch': initializedIdentity.storeEpoch,
+                },
+              );
               final closure = await phase4Service.close(
                 storeId: initializedIdentity.storeId,
                 branchId: initializedIdentity.branchId,
