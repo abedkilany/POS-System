@@ -960,5 +960,20 @@
     "execution": "NOT_RUN",
     "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH41.csv",
     "routing_artifact": "R18_OPEN_ROUTING_BATCH41.csv"
+  },
+  "central_review_batch42_candidate": {
+    "candidate_branch": "audit/t01c/next/r18-batch42-physical-recovery",
+    "candidate_revision": "939b5962340b578ce29f68c108d00c588a851460",
+    "requirements": [
+      "AUX-034.reversal",
+      "AUX-063.reversal",
+      "AUX-073.reversal",
+      "AUX-074.reversal"
+    ],
+    "accepted": 0,
+    "remaining_open": 4,
+    "execution": "NOT_RUN",
+    "disposition": "PENDING_OWNER_SCOPE_AND_PRODUCTION_REVIEW",
+    "remaining_review": "Prospective physical recovery source prepared. Historical preimages and actual Windows rollback are unproven. Review archive disk cost, secure local storage, quiescence and provenance before integration."
   }
 }

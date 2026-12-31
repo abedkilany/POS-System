@@ -1,3 +1,13 @@
+# R18 central resumption — Batch 42 candidate
+
+**3,422 / 3,426 applicable accepted (99.8832%). Four open (2 PARTIAL, 2 MISSING). NOT_RUN.** No change to acceptance.
+
+A separate prospective physical recovery branch `audit/t01c/next/r18-batch42-physical-recovery` at `939b5962340b578ce29f68c108d00c588a851460` includes native pre-foundation, pre-cutover and pre-installer SQLite capture, independent hash/integrity-verified recovery into a new directory, a staged Windows rollback kit, and three authored test files. See its `docs/runtime-audit/t01c-next/r18/BATCH42_PROSPECTIVE_RECOVERY.md`.
+
+The candidate is not integrated. The original four D09 gaps remain. A prospective checkpoint cannot recover historical values absent at capture time. Preparing a kit does not establish an actual Windows rollback. Owner scope decision and production review (retention/storage cost, sensitive data protection, concurrent writer exclusion, installer provenance and compatibility) remain pending. No tests, analyzer, build, application, Actions, or Main merge.
+
+---
+
 # R18 central resumption — Batch 41
 
 **3,422 / 3,426 applicable accepted as static evidence (99.8832%). Four open (2 PARTIAL, 2 MISSING). All NOT_RUN.**
