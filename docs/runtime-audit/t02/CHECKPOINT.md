@@ -1,3 +1,35 @@
+# T02 — independent review wave 04
+
+Parent: `b76626de4c9e4a8fba53fb04711a6d48a3bbbe0f` (wave 03). Source-integration gate for the 78 historical variant cases is complete. Full T02 semantic review and runtime acceptance are NOT complete.
+
+## Actual delivery
+
+- Recovered all 78 requirement routes as 66 targeted test registrations, from 41 historical witness files. 40 dedicated discoverable test files (39 Dart, one Node) contain only the specifically routed tests, with their original callback bodies, setup/teardown, imports, and support definitions preserved. Removed 340 unrelated historical test registrations from the derived files rather than duplicating older suites. All 66 target bodies have assertion calls (static count, not proof of valid assertions).
+- AUX-063.calculation merged additively into the existing canonical phase-4 idempotency test: retained all prior callback tokens in order, seeded an exact 7-unit movement at unit cost 3.25 and asserted the resulting active batch cost equals 3.25. All other canonical test registrations unchanged.
+- Compared the exact retained registration/title and callback tokens before/after extraction. All intended titles occur exactly once in their targeted file. Direct local/application import paths resolve against the candidate tree; the shared Phase5 fixture's four referenced prefixed symbols exist. This is lexical/static checking, not Dart/Node analysis or compilation; old API compatibility and unused helpers/imports still require review. No success inferred from titles alone.
+- The Node SEC-012 variant preserves the first same-intent concurrent request race, exact receipt replay and revocation checks; it requires explicitly isolated disposable Postgres via R18_TEST_DATABASE_URL and its child import is resolved from repo root. Do not run against a business database.
+- Retired the 41 non-discoverable duplicate witness files from this candidate tree after deriving the targeted tests. Every unmodified historical blob remains recoverable using the wave-03 parent commit, its original recorded revision, and exact blob SHA. No canonical evidence removed. Please use the new routing CSV for these 78 requirements (it supersedes wave-03 routing for those IDs).
+- No application source, T01 ledger, Main, or Actions changes. No Tests, Analyzer, Build, app, Node test or Actions execution.
+
+## Register after wave 04
+
+- TARGETED_HISTORICAL_TEST_PENDING_SEMANTIC: 77
+- PRESENT_PENDING_SEMANTIC: 1678
+- RESTORED_PENDING_SEMANTIC: 1663
+- REANCHORED_PENDING_SEMANTIC: 2
+- RESTORED_CANONICAL_PENDING_SEMANTIC: 4
+- NEW_WITNESS_PENDING_SEMANTIC: 1
+- OWNER_NA: 2
+- CANONICAL_ADDITIVE_ASSERTIONS_PENDING_SEMANTIC: 1
+
+3426 applicable requirements have source-level test routes; zero historical-variant integration gaps remain. The two owner-approved N/A and one mandatory T01 PARTIAL Windows rollback gate remain unchanged. All runtime results remain NOT_RUN. No semantic PASS is declared.
+
+## Next
+
+T02 independent semantic review of current production paths, actual assertions/expected values, fixture/API compatibility, isolation and defects (including SQL audit atomicity, Direct matching ACK, archive security, Windows rollback). In particular, do not assume that restored historical tests compile or pass. T03 Windows execution requires owner approval.
+
+---
+
 # T02 — independent review wave 03
 
 Parent: `35478fdc476cd24596be661a938269fd88b5af17` (wave 02). This reconciles routing for the 85 recorded selector differences, not full semantic acceptance. T01 remains 3425/3426 static-accepted; AUX-034.reversal is PARTIAL, two owner-approved N/A.
