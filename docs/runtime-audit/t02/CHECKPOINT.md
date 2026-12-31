@@ -1,3 +1,28 @@
+# T02 — independent review wave 02
+
+Parent: `dd3e915a9250be949a50c67b69f7ab28e99749e3` (wave 01). T01 remains 3425/3426 static-accepted, 1 partial Windows rollback and 2 owner-approved exclusions. No execution or Main merge.
+
+## Full locator reconciliation
+
+- Used the exact parent Git tree (2002 entries, not truncated) and all 3426 applicable ledger rows. At the start of wave 02, 1766 rows had their witness path present and 1660 referred to 633 absent paths.
+- Acquired 633 original test blobs from verified manager snapshots or exact historical ledger commits. Selected the strongest literal-selector match where multiple source revisions were examined, without editing the test bodies or overwriting existing files. All direct statically detected relative Dart imports and `package:ventio/` application imports resolve to paths in the parent tree or this restoration set; this does not establish API compatibility or test correctness.
+- Checked all 963 distinct applicable witness paths and their recorded literal selector strings, including 330 previously present files. For differing variants, checked 113 additional historical path/revision combinations. The result is 3341 matched locator rows and 85 selector differences, not semantic acceptance. All 3426 applicable witness paths now exist in the candidate tree.
+- Review register covers 3428 ledger rows exactly once. Execution remains NOT_RUN. T01 history and acceptance numbers are unchanged.
+- Original Git blobs restored directly: 633. No application source changed. No Tests, Analyzer, Build, app, Actions, Main merge.
+
+## Current locator register
+
+- SELECTOR_MISMATCH: 85
+- PRESENT_PENDING_SEMANTIC: 1678
+- RESTORED_PENDING_SEMANTIC: 1663
+- OWNER_NA: 2
+
+## Next gate
+
+Reconcile each of the 85 exact-selector differences against the historical source and current implementation; never rename tests merely to satisfy a string. The inventory records the chosen source revision and Git blob for all 963 paths. Then independently review actual test bodies, assertions, fixtures, imports/APIs, and safety/isolation. Prior T02 defect findings remain open; specifically SQL audit atomicity, Direct compatibility, archive security and actual isolated Windows rollback. No runtime PASS and no release approval. Do not run any execution until the owner explicitly authorizes it.
+
+---
+
 # T02 — independent review wave 01
 
 Base: `5919f1f6285698c124f2680a75e877df9f15de17` (T01 Batch 43), unchanged. T01 recorded 3425/3426 applicable static accepted, 1 PARTIAL, 2 owner-approved N/A. T02 is separate; all execution remains NOT_RUN. No Main merge.
