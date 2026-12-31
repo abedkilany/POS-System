@@ -1,3 +1,15 @@
+# R18 central resumption — Batch 43
+
+**3,425 / 3,426 applicable accepted as static evidence (99.9708%). One PARTIAL, zero MISSING. All NOT_RUN.**
+
+[Acceptance receipts](r18/R18_CENTRAL_ACCEPTANCE_BATCH43.csv) · [Review scope and limitations](r18/BATCH43_RECOVERY_SCOPE_AND_REVIEW.md) · [Open routing](R18_OPEN_ROUTING_BATCH43.csv) · [T02 handoff](T02_REVIEW_HANDOFF.md)
+
+The chosen technical contract preserves exact prospective SQLite preimages and independently restores them to isolated files. Source `3d0be4eca85c56e530094b268c618a12b1eead03` integrates safe pre-foundation and pre-cutover capture, a versioned foundation input fingerprint and stable-closure preflight to avoid repeated unchanged full copies, and archive linkage to actual scoped operations. Three authored static witnesses are accepted. Historical inputs deleted or overwritten before capture cannot be reconstructed and are not claimed.
+
+AUX-034 remains PARTIAL: pre-update database capture and old-release kit are authored; actual Windows installed-version rollback, publisher provenance, compatibility and post-dispatch data safety still require validation. Do not represent the kit as an executed rollback. T02 code/expectation review can proceed with this explicit gate, and final acceptance stays blocked until it is resolved. No Tests, Analyzer, Build, application, Actions or Main merge.
+
+---
+
 # R18 central resumption — Batch 42 candidate
 
 **3,422 / 3,426 applicable accepted (99.8832%). Four open (2 PARTIAL, 2 MISSING). NOT_RUN.** No change to acceptance.

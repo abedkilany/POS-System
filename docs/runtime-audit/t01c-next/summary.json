@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3422,
-    "PARTIAL": 2,
+    "ACCEPTED_NOT_RUN": 3425,
+    "PARTIAL": 1,
     "NOT_APPLICABLE_OWNER_APPROVED": 2,
-    "MISSING": 2
+    "MISSING": 0
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 99.825,
-  "newly_accepted": 2099,
+  "accepted_percent_after": 99.9125,
+  "newly_accepted": 2102,
   "reopened_or_unanchored": 0,
-  "net_change": 2099,
-  "open_mandatory": 4,
+  "net_change": 2102,
+  "open_mandatory": 1,
   "open_historical_planning": 0,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -38,27 +38,25 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 898,
-    "M02": 641,
+    "M01": 899,
+    "M02": 643,
     "M03": 634
   },
   "remaining_by_responsibility": {
-    "M03": 1,
-    "M02": 2,
-    "M01": 1
+    "M03": 1
   },
-  "accepted_distinct_witnesses_now": 2215,
+  "accepted_distinct_witnesses_now": 2217,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {},
   "managers": {
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 898,
-      "PARTIAL": 1,
+      "ACCEPTED_NOT_RUN": 899,
+      "PARTIAL": 0,
       "MISSING": 0,
       "BLOCKED": 0,
-      "open": 1,
+      "open": 0,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 0
@@ -66,11 +64,11 @@
     "m02": {
       "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
       "total": 644,
-      "ACCEPTED_NOT_RUN": 641,
-      "PARTIAL": 1,
-      "MISSING": 1,
+      "ACCEPTED_NOT_RUN": 643,
+      "PARTIAL": 0,
+      "MISSING": 0,
       "BLOCKED": 0,
-      "open": 2,
+      "open": 0,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED",
       "NOT_APPLICABLE_OWNER_APPROVED": 1
@@ -79,8 +77,8 @@
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
       "ACCEPTED_NOT_RUN": 634,
-      "PARTIAL": 0,
-      "MISSING": 1,
+      "PARTIAL": 1,
+      "MISSING": 0,
       "BLOCKED": 0,
       "open": 1,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
@@ -91,8 +89,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Atomic rollback of failed Direct bootstrap and scoped branch pull",
-  "round_status": "OPEN / R18 batch 41 / NOT_RUN",
-  "final_checkpoint": "Batch 41 accepted 2 static claims. Four reversals remain open. NOT_RUN.",
+  "round_status": "T01c authored-evidence handoff to T02 / one mandatory Windows rollback gap / NOT_RUN",
+  "final_checkpoint": "Batch 43: 3425/3426 static accepted; one partial Windows rollback gate. No runtime PASS.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -103,11 +101,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 641,
-        "PARTIAL": 1,
-        "MISSING": 1,
+        "ACCEPTED_NOT_RUN": 643,
+        "PARTIAL": 0,
+        "MISSING": 0,
         "BLOCKED": 0,
-        "open": 2,
+        "open": 0,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       },
       "CENTRAL_UNASSIGNED": {
@@ -121,24 +119,24 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 898,
-        "PARTIAL": 1,
+        "ACCEPTED_NOT_RUN": 899,
+        "PARTIAL": 0,
         "MISSING": 0,
         "BLOCKED": 0,
-        "open": 1,
+        "open": 0,
         "NOT_APPLICABLE_OWNER_APPROVED": 0
       },
       "M03": {
         "total": 636,
         "ACCEPTED_NOT_RUN": 634,
-        "PARTIAL": 0,
-        "MISSING": 1,
+        "PARTIAL": 1,
+        "MISSING": 0,
         "BLOCKED": 0,
         "open": 1,
         "NOT_APPLICABLE_OWNER_APPROVED": 1
       }
     },
-    "net_additional_accepted_vs_central": 1170,
+    "net_additional_accepted_vs_central": 1173,
     "m02_reference_repairs": [
       {
         "requirement_id": "PRD-023.restart",
@@ -187,8 +185,7 @@
       }
     ],
     "triage_counts": {
-      "UNRESOLVED": 3,
-      "FUNCTIONAL_DECISION": 1
+      "UNRESOLVED": 1
     },
     "triage_is_provisional": true,
     "prior_summary_preserved_at": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -565,7 +562,7 @@
     }
   ],
   "applicable_mandatory_keys": 3426,
-  "accepted_percent_applicable": 99.8832,
+  "accepted_percent_applicable": 99.9708,
   "central_review_batch26": {
     "source_revision": "7a763f4df4794d8c94f64c3d58dc5604e9c5bb3b",
     "reviewed": 215,
@@ -973,7 +970,25 @@
     "accepted": 0,
     "remaining_open": 4,
     "execution": "NOT_RUN",
-    "disposition": "PENDING_OWNER_SCOPE_AND_PRODUCTION_REVIEW",
+    "disposition": "SUPERSEDED_BY_BATCH43",
     "remaining_review": "Prospective physical recovery source prepared. Historical preimages and actual Windows rollback are unproven. Review archive disk cost, secure local storage, quiescence and provenance before integration."
+  },
+  "central_review_batch43": {
+    "acceptance_baseline": "3d0be4eca85c56e530094b268c618a12b1eead03",
+    "accepted": 3,
+    "accepted_ids": [
+      "AUX-063.reversal",
+      "AUX-073.reversal",
+      "AUX-074.reversal"
+    ],
+    "partial_ids": [
+      "AUX-034.reversal"
+    ],
+    "remaining_open": 1,
+    "execution": "NOT_RUN",
+    "scope": "Prospective verified physical checkpoint and isolated restoration; unrecorded historical inputs and live Windows rollback remain excluded from evidence claims.",
+    "review_artifact": "r18/R18_CENTRAL_ACCEPTANCE_BATCH43.csv",
+    "routing_artifact": "R18_OPEN_ROUTING_BATCH43.csv",
+    "review_policy": "Owner delegated technical decision. T02 review can proceed with explicit Windows gate; no final closure or release acceptance."
   }
 }
