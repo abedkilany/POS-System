@@ -1,3 +1,9 @@
+import 'dart:convert';
+import 'dart:math';
+import 'dart:typed_data';
+import 'package:crypto/crypto.dart';
+import 'package:drift/drift.dart' show Variable;
+import '../storage/sqlite/ventio_drift_database.dart';
 import '../storage/sqlite/sqlite_migration_manager.dart';
 
 class SqlEditorResult {
@@ -117,6 +123,7 @@ class DatabaseSqlEditorService {
       }
     }
 
+    if (statement.toLowerCase().contains(_receipts)) return 'Protected SQL receipt storage.';
     final first = normalized.split(' ').first;
     final readOnly = _isReadOnlyFirstKeyword(first);
     if (!allowWrites && !readOnly) {
@@ -134,8 +141,79 @@ class DatabaseSqlEditorService {
     return null;
   }
 
+  static String _digest(String value) => sha256.convert(utf8.encode(value)).toString();
+
+  static String newIntent() {
+    final random = Random.secure();
+    return base64Url.encode(List<int>.generate(24, (_) => random.nextInt(256)));
+  }
+
+  static const _receipts = 'sql_editor_receipts_v1';
+
+  static Future<String?> latestIntent(String script, String scope) async {
+    final db = SqliteMigrationManager.database!;
+    final exists = await db.customSelect(
+        "SELECT 1 FROM main.sqlite_master WHERE type='table' AND name='$_receipts'").get();
+    if (exists.isEmpty) return null;
+    final row = await db.customSelect(
+        'SELECT intent FROM main.$_receipts WHERE scope=? AND script=? ORDER BY rowid DESC LIMIT 1',
+        variables: [Variable<String>(_digest(scope)), Variable<String>(_digest(script))]).getSingleOrNull();
+    return row?.read<String>('intent');
+  }
+
+  // Resolve SQLite's actual write cursors, including index-only changes,
+  // cascading foreign keys and trigger subprograms. Reject unknown targets.
+  static Future<String> _preimage(VentioDriftDatabase db, List<String> sql) async {
+    final roots = <int>{};
+    for (final statement in sql) {
+      if (_normalizedSql(statement).startsWith('explain ')) continue;
+      final plan = await db.customSelect('EXPLAIN $statement').get();
+      for (final step in plan) {
+        final op = step.read<String>('opcode');
+        if (const {'VUpdate','VCreate','VDestroy','ParseSchema','Destroy','CreateBtree','SetCookie','SqlExec'}.contains(op)) {
+          throw StateError('Unsupported SQL editor operation: $op');
+        }
+        if (op == 'OpenWrite' || op == 'Clear') {
+          final open = op == 'OpenWrite';
+          if (step.read<int>(open ? 'p3' : 'p2') != 0 ||
+              (open && (step.read<int>('p5') & 16) != 0)) {
+            throw StateError('Cannot verify this write target.');
+          }
+          roots.add(step.read<int>(open ? 'p2' : 'p1'));
+        }
+      }
+    }
+    if (roots.isEmpty) throw StateError('No verifiable write target.');
+    final names = <String>{};
+    for (final root in roots) {
+      final row = await db.customSelect(
+          "SELECT tbl_name FROM main.sqlite_master WHERE rootpage=? AND type IN ('table','index')",
+          variables: [Variable<int>(root)]).getSingle();
+      final name = row.read<String>('tbl_name');
+      if (name.toLowerCase() == _receipts || name.toLowerCase() == 'audit_logs') {
+        throw StateError('Protected SQL target.');
+      }
+      names.add(name);
+    }
+    final image = <String, dynamic>{};
+    for (final name in names) {
+      final quoted = name.replaceAll('"', '""');
+      final schema = await db.customSelect(
+          "SELECT sql FROM main.sqlite_master WHERE type='table' AND name=?",
+          variables: [Variable<String>(name)]).getSingle();
+      final rows = await db.customSelect('SELECT * FROM main."$quoted"').get();
+      image[name] = {
+        'schema': schema.read<String>('sql'),
+        'rows': rows.map((row) => row.data.map((k, v) => MapEntry(k,
+            v is Uint8List ? {'blob': base64Encode(v)} : v))).toList(),
+      };
+    }
+    return jsonEncode(image);
+  }
+
   static Future<List<SqlEditorResult>> runScript(String script,
-      {required bool allowWrites}) async {
+      {required bool allowWrites, String? intent, String? scope,
+       String? expectedPrevious, bool Function()? authorized}) async {
     final db = SqliteMigrationManager.database;
     if (db == null) {
       throw StateError('SQLite database is not available.');
@@ -146,14 +224,72 @@ class DatabaseSqlEditorService {
       throw ArgumentError('SQL statement is empty.');
     }
 
+    for (final statement in statements) {
+      final error = validateStatement(statement, allowWrites: allowWrites);
+      if (error != null) throw ArgumentError(error);
+    }
+    final guarded = intent != null || scope != null;
+    if (guarded && (!allowWrites || intent == null || intent.trim().isEmpty ||
+        scope == null || scope.trim().isEmpty)) {
+      throw ArgumentError('Invalid SQL write intent.');
+    }
     final results = <SqlEditorResult>[];
     await db.transaction(() async {
+      void checkScope() {
+        if (!identical(db, SqliteMigrationManager.database) ||
+            (authorized != null && !authorized())) {
+          throw StateError('Database permission or scope changed.');
+        }
+      }
+      checkScope();
+      if (guarded) {
+        await db.customStatement('CREATE TABLE IF NOT EXISTS main.$_receipts ('
+            'intent TEXT PRIMARY KEY, scope TEXT NOT NULL, script TEXT NOT NULL, '
+            'image TEXT NOT NULL, checksum TEXT NOT NULL)');
+        final existing = await db.customSelect(
+            'SELECT * FROM main.$_receipts WHERE intent=?',
+            variables: [Variable<String>(intent!)]).getSingleOrNull();
+        final owner = _digest(scope!);
+        final hash = _digest(script);
+        if (existing != null) {
+          if (existing.read<String>('scope') != owner ||
+              existing.read<String>('script') != hash ||
+              _digest(existing.read<String>('image')) != existing.read<String>('checksum')) {
+            throw StateError('SQL intent conflict or damaged receipt.');
+          }
+          results.add(SqlEditorResult(statement: script, isQuery: false,
+              rows: const [], message: 'Already committed. No changes repeated.'));
+          return;
+        }
+        if (await latestIntent(script, scope!) != expectedPrevious) {
+          throw StateError('A matching write committed. Review before repeating.');
+        }
+        final image = await _preimage(db, statements);
+        final checksum = _digest(image);
+        await db.customStatement('INSERT INTO main.$_receipts '
+            '(intent,scope,script,image,checksum) VALUES (?,?,?,?,?)',
+            [intent, owner, hash, image, checksum]);
+        final saved = await db.customSelect(
+            'SELECT image,checksum FROM main.$_receipts WHERE intent=?',
+            variables: [Variable<String>(intent!)]).getSingle();
+        if (saved.read<String>('image') != image ||
+            saved.read<String>('checksum') != checksum) {
+          throw StateError('Pre-write image verification failed.');
+        }
+      }
       for (final statement in statements) {
         final validationError =
             validateStatement(statement, allowWrites: allowWrites);
         if (validationError != null) throw ArgumentError(validationError);
         final isQuery = isQueryStatement(statement);
         if (isQuery) {
+          if (_normalizedSql(statement).startsWith('with ')) {
+            final plan = await db.customSelect('EXPLAIN $statement').get();
+            if (plan.any((row) => row.read<String>('opcode') == 'Transaction' &&
+                row.read<int>('p2') != 0)) {
+              throw ArgumentError('Use an explicit write statement for changes.');
+            }
+          }
           final rows =
               await db.customSelect(_withPreviewLimit(statement)).get();
           results.add(SqlEditorResult(
@@ -165,6 +301,7 @@ class DatabaseSqlEditorService {
             message: '${rows.length} row(s)',
           ));
         } else {
+          checkScope();
           await db.customStatement(statement);
           results.add(SqlEditorResult(
             statement: statement,
@@ -174,6 +311,7 @@ class DatabaseSqlEditorService {
           ));
         }
       }
+      checkScope();
     });
     return results;
   }

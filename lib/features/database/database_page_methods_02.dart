@@ -357,6 +357,15 @@ extension _DatabasePageStatePart2 on _DatabasePageState {
         setState(() => _sqlAllowWrites = false);
       }
     }
+    if (_sqlRunning) return;
+    String currentScope() {
+      final identity = widget.store.runtime.identity;
+      return jsonEncode([identity.storeId, identity.branchId, identity.storeEpoch,
+          identity.deviceId, widget.store.security.activeUser?.id]);
+    }
+    final scope = currentScope();
+    String? previous;
+    String? intent;
     final script = _sqlController.text.trim();
     if (script.isEmpty) return;
     final statements = DatabaseSqlEditorService.splitStatements(script);
@@ -370,8 +379,19 @@ extension _DatabasePageStatePart2 on _DatabasePageState {
         return;
       }
       if (!await _ensureDatabaseMutationAuthorization()) return;
-      final confirmed = await _confirmSqlExecution(statements.length);
-      if (confirmed != true) return;
+      if (!mounted || currentScope() != scope) return;
+      try {
+        previous = await DatabaseSqlEditorService.latestIntent(script, scope);
+      } catch (error) {
+        if (mounted) setState(() => _sqlError = error.toString());
+        return;
+      }
+      if (!mounted || currentScope() != scope) return;
+      final confirmed = await _confirmSqlExecution(statements.length, repeated: previous != null);
+      if (confirmed == null || !mounted || _sqlRunning || currentScope() != scope ||
+          !_sqlAllowWrites || !widget.store.security.canManageDatabase) return;
+      intent = confirmed ? DatabaseSqlEditorService.newIntent() : previous;
+      if (intent == null) return;
     }
 
     setState(() {
@@ -380,8 +400,11 @@ extension _DatabasePageStatePart2 on _DatabasePageState {
     });
     try {
       final results = await DatabaseSqlEditorService.runScript(script,
-          allowWrites: _sqlAllowWrites);
-      if (hasWrites) {
+          allowWrites: hasWrites && _sqlAllowWrites, intent: intent,
+          scope: hasWrites ? scope : null, expectedPrevious: previous,
+          authorized: () => mounted && currentScope() == scope &&
+              (!hasWrites || (_sqlAllowWrites && widget.store.security.canManageDatabase)));
+      if (hasWrites && intent != previous) {
         await _auditDatabaseMutation(
           'sql_write',
           details: 'statementCount=${statements.length}',
@@ -404,24 +427,35 @@ extension _DatabasePageStatePart2 on _DatabasePageState {
     }
   }
 
-  Future<bool?> _confirmSqlExecution(int statementCount) {
+  Future<bool?> _confirmSqlExecution(int statementCount, {required bool repeated}) {
     return showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(_t('execute_sql_changes')),
         content:
-            Text(_tf('execute_sql_changes_desc', {'count': statementCount})),
+            Text(repeated
+                ? (Localizations.localeOf(context).languageCode == 'ar'
+                    ? 'سبق تنفيذ هذا النص. يمكنك مراجعة الإيصال أو تنفيذ عملية جديدة.'
+                    : 'This script committed previously. Check its receipt or explicitly run a new operation.')
+                : _tf('execute_sql_changes_desc', {'count': statementCount})),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context, false),
+              onPressed: () => Navigator.pop(context),
               child: Text(_t('cancel'))),
+          if (repeated)
+            TextButton(onPressed: () => Navigator.pop(context, false),
+              child: Text(Localizations.localeOf(context).languageCode == 'ar'
+                  ? 'تحقق دون تكرار' : 'Check without repeating')),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.error,
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: Text(_t('execute')),
+            child: Text(repeated
+                ? (Localizations.localeOf(context).languageCode == 'ar'
+                    ? 'تنفيذ جديد' : 'Run again as new')
+                : _t('execute')),
           ),
         ],
       ),
