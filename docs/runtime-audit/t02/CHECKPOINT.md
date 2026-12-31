@@ -1,3 +1,34 @@
+# T02 — independent review wave 03
+
+Parent: `35478fdc476cd24596be661a938269fd88b5af17` (wave 02). This reconciles routing for the 85 recorded selector differences, not full semantic acceptance. T01 remains 3425/3426 static-accepted; AUX-034.reversal is PARTIAL, two owner-approved N/A.
+
+## Actual changes
+
+- Compared 111 current/historical path-revision combinations for all 85 selector differences across 39 canonical paths.
+- Four historical supersets restore one missing test each directly to the canonical test files (PUR-011.invalid_boundary, EXP-004.retry_idempotency, RPT-012.calculation, AUX-049.restart). For each, all current test registrations' titles and tokenized callbacks match, non-test support tokens match, and no previously matched ledger selector is lost. This is a static comparison, not a compiler or runtime result.
+- Two renamed witnesses re-anchored to a current title because their historical and current callback tokens match: SET-015.cross_module and SAL-011.reversal. No test renamed. Helper behavior still needs semantic review.
+- SYS-042.invalid_boundary was genuinely misanchored: the recorded source only tested missing permissions, not blank folder ID. A new mounted Settings witness checks an authorized connected Drive panel with a blank folder ID, positive panel controls, no folder-link affordance, no clipboard write, and unchanged credentials/folder. It is authored and unexecuted.
+- 78 requirements have their exact historical source preserved in 41 distinct unmodified witness blobs. Forty Dart variants are adjacent to their canonical paths but end in _witness.dart, not _test.dart, to avoid default Flutter discovery; the server variant is stored as .mjs.txt so Node will not auto-discover it. These are NOT integrated into the canonical suite, still require source/fixture reconciliation and explicit safe execution planning. For INV-017.concurrency and AUX-063.calculation the recorded selector is a comment marker, and the actual test title is separately recorded. Do not rename tests merely to match the ledger.
+- The Postgres variant requires an explicitly isolated disposable database and runs its child import from repository root; no runtime authorization is implied. No app source changed; no tests, Analyzer, Build, app, Actions or Main merge.
+
+## Register after wave 03
+
+- HISTORICAL_VARIANT_PENDING_INTEGRATION: 78
+- PRESENT_PENDING_SEMANTIC: 1678
+- RESTORED_PENDING_SEMANTIC: 1663
+- REANCHORED_PENDING_SEMANTIC: 2
+- RESTORED_CANONICAL_PENDING_SEMANTIC: 4
+- NEW_WITNESS_PENDING_SEMANTIC: 1
+- OWNER_NA: 2
+
+3348 applicable requirements now route to canonical selectors or new/reanchored canonical witnesses; 78 remain historical variants pending integration. All 3426 applicable requirements have an explicit evidence route, but **no T02 semantic acceptance is claimed**. Original T01 ledger is preserved. The 85-row routing CSV specifies exact current or historical titles and provenance.
+
+## Next
+
+Integrate/review the 78 noncanonical witnesses without losing newer tests, then complete the independent source/test/assertion review and open defects. No execution until explicitly authorized.
+
+---
+
 # T02 — independent review wave 02
 
 Parent: `dd3e915a9250be949a50c67b69f7ab28e99749e3` (wave 01). T01 remains 3425/3426 static-accepted, 1 partial Windows rollback and 2 owner-approved exclusions. No execution or Main merge.

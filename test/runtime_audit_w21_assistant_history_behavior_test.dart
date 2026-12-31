@@ -301,6 +301,65 @@ void main() {
       expect(completed.single.assistantStatus, 'complete');
     });
 
+    test('failed assistant retry survives a fresh app and history service after reopen',
+        () async {
+      final pending = await history.beginExchange(
+        store,
+        userContent: 'Restart-safe assistant retry fixture.',
+      );
+      await history.failExchange(
+        store,
+        exchangeId: pending.exchangeId,
+        friendlyMessage: 'Provider temporarily unavailable.',
+      );
+
+      final previousStore = store;
+      await previousStore.runtime.prepareForShutdown();
+      previousStore.dispose();
+      await SqliteMigrationManager.shutdown(maxAttempts: 1);
+      db = VentioDriftDatabase(
+        NativeDatabase(File('${directory.path}/chat.sqlite')),
+      );
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+
+      store = AppStore();
+      await store.runtime.initialize();
+      expect(await store.security.login('w21-admin', 'W21TestPass123'), isTrue);
+      history = AssistantChatHistoryStore();
+
+      final restored = await history.loadConversation(
+        store,
+        conversationId: pending.conversationId,
+      );
+      expect(restored, hasLength(1));
+      expect(restored.single.id, pending.exchangeId);
+      expect(restored.single.userContent, 'Restart-safe assistant retry fixture.');
+      expect(restored.single.assistantStatus, 'failed');
+
+      final retry = await history.retryExchange(
+        store,
+        exchangeId: pending.exchangeId,
+      );
+      expect(retry?.exchangeId, pending.exchangeId);
+      await history.completeExchange(
+        store,
+        exchangeId: pending.exchangeId,
+        assistantContent: 'Recovered after restart.',
+        reports: const <AssistantJsonMap>[],
+      );
+
+      final completed = await history.loadConversation(
+        store,
+        conversationId: pending.conversationId,
+      );
+      expect(completed, hasLength(1));
+      expect(completed.single.id, pending.exchangeId);
+      expect(completed.single.userContent, 'Restart-safe assistant retry fixture.');
+      expect(completed.single.assistantContent, 'Recovered after restart.');
+      expect(completed.single.assistantStatus, 'complete');
+    });
+
     test('concurrent retries target the same persisted exchange row', () async {
       final pending = await history.beginExchange(
         store,

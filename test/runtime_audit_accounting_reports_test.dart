@@ -391,6 +391,55 @@ void main() {
   );
 
   test(
+    'RPT-012.calculation cash transfer audit report exposes the rounded fixture amount',
+    () async {
+      final db = await _openDb();
+      addTearDown(SqliteMigrationManager.resetForTesting);
+      final fromId = await _createCashLocation(
+        db,
+        name: 'RPT-012 rounded source',
+        type: 'main_vault',
+        code: 'rpt012-rounded-source',
+      );
+      final toId = await _createCashLocation(
+        db,
+        name: 'RPT-012 rounded destination',
+        type: 'bank',
+        code: 'rpt012-rounded-destination',
+      );
+      await AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: fromId,
+        amount: 50,
+      );
+      final transferId = await AccountingService.createCashTransfer(
+        authorization: TestBusinessSessionContext(),
+        fromLocationId: fromId,
+        toLocationId: toId,
+        amount: 12.345,
+        transferDate: DateTime.utc(2026, 12, 1),
+        createdBy: 'RPT-012 calculation witness',
+        idempotencyKey: 'rpt012-rounded-transfer',
+      );
+
+      final report = await AccountingService.listCashTransferAuditReport();
+      final transfer = report.singleWhere((row) => row.id == transferId);
+      final persisted = await db.customSelect(
+        'SELECT amount, from_location_id, to_location_id '
+        'FROM cash_transfers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(transferId)],
+      ).getSingle();
+
+      expect(persisted.read<double>('amount'), 12.35);
+      expect(persisted.read<String>('from_location_id'), fromId);
+      expect(persisted.read<String>('to_location_id'), toId);
+      expect(transfer.balance, 12.35);
+      expect(transfer.accountCode, 'RPT-012 rounded source');
+      expect(transfer.accountName, 'RPT-012 rounded destination');
+      expect(transfer.type, 'posted');
+    },
+  );
+
+  test(
     'manufacturing cost and waste reports expose the completed order and its waste line',
     () async {
       final store = await support.readyPhase5SqliteStore();

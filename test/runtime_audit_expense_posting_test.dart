@@ -165,6 +165,41 @@ void main() {
     }
   });
 
+  test('replaying one posted cash expense keeps one financial effect', () async {
+    final db = await _open();
+    addTearDown(db.close);
+    await _drawer(db);
+    final expense = _expense('audit-expense-replay', 'rent', amount: 20);
+
+    await AccountingService.recordExpense(expense);
+    final balanceAfterFirst = await _balance(db);
+    await AccountingService.recordExpense(expense);
+
+    final journal = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM journal_entries "
+      "WHERE reference_type = 'expense' AND reference_id = ? "
+      "AND status = 'posted' AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(expense.id)],
+    ).getSingle();
+    final cashOperations = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM cash_operations "
+      "WHERE idempotency_key = ? AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>('expense:${expense.id}')],
+    ).getSingle();
+    final cashRows = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM cash_ledger_transactions "
+      "WHERE reference_type = 'expense' AND reference_id = ? "
+      "AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(expense.id)],
+    ).getSingle();
+
+    expect(journal.read<int>('n'), 1);
+    expect(cashOperations.read<int>('n'), 1);
+    expect(cashRows.read<int>('n'), 1);
+    expect(balanceAfterFirst, 80);
+    expect(await _balance(db), 80);
+  });
+
   for (final status in <String>['Draft', 'Cancelled']) {
     test('non-posted expense $status has no financial effects', () async {
       final db = await _open();
