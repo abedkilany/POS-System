@@ -1,3 +1,9 @@
+# Resume notice — 2027-01-01
+
+The current formal resumption package is [HANDOVER.md](HANDOVER.md), based on executable/audit candidate `d92ab8d6ca36ba8eeebfcf58c8c9730e915d13ec` (Wave 06). Read it before continuing; no semantic PASS or runtime execution is asserted. The save-only commit changes documentation only.
+
+---
+
 # T02 — technical review wave 06
 
 Parent: `b5cd9d76f7f7c006b7d33c913f0af6cf0ed0ae71`. Seven additional requirement rows reviewed in selected historical variants. Source/test review only; NOT_RUN.
@@ -8,7 +14,7 @@ Parent: `b5cd9d76f7f7c006b7d33c913f0af6cf0ed0ae71`. Seven additional requirement
 
 ## Cumulative register
 
-18 specific requirement rows reviewed in waves 05–06: 8 fix-authored, 2 scope-pending, 1 defect-open, 4 strengthened witnesses and 3 witness-import-fixed. 3407 remain PENDING; 1 BLOCKED_WINDOWS and 2 owner N/A. No full semantic or runtime PASS. T01 remains unchanged (3425/3426 static-accepted). The 78 historical variants' routes remain; reviewing a subset does not certify all variants. All execution NOT_RUN. No app, tests, Analyzer, Build, Actions or Main changes/execution in this wave.
+18 specific requirement rows reviewed in waves 05–06: 8 fix-authored, 2 scope-pending, 1 defect-open, 4 strengthened witnesses and 3 witness-import-fixed. 3407 remain PENDING; 1 BLOCKED_WINDOWS and 2 owner N/A. No full semantic or runtime PASS. T01 remains unchanged (3425/3426 static-accepted). The 78 historical variants' routes remain; reviewing a subset does not certify all variants. All execution NOT_RUN. No application source, workflow or Main changes in this wave. Tests were edited but not executed; no Analyzer, Build, application or Actions execution.
 
 Detailed evidence: WAVE06_TECHNICAL_REVIEW.csv. Continue with unresolved SQL-to-consumer refresh, Direct ACK and origin binding, and remaining high-risk inventory/accounting/backup/security content.
 
