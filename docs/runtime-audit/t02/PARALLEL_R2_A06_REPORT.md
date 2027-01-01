@@ -13,12 +13,13 @@
 
 | R1 disposition | R2 disposition | Requirements |
 |---|---|---:|
-| `REVIEWED_VALID_NOT_RUN` | `REVIEWED_VALID_NOT_RUN` | 433 |
+| `REVIEWED_VALID_NOT_RUN` | `REVIEWED_VALID_NOT_RUN` | 431 |
+| `REVIEWED_VALID_NOT_RUN` | `REVIEWED_DEFECT_NOT_RUN` | 2 |
 | `REVIEWED_DEFECT_NOT_RUN` | `REVIEWED_DEFECT_NOT_RUN` | 11 |
 | `REVIEWED_INCONCLUSIVE_NOT_RUN` | `REVIEWED_INCONCLUSIVE_NOT_RUN` | 13 |
 | **Total** | | **457** |
 
-No semantic status changed. The R1 classifications were retained after current-source/witness re-review and the central gate. `AUX-001.permissions` remains valid, but its production reference was corrected from the maintenance refresh service to the actual Quick Recheck permission UI at `maintenance_page_split_02.dart:761-765,822-827`, as the gate identified. `AUX-023.restart` now points to the actual omitted-argument call at `subscriber_reset_restart_test.dart:64-69` rather than the stale R1 range. The evidence CSV records the old status and R2 status on every row and gives the R2 basis and any correction or retained uncertainty.
+Cross-round reconciliation: 431 of the 433 R1-valid cases remain valid; 2 move from valid to defect (`AUX-012.failure_atomicity`, `AUX-013.retry_idempotency`) for newly traced production findings D005/D006. Settings shortcuts and barcode feedback remain valid as local device preferences: their witness actor has settingsView but lacks settingsManage; the audited path is local-only and does not mutate/sync shared store settings. All 11 R1-defect cases remain defects, and all 13 R1-inconclusive cases remain inconclusive. `AUX-001.permissions` remains valid, but its production reference was corrected from the maintenance refresh service to the actual Quick Recheck permission UI at `maintenance_page_split_02.dart:761-765,822-827`, as the gate identified. `AUX-023.restart` now points to the actual omitted-argument call at `subscriber_reset_restart_test.dart:64-69` rather than the stale R1 range. The evidence CSV records both old and new status on every row and gives the R2 basis and any correction or retained uncertainty.
 
 ## Confirmed defect roots
 
@@ -28,8 +29,10 @@ No semantic status changed. The R1 classifications were retained after current-s
 | `R2-A06-D002` | `AUX-015.concurrency`, `AUX-015.retry_idempotency` (2) | Production durable side effect: product-cost repair increments product version, stamps update/device fields and returns a product update mutation for each eligible positive-balance product even where no repairable batch cost changed. Repeated/no-op repair therefore creates product and sync effects beyond repaired-batch counters asserted by the selected witness. |
 | `R2-A06-D003` | `AUX-022.failure_atomicity` (1) | Witness injection gap: the test stubs `pg.Pool.prototype.query`; the deletion route runs inside `withTransaction`, which uses a connected `PoolClient` and `client.query`. The injected failure is not shown to reach the target transaction, so generic 500/empty-deletion assertions do not establish rollback. This is not a production rollback defect finding. |
 | `R2-A06-D004` | `AUX-023.concurrency`, `.invalid_boundary`, `.normal`, `.permissions`, `.restart` (5) | Witness/API mismatch: `createAdminPasswordReset` requires named `requestId`; each selected Dart test call omits it. The current admin UI supplies it. These witness calls do not compile against the present signature and cannot establish their selected behavior. |
+| `R2-A06-D005` | `AUX-012.failure_atomicity` (1) | Production failure atomicity: automatic backup writes directly to the final daily `.vtb`, then verifies it. A failed/interrupted write may leave an invalid final artifact; same-day retry rejects and preserves that artifact, preventing completion for that date. The selected witness fails before artifact creation at directory setup, so it misses this path. |
+| `R2-A06-D006` | `AUX-013.retry_idempotency` (1) | Production retry/idempotency: after a checkpoint archive is published, an injected audit failure leaves its operation ID pending but does not persist `_lastCheckpointOperationKey`. Retrying reuses that operation ID, while the archive writer treats the existing deterministic filename as a collision and emits `_1.vtb`. The selected witness expects same path/bytes and one artifact after retry/reopen. |
 
-There are **4 defect roots affecting 11 requirements**, not 11 distinct root defects. All remain `NOT_RUN`.
+There are **6 defect roots affecting 13 requirements**, not 13 distinct root defects. All remain `NOT_RUN`.
 
 ## Inconclusive requirements retained
 
@@ -49,6 +52,6 @@ Review remained static. No Tests, Analyzer, Build, app, Actions, or runtime data
 ## Reconciliation
 
 - Exact A06 assignment rows: 457; R2 rows: 457; duplicate IDs: 0; out-of-scope IDs: 0; missing assignments: 0.
-- R1 statuses and R2 statuses reconcile to 433 valid, 11 defect, and 13 inconclusive; all 457 execution values are `NOT_RUN`.
-- Four unique R2 defect IDs are used; defect IDs and affected-case counts are kept distinct.
+- R1 statuses and R2 statuses reconcile to 431 valid, 13 defect, and 13 inconclusive; all 457 execution values are `NOT_RUN`.
+- Six unique R2 defect IDs are used; defect IDs and affected-case counts are kept distinct.
 - No files outside `PARALLEL_R2_A06_EVIDENCE.csv` and this report are part of the R2 submission.
