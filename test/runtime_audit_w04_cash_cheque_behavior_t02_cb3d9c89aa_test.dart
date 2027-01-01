@@ -60,6 +60,31 @@ Future<double> _balance(VentioDriftDatabase db) async =>
             .getSingle())
         .read<double>('current_balance');
 
+// Compare complete durable table images in the isolated in-memory database.
+// A journal orphan cannot hide behind a subquery of the missing operation.
+Future<Map<String, List<Map<String, Object?>>>> _postingImage(
+    VentioDriftDatabase db) async {
+  final image = <String, List<Map<String, Object?>>>{};
+  for (final table in [
+    'cash_locations', 'cash_drawer_sessions', 'cash_operations',
+    'cash_ledger_transactions', 'journal_entries', 'journal_lines',
+  ]) {
+    final rows = await db.customSelect('SELECT * FROM $table ORDER BY rowid').get();
+    image[table] = rows.map((row) => Map<String, Object?>.from(row.data)).toList();
+  }
+  return image;
+}
+
+Future<List<(String, double, double)>> _journalLines(
+    VentioDriftDatabase db, String entryId) async {
+  final rows = await db.customSelect(
+    'SELECT account_id, debit, credit FROM journal_lines WHERE entry_id=?',
+    variables: [Variable<String>(entryId)],
+  ).get();
+  return rows.map((row) => (row.read<String>('account_id'),
+      row.read<double>('debit'), row.read<double>('credit'))).toList();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   group('W04 cash and cheque behavioral closure', () {
@@ -123,6 +148,10 @@ void main() {
         idempotencyKey: 'w04-withdraw-reversal',
       );
       expect(await _balance(db), 75);
+      final originalLines = await _journalLines(db, operation.journalEntryId);
+      expect(originalLines, unorderedEquals([
+        ('acc_owner_capital', 25.0, 0.0), ('acc_cash', 0.0, 25.0),
+      ]));
 
       expect(
         await CashReversalService(db).reverseReference(
@@ -136,8 +165,8 @@ void main() {
       );
       expect(await _balance(db), 100);
       final rows = await db.customSelect(
-        'SELECT type, direction, reversal_of_id FROM cash_ledger_transactions '
-        'WHERE reference_id = ? OR reversal_of_id <> ? ORDER BY created_at',
+        'SELECT id, type, direction, amount, reversal_of_id FROM cash_ledger_transactions '
+        'WHERE reference_id = ? OR reversal_of_id <> ? ORDER BY created_at, rowid',
         variables: <Variable<Object>>[
           Variable<String>(operation.id),
           Variable<String>(''),
@@ -148,12 +177,26 @@ void main() {
       expect(rows.first.read<String>('direction'), 'out');
       expect(rows.last.read<String>('type'), 'reversal');
       expect(rows.last.read<String>('direction'), 'in');
-      expect(rows.last.read<String>('reversal_of_id'), isNotEmpty);
+      expect(rows.first.read<double>('amount'), 25);
+      expect(rows.last.read<double>('amount'), 25);
+      expect(rows.last.read<String>('reversal_of_id'), rows.first.read<String>('id'));
+      final reverseJournal = await db.customSelect(
+        "SELECT id FROM journal_entries WHERE reversed_entry_id=? AND status='posted' AND deleted_at=''",
+        variables: [Variable<String>(operation.journalEntryId)],
+      ).getSingle();
+      expect(await _journalLines(db, reverseJournal.read<String>('id')),
+          unorderedEquals(originalLines.map((line) => (line.$1, line.$3, line.$2))));
+      expect(await _journalLines(db, operation.journalEntryId),
+          unorderedEquals(originalLines));
       final original = await db.customSelect(
         'SELECT status FROM cash_operations WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(operation.id)],
       ).getSingle();
       expect(original.read<String>('status'), 'reversed');
+      final afterReversal = await _postingImage(db);
+      expect(await CashReversalService(db).reverseReference(
+          referenceType: 'cash_withdrawal', referenceId: operation.id), 0);
+      expect(await _postingImage(db), afterReversal);
     });
 
     test('concurrent cash withdrawals cannot spend the same drawer balance',
@@ -192,6 +235,21 @@ void main() {
         "SELECT COUNT(*) AS n FROM cash_operations WHERE operation_type = 'cash_withdrawal'",
       ).getSingle();
       expect(operations.read<int>('n'), 1);
+      final winner = results.whereType<CashOperationResult>().single;
+      final ledger = await db.customSelect(
+        "SELECT reference_id, amount, direction FROM cash_ledger_transactions WHERE type='cash_withdrawal'",
+      ).getSingle();
+      expect(ledger.read<String>('reference_id'), winner.id);
+      expect(ledger.read<double>('amount'), 60);
+      expect(ledger.read<String>('direction'), 'out');
+      final journal = await db.customSelect(
+        "SELECT id, reference_id FROM journal_entries WHERE reference_type='cash_withdrawal'",
+      ).getSingle();
+      expect(journal.read<String>('id'), winner.journalEntryId);
+      expect(journal.read<String>('reference_id'), winner.id);
+      expect(await _journalLines(db, winner.journalEntryId), unorderedEquals([
+        ('acc_owner_capital', 60.0, 0.0), ('acc_cash', 0.0, 60.0),
+      ]));
     });
 
     test('cash withdrawal ledger failure rolls back every posting row',
@@ -202,6 +260,7 @@ void main() {
         SqliteMigrationManager.resetForTesting();
       });
       await _seedDrawer(db);
+      final before = await _postingImage(db);
       await db.customStatement('''
         CREATE TEMP TRIGGER w04_reject_withdrawal_ledger
         BEFORE INSERT ON cash_ledger_transactions
@@ -219,9 +278,11 @@ void main() {
           amount: 25,
           idempotencyKey: 'w04-withdraw-atomic',
         ),
-        throwsA(anything),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W04 injected withdrawal ledger failure'))),
       );
       expect(await _balance(db), 100);
+      expect(await _postingImage(db), before);
       for (final query in <String>[
         "SELECT COUNT(*) AS n FROM cash_operations WHERE idempotency_key = 'w04-withdraw-atomic'",
         "SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE type = 'cash_withdrawal' AND idempotency_key = 'w04-withdraw-atomic:ledger'",
@@ -230,6 +291,21 @@ void main() {
         expect((await db.customSelect(query).getSingle()).read<int>('n'), 0);
       }
       await db.customStatement('DROP TRIGGER w04_reject_withdrawal_ledger');
+      final retry = await CashOperationService(
+          db, authorization: TestBusinessSessionContext()).withdrawal(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 25,
+        idempotencyKey: 'w04-withdraw-atomic',
+      );
+      expect(await _balance(db), 75);
+      expect(await _journalLines(db, retry.journalEntryId), unorderedEquals([
+        ('acc_owner_capital', 25.0, 0.0), ('acc_cash', 0.0, 25.0),
+      ]));
+      final after = await _postingImage(db);
+      expect(after['cash_operations'], hasLength(before['cash_operations']!.length + 1));
+      expect(after['cash_ledger_transactions'], hasLength(before['cash_ledger_transactions']!.length + 1));
+      expect(after['journal_entries'], hasLength(before['journal_entries']!.length + 1));
+      expect(after['journal_lines'], hasLength(before['journal_lines']!.length + 2));
     });
   });
 }

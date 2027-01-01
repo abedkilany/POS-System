@@ -307,7 +307,8 @@ void main() {
     try {
       await expectLater(
         store.inventory.reverseExpiryBatchAdjustment(original.id),
-        throwsA(anything),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('injected expiry reversal journal failure'))),
       );
       expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 3);
       final afterFailedReversal = await db.customSelect(

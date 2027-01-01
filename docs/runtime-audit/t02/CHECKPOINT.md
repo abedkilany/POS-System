@@ -1,3 +1,19 @@
+# T02 — technical review wave 06
+
+Parent: `b5cd9d76f7f7c006b7d33c913f0af6cf0ed0ae71`. Seven additional requirement rows reviewed in selected historical variants. Source/test review only; NOT_RUN.
+
+- Cash withdrawal tests: fixed ineffective orphan-journal oracle; snapshot all six posting tables, assert actual trigger failure and exact successful retry. Strengthened concurrency with one linked ledger/journal and exact amounts; strengthened reversal with exact original movement ID, inverse journal lines and no second reversal. Production cash withdrawal/reversal paths inspected; broader idempotency scope and permission paths not certified.
+- Expiry-adjustment reversal: require injected journal-failure diagnostic, not arbitrary exception, while preserving original stock/batch/movement/journal/sync checks and positive retry.
+- Transfer history and draft restart witnesses: added missing direct import of WarehouseTransferPage; importing inventory_page.dart does not export the different library. The owning page gate and recorded positive/negative history assertions were checked; no compilation or runtime pass inferred.
+
+## Cumulative register
+
+18 specific requirement rows reviewed in waves 05–06: 8 fix-authored, 2 scope-pending, 1 defect-open, 4 strengthened witnesses and 3 witness-import-fixed. 3407 remain PENDING; 1 BLOCKED_WINDOWS and 2 owner N/A. No full semantic or runtime PASS. T01 remains unchanged (3425/3426 static-accepted). The 78 historical variants' routes remain; reviewing a subset does not certify all variants. All execution NOT_RUN. No app, tests, Analyzer, Build, Actions or Main changes/execution in this wave.
+
+Detailed evidence: WAVE06_TECHNICAL_REVIEW.csv. Continue with unresolved SQL-to-consumer refresh, Direct ACK and origin binding, and remaining high-risk inventory/accounting/backup/security content.
+
+---
+
 # T02 — independent technical review wave 05
 
 Parent: `7e0c06d1aa7a32d415bfac1c3b48e936d6908e70`. Source review only; NOT_RUN, not full T02 acceptance. T01 numbers and locator routes unchanged.
@@ -12,7 +28,7 @@ Parent: `7e0c06d1aa7a32d415bfac1c3b48e936d6908e70`. Source review only; NOT_RUN,
 ## Review register
 
 - 11 applicable requirement rows examined in this limited review: 8 fix-authored, 2 scope-review-pending, 1 defect-open.
-- 3415 applicable rows remain PENDING for semantic review; 2 previously approved N/A unchanged. None of the 11 is a runtime PASS or full semantic certification.
+- 3414 applicable rows remain PENDING for semantic review and 1 is BLOCKED_WINDOWS; 2 previously approved N/A unchanged. None of the 11 is a runtime PASS or full semantic certification.
 - Detailed source/witness references and limitations: WAVE05_TECHNICAL_REVIEW.csv. All 3426 applicable routes remain present; T01 remains 3425/3426 static-accepted, AUX-034.reversal PARTIAL pending isolated Windows rollback. No Main or workflow changes; no Tests, Analyzer, Build, application or Actions executed.
 
 ## Next

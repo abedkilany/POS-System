@@ -13,6 +13,7 @@ import 'package:ventio/core/services/batch_inventory_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/inventory/inventory_page.dart';
+import 'package:ventio/features/inventory/warehouse_transfer_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/inventory_batch.dart';
 import 'package:ventio/models/user_role.dart';
