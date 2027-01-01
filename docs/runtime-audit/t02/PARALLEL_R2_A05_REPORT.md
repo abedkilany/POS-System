@@ -12,8 +12,8 @@
 
 | R2 semantic status | العدد |
 |---|---:|
-| `REVIEWED_VALID_NOT_RUN` | 444 |
-| `REVIEWED_DEFECT_NOT_RUN` | 1 |
+| `REVIEWED_VALID_NOT_RUN` | 439 |
+| `REVIEWED_DEFECT_NOT_RUN` | 6 |
 | `REVIEWED_INCONCLUSIVE_NOT_RUN` | 9 |
 | `PENDING` | 0 |
 | **الإجمالي** | **454** |
@@ -22,15 +22,22 @@
 
 ## تغييرات R1 → R2 حتى الآن
 
-كان R1 يحوي 447 `REVIEWED_VALID_NOT_RUN` و7 `REVIEWED_INCONCLUSIVE_NOT_RUN` و0 عيوب. تغيّرت ثلاثة تصنيفات:
+كان R1 يحوي 447 `REVIEWED_VALID_NOT_RUN` و7 `REVIEWED_INCONCLUSIVE_NOT_RUN` و0 عيوب. تغيّرت ثمانية تصنيفات:
 
 | المتطلب | R1 | R2 | أساس التصنيف |
 |---|---|---|---|
 | `AUX-005.concurrency` | VALID | INCONCLUSIVE | شاهد الخدمة/التاريخ لا يركّب `AssistantChatPage`. الواجهة تفحص `_sending` عند الدخول لكنها لا ترفعه إلا بعد انتظار `beginExchange` أو `retryExchange`؛ لذلك نافذة النقر/الإرسال المتزامن في مسار المستخدم غير مغطاة. لم أستنتج فشلاً وقت التشغيل. |
 | `AUX-019.failure_atomicity` | VALID | INCONCLUSIVE | صفحة حفظ إعدادات المساعد تحفظ النموذج ومستوى التفكير قبل محاولة كتابة المفتاح في التخزين الآمن. شاهد فشل كتابة المفتاح لا يثبت الحالة السابقة/اللاحقة لتفضيلات المستخدم، وحدود الذرية المطلوبة غير محسومة؛ لا أدعي فقد المفتاح أو تلفاً فعلياً. |
 | `MFG-001.invalid_boundary` | VALID | DEFECT (`R2-A05-D001`) | الشاهد يطلب `ArgumentError` لكل من `NaN` و`Infinity` في كمية المكوّن. شرط الإنتاج `quantity <= 0` لا يرفضهما، فيُغفل التحقق المقصود وقد يصل المسار إلى serialization بخطأ مختلف حسب التخزين. العيب في المصدر، والحالة لم تُشغّل. |
+| `MFG-007.concurrency` | VALID | DEFECT (`R2-A05-D002`) | حذفان متزامنان يتركان tombstone واحداً، لكن مسار SQLite يسجل delete event في قوائم داخل الذاكرة فقط ثم يعود دون حفظ sync dirty rows. شاهد الحالة يعيد فتح التخزين ويتوقع صف `sync_events` دائماً؛ هذا الجانب غير مغطى من التنفيذ. |
+| `MFG-007.sync` | VALID | DEFECT (`R2-A05-D002`) | شاهد الحذف يطلب حدث حذف durable بعد إعادة الفتح؛ المصدر لا يستدعي `_saveDirty(sync:true)` في فرع SQLite authoritative. العيب نفسه مع محور concurrency أعلاه، دون تشغيل الشاهد. |
+| `MFG-010.sync` | VALID | DEFECT (`R2-A05-D002`) | عكس التصنيع يكتب الحركة والقيد وحالة الأمر ضمن المعاملة، ثم يضيف أحداث العكس إلى dirty collections في الذاكرة فقط ولا يحفظ outbox durable. الشاهد يقرأ الحدث من الذاكرة ولا يختبر بقاءه بعد إعادة تشغيل التطبيق. |
+| `MFG-008.sync` | VALID | DEFECT (`R2-A05-D002`) | إكمال التصنيع يثبت حركة المخزون والتكلفة والقيد، ثم يكتفي بإضافة أحداث الأمر والدفعات إلى dirty collections. الشاهد يتوقع صفوف `sync_events` مباشرة بعد الإكمال؛ المصدر لا يحفظها durable. |
+| `AUX-081.sync` | VALID | DEFECT (`R2-A05-D002`) | شاهد إصلاح دفعة التصنيع ذات التكلفة صفر يتوقع حدث `manufacturing_order/complete` دائماً بعد التزامن؛ مسار الإكمال لا يحفظ حدثه في outbox بعد المعاملة. |
 
-حافظت على السبعة غير المحسومة من R1 كما هي: `AUX-046.concurrency`، وخمس حالات `MFG-004` (`cross_module`, `invalid_boundary`, `normal`, `permissions`, `physical_reads_writes`) مع بقاء `MFG-004.calculation` مدعومة، و`CSH-008.concurrency`. أُعيد تثبيت سبب `CSH-008.concurrency`: شاهدها يوازي materialization للتاريخ القديم ولا يوازي قراءة تاريخ الصندوق أو فتح تفاصيل الحركة.
+المعرفات الفريدة للعيوب اثنان: `R2-A05-D001` يؤثر في `MFG-001.invalid_boundary`، و`R2-A05-D002` يؤثر في `MFG-007.concurrency`, `MFG-007.sync`, `MFG-008.sync`, `MFG-010.sync`, و`AUX-081.sync`.
+
+حافظت على السبعة غير المحسومة من R1 كما هي: `AUX-046.concurrency`، وخمس حالات `MFG-004` (`cross_module`, `invalid_boundary`, `normal`, `permissions`, `physical_reads_writes`) مع بقاء `MFG-004.calculation` مدعومة، و`CSH-008.concurrency`. أضيفت حالتا `AUX-005.concurrency` و`AUX-019.failure_atomicity` إلى غير المحسوم. أُعيد تثبيت سبب `CSH-008.concurrency`: شاهدها يوازي materialization للتاريخ القديم ولا يوازي قراءة تاريخ الصندوق أو فتح تفاصيل الحركة.
 
 ## نطاق التدقيق وملاحظات الفصل
 
@@ -42,7 +49,7 @@
 
 ## الحدود غير المحسومة
 
-الحالات التسع غير المحسومة هي: `AUX-005.concurrency`, `AUX-019.failure_atomicity`, `AUX-046.concurrency`, `CSH-008.concurrency`, `MFG-004.cross_module`, `MFG-004.invalid_boundary`, `MFG-004.normal`, `MFG-004.permissions`, و`MFG-004.physical_reads_writes`. تفاصيل كل شاهد ونطاقه في CSV. لا توجد أحكام runtime PASS أو claims عن الطابعة الفعلية أو نجاح مزود خارجي.
+الحالات التسع غير المحسومة هي: `AUX-005.concurrency`, `AUX-019.failure_atomicity`, `AUX-046.concurrency`, `CSH-008.concurrency`, `MFG-004.cross_module`, `MFG-004.invalid_boundary`, `MFG-004.normal`, `MFG-004.permissions`, و`MFG-004.physical_reads_writes`. تفاصيل كل شاهد ونطاقه في CSV. لا توجد أحكام runtime PASS أو claims عن الطابعة الفعلية أو نجاح مزود خارجي. الحالة `MFG-005.reversal` احتفظت بتصنيفها بعد تصحيح رابط الشاهد إلى اختبار دورة الحياة M02 الذي ينشئ أمر مسودة ثم يحذفه؛ رابط W13 القديم كان اختبار بدء فقط ولا يسند وصف الإلغاء.
 
 ## القيود والحفظ
 
