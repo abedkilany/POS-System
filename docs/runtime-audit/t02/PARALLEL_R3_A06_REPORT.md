@@ -17,9 +17,15 @@
 | A03 — `REVIEWED_VALID_NOT_RUN` | 13 | 0 | 0 | 13 |
 | **Total** | **15** | **4** | **7** | **26** |
 
+Assigned: **26**; substantively re-reviewed: **26**; `PENDING_R3`: **0**.
+
 Two A06 cases resolved as valid are `SET-012.invalid_boundary` and `SET-016.invalid_boundary`. Four `AUX-075` cases are defects under one shared root (`normal`, `cross_module`, `physical_reads_writes`, `restart`). Six `AUX-075` axes remain inconclusive (`concurrency`, `failure_atomicity`, `invalid_boundary`, `permissions`, `retry_idempotency`, `sync`); current witnesses do not cover successful overlapping adoption, failure during registry save, invalid Direct payload filtering, the adoption permission boundary, idempotent repeated adoption, or sync-event/ACK behavior on the current route. `SET-016.restart` also remains inconclusive because the available witness does not close and reopen SQLite or reconstruct a fresh store.
 
 All 13 reassigned A03 candidates remain valid after replacing nonexistent source locators with current paths and matching the cited test calls/assertions: `SUP-005` six axes and `SAL-015` seven axes. The supplier invalid-boundary claim is scoped to the empty-ledger/no-activity state; the sale invalid-boundary claim is scoped to a stale quick-grid reference to an inactive product. The print invalid-boundary claim is scoped to unsupported persisted paper-format fallback. No classification is a runtime pass.
+
+## API and locator cross-check
+
+All CSV source and witness references were checked against the immutable reviewed tree for file existence and line bounds. Supplier witness calls match current `createPurchase` and `settleAccountPayment` signatures, including the named `idempotencyKey`; the sale fixtures match current Catalog price-list setters and SalesPage cart insertion APIs. The monitoring path matches current `listDevicesWithLimit` result handling and the local adoption call. Settings witnesses match current `PrintSettings.fromJson` and cash-drawer link APIs. The two nonexistent A03 locators were replaced with the current implementation paths; neither nonexistent path is used as a source or witness locator in this batch. This was static source/test inspection only; selectors were not executed.
 
 ## Technical findings
 
