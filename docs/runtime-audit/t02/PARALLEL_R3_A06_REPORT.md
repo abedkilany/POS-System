@@ -58,6 +58,6 @@ A03 cited nonexistent `sale_price_list.dart`. The current price-list lookup is i
 
 ## Closeout
 
-- Solo review duration: **[final elapsed time to be recorded at closeout]**; target 60 minutes, maximum 90 minutes.
+- Solo review duration: **60 minutes 2 seconds** (2027-01-01 20:38:27–21:38:29 UTC); target 60 minutes, maximum 90 minutes.
 - R1 and R2 evidence remains unchanged. The central register, central assignments, central gate, and Main remain unchanged.
 - Central acceptance and any repair assignment remain with the central reviewer.
