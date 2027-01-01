@@ -53,4 +53,4 @@ These are static code/test contradictions or concrete missing guards, not runtim
 
 This is static review only. No runtime result is claimed. The 17 inconclusive cases are unresolved review questions, not accepted behavior. R1 evidence and status are preserved in their original files; the CSV records R1 and R2 status per requirement and why changed cases changed. Central reconciliation is still needed to deduplicate against other architects and decide candidate acceptance.
 
-Checkpoint elapsed time at this report revision is being updated at the next push checkpoint. Throughput is not a quality criterion; all 454 case IDs have rows. Branch commits use `[skip ci]`. The final branch tip SHA is reported in the handoff after push verification.
+This independent static review occupied approximately 60 minutes. All 454 assigned case IDs have evidence rows; no case was left unaudited. All execution statuses remain `NOT_RUN`. Checkpoint and final commits use `[skip ci]`; the final branch tip is reported in the handoff after remote verification.
