@@ -9,7 +9,7 @@
 - Central instructions read from `audit/t02/review-wave01` at `6f3c8c051bda6009064dfb4dcb96a6621bf695bd`: R3 protocol, assignment CSV, and R2 central quality gate. The central branch was not merged or modified.
 - Scope: all 27 A01 assignments, and no other requirement IDs. Each assignment was reconciled to its exact R2 evidence row and the current production path, relevant test setup/route, and assertions.
 - Review was static. Every evidence row remains `NOT_RUN`; no tests, analyzer, build, app, or actions were run. No code, test, Main, R1/R2, or central-register files were changed.
-- Elapsed review time: approximately 22 minutes. All 27 assignments received a substantive review, so the protocol's early-delivery condition is met. No worker was used. Luna 6 High appears only as a selectable agent override; the active agent cannot switch its own model in-place, so I kept the review single-agent without delegation.
+- Elapsed review time: approximately 12 minutes. All 27 assignments received a substantive review, so the protocol's early-delivery condition is met. No worker was used. Luna 6 High appears only as a selectable agent override; the active agent cannot switch its own model in-place, so I kept the review single-agent without delegation.
 
 ## Dispositions
 
