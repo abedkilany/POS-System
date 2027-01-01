@@ -787,6 +787,12 @@ class LocalDatabaseService {
   static Future<void> refreshSqliteMirrorAfterRollback() =>
       _localDatabaseServiceImplementation.refreshSqliteMirrorAfterRollback();
 
+  /// Refresh just the committed SQL writer's affected keys; never discard
+  /// pending scalar/entity/sync writes to achieve cache invalidation.
+  static Future<void> refreshSqliteMirrorAfterCommittedWrite(Set<String> keys) =>
+      _localDatabaseServiceImplementation
+          .refreshSqliteMirrorAfterCommittedWrite(keys);
+
   static Future<void> replaceBusinessEntityJsonListImmediate(
     String key,
     List<Map<String, dynamic>> payloads, {

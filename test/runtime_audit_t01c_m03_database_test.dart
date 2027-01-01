@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/models/product.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/features/database/database_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -296,5 +298,118 @@ void main() {
     ).getSingle();
     expect(audit.read<String>('details'),
         'operationId=${receipt.read<String>('intent')};statementCount=1');
+  });
+
+  testWidgets('M03 mounted SQL writer refreshes actual catalog and profile consumers across selected keys',
+      (tester) async {
+    m03UseWideView(tester);
+    const selected = '000_sql_cross_module_neighbor';
+    const target = 'PR-SQL-CROSS-A';
+    const neighbor = 'PR-SQL-CROSS-B';
+    const profileKey = 'store_profile_v5';
+    final fixture = (await tester.runAsync(() async {
+      final f = await M03Fixture.open();
+      final identity = f.store.runtime.identity;
+      Product product(String id, String name, String code) => Product(
+        id: id, name: name, code: code, price: 12, cost: 7, stock: 0,
+        category: 'General', trackStock: false, storeId: identity.storeId,
+        branchId: identity.branchId,
+      );
+      await LocalDatabaseService.upsertBusinessEntityJsons('products_v4', [
+        product(target, 'Before SQL', 'CROSS-A').toJson(),
+        product(neighbor, 'Untouched product', 'CROSS-B').toJson(),
+      ]);
+      await LocalDatabaseService.setString(selected, 'unchanged scalar');
+      await LocalDatabaseService.setString(profileKey,
+          jsonEncode(f.store.runtime.profile.copyWith(name: 'Before SQL store').toJson()));
+      await f.store.runtime.refreshAfterDatabaseChange('products_v4');
+      await f.store.runtime.refreshAfterDatabaseChange(profileKey);
+      // An unrelated, explicitly nonempty durable outbound queue must survive.
+      await f.database.customStatement(
+          "INSERT INTO sync_events(id,entity_type,entity_id,operation,created_at) "
+          "VALUES('cross-pending','product','$neighbor','update','2027-01-01T00:00:00Z')");
+      await f.database.customStatement(
+          "INSERT INTO pending_sync_changes(id,event_id,entity_type,entity_id,operation,created_at) "
+          "VALUES('pending_cross-pending','cross-pending','product','$neighbor','update','2027-01-01T00:00:00Z')");
+      await f.database.customStatement(
+          "INSERT INTO sync_queue(id,change_id,target,status,created_at,updated_at) "
+          "VALUES('cross-queue','cross-pending','host','pending','2027-01-01T00:00:00Z','2027-01-01T00:00:00Z')");
+      return f;
+    }))!;
+    final store = fixture.store;
+    final db = fixture.database;
+    expect(store.catalog.productById(target)?.name, 'Before SQL');
+    expect(store.catalog.productById(neighbor)?.name, 'Untouched product');
+    expect(store.runtime.profile.name, 'Before SQL store');
+    expect(LocalDatabaseService.getString(selected), 'unchanged scalar');
+    final beforeProfile = store.runtime.profile.toJson();
+    final afterProfile = {...beforeProfile, 'name': 'After SQL store'};
+    final encoded = jsonEncode(afterProfile).replaceAll("'", "''");
+    final beforeRevision = store.catalog.productsRevision;
+    final neighborBefore = store.catalog.productById(neighbor)!.toJson();
+    final pendingBefore = (await db.customSelect(
+        'SELECT * FROM pending_sync_changes ORDER BY id').get())
+        .map((row) => row.data).toList();
+    final queueBefore = (await db.customSelect(
+        'SELECT * FROM sync_queue ORDER BY id').get())
+        .map((row) => row.data).toList();
+    expect(pendingBefore.any((row) => row['id'] == 'pending_cross-pending'), isTrue);
+    expect(queueBefore.any((row) => row['id'] == 'cross-queue'), isTrue);
+
+    await tester.pumpWidget(_databaseApp(fixture));
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(DatabasePage)));
+    await _unlock(tester, tr);
+    await _enterEditor(tester, tr);
+    await tester.tap(find.widgetWithText(FilterChip, tr.text('write_mode')));
+    await tester.pumpAndSettle();
+    await _enterSql(tester, tr,
+        "UPDATE products SET name='After SQL' WHERE id='$target'; "
+        "UPDATE settings SET value='$encoded' WHERE key='$profileKey'");
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('execute_sql')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('execute')));
+    await tester.pumpAndSettle();
+    expect(find.text('Statement executed successfully.'), findsWidgets);
+
+    // Independent durable rows and the actual AppStore catalog/runtime
+    // consumers must agree without a restart or manual refresh.
+    final rows = await db.customSelect(
+        "SELECT id,name,code,price,cost FROM products "
+        "WHERE id IN ('$target','$neighbor') ORDER BY id").get();
+    expect(rows.map((row) => row.data).toList(), [
+      {'id': target, 'name': 'After SQL', 'code': 'CROSS-A', 'price': 12.0, 'cost': 7.0},
+      {'id': neighbor, 'name': 'Untouched product', 'code': 'CROSS-B', 'price': 12.0, 'cost': 7.0},
+    ]);
+    expect(store.catalog.productById(target)?.name, 'After SQL');
+    expect(store.catalog.productById(neighbor)?.toJson(), neighborBefore);
+    expect(store.catalog.productsRevision, greaterThan(beforeRevision));
+    expect(store.runtime.profile.toJson(), afterProfile);
+    expect(jsonDecode(LocalDatabaseService.getString(profileKey)!), afterProfile);
+    final persisted = await db.customSelect(
+        "SELECT value FROM settings WHERE key='$profileKey'").getSingle();
+    expect(jsonDecode(persisted.read<String>('value')), afterProfile);
+    expect(LocalDatabaseService.getString(selected), 'unchanged scalar');
+    final audit = await db.customSelect(
+        "SELECT entity_id FROM audit_logs WHERE entity_type='database' "
+        "AND action='sql_write'").getSingle();
+    // The selected admin key was deliberately not either mutation target.
+    expect(audit.read<String>('entity_id'), selected);
+    expect((await db.customSelect('SELECT * FROM pending_sync_changes ORDER BY id').get())
+        .map((row) => row.data).toList(), pendingBefore);
+    expect((await db.customSelect('SELECT * FROM sync_queue ORDER BY id').get())
+        .map((row) => row.data).toList(), queueBefore);
+
+    // Receipt review refreshes current projections without repeating DML or audit.
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('execute_sql')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Check without repeating'));
+    await tester.pumpAndSettle();
+    expect(find.text('Already committed. No changes repeated.'), findsOneWidget);
+    expect(store.catalog.productById(target)?.name, 'After SQL');
+    expect(store.runtime.profile.toJson(), afterProfile);
+    expect((await db.customSelect('SELECT intent FROM sql_editor_receipts_v1').get()).length, 1);
+    expect((await db.customSelect(
+        "SELECT id FROM audit_logs WHERE entity_type='database' AND action='sql_write'").get()).length, 1);
   });
 }

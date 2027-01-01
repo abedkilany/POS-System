@@ -417,7 +417,17 @@ extension _DatabasePageStatePart2 on _DatabasePageState {
           auditContext: auditContext,
           authorized: () => mounted && currentScope() == scope &&
               (!hasWrites || (_sqlAllowWrites && widget.store.security.canManageDatabase)));
-      await widget.store.runtime.refreshAfterDatabaseChange(_selectedKey);
+      if (hasWrites) {
+        final tables = <String>{for (final result in results) ...result.affectedTables};
+        final scalarKeys = <String>{for (final result in results) ...result.affectedScalarKeys};
+        try {
+          await widget.store.runtime.refreshAfterCommittedSqlWrite(tables, scalarKeys);
+        } catch (error) {
+          // The guarded SQL transaction already committed. Do not encourage
+          // a second mutation merely to retry the projection refresh.
+          throw StateError('SQL committed; refresh failed. Review the existing receipt before retrying: $error');
+        }
+      }
       await _reload();
       if (!mounted) return;
       setState(() {

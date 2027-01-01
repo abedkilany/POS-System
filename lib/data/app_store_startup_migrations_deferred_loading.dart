@@ -237,8 +237,105 @@ extension _AppStoreStartupMigrationsDeferredLoading on AppStore {
     await refreshAfterDatabaseChange(AppStore._productPriceOverridesKey);
   }
 
-  Future<void> refreshAfterDatabaseChange(String key) async {
+  /// SQL scripts are not restricted to the currently selected admin key.
+  /// Route verified table targets, including dependent child tables, to the
+  /// corresponding cached runtime projections. Other SQL-backed readers
+  /// receive a revision notification without a disruptive full-store reload.
+  Future<void> refreshAfterCommittedSqlWrite(
+      Set<String> affectedTables, Set<String> affectedScalarKeys) async {
+    if (affectedTables.isEmpty) return;
+    const projections = <String, String>{
+      'products': AppStore._productsKey,
+      'product_sale_units': AppStore._productsKey,
+      'product_purchase_units': AppStore._productsKey,
+      'warehouse_inventory': AppStore._productsKey,
+      'customers': AppStore._customersKey,
+      'sales': AppStore._salesKey,
+      'sale_items': AppStore._salesKey,
+      'sale_item_cost_layer_consumptions': AppStore._salesKey,
+      'sale_item_batch_allocations': AppStore._salesKey,
+      'sale_quotations': AppStore._saleQuotationsKey,
+      'sale_quotation_items': AppStore._saleQuotationsKey,
+      'delivery_notes': AppStore._deliveryNotesKey,
+      'delivery_note_items': AppStore._deliveryNotesKey,
+      'bill_of_materials': AppStore._billsOfMaterialsKey,
+      'bill_of_materials_lines': AppStore._billsOfMaterialsKey,
+      'manufacturing_orders': AppStore._manufacturingOrdersKey,
+      'suppliers': AppStore._suppliersKey,
+      'supplier_product_prices': AppStore._supplierProductPricesKey,
+      'price_lists': AppStore._priceListsKey,
+      'product_prices': AppStore._productPricesKey,
+      'product_price_overrides': AppStore._productPriceOverridesKey,
+      'product_costs': AppStore._productCostsKey,
+      'costing_method_history': AppStore._costingMethodHistoryKey,
+      'inventory_cost_layers': AppStore._inventoryCostLayersKey,
+      'expenses': AppStore._expensesKey,
+      'purchases': AppStore._purchasesKey,
+      'purchase_items': AppStore._purchasesKey,
+      'purchase_item_batch_allocations': AppStore._purchasesKey,
+      'stock_movements': AppStore._stockMovementsKey,
+      'inventory_counts': AppStore._inventoryCountsKey,
+      'inventory_count_lines': AppStore._inventoryCountsKey,
+      'warehouses': AppStore._warehousesKey,
+      'account_transactions': AppStore._accountTransactionsKey,
+      'catalog_categories': AppStore._categoriesKey,
+      'catalog_brands': AppStore._brandsKey,
+      'catalog_units': AppStore._unitsKey,
+      'user_roles': AppStore._rolesKey,
+      'app_users': AppStore._usersKey,
+      'sync_events': AppStore._syncChangesKey,
+      'pending_sync_changes': AppStore._syncChangesKey,
+      'sync_queue': AppStore._syncQueueKey,
+      'product_price_history': AppStore._productPriceHistoryKey,
+      'warehouse_transfer_orders': BusinessSqliteStore.warehouseTransferOrdersKey,
+    };
+    final keys = <String>{
+      ...affectedScalarKeys,
+      for (final table in affectedTables)
+        if (projections[table] != null) projections[table]!,
+    };
+    final db = SqliteMigrationManager.database;
+    void verifyRefreshScope(String key) {
+      if (db == null || !identical(db, SqliteMigrationManager.database)) {
+        throw StateError('Committed SQL refresh database scope changed.');
+      }
+      final securityKeys = {AppStore._rolesKey, AppStore._usersKey,
+        AppStore._activeUserKey, AppStore._rememberLoginKey};
+      if (_sqliteDirtyBusinessRows[key]?.isNotEmpty == true ||
+          (securityKeys.contains(key) && securityKeys.any(
+              (item) => _sqliteDirtyBusinessRows[item]?.isNotEmpty == true)) ||
+          (key == AppStore._syncChangesKey && _sqliteDirtySyncChanges.isNotEmpty) ||
+          (key == AppStore._syncQueueKey && _sqliteDirtySyncQueue.isNotEmpty) ||
+          (key == AppStore._syncSequenceKey &&
+              (_sqliteDirtySyncChanges.isNotEmpty || _sqliteDirtySyncQueue.isNotEmpty))) {
+        throw StateError('Committed SQL refresh conflicts with pending writes: $key');
+      }
+    }
+    for (final key in keys) {
+      verifyRefreshScope(key);
+    }
+    await LocalDatabaseService.refreshSqliteMirrorAfterCommittedWrite(keys);
+    for (final key in keys) {
+      verifyRefreshScope(key);
+      await refreshAfterDatabaseChange(key,
+          allowFullReload: false, beforeReplace: () => verifyRefreshScope(key));
+    }
+    notifyListeners();
+  }
+
+  Future<void> refreshAfterDatabaseChange(String key, {
+    bool allowFullReload = true,
+    void Function()? beforeReplace,
+  }) async {
+    Future<void> replaceList<T>(List<T> target, FutureOr<List<T>> source) async {
+      final loaded = await source;
+      beforeReplace?.call();
+      target
+        ..clear()
+        ..addAll(loaded);
+    }
     try {
+      beforeReplace?.call();
       switch (key) {
         case AppStore._appIdentityKey:
           _appIdentity = _loadOrCreateAppIdentity();
@@ -251,185 +348,136 @@ extension _AppStoreStartupMigrationsDeferredLoading on AppStore {
           break;
 
         case AppStore._productsKey:
-          _products
-            ..clear()
-            ..addAll(await _loadProductsForStartup());
+          await replaceList(_products, _loadProductsForStartup());
           _ensureCatalogDefaults();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._customersKey:
-          _customers
-            ..clear()
-            ..addAll(await _loadCustomersForStartup());
+          await replaceList(_customers, _loadCustomersForStartup());
           _normalizeCustomers();
           _touchDataRevisions(customers: true);
           break;
 
         case AppStore._salesKey:
-          _sales
-            ..clear()
-            ..addAll(await _loadSalesForStartup());
+          await replaceList(_sales, _loadSalesForStartup());
           _invoiceCounter = _loadInvoiceCounter();
           _touchDataRevisions(sales: true);
           break;
 
         case AppStore._saleQuotationsKey:
-          _saleQuotations
-            ..clear()
-            ..addAll(await _loadSaleQuotationsForStartup());
+          await replaceList(_saleQuotations, _loadSaleQuotationsForStartup());
           break;
 
         case AppStore._deliveryNotesKey:
-          _deliveryNotes
-            ..clear()
-            ..addAll(await _loadDeliveryNotesForStartup());
+          await replaceList(_deliveryNotes, _loadDeliveryNotesForStartup());
           _touchDataRevisions(deliveryNotes: true);
           break;
 
         case AppStore._billsOfMaterialsKey:
-          _billsOfMaterials
-            ..clear()
-            ..addAll(await _loadBillsOfMaterialsForStartup());
+          await replaceList(_billsOfMaterials, _loadBillsOfMaterialsForStartup());
           break;
 
         case AppStore._manufacturingOrdersKey:
-          _manufacturingOrders
-            ..clear()
-            ..addAll(await _loadManufacturingOrdersForStartup());
+          await replaceList(_manufacturingOrders, _loadManufacturingOrdersForStartup());
           break;
 
         case AppStore._suppliersKey:
-          _suppliers
-            ..clear()
-            ..addAll(await _loadSuppliersForStartup());
+          await replaceList(_suppliers, _loadSuppliersForStartup());
           _touchDataRevisions(suppliers: true);
           break;
 
         case AppStore._supplierProductPricesKey:
-          _supplierProductPrices
-            ..clear()
-            ..addAll(await _loadSupplierProductPricesForStartup());
+          await replaceList(_supplierProductPrices, _loadSupplierProductPricesForStartup());
           _touchDataRevisions(supplierProductPrices: true);
           break;
 
         case AppStore._priceListsKey:
-          _priceLists
-            ..clear()
-            ..addAll(await _loadPriceListsForStartup());
+          await replaceList(_priceLists, _loadPriceListsForStartup());
           _ensureDefaultPriceLists();
           _rebuildProductPricingLookupCaches();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._productPricesKey:
-          _productPrices
-            ..clear()
-            ..addAll(await _loadProductPricesForStartup());
+          await replaceList(_productPrices, _loadProductPricesForStartup());
           _ensureDefaultProductPriceEntries();
           _rebuildProductPricingLookupCaches();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._productPriceOverridesKey:
-          _productPriceOverrides
-            ..clear()
-            ..addAll(await _loadProductPriceOverridesForStartup());
+          await replaceList(_productPriceOverrides, _loadProductPriceOverridesForStartup());
           _rebuildProductPricingLookupCaches();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._productCostsKey:
-          _productCosts
-            ..clear()
-            ..addAll(await _loadProductCostsForStartup());
+          await replaceList(_productCosts, _loadProductCostsForStartup());
           _rebuildProductPricingLookupCaches();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._costingMethodHistoryKey:
-          _costingMethodHistory
-            ..clear()
-            ..addAll(await _loadCostingMethodHistoryForStartup());
+          await replaceList(_costingMethodHistory, _loadCostingMethodHistoryForStartup());
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._inventoryCostLayersKey:
-          _inventoryCostLayers
-            ..clear()
-            ..addAll(await _loadInventoryCostLayersForStartup());
+          await replaceList(_inventoryCostLayers, _loadInventoryCostLayersForStartup());
           _rebuildInventoryCostLayerLookupCache();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._expensesKey:
-          _expenses
-            ..clear()
-            ..addAll(await _loadExpensesForStartup());
+          await replaceList(_expenses, _loadExpensesForStartup());
           _rebuildExpenseIndexes();
           _touchExpensesData();
           break;
 
         case AppStore._purchasesKey:
-          _purchases
-            ..clear()
-            ..addAll(await _loadPurchasesForStartup());
+          await replaceList(_purchases, _loadPurchasesForStartup());
           _rebuildPurchaseIndexes();
           _touchPurchasesData();
           _purchaseCounter = _loadPurchaseCounter();
           break;
 
         case AppStore._stockMovementsKey:
-          _stockMovements
-            ..clear()
-            ..addAll(await _loadStockMovementsForStartup());
+          await replaceList(_stockMovements, _loadStockMovementsForStartup());
           _touchDataRevisions(stockMovements: true);
           break;
 
         case AppStore._inventoryCountsKey:
-          _inventoryCounts
-            ..clear()
-            ..addAll(await _loadInventoryCountsForStartup());
+          await replaceList(_inventoryCounts, _loadInventoryCountsForStartup());
           _touchDataRevisions(inventoryCounts: true);
           break;
 
         case AppStore._warehousesKey:
-          _warehouses
-            ..clear()
-            ..addAll(await _loadWarehousesForStartup());
+          await replaceList(_warehouses, _loadWarehousesForStartup());
           _ensureDefaultWarehouse();
           _touchDataRevisions(warehouses: true);
           break;
 
         case AppStore._accountTransactionsKey:
-          _accountTransactions
-            ..clear()
-            ..addAll(await _loadAccountTransactionsForStartup());
+          await replaceList(_accountTransactions, _loadAccountTransactionsForStartup());
           _invalidateAccountLedgerCache();
           _touchDataRevisions(accountTransactions: true);
           break;
 
         case AppStore._categoriesKey:
-          _categories
-            ..clear()
-            ..addAll(
-                await _loadCatalogItemsForStartup(AppStore._categoriesKey));
+          await replaceList(_categories, _loadCatalogItemsForStartup(AppStore._categoriesKey));
           _ensureCatalogDefaults();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._brandsKey:
-          _brands
-            ..clear()
-            ..addAll(await _loadCatalogItemsForStartup(AppStore._brandsKey));
+          await replaceList(_brands, _loadCatalogItemsForStartup(AppStore._brandsKey));
           _ensureCatalogDefaults();
           _touchDataRevisions(products: true);
           break;
 
         case AppStore._unitsKey:
-          _units
-            ..clear()
-            ..addAll(await _loadCatalogItemsForStartup(AppStore._unitsKey));
+          await replaceList(_units, _loadCatalogItemsForStartup(AppStore._unitsKey));
           _ensureCatalogDefaults();
           _touchDataRevisions(products: true);
           break;
@@ -438,12 +486,8 @@ extension _AppStoreStartupMigrationsDeferredLoading on AppStore {
         case AppStore._usersKey:
         case AppStore._activeUserKey:
         case AppStore._rememberLoginKey:
-          _roles
-            ..clear()
-            ..addAll(await _loadRoles());
-          _users
-            ..clear()
-            ..addAll(await _loadUsers());
+          await replaceList(_roles, _loadRoles());
+          await replaceList(_users, _loadUsers());
           _rememberLogin =
               LocalDatabaseService.getString(AppStore._rememberLoginKey) ==
                   'true';
@@ -452,9 +496,7 @@ extension _AppStoreStartupMigrationsDeferredLoading on AppStore {
           break;
 
         case AppStore._syncChangesKey:
-          _syncChanges
-            ..clear()
-            ..addAll(await _loadSyncChanges());
+          await replaceList(_syncChanges, _loadSyncChanges());
           _syncSequence = _loadSyncSequence();
           break;
 
@@ -476,8 +518,17 @@ extension _AppStoreStartupMigrationsDeferredLoading on AppStore {
           _syncSequence = _loadSyncSequence();
           break;
 
+        case AppStore._inventoryCostingMethodKey:
+          _inventoryCostingMethod = _runtimeInventoryCostingMethod(
+            InventoryCostingMethodJson.fromCode(
+              LocalDatabaseService.getString(AppStore._inventoryCostingMethodKey),
+            ),
+          );
+          _touchDataRevisions(products: true);
+          break;
+
         default:
-          await reloadAllAfterDatabaseChange();
+          if (allowFullReload) await reloadAllAfterDatabaseChange();
           return;
       }
 
@@ -488,6 +539,7 @@ extension _AppStoreStartupMigrationsDeferredLoading on AppStore {
     } catch (error, stackTrace) {
       debugPrint('Database admin refresh failed for $key: $error');
       debugPrint('$stackTrace');
+      if (!allowFullReload) rethrow;
       await reloadAllAfterDatabaseChange();
     }
   }

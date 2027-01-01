@@ -552,6 +552,69 @@ extension _LocalDatabaseServiceImplPart3
     _flushTimer = null;
   }
 
+  Future<void> refreshSqliteMirrorAfterCommittedWrite(Set<String> keys) async {
+    if (keys.isEmpty) return;
+    final db = SqliteMigrationManager.database;
+    if (db == null || !_sqliteReady ||
+        _memoryStore != null || _webStore != null) {
+      throw StateError('Committed SQL database scope is unavailable.');
+    }
+    final before = Map<String, String>.of(_sqliteMirror);
+    bool pending(String key) =>
+        _pendingScalarWrites.containsKey(key) ||
+        _pendingScalarDeletes.contains(key) ||
+        _pendingBusinessEntityWrites.containsKey(key) ||
+        (key == SyncSqliteStore.syncChangesKey && _pendingSyncChanges.isNotEmpty) ||
+        (key == SyncSqliteStore.syncQueueKey && _pendingSyncQueueItems.isNotEmpty);
+    if (keys.any(pending)) {
+      throw StateError('Committed SQL refresh conflicts with pending writes.');
+    }
+    final refreshed = await db.transaction(() async {
+      final values = <String, String?>{};
+      Map<String, String>? scalars;
+      for (final key in keys) {
+        if (BusinessSqliteStore.isTypedEntityKey(key)) {
+          // Large typed tables normally have no JSON mirror. Update one only
+          // if already present, while retaining the small startup mirrors.
+          if (before.containsKey(key) || const {
+            BusinessSqliteStore.categoriesKey, BusinessSqliteStore.brandsKey,
+            BusinessSqliteStore.unitsKey, BusinessSqliteStore.rolesKey,
+            BusinessSqliteStore.usersKey,
+          }.contains(key)) {
+            values[key] = await BusinessSqliteStore.readEntityListJsonByKey(db, key);
+          }
+        } else if (SyncSqliteStore.isSqliteBackedKey(key)) {
+          if (key == SyncSqliteStore.syncSequenceKey || before.containsKey(key)) {
+            values[key] = await SyncSqliteStore.readKeyJson(db, key);
+          }
+        } else {
+          final snapshot = scalars ??= await BusinessSqliteStore.hydrateScalarKeyMirror(db);
+          values[key] = snapshot[key];
+        }
+      }
+      return values;
+    });
+    if (!identical(db, SqliteMigrationManager.database) || !_sqliteReady ||
+        _memoryStore != null || _webStore != null) {
+      throw StateError('Committed SQL database scope changed.');
+    }
+    // Validate all keys before publishing any. A concurrent ordinary writer
+    // wins rather than having its newer mirror overwritten by this snapshot.
+    if (keys.any((key) => pending(key) ||
+        before.containsKey(key) != _sqliteMirror.containsKey(key) ||
+        before[key] != _sqliteMirror[key])) {
+      throw StateError('Committed SQL refresh conflicts with concurrent writes.');
+    }
+    for (final entry in refreshed.entries) {
+      final value = entry.value;
+      if (value == null) {
+        _sqliteMirror.remove(entry.key);
+      } else {
+        _sqliteMirror[entry.key] = value;
+      }
+    }
+  }
+
   Future<void> replaceBusinessEntityJsonListImmediate(
     String key,
     List<Map<String, dynamic>> payloads, {

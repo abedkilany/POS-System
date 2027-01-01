@@ -29,6 +29,8 @@ abstract class AppRuntimeDomainPort {
   Future<void> updateDeviceName(String deviceName);
   Future<void> updateStoreProfile(StoreProfile profile, {String? requestId});
   Future<void> refreshAfterDatabaseChange(String key);
+  Future<void> refreshAfterCommittedSqlWrite(
+      Set<String> affectedTables, Set<String> affectedScalarKeys);
   Future<void> refreshSalesProductData();
   Future<void> reloadAllAfterDatabaseChange();
   Future<void> ensureHeavyDataLoaded({bool failOnError = false});

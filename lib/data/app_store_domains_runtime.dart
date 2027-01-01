@@ -103,6 +103,12 @@ final class _AppRuntimeDomain implements AppRuntimeDomainPort {
           .refreshAfterDatabaseChange(key);
 
   @override
+  Future<void> refreshAfterCommittedSqlWrite(
+          Set<String> affectedTables, Set<String> affectedScalarKeys) =>
+      _AppStoreStartupMigrationsDeferredLoading(_store)
+          .refreshAfterCommittedSqlWrite(affectedTables, affectedScalarKeys);
+
+  @override
   Future<void> refreshSalesProductData() =>
       _AppStoreStartupMigrationsDeferredLoading(_store).refreshSalesProductData();
 

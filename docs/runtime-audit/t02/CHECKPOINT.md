@@ -1,3 +1,17 @@
+# T02 — technical review wave 07 (2027-01-01)
+
+Parent: `c172db902a5714efeca5cab7ee1620df65cd7532`. Resume from this wave's central branch head.
+
+- SYS-036.cross_module: authored targeted refresh based on the guarded receipt's verified SQLite table write targets and changed scalar keys, not the selected admin key. Receipt review can refresh without repeating DML. Pending writes are not cleared; observed conflicts cause an explicit committed-but-refresh-failed diagnostic and receipt review. Existing targeted runtime loads now read before replacing lists and this path never falls back to a full-store reload.
+- Added isolated mounted SQL writer-to-product/profile consumer witness: separate selected key, independent durable values, unaffected neighboring product/scalar, nonempty pending sync rows, and receipt replay. Kept the original reverse-direction witness and T01 ledger unchanged.
+- This is a source-authored candidate: no compilation or execution, no comprehensive assurance of all projections, in-flight concurrency or triggers/cascades. Continue targeted edge-case review; no semantic/runtime PASS.
+
+Register: 18 rows reviewed in waves 05–07 (9 fix-authored, 2 scope-pending, 4 witness-strengthened, 3 witness-import-fixed); 3407 PENDING, 1 BLOCKED_WINDOWS, 2 owner N/A. All 3428 NOT_RUN. The 18 total does not increase because an already reviewed defect was addressed. No Main or workflow changes.
+
+Next: Direct ACK/origin/scope review, then remaining high-risk rows in the handover. Continue isolated Windows gate only with explicit owner authorization.
+
+---
+
 # Resume notice — 2027-01-01
 
 The current formal resumption package is [HANDOVER.md](HANDOVER.md), based on executable/audit candidate `d92ab8d6ca36ba8eeebfcf58c8c9730e915d13ec` (Wave 06). Read it before continuing; no semantic PASS or runtime execution is asserted. The save-only commit changes documentation only.

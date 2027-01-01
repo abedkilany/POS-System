@@ -13,12 +13,18 @@ class SqlEditorResult {
     required this.isQuery,
     required this.rows,
     required this.message,
+    this.affectedTables = const <String>{},
+    this.affectedScalarKeys = const <String>{},
   });
 
   final String statement;
   final bool isQuery;
   final List<Map<String, Object?>> rows;
   final String message;
+  /// Verified SQLite write targets (including trigger and cascade targets).
+  final Set<String> affectedTables;
+  /// Scalar values changed relative to the durable preimage.
+  final Set<String> affectedScalarKeys;
 }
 
 /// Immutable actor/target metadata captured by the authorized editor before
@@ -232,6 +238,36 @@ class DatabaseSqlEditorService {
     return jsonEncode(image);
   }
 
+  // The receipt already contains the verified write targets. Compare the
+  // scalar preimages with current rows while still inside the transaction.
+  // On replay this also permits refreshing after a lost post-commit response.
+  static Future<Set<String>> _changedScalarKeys(
+      VentioDriftDatabase db, Map<String, dynamic> image) async {
+    final changed = <String>{};
+    for (final table in const ['settings', 'local_key_values', 'migration_meta']) {
+      final entry = image[table];
+      if (entry is! Map) continue;
+      final before = <String, Object?>{
+        for (final row in entry['rows'] as List)
+          if (row is Map && row['key'] is String)
+            row['key'] as String: row['value'],
+      };
+      final after = <String, Object?>{
+        for (final row in await db.customSelect(
+            'SELECT key, value FROM main.$table').get())
+          row.read<String>('key'): row.data['value'],
+      };
+      for (final key in {...before.keys, ...after.keys}) {
+        if (table == 'migration_meta' && key != 'sync_sequence_v1') continue;
+        if (before.containsKey(key) != after.containsKey(key) ||
+            before[key] != after[key]) {
+          changed.add(key);
+        }
+      }
+    }
+    return changed;
+  }
+
   static Future<List<SqlEditorResult>> runScript(String script,
       {required bool allowWrites, String? intent, String? scope,
        String? expectedPrevious, bool Function()? authorized,
@@ -257,6 +293,8 @@ class DatabaseSqlEditorService {
       throw ArgumentError('Invalid SQL write intent.');
     }
     final results = <SqlEditorResult>[];
+    Map<String, dynamic>? writeImage;
+    Set<String> affectedScalarKeys = const <String>{};
     await db.transaction(() async {
       void checkScope() {
         if (!identical(db, SqliteMigrationManager.database) ||
@@ -289,6 +327,9 @@ class DatabaseSqlEditorService {
           }
           // Receipts from the pre-atomic-audit implementation may have no
           // linked audit event. Never invent past events or replay their writes.
+          writeImage = Map<String, dynamic>.from(
+              jsonDecode(existing.read<String>('image')) as Map);
+          affectedScalarKeys = await _changedScalarKeys(db, writeImage!);
           checkScope();
           results.add(SqlEditorResult(statement: script, isQuery: false,
               rows: const [], message: linkedAudit.isEmpty
@@ -300,6 +341,7 @@ class DatabaseSqlEditorService {
           throw StateError('A matching write committed. Review before repeating.');
         }
         final image = await _preimage(db, statements);
+        writeImage = Map<String, dynamic>.from(jsonDecode(image) as Map);
         final checksum = _digest(image);
         await db.customStatement('INSERT INTO main.$_receipts '
             '(intent,scope,script,image,checksum) VALUES (?,?,?,?,?)',
@@ -369,10 +411,21 @@ class DatabaseSqlEditorService {
           isImportant: true,
           transactionDatabase: db,
         );
+        affectedScalarKeys = await _changedScalarKeys(db, writeImage!);
         checkScope();
       }
     });
-    return results;
+    if (writeImage == null) return results;
+    final tables = Set<String>.unmodifiable(writeImage!.keys);
+    final scalarKeys = Set<String>.unmodifiable(affectedScalarKeys);
+    return results.map((result) => SqlEditorResult(
+      statement: result.statement,
+      isQuery: result.isQuery,
+      rows: result.rows,
+      message: result.message,
+      affectedTables: tables,
+      affectedScalarKeys: scalarKeys,
+    )).toList(growable: false);
   }
 
   static String _auditDetails(String intent, int statementCount) =>
