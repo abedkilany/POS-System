@@ -5,7 +5,7 @@
 - Repository: `abedkilany/POS-System` (Ventio Old)
 - Branch: `audit/t02/parallel-r1-a06`
 - R2 baseline: `f0724fbea8f00c5f09c79789df8b00099dd7b70a` (the pinned A06 R1 submission)
-- Central quality gate read in full from `audit/t02/review-wave01` (observed head `49ad3b4`) at `docs/runtime-audit/t02/PARALLEL_R1_CENTRAL_QUALITY_GATE.md`; it was not merged or copied to this branch.
+- Central quality gate read in full from `audit/t02/review-wave01` (observed head `49ad3b46c20b`) at `docs/runtime-audit/t02/PARALLEL_R1_CENTRAL_QUALITY_GATE.md`; it was not merged or copied to this branch.
 - Scope: all 457 A06 assignments, rechecked against cited production and witness ranges with extra attention to backup/restore, updates/settings, admin routes, current API signatures, transaction injection, permissions and durable retry effects.
 - Review mode: independent and solo; no workers or delegation.
 - R2 evidence rows: 457; unique assigned IDs: 457; unreviewed: 0; all execution values: `NOT_RUN`.
