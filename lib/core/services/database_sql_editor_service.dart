@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' show Variable;
 import '../storage/sqlite/ventio_drift_database.dart';
 import '../storage/sqlite/sqlite_migration_manager.dart';
+import 'app_logging_service.dart';
 
 class SqlEditorResult {
   const SqlEditorResult({
@@ -18,6 +19,26 @@ class SqlEditorResult {
   final bool isQuery;
   final List<Map<String, Object?>> rows;
   final String message;
+}
+
+/// Immutable actor/target metadata captured by the authorized editor before
+/// executing a guarded write. Do not look up mutable UI state after commit.
+class SqlEditorAuditContext {
+  const SqlEditorAuditContext({
+    required this.entityId,
+    required this.userId,
+    required this.userName,
+    required this.storeId,
+    required this.branchId,
+    required this.deviceId,
+  });
+
+  final String entityId;
+  final String userId;
+  final String userName;
+  final String storeId;
+  final String branchId;
+  final String deviceId;
 }
 
 class DatabaseSqlEditorService {
@@ -213,7 +234,8 @@ class DatabaseSqlEditorService {
 
   static Future<List<SqlEditorResult>> runScript(String script,
       {required bool allowWrites, String? intent, String? scope,
-       String? expectedPrevious, bool Function()? authorized}) async {
+       String? expectedPrevious, bool Function()? authorized,
+       SqlEditorAuditContext? auditContext}) async {
     final db = SqliteMigrationManager.database;
     if (db == null) {
       throw StateError('SQLite database is not available.');
@@ -228,9 +250,10 @@ class DatabaseSqlEditorService {
       final error = validateStatement(statement, allowWrites: allowWrites);
       if (error != null) throw ArgumentError(error);
     }
-    final guarded = intent != null || scope != null;
+    final guarded = intent != null || scope != null || auditContext != null;
     if (guarded && (!allowWrites || intent == null || intent.trim().isEmpty ||
-        scope == null || scope.trim().isEmpty)) {
+        scope == null || scope.trim().isEmpty || auditContext == null ||
+        authorized == null)) {
       throw ArgumentError('Invalid SQL write intent.');
     }
     final results = <SqlEditorResult>[];
@@ -257,8 +280,20 @@ class DatabaseSqlEditorService {
               _digest(existing.read<String>('image')) != existing.read<String>('checksum')) {
             throw StateError('SQL intent conflict or damaged receipt.');
           }
+          final linkedAudit = await db.customSelect(
+              "SELECT id FROM audit_logs WHERE entity_type='database' "
+              "AND action='sql_write' AND details=?",
+              variables: [Variable<String>(_auditDetails(intent!, statements.length))]).get();
+          if (linkedAudit.length > 1) {
+            throw StateError('Duplicate SQL write audit records.');
+          }
+          // Receipts from the pre-atomic-audit implementation may have no
+          // linked audit event. Never invent past events or replay their writes.
+          checkScope();
           results.add(SqlEditorResult(statement: script, isQuery: false,
-              rows: const [], message: 'Already committed. No changes repeated.'));
+              rows: const [], message: linkedAudit.isEmpty
+                  ? 'Already committed. No changes repeated. Linked audit event unavailable; review historical receipt.'
+                  : 'Already committed. No changes repeated.'));
           return;
         }
         if (await latestIntent(script, scope!) != expectedPrevious) {
@@ -312,9 +347,36 @@ class DatabaseSqlEditorService {
         }
       }
       checkScope();
+      if (guarded) {
+        final actor = auditContext!;
+        // The same SQLite transaction owns both the receipt and the audit
+        // chain append. A failure here also rolls back every SQL mutation.
+        // Replay exits before this append, so lost responses cannot duplicate it.
+        await AuditLogger.record(
+          entityType: 'database',
+          entityId: actor.entityId,
+          action: 'sql_write',
+          summary: 'Database maintenance mutation',
+          details: _auditDetails(intent!, statements.length),
+          userId: actor.userId,
+          userName: actor.userName,
+          storeId: actor.storeId,
+          branchId: actor.branchId,
+          sessionId: actor.deviceId,
+          traceId: actor.deviceId,
+          deviceId: actor.deviceId,
+          sourceModule: 'database',
+          isImportant: true,
+          transactionDatabase: db,
+        );
+        checkScope();
+      }
     });
     return results;
   }
+
+  static String _auditDetails(String intent, int statementCount) =>
+      'operationId=$intent;statementCount=$statementCount';
 
   static bool isQueryStatement(String statement) {
     final first = _normalizedSql(statement).split(' ').first;

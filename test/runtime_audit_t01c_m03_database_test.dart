@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -290,6 +291,10 @@ void main() {
       "SELECT details FROM audit_logs WHERE action = 'sql_write' "
       "AND entity_type = 'database'",
     ).getSingle();
-    expect(audit.read<String>('details'), 'statementCount=1');
+    final receipt = await fixture.database.customSelect(
+      'SELECT intent FROM sql_editor_receipts_v1',
+    ).getSingle();
+    expect(audit.read<String>('details'),
+        'operationId=${receipt.read<String>('intent')};statementCount=1');
   });
 }

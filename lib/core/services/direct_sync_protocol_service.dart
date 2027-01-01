@@ -69,6 +69,13 @@ class DirectHostSyncEndpoint {
   ) async {
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] host protocol dispatch kind=$requestKind requestId=${payload['requestId'] ?? '-'}');
+    // The authenticated transport identifies a specific client and Store
+    // epoch. Apply that binding to EVERY protocol route, not just snapshots:
+    // a generic ACK or push must never advance another peer's durable cursor.
+    if (authenticatedDeviceId != null &&
+        !_isAuthenticatedSnapshotPeer(payload['deviceId']?.toString().trim() ?? '')) {
+      throw StateError('Direct request is outside the authenticated peer scope.');
+    }
     switch (requestKind) {
       case 'direct_client_push':
         return _handlePush(payload);

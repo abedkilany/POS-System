@@ -1,3 +1,26 @@
+# T02 — independent technical review wave 05
+
+Parent: `7e0c06d1aa7a32d415bfac1c3b48e936d6908e70`. Source review only; NOT_RUN, not full T02 acceptance. T01 numbers and locator routes unchanged.
+
+## Findings and delivery
+
+- SQL editor previously committed the DML and verified preimage receipt before independently appending the mounted editor's audit event. A failed event could leave changed business data without audit history. The guarded production path now places DML, intent receipt and audit-chain append in the same SQLite transaction, captures actor metadata before execution, checks authorization again before commit, and never appends a second event on replay. Legacy receipts remain unchanged and a missing linked event is explicitly reported; no historical audit events are invented. Legacy unguarded service calls are not audited by this new guarded contract.
+- Witnesses assert actual table rows, untouched data, preimages, receipt/event cardinality and actor/operation linkage, including a real abort trigger on audit_logs, permission loss, concurrent same-intent calls, correction and reopen. Fixed missing dart:convert import in the mounted database witness. This is authored evidence, not a successful run.
+- Direct Host endpoint previously applied the authenticated peer binding only to snapshot-related requests; a generic push/ACK could identify a different peer and update its state. All six authenticated dispatch routes now reject mismatched device or current Host store/branch/epoch before handler dispatch. Negative tests assert peer states unchanged and retain positive pull and exact matching snapshot ACK. This does not certify generic same-peer ACK claims, change-origin binding, scope races during asynchronous dispatch, or legacy unauthenticated paths.
+- OPEN: SQL cross-module witness proves app-to-SQL only. SQL write may touch unrelated tables while mounted refresh keys off the selected table/domain; scalar-cache reads can stay stale. Do not clear pending writes as a cache-refresh workaround. Need a safe affected-table refresh strategy and positive mounted SQL-to-consumer witness. No unsupported fix or closure claimed.
+
+## Review register
+
+- 11 applicable requirement rows examined in this limited review: 8 fix-authored, 2 scope-review-pending, 1 defect-open.
+- 3415 applicable rows remain PENDING for semantic review; 2 previously approved N/A unchanged. None of the 11 is a runtime PASS or full semantic certification.
+- Detailed source/witness references and limitations: WAVE05_TECHNICAL_REVIEW.csv. All 3426 applicable routes remain present; T01 remains 3425/3426 static-accepted, AUX-034.reversal PARTIAL pending isolated Windows rollback. No Main or workflow changes; no Tests, Analyzer, Build, application or Actions executed.
+
+## Next
+
+Resolve safe SQL-to-consumer refresh and complete Direct ACK/origin authorization review; continue high-risk accounting, inventory, archive-security and rollback semantic review. Do not declare T02 closed until actual assertion/fixture and application paths have been reviewed across every applicable case. T03 runtime execution is separately gated by owner instructions.
+
+---
+
 # T02 — independent review wave 04
 
 Parent: `b76626de4c9e4a8fba53fb04711a6d48a3bbbe0f` (wave 03). Source-integration gate for the 78 historical variant cases is complete. Full T02 semantic review and runtime acceptance are NOT complete.

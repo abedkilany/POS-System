@@ -454,6 +454,41 @@ void main() {
           final endpoint = DirectHostSyncEndpoint(reopenedHost.store,
               authenticatedDeviceId: clientId, authorization: scope);
           final before = SyncDeviceStateStore.loadPeerStates().map((s) => s.toJson()).toList();
+          final wrongPeer = throwsA(isA<StateError>().having(
+              (error) => error.message, 'message', contains('authenticated peer scope')));
+          // An authenticated client cannot acknowledge on another client's
+          // behalf, even by omitting the snapshot job or using push/pull routes.
+          final genericAck = {
+            'deviceId': 'other-client',
+            'appliedSequence': ack['appliedSequence'],
+            'ackSequence': ack['ackSequence'],
+            'appliedCursor': ack['appliedCursor'],
+            'ackCursor': ack['ackCursor'],
+          };
+          for (final kind in [
+            'direct_client_ack', 'direct_client_push', 'direct_client_pull',
+            'direct_client_pull_chunk', 'direct_client_snapshot_manifest',
+            'direct_client_snapshot_chunk',
+          ]) {
+            await expectLater(endpoint.handleRequest(kind, {
+              ...genericAck, 'changes': const <dynamic>[],
+              'sinceSequence': 0, 'pullId': 'missing', 'chunkIndex': 0,
+              'index': 0, 'jobId': 'missing',
+            }), wrongPeer);
+          }
+          final staleEpoch = DirectHostSyncEndpoint(reopenedHost.store,
+              authenticatedDeviceId: clientId, authorization: (
+                storeId: scope.storeId, branchId: scope.branchId,
+                storeEpoch: scope.storeEpoch + 1,
+              ));
+          await expectLater(staleEpoch.handleRequest('direct_client_ack', {
+            ...genericAck, 'deviceId': clientId,
+          }), wrongPeer);
+          expect(SyncDeviceStateStore.loadPeerStates().map((s) => s.toJson()).toList(), before);
+          // A legitimate pull can request a snapshot without carrying a job ID.
+          final validPull = await endpoint.handleRequest('direct_client_pull',
+              {'deviceId': clientId, 'sinceSequence': 0});
+          expect(validPull['needsSnapshot'], isTrue);
           await expectLater(endpoint.handleRequest('direct_client_ack',
               {...ack, 'snapshotJobId': 'wrong-generation'}), throwsStateError);
           await expectLater(endpoint.handleRequest('direct_client_ack',

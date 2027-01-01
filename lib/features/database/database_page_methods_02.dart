@@ -394,6 +394,18 @@ extension _DatabasePageStatePart2 on _DatabasePageState {
       if (intent == null) return;
     }
 
+    final identity = widget.store.runtime.identity;
+    final user = widget.store.security.activeUser;
+    final auditContext = hasWrites
+        ? SqlEditorAuditContext(
+            entityId: _selectedKey,
+            userId: user?.id ?? '',
+            userName: user?.username ?? '',
+            storeId: identity.storeId,
+            branchId: identity.branchId,
+            deviceId: widget.store.sync.deviceId,
+          )
+        : null;
     setState(() {
       _sqlRunning = true;
       _sqlError = null;
@@ -402,14 +414,9 @@ extension _DatabasePageStatePart2 on _DatabasePageState {
       final results = await DatabaseSqlEditorService.runScript(script,
           allowWrites: hasWrites && _sqlAllowWrites, intent: intent,
           scope: hasWrites ? scope : null, expectedPrevious: previous,
+          auditContext: auditContext,
           authorized: () => mounted && currentScope() == scope &&
               (!hasWrites || (_sqlAllowWrites && widget.store.security.canManageDatabase)));
-      if (hasWrites && intent != previous) {
-        await _auditDatabaseMutation(
-          'sql_write',
-          details: 'statementCount=${statements.length}',
-        );
-      }
       await widget.store.runtime.refreshAfterDatabaseChange(_selectedKey);
       await _reload();
       if (!mounted) return;
