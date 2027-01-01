@@ -1,19 +1,19 @@
-# A03 — T02 Round 2 substantive review (checkpoint)
+# A03 — T02 Round 2 substantive review (final)
 
 ## Scope and method
 
 Reviewed the assigned A03 cases against the production call paths, SQLite transaction boundaries, shared accounting/stock/payment/sync services, and the cited witness declarations and assertions. Central quality gate was read in full from `audit/t02/review-wave01` at `49ad3b46c20b659bcf357caa7e3c21192c3bab56` via fetch/show only; it was not merged. The evidence records static technical judgments only. No Tests, Analyzer, Build, app, Actions, or runtime execution were performed; every row is `NOT_RUN`. No production or test files, Main, or central register were changed. Existing R1 evidence/report remain intact.
 
-Highest-risk reviewed paths so far are sale creation/edit/cancellation, return creation/cancellation/edit, sale cash refund, customer/supplier account payments, and startup inventory/document migrations; held-cart and clear-cart paths were also traced. Review followed permissions, authoritative state, stock/batch movements, journals, customer/supplier ledgers, cash, sync queues and exact witness assertions.
+Highest-risk reviewed paths are sale creation/edit/cancellation, return creation/cancellation/edit, sale cash refund, customer/supplier account payments, and startup inventory/document migrations; held-cart and clear-cart paths were also traced. Review followed permissions, authoritative state, stock/batch movements, journals, customer/supplier ledgers, cash, sync queues and exact witness assertions.
 
 ## Checkpoint counts
 
-- Assigned: **460**; substantively reviewed and recorded: **389**; not yet reviewed in R2: **71**.
-- REVIEWED_VALID_NOT_RUN: **353**.
+- Assigned: **460**; substantively reviewed and recorded: **460**; not yet reviewed in R2: **0**.
+- REVIEWED_VALID_NOT_RUN: **417**.
 - REVIEWED_DEFECT_NOT_RUN: **15**.
-- REVIEWED_INCONCLUSIVE_NOT_RUN: **21**.
+- REVIEWED_INCONCLUSIVE_NOT_RUN: **28**.
 - Defect dispositions are not runtime failures: all remain NOT_RUN.
-- Reviewed function groups: AUX-062, AUX-068, AUX-072, CUS-001, CUS-002, CUS-003, CUS-004, CUS-005, CUS-006, CUS-007, CUS-008, DLV-001, DLV-002, DLV-003, DLV-004, QUO-001, QUO-002, QUO-003, QUO-004, QUO-005, QUO-006, SAL-001, SAL-002, SAL-003, SAL-004, SAL-005, SAL-006, SAL-007, SAL-008, SAL-009, SAL-010, SAL-011, SAL-012, SAL-013, SAL-014, SAL-015, SAL-016, SAL-017, SAL-019, SUP-003, SUP-004, SUP-005. No non-A03 IDs.
+- Reviewed function groups: AUX-030, AUX-062, AUX-068, AUX-072, AUX-076, AUX-078, CUS-001, CUS-002, CUS-003, CUS-004, CUS-005, CUS-006, CUS-007, CUS-008, DLV-001, DLV-002, DLV-003, DLV-004, QUO-001, QUO-002, QUO-003, QUO-004, QUO-005, QUO-006, SAL-001, SAL-002, SAL-003, SAL-004, SAL-005, SAL-006, SAL-007, SAL-008, SAL-009, SAL-010, SAL-011, SAL-012, SAL-013, SAL-014, SAL-015, SAL-016, SAL-017, SAL-018, SAL-019, SAL-020, SUP-001, SUP-002, SUP-003, SUP-004, SUP-005, SUP-006. No non-A03 IDs.
 
 ## Defects found
 
@@ -26,18 +26,14 @@ Highest-risk reviewed paths so far are sale creation/edit/cancellation, return c
 - **R2-A03-D007 — clear-cart save failure is hidden after visible clear.** Clear updates UI then queues active-draft persistence with an error handler that only logs. A failed write can leave old draft persisted and make it reappear after restart. Affected: SAL-004.failure_atomicity.
 - **R2-A03-D008 — quotation create replay creates a second document.** `createSaleQuotation` has no request identity or existing-intent lookup; replaying identical input creates a new ID, quotation number, header and line. The direct replay witness confirms two persisted quote documents. Affected: QUO-001.retry_idempotency.
 
-## Review limits and remaining work
+## Review limits and inconclusive cases
 
-R1’s 460 inconclusive rows were not carried forward as semantic conclusions. R2 currently contains only the requirements listed in the evidence CSV. The remainder below is still unreviewed/PENDING for R2; no blanket acceptance is implied. Some reviewed axes also remain inconclusive where the witness does not inspect the required durable surface (notably restart/physical state or concurrency).
-
-### Unreviewed assigned requirement IDs
-
-`AUX-030.concurrency`, `AUX-030.cross_module`, `AUX-030.failure_atomicity`, `AUX-030.invalid_boundary`, `AUX-030.normal`, `AUX-030.permissions`, `AUX-030.physical_reads_writes`, `AUX-030.restart`, `AUX-030.retry_idempotency`, `AUX-076.concurrency`, `AUX-076.cross_module`, `AUX-076.failure_atomicity`, `AUX-076.invalid_boundary`, `AUX-076.normal`, `AUX-076.permissions`, `AUX-076.physical_reads_writes`, `AUX-076.restart`, `AUX-076.retry_idempotency`, `AUX-076.sync`, `AUX-078.concurrency`, `AUX-078.cross_module`, `AUX-078.failure_atomicity`, `AUX-078.invalid_boundary`, `AUX-078.normal`, `AUX-078.permissions`, `AUX-078.physical_reads_writes`, `AUX-078.restart`, `AUX-078.retry_idempotency`, `AUX-078.sync`, `SAL-018.concurrency`, `SAL-018.failure_atomicity`, `SAL-018.invalid_boundary`, `SAL-018.normal`, `SAL-018.permissions`, `SAL-018.physical_reads_writes`, `SAL-018.restart`, `SAL-018.retry_idempotency`, `SAL-020.calculation`, `SAL-020.cross_module`, `SAL-020.invalid_boundary`, `SAL-020.normal`, `SAL-020.permissions`, `SAL-020.physical_reads_writes`, `SUP-001.concurrency`, `SUP-001.cross_module`, `SUP-001.failure_atomicity`, `SUP-001.invalid_boundary`, `SUP-001.normal`, `SUP-001.permissions`, `SUP-001.physical_reads_writes`, `SUP-001.restart`, `SUP-001.retry_idempotency`, `SUP-001.sync`, `SUP-002.concurrency`, `SUP-002.cross_module`, `SUP-002.failure_atomicity`, `SUP-002.invalid_boundary`, `SUP-002.normal`, `SUP-002.permissions`, `SUP-002.physical_reads_writes`, `SUP-002.restart`, `SUP-002.retry_idempotency`, `SUP-002.sync`, `SUP-006.calculation`, `SUP-006.concurrency`, `SUP-006.cross_module`, `SUP-006.invalid_boundary`, `SUP-006.normal`, `SUP-006.permissions`, `SUP-006.physical_reads_writes`, `SUP-006.retry_idempotency`.
+R1’s 460 inconclusive rows were not carried forward as semantic conclusions. All 460 assigned requirement axes now have an individual R2 evidence row; 28 remain explicitly inconclusive where the available source and witness do not establish the complete requested boundary. These are not counted as valid. In particular, a few witnesses do not inspect remote cross-module completion, same-intent retry semantics, or required concurrency behavior. See each row’s scope note for the specific limit. No assigned IDs remain unreviewed.
 
 ## Repository/checkpoint state
 
 - Branch: `audit/t02/parallel-r1-a03`.
-- R2 review tree began from R1 branch HEAD `f9b42c390c6fb1793755628fb7e69aedd59a8fd8` (short `f9b42c3`), whose audit baseline names preparation commit `3c35b69e9b701540b6454530f9715f19e36290f5`; central gate SHA above.
-- This report is a progress checkpoint, not completion of the 460-case assignment. Review duration at this checkpoint is approximately 44 minutes from the observed R2 continuation at 17:00 UTC through 17:44 UTC; wall-clock start is approximate.
+- R2 review tree began from R1 branch HEAD `109d3351ea7c11e5ce7ed24bdfc535b50007148a` (short `109d335`), whose audit baseline names preparation commit `3c35b69e9b701540b6454530f9715f19e36290f5`; central gate SHA above.
+- This is the final R2 review report. Review duration was approximately 51 minutes from the observed continuation at 17:00 UTC through 17:51 UTC; the start time is approximate.
 - All reviewed evidence rows are `NOT_RUN`; no command executed tests, analysis, build, app, or actions.
 - No non-owned rows or out-of-scope source changes are present. R1 results are preserved.
