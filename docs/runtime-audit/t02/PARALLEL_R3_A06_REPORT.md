@@ -13,11 +13,11 @@
 
 | R2 owner and disposition | R3 valid | R3 defect | R3 inconclusive | Total |
 |---|---:|---:|---:|---:|
-| A06 — `REVIEWED_INCONCLUSIVE_NOT_RUN` | 7 | 0 | 6 | 13 |
+| A06 — `REVIEWED_INCONCLUSIVE_NOT_RUN` | 2 | 5 | 6 | 13 |
 | A03 — `REVIEWED_VALID_NOT_RUN` | 13 | 0 | 0 | 13 |
-| **Total** | **20** | **0** | **6** | **26** |
+| **Total** | **15** | **5** | **6** | **26** |
 
-The seven A06 cases resolved as valid are `AUX-075.cross_module`, `.normal`, `.physical_reads_writes`, `.restart`, `.sync`, `SET-012.invalid_boundary`, and `SET-016.invalid_boundary`. Five `AUX-075` axes remain inconclusive (`concurrency`, `failure_atomicity`, `invalid_boundary`, `permissions`, `retry_idempotency`); the current linked-client witness covers adoption but not those specific overlapping/failure/permission/invalid/retry boundaries. `SET-016.restart` also remains inconclusive because the available witness does not close and reopen SQLite or reconstruct a fresh store.
+Two A06 cases resolved as valid are `SET-012.invalid_boundary` and `SET-016.invalid_boundary`. Five `AUX-075` cases are defects under one shared root (`normal`, `cross_module`, `physical_reads_writes`, `restart`, `sync`). Five `AUX-075` axes remain inconclusive (`concurrency`, `failure_atomicity`, `invalid_boundary`, `permissions`, `retry_idempotency`); current witnesses do not cover successful overlapping adoption, failure during registry save, invalid Direct payload filtering, the adoption permission boundary, or idempotent repeated adoption. `SET-016.restart` also remains inconclusive because the available witness does not close and reopen SQLite or reconstruct a fresh store.
 
 All 13 reassigned A03 candidates remain valid after replacing nonexistent source locators with current paths and matching the cited test calls/assertions: `SUP-005` six axes and `SAL-015` seven axes. The supplier invalid-boundary claim is scoped to the empty-ledger/no-activity state; the sale invalid-boundary claim is scoped to a stale quick-grid reference to an inactive product. The print invalid-boundary claim is scoped to unsupported persisted paper-format fallback. No classification is a runtime pass.
 
@@ -25,7 +25,9 @@ All 13 reassigned A03 candidates remain valid after replacing nonexistent source
 
 ### Direct device monitoring (`AUX-075`)
 
-The current settings route embeds `SyncMonitoringSection`. It calls `listDevicesWithLimit`, and on a successful response it may adopt eligible linked Client rows into the local Host registry. The current code rechecks Host identity and `syncManage` at the serialized write boundary. `LanSyncSettings.save` persists the registry setting. The focused current-tree test serves `/api/sync/devices`, checks the adopted registry row and stored setting, closes the fixture, reopens the same SQLite file, and reads the adopted name back. This resolves the prior normal, Direct-to-Host cross-module, local physical read/write, restart, and scoped adoption/sync evidence gaps.
+The current settings route embeds `SyncMonitoringSection`. It calls `listDevicesWithLimit`, and on a successful response it may adopt eligible linked Client rows into the local Host registry. The current code rechecks Host identity and `syncManage` at the serialized write boundary. The focused current-tree test serves `/api/sync/devices`, inserts a new Direct-only client, checks the adopted registry row and stored setting, closes the fixture, reopens the same SQLite file, and reads the adopted name back. This supports the new Direct-only client path but does not cover migration of an existing `pairedDevices` entry.
+
+**R3-A06-D001 — same-length Host registry migration is not saved (production).** `LanSyncSettings.load()` parses through `fromJson`, which already migrates `pairedDevices` into `hostRegistry` in memory without the current Host ID. The monitoring caller then invokes `withMigratedHostRegistry(currentHostId)`; that can update existing entry fields (device token, host ID, active status) while preserving map length. The caller sets `changed` only from the length delta. A valid successful `/api/sync/devices` response may contain an empty `devices` list and is still marked `readSucceeded=true`; adoption then has no row loop to set `changed=true`, so the final `settings.save` is skipped. This makes the migration-loss scenario independent of device metadata. After reopen, the older persisted registry values remain. The positive new-client witness does not exercise this existing paired-device migration branch. This one root affects `AUX-075.normal`, `.cross_module`, `.physical_reads_writes`, `.restart`, and `.sync`; these are five affected axes, not five root defects.
 
 The separate `repairLegacyDirectDeviceLinks` API is an explicit rejection stub. Its overlapping legacy API witness proves those retired service calls reject without remote requests or local/sync-table mutation; it does not substitute for concurrency or retry evidence on the current monitoring adoption route. A failed list request proves LAN settings remain byte-identical when failure occurs before adoption, but no witness injects failure into the target registry save. The restricted-actor witness covers deletion of a LAN registry row, not automatic adoption under missing `syncManage`. The revoked-row witness covers a preexisting LAN registry row, not filtering invalid Direct payload rows. These are the exact remaining limits.
 
@@ -43,7 +45,7 @@ A03 cited nonexistent `sale_price_list.dart`. The current price-list lookup is i
 
 ## Defect roots and execution
 
-- New R3 defect roots: **0**; defect-affected cases: **0**. No assigned case demonstrated a concrete production or witness defect after current-source reconciliation.
+- New R3 defect roots: **1** (`R3-A06-D001`); defect-affected cases: **5** (`AUX-075.normal`, `.cross_module`, `.physical_reads_writes`, `.restart`, `.sync`). The root is a production persistence-change detection defect described above.
 - Unique assigned IDs: 26; unique evidence rows: 26; missing assigned IDs: 0; duplicate IDs: 0; foreign IDs: 0.
 - Execution: 26 `NOT_RUN`; no Tests, Analyzer, Build, app, Actions, or runtime database operation was launched.
 - No application, test, central register, Main, R1, or R2 file was changed. Only the R3 A06 evidence CSV and report are submission artifacts.
