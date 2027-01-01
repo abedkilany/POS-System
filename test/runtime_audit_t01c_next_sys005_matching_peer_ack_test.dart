@@ -561,4 +561,131 @@ void main() {
       });
     }, _LoopbackHttpOverrides()),
   );
+
+  test('authenticated Direct ACK requires a complete issued pull and push origin binding',
+      () async {
+    final fixture = await M03Fixture.open();
+    final store = fixture.store;
+    final identity = store.runtime.identity;
+    const peerId = 'direct-matching-peer';
+    const peerStatesKey = 'host_authoritative_sync_peer_states_v1';
+    final scope = (storeId: identity.storeId, branchId: identity.branchId,
+        storeEpoch: identity.storeEpoch);
+    final endpoint = DirectHostSyncEndpoint(store,
+        authenticatedDeviceId: peerId, authorization: scope);
+    Map<String, dynamic> ack(int sequence, String cursor) => {
+      'deviceId': peerId, 'appliedSequence': sequence, 'ackSequence': sequence,
+      'appliedCursor': cursor, 'ackCursor': cursor,
+      'storeEpoch': identity.storeEpoch,
+    };
+    final before = await _scalar(fixture, peerStatesKey);
+    final invented = ack(store.sync.latestStoredAuthoritativeSequence + 200, '2099-01-01T00:00:00Z');
+    await expectLater(endpoint.handleRequest('direct_client_ack', invented), throwsStateError);
+    final fakeFloor = await endpoint.handleRequest('direct_client_pull', {
+      'deviceId': peerId, 'sinceSequence': invented['ackSequence'],
+      'since': invented['ackCursor'],
+    });
+    expect(fakeFloor['needsSnapshot'], isTrue);
+    expect(await _scalar(fixture, peerStatesKey), before);
+
+    final manifest = await endpoint.handleRequest('direct_client_snapshot_manifest',
+        {'deviceId': peerId});
+    for (var i = 0; i < (manifest['totalChunks'] as int); i++) {
+      await endpoint.handleRequest('direct_client_snapshot_chunk', {
+        'deviceId': peerId, 'index': i, 'jobId': manifest['jobId'],
+      });
+    }
+    final scopeKey = base64Url.encode(utf8.encode(jsonEncode([
+      identity.storeId, identity.branchId, identity.storeEpoch,
+      identity.deviceId, peerId,
+    ])));
+    final receiptKey = '${DirectHostSyncEndpoint.issuedSnapshotKeyPrefix}$scopeKey';
+    final snapshot = jsonDecode((await _scalar(fixture, receiptKey))!) as Map;
+    final snapshotSeq = snapshot['sequence'] as int;
+    final snapshotCursor = snapshot['cursor'] as String;
+    await endpoint.handleRequest('direct_client_ack', {
+      ...ack(snapshotSeq, snapshotCursor), 'snapshotJobId': manifest['jobId'],
+    });
+
+    // The authenticated device must also be the actual envelope and V2 origin.
+    // A contradictory change must not be accepted or alter durable ACK state.
+    const productId = 'PR-DIRECT-ORIGIN-WITNESS';
+    final product = Product(id: productId, name: 'Origin-bound fixture',
+        code: 'DIRECT-ORIGIN', price: 9, cost: 4, stock: 0,
+        category: 'General', trackStock: false,
+        storeId: identity.storeId, branchId: identity.branchId);
+    Map<String, dynamic> draft(String origin, String metaOrigin) => {
+      'id': 'direct-origin-command', 'entityType': 'product',
+      'entityId': productId, 'operation': 'upsert', 'deviceId': origin,
+      'createdAt': DateTime.now().toUtc().toIso8601String(),
+      'storeId': identity.storeId, 'branchId': identity.branchId,
+      'storeEpoch': identity.storeEpoch, 'sequence': 0,
+      'payload': {...product.toJson(), '_syncV2': {
+        'kind': 'draftCommand', 'requestId': 'direct-origin-command',
+        'sourceDeviceId': metaOrigin, 'sourceRole': 'client',
+      }},
+    };
+    final ackBeforeForgery = await _scalar(fixture, peerStatesKey);
+    final eventsBefore = (await fixture.database.customSelect(
+        'SELECT id FROM sync_events ORDER BY id').get()).map((r) => r.data).toList();
+    for (final change in [draft('other-device', peerId), draft(peerId, 'other-device')]) {
+      await expectLater(endpoint.handleRequest('direct_client_push', {
+        'deviceId': peerId, 'sequence': snapshotSeq + 200, 'changes': [change],
+      }), throwsStateError);
+    }
+    expect(store.catalog.productById(productId), isNull);
+    expect((await fixture.database.customSelect(
+        "SELECT id FROM products WHERE id='$productId'").get()), isEmpty);
+    expect((await fixture.database.customSelect('SELECT id FROM sync_events ORDER BY id').get())
+        .map((r) => r.data).toList(), eventsBefore);
+    expect(await _scalar(fixture, peerStatesKey), ackBeforeForgery);
+
+    final push = await endpoint.handleRequest('direct_client_push', {
+      'deviceId': peerId, 'sequence': snapshotSeq + 200,
+      'changes': [draft(peerId, peerId)],
+    });
+    expect(push['ackIds'], ['direct-origin-command']);
+    expect(store.catalog.productById(productId)?.name, 'Origin-bound fixture');
+    final durableProduct = await fixture.database.customSelect(
+        "SELECT name FROM products WHERE id='$productId'").getSingle();
+    expect(durableProduct.read<String>('name'), 'Origin-bound fixture');
+    final afterPush = SyncDeviceStateStore.loadPeerStates()
+        .singleWhere((s) => s.deviceId == peerId);
+    expect(afterPush.lastAckSequence, snapshotSeq);
+    expect(afterPush.lastAppliedSequence, snapshotSeq);
+
+    final pull = await endpoint.handleRequest('direct_client_pull', {
+      'deviceId': peerId, 'storeEpoch': identity.storeEpoch,
+      'sinceSequence': snapshotSeq, 'since': snapshotCursor,
+    });
+    expect(pull['needsSnapshot'], isFalse);
+    final generated = pull['generatedSequence'] as int;
+    final cursor = pull['generatedAt'] as String;
+    expect(generated, greaterThan(snapshotSeq));
+    final delivered = <dynamic>[...(pull['changes'] as List)];
+    for (var i = 1; i < (pull['totalChunks'] as int); i++) {
+      final response = await endpoint.handleRequest('direct_client_pull_chunk', {
+        'deviceId': peerId, 'pullId': pull['pullId'], 'chunkIndex': i,
+      });
+      delivered.addAll(response['changes'] as List);
+    }
+    expect(delivered.where((change) => change['entityId'] == productId), isNotEmpty);
+    final issuedKey = '${DirectHostSyncEndpoint.issuedPullKeyPrefix}$scopeKey';
+    final issued = jsonDecode((await _scalar(fixture, issuedKey))!) as Map;
+    expect(issued['sequence'], generated);
+    expect(DateTime.parse(issued['cursor'] as String).isAtSameMomentAs(DateTime.parse(cursor)), isTrue);
+    final beforeAck = await _scalar(fixture, peerStatesKey);
+    await expectLater(endpoint.handleRequest('direct_client_ack',
+        ack(generated + 1, cursor)), throwsStateError);
+    await expectLater(endpoint.handleRequest('direct_client_ack',
+        ack(generated, '2099-01-01T00:00:00Z')), throwsStateError);
+    expect(await _scalar(fixture, peerStatesKey), beforeAck);
+    final accepted = await endpoint.handleRequest('direct_client_ack', ack(generated, cursor));
+    expect(accepted['ackSequence'], generated);
+    final persisted = jsonDecode((await _scalar(fixture, peerStatesKey))!) as List;
+    final matching = persisted.cast<Map>().singleWhere((p) => p['deviceId'] == peerId);
+    expect(matching['lastAckSequence'], generated);
+    expect(matching['lastAppliedSequence'], generated);
+    expect(DateTime.parse(matching['lastAckCursor'] as String).isAtSameMomentAs(DateTime.parse(cursor)), isTrue);
+  });
 }

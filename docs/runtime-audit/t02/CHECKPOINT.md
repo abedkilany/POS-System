@@ -1,3 +1,15 @@
+# T02 — technical review wave 08 (2027-01-01)
+
+Parent: `8a26c883b90386e48e7a5b26fb81b73a3444ee6e` (Wave 07). Continue from the central branch head.
+
+- Direct authenticated ordinary ACK now requires an exact scoped receipt for a fully issued pull. Reject fabricated pull floors above Host/known peer progress, preserve the core snapshot-required response, and do not treat a push sequence claim as acknowledgement. Bind each pushed change envelope and explicit V2 source to the authenticated peer; reject explicitly mismatched scope before dispatch/apply.
+- Scope checks around asynchronous steps and client confirmation added. Authored isolated test with false ACK/floor, spoofed origin, unchanged durable state, and positive matching snapshot/push/pull/ACK. Existing unbound endpoint behavior retained; current authenticated incremental client need not echo pullId. Historical peer state used for compatibility is not retroactively verified.
+- Remaining: actual Windows execution, complete multi-chunk and parallel-request witnesses, atomic scope fencing through underlying persistence/maintenance (boundary checks alone do not undo already committed effects), legacy older authenticated snapshot ACK negotiation and other authorization/sync paths. An issued pull receipt is not proof that a remote device durably applied the batch.
+
+SYS-005.sync remains REVIEWED_SCOPE_PENDING_NOT_RUN, not closed. Register unchanged: 18 reviewed (9 fix-authored, 2 scope-pending, 4 witness-strengthened, 3 witness-import-fixed), 3407 PENDING, 1 BLOCKED_WINDOWS, 2 owner N/A. All 3428 NOT_RUN. No Main or workflow changes. Next: complete Direct remaining scope/legacy/concurrency witnesses; high-risk accounting/inventory/archive/security review.
+
+---
+
 # T02 — technical review wave 07 (2027-01-01)
 
 Parent: `c172db902a5714efeca5cab7ee1620df65cd7532`. Resume from this wave's central branch head.

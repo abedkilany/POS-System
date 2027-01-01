@@ -28,6 +28,7 @@ class _DirectPullJob {
   final String generatedAt;
   final int generatedSequence;
   final bool hasMoreChanges;
+  final Set<int> servedIndexes = <int>{0};
 }
 
 /// Implements the Host-side Direct request protocol.
@@ -42,11 +43,13 @@ class DirectHostSyncEndpoint {
     this.store, {
     this.authenticatedDeviceId,
     this.authorization,
-  }) : _core = UnifiedSyncCoreService(store.sync);
+  }) : _authenticatedHostDeviceId = store.runtime.identity.deviceId,
+       _core = UnifiedSyncCoreService(store.sync);
 
   final SyncSession store;
   final String? authenticatedDeviceId;
   final DirectHostAuthorization? authorization;
+  final String _authenticatedHostDeviceId;
   final UnifiedSyncCoreService _core;
   List<Map<String, dynamic>>? _snapshotChunks;
   int? _snapshotSequence;
@@ -72,8 +75,10 @@ class DirectHostSyncEndpoint {
     // The authenticated transport identifies a specific client and Store
     // epoch. Apply that binding to EVERY protocol route, not just snapshots:
     // a generic ACK or push must never advance another peer's durable cursor.
-    if (authenticatedDeviceId != null &&
-        !_isAuthenticatedSnapshotPeer(payload['deviceId']?.toString().trim() ?? '')) {
+    final deviceId = payload['deviceId']?.toString().trim() ?? '';
+    _checkAuthenticatedScope(deviceId);
+    if (authenticatedDeviceId != null && payload['storeEpoch'] != null &&
+        payload['storeEpoch'] != authorization?.storeEpoch) {
       throw StateError('Direct request is outside the authenticated peer scope.');
     }
     switch (requestKind) {
@@ -95,23 +100,54 @@ class DirectHostSyncEndpoint {
   }
 
   static const issuedSnapshotKeyPrefix = 'direct_snapshot_issued_v1_';
+  static const issuedPullKeyPrefix = 'direct_pull_issued_v1_';
+
+  void _checkAuthenticatedScope(String deviceId) {
+    if (authenticatedDeviceId != null && !_isAuthenticatedSnapshotPeer(deviceId)) {
+      throw StateError('Direct request is outside the authenticated peer scope.');
+    }
+  }
 
   bool _isAuthenticatedSnapshotPeer(String deviceId) {
     final identity = store.runtime.identity;
-    return identity.isHost && deviceId.isNotEmpty &&
+    return identity.isHost && identity.deviceId == _authenticatedHostDeviceId &&
+        deviceId.isNotEmpty &&
         authenticatedDeviceId == deviceId &&
         authorization?.storeId == identity.storeId &&
         authorization?.branchId == identity.branchId &&
         authorization?.storeEpoch == identity.storeEpoch;
   }
 
-  String _issuedSnapshotKey(String deviceId) {
+  String _issuedSnapshotKey(String deviceId) =>
+      _scopedReceiptKey(issuedSnapshotKeyPrefix, deviceId);
+
+  String _issuedPullKey(String deviceId) =>
+      _scopedReceiptKey(issuedPullKeyPrefix, deviceId);
+
+  String _scopedReceiptKey(String prefix, String deviceId) {
     final identity = store.runtime.identity;
     final scope = base64Url.encode(utf8.encode(jsonEncode([
       identity.storeId, identity.branchId, identity.storeEpoch,
       identity.deviceId, deviceId,
     ])));
-    return '$issuedSnapshotKeyPrefix$scope';
+    return '$prefix$scope';
+  }
+
+  Future<void> _recordIssuedPull(String deviceId, _DirectPullJob job) async {
+    _checkAuthenticatedScope(deviceId);
+    final cursor = DateTime.tryParse(job.generatedAt);
+    if (cursor == null || job.generatedSequence < 0) {
+      throw StateError('Direct pull has no verifiable cursor.');
+    }
+    final key = _issuedPullKey(deviceId);
+    await LocalDatabaseService.setString(key, jsonEncode({
+      'jobId': job.id, 'cursor': cursor.toIso8601String(),
+      'sequence': job.generatedSequence,
+    }));
+    _checkAuthenticatedScope(deviceId);
+    if (key != _issuedPullKey(deviceId)) {
+      throw StateError('Direct pull scope changed during issuance.');
+    }
   }
 
   Future<Map<String, dynamic>> _handleSnapshotManifest(
@@ -151,6 +187,10 @@ class DirectHostSyncEndpoint {
       await LocalDatabaseService.setString(receiptKey, jsonEncode({
         'jobId': jobId, 'cursor': cursor.toIso8601String(), 'sequence': sequence,
       }));
+      _checkAuthenticatedScope(deviceId);
+      if (receiptKey != _issuedSnapshotKey(deviceId)) {
+        throw StateError('Direct snapshot scope changed during issuance.');
+      }
     }
     return {
       'totalChunks': chunks.length,
@@ -198,8 +238,27 @@ class DirectHostSyncEndpoint {
     final rawChanges = payload['changes'] as List<dynamic>? ?? const [];
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] host push received count=${rawChanges.length} device=${payload['deviceId'] ?? '-'}');
-    final changes =
-        _core.filterOutLocalEchoes(_core.decodeRemoteChanges(rawChanges));
+    final deviceId = payload['deviceId']?.toString().trim() ?? '';
+    final decoded = _core.decodeRemoteChanges(rawChanges);
+    if (authenticatedDeviceId != null) {
+      _checkAuthenticatedScope(deviceId);
+      final identity = store.runtime.identity;
+      for (final change in decoded) {
+        final metadata = change.payload['_syncV2'];
+        // Bind envelope origin before filtering local echoes. Existing legacy
+        // envelopes may lack company/branch metadata; explicit mismatches
+        // and every contradictory V2 source identity are rejected.
+        if (change.deviceId != deviceId ||
+            (change.storeId.isNotEmpty && change.storeId != identity.storeId) ||
+            (change.branchId.isNotEmpty && change.branchId != identity.branchId) ||
+            change.storeEpoch != identity.storeEpoch ||
+            (metadata != null && (metadata is! Map ||
+                metadata['sourceDeviceId'] != deviceId))) {
+          throw StateError('Direct change origin is outside the authenticated peer scope.');
+        }
+      }
+    }
+    final changes = _core.filterOutLocalEchoes(decoded);
     if (_core.containsHostOnlyOperation(changes)) {
       throw StateError('Reset data can only be initiated on the Host device.');
     }
@@ -209,10 +268,10 @@ class DirectHostSyncEndpoint {
       mirrorToDirect: false,
       verifyApplied: true,
     );
+    _checkAuthenticatedScope(deviceId);
     applyWatch.stop();
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] host push applied accepted=${accepted.ackIds.length} rejected=${accepted.rejected.length} applyMs=${applyWatch.elapsedMilliseconds} hostSequence=${store.sync.latestStoredAuthoritativeSequence}');
-    final deviceId = payload['deviceId']?.toString().trim() ?? '';
     final sequence = int.tryParse(
           payload['sequence']?.toString() ??
               payload['lastAppliedSequence']?.toString() ??
@@ -223,9 +282,12 @@ class DirectHostSyncEndpoint {
       await SyncDeviceStateStore.recordPeerSyncResult(
         deviceId: deviceId,
         transport: 'direct',
-        ackSequence: sequence,
-        appliedSequence: sequence,
+        // A push proves upload/liveness, not receipt of any Host changes.
+        // Keep pre-existing legacy behavior only on the unbound endpoint.
+        ackSequence: authenticatedDeviceId == null ? sequence : null,
+        appliedSequence: authenticatedDeviceId == null ? sequence : null,
       );
+      _checkAuthenticatedScope(deviceId);
     }
     return {
       'ackIds': accepted.ackIds,
@@ -236,7 +298,32 @@ class DirectHostSyncEndpoint {
     };
   }
 
+  bool _canUsePullFloor(String deviceId, int sequence, DateTime? cursor) {
+    if (sequence < 0 || sequence > store.sync.latestStoredAuthoritativeSequence) {
+      return false;
+    }
+    final peers = SyncDeviceStateStore.loadPeerStates()
+        .where((peer) => peer.deviceId == deviceId);
+    final peer = peers.isEmpty ? null : peers.first;
+    if (peer != null && sequence <= peer.lastAckSequence &&
+        (cursor == null || (peer.lastAckCursor != null &&
+            !cursor.isAfter(peer.lastAckCursor!)))) {
+      // Preserve the durable prior Host cursor, including LAN/legacy state;
+      // it is not retrospective proof of historic client data.
+      return true;
+    }
+    // Recover when the Client durably applied a fully issued pull but its
+    // explicit ACK response was lost. Do not trust an arbitrary since floor.
+    final raw = LocalDatabaseService.getString(_issuedPullKey(deviceId));
+    if (raw == null || raw.isEmpty || cursor == null) return false;
+    final issued = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+    final issuedCursor = DateTime.tryParse(issued['cursor']?.toString() ?? '');
+    return issued['sequence'] == sequence && issuedCursor != null &&
+        cursor.isAtSameMomentAs(issuedCursor);
+  }
+
   Future<Map<String, dynamic>> _handlePull(Map<String, dynamic> payload) async {
+    final deviceId = payload['deviceId']?.toString().trim() ?? '';
     final sinceSequence = int.tryParse(
           payload['sinceSequence']?.toString() ??
               payload['since_sequence']?.toString() ??
@@ -248,7 +335,8 @@ class DirectHostSyncEndpoint {
     final since = DateTime.tryParse(
       payload['since']?.toString() ?? payload['sinceAt']?.toString() ?? '',
     );
-    if (sinceSequence <= 0 && since == null) {
+    if ((sinceSequence <= 0 && since == null) ||
+        (authenticatedDeviceId != null && !_canUsePullFloor(deviceId, sinceSequence, since))) {
       SyncDiagnosticsLog.add('[SYNC_TRACE] host pull requiresSnapshot=true');
       return {
         'needsSnapshot': true,
@@ -265,6 +353,12 @@ class DirectHostSyncEndpoint {
       ),
     ) as Map<String, dynamic>;
     exportWatch.stop();
+    if (decoded['needsSnapshot'] == true) {
+      return {
+        'needsSnapshot': true, 'changes': const <dynamic>[],
+        'generatedSequence': decoded['generatedSequence'],
+      };
+    }
     final changes = decoded['changes'] as List<dynamic>? ?? const <dynamic>[];
     final chunks = _splitPullChunks(changes);
     final pullId =
@@ -282,7 +376,10 @@ class DirectHostSyncEndpoint {
       while (_pullJobs.length > 64) {
         _pullJobs.remove(_pullJobs.keys.first);
       }
+    } else if (authenticatedDeviceId != null) {
+      await _recordIssuedPull(deviceId, job);
     }
+    _checkAuthenticatedScope(deviceId);
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] host pull response changes=${changes.length} chunks=${chunks.length} exportMs=${exportWatch.elapsedMilliseconds} generatedSequence=${decoded['generatedSequence'] ?? 0} hasMore=${decoded['hasMoreChanges'] == true}');
     final selection = _canSyncSaleWarehouse(payload)
@@ -305,6 +402,7 @@ class DirectHostSyncEndpoint {
   Future<Map<String, dynamic>> _handlePullChunk(
     Map<String, dynamic> payload,
   ) async {
+    final deviceId = payload['deviceId']?.toString().trim() ?? '';
     final pullId = payload['pullId']?.toString().trim() ?? '';
     final index = int.tryParse(payload['chunkIndex']?.toString() ?? '') ?? -1;
     final job = _pullJobs[pullId];
@@ -314,9 +412,16 @@ class DirectHostSyncEndpoint {
     if (index < 0 || index >= job.chunks.length) {
       throw StateError('Invalid Direct pull chunk index: $index.');
     }
-    if (index == job.chunks.length - 1) {
+    if (authenticatedDeviceId != null) {
+      job.servedIndexes.add(index);
+      if (job.servedIndexes.length == job.chunks.length) {
+        await _recordIssuedPull(deviceId, job);
+        _pullJobs.remove(pullId);
+      }
+    } else if (index == job.chunks.length - 1) {
       _pullJobs.remove(pullId);
     }
+    _checkAuthenticatedScope(deviceId);
     return {
       'pullChunked': true,
       'pullId': pullId,
@@ -389,7 +494,28 @@ class DirectHostSyncEndpoint {
           !ackCursor.isAtSameMomentAs(issuedCursor)) {
         throw StateError('Direct snapshot ACK does not match the issued manifest.');
       }
+    } else if (authenticatedDeviceId != null) {
+      // A same-peer claim is still not evidence of an issued Host batch.
+      // Legacy authenticated clients need not echo a pullId: verify the
+      // exact cursor and sequence from the last completely issued pull.
+      final raw = LocalDatabaseService.getString(_issuedPullKey(deviceId));
+      final issued = raw == null || raw.isEmpty
+          ? null : Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      final cursor = DateTime.tryParse(issued?['cursor']?.toString() ?? '');
+      final suppliedApplied = int.tryParse(
+          (payload['appliedSequence'] ?? payload['applied_sequence'])?.toString() ?? '');
+      final suppliedAck = int.tryParse(
+          (payload['ackSequence'] ?? payload['ack_sequence'] ?? suppliedApplied)?.toString() ?? '');
+      if (issued == null || cursor == null || suppliedApplied == null ||
+          suppliedAck == null || suppliedApplied != issued['sequence'] ||
+          suppliedAck != issued['sequence'] || appliedCursor == null ||
+          !appliedCursor.isAtSameMomentAs(cursor) ||
+          (payload['ackCursor'] != null && ackCursor == null) ||
+          !(ackCursor ?? appliedCursor).isAtSameMomentAs(cursor)) {
+        throw StateError('Direct ACK does not match a completely issued pull.');
+      }
     }
+    _checkAuthenticatedScope(deviceId);
     SyncDiagnosticsLog.add(
         '[SYNC_TRACE] host ack received device=$deviceId appliedSequence=$appliedSequence ackSequence=$ackSequence');
     if (deviceId.isNotEmpty) {
@@ -402,8 +528,11 @@ class DirectHostSyncEndpoint {
         appliedCursor: appliedCursor,
         ackCursor: ackCursor,
       );
+      _checkAuthenticatedScope(deviceId);
       await store.sync.settleHostQueueThroughPeerAck();
+      _checkAuthenticatedScope(deviceId);
       await store.sync.compactSyncedHistoryForMaintenance();
+      _checkAuthenticatedScope(deviceId);
       stateWatch.stop();
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] host ack persisted device=$deviceId sequence=$ackSequence persistMs=${stateWatch.elapsedMilliseconds}');
@@ -412,6 +541,7 @@ class DirectHostSyncEndpoint {
         ? await BranchSaleWarehouse.recordAck(
             store.runtime.identity, deviceId, payload['saleWarehouseEventId'])
         : null;
+    _checkAuthenticatedScope(deviceId);
     return {
       'appliedSequence': appliedSequence,
       'ackSequence': ackSequence,
@@ -580,7 +710,7 @@ class DirectClientSyncService {
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] client pull applied batch=$batches count=${changes.length} applyMs=${applyWatch.elapsedMilliseconds} stateMs=${stateWatch.elapsedMilliseconds} sequence=$generatedSequence');
       final ackWatch = Stopwatch()..start();
-      await session.sendRequest('direct_client_ack', {
+      final ack = await session.sendRequest('direct_client_ack', {
         'deviceId': store.sync.deviceId,
         'storeEpoch': store.runtime.identity.storeEpoch,
         'appliedCursor': generatedAt.toIso8601String(),
@@ -590,6 +720,11 @@ class DirectClientSyncService {
         if (saleWarehouseEventId != null)
           'saleWarehouseEventId': saleWarehouseEventId,
       });
+      if (ack['ok'] != true ||
+          (ack['ackSequence'] != null &&
+              int.tryParse(ack['ackSequence'].toString()) != generatedSequence)) {
+        throw StateError(ack['error']?.toString() ?? 'Host did not confirm Direct pull ACK.');
+      }
       ackWatch.stop();
       SyncDiagnosticsLog.add(
           '[SYNC_TRACE] client ack sent sequence=$generatedSequence batch=$batches requestMs=${ackWatch.elapsedMilliseconds}');
