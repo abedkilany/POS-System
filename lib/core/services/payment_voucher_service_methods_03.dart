@@ -555,6 +555,9 @@ extension PaymentVoucherServiceSplitPart3 on PaymentVoucherService {
     String refundKey = '',
     DateTime? date,
   }) async {
+    if (requestedAmount != null && !requestedAmount.isFinite) {
+      throw ArgumentError('Refund amount must be finite.');
+    }
     final cleanReturnId = purchaseReturnId.trim();
     if (cleanReturnId.isEmpty) {
       throw ArgumentError('Purchase return is required.');

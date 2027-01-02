@@ -114,6 +114,90 @@ void main() {
             date: DateTime.utc(2037, 4, 9),
           );
 
+      Future<int> refundRows(String query, [String? id]) async {
+        final row = await database.customSelect(
+          query,
+          variables: id == null ? [] : [Variable<String>(id)],
+        ).getSingle();
+        return row.read<int>('total');
+      }
+
+      final cashBeforeMalformed = await database.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: [Variable<String>(drawerId)],
+      ).getSingle();
+      final ledgerBeforeMalformed = await refundRows(
+        "SELECT COUNT(*) AS total FROM cash_ledger_transactions "
+        "WHERE reference_type = 'purchase_return_refund' "
+        "AND reference_id LIKE ? AND deleted_at = ''",
+        '${returned.id}:%',
+      );
+      final journalsBeforeMalformed = await refundRows(
+        "SELECT COUNT(*) AS total FROM journal_entries "
+        "WHERE reference_type = 'purchase_return_refund' "
+        "AND reference_id LIKE ? AND deleted_at = ''",
+        '${returned.id}:%',
+      );
+      final compatibilityBeforeMalformed = await refundRows(
+        "SELECT COUNT(*) AS total FROM account_transactions "
+        "WHERE transaction_type = 'paymentReversal' AND reference_id = ? "
+        "AND deleted_at = ''",
+        returned.id,
+      );
+      final receiptsBeforeMalformed = await refundRows(
+        "SELECT COUNT(*) AS total FROM settings "
+        "WHERE key LIKE 'purchase_return_refund_intent_v1_%'",
+      );
+
+      await expectLater(
+        collect('malformed-nan', double.nan),
+        throwsArgumentError,
+      );
+      await expectLater(
+        collect('malformed-infinity', double.infinity),
+        throwsArgumentError,
+      );
+      final cashAfterMalformed = await database.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: [Variable<String>(drawerId)],
+      ).getSingle();
+      expect(cashAfterMalformed.read<double>('current_balance'),
+          cashBeforeMalformed.read<double>('current_balance'));
+      expect(
+        await refundRows(
+          "SELECT COUNT(*) AS total FROM cash_ledger_transactions "
+          "WHERE reference_type = 'purchase_return_refund' "
+          "AND reference_id LIKE ? AND deleted_at = ''",
+          '${returned.id}:%',
+        ),
+        ledgerBeforeMalformed,
+      );
+      expect(
+        await refundRows(
+          "SELECT COUNT(*) AS total FROM journal_entries "
+          "WHERE reference_type = 'purchase_return_refund' "
+          "AND reference_id LIKE ? AND deleted_at = ''",
+          '${returned.id}:%',
+        ),
+        journalsBeforeMalformed,
+      );
+      expect(
+        await refundRows(
+          "SELECT COUNT(*) AS total FROM account_transactions "
+          "WHERE transaction_type = 'paymentReversal' AND reference_id = ? "
+          "AND deleted_at = ''",
+          returned.id,
+        ),
+        compatibilityBeforeMalformed,
+      );
+      expect(
+        await refundRows(
+          "SELECT COUNT(*) AS total FROM settings "
+          "WHERE key LIKE 'purchase_return_refund_intent_v1_%'",
+        ),
+        receiptsBeforeMalformed,
+      );
+
       expect(
         await store.commerce.refundablePurchaseReturnCashAmount(returned.id),
         40,

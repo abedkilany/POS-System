@@ -667,6 +667,9 @@ extension _AppStoreWarehouseCashTransfersRefunds on AppStore {
     DateTime? date,
   }) async {
     requirePermission(AppPermission.suppliersPaymentManage);
+    if (amount != null && !amount.isFinite) {
+      throw ArgumentError('Refund amount must be finite.');
+    }
     final sqliteDb = SqliteMigrationManager.database;
     if (!LocalDatabaseService.isSqliteAuthoritative || sqliteDb == null) {
       throw StateError('Cash refunds require the SQLite authoritative store.');
