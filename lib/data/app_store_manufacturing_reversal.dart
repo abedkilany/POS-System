@@ -19,7 +19,7 @@ extension _AppStoreManufacturingReversal on AppStore {
     }
     final persistedOrders =
         await BusinessSqliteStore.readManufacturingOrders(db);
-    final order = persistedOrders.firstWhere(
+    var order = persistedOrders.firstWhere(
       (item) => item.id == orderId && !item.isDeleted,
       orElse: () => throw ArgumentError('Manufacturing order was not found.'),
     );
@@ -401,10 +401,60 @@ extension _AppStoreManufacturingReversal on AppStore {
       );
     }
 
+    Future<List<({
+      String entityType,
+      String entityId,
+      String operation,
+      Map<String, dynamic> payload,
+    })>?> persistReversalAndDescribeChanges() async {
+      final currentOrders = await BusinessSqliteStore.readManufacturingOrders(db);
+      final current = currentOrders.where(
+        (item) => item.id == order.id && !item.isDeleted,
+      ).firstOrNull;
+      if (current == null) {
+        throw ArgumentError('Manufacturing order was not found.');
+      }
+      if (current.status.trim().toLowerCase() == 'reversed') {
+        reversedOrder = current;
+        return null;
+      }
+      if (current.status.trim().toLowerCase() != 'completed') {
+        throw StateError('Only a completed manufacturing order can be reversed.');
+      }
+      order = current;
+      await persistReversal();
+      return <({
+        String entityType,
+        String entityId,
+        String operation,
+        Map<String, dynamic> payload,
+      })>[
+        (
+          entityType: 'manufacturing_order',
+          entityId: order.id,
+          operation: 'reverse',
+          payload: reversedOrder.toJson(),
+        ),
+        for (final movement in reversalMovements)
+          (
+            entityType: 'stock_movement',
+            entityId: movement.id,
+            operation: 'manufacturing_reversal',
+            payload: movement.toJson(),
+          ),
+      ];
+    }
+
     if (withinExistingTransactionInternal) {
       await persistReversal();
     } else {
-      await db.transaction(persistReversal);
+      final committed = await _persistBusinessChangesAndSync(
+        db,
+        changes: const [],
+        prepareChanges: persistReversalAndDescribeChanges,
+        writeBusiness: () async {},
+      );
+      if (!committed) return reversedOrder;
     }
     if (suppressPostCommitInternal) return reversedOrder;
     _mirrorAuthoritativeStockMovements(reversalMovements);
@@ -432,20 +482,6 @@ extension _AppStoreManufacturingReversal on AppStore {
     await _refreshProductStockCompatibilityCache(<String>{
       for (final movement in originals) movement.productId,
     });
-    _recordSyncChange(
-      entityType: 'manufacturing_order',
-      entityId: order.id,
-      operation: 'reverse',
-      payload: reversedOrder.toJson(),
-    );
-    for (final movement in reversalMovements) {
-      _recordSyncChange(
-        entityType: 'stock_movement',
-        entityId: movement.id,
-        operation: 'manufacturing_reversal',
-        payload: movement.toJson(),
-      );
-    }
     notifyListeners();
     return reversedOrder;
   }

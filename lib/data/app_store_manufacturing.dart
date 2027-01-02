@@ -107,7 +107,8 @@ extension _AppStoreSplitManufacturing on AppStore {
     return fallback();
   }
 
-  Future<void> _repairZeroCostManufacturingInputBatchesInTransaction(
+  Future<List<InventoryBatch>>
+      _repairZeroCostManufacturingInputBatchesInTransaction(
     VentioDriftDatabase sqliteDb, {
     required BatchInventoryService batchService,
     required Product product,
@@ -117,7 +118,10 @@ extension _AppStoreSplitManufacturing on AppStore {
     required String referenceId,
     required String referenceNo,
   }) async {
-    if (!product.trackStock || requiredQuantity <= 0.000001) return;
+    if (!product.trackStock || requiredQuantity <= 0.000001) {
+      return const <InventoryBatch>[];
+    }
+    final repairedBatches = <InventoryBatch>[];
     final startOfMovementDay =
         '${repairedAt.year.toString().padLeft(4, '0')}-${repairedAt.month.toString().padLeft(2, '0')}-${repairedAt.day.toString().padLeft(2, '0')}';
     final expiryPredicate = product.expiryTrackingEnabled
@@ -307,7 +311,30 @@ extension _AppStoreSplitManufacturing on AppStore {
           );
         }
       }
+      final persistedBatch = await sqliteDb.customSelect(
+        '''
+        SELECT id, product_id AS productId, product_name AS productName,
+               supplier_batch_number AS supplierBatchNumber,
+               manufacturing_date AS manufacturingDate,
+               expiration_date AS expirationDate, status,
+               source_type AS sourceType, source_id AS sourceId,
+               source_line_id AS sourceLineId, unit_cost AS unitCost,
+               initial_quantity AS initialQuantity,
+               cost_currency AS costCurrency, exchange_rate AS exchangeRate,
+               received_at AS receivedAt, store_id AS storeId,
+               branch_id AS branchId, created_at AS createdAt,
+               updated_at AS updatedAt, device_id AS deviceId,
+               last_modified_by_device_id AS lastModifiedByDeviceId,
+               version
+        FROM inventory_batches WHERE id = ?
+        ''',
+        variables: <Variable<Object>>[Variable<String>(batchId)],
+      ).getSingle();
+      repairedBatches.add(
+        InventoryBatch.fromJson(Map<String, dynamic>.from(persistedBatch.data)),
+      );
     }
+    return repairedBatches;
   }
 
   Future<BillOfMaterials> estimateBillOfMaterialsSnapshot(
@@ -703,25 +730,57 @@ extension _AppStoreSplitManufacturing on AppStore {
 
     final sqliteDb = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
-      await sqliteDb.transaction(() async {
-        await BusinessSqliteStore.upsertManufacturingOrderPayloadInTransaction(
-          sqliteDb,
-          deleted.toJson(),
-          id: deleted.id,
-          payloadJson: jsonEncode(deleted.toJson()),
-          createdAt: deleted.createdAt.toIso8601String(),
-          updatedAt: deleted.updatedAt.toIso8601String(),
-          deletedAt: deleted.deletedAt?.toIso8601String() ?? '',
-          sortIndex: 0,
-        );
-      });
-      _manufacturingOrders[index] = deleted;
-      _recordSyncChange(
+      ManufacturingOrder? committedDeletion;
+      final changed = await _persistBusinessAndSync(
+        sqliteDb,
         entityType: 'manufacturing_order',
-        entityId: deleted.id,
+        entityId: existing.id,
         operation: 'delete',
         payload: deleted.toJson(),
-      );
+        preparePayload: () async {
+          final rows = await BusinessSqliteStore.readManufacturingOrders(
+            sqliteDb,
+          );
+          final latest = rows.where((item) => item.id == existing.id)
+              .firstOrNull;
+          if (latest == null || latest.isDeleted) return null;
+          final latestStatus = latest.status.trim().toLowerCase();
+          if (<String>{'completed', 'complete', 'reversed', 'posted'}
+              .contains(latestStatus)) {
+            throw StateError(
+              'Posted or reversed manufacturing orders are retained for audit and cannot be deleted.',
+            );
+          }
+          final committedAt = DateTime.now();
+          committedDeletion = _withSyncMeta<ManufacturingOrder>(
+            latest.copyWith(deletedAt: committedAt, updatedAt: committedAt),
+            committedAt,
+            isCreate: false,
+            clearDeletedAt: false,
+          );
+          return committedDeletion!.toJson();
+        },
+        writeBusiness: () async {
+          final payload = committedDeletion!;
+          await BusinessSqliteStore.upsertManufacturingOrderPayloadInTransaction(
+            sqliteDb,
+            payload.toJson(),
+            id: payload.id,
+            payloadJson: jsonEncode(payload.toJson()),
+            createdAt: payload.createdAt.toIso8601String(),
+            updatedAt: payload.updatedAt.toIso8601String(),
+            deletedAt: payload.deletedAt?.toIso8601String() ?? '',
+            sortIndex: 0,
+          );
+        },
+      });
+      if (!changed) {
+        final rows = await BusinessSqliteStore.readManufacturingOrders(sqliteDb);
+        final latest = rows.where((item) => item.id == existing.id).firstOrNull;
+        if (latest != null) _manufacturingOrders[index] = latest;
+        return;
+      }
+      _manufacturingOrders[index] = committedDeletion!;
       _invalidateDerivedDataCaches();
       notifyListeners();
       return;

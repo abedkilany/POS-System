@@ -127,6 +127,7 @@ extension _AppStoreManufacturingCompletion on AppStore {
       );
       final batchService = BatchInventoryService(sqliteDb);
       final movements = <StockMovement>[];
+      final repairedInputBatches = <InventoryBatch>[];
       var producedBatchAllocations = const <BatchAllocation>[];
       Product? persistedOutputProduct;
       ProductCost? persistedOutputCost;
@@ -151,15 +152,17 @@ extension _AppStoreManufacturingCompletion on AppStore {
             warehouseId: rawWarehouse.id,
             at: now,
           );
-          await _repairZeroCostManufacturingInputBatchesInTransaction(
-            sqliteDb,
-            batchService: batchService,
-            product: product,
-            warehouseId: rawWarehouse.id,
-            requiredQuantity: usedQty,
-            repairedAt: now,
-            referenceId: technicalReferenceId,
-            referenceNo: order.orderNo,
+          repairedInputBatches.addAll(
+            await _repairZeroCostManufacturingInputBatchesInTransaction(
+              sqliteDb,
+              batchService: batchService,
+              product: product,
+              warehouseId: rawWarehouse.id,
+              requiredQuantity: usedQty,
+              repairedAt: now,
+              referenceId: technicalReferenceId,
+              referenceNo: order.orderNo,
+            ),
           );
           // Manufacturing follows the store-wide negative-stock policy.
           // When negative stock is disabled we keep the strict physical-batch
@@ -544,10 +547,116 @@ extension _AppStoreManufacturingCompletion on AppStore {
         );
       }
 
+      Future<List<({
+        String entityType,
+        String entityId,
+        String operation,
+        Map<String, dynamic> payload,
+      })>?> persistCompletionAndDescribeChanges() async {
+        if (existingOrderId.trim().isNotEmpty) {
+          final currentOrders =
+              await BusinessSqliteStore.readManufacturingOrders(sqliteDb);
+          final current = currentOrders.where(
+            (item) => item.id == existingOrderId && !item.isDeleted,
+          ).firstOrNull;
+          if (current == null) {
+            throw ArgumentError('Manufacturing order was not found.');
+          }
+          if (<String>{'completed', 'complete', 'reversed'}
+                  .contains(current.status.trim().toLowerCase()) &&
+              !allowCompletedRepostInternal) {
+            order = current;
+            return null;
+          }
+        }
+        await persistCompletion();
+        final changes = <({
+          String entityType,
+          String entityId,
+          String operation,
+          Map<String, dynamic> payload,
+        })>[];
+        for (final batch in repairedInputBatches) {
+          changes.add((
+            entityType: 'inventory_batch',
+            entityId: batch.id,
+            operation: 'upsert',
+            payload: batch.toJson(),
+          ));
+        }
+        for (var index = 0; index < producedBatchAllocations.length; index++) {
+          final allocation = producedBatchAllocations[index];
+          changes.add((
+            entityType: 'inventory_batch',
+            entityId: allocation.batchId,
+            operation: 'upsert',
+            payload: <String, dynamic>{
+              'id': allocation.batchId,
+              'productId': output.id,
+              'productName': output.name,
+              'supplierBatchNumber': allocation.supplierBatchNumber,
+              'manufacturingDate':
+                  allocation.manufacturingDate?.toIso8601String(),
+              'expirationDate': allocation.expirationDate?.toIso8601String(),
+              'status': 'active',
+              'sourceType': 'manufacturing_output',
+              'sourceId': order.id,
+              'sourceLineId': '${order.id}:output:$index',
+              'unitCost': allocation.unitCost > 0
+                  ? allocation.unitCost
+                  : producedUnitCost,
+              'initialQuantity': allocation.quantity,
+              'costCurrency': 'USD',
+              'exchangeRate': 1,
+              'receivedAt': now.toIso8601String(),
+              'storeId': appIdentity.storeId,
+              'branchId': appIdentity.branchId,
+              'createdAt': now.toIso8601String(),
+              'updatedAt': now.toIso8601String(),
+              'deviceId': _deviceId,
+              'lastModifiedByDeviceId': _deviceId,
+              'syncStatus': 'pending',
+              'version': 1,
+            },
+          ));
+        }
+        for (final movement in movements) {
+          changes.add((
+            entityType: 'stock_movement',
+            entityId: movement.id,
+            operation: 'manufacturing',
+            payload: movement.toJson(),
+          ));
+        }
+        changes.add((
+          entityType: 'manufacturing_order',
+          entityId: order.id,
+          operation: 'complete',
+          payload: order.toJson(),
+        ));
+        return changes;
+      }
+
       if (withinExistingTransactionInternal) {
+        // The caller owns the outer transaction. F00's top-level helper must
+        // not be nested here; its domain owner must include these changes in
+        // that caller's before-commit contract.
         await persistCompletion();
       } else {
-        await sqliteDb.transaction(persistCompletion);
+        final committed = await _persistBusinessChangesAndSync(
+          sqliteDb,
+          changes: const [],
+          prepareChanges: persistCompletionAndDescribeChanges,
+          writeBusiness: () async {},
+        );
+        if (!committed) {
+          final latestOrders =
+              await BusinessSqliteStore.readManufacturingOrders(sqliteDb);
+          return latestOrders.firstWhere(
+            (item) => item.id == order.id && !item.isDeleted,
+            orElse: () => order,
+          );
+        }
       }
       if (suppressPostCommitInternal) return order;
       _mirrorAuthoritativeStockMovements(movements);
@@ -573,36 +682,6 @@ extension _AppStoreManufacturingCompletion on AppStore {
       } else {
         _manufacturingOrders[existingOrderIndex] = order;
       }
-      if (producedBatchAllocations.isNotEmpty) {
-        _recordInventoryBatchSyncChanges(
-          product: output,
-          allocations: producedBatchAllocations,
-          sourceType: 'manufacturing_output',
-          sourceId: order.id,
-          now: now,
-          unitCost: producedUnitCost,
-          sourceLineIds: <String>[
-            for (var index = 0;
-                index < producedBatchAllocations.length;
-                index += 1)
-              '${order.id}:output:$index',
-          ],
-        );
-      }
-      for (final movement in movements) {
-        _recordSyncChange(
-          entityType: 'stock_movement',
-          entityId: movement.id,
-          operation: 'manufacturing',
-          payload: movement.toJson(),
-        );
-      }
-      _recordSyncChange(
-        entityType: 'manufacturing_order',
-        entityId: order.id,
-        operation: 'complete',
-        payload: order.toJson(),
-      );
       notifyListeners();
       return order;
     }

@@ -330,6 +330,38 @@ void main() {
       ('inventory_batch', persisted.batchId, 'upsert'),
       ('manufacturing_order', started.id, 'complete'),
     ]);
+    final durableOutbox = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT e.entity_type, e.entity_id, e.operation, q.status
+      FROM sync_events e
+      JOIN pending_sync_changes p ON p.event_id = e.id
+      JOIN sync_queue q ON q.change_id = e.id
+      WHERE (e.entity_type = 'manufacturing_order' AND e.entity_id = ?
+             AND e.operation = 'complete')
+         OR (e.entity_type = 'inventory_batch' AND e.entity_id = ?
+             AND e.operation = 'upsert')
+         OR (e.entity_type = 'stock_movement' AND e.operation = 'manufacturing'
+             AND e.entity_id IN (
+               SELECT id FROM stock_movements WHERE movement_group_id = ?
+             ))
+      ORDER BY e.entity_type, e.entity_id
+      ''',
+      variables: <Variable<Object>>[
+        Variable<String>(started.id),
+        Variable<String>(persisted.batchId),
+        Variable<String>(started.id),
+      ],
+    ).get();
+    expect(durableOutbox, hasLength(4));
+    expect(
+      durableOutbox.every((row) => row.read<String>('status') == 'pending'),
+      isTrue,
+    );
+    expect(
+      durableOutbox.where((row) =>
+          row.read<String>('entity_type') == 'stock_movement'),
+      hasLength(2),
+    );
     final order = jsonDecode(events.last.read<String>('payload_json')) as Map;
     final batch = jsonDecode(events.first.read<String>('payload_json')) as Map;
     expect(

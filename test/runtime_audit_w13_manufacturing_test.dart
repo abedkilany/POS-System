@@ -1035,6 +1035,19 @@ void main() {
       ),
       1,
     );
+    final deleteEnvelopeCount = await SqliteMigrationManager.database!
+        .customSelect(
+      '''
+      SELECT COUNT(*) AS c
+      FROM sync_events e
+      JOIN pending_sync_changes p ON p.event_id = e.id
+      JOIN sync_queue q ON q.change_id = e.id
+      WHERE e.entity_type = 'manufacturing_order' AND e.entity_id = ?
+        AND e.operation = 'delete' AND q.status = 'pending'
+      ''',
+      variables: <Variable<Object>>[Variable<String>(open.id)],
+    ).getSingle();
+    expect((deleteEnvelopeCount.data['c'] as num).toInt(), 1);
 
     final another = await store.inventory.startManufacturingOrder(
       bomId: bom.id,
@@ -1320,6 +1333,41 @@ void main() {
         change.entityId == order.id &&
         change.operation == 'reverse');
     expect(reversalEvent.payload['status'], 'reversed');
+    final durableReversalEvents = await db.customSelect(
+      '''
+      SELECT e.entity_type, e.entity_id, e.operation, q.status
+      FROM sync_events e
+      JOIN pending_sync_changes p ON p.event_id = e.id
+      JOIN sync_queue q ON q.change_id = e.id
+      WHERE (e.entity_type = 'manufacturing_order' AND e.entity_id = ?
+             AND e.operation = 'reverse')
+         OR (e.entity_type = 'stock_movement' AND e.operation = 'manufacturing_reversal'
+             AND e.entity_id IN (
+               SELECT id FROM stock_movements
+               WHERE movement_group_id = ? AND reversal_of_movement_id <> ''
+             ))
+      ORDER BY e.entity_type, e.entity_id
+      ''',
+      variables: <Variable<Object>>[
+        Variable<String>(order.id),
+        Variable<String>('${order.id}:reversal'),
+      ],
+    ).get();
+    expect(
+      durableReversalEvents.where((row) =>
+          row.read<String>('entity_type') == 'manufacturing_order' &&
+          row.read<String>('entity_id') == order.id &&
+          row.read<String>('operation') == 'reverse' &&
+          row.read<String>('status') == 'pending'),
+      hasLength(1),
+    );
+    expect(
+      durableReversalEvents.where((row) =>
+          row.read<String>('entity_type') == 'stock_movement' &&
+          row.read<String>('operation') == 'manufacturing_reversal' &&
+          row.read<String>('status') == 'pending'),
+      hasLength(2),
+    );
     final reversedReload = await _reopenManufacturingStore();
     expect(reversedReload.inventory.manufacturingOrders
         .singleWhere((item) => item.id == order.id).status, 'reversed');

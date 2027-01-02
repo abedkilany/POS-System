@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -316,6 +318,23 @@ void main() {
       ),
       1,
     );
+    final repairedBatchEvent = await db.customSelect(
+      '''
+      SELECT e.payload_json, q.status
+      FROM sync_events e
+      JOIN pending_sync_changes p ON p.event_id = e.id
+      JOIN sync_queue q ON q.change_id = e.id
+      WHERE e.entity_type = 'inventory_batch' AND e.entity_id = ?
+        AND e.operation = 'upsert'
+      ''',
+      variables: const <Variable<Object>>[Variable<String>(batchId)],
+    ).getSingle();
+    final repairedBatchPayload =
+        jsonDecode(repairedBatchEvent.read<String>('payload_json'))
+            as Map<String, dynamic>;
+    expect(repairedBatchEvent.read<String>('status'), 'pending');
+    expect(repairedBatchPayload['unitCost'], 2);
+    expect(repairedBatchPayload['version'], 2);
     final replay = await store.inventory.finishManufacturingOrder(
       orderId: order.id,
       actualQuantity: 1,
