@@ -11,6 +11,9 @@ import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/manufacturing.dart';
 import 'package:ventio/models/product.dart';
 import 'package:ventio/models/stock_movement.dart';
+import 'package:ventio/models/sync_change.dart';
+import 'package:ventio/models/sync_queue_item.dart';
+import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
 import 'package:ventio/models/warehouse.dart';
 import 'package:ventio/models/warehouse_transfer_order.dart';
 import 'package:ventio/models/user_role.dart';
@@ -173,6 +176,63 @@ Future<double> sqliteWarehouseQuantity({
 }
 
 void main() {
+  test('F00 delta outbox rollback, same-envelope replay and sequence high-water',
+      () async {
+    await readyPhase5SqliteStore();
+    addTearDown(shutdownPhase5SqliteStoreForTesting);
+    final db = SqliteMigrationManager.database!;
+    final before = int.parse(await SyncSqliteStore.readSyncSequence(db));
+    final next = before + 10;
+    final now = DateTime.utc(2027, 1, 2);
+    final change = SyncChange(
+      id: 'f00-delta-event', entityType: 'f00_fixture',
+      entityId: 'f00-delta-entity', operation: 'create',
+      deviceId: 'f00-fixture-device', createdAt: now,
+      payload: const <String, dynamic>{'id': 'f00-delta-entity'},
+      sequence: next,
+    );
+    final queue = SyncQueueItem(
+      id: 'f00-delta-queue', changeId: change.id, target: 'host',
+      status: 'pending', attempts: 0, createdAt: now, updatedAt: now,
+    );
+    Future<int> count(String sql) async =>
+        (await db.customSelect(sql).getSingle()).read<int>('n');
+    Future<void> flush(int sequence) =>
+        LocalDatabaseService.commitSyncStateWithValues(
+          changeUpserts: [change],
+          queueUpserts: [queue],
+          scalarValues: {SyncSqliteStore.syncSequenceKey: sequence.toString()},
+          preserveSequenceHighWater: true,
+        );
+    await db.customStatement("""
+      CREATE TEMP TRIGGER f00_fail_queue BEFORE INSERT ON sync_queue
+      WHEN NEW.id = 'f00-delta-queue'
+      BEGIN SELECT RAISE(ABORT, 'f00 injected queue failure'); END
+    """);
+    try {
+      await expectLater(
+        flush(next),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('f00 injected queue failure'))),
+      );
+      expect(await count("SELECT COUNT(*) AS n FROM sync_events WHERE id = 'f00-delta-event'"), 0);
+      expect(await count("SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = 'f00-delta-event'"), 0);
+      expect(await count("SELECT COUNT(*) AS n FROM sync_queue WHERE id = 'f00-delta-queue'"), 0);
+      expect(await SyncSqliteStore.readSyncSequence(db), before.toString());
+    } finally {
+      await db.customStatement('DROP TRIGGER IF EXISTS f00_fail_queue');
+    }
+    await flush(next);
+    // Replaying the identical envelope must not duplicate it or rewind the
+    // durable sequence even if the retry captured an older scalar.
+    await flush(before);
+    expect(await count("SELECT COUNT(*) AS n FROM sync_events WHERE id = 'f00-delta-event' AND sequence = $next"), 1);
+    expect(await count("SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = 'f00-delta-event'"), 1);
+    expect(await count("SELECT COUNT(*) AS n FROM sync_queue WHERE id = 'f00-delta-queue' AND change_id = 'f00-delta-event'"), 1);
+    expect(await SyncSqliteStore.readSyncSequence(db), next.toString());
+    expect(LocalDatabaseService.getString(SyncSqliteStore.syncSequenceKey), next.toString());
+  });
+
   group('Phase 5 manufacturing and warehouse transfers', () {
     test('manufacturing consumes raw stock and produces into target warehouse',
         () async {
