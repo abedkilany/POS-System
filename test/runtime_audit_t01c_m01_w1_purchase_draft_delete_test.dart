@@ -173,6 +173,109 @@ void main() {
       ) as Map<String, dynamic>;
       expect(syncPayload, payload);
       expect(_purchaseCard(setup.$2.purchaseNo), findsNothing);
+      final versionBeforeReplay = await tester.runAsync(() async {
+        final row = await SqliteMigrationManager.database!.customSelect(
+          'SELECT version FROM purchases WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+        ).getSingle();
+        await setup.$1.commerce.deleteDraftPurchase(setup.$2.id);
+        return row.read<int>('version');
+      });
+      final afterReplay = await tester.runAsync(
+        () => _purchaseRow(setup.$2.id),
+      );
+      final replayVersion = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT version FROM purchases WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+          ).getSingle());
+      expect(replayVersion!.read<int>('version'), versionBeforeReplay);
+      final replayDeleteEvents = await tester.runAsync(() =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT COUNT(*) AS total FROM sync_events "
+            "WHERE entity_type = 'purchase' AND entity_id = ? "
+            "AND operation = 'delete'",
+            variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+          ).getSingle());
+      expect(afterReplay!['deleted_at'], isNotEmpty);
+      expect(replayDeleteEvents!.read<int>('total'), 1);
+    },
+  );
+
+  testWidgets(
+    'failed draft deletion rolls back business and outbox then retries once',
+    (tester) async {
+      final setup = await _storeWithDraftPurchase(tester, asViewer: false);
+      final database = SqliteMigrationManager.database!;
+      await tester.runAsync(() => database.customStatement('''
+        CREATE TEMP TRIGGER m01_w1_abort_purchase_delete_sync
+        BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type='purchase' AND NEW.entity_id='${setup.$2.id}'
+          AND NEW.operation='delete'
+        BEGIN SELECT RAISE(ABORT,'injected purchase delete outbox failure'); END;
+      '''));
+      await tester.runAsync(() async {
+        await expectLater(
+          setup.$1.commerce.deleteDraftPurchase(setup.$2.id),
+          throwsA(anything),
+        );
+      });
+      final afterFailure = await tester.runAsync(
+        () => _purchaseRow(setup.$2.id),
+      );
+      expect(afterFailure!['deleted_at'], isEmpty);
+      expect(
+        setup.$1.commerce.purchases.singleWhere((p) => p.id == setup.$2.id).isDeleted,
+        isFalse,
+      );
+      final absentEvents = await tester.runAsync(() =>
+          database.customSelect(
+            "SELECT COUNT(*) AS total FROM sync_events "
+            "WHERE entity_type = 'purchase' AND entity_id = ? "
+            "AND operation = 'delete'",
+            variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+          ).getSingle());
+      final absentPending = await tester.runAsync(() =>
+          database.customSelect(
+            "SELECT COUNT(*) AS total FROM pending_sync_changes "
+            "WHERE entity_type = 'purchase' AND entity_id = ? "
+            "AND operation = 'delete'",
+            variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+          ).getSingle());
+      expect(absentEvents!.read<int>('total'), 0);
+      expect(absentPending!.read<int>('total'), 0);
+
+      await tester.runAsync(() =>
+          database.customStatement('DROP TRIGGER m01_w1_abort_purchase_delete_sync'));
+      await tester.runAsync(
+        () => setup.$1.commerce.deleteDraftPurchase(setup.$2.id),
+      );
+      final afterRetry = await tester.runAsync(
+        () => _purchaseRow(setup.$2.id),
+      );
+      final retryVersion = await tester.runAsync(() async =>
+          database.customSelect(
+            'SELECT version FROM purchases WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+          ).getSingle());
+      await tester.runAsync(
+        () => setup.$1.commerce.deleteDraftPurchase(setup.$2.id),
+      );
+      final versionAfterReplay = await tester.runAsync(() async =>
+          database.customSelect(
+            'SELECT version FROM purchases WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+          ).getSingle());
+      final finalDeleteEvents = await tester.runAsync(() =>
+          database.customSelect(
+            "SELECT COUNT(*) AS total FROM sync_events "
+            "WHERE entity_type = 'purchase' AND entity_id = ? "
+            "AND operation = 'delete'",
+            variables: <Variable<Object>>[Variable<String>(setup.$2.id)],
+          ).getSingle());
+      expect(afterRetry!['deleted_at'], isNotEmpty);
+      expect(versionAfterReplay!.read<int>('version'), retryVersion!.read<int>('version'));
+      expect(finalDeleteEvents!.read<int>('total'), 1);
     },
   );
 

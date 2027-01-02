@@ -100,7 +100,17 @@ void main() {
         store.commerce.deleteDraftExpense('w05-concurrent-delete'),
       ]);
       expect(await _rows('expenses', "id='w05-concurrent-delete' AND deleted_at <> ''"), 1);
+      expect(await _rows('sync_events', "entity_type='expense' AND entity_id='w05-concurrent-delete' AND operation='delete'"), 1);
       expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-concurrent-delete'"), 0);
+      final version = await SqliteMigrationManager.database!.customSelect(
+        "SELECT version FROM expenses WHERE id='w05-concurrent-delete'",
+      ).getSingle();
+      await store.commerce.deleteDraftExpense('w05-concurrent-delete');
+      final afterReplay = await SqliteMigrationManager.database!.customSelect(
+        "SELECT version FROM expenses WHERE id='w05-concurrent-delete'",
+      ).getSingle();
+      expect(afterReplay.read<int>('version'), version.read<int>('version'));
+      expect(await _rows('sync_events', "entity_type='expense' AND entity_id='w05-concurrent-delete' AND operation='delete'"), 1);
     });
 
     test('[AUD-T01C-W05-018] bulk expense posting independently totals two credit expenses and persists one journal per expense', () async {
@@ -374,11 +384,34 @@ void main() {
 
     test('[AUD-T01C-W05-063] failed draft deletion leaves original row active and no delete sync event', () async {
       await store.commerce.addOrUpdateExpense(_draft(store, 'w05-delete-fail'));
-      await SqliteMigrationManager.database!.customStatement('''CREATE TRIGGER w05_abort_draft_delete BEFORE UPDATE ON expenses
-        WHEN OLD.id='w05-delete-fail' BEGIN SELECT RAISE(ABORT,'W05 injected draft delete failure'); END;''');
+      final database = SqliteMigrationManager.database!;
+      final versionBefore = await database.customSelect(
+        "SELECT version FROM expenses WHERE id='w05-delete-fail'",
+      ).getSingle();
+      await database.customStatement('''CREATE TEMP TRIGGER w05_abort_draft_delete_sync
+        BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type='expense' AND NEW.entity_id='w05-delete-fail'
+          AND NEW.operation='delete'
+        BEGIN SELECT RAISE(ABORT,'W05 injected draft delete outbox failure'); END;''');
       await expectLater(store.commerce.deleteDraftExpense('w05-delete-fail'),throwsA(anything));
       expect(await _rows('expenses', "id='w05-delete-fail' AND deleted_at='' AND expense_status='Draft'"),1);
       expect(store.sync.changes.where((c)=>c.entityType=='expense'&&c.entityId=='w05-delete-fail').map((c)=>c.operation),isNot(contains('delete')));
+      expect(await _rows('sync_events', "entity_type='expense' AND entity_id='w05-delete-fail' AND operation='delete'"),0);
+      expect(await _rows('pending_sync_changes', "entity_type='expense' AND entity_id='w05-delete-fail' AND operation='delete'"),0);
+      expect(await _rows('sync_queue', "change_id IN (SELECT id FROM sync_events WHERE entity_type='expense' AND entity_id='w05-delete-fail' AND operation='delete')"),0);
+      expect(store.commerce.expenses.singleWhere((e)=>e.id=='w05-delete-fail').isDeleted,isFalse);
+      await database.customStatement('DROP TRIGGER w05_abort_draft_delete_sync');
+      await store.commerce.deleteDraftExpense('w05-delete-fail');
+      final versionAfterDelete = await database.customSelect(
+        "SELECT version FROM expenses WHERE id='w05-delete-fail'",
+      ).getSingle();
+      await store.commerce.deleteDraftExpense('w05-delete-fail');
+      final versionAfterReplay = await database.customSelect(
+        "SELECT version FROM expenses WHERE id='w05-delete-fail'",
+      ).getSingle();
+      expect(versionAfterDelete.read<int>('version'), greaterThan(versionBefore.read<int>('version')));
+      expect(versionAfterReplay.read<int>('version'), versionAfterDelete.read<int>('version'));
+      expect(await _rows('sync_events', "entity_type='expense' AND entity_id='w05-delete-fail' AND operation='delete'"),1);
     });
 
     test('[AUD-T01C-W05-064] deleting a draft records its local sync operation without financial reversal', () async {

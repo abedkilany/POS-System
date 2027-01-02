@@ -731,6 +731,65 @@ extension _AppStoreCatalogPartiesExpensesExpensePosting on AppStore {
       AppPermission.expensesManage,
       AppPermission.expensesDelete,
     });
+    final sqliteDb = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
+      final now = DateTime.now();
+      Expense? deleted;
+      await _serializeSyncMaintenance(() async {
+        final committed = await _persistBusinessAndSync(
+          sqliteDb,
+          entityType: 'expense',
+          entityId: id,
+          operation: 'delete',
+          payload: const <String, dynamic>{},
+          preparePayload: () async {
+            final current = (await BusinessSqliteStore.readExpenses(sqliteDb))
+                .where((item) => item.id == id)
+                .firstOrNull;
+            if (current == null || current.isDeleted) return null;
+            if (current.isPosted) {
+              throw StateError(
+                'Posted expenses cannot be deleted. Cancel them first.',
+              );
+            }
+            if (current.isCancelled) {
+              throw StateError(
+                'Cancelled expenses require permanent delete permission.',
+              );
+            }
+            deleted = current.copyWith(
+              deletedAt: now,
+              updatedAt: now,
+              deviceId: _deviceId,
+              syncStatus: 'pending',
+              storeId: appIdentity.storeId,
+              branchId: appIdentity.branchId,
+              version: current.version + 1,
+              lastModifiedByDeviceId: _deviceId,
+              clearDeletedAt: false,
+            );
+            return deleted!.toJson();
+          },
+          writeBusiness: () async {
+            await BusinessSqliteStore.upsertEntityPayload(
+              sqliteDb,
+              BusinessSqliteStore.expensesKey,
+              deleted!.toJson(),
+            );
+          },
+        );
+        if (!committed || deleted == null) return;
+        final index = _expenseIndexForId(id);
+        _putExpenseAtIndex(
+          deleted!,
+          index < 0 ? _expenses.length : index,
+        );
+      });
+      if (deleted == null) return;
+      _touchExpensesData();
+      notifyListeners();
+      return;
+    }
     final index = _expenseIndexForId(id);
     if (index == -1) return;
     final expense = _expenses[index];

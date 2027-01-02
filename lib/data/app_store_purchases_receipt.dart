@@ -402,6 +402,89 @@ extension _AppStorePurchasesReceipt on AppStore {
 
   Future<void> deleteDraftPurchase(String id) async {
     requirePermission(AppPermission.purchasesManage);
+    final sqliteDb = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
+      final now = DateTime.now();
+      Purchase? deleted;
+      Purchase? original;
+      await _serializeSyncMaintenance(() async {
+        final committed = await _persistBusinessAndSync(
+          sqliteDb,
+          entityType: 'purchase',
+          entityId: id,
+          operation: 'delete',
+          payload: const <String, dynamic>{},
+          preparePayload: () async {
+            final current = (await BusinessSqliteStore.readPurchases(sqliteDb))
+                .where((item) => item.id == id)
+                .firstOrNull;
+            if (current == null || current.isDeleted) return null;
+            original = current;
+            deleted = const PurchaseDraftService().softDeleteDraft(
+              current: current,
+              now: now,
+              deviceId: _deviceId,
+              storeId: appIdentity.storeId,
+              branchId: appIdentity.branchId,
+            );
+            return deleted!.toJson();
+          },
+          writeBusiness: () async {
+            await BusinessSqliteStore.upsertEntityPayload(
+              sqliteDb,
+              AppStore._purchasesKey,
+              deleted!.toJson(),
+            );
+          },
+        );
+        if (!committed || deleted == null) return;
+        final index = _purchaseIndexForId(id);
+        _putPurchaseAtIndex(
+          deleted!,
+          index < 0 ? _purchases.length : index,
+        );
+      });
+      if (deleted == null) return;
+      unawaited(
+        AppLogger.info(
+          area: 'purchases',
+          action: 'delete_purchase',
+          message: 'Draft purchase deleted successfully.',
+          details: 'purchaseId=$id purchaseNo=${original?.purchaseNo ?? ''}',
+          userId: _activeUser?.id ?? '',
+          storeId: appIdentity.storeId,
+          branchId: appIdentity.branchId,
+          sessionId: _deviceId,
+          traceId: _deviceId,
+          devicePlatform: appIdentity.platform.name,
+          deviceModel: appIdentity.deviceName.isNotEmpty
+              ? appIdentity.deviceName
+              : _deviceId,
+          isImportant: true,
+        ),
+      );
+      unawaited(
+        AuditLogger.record(
+          entityType: 'purchase',
+          entityId: id,
+          action: 'delete',
+          summary: 'Draft purchase deleted',
+          details: jsonEncode(deleted!.toJson()),
+          userId: _activeUser?.id ?? '',
+          userName: _actorName(),
+          storeId: appIdentity.storeId,
+          branchId: appIdentity.branchId,
+          sessionId: _deviceId,
+          traceId: _deviceId,
+          deviceId: _deviceId,
+          sourceModule: 'purchases',
+          isImportant: true,
+        ),
+      );
+      _touchPurchasesData();
+      notifyListeners();
+      return;
+    }
     final index = _purchaseIndexForId(id);
     final purchase =
         index == -1 ? await _purchaseByIdFromSqlite(id) : _purchases[index];
