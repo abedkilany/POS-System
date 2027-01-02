@@ -492,72 +492,132 @@ extension _AppStorePricingCostingPolicy on AppStore {
           LocalDatabaseService.isSqliteDatabaseForTesting,
     );
     final effectiveMethod = _runtimeInventoryCostingMethod(method);
-    await _ensureProductCostsLoaded();
-    await _ensureCostingMethodHistoryLoaded();
-    await _ensureInventoryCostLayersLoaded();
-    if (_inventoryCostingMethod == effectiveMethod &&
-        _costingMethodHistory.isNotEmpty) {
-      return;
-    }
-
-    final now = DateTime.now();
-    final transitionId = 'costing_${now.microsecondsSinceEpoch}';
-    final previousMethod = _inventoryCostingMethod;
-    final nextHistory = <CostingMethodHistory>[
-      for (final item in _costingMethodHistory)
-        if (item.effectiveTo == null)
-          item.copyWith(effectiveTo: now, updatedAt: now)
-        else
-          item,
-      CostingMethodHistory(
-        id: transitionId,
-        method: effectiveMethod,
-        effectiveFrom: now,
-        reason: reason.trim(),
-        createdAt: now,
-        updatedAt: now,
-      ),
-    ];
-
     final db = SqliteMigrationManager.database;
     if (LocalDatabaseService.isSqliteAuthoritative && db != null) {
-      await db.transaction(() async {
-        if (previousMethod == InventoryCostingMethod.fifo &&
-            effectiveMethod != InventoryCostingMethod.fifo) {
-          await _captureFifoSnapshotAsAverageInTransaction(db, now);
-        }
-        if (effectiveMethod == InventoryCostingMethod.fifo &&
-            previousMethod != InventoryCostingMethod.fifo) {
-          await _rebaseInventoryCostLayersForFifoInTransaction(
-            db,
-            now: now,
-            transitionId: transitionId,
-          );
-        }
-        await BusinessSqliteStore.upsertEntityPayloads(
-          db,
-          AppStore._costingMethodHistoryKey,
-          nextHistory.map((item) => item.toJson()).toList(growable: false),
-        );
-        await LocalDatabaseService.setString(
-          AppStore._inventoryCostingMethodKey,
-          effectiveMethod.code,
-        );
-      });
+      var changed = false;
+      await _serializeSyncMaintenance(() async {
+        await _ensureProductCostsLoaded();
+        await _ensureCostingMethodHistoryLoaded();
+        await _ensureInventoryCostLayersLoaded();
 
-      _inventoryCostingMethod = effectiveMethod;
-      _costingMethodHistory
-        ..clear()
-        ..addAll(await BusinessSqliteStore.readCostingMethodHistory(db));
-      _productCosts
-        ..clear()
-        ..addAll(await BusinessSqliteStore.readProductCosts(db));
-      _inventoryCostLayers
-        ..clear()
-        ..addAll(await BusinessSqliteStore.readInventoryCostLayers(db));
-      _rebuildProductPricingLookupCaches();
-      _rebuildInventoryCostLayerLookupCache();
+        var committedHistory = <CostingMethodHistory>[];
+        var committedMethod = effectiveMethod;
+        await db.transaction(() async {
+          final history = await BusinessSqliteStore.readCostingMethodHistory(db);
+          final openHistory = history
+              .where((item) => item.effectiveTo == null)
+              .toList(growable: false)
+            ..sort((a, b) => a.effectiveFrom.compareTo(b.effectiveFrom));
+          final methodRow = await db.customSelect(
+            'SELECT value FROM settings WHERE key = ?',
+            variables: <Variable<Object>>[
+              Variable<String>(AppStore._inventoryCostingMethodKey),
+            ],
+          ).getSingleOrNull();
+          final storedMethod = methodRow == null
+              ? _inventoryCostingMethod
+              : InventoryCostingMethodJson.fromCode(
+                  methodRow.read<String>('value'),
+                );
+          final previousMethod = openHistory.isNotEmpty
+              ? openHistory.last.method
+              : _runtimeInventoryCostingMethod(storedMethod);
+          committedMethod = previousMethod;
+
+          final scalarMatches =
+              methodRow?.read<String>('value') == effectiveMethod.code;
+          if (history.isNotEmpty &&
+              openHistory.length == 1 &&
+              previousMethod == effectiveMethod &&
+              scalarMatches) {
+            committedHistory = history;
+            return;
+          }
+
+          final now = DateTime.now();
+          final transitionId = 'costing_${now.microsecondsSinceEpoch}';
+          if (previousMethod == InventoryCostingMethod.fifo &&
+              effectiveMethod != InventoryCostingMethod.fifo) {
+            await _captureFifoSnapshotAsAverageInTransaction(db, now);
+          }
+          if (effectiveMethod == InventoryCostingMethod.fifo &&
+              previousMethod != InventoryCostingMethod.fifo) {
+            await _rebaseInventoryCostLayersForFifoInTransaction(
+              db,
+              now: now,
+              transitionId: transitionId,
+            );
+          }
+          committedHistory = <CostingMethodHistory>[
+            for (final item in history)
+              if (item.effectiveTo == null)
+                item.copyWith(effectiveTo: now, updatedAt: now)
+              else
+                item,
+            CostingMethodHistory(
+              id: transitionId,
+              method: effectiveMethod,
+              effectiveFrom: now,
+              reason: reason.trim(),
+              createdAt: now,
+              updatedAt: now,
+            ),
+          ];
+          await BusinessSqliteStore.upsertEntityPayloads(
+            db,
+            AppStore._costingMethodHistoryKey,
+            committedHistory
+                .map((item) => item.toJson())
+                .toList(growable: false),
+          );
+          await LocalDatabaseService.setString(
+            AppStore._inventoryCostingMethodKey,
+            effectiveMethod.code,
+          );
+          committedMethod = effectiveMethod;
+          changed = true;
+        });
+
+        _inventoryCostingMethod = committedMethod;
+        _costingMethodHistory
+          ..clear()
+          ..addAll(committedHistory);
+        if (changed) {
+          _productCosts
+            ..clear()
+            ..addAll(await BusinessSqliteStore.readProductCosts(db));
+          _inventoryCostLayers
+            ..clear()
+            ..addAll(await BusinessSqliteStore.readInventoryCostLayers(db));
+          _rebuildProductPricingLookupCaches();
+          _rebuildInventoryCostLayerLookupCache();
+        }
+      });
+      if (!changed) return;
     } else {
+      await _ensureProductCostsLoaded();
+      await _ensureCostingMethodHistoryLoaded();
+      await _ensureInventoryCostLayersLoaded();
+      if (_inventoryCostingMethod == effectiveMethod &&
+          _costingMethodHistory.isNotEmpty) {
+        return;
+      }
+      final now = DateTime.now();
+      final nextHistory = <CostingMethodHistory>[
+        for (final item in _costingMethodHistory)
+          if (item.effectiveTo == null)
+            item.copyWith(effectiveTo: now, updatedAt: now)
+          else
+            item,
+        CostingMethodHistory(
+          id: 'costing_${now.microsecondsSinceEpoch}',
+          method: effectiveMethod,
+          effectiveFrom: now,
+          reason: reason.trim(),
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ];
       _inventoryCostingMethod = effectiveMethod;
       _costingMethodHistory
         ..clear()

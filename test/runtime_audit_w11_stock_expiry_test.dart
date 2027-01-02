@@ -902,6 +902,12 @@ void main() {
   test('AUD-T01C-W11-INV003-COSTING: concurrent costing transitions retain one head',
       () async {
     final store = await support.readyPhase5SqliteStore();
+    final db = SqliteMigrationManager.database!;
+    final historyBefore = await _count(
+      'costing_method_history',
+      '1 = 1',
+      const <Variable<Object>>[],
+    );
     await Future.wait(<Future<void>>[
       store.inventory.setInventoryCostingMethod(
         InventoryCostingMethod.fifo,
@@ -924,6 +930,26 @@ void main() {
           .method,
       InventoryCostingMethod.fifo,
     );
+    expect(
+      await _count(
+        'costing_method_history',
+        '1 = 1',
+        const <Variable<Object>>[],
+      ),
+      historyBefore + 1,
+    );
+    expect(
+      await _count(
+        'costing_method_history',
+        "trim(effective_to) = '' AND deleted_at = ''",
+        const <Variable<Object>>[],
+      ),
+      1,
+    );
+    final durableMethod = await db.customSelect(
+      "SELECT value FROM settings WHERE key = 'inventory_costing_method_v1'",
+    ).getSingle();
+    expect(durableMethod.read<String>('value'), 'fifo');
     final reopenedMethod = await _afterSqliteRestart(
       store,
       (reopened) async => reopened.inventory.inventoryCostingMethod,
