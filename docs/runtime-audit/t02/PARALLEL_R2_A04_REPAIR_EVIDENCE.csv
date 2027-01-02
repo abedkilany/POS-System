@@ -1,0 +1,39 @@
+requirement_id,implementation_status,result,evidence_paths,notes
+EXP-003.concurrency,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_catalog_parties_expenses_expense_posting.dart; test/runtime_audit_w05_expense_lifecycle_test.dart,
+EXP-003.failure_atomicity,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_catalog_parties_expenses_expense_posting.dart; test/runtime_audit_w05_expense_lifecycle_test.dart,
+EXP-003.retry_idempotency,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_catalog_parties_expenses_expense_posting.dart; test/runtime_audit_w05_expense_lifecycle_test.dart,
+EXP-004.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired: AccountingService facade lacks a caller-selectable no-notify/within-existing-transaction route for these operations; central-owned facade/API coordination is required before a safe F00 wrapper.
+EXP-004.sync,NOT_COMPLETED,NOT_RUN,,Not repaired: AccountingService facade lacks a caller-selectable no-notify/within-existing-transaction route for these operations; central-owned facade/API coordination is required before a safe F00 wrapper.
+EXP-005.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired: AccountingService facade lacks a caller-selectable no-notify/within-existing-transaction route for these operations; central-owned facade/API coordination is required before a safe F00 wrapper.
+EXP-005.sync,NOT_COMPLETED,NOT_RUN,,Not repaired: AccountingService facade lacks a caller-selectable no-notify/within-existing-transaction route for these operations; central-owned facade/API coordination is required before a safe F00 wrapper.
+EXP-006.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired: posted edit pipeline currently owns its transaction; F00 release prohibits nesting a caller-owned transaction inside its top-level helper.
+EXP-006.sync,NOT_COMPLETED,NOT_RUN,,Not repaired: posted edit pipeline currently owns its transaction; F00 release prohibits nesting a caller-owned transaction inside its top-level helper.
+EXP-007.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired: AccountingService facade lacks a caller-selectable no-notify/within-existing-transaction route for these operations; central-owned facade/API coordination is required before a safe F00 wrapper.
+EXP-007.sync,NOT_COMPLETED,NOT_RUN,,Not repaired: AccountingService facade lacks a caller-selectable no-notify/within-existing-transaction route for these operations; central-owned facade/API coordination is required before a safe F00 wrapper.
+EXP-009.concurrency,PARTIAL_SERVICE_PATCH_CALLER_KEY_UNRESOLVED,NOT_RUN,lib/core/services/payment_voucher_service_methods_04.dart; test/runtime_audit_w05_expense_refund_test.dart,Refund cap is re-read and checked in the service transaction; caller operation identity is still generated in the central-owned AppStore settlement route.
+EXP-009.retry_idempotency,PARTIAL_SERVICE_PATCH_CALLER_KEY_UNRESOLVED,NOT_RUN,lib/core/services/payment_voucher_service_methods_04.dart; test/runtime_audit_w05_expense_refund_test.dart,Service has durable same-key receipts and fingerprint checks; public AppStore call path cannot supply a stable key within A04 ownership.
+PUR-001.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: create plus initial payment spans owned and central settlement paths; a safe F00 boundary and recovery contract remains to be implemented.
+PUR-001.sync,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: create plus initial payment spans owned and central settlement paths; a safe F00 boundary and recovery contract remains to be implemented.
+PUR-002.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: draft and received edit paths require distinct transaction-safe F00 integration; no test/build validation was permitted.
+PUR-002.sync,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: draft and received edit paths require distinct transaction-safe F00 integration; no test/build validation was permitted.
+PUR-003.concurrency,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_receipt.dart; test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart,
+PUR-003.failure_atomicity,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_receipt.dart; test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart,
+PUR-003.retry_idempotency,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_receipt.dart; test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart,
+PUR-003.sync,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_receipt.dart; test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart,
+PUR-004.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: create plus initial payment spans owned and central settlement paths; a safe F00 boundary and recovery contract remains to be implemented.
+PUR-004.sync,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: create plus initial payment spans owned and central settlement paths; a safe F00 boundary and recovery contract remains to be implemented.
+PUR-005.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired: receipt path also invokes purchase settlement through the central-owned settlement route; safe end-to-end repair needs a callback/transaction API change there.
+PUR-005.sync,NOT_COMPLETED,NOT_RUN,,Not repaired: receipt path also invokes purchase settlement through the central-owned settlement route; safe end-to-end repair needs a callback/transaction API change there.
+PUR-006.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired: cancellation route delegates to reversal behavior without a caller-selectable transaction/observer suppression contract in current owned scope.
+PUR-006.sync,NOT_COMPLETED,NOT_RUN,,Not repaired: cancellation route delegates to reversal behavior without a caller-selectable transaction/observer suppression contract in current owned scope.
+PUR-007.failure_atomicity,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_return_create.dart; test/runtime_audit_t01c_m01_w2_purchase_return_failure_atomicity_test.dart,
+PUR-007.sync,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_return_create.dart; test/runtime_audit_t01c_m01_w2_purchase_return_failure_atomicity_test.dart,
+PUR-008.failure_atomicity,NOT_COMPLETED,NOT_RUN,,"Not repaired: posted return edit uses a document pipeline with its own transaction; it needs a supported top-level F00 integration contract, not an outer nested transaction."
+PUR-008.sync,NOT_COMPLETED,NOT_RUN,,"Not repaired: posted return edit uses a document pipeline with its own transaction; it needs a supported top-level F00 integration contract, not an outer nested transaction."
+PUR-009.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired: purchase settlement caller is in central-owned app_store_warehouse_cash_settlement.dart; requires central ownership/API coordination.
+PUR-009.sync,NOT_COMPLETED,NOT_RUN,,Not repaired: purchase settlement caller is in central-owned app_store_warehouse_cash_settlement.dart; requires central ownership/API coordination.
+PUR-010.sync,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_reversal.dart; test/runtime_audit_w02_purchase_gap_cases_test.dart,
+PUR-020.failure_atomicity,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: draft and received edit paths require distinct transaction-safe F00 integration; no test/build validation was permitted.
+PUR-020.sync,NOT_COMPLETED,NOT_RUN,,Not repaired in this batch: draft and received edit paths require distinct transaction-safe F00 integration; no test/build validation was permitted.
+PUR-010.failure_atomicity,PATCHED_STATIC_ONLY,NOT_RUN,lib/data/app_store_purchases_reversal.dart; test/runtime_audit_w02_purchase_gap_cases_test.dart,
+PUR-012.invalid_boundary,PATCHED_STATIC_ONLY,NOT_RUN,lib/core/services/payment_voucher_service_methods_03.dart; lib/data/app_store_warehouse_cash_transfers_refunds.dart; test/runtime_audit_t01c_m01_purchase_return_refund_test.dart,
