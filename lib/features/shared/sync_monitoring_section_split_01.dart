@@ -1,5 +1,29 @@
 part of 'sync_monitoring_section.dart';
 
+bool _sameHostRegistryContent(
+  Map<String, HostRegistryDevice> left,
+  Map<String, HostRegistryDevice> right,
+) {
+  if (left.length != right.length) return false;
+  for (final entry in left.entries) {
+    final current = right[entry.key];
+    final previous = entry.value;
+    if (current == null ||
+        current.clientDeviceId != previous.clientDeviceId ||
+        current.deviceToken != previous.deviceToken ||
+        current.hostDeviceId != previous.hostDeviceId ||
+        current.deviceName != previous.deviceName ||
+        current.status != previous.status ||
+        current.source != previous.source ||
+        current.pairedAt != previous.pairedAt ||
+        current.lastSeenAt != previous.lastSeenAt ||
+        current.lastSyncAt != previous.lastSyncAt) {
+      return false;
+    }
+  }
+  return true;
+}
+
 class SyncMonitoringSection extends StatefulWidget {
   const SyncMonitoringSection({
     super.key,
@@ -150,8 +174,10 @@ class _SyncMonitoringSectionState extends State<SyncMonitoringSection> {
         }
         final loadedSettings = LanSyncSettings.load();
         var settings = loadedSettings.withMigratedHostRegistry(hostDeviceId);
-        var changed =
-            settings.hostRegistry.length != loadedSettings.hostRegistry.length;
+        var changed = !_sameHostRegistryContent(
+          loadedSettings.hostRegistry,
+          settings.hostRegistry,
+        );
 
         for (final device in devices) {
           final clientDeviceId = device.deviceId.trim();

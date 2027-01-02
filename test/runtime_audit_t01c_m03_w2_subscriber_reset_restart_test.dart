@@ -35,10 +35,12 @@ void main() {
       expect(request.url.path, '/api/admin/password-reset');
       expect(request.headers['Authorization'],
           'Bearer m03-reset-restart-token');
-      expect(jsonDecode(request.body), <String, String>{
-        'accountId': 'm03-reset-restart-account',
-        'reason': 'restart boundary check',
-      });
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      expect(body.keys.toSet(), <String>{'requestId', 'accountId', 'reason'});
+      expect(body['requestId'], isA<String>());
+      expect((body['requestId'] as String).trim(), isNotEmpty);
+      expect(body['accountId'], 'm03-reset-restart-account');
+      expect(body['reason'], 'restart boundary check');
       return http.Response(
         '{"ok":true,"resetCode":"M03-RESET-RESTART-CODE"}',
         200,
@@ -66,6 +68,7 @@ void main() {
       adminToken: 'm03-reset-restart-token',
       subscriber: subscriber,
       reason: 'restart boundary check',
+      requestId: 'm03-reset-restart-001',
     );
     expect(result.ok, isTrue);
     expect(result.resetCode, 'M03-RESET-RESTART-CODE');

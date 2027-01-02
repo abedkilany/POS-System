@@ -33,6 +33,7 @@ void main() {
       expect(request.headers['authorization'], 'Bearer m03-admin-token');
       expect(request.headers['content-type'], 'application/json');
       expect(jsonDecode(request.body), <String, Object?>{
+        'requestId': 'm03-delete-selected-001',
         'accountId': _subscriber.accountId,
       });
       return http.Response('{"ok":true,"message":"deleted"}', 200);
@@ -41,6 +42,7 @@ void main() {
 
     final result = await service.deleteAdminSubscriber(
       adminToken: ' m03-admin-token ',
+      requestId: 'm03-delete-selected-001',
       subscriber: _subscriber,
     );
 
@@ -58,6 +60,7 @@ void main() {
       expect(request.method, 'DELETE');
       expect(request.url.path, '/api/admin/subscribers');
       expect(jsonDecode(request.body), <String, Object?>{
+        'requestId': 'm03-delete-decode-001',
         'accountId': _subscriber.accountId,
       });
       return http.Response(
@@ -70,6 +73,7 @@ void main() {
 
     final result = await service.deleteAdminSubscriber(
       adminToken: 'm03-admin-token',
+      requestId: 'm03-delete-decode-001',
       subscriber: _subscriber,
     );
 
@@ -91,6 +95,7 @@ void main() {
 
     final result = await service.deleteAdminSubscriber(
       adminToken: ' \t ',
+      requestId: 'm03-delete-no-admin-token',
       subscriber: _subscriber,
     );
 
@@ -104,9 +109,11 @@ void main() {
       () async {
     final bothRequestsReceived = Completer<void>();
     final accountIds = <String>[];
+    final requestIds = <String>[];
     final client = MockClient((request) async {
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       accountIds.add(body['accountId'] as String);
+      requestIds.add(body['requestId'] as String);
       if (accountIds.length == 2) bothRequestsReceived.complete();
       await bothRequestsReceived.future;
       return http.Response('{"ok":true,"message":"deleted"}', 200);
@@ -131,10 +138,12 @@ void main() {
     final results = await Future.wait<AccountAuthResult>([
       service.deleteAdminSubscriber(
         adminToken: 'm03-admin-token',
+        requestId: 'm03-delete-concurrent-a',
         subscriber: _subscriber,
       ),
       service.deleteAdminSubscriber(
         adminToken: 'm03-admin-token',
+        requestId: 'm03-delete-concurrent-b',
         subscriber: otherSubscriber,
       ),
     ]);
@@ -143,27 +152,35 @@ void main() {
       _subscriber.accountId,
       otherSubscriber.accountId,
     });
+    expect(requestIds.toSet(), <String>{
+      'm03-delete-concurrent-a',
+      'm03-delete-concurrent-b',
+    });
     expect(results, everyElement(predicate<AccountAuthResult>((result) => result.ok)));
     client.close();
   });
 
   test('M03 replayed subscriber delete sends the same account twice', () async {
     final accountIds = <String>[];
+    final requestIds = <String>[];
     final client = MockClient((request) async {
       expect(request.method, 'DELETE');
       expect(request.url.path, '/api/admin/subscribers');
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       accountIds.add(body['accountId'] as String);
+      requestIds.add(body['requestId'] as String);
       return http.Response('{"ok":true,"message":"deleted"}', 200);
     });
     final service = AccountAuthService(client: client);
 
     final first = await service.deleteAdminSubscriber(
       adminToken: 'm03-admin-token',
+      requestId: 'm03-delete-replay-001',
       subscriber: _subscriber,
     );
     final replay = await service.deleteAdminSubscriber(
       adminToken: 'm03-admin-token',
+      requestId: 'm03-delete-replay-001',
       subscriber: _subscriber,
     );
 
@@ -172,6 +189,10 @@ void main() {
     expect(accountIds, <String>[
       _subscriber.accountId,
       _subscriber.accountId,
+    ]);
+    expect(requestIds, <String>[
+      'm03-delete-replay-001',
+      'm03-delete-replay-001',
     ]);
     client.close();
   });

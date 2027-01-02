@@ -45,17 +45,25 @@ void main() {
           adminToken: 'platform-admin-token',
           subscriber: subscriber,
           reason: 'owner requested recovery',
+          requestId: 'm03-reset-concurrent-a',
         ),
         service.createAdminPasswordReset(
           adminToken: 'platform-admin-token',
           subscriber: subscriber,
           reason: 'owner requested recovery',
+          requestId: 'm03-reset-concurrent-b',
         ),
       ]);
 
       expect(results.every((result) => result.ok), isTrue);
       expect(requests, hasLength(2));
       expect(requests.map((request) => request.method), everyElement('POST'));
+      expect(
+        requests.map((request) =>
+            (jsonDecode(request.body) as Map<String, dynamic>)['requestId'])
+            .toSet(),
+        <String>{'m03-reset-concurrent-a', 'm03-reset-concurrent-b'},
+      );
       expect(results.map((result) => result.resetCode).toSet(),
           <String>{'M03-CONCURRENT-1', 'M03-CONCURRENT-2'});
     },
@@ -97,12 +105,14 @@ void main() {
         adminToken: 'platform-admin-token',
         subscriber: subscriber,
         reason: 'owner requested recovery',
+        requestId: 'm03-reset-empty-account',
       );
 
       expect(result.ok, isFalse);
       expect(result.message, 'accountId is required');
       expect(captured, isNotNull);
       expect(jsonDecode(captured!.body), <String, String>{
+        'requestId': 'm03-reset-empty-account',
         'accountId': '',
         'reason': 'owner requested recovery',
       });
@@ -146,6 +156,7 @@ void main() {
         adminToken: ' platform-admin-token ',
         subscriber: subscriber,
         reason: '  owner requested recovery  ',
+        requestId: 'm03-reset-success-001',
       );
 
       expect(result.ok, isTrue);
@@ -156,6 +167,7 @@ void main() {
       expect(captured!.headers['Authorization'],
           'Bearer platform-admin-token');
       expect(jsonDecode(captured!.body), <String, String>{
+        'requestId': 'm03-reset-success-001',
         'accountId': 'm03-w2-reset-success-account',
         'reason': 'owner requested recovery',
       });
@@ -192,6 +204,7 @@ void main() {
         adminToken: '  ',
         subscriber: subscriber,
         reason: 'owner requested recovery',
+        requestId: 'm03-reset-no-admin-token',
       );
 
       expect(result.ok, isFalse);
@@ -201,16 +214,14 @@ void main() {
   );
 
   test(
-    'M03 replayed subscriber password reset sends two requests without replay identity',
+    'M03 replayed subscriber password reset reuses the same request identity',
     () async {
       final requests = <http.Request>[];
-      var code = 0;
       final service = AccountAuthService(
         client: MockClient((request) async {
           requests.add(request);
-          code += 1;
           return http.Response(
-            '{"ok":true,"resetCode":"M03-RESET-$code"}',
+            '{"ok":true,"resetCode":"M03-RESET-REPLAY"}',
             200,
             headers: const <String, String>{'content-type': 'application/json'},
           );
@@ -236,28 +247,27 @@ void main() {
         adminToken: 'platform-admin-token',
         subscriber: subscriber,
         reason: 'owner requested recovery',
+        requestId: 'm03-reset-replay-001',
       );
       final second = await service.createAdminPasswordReset(
         adminToken: 'platform-admin-token',
         subscriber: subscriber,
         reason: 'owner requested recovery',
+        requestId: 'm03-reset-replay-001',
       );
 
-      expect(first.resetCode, 'M03-RESET-1');
-      expect(second.resetCode, 'M03-RESET-2');
+      expect(first.resetCode, 'M03-RESET-REPLAY');
+      expect(second.resetCode, first.resetCode);
       expect(requests, hasLength(2));
       expect(requests.map((request) => request.method), everyElement('POST'));
       expect(requests.map((request) => request.url.path),
           everyElement('/api/admin/password-reset'));
       expect(requests.map((request) => jsonDecode(request.body)),
           everyElement(<String, dynamic>{
+            'requestId': 'm03-reset-replay-001',
             'accountId': 'm03-w2-replayed-reset-account',
             'reason': 'owner requested recovery',
           }));
-      expect(requests.every((request) =>
-          !request.headers.keys.any(
-            (key) => key.toLowerCase() == 'idempotency-key',
-          )), isTrue);
     },
   );
 }

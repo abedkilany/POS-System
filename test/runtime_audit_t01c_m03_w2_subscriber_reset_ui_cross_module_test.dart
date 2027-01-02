@@ -93,9 +93,15 @@ void main() {
     );
     expect(resetRequest.method, 'POST');
     expect(resetRequest.headers['Authorization'], 'Bearer m03-reset-flow-token');
-    expect(jsonDecode(resetRequest.body), <String, String>{
-      'accountId': 'm03-reset-flow-account',
-      'reason': 'owner requested recovery',
+    final requestBody = jsonDecode(resetRequest.body) as Map<String, dynamic>;
+    expect(requestBody.keys.toSet(), <String>{
+      'requestId',
+      'accountId',
+      'reason',
     });
+    expect(requestBody['requestId'], isA<String>());
+    expect((requestBody['requestId'] as String).trim(), isNotEmpty);
+    expect(requestBody['accountId'], 'm03-reset-flow-account');
+    expect(requestBody['reason'], 'owner requested recovery');
   });
 }

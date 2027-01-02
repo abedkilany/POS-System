@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/features/shared/sync_monitoring_section.dart';
 import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -417,5 +419,90 @@ void main() {
     expect(lanAuthority, contains('SyncDeviceAccessStore.isSuspended(deviceId)'));
     expect(lanAuthority, contains('SyncDeviceAccessStore.isDeleted(deviceId)'));
     expect(lanAuthority, contains('SyncDeviceAccessStore.isWipePending(deviceId)'));
+  });
+
+  testWidgets(
+      'AUX-075 same-cardinality legacy registry migration persists through empty Direct response and reopen',
+      (tester) async {
+    final directory = await Directory.systemTemp.createTemp(
+      't01c-aux075-empty-direct-migration-',
+    );
+    addTearDown(() async {
+      if (await directory.exists()) await directory.delete(recursive: true);
+    });
+    final databaseFile = File('${directory.path}/business.sqlite');
+    final secure = <String, String>{};
+    var fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile, secureStorageValues: secure),
+    ))!;
+    addTearDown(() async {
+      await tester.runAsync(fixture.close);
+    });
+    final hostDeviceId = fixture.store.sync.deviceId;
+    const clientDeviceId = 'a06-legacy-paired-empty-direct';
+    await LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8700,
+      autoSyncEnabled: true,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      pairedDevices: const <String, String>{
+        clientDeviceId: 'a06-legacy-client-token',
+      },
+      hostRegistry: const <String, HostRegistryDevice>{},
+    ).save();
+    await LocalDatabaseService.setString(
+      'account_auth_cache_v1',
+      '{"accountToken":"a06-empty-direct-account-token"}',
+    );
+
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    var deviceListRequests = 0;
+    server.listen((request) async {
+      if (request.uri.path == '/api/sync/devices') {
+        deviceListRequests += 1;
+        request.response.headers.contentType = ContentType.json;
+        request.response.write('{"devices":[]}');
+      } else {
+        request.response.statusCode = HttpStatus.notFound;
+      }
+      await request.response.close();
+    });
+    final endpoint = 'http://127.0.0.1:${server.port}';
+    await VpsControlPlaneSettings(enabled: true, apiBaseUrl: endpoint).save();
+    await DirectSyncSettings(
+      apiBaseUrl: endpoint,
+      peerDeviceId: '',
+      setupComplete: false,
+    ).save();
+    m03UseWideView(tester);
+
+    await tester.pumpWidget(
+      m03App(SyncMonitoringSection(store: fixture.store)),
+    );
+    await tester.pumpAndSettle();
+    expect(deviceListRequests, greaterThanOrEqualTo(1));
+    expect(
+      LanSyncSettings.load().hostRegistry[clientDeviceId]?.hostDeviceId,
+      hostDeviceId,
+    );
+
+    await tester.pumpWidget(m03App(const SizedBox.shrink()));
+    await tester.pumpAndSettle();
+    await fixture.close();
+    fixture = (await tester.runAsync(
+      () => M03Fixture.open(
+        file: databaseFile,
+        secureStorageValues: secure,
+        preserveExistingIdentity: true,
+      ),
+    ))!;
+    expect(fixture.store.sync.deviceId, hostDeviceId);
+    expect(
+      LanSyncSettings.load().hostRegistry[clientDeviceId]?.hostDeviceId,
+      hostDeviceId,
+    );
   });
 }

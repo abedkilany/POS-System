@@ -79,6 +79,10 @@ class LocalAutoBackupService {
 
   static bool _isRunning = false;
 
+  @visibleForTesting
+  static Future<void> Function(File file, List<int> bytes)?
+      automaticBackupWriterForTesting;
+
   static Future<LocalAutoBackupSettings> loadSettings() async {
     return LocalAutoBackupSettings(
       enabled: LocalDatabaseService.getString(_enabledKey) == 'true',
@@ -326,15 +330,28 @@ class LocalAutoBackupService {
           '${dailyDir.path}${Platform.pathSeparator}ventio_daily_${_dateStamp(timestamp)}.vtb');
       if (await dailyFile.exists()) {
         if (!await _isVerifiedAutomaticBackup(dailyFile, store, timestamp)) {
-          throw StateError(
-            'Existing daily backup artifact failed verification; it was preserved for recovery.',
-          );
+          await _preserveInvalidDailyBackup(dailyFile, recoveryDir);
         }
-      } else {
-        await dailyFile.writeAsBytes(bytes, flush: true);
-        if (!await _isVerifiedAutomaticBackup(dailyFile, store, timestamp)) {
-          throw StateError('Local backup artifact failed verification.');
+      }
+      if (!await dailyFile.exists()) {
+        final staging = await dailyDir.createTemp('.ventio-staging-');
+        try {
+          final partial = File(
+              '${staging.path}${Platform.pathSeparator}backup.part');
+          await _writeAutomaticBackupBytes(partial, bytes);
+          if (await partial.length() != bytes.length ||
+              (await sha256.bind(partial.openRead()).first).toString() !=
+                  sha256.convert(bytes).toString() ||
+              !await _isVerifiedAutomaticBackup(partial, store, timestamp)) {
+            throw StateError('Local backup artifact failed write verification.');
+          }
+          await partial.rename(dailyFile.path);
+        } finally {
+          if (await staging.exists()) await staging.delete(recursive: true);
         }
+      }
+      if (!await _isVerifiedAutomaticBackup(dailyFile, store, timestamp)) {
+        throw StateError('Published daily backup artifact failed verification.');
       }
 
       final weekStamp = _weekStamp(timestamp);
@@ -380,6 +397,28 @@ class LocalAutoBackupService {
     final value = int.tryParse(LocalDatabaseService.getString(key) ?? '');
     if (value == null || value <= 0) return fallback;
     return value;
+  }
+
+  static Future<void> _writeAutomaticBackupBytes(File file, List<int> bytes) {
+    final writer = automaticBackupWriterForTesting;
+    if (writer != null) return writer(file, bytes);
+    return file.writeAsBytes(bytes, flush: true);
+  }
+
+  static Future<void> _preserveInvalidDailyBackup(
+    File dailyFile,
+    Directory recoveryDir,
+  ) async {
+    final originalName = dailyFile.uri.pathSegments.last;
+    var preserved = File(
+        '${recoveryDir.path}${Platform.pathSeparator}$originalName.preserved');
+    var suffix = 1;
+    while (await preserved.exists()) {
+      preserved = File(
+          '${recoveryDir.path}${Platform.pathSeparator}$originalName.$suffix.preserved');
+      suffix += 1;
+    }
+    await dailyFile.rename(preserved.path);
   }
 
   static String _dateStamp(DateTime value) =>
