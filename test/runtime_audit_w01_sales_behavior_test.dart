@@ -2262,6 +2262,13 @@ void main() {
     expect(heldAfterRetry, hasLength(1));
     expect(activeAfterRetry['items'], isEmpty);
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('Restore (1)'), findsOneWidget);
+    expect(find.textContaining('W01-COFFEE'), findsNothing);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
   });
 
   testWidgets('AUD-T01C-W01-0055 failed restore preserves held cart record',
