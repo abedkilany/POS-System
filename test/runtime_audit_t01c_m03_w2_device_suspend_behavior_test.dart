@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/core/sync_unified/sync_device_state.dart';
@@ -159,6 +161,7 @@ void main() {
       appliedSequence: 31,
       ackSequence: 31,
     );
+    await SyncDeviceAccessStore.suspend(clientId);
 
     await tester.pumpWidget(
       m03App(SettingsPage(
@@ -192,6 +195,60 @@ void main() {
       ],
     ).get();
     expect(tokenRows.single.read<String>('value'), contains(clientToken));
+    final suspendedRows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_suspended_devices_v1'),
+      ],
+    ).get();
+    final commandRows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_wipe_pending_command_ids_v1'),
+      ],
+    ).get();
+    final scalarSettingsRows = await fixture.database.customSelect(
+      'SELECT key, value FROM settings WHERE key IN (?, ?, ?, ?)',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_wipe_pending_devices_v1'),
+        Variable.withString('sync_monitoring_suspended_devices_v1'),
+        Variable.withString('sync_monitoring_wipe_pending_device_tokens_v1'),
+        Variable.withString('sync_monitoring_wipe_pending_command_ids_v1'),
+      ],
+    ).get();
+    final compatibilityRows = await fixture.database.customSelect(
+      'SELECT key, value FROM local_key_values WHERE key IN (?, ?, ?, ?)',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_wipe_pending_devices_v1'),
+        Variable.withString('sync_monitoring_suspended_devices_v1'),
+        Variable.withString('sync_monitoring_wipe_pending_device_tokens_v1'),
+        Variable.withString('sync_monitoring_wipe_pending_command_ids_v1'),
+      ],
+    ).get();
+    final scalarSettings = <String, String>{
+      for (final row in scalarSettingsRows)
+        row.read<String>('key'): row.read<String>('value'),
+    };
+    final compatibilityMirror = <String, String>{
+      for (final row in compatibilityRows)
+        row.read<String>('key'): row.read<String>('value'),
+    };
+    expect(scalarSettings, hasLength(4));
+    expect(compatibilityMirror, scalarSettings);
+    expect(suspendedRows, hasLength(1));
+    expect(jsonDecode(suspendedRows.single.read<String>('value')), isEmpty);
+    expect(commandRows, hasLength(1));
+    final persistedCommands =
+        jsonDecode(commandRows.single.read<String>('value')) as Map;
+    final commands = SyncDeviceAccessStore.wipePendingCommandIds();
+    expect(commands, contains(clientId));
+    expect(commands[clientId], startsWith('lan-wipe-$clientId-'));
+    expect(persistedCommands[clientId], commands[clientId]);
+    expect(SyncDeviceAccessStore.suspendedDeviceIds(), isEmpty);
+    expect(SyncDeviceAccessStore.wipePendingDeviceIds(), {clientId});
+    expect(SyncDeviceAccessStore.wipePendingDeviceTokens(), {
+      clientId: clientToken,
+    });
     expect(LanSyncSettings.load().hostRegistry.containsKey(clientId), isTrue);
     expect(find.text(tr.text('permanent_delete')), findsOneWidget);
     final peer = SyncDeviceStateStore.loadPeerStates()
@@ -340,11 +397,25 @@ void main() {
     expect(find.text(tr.text('sync_device_permanently_deleted')), findsOneWidget);
   });
 
-  test('M03 wipe-pending token write failure leaves split durable state',
+  test('M03 wipe-pending token write failure preserves every scalar preimage',
       () async {
     final fixture = await M03Fixture.open();
     const clientId = 'm03-w2-delete-failure-client';
     const clientToken = 'm03-w2-delete-failure-token';
+    const pendingKey = 'sync_monitoring_wipe_pending_devices_v1';
+    const suspendedKey = 'sync_monitoring_suspended_devices_v1';
+    const tokensKey = 'sync_monitoring_wipe_pending_device_tokens_v1';
+    const commandIdsKey = 'sync_monitoring_wipe_pending_command_ids_v1';
+    const beforeValues = <String, String>{
+      pendingKey: '["m03-existing-pending-device"]',
+      suspendedKey: '["m03-existing-suspended-device", "$clientId"]',
+      tokensKey: '{"m03-existing-token-device":"m03-existing-token"}',
+      commandIdsKey:
+          '{"m03-existing-command-device":"m03-existing-command"}',
+    };
+    for (final entry in beforeValues.entries) {
+      await LocalDatabaseService.setString(entry.key, entry.value);
+    }
     await fixture.database.customStatement('''
       CREATE TRIGGER m03_fail_wipe_token_insert
       BEFORE INSERT ON settings
@@ -362,22 +433,50 @@ void main() {
         ),
         throwsA(anything),
       );
-      final pendingRows = await fixture.database.customSelect(
-        'SELECT value FROM settings WHERE key = ?',
+      final durableRows = await fixture.database.customSelect(
+        'SELECT key, value FROM settings WHERE key IN (?, ?, ?, ?)',
         variables: const <Variable<Object>>[
-          Variable.withString('sync_monitoring_wipe_pending_devices_v1'),
+          Variable.withString(pendingKey),
+          Variable.withString(suspendedKey),
+          Variable.withString(tokensKey),
+          Variable.withString(commandIdsKey),
         ],
       ).get();
-      final tokenRows = await fixture.database.customSelect(
-        'SELECT value FROM settings WHERE key = ?',
+      final durableValues = <String, String>{
+        for (final row in durableRows)
+          row.read<String>('key'): row.read<String>('value'),
+      };
+      expect(durableValues, beforeValues);
+      final compatibilityRows = await fixture.database.customSelect(
+        'SELECT key, value FROM local_key_values WHERE key IN (?, ?, ?, ?)',
         variables: const <Variable<Object>>[
-          Variable.withString(
-              'sync_monitoring_wipe_pending_device_tokens_v1'),
+          Variable.withString(pendingKey),
+          Variable.withString(suspendedKey),
+          Variable.withString(tokensKey),
+          Variable.withString(commandIdsKey),
         ],
       ).get();
-      expect(pendingRows, hasLength(1));
-      expect(pendingRows.single.read<String>('value'), contains(clientId));
-      expect(tokenRows, isEmpty);
+      final compatibilityValues = <String, String>{
+        for (final row in compatibilityRows)
+          row.read<String>('key'): row.read<String>('value'),
+      };
+      expect(compatibilityValues, beforeValues);
+      for (final entry in beforeValues.entries) {
+        expect(LocalDatabaseService.getString(entry.key), entry.value);
+      }
+      expect(SyncDeviceAccessStore.wipePendingDeviceIds(), {
+        'm03-existing-pending-device',
+      });
+      expect(SyncDeviceAccessStore.suspendedDeviceIds(), {
+        'm03-existing-suspended-device',
+        clientId,
+      });
+      expect(SyncDeviceAccessStore.wipePendingDeviceTokens(), {
+        'm03-existing-token-device': 'm03-existing-token',
+      });
+      expect(SyncDeviceAccessStore.wipePendingCommandIds(), {
+        'm03-existing-command-device': 'm03-existing-command',
+      });
     } finally {
       await fixture.database.customStatement(
         'DROP TRIGGER IF EXISTS m03_fail_wipe_token_insert',
