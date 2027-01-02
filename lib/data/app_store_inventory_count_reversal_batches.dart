@@ -255,6 +255,69 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
     if (movement.type != 'auto_correction') {
       throw StateError('Only automatic corrections can be reviewed here.');
     }
+    final db = SqliteMigrationManager.database;
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      if (db == null) {
+        throw StateError('Stock movement database is unavailable.');
+      }
+      StockMovement? committedMovement;
+      final committed = await _persistBusinessAndSync(
+        db,
+        entityType: 'stock_movement',
+        entityId: movementId,
+        operation: 'review',
+        payload: movement.toJson(),
+        preparePayload: () async {
+          final current = (await BusinessSqliteStore.readStockMovements(db))
+              .where((item) => item.id == movementId)
+              .firstOrNull;
+          if (current == null) {
+            throw ArgumentError('Stock movement not found.');
+          }
+          if (current.type != 'auto_correction') {
+            throw StateError('Only automatic corrections can be reviewed here.');
+          }
+          if (current.isReviewed) return null;
+          final now = DateTime.now();
+          final reviewer = _activeUser?.fullName.trim().isNotEmpty == true
+              ? _activeUser!.fullName.trim()
+              : (_activeUser?.username ?? currentRole);
+          committedMovement = current.copyWith(
+            reviewedAt: now,
+            reviewedBy: reviewer,
+            reviewNote: note.trim(),
+            updatedAt: now,
+            syncStatus: 'pending',
+            version: current.version + 1,
+            lastModifiedByDeviceId: _deviceId,
+          );
+          return committedMovement!.toJson();
+        },
+        writeBusiness: () async {
+          final update = committedMovement;
+          if (update == null) {
+            throw StateError('Reviewed stock movement was not prepared.');
+          }
+          await BusinessSqliteStore.upsertEntityPayload(
+            db,
+            AppStore._stockMovementsKey,
+            update.toJson(),
+          );
+        },
+      );
+      if (!committed) return;
+      final updated = committedMovement!;
+      final currentIndex =
+          _stockMovements.indexWhere((item) => item.id == movementId);
+      if (currentIndex == -1) {
+        _stockMovements.add(updated);
+      } else {
+        _putStockMovementAtIndex(updated, currentIndex);
+      }
+      _touchDataRevisions(stockMovements: true);
+      notifyListeners();
+      return;
+    }
     if (movement.isReviewed) return;
     final now = DateTime.now();
     final reviewer = _activeUser?.fullName.trim().isNotEmpty == true
@@ -269,28 +332,6 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
       version: movement.version + 1,
       lastModifiedByDeviceId: _deviceId,
     );
-    final db = SqliteMigrationManager.database;
-    if (LocalDatabaseService.isSqliteAuthoritative) {
-      if (db == null) {
-        throw StateError('Stock movement database is unavailable.');
-      }
-      await _persistBusinessAndSync(
-        db,
-        entityType: 'stock_movement',
-        entityId: updated.id,
-        operation: 'review',
-        payload: updated.toJson(),
-        writeBusiness: () => BusinessSqliteStore.upsertEntityPayload(
-          db,
-          AppStore._stockMovementsKey,
-          updated.toJson(),
-        ),
-      );
-      _putStockMovementAtIndex(updated, index);
-      _touchDataRevisions(stockMovements: true);
-      notifyListeners();
-      return;
-    }
     _putStockMovementAtIndex(updated, index);
     _recordSyncChange(
       entityType: 'stock_movement',
