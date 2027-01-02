@@ -674,10 +674,12 @@ class LocalDatabaseService {
     required List<SyncChange> changeUpserts,
     required List<SyncQueueItem> queueUpserts,
     required Map<String, String> scalarValues,
+    bool preserveSequenceHighWater = false,
   }) => _localDatabaseServiceImplementation.commitSyncStateWithValues(
     changeUpserts: changeUpserts,
     queueUpserts: queueUpserts,
     scalarValues: scalarValues,
+    preserveSequenceHighWater: preserveSequenceHighWater,
   );
 
   static Future<void> setString(String key, String value) =>
