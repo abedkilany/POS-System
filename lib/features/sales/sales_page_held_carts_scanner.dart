@@ -76,10 +76,13 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
     } catch (_) {}
   }
 
-  Future<void> _persistActiveSaleDraft() {
+  Future<void> _persistActiveSaleDraft({List<SaleCartItem>? cart}) {
     final snapshot = jsonEncode(<String, Object?>{
       'version': 1,
-      'items': _cart.map(_HeldSaleItem.fromDraft).map((item) => item.toJson()).toList(),
+      'items': (cart ?? _cart)
+          .map(_HeldSaleItem.fromDraft)
+          .map((item) => item.toJson())
+          .toList(),
     });
     return _SalesPageState._activeSaleDraftWriter.save(snapshot);
   }
@@ -181,14 +184,40 @@ extension _SalesPageHeldCartsScanner on _SalesPageState {
         name: trimmedName,
         createdAt: DateTime.now(),
         items: _cart.map(_HeldSaleItem.fromDraft).toList());
+    final heldBefore = List<_HeldSaleCart>.of(_heldCarts);
+    final heldAfter = <_HeldSaleCart>[cart, ...heldBefore];
+    var heldListPersisted = false;
+    try {
+      await LocalDatabaseService.setString(
+        _SalesPageState._heldSalesStorageKey,
+        jsonEncode(heldAfter.map((item) => item.toJson()).toList()),
+      );
+      heldListPersisted = true;
+      await _persistActiveSaleDraft(cart: const <SaleCartItem>[]);
+    } catch (error, stackTrace) {
+      if (heldListPersisted) {
+        try {
+          await LocalDatabaseService.setString(
+            _SalesPageState._heldSalesStorageKey,
+            jsonEncode(heldBefore.map((item) => item.toJson()).toList()),
+          );
+        } catch (rollbackError, rollbackStackTrace) {
+          debugPrint(
+            'Held sale cart rollback failed: $rollbackError\n$rollbackStackTrace',
+          );
+        }
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+    if (!mounted) return false;
     setState(() {
-      _heldCarts.insert(0, cart);
+      _heldCarts
+        ..clear()
+        ..addAll(heldAfter);
       _saleCart.clear();
       _selectedCartIndex = null;
       _pendingDeleteCartIndex = null;
     });
-    await _saveHeldSaleCarts();
-    await _persistActiveSaleDraft();
     if (!mounted) return false;
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(tr.text('cart_held_successfully'))));

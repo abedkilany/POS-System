@@ -2244,6 +2244,23 @@ void main() {
     expect(find.textContaining('W01-COFFEE'), findsOneWidget);
     expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
         '1');
+    final activeAfterFailure = jsonDecode(
+        LocalDatabaseService.getString('sale_active_draft_v1')!) as Map;
+    expect((activeAfterFailure['items'] as List), hasLength(1));
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 retry hold');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    final heldAfterRetry = jsonDecode(
+        LocalDatabaseService.getString(key)!) as List<dynamic>;
+    final activeAfterRetry = jsonDecode(
+        LocalDatabaseService.getString('sale_active_draft_v1')!) as Map;
+    expect(heldAfterRetry, hasLength(1));
+    expect(activeAfterRetry['items'], isEmpty);
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
   });
 
