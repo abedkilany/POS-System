@@ -4,7 +4,7 @@ extension _AppStoreSalesReturnsCancelReturn on AppStore {
   Future<CreditNote> cancelSaleReturn({
     required String creditNoteId,
     required int expectedVersion,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.salesCancel);
     _requireSensitiveActionAuthorization(SensitiveAction.saleReverse);
     await _ensureCreditNotesLoaded();
@@ -40,6 +40,8 @@ extension _AppStoreSalesReturnsCancelReturn on AppStore {
       allowNegativeStockResolver: (_, __) => _storeProfile.allowNegativeStock,
     );
     final batchService = BatchInventoryService(db);
+    await _ensureSyncDataLoaded();
+    _SalePreparedSyncBatch? stagedCancelReturn;
 
     await db.transaction(() async {
       final persistedCreditNotesRow = await db.customSelect(
@@ -404,6 +406,20 @@ extension _AppStoreSalesReturnsCancelReturn on AppStore {
           ),
         );
       }
+      stagedCancelReturn = await _stageSaleSyncBatchInTransaction(
+        db,
+        <_SaleSyncMutation>[
+          (
+            entityType: 'sale',
+            entityId: sale.id,
+            operation: 'cancel_return',
+            payload: updatedSale.toJson(),
+          ),
+        ],
+      );
+    }).catchError((Object error, StackTrace stackTrace) {
+      _rollbackSaleSyncBatch(stagedCancelReturn);
+      Error.throwWithStackTrace(error, stackTrace);
     });
 
     final noteIndex = _creditNotes.indexWhere(
@@ -419,20 +435,15 @@ extension _AppStoreSalesReturnsCancelReturn on AppStore {
       _sales[saleIndex] = updatedSale;
       _touchDataRevisions(sales: true);
     }
-    _recordSyncChange(
-      entityType: 'sale',
-      entityId: sale.id,
-      operation: 'cancel_return',
-      payload: updatedSale.toJson(),
-    );
+    _publishSaleSyncBatch(stagedCancelReturn!);
     await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
     await _refreshProductStockCompatibilityCache(
       currentNote.items.map((item) => item.productId),
     );
     await _refreshAccountTransactionsFromSqlite();
-    await _saveDirty(sync: true);
+    await _saveDirty(sync: false);
     AccountingService.notifyCommittedMutation();
     notifyListeners();
     return updatedNote;
-  }
+  });
 }

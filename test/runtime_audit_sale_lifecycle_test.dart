@@ -131,6 +131,32 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite('audit-product'), 4);
   });
 
+  test('sale create event failure rolls back posted sale and stock before retry', () async {
+    final store = await _seed();
+    final db = SqliteMigrationManager.database!;
+    final before = await _snapshot();
+    await db.customStatement('''
+      CREATE TEMP TRIGGER audit_fail_sale_create_event
+      BEFORE INSERT ON sync_events
+      WHEN NEW.entity_type = 'sale' AND NEW.operation = 'create'
+      BEGIN SELECT RAISE(ABORT, 'audit injected sale create event failure'); END
+    ''');
+    try {
+      await expectLater(_sale(store), throwsA(anything));
+      expect(await _snapshot(), before);
+      final events = await db.customSelect(
+        "SELECT COUNT(*) AS count FROM sync_events WHERE entity_type = 'sale'",
+      ).getSingle();
+      expect((events.data['count'] as num).toInt(), 0);
+      expect(await store.inventory.totalStockFromSqlite('audit-product'), 10);
+    } finally {
+      await db.customStatement('DROP TRIGGER audit_fail_sale_create_event');
+    }
+    final sale = await _sale(store);
+    expect(sale.total, 60);
+    expect(await store.inventory.totalStockFromSqlite('audit-product'), 4);
+  });
+
   test('daily metrics apply an invoice discount once across multiple lines (R04)', () async {
     final store = await _seed();
     await store.catalog.addOrUpdateProduct(support.phase5Product(

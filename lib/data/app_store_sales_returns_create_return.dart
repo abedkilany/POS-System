@@ -5,7 +5,7 @@ extension _AppStoreSalesReturnsCreateReturn on AppStore {
     String id, {
     bool restoreStock = true,
     Map<String, double>? returnedQuantities,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.salesCancel);
     _requireSensitiveActionAuthorization(SensitiveAction.saleReverse);
     final index = _sales.indexWhere((sale) => sale.id == id);
@@ -321,8 +321,109 @@ extension _AppStoreSalesReturnsCreateReturn on AppStore {
       sale.invoiceCurrency,
       _storeProfile,
     );
+    final sqliteDb = LocalDatabaseService.isSqliteAuthoritative
+        ? SqliteMigrationManager.database
+        : null;
+    _SalePreparedSyncBatch? stagedReturn;
+    if (sqliteDb != null) await _ensureSyncDataLoaded();
+    Future<void> persistReturnDocumentInTransaction(
+      VentioDriftDatabase db,
+    ) async {
+      if (historicalProductsToReactivate.isNotEmpty) {
+        await BusinessSqliteStore.upsertEntityPayloads(
+          db,
+          AppStore._productsKey,
+          historicalProductsToReactivate
+              .map((product) => product.toJson())
+              .toList(growable: false),
+          sortIndices: historicalProductsToReactivate
+              .map((product) => _productIndexById[product.id])
+              .toList(growable: false),
+        );
+      }
+      await BusinessSqliteStore.upsertEntityPayloads(
+        db,
+        AppStore._salesKey,
+        <Map<String, dynamic>>[returnedSale.toJson()],
+        sortIndices: <int?>[index == -1 ? 0 : index],
+      );
+      await BusinessSqliteStore.saveKeyJson(
+        db,
+        AppStore._creditNotesKey,
+        jsonEncode(<CreditNote>[..._creditNotes, preparedCreditNote]
+            .map((item) => item.toJson())
+            .toList()),
+      );
+      final returnJournalId = await AccountingService.recordSaleReturn(
+        sale: sale,
+        returnReferenceId: preparedCreditNote.id,
+        date: now,
+        returnAmount: creditAmount,
+        returnCogs: returnCogs,
+        returnedItems: selectedItems,
+        returnSnapshot: preparedCreditNote.postedSnapshot,
+        createdBy: _deviceId,
+        withinExistingTransaction: true,
+      );
+      if ((creditAmount > 0 || returnCogs > 0) &&
+          returnJournalId.trim().isEmpty) {
+        throw StateError(
+          'Sale return journal was not persisted; the return transaction was rolled back.',
+        );
+      }
+      if (creditAmount > 0 || returnCogs > 0) {
+        await _requirePostedJournalInTransaction(
+          db,
+          referenceType: 'sale_return',
+          referenceId: preparedCreditNote.id,
+          failureMessage:
+              'Sale return journal is missing; the return transaction was rolled back.',
+        );
+      }
+      if (returnAccountId.isNotEmpty && returnLedgerTotal > 0) {
+        await _persistAccountTransactionInExistingTransaction(
+          db,
+          AccountTransaction(
+            id: '${sale.id}-sale-return-${preparedCreditNote.id}',
+            accountType: 'customer',
+            accountId: returnAccountId,
+            accountName: sale.customerName,
+            date: now,
+            type: 'saleReturn',
+            referenceId: sale.id,
+            referenceNo: sale.invoiceNo,
+            credit: returnLedgerTotal,
+            currency: sale.invoiceCurrency,
+            note: 'Sale return ${sale.invoiceNo}',
+            createdAt: now,
+            updatedAt: now,
+            deviceId: _deviceId,
+            storeId: appIdentity.storeId,
+            branchId: appIdentity.branchId,
+            lastModifiedByDeviceId: _deviceId,
+          ),
+        );
+      }
+      stagedReturn = await _stageSaleSyncBatchInTransaction(
+        db,
+        <_SaleSyncMutation>[
+          (
+            entityType: 'sale',
+            entityId: id,
+            operation: 'return',
+            payload: returnedSale.toJson(),
+          ),
+          for (final product in historicalProductsToReactivate)
+            (
+              entityType: 'product',
+              entityId: product.id,
+              operation: 'restore_for_sale_return',
+              payload: product.toJson(),
+            ),
+        ],
+      );
+    }
     if (restoreStock) {
-      final sqliteDb = SqliteMigrationManager.database;
       if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
         final stockService = StockTransactionService(
           sqliteDb,
@@ -683,6 +784,27 @@ extension _AppStoreSalesReturnsCreateReturn on AppStore {
               ),
             );
           }
+          stagedReturn = await _stageSaleSyncBatchInTransaction(
+            sqliteDb,
+            <_SaleSyncMutation>[
+              (
+                entityType: 'sale',
+                entityId: id,
+                operation: 'return',
+                payload: returnedSale.toJson(),
+              ),
+              for (final product in historicalProductsToReactivate)
+                (
+                  entityType: 'product',
+                  entityId: product.id,
+                  operation: 'restore_for_sale_return',
+                  payload: product.toJson(),
+                ),
+            ],
+          );
+        }).catchError((Object error, StackTrace stackTrace) {
+          _rollbackSaleSyncBatch(stagedReturn);
+          Error.throwWithStackTrace(error, stackTrace);
         });
         await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
       } else {
@@ -747,106 +869,33 @@ extension _AppStoreSalesReturnsCreateReturn on AppStore {
           );
         }
       }
-      await _refreshProductStockCompatibilityCache(
-        selectedItems.map((item) => item.productId),
-      );
+      if (sqliteDb == null) {
+        await _refreshProductStockCompatibilityCache(
+          selectedItems.map((item) => item.productId),
+        );
+      }
     }
-    _recordSyncChange(
-      entityType: 'sale',
-      entityId: id,
-      operation: 'return',
-      payload: returnedSale.toJson(),
-    );
-    if (index != -1) {
+    if (index != -1 && sqliteDb == null) {
       _sales[index] = returnedSale;
       _touchDataRevisions(sales: true);
     }
     late CreditNote creditNote;
-    final authoritativeSqlite = LocalDatabaseService.isSqliteAuthoritative &&
-        SqliteMigrationManager.database != null;
+    final authoritativeSqlite = sqliteDb != null;
     if (authoritativeSqlite) {
       if (!restoreStock) {
-        final sqliteDb = SqliteMigrationManager.database!;
         await sqliteDb.transaction(() async {
-          if (historicalProductsToReactivate.isNotEmpty) {
-            await BusinessSqliteStore.upsertEntityPayloads(
-              sqliteDb,
-              AppStore._productsKey,
-              historicalProductsToReactivate
-                  .map((product) => product.toJson())
-                  .toList(growable: false),
-              sortIndices: historicalProductsToReactivate
-                  .map((product) => _productIndexById[product.id])
-                  .toList(growable: false),
-            );
-          }
-          await BusinessSqliteStore.upsertEntityPayloads(
-            sqliteDb,
-            AppStore._salesKey,
-            <Map<String, dynamic>>[returnedSale.toJson()],
-            sortIndices: <int?>[index == -1 ? 0 : index],
-          );
-          await BusinessSqliteStore.saveKeyJson(
-            sqliteDb,
-            AppStore._creditNotesKey,
-            jsonEncode(<CreditNote>[..._creditNotes, preparedCreditNote]
-                .map((item) => item.toJson())
-                .toList()),
-          );
-          final returnJournalId = await AccountingService.recordSaleReturn(
-            sale: sale,
-            returnReferenceId: preparedCreditNote.id,
-            date: now,
-            returnAmount: creditAmount,
-            returnCogs: returnCogs,
-            returnedItems: selectedItems,
-            returnSnapshot: preparedCreditNote.postedSnapshot,
-            createdBy: _deviceId,
-            withinExistingTransaction: true,
-          );
-          if ((creditAmount > 0 || returnCogs > 0) &&
-              returnJournalId.trim().isEmpty) {
-            throw StateError(
-              'Sale return journal was not persisted; the return transaction was rolled back.',
-            );
-          }
-          if (creditAmount > 0 || returnCogs > 0) {
-            await _requirePostedJournalInTransaction(
-              sqliteDb,
-              referenceType: 'sale_return',
-              referenceId: preparedCreditNote.id,
-              failureMessage:
-                  'Sale return journal is missing; the return transaction was rolled back.',
-            );
-          }
-          if (returnAccountId.isNotEmpty && returnLedgerTotal > 0) {
-            await _persistAccountTransactionInExistingTransaction(
-              sqliteDb,
-              AccountTransaction(
-                id: '${sale.id}-sale-return-${preparedCreditNote.id}',
-                accountType: 'customer',
-                accountId: returnAccountId,
-                accountName: sale.customerName,
-                date: now,
-                type: 'saleReturn',
-                referenceId: sale.id,
-                referenceNo: sale.invoiceNo,
-                credit: returnLedgerTotal,
-                currency: sale.invoiceCurrency,
-                note: 'Sale return ${sale.invoiceNo}',
-                createdAt: now,
-                updatedAt: now,
-                deviceId: _deviceId,
-                storeId: appIdentity.storeId,
-                branchId: appIdentity.branchId,
-                lastModifiedByDeviceId: _deviceId,
-              ),
-            );
-          }
+          await persistReturnDocumentInTransaction(sqliteDb);
+        }).catchError((Object error, StackTrace stackTrace) {
+          _rollbackSaleSyncBatch(stagedReturn);
+          Error.throwWithStackTrace(error, stackTrace);
         });
       }
       creditNote = preparedCreditNote;
       _creditNotes.add(creditNote);
+      if (index != -1) {
+        _sales[index] = returnedSale;
+        _touchDataRevisions(sales: true);
+      }
       // Sale-return ledger was committed inside the authoritative SQLite transaction.
     } else {
       creditNote = await _issueCreditNote(
@@ -877,13 +926,14 @@ extension _AppStoreSalesReturnsCreateReturn on AppStore {
         restoreStock &&
         selectedItems.any((item) => item.costLayerConsumptions.isNotEmpty);
     await _saveDirty(
-      products: restoreStock,
+      products: restoreStock && !authoritativeSqlite,
       productDerivedData: productDerivedData,
       sales: !authoritativeSqlite,
       stockMovements: false,
       accountTransactions: !authoritativeSqlite,
-      sync: true,
+      sync: !authoritativeSqlite,
     );
+    if (authoritativeSqlite) _publishSaleSyncBatch(stagedReturn!);
     if (authoritativeSqlite) {
       await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
       await _refreshAccountTransactionsFromSqlite();
@@ -900,6 +950,7 @@ extension _AppStoreSalesReturnsCreateReturn on AppStore {
         _touchDataRevisions(products: true);
       }
       for (final product in historicalProductsToReactivate) {
+        if (authoritativeSqlite) continue;
         _recordSyncChange(
           entityType: 'product',
           entityId: product.id,
@@ -910,5 +961,5 @@ extension _AppStoreSalesReturnsCreateReturn on AppStore {
     }
     notifyListeners();
     return creditNote;
-  }
+  });
 }

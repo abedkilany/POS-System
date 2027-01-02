@@ -5,7 +5,7 @@ extension _AppStoreSalesReturnsCancelSale on AppStore {
     String id, {
     String status = 'Cancelled',
     bool restoreStock = true,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.salesCancel);
     _requireSensitiveActionAuthorization(SensitiveAction.saleReverse);
     final index = _sales.indexWhere((sale) => sale.id == id);
@@ -36,6 +36,11 @@ extension _AppStoreSalesReturnsCancelSale on AppStore {
       note: 'Stock restored on ${now.toIso8601String()}',
     );
     var cancelledSale = _saleSyncMetaPreview(cancelledSaleBase, now);
+    final syncDb = LocalDatabaseService.isSqliteAuthoritative
+        ? SqliteMigrationManager.database
+        : null;
+    _SalePreparedSyncBatch? stagedCancel;
+    if (syncDb != null) await _ensureSyncDataLoaded();
     if (restoreStock) {
       final sqliteDb = SqliteMigrationManager.database;
       if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
@@ -288,6 +293,20 @@ extension _AppStoreSalesReturnsCancelSale on AppStore {
               ),
             );
           }
+          stagedCancel = await _stageSaleSyncBatchInTransaction(
+            sqliteDb,
+            <_SaleSyncMutation>[
+              (
+                entityType: 'sale',
+                entityId: id,
+                operation: 'sale_cancel',
+                payload: cancelledSale.toJson(),
+              ),
+            ],
+          );
+        }).catchError((Object error, StackTrace stackTrace) {
+          _rollbackSaleSyncBatch(stagedCancel);
+          Error.throwWithStackTrace(error, stackTrace);
         });
         await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
       } else {
@@ -415,6 +434,20 @@ extension _AppStoreSalesReturnsCancelSale on AppStore {
             ),
           );
         }
+        stagedCancel = await _stageSaleSyncBatchInTransaction(
+          authoritativeCancelDb,
+          <_SaleSyncMutation>[
+            (
+              entityType: 'sale',
+              entityId: id,
+              operation: 'sale_cancel',
+              payload: cancelledSale.toJson(),
+            ),
+          ],
+        );
+      }).catchError((Object error, StackTrace stackTrace) {
+        _rollbackSaleSyncBatch(stagedCancel);
+        Error.throwWithStackTrace(error, stackTrace);
       });
     }
 
@@ -433,12 +466,16 @@ extension _AppStoreSalesReturnsCancelSale on AppStore {
     if (index != -1) {
       _sales[index] = cancelledSale;
     }
-    _recordSyncChange(
-      entityType: 'sale',
-      entityId: id,
-      operation: 'cancel',
-      payload: cancelledSale.toJson(),
-    );
+    if (stagedCancel != null) {
+      _publishSaleSyncBatch(stagedCancel!);
+    } else {
+      _recordSyncChange(
+        entityType: 'sale',
+        entityId: id,
+        operation: 'sale_cancel',
+        payload: cancelledSale.toJson(),
+      );
+    }
     if (!saleCancelWasAtomic) {
       await _recordSaleCancelLedger(sale, now);
     }
@@ -450,10 +487,10 @@ extension _AppStoreSalesReturnsCancelSale on AppStore {
       sales: !saleCancelWasAtomic,
       stockMovements: false,
       accountTransactions: !saleCancelWasAtomic,
-      sync: true,
+      sync: stagedCancel == null,
     );
     notifyListeners();
-  }
+  });
 
 
   double estimateProfit() {

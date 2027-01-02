@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -108,6 +109,11 @@ void main() {
     'AUD-T01C-W08-QUO001-FAILURE_ATOMICITY aborted quotation insert leaves no cached or durable document',
     () async {
       final store = await _storeWithQuoteStock();
+      await store.runtime.recoverExistingStoreIdentity(
+        storeId: 'ST-W08-OUTBOX',
+        deviceRole: DeviceRole.host,
+        syncMode: SyncMode.directConnected,
+      );
       final database = SqliteMigrationManager.database!;
       await database.customStatement('''
         CREATE TRIGGER w08_abort_quotation_insert BEFORE INSERT ON sale_quotations
@@ -124,6 +130,59 @@ void main() {
       expect(await _count("SELECT COUNT(*) AS n FROM sale_quotations WHERE customer_name = 'W08 Aborted Quote'"), 0);
       expect(store.commerce.saleQuotations.where((item) => item.customerName == 'W08 Aborted Quote'), isEmpty);
       expect(await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'sale_quotation' AND payload_json LIKE '%W08 Aborted Quote%'"), 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-QUO001-OUTBOX_FAILURE quotation event or queue abort rolls back quote and cache publication',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final database = SqliteMigrationManager.database!;
+      for (final trigger in <(String, String)>[
+        (
+          'w08_abort_quotation_event',
+          '''CREATE TRIGGER w08_abort_quotation_event BEFORE INSERT ON sync_events
+             WHEN NEW.entity_type = 'sale_quotation'
+             BEGIN SELECT RAISE(ABORT, 'injected W08 event failure'); END''',
+        ),
+        (
+          'w08_abort_quotation_queue',
+          '''CREATE TRIGGER w08_abort_quotation_queue BEFORE INSERT ON sync_queue
+             BEGIN SELECT RAISE(ABORT, 'injected W08 queue failure'); END''',
+        ),
+      ]) {
+        await database.customStatement(trigger.$2);
+        try {
+          await expectLater(
+            store.commerce.createSaleQuotation(
+              customerName: 'W08 Outbox Failure ${trigger.$1}',
+              items: _quoteLines,
+            ),
+            throwsA(anything),
+          );
+        } finally {
+          await database.customStatement('DROP TRIGGER IF EXISTS ${trigger.$1}');
+        }
+        expect(
+          store.commerce.saleQuotations.where(
+            (item) => item.customerName == 'W08 Outbox Failure ${trigger.$1}',
+          ),
+          isEmpty,
+        );
+        expect(
+          await _count(
+            "SELECT COUNT(*) AS n FROM sale_quotations WHERE customer_name = 'W08 Outbox Failure ${trigger.$1}'",
+          ),
+          0,
+        );
+        expect(
+          await _count(
+            "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'sale_quotation' AND payload_json LIKE '%W08 Outbox Failure ${trigger.$1}%'",
+          ),
+          0,
+        );
+      }
+      expect(await store.inventory.totalStockFromSqlite('w08-quote-product'), 5);
     },
   );
 

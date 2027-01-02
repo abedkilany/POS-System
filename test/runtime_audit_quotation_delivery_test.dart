@@ -70,7 +70,24 @@ void main() {
     await expectLater(store.commerce.createSaleQuotation(
       customerName: 'Audit customer', items: _line, discount: 21),
       throwsArgumentError);
+    await expectLater(store.commerce.createSaleQuotation(
+      customerName: 'Audit customer', items: _line, discount: double.infinity),
+      throwsArgumentError);
+    await expectLater(store.commerce.createSaleQuotation(
+      customerName: 'Audit customer',
+      items: const [SaleItem(productId: 'audit-quote-product',
+        productName: 'Coffee', quantity: double.infinity, unitPrice: 10)]),
+      throwsArgumentError);
+    await expectLater(store.commerce.createSaleQuotation(
+      customerName: 'Audit customer',
+      items: const [SaleItem(productId: 'audit-quote-product',
+        productName: 'Coffee', quantity: 1, unitPrice: double.nan)]),
+      throwsArgumentError);
     expect(store.commerce.saleQuotations.length, before);
+    final invalidRows = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS count FROM sale_quotations WHERE customer_name = 'Audit customer'",
+    ).getSingle();
+    expect((invalidRows.data['count'] as num).toInt(), 0);
     expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 5);
   });
 

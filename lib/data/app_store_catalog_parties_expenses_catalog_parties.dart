@@ -3,6 +3,91 @@ part of 'app_store.dart';
 extension _AppStoreCatalogPartiesExpensesCatalogParties on AppStore {
 
   Future<void> deleteCustomer(String id) async {
+    if (LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null) {
+      await _serializeSyncMaintenance(() async {
+        requirePermission(AppPermission.customersManage);
+        final db = SqliteMigrationManager.database!;
+        final actor = _activeUser?.id ?? '';
+        final identity = appIdentity;
+        var deletedCustomer = await BusinessSqliteStore.readCustomers(db)
+            .then((customers) => customers.where((item) => item.id == id).firstOrNull);
+        if (deletedCustomer == null) return;
+        if (deletedCustomer.id == AppStore.walkInCustomerId ||
+            deletedCustomer.name.trim().toLowerCase() ==
+                AppStore.walkInCustomerName.toLowerCase()) {
+          return;
+        }
+        if (!deletedCustomer.isDeleted) {
+          final now = DateTime.now();
+          final changed = await _persistBusinessAndSync(
+            db,
+            entityType: 'customer',
+            entityId: id,
+            operation: 'delete',
+            payload: const <String, dynamic>{},
+            preparePayload: () async {
+              requirePermission(AppPermission.customersManage);
+              if ((_activeUser?.id ?? '') != actor ||
+                  appIdentity.storeId != identity.storeId ||
+                  appIdentity.branchId != identity.branchId ||
+                  appIdentity.deviceId != identity.deviceId) {
+                throw StateError('Customer delete session changed.');
+              }
+              final current = (await BusinessSqliteStore.readCustomers(db))
+                  .where((item) => item.id == id)
+                  .firstOrNull;
+              if (current == null || current.isDeleted) return null;
+              deletedCustomer = _withSyncMeta<Customer>(
+                current.copyWith(deletedAt: now),
+                now,
+                clearDeletedAt: false,
+              );
+              return deletedCustomer!.toJson();
+            },
+            writeBusiness: () async {
+              await BusinessSqliteStore.upsertEntityPayloads(
+                db,
+                AppStore._customersKey,
+                <Map<String, dynamic>>[deletedCustomer!.toJson()],
+              );
+            },
+          );
+          if (!changed) {
+            deletedCustomer = (await BusinessSqliteStore.readCustomers(db))
+                .where((item) => item.id == id)
+                .firstOrNull;
+          }
+        }
+        if (deletedCustomer == null) return;
+        final index = _customerIndexById[id];
+        if (index != null) {
+          final previous = _customers[index];
+          _customers[index] = deletedCustomer!;
+          _indexCustomerAt(index, deletedCustomer!, previousCustomer: previous);
+        }
+        unawaited(
+          AppLogger.info(
+            area: 'customers',
+            action: 'delete_customer',
+            message: 'Customer deleted successfully.',
+            details: 'customerId=$id',
+            userId: _activeUser?.id ?? '',
+            storeId: appIdentity.storeId,
+            branchId: appIdentity.branchId,
+            sessionId: _deviceId,
+            traceId: _deviceId,
+            devicePlatform: appIdentity.platform.name,
+            deviceModel: appIdentity.deviceName.isNotEmpty
+                ? appIdentity.deviceName
+                : _deviceId,
+            isImportant: true,
+          ),
+        );
+        notifyListeners();
+      });
+      return;
+    }
     requirePermission(AppPermission.customersManage);
     final index = _customerIndexById[id];
     if (index == null) return;

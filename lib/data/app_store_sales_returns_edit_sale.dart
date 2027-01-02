@@ -13,7 +13,7 @@ extension _AppStoreSalesReturnsEditSale on AppStore {
     double? discountExchangeRateAtEntry,
     String warehouseId = '',
     String warehouseName = '',
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.salesEdit);
     if (!LocalDatabaseService.isSqliteAuthoritative ||
         SqliteMigrationManager.database == null) {
@@ -68,6 +68,8 @@ extension _AppStoreSalesReturnsEditSale on AppStore {
     if (before == null) throw ArgumentError('Sale not found.');
     final beforeJson = jsonEncode(before.toJson());
     final editedMovements = <StockMovement>[];
+    await _ensureSyncDataLoaded();
+    _SalePreparedSyncBatch? stagedEditSale;
 
     late Sale updated;
     await sqliteDb.transaction(() async {
@@ -739,6 +741,20 @@ extension _AppStoreSalesReturnsEditSale on AppStore {
         },
       );
       updated = await pipeline.execute();
+      stagedEditSale = await _stageSaleSyncBatchInTransaction(
+        sqliteDb,
+        <_SaleSyncMutation>[
+          (
+            entityType: 'sale',
+            entityId: updated.id,
+            operation: 'edit_repost',
+            payload: updated.toJson(),
+          ),
+        ],
+      );
+    }).catchError((Object error, StackTrace stackTrace) {
+      _rollbackSaleSyncBatch(stagedEditSale);
+      Error.throwWithStackTrace(error, stackTrace);
     });
 
     final affectedProductIds = <String>{
@@ -760,13 +776,8 @@ extension _AppStoreSalesReturnsEditSale on AppStore {
     } else {
       _sales[index] = updated;
     }
-    _recordSyncChange(
-      entityType: 'sale',
-      entityId: updated.id,
-      operation: 'edit_repost',
-      payload: updated.toJson(),
-    );
-    await _saveDirty(sales: true, sync: true);
+    _publishSaleSyncBatch(stagedEditSale!);
+    await _saveDirty(sync: false);
     await AuditLogger.record(
       entityType: 'sale',
       entityId: updated.id,
@@ -788,5 +799,5 @@ extension _AppStoreSalesReturnsEditSale on AppStore {
     _touchDataRevisions(sales: true);
     notifyListeners();
     return updated;
-  }
+  });
 }

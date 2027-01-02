@@ -18,15 +18,24 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'replaying customer deletion keeps one soft-deleted row and records both delete events',
+    'replaying customer deletion keeps one soft-deleted row and one delete event',
     () async {
       const customerId = 'm01-w1-customer-delete-replay';
+      const unrelatedCustomerId = 'm01-w1-customer-delete-unrelated';
       await store.commerce.addOrUpdateCustomer(
         const Customer(
           id: customerId,
           name: 'W1 Customer Delete Replay',
           phone: '555-3011',
           address: 'Replay delete address',
+        ),
+      );
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: unrelatedCustomerId,
+          name: 'Unrelated Customer Retained',
+          phone: '555-3012',
+          address: 'Unrelated customer address',
         ),
       );
 
@@ -47,7 +56,14 @@ void main() {
         "WHERE entity_type = 'customer' AND entity_id = ? AND operation = 'delete'",
         variables: <Variable<Object>>[Variable<String>(customerId)],
       ).get();
-      expect(deleteEvents, hasLength(2));
+      expect(deleteEvents, hasLength(1));
+      final unrelated = await db.customSelect(
+        'SELECT name, phone, address FROM customers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(unrelatedCustomerId)],
+      ).getSingle();
+      expect(unrelated.read<String>('name'), 'Unrelated Customer Retained');
+      expect(unrelated.read<String>('phone'), '555-3012');
+      expect(unrelated.read<String>('address'), 'Unrelated customer address');
       for (final event in deleteEvents) {
         expect(event.read<String>('entity_id'), customerId);
         expect(event.read<String>('operation'), 'delete');

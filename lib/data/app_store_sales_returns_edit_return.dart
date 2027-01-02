@@ -5,7 +5,7 @@ extension _AppStoreSalesReturnsEditReturn on AppStore {
     required String creditNoteId,
     required int expectedVersion,
     required Map<String, double> returnedQuantities,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.salesEdit);
     requirePermission(AppPermission.salesCancel);
     _requireSensitiveActionAuthorization(SensitiveAction.saleReverse);
@@ -50,6 +50,8 @@ extension _AppStoreSalesReturnsEditReturn on AppStore {
       allowNegativeStockResolver: (_, __) => _storeProfile.allowNegativeStock,
     );
     final batchService = BatchInventoryService(db);
+    await _ensureSyncDataLoaded();
+    _SalePreparedSyncBatch? stagedEditReturn;
 
     await db.transaction(() async {
       updatedNote = await PostedDocumentEditPipeline<CreditNote>(
@@ -917,6 +919,27 @@ extension _AppStoreSalesReturnsEditReturn on AppStore {
           }
         },
       ).execute();
+      stagedEditReturn = await _stageSaleSyncBatchInTransaction(
+        db,
+        <_SaleSyncMutation>[
+          (
+            entityType: 'sale',
+            entityId: sale.id,
+            operation: 'edit_return',
+            payload: updatedSale.toJson(),
+          ),
+          for (final movement in committedNewMovements)
+            (
+              entityType: 'stock_movement',
+              entityId: movement.id,
+              operation: 'sale_return_edit',
+              payload: movement.toJson(),
+            ),
+        ],
+      );
+    }).catchError((Object error, StackTrace stackTrace) {
+      _rollbackSaleSyncBatch(stagedEditReturn);
+      Error.throwWithStackTrace(error, stackTrace);
     });
 
     final noteIndex = _creditNotes.indexWhere(
@@ -932,28 +955,15 @@ extension _AppStoreSalesReturnsEditReturn on AppStore {
       _sales[saleIndex] = updatedSale;
       _touchDataRevisions(sales: true);
     }
-    _recordSyncChange(
-      entityType: 'sale',
-      entityId: sale.id,
-      operation: 'edit_return',
-      payload: updatedSale.toJson(),
-    );
-    for (final movement in committedNewMovements) {
-      _recordSyncChange(
-        entityType: 'stock_movement',
-        entityId: movement.id,
-        operation: 'sale_return_edit',
-        payload: movement.toJson(),
-      );
-    }
+    _publishSaleSyncBatch(stagedEditReturn!);
     await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
     await _refreshProductStockCompatibilityCache(
       selectedItems.map((item) => item.productId),
     );
     await _refreshAccountTransactionsFromSqlite();
-    await _saveDirty(sync: true);
+    await _saveDirty(sync: false);
     AccountingService.notifyCommittedMutation();
     notifyListeners();
     return updatedNote;
-  }
+  });
 }

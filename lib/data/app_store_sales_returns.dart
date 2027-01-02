@@ -1,6 +1,72 @@
 part of 'app_store.dart';
 
+typedef _SaleSyncMutation = ({
+  String entityType,
+  String entityId,
+  String operation,
+  Map<String, dynamic> payload,
+});
+typedef _SalePreparedSyncMutation = ({
+  SyncChange change,
+  SyncQueueItem? queue,
+});
+typedef _SalePreparedSyncBatch = ({
+  int sequenceBefore,
+  List<_SalePreparedSyncMutation> events,
+});
+
 extension _AppStoreSplitSalesReturns on AppStore {
+  Future<_SalePreparedSyncBatch> _stageSaleSyncBatchInTransaction(
+    VentioDriftDatabase db,
+    List<_SaleSyncMutation> mutations,
+  ) async {
+    final sequenceBefore = _syncSequence;
+    final events = <_SalePreparedSyncMutation>[];
+    try {
+      for (final mutation in mutations) {
+        events.add(_prepareSyncChange(
+          entityType: mutation.entityType,
+          entityId: mutation.entityId,
+          operation: mutation.operation,
+          payload: mutation.payload,
+        ));
+      }
+      await SyncSqliteStore.upsertSyncChanges(
+        db,
+        events.map((event) => event.change).toList(growable: false),
+      );
+      await SyncSqliteStore.upsertSyncQueueItems(
+        db,
+        events.map((event) => event.queue).whereType<SyncQueueItem>().toList(),
+      );
+      await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
+      return (sequenceBefore: sequenceBefore, events: events);
+    } catch (_) {
+      final lastReserved = events.isEmpty ? null : events.last.change.sequence;
+      if (lastReserved != null &&
+          _syncSequence == lastReserved &&
+          lastReserved > sequenceBefore) {
+        _syncSequence = sequenceBefore;
+      }
+      rethrow;
+    }
+  }
+
+  void _publishSaleSyncBatch(_SalePreparedSyncBatch batch) {
+    for (final event in batch.events) {
+      _syncChanges.add(event.change);
+      if (event.queue != null) _syncQueue.add(event.queue!);
+    }
+  }
+
+  void _rollbackSaleSyncBatch(_SalePreparedSyncBatch? batch) {
+    if (batch == null || batch.events.isEmpty) return;
+    final lastReserved = batch.events.last.change.sequence;
+    if (_syncSequence == lastReserved && lastReserved > batch.sequenceBefore) {
+      _syncSequence = batch.sequenceBefore;
+    }
+  }
+
   Future<SaleQuotation> createSaleQuotation({
     required String customerName,
     String customerId = '',
@@ -9,19 +75,30 @@ extension _AppStoreSplitSalesReturns on AppStore {
     String invoiceCurrency = 'USD',
     String note = '',
     DateTime? validUntil,
-  }) async {
+  }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.quotationsManage);
     if (items.isEmpty) {
       throw ArgumentError('Quotation must contain at least one item.');
     }
-    final cleanedDiscount =
-        discount.isFinite ? discount.clamp(0, double.infinity).toDouble() : 0.0;
+    if (!discount.isFinite || discount < 0) {
+      throw ArgumentError('Quotation discount must be finite and non-negative.');
+    }
+    final cleanedDiscount = discount;
     final subtotal = items.fold<double>(0, (sum, item) => sum + item.lineTotal);
+    if (!subtotal.isFinite) {
+      throw ArgumentError('Quotation subtotal must be finite.');
+    }
     if (cleanedDiscount > subtotal) {
       throw ArgumentError('Discount cannot be greater than subtotal.');
     }
     for (final item in items) {
-      if (item.quantity <= 0 || item.unitPrice < 0) {
+      if (!item.quantity.isFinite ||
+          item.quantity <= 0 ||
+          !item.unitPrice.isFinite ||
+          item.unitPrice < 0 ||
+          !item.conversionToBase.isFinite ||
+          item.conversionToBase <= 0 ||
+          !item.lineTotal.isFinite) {
         throw ArgumentError('Invalid quotation item values.');
       }
       if (_findProductById(item.productId) == null) {
@@ -29,6 +106,8 @@ extension _AppStoreSplitSalesReturns on AppStore {
       }
     }
     final now = DateTime.now();
+    final normalizedInvoiceCurrency =
+        invoiceCurrency.toUpperCase() == 'LBP' ? 'LBP' : 'USD';
     final quotation = SaleQuotation(
       id: now.microsecondsSinceEpoch.toString(),
       quotationNo:
@@ -44,7 +123,7 @@ extension _AppStoreSplitSalesReturns on AppStore {
       status: 'Draft',
       items: items,
       discount: cleanedDiscount,
-      invoiceCurrency: invoiceCurrency.toUpperCase() == 'LBP' ? 'LBP' : 'USD',
+      invoiceCurrency: normalizedInvoiceCurrency,
       note: note.trim(),
       createdAt: now,
       updatedAt: now,
@@ -55,17 +134,35 @@ extension _AppStoreSplitSalesReturns on AppStore {
       version: 1,
       lastModifiedByDeviceId: _deviceId,
     );
+    final sqliteDb = LocalDatabaseService.isSqliteAuthoritative
+        ? SqliteMigrationManager.database
+        : null;
+    if (sqliteDb != null) {
+      await _persistBusinessAndSync(
+        sqliteDb,
+        entityType: 'sale_quotation',
+        entityId: quotation.id,
+        operation: 'create',
+        payload: quotation.toJson(),
+        writeBusiness: () => BusinessSqliteStore.upsertEntityPayloads(
+          sqliteDb,
+          AppStore._saleQuotationsKey,
+          <Map<String, dynamic>>[quotation.toJson()],
+        ),
+      );
+    } else {
+      _recordSyncChange(
+        entityType: 'sale_quotation',
+        entityId: quotation.id,
+        operation: 'create',
+        payload: quotation.toJson(),
+      );
+      await _saveDirty(saleQuotations: true, sync: true);
+    }
     _saleQuotations.add(quotation);
-    _recordSyncChange(
-      entityType: 'sale_quotation',
-      entityId: quotation.id,
-      operation: 'create',
-      payload: quotation.toJson(),
-    );
-    await _saveDirty(saleQuotations: true, sync: true);
     notifyListeners();
     return quotation;
-  }
+  });
 
   Future<Sale> convertSaleQuotationToSale(
     String quotationId, {

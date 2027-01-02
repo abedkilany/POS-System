@@ -37,6 +37,8 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
         SqliteMigrationManager.database == null) {
       throw StateError('Sale posting requires the SQLite authoritative store.');
     }
+    final sqliteDb = SqliteMigrationManager.database!;
+    final invoiceCounterBefore = _invoiceCounter;
 
     final now = DateTime.now();
     final saleItems = _traceSyncResult<List<SaleItem>>(
@@ -210,7 +212,10 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
 
     final legacyDefaultVatRatePercent =
         await AccountingService.readDefaultVatRatePercent();
+    await _ensureSyncDataLoaded();
     final stockMovements = <StockMovement>[];
+    final stagedSaleCreate = <({SyncChange change, SyncQueueItem? queue})>[];
+    int? sequenceBefore;
     await _traceAsync<void>('sales.createSale', 'stock_persist', () async {
       final sqliteDb = SqliteMigrationManager.database!;
       final result = await SalePostingService(
@@ -231,10 +236,45 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
                 customer.id == sale.customerId && !customer.isDeleted)
             .firstOrNull,
         role: _currentUserRole,
-        beforeCommit: beforePostingCommit,
-      );
+        beforeCommit: (committedDraft) async {
+          await beforePostingCommit?.call(committedDraft);
+          if (beforePostingCommit == null) {
+            sequenceBefore = _syncSequence;
+            final staged = _prepareSyncChange(
+              entityType: 'sale',
+              entityId: committedDraft.id,
+              operation: 'create',
+              payload: committedDraft.toJson(),
+            );
+            stagedSaleCreate.add(staged);
+            await SyncSqliteStore.upsertSyncChange(sqliteDb, staged.change);
+            if (staged.queue != null) {
+              await SyncSqliteStore.upsertSyncQueueItem(sqliteDb, staged.queue!);
+            }
+            await SyncSqliteStore.saveSyncSequence(
+              sqliteDb,
+              _syncSequence.toString(),
+            );
+          }
+        },
+      ).catchError((Object error, StackTrace stackTrace) {
+        if (sequenceBefore != null &&
+            stagedSaleCreate.isNotEmpty &&
+            _syncSequence == stagedSaleCreate.last.change.sequence) {
+          _syncSequence = sequenceBefore!;
+        }
+        if (beforePostingCommit == null &&
+            _invoiceCounter == invoiceCounterBefore + 1) {
+          _invoiceCounter = invoiceCounterBefore;
+        }
+        Error.throwWithStackTrace(error, stackTrace);
+      });
       sale = result.sale;
       afterPostingCommit?.call();
+      for (final staged in stagedSaleCreate) {
+        _syncChanges.add(staged.change);
+        if (staged.queue != null) _syncQueue.add(staged.queue!);
+      }
       stockMovements.addAll(result.stockMovements);
       _mirrorAuthoritativeStockMovements(stockMovements);
       await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
@@ -289,14 +329,6 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
     if (!saleCreateWasAtomic) {
       await _recordSaleLedger(sale, now);
     }
-    if (beforePostingCommit == null) _traceSync('sales.createSale', 'record_sync_change', () {
-      _recordSyncChange(
-        entityType: 'sale',
-        entityId: sale.id,
-        operation: 'create',
-        payload: sale.toJson(),
-      );
-    });
     await _traceAsync<void>('sales.createSale', 'save_dirty', () async {
       await _saveDirty(
         products: true,
@@ -307,7 +339,7 @@ extension _AppStoreSalesReturnsCreateSale on AppStore {
         stockMovements: false,
         accountTransactions: !saleCreateWasAtomic,
         invoiceCounter: true,
-        sync: true,
+        sync: false,
       );
     });
     unawaited(

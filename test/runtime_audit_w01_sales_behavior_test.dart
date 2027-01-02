@@ -816,6 +816,74 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
   });
 
+  test('AUD-T02-W01 sale cancellation outbox abort rolls back business and retries once',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final db = SqliteMigrationManager.database!;
+    final before = await _businessSnapshot();
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w01_fail_sale_cancel_event
+      BEFORE INSERT ON sync_events
+      WHEN NEW.entity_type = 'sale' AND NEW.entity_id = '${sale.id}'
+        AND NEW.operation = 'sale_cancel'
+      BEGIN SELECT RAISE(ABORT, 'injected sale cancellation event failure'); END
+    ''');
+    try {
+      await expectLater(store.commerce.cancelSale(sale.id), throwsA(anything));
+      expect(await _businessSnapshot(), before);
+      expect(await store.inventory.totalStockFromSqlite(_productId), 7);
+    } finally {
+      await db.customStatement('DROP TRIGGER w01_fail_sale_cancel_event');
+    }
+    await store.commerce.cancelSale(sale.id);
+    final events = await db.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'sale' AND entity_id = ? AND operation = 'sale_cancel'",
+      variables: <Variable<Object>>[Variable<String>(sale.id)],
+    ).get();
+    expect(events, hasLength(1));
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
+
+  test('AUD-T02-W01 sale return outbox abort rolls back stock, credit note, journal and retries',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final db = SqliteMigrationManager.database!;
+    final before = await _businessSnapshot();
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w01_fail_sale_return_event
+      BEFORE INSERT ON sync_events
+      WHEN NEW.entity_type = 'sale' AND NEW.entity_id = '${sale.id}'
+        AND NEW.operation = 'return'
+      BEGIN SELECT RAISE(ABORT, 'injected sale return event failure'); END
+    ''');
+    try {
+      await expectLater(
+        store.commerce.returnSale(
+          sale.id,
+          returnedQuantities: const <String, double>{_productId: 1},
+        ),
+        throwsA(anything),
+      );
+      expect(await _businessSnapshot(), before);
+      expect(await store.inventory.totalStockFromSqlite(_productId), 7);
+    } finally {
+      await db.customStatement('DROP TRIGGER w01_fail_sale_return_event');
+    }
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    expect(note.originalSaleId, sale.id);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 8);
+    final events = await db.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'sale' AND entity_id = ? AND operation = 'return'",
+      variables: <Variable<Object>>[Variable<String>(sale.id)],
+    ).get();
+    expect(events, hasLength(1));
+  });
+
   test('AUD-T01C-W01-0019 failed credit-note reversal leaves returned stock intact',
       () async {
     final store = await _openSalesFixture();
