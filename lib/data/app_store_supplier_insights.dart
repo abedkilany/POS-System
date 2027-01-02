@@ -259,6 +259,19 @@ Future<void> _addOrUpdateSupplierProductPriceSerialized(
             ? stagedPrices[duplicateIndex]
             : null);
     final nextCurrency = price.currency.toUpperCase() == 'LBP' ? 'LBP' : 'USD';
+    if (previous != null &&
+        !previous.isDeleted &&
+        previous.productId == cleanProductId &&
+        previous.supplierId == cleanSupplierId &&
+        previous.cost == price.cost &&
+        previous.currency.toUpperCase() == nextCurrency &&
+        previous.supplierSku == price.supplierSku.trim() &&
+        previous.minOrderQty == price.minOrderQty &&
+        previous.leadTimeDays == price.leadTimeDays &&
+        previous.isPreferred == price.isPreferred &&
+        previous.notes == price.notes) {
+      return;
+    }
     final history = List<SupplierProductPriceHistoryEntry>.from(
       previous?.priceHistory ?? price.priceHistory,
     );
@@ -405,19 +418,33 @@ Future<void> deleteSupplierProductPrice(String id) async {
       if (db == null) {
         throw StateError('Supplier price database is unavailable.');
       }
-      await _persistBusinessAndSync(
+      SupplierProductPrice? committedPrice;
+      final committed = await _persistBusinessAndSync(
         db,
         entityType: 'supplier_product_price',
         entityId: id,
         operation: 'delete',
         payload: updated.toJson(),
+        preparePayload: () async {
+          final current = (await BusinessSqliteStore.readSupplierProductPrices(db))
+              .where((item) => item.id == id)
+              .firstOrNull;
+          if (current == null || current.isDeleted) return null;
+          committedPrice = current.copyWith(
+            deletedAt: DateTime.now(),
+            syncStatus: 'pending',
+            version: current.version + 1,
+            lastModifiedByDeviceId: _deviceId,
+          );
+          return committedPrice!.toJson();
+        },
         writeBusiness: () => BusinessSqliteStore.upsertEntityPayload(
-          db,
-          AppStore._supplierProductPricesKey,
-          updated.toJson(),
-        ),
+          db, AppStore._supplierProductPricesKey, committedPrice!.toJson()),
       );
-      _supplierProductPrices[index] = updated;
+      if (!committed) return;
+      final committedIndex = _supplierProductPrices.indexWhere((item) => item.id == id);
+      if (committedIndex == -1) return;
+      _supplierProductPrices[committedIndex] = committedPrice!;
       _touchDataRevisions(supplierProductPrices: true);
       notifyListeners();
       return;

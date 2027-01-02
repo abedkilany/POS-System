@@ -292,7 +292,14 @@ void main() {
       store.commerce.addOrUpdateSupplierProductPrice(a),
       store.commerce.addOrUpdateSupplierProductPrice(b),
     ]);
+    final versionBeforeReplay = (await SqliteMigrationManager.database!
+        .customSelect("SELECT version FROM supplier_product_prices "
+            "WHERE id = 'w10-supplier-a'").getSingle()).data['version'];
     await store.commerce.addOrUpdateSupplierProductPrice(a);
+    final versionAfterReplay = (await SqliteMigrationManager.database!
+        .customSelect("SELECT version FROM supplier_product_prices "
+            "WHERE id = 'w10-supplier-a'").getSingle()).data['version'];
+    expect(versionAfterReplay, versionBeforeReplay);
     final replayedSupplierRows = await SqliteMigrationManager.database!
         .customSelect("SELECT id FROM supplier_product_prices "
             "WHERE product_id = 'w10-supplier-product' "
@@ -316,11 +323,6 @@ void main() {
     expect(updated.priceHistory.last.newCost, 3.5);
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
-    final supplierSync = await SqliteMigrationManager.database!.customSelect(
-      "SELECT operation FROM sync_events WHERE entity_type = 'supplier_product_price' "
-      "AND entity_id = 'w10-supplier-a' ORDER BY sequence").get();
-    expect(supplierSync.map((row) => row.data['operation']),
-        ['create', 'update', 'delete']);
     await store.commerce.deleteSupplierProductPrice('w10-no-such-supplier-price');
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
@@ -339,6 +341,11 @@ void main() {
       productId: 'w10-supplier-product', supplierId: 'supplier-a'), isNull);
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
+    final supplierSync = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'supplier_product_price' "
+      "AND entity_id = 'w10-supplier-a' ORDER BY sequence").get();
+    expect(supplierSync.map((row) => row.data['operation']),
+        ['create', 'update', 'delete']);
     final reloaded = AppStore();
     await reloaded.runtime.initialize();
     expect(reloaded.commerce.supplierProductPriceFor(
