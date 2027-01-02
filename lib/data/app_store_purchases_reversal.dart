@@ -10,7 +10,7 @@ extension _AppStorePurchasesReversal on AppStore {
     requirePermission(AppPermission.purchasesCancel);
     _requireSensitiveActionAuthorization(SensitiveAction.purchaseReverse);
     final index = _purchaseIndexForId(id);
-    final purchase =
+    var purchase =
         index == -1 ? await _purchaseByIdFromSqlite(id) : _purchases[index];
     if (purchase == null) throw ArgumentError('Purchase not found.');
     if (purchase.isCancelled) return;
@@ -46,7 +46,6 @@ extension _AppStorePurchasesReversal on AppStore {
     await _waitForPendingPurchaseAccounting(purchase.id);
     if (LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null) {
       final now = DateTime.now();
-      var reversalApplied = purchase.reversalApplied;
       final stockService = StockTransactionService(
         sqliteDb,
         deviceId: _deviceId,
@@ -56,7 +55,26 @@ extension _AppStorePurchasesReversal on AppStore {
         allowNegativeStockResolver: (_, __) => false,
       );
       late Purchase returned;
-      await sqliteDb.transaction(() async {
+      var reversalApplied = purchase.reversalApplied;
+      var alreadyCancelled = false;
+      await persistBusinessMutations(() async {
+        final authoritativePurchase =
+            (await BusinessSqliteStore.readPurchases(sqliteDb))
+                .where((item) => item.id == id)
+                .firstOrNull;
+        if (authoritativePurchase == null || authoritativePurchase.isDeleted) {
+          throw ArgumentError('Purchase not found.');
+        }
+        if (!authoritativePurchase.isReceived &&
+            !authoritativePurchase.isCancelled) {
+          throw StateError('Only received purchase invoices can be returned.');
+        }
+        if (authoritativePurchase.isCancelled) {
+          alreadyCancelled = true;
+          return <BusinessSyncMutation>[];
+        }
+        purchase = authoritativePurchase;
+        reversalApplied = purchase.reversalApplied;
         if (reverseStock && !purchase.reversalApplied) {
           await _requirePurchaseBatchesUnusedInTransaction(sqliteDb, purchase);
           await _closeInventoryCostLayersForPurchaseInTransaction(
@@ -206,34 +224,28 @@ extension _AppStorePurchasesReversal on AppStore {
             ),
           );
         }
+        return <BusinessSyncMutation>[
+          (
+            entityType: 'purchase',
+            entityId: id,
+            operation: 'return',
+            payload: returned.toJson(),
+          ),
+        ];
       });
+      if (alreadyCancelled) return;
       if (index != -1) {
         _putPurchaseAtIndex(returned, index);
       } else {
         _putPurchaseAtIndex(returned, _purchases.length);
       }
-      _recordSyncChange(
-        entityType: 'purchase',
-        entityId: id,
-        operation: 'return',
-        payload: returned.toJson(),
-      );
       // Refresh the derived product inventory projection from authoritative warehouse stock
       // before refreshing product rows. This keeps the in-memory projection aligned
       // immediately without relying on a later dirty-row flush.
       await _refreshProductStockCompatibilityCache(
         purchase.items.map((item) => item.productId),
       );
-      // Return ledger and FIFO changes were committed inside the same SQLite
-      // transaction, so only product-metadata/sync rows remain to be flushed.
-      await _saveDirty(
-        purchases: false,
-        products: reverseStock && !purchase.reversalApplied,
-        productDerivedData: false,
-        stockMovements: false,
-        accountTransactions: false,
-        sync: true,
-      );
+      // The business and sync outbox rows already share F00's outer commit.
       await refreshAfterDatabaseChange(AppStore._inventoryCostLayersKey);
       await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
       await _refreshAccountTransactionsFromSqlite();

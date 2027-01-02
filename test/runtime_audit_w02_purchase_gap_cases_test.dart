@@ -2224,6 +2224,104 @@ void main() {
         contains('return'));
   });
 
+  test('full purchase return rolls back when F00 outbox insert fails',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final db = SqliteMigrationManager.database!;
+    final stockBefore = await store.inventory.totalStockFromSqlite(_productId);
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w02_fail_purchase_return_outbox
+      BEFORE INSERT ON sync_events
+      WHEN NEW.entity_type = 'purchase' AND NEW.operation = 'return'
+      BEGIN SELECT RAISE(ABORT, 'injected purchase return outbox failure'); END
+      ''');
+
+    await expectLater(
+      store.commerce.returnPurchase(
+        purchase.id,
+        reason: 'injected outbox failure',
+      ),
+      throwsA(anything),
+    );
+
+    final afterFailure = await store.commerce.reloadPurchaseFromSqlite(
+      purchase.id,
+    );
+    expect(afterFailure!.status, 'Received');
+    expect(afterFailure.reversalApplied, isFalse);
+    expect(await store.inventory.totalStockFromSqlite(_productId), stockBefore);
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_type = 'purchase' AND reference_id = ? AND status = 'reversed' AND deleted_at = ''",
+        <Object>[purchase.id],
+      ),
+      0,
+    );
+    expect(
+      await _rowCount(
+        'account_transactions',
+        "account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'purchaseReturn' AND deleted_at = ''",
+        <Object>[_supplierId, purchase.id],
+      ),
+      0,
+    );
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'purchase' AND entity_id = ? AND operation = 'return'",
+        <Object>[purchase.id],
+      ),
+      0,
+    );
+
+    await db.customStatement('DROP TRIGGER w02_fail_purchase_return_outbox');
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.commerce.returnPurchase(purchase.id, reason: 'retry');
+    expect(
+      (await store.commerce.reloadPurchaseFromSqlite(purchase.id))!.status,
+      'Returned',
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await _rowCount(
+        'account_transactions',
+        "account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'purchaseReturn' AND deleted_at = ''",
+        <Object>[_supplierId, purchase.id],
+      ),
+      1,
+    );
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'purchase' AND entity_id = ? AND operation = 'return'",
+        <Object>[purchase.id],
+      ),
+      1,
+    );
+  });
+
   // AUD-T01C-W02-095.
   test('concurrent full returns reverse payable and stock once', () async {
     final store = await _readyStore();
