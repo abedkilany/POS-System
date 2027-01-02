@@ -114,13 +114,32 @@ void main() {
           stock: 0,
           cost: 0,
         ));
+        final preservedBom = await store.inventory.createBillOfMaterials(
+          name: 'R13 valid BOM preserved across invalid requests',
+          outputProductId: 'audit-mfg-r13-validation-output',
+          outputQuantity: 2,
+          components: const <BillOfMaterialsLine>[
+            BillOfMaterialsLine(
+              productId: 'audit-mfg-r13-validation-raw',
+              productName: 'R13 validation raw',
+              quantity: 3,
+            ),
+          ],
+        );
         final initialBomCount = store.inventory.billsOfMaterials.length;
+        final database = SqliteMigrationManager.database!;
+        final initialSyncCount = await database.customSelect(
+          "SELECT COUNT(*) AS c FROM sync_events "
+          "WHERE entity_type = 'bill_of_materials'",
+        ).getSingle();
+        final initialSyncRows = (initialSyncCount.data['c'] as num).toInt();
 
         for (final quantity in <double>[
           0,
           -1,
           double.nan,
           double.infinity,
+          double.negativeInfinity,
         ]) {
           await expectLater(
             store.inventory.createBillOfMaterials(
@@ -140,7 +159,38 @@ void main() {
           );
         }
 
+        for (final outputQuantity in <double>[
+          0,
+          -1,
+          double.nan,
+          double.infinity,
+          double.negativeInfinity,
+        ]) {
+          await expectLater(
+            store.inventory.createBillOfMaterials(
+              name: 'R13 invalid output quantity ${outputQuantity.toString()}',
+              outputProductId: 'audit-mfg-r13-validation-output',
+              outputQuantity: outputQuantity,
+              components: const <BillOfMaterialsLine>[
+                BillOfMaterialsLine(
+                  productId: 'audit-mfg-r13-validation-raw',
+                  productName: 'R13 validation raw',
+                  quantity: 1,
+                ),
+              ],
+            ),
+            throwsA(isA<ArgumentError>()),
+            reason: 'Output quantity $outputQuantity must fail domain validation.',
+          );
+        }
+
         expect(store.inventory.billsOfMaterials, hasLength(initialBomCount));
+        expect(
+          store.inventory.billsOfMaterials
+              .singleWhere((bom) => bom.id == preservedBom.id)
+              .toJson(),
+          preservedBom.toJson(),
+        );
         final persistedCount = await database.customSelect(
           "SELECT COUNT(*) AS c FROM bill_of_materials WHERE deleted_at = ''",
         ).getSingle();
@@ -148,6 +198,19 @@ void main() {
           (persistedCount.data['c'] as num?)?.toInt() ?? 0,
           initialBomCount,
         );
+        final persistedPreservedBom = await database.customSelect(
+          'SELECT output_quantity FROM bill_of_materials WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(preservedBom.id)],
+        ).getSingle();
+        expect(
+          (persistedPreservedBom.data['output_quantity'] as num).toDouble(),
+          2,
+        );
+        final finalSyncCount = await database.customSelect(
+          "SELECT COUNT(*) AS c FROM sync_events "
+          "WHERE entity_type = 'bill_of_materials'",
+        ).getSingle();
+        expect((finalSyncCount.data['c'] as num).toInt(), initialSyncRows);
       },
     );
 

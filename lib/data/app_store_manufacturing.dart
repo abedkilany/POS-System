@@ -354,6 +354,23 @@ extension _AppStoreSplitManufacturing on AppStore {
     String? requestId,
   }) => _serializeSyncMaintenance(() async {
     requirePermission(AppPermission.inventoryManufacturingManage);
+    // Validate required domain quantities before computing an intent
+    // fingerprint or looking up a replay receipt. jsonEncode cannot represent
+    // NaN or infinities consistently across storage backends, so those values
+    // must fail here with the same domain error before any persistence work.
+    if (!outputQuantity.isFinite || outputQuantity <= 0) {
+      throw ArgumentError('Output quantity must be a finite value greater than zero.');
+    }
+    if (components.isEmpty) {
+      throw ArgumentError('BOM must contain at least one component.');
+    }
+    for (final component in components) {
+      if (!component.quantity.isFinite || component.quantity <= 0) {
+        throw ArgumentError(
+          'Component quantity must be a finite value greater than zero.',
+        );
+      }
+    }
     final sqliteDb = SqliteMigrationManager.database;
     final key = LocalDatabaseService.isSqliteAuthoritative && sqliteDb != null
         ? _createIntentKey('bom', requestId) : null;
@@ -367,19 +384,10 @@ extension _AppStoreSplitManufacturing on AppStore {
           .singleWhere((item) => item.id == intentId);
     }
     if (name.trim().isEmpty) throw ArgumentError('BOM name is required.');
-    if (outputQuantity <= 0) {
-      throw ArgumentError('Output quantity must be greater than zero.');
-    }
-    if (components.isEmpty) {
-      throw ArgumentError('BOM must contain at least one component.');
-    }
     final output = _findProductById(outputProductId);
     if (output == null) throw ArgumentError('Output product was not found.');
     final cleanedComponents = <BillOfMaterialsLine>[];
     for (final component in components) {
-      if (component.quantity <= 0) {
-        throw ArgumentError('Component quantity must be greater than zero.');
-      }
       if (component.productId == outputProductId) {
         throw ArgumentError(
           'Output product cannot be used as a component in the same BOM.',
