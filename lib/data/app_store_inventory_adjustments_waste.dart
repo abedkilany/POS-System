@@ -37,20 +37,6 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
       final operationId = operationReferenceId.trim().isEmpty
           ? '${now.microsecondsSinceEpoch}-$productId-adjustment'
           : operationReferenceId.trim();
-      final existingAdjustment = await sqliteDb.customSelect(
-        '''
-        SELECT id
-        FROM stock_movements
-        WHERE movement_group_id = ?
-          AND deleted_at = ''
-        LIMIT 1
-        ''',
-        variables: <Variable<Object>>[Variable<String>(operationId)],
-      ).getSingleOrNull();
-      if (existingAdjustment != null) {
-        await _refreshProductStockCompatibilityCache(<String>[productId]);
-        return;
-      }
       final baseMovement = StockMovement(
         id: operationId,
         productId: productId,
@@ -85,9 +71,117 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
       var adjustmentValue = 0.0;
       final batchService = BatchInventoryService(sqliteDb);
       Product? persistedAdjustedProduct;
+      var alreadyApplied = false;
       await _traceAsync<void>('inventory.adjustStock', 'sqlite_transaction',
           () async {
         await sqliteDb.transaction(() async {
+          final existingRows = await sqliteDb.customSelect(
+            '''
+            SELECT id, product_id, warehouse_id, quantity, reason,
+                   adjustment_category, notes, evidence_ref, batch_id,
+                   store_id, branch_id
+            FROM stock_movements
+            WHERE movement_group_id = ? AND deleted_at = ''
+            ORDER BY id
+            ''',
+            variables: <Variable<Object>>[Variable<String>(operationId)],
+          ).get();
+          if (existingRows.isNotEmpty) {
+            final requestedReason = reason.trim().isEmpty
+                ? 'Manual adjustment'
+                : reason.trim();
+            final requestedCategory = adjustmentCategory.trim().isEmpty
+                ? 'other'
+                : adjustmentCategory.trim();
+            final sameCommonFields = existingRows.every((row) =>
+                row.read<String>('product_id') == productId &&
+                row.read<String>('warehouse_id') == resolvedWarehouse.id &&
+                row.read<String>('reason') == requestedReason &&
+                row.read<String>('adjustment_category') == requestedCategory &&
+                row.read<String>('notes') == notes.trim() &&
+                row.read<String>('evidence_ref') == evidenceRef.trim() &&
+                row.read<String>('store_id') == appIdentity.storeId &&
+                row.read<String>('branch_id') == appIdentity.branchId);
+            final persistedQuantity = existingRows.fold<double>(
+              0,
+              (sum, row) => sum + row.read<double>('quantity'),
+            );
+            var sameBatchAllocations = true;
+            if (quantityDelta > 0) {
+              final expectedAllocations = product.expiryTrackingEnabled
+                  ? batchAllocations
+                  : <BatchAllocation>[
+                      BatchAllocation(
+                        batchId: '$operationId-batch-0',
+                        quantity: quantityDelta,
+                        unitCost: adjustmentUnitCost,
+                      ),
+                    ];
+              final existingById = <String, QueryRow>{
+                for (final row in existingRows) row.read<String>('id'): row,
+              };
+              sameBatchAllocations =
+                  existingRows.length == expectedAllocations.length;
+              for (var batchIndex = 0;
+                  sameBatchAllocations &&
+                  batchIndex < expectedAllocations.length;
+                  batchIndex += 1) {
+                final allocation = expectedAllocations[batchIndex];
+                final movementId = '$operationId-batch-$batchIndex';
+                final existing = existingById[movementId];
+                final expectedBatchId = allocation.batchId.trim().isEmpty
+                    ? movementId
+                    : allocation.batchId.trim();
+                if (existing == null ||
+                    existing.read<String>('batch_id') != expectedBatchId ||
+                    (existing.read<double>('quantity') - allocation.quantity)
+                            .abs() >
+                        0.000001) {
+                  sameBatchAllocations = false;
+                  break;
+                }
+                final batch = await sqliteDb.customSelect(
+                  '''
+                  SELECT supplier_batch_number, manufacturing_date,
+                         expiration_date
+                  FROM inventory_batches
+                  WHERE id = ? AND store_id = ? AND warehouse_id = ?
+                    AND product_id = ? AND source_id = ?
+                  ''',
+                  variables: <Variable<Object>>[
+                    Variable<String>(expectedBatchId),
+                    Variable<String>(appIdentity.storeId),
+                    Variable<String>(resolvedWarehouse.id),
+                    Variable<String>(productId),
+                    Variable<String>(operationId),
+                  ],
+                ).getSingleOrNull();
+                final expectedManufacturing =
+                    allocation.manufacturingDate?.toUtc().toIso8601String() ??
+                        '';
+                final expectedExpiration =
+                    allocation.expirationDate?.toUtc().toIso8601String() ?? '';
+                if (batch == null ||
+                    batch.read<String>('supplier_batch_number') !=
+                        allocation.supplierBatchNumber.trim() ||
+                    batch.read<String>('manufacturing_date') !=
+                        expectedManufacturing ||
+                    batch.read<String>('expiration_date') !=
+                        expectedExpiration) {
+                  sameBatchAllocations = false;
+                }
+              }
+            }
+            if (!sameCommonFields ||
+                (persistedQuantity - quantityDelta).abs() > 0.000001 ||
+                !sameBatchAllocations) {
+              throw StateError(
+                'Inventory adjustment reference was reused with different request data.',
+              );
+            }
+            alreadyApplied = true;
+            return;
+          }
           await _ensureUnifiedBatchCutoverForProductInTransaction(
             sqliteDb,
             product: product,
@@ -257,6 +351,10 @@ extension _AppStoreInventoryAdjustmentsWaste on AppStore {
           );
         });
       });
+      if (alreadyApplied) {
+        await _refreshProductStockCompatibilityCache(<String>[productId]);
+        return;
+      }
       _mirrorAuthoritativeStockMovements(movements);
       if (persistedAdjustedProduct != null) {
         _products[index] = persistedAdjustedProduct!;

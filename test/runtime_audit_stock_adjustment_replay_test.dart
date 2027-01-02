@@ -223,7 +223,11 @@ void main() {
       );
       expect(
         replayError,
-        isNotNull,
+        isA<StateError>().having(
+          (error) => error.message,
+          'message',
+          'Inventory adjustment reference was reused with different request data.',
+        ),
         reason:
             'Reusing an adjustment identity with a different product and quantity must be rejected.',
       );
