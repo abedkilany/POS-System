@@ -389,12 +389,24 @@ extension _AppStorePersistenceSyncCoreDirtyWrites on AppStore {
     final writes = <Future<void>>[];
 
     Future<void> persistRows(String key) async {
-      final rows = _sqliteDirtyBusinessRows.remove(key);
+      final rows = _sqliteDirtyBusinessRows[key];
       if (rows == null || rows.isEmpty) return;
+      final snapshot = Map<String, Map<String, dynamic>>.of(rows);
       await LocalDatabaseService.upsertBusinessEntityJsons(
         key,
-        rows.values.toList(growable: false),
+        snapshot.values.toList(growable: false),
       );
+      // A failed write leaves the pending rows intact. A newer mutation of
+      // the same entity must not be removed by an older completed flush.
+      final pending = _sqliteDirtyBusinessRows[key];
+      if (pending != null) {
+        for (final entry in snapshot.entries) {
+          if (identical(pending[entry.key], entry.value)) {
+            pending.remove(entry.key);
+          }
+        }
+        if (pending.isEmpty) _sqliteDirtyBusinessRows.remove(key);
+      }
     }
 
     if (products) {
@@ -463,16 +475,25 @@ extension _AppStorePersistenceSyncCoreDirtyWrites on AppStore {
     if (sync) {
       final dirtyChanges = List<SyncChange>.from(_sqliteDirtySyncChanges);
       final dirtyQueue = List<SyncQueueItem>.from(_sqliteDirtySyncQueue);
-      _sqliteDirtySyncChanges.clear();
-      _sqliteDirtySyncQueue.clear();
-      writes.add(LocalDatabaseService.upsertSyncChanges(dirtyChanges));
-      writes.add(LocalDatabaseService.upsertSyncQueueItems(dirtyQueue));
-      writes.add(
-        LocalDatabaseService.setString(
-          AppStore._syncSequenceKey,
-          _syncSequence.toString(),
-        ),
-      );
+      // Keep the exact envelopes until event, queue and sequence commit.
+      // This is retryable within the session; it is not a substitute for a
+      // business+outbox transaction at financial/domain call sites.
+      writes.add(() async {
+        await LocalDatabaseService.commitSyncStateWithValues(
+          changeUpserts: dirtyChanges,
+          queueUpserts: dirtyQueue,
+          scalarValues: <String, String>{
+            AppStore._syncSequenceKey: _syncSequence.toString(),
+          },
+          preserveSequenceHighWater: true,
+        );
+        final committedChanges = Set<SyncChange>.identity()
+          ..addAll(dirtyChanges);
+        final committedQueue = Set<SyncQueueItem>.identity()
+          ..addAll(dirtyQueue);
+        _sqliteDirtySyncChanges.removeWhere(committedChanges.contains);
+        _sqliteDirtySyncQueue.removeWhere(committedQueue.contains);
+      }());
     }
 
     if (writes.isEmpty) return;

@@ -1,6 +1,11 @@
 part of 'app_store.dart';
 
 extension _AppStorePersistenceSyncCoreOutbox on AppStore {
+  // F00: top-level authoritative transaction boundary. Callers must not
+  // publish business cache/revisions or notify observers in these callbacks.
+  // A null prepare result is a no-op; all writes and event/queue rows commit
+  // together. Do not call from a caller-owned outer transaction: that would
+  // publish staged events before the outer commit.
   Future<bool> _persistBusinessChangesAndSync(
     VentioDriftDatabase db, {
     required List<
@@ -29,7 +34,7 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
     if (changes.isEmpty && prepareChanges == null) return true;
     await _ensureSyncDataLoaded();
     final staged = <({SyncChange change, SyncQueueItem? queue})>[];
-    final sequenceBefore = _syncSequence;
+    int? sequenceBefore;
     var shouldCommit = true;
     try {
       await db.transaction(() async {
@@ -41,6 +46,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
           return;
         }
         await writeBusiness();
+        // Reserve the complete batch without yielding: otherwise a different
+        // local change can allocate a sequence between two reservations.
+        sequenceBefore = _syncSequence;
         for (final change in effectiveChanges) {
           final prepared = _prepareSyncChange(
             entityType: change.entityType,
@@ -49,20 +57,25 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
             payload: change.payload,
           );
           staged.add(prepared);
-          await SyncSqliteStore.upsertSyncChange(db, prepared.change);
-          if (prepared.queue != null) {
-            await SyncSqliteStore.upsertSyncQueueItem(db, prepared.queue!);
-          }
         }
+        await SyncSqliteStore.upsertSyncChanges(
+          db, staged.map((item) => item.change).toList(growable: false),
+        );
+        await SyncSqliteStore.upsertSyncQueueItems(
+          db, staged.map((item) => item.queue).whereType<SyncQueueItem>()
+              .toList(growable: false),
+        );
         await SyncSqliteStore.saveSyncSequence(db, _syncSequence.toString());
       });
     } catch (_) {
+      final before = sequenceBefore;
       final lastReservedSequence = staged.isEmpty
-          ? sequenceBefore
+          ? null
           : staged.last.change.sequence;
-      if (lastReservedSequence > sequenceBefore &&
+      if (before != null && lastReservedSequence != null &&
+          lastReservedSequence > before &&
           _syncSequence == lastReservedSequence) {
-        _syncSequence = sequenceBefore;
+        _syncSequence = before;
       }
       rethrow;
     }
@@ -338,7 +351,9 @@ extension _AppStorePersistenceSyncCoreOutbox on AppStore {
 
   // Opt-in for authoritative business writes that must commit their outbox
   // alongside the business row. Do not publish dirty rows or queue entries
-  // until the entire SQLite transaction succeeds.
+  // until the entire SQLite transaction succeeds. Same top-level caller
+  // contract as _persistBusinessChangesAndSync (no outer transaction and no
+  // cache/observer publication from preparePayload/writeBusiness).
   Future<bool> _persistBusinessAndSync(
     VentioDriftDatabase db, {
     required String entityType,
