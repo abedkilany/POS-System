@@ -117,7 +117,7 @@ extension _AppStorePurchasesReturnCreate on AppStore {
     final batchService = BatchInventoryService(db);
     final movements = <StockMovement>[];
     final affectedProductIds = <String>{};
-    await db.transaction(() async {
+    await persistBusinessMutations(() async {
       // A partial return is a new stock-out transaction. It must not use the
       // full purchase reversal guard, which intentionally blocks legacy
       // invoices whose historical batch identity was already absorbed.
@@ -294,6 +294,11 @@ extension _AppStorePurchasesReturnCreate on AppStore {
         <Map<String, dynamic>>[returned.toJson()],
         sortIndices: const <int?>[0],
       );
+      await BusinessSqliteStore.saveKeyJson(
+        db,
+        AppStore._purchaseCounterKey,
+        _purchaseCounter.toString(),
+      );
       if (returned.subtotal > 0) {
         final inventoryAmountsByAccount = <String, double>{};
         for (final item in returned.items) {
@@ -382,18 +387,19 @@ extension _AppStorePurchasesReturnCreate on AppStore {
           ),
         );
       }
+      return <BusinessSyncMutation>[
+        (
+          entityType: 'purchase',
+          entityId: returned.id,
+          operation: 'create_return',
+          payload: returned.toJson(),
+        ),
+      ];
     });
     _putPurchaseAtIndex(returned, _purchases.length);
-    _recordSyncChange(
-      entityType: 'purchase',
-      entityId: returned.id,
-      operation: 'create_return',
-      payload: returned.toJson(),
-    );
     await _refreshProductStockCompatibilityCache(affectedProductIds);
     await refreshAfterDatabaseChange(AppStore._stockMovementsKey);
     await _refreshAccountTransactionsFromSqlite();
-    await _saveDirty(purchaseCounter: true, sync: true);
     _touchPurchasesData();
     notifyListeners();
     return returned;
