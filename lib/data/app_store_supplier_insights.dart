@@ -407,12 +407,6 @@ Future<void> _addOrUpdateSupplierProductPriceSerialized(
 Future<void> deleteSupplierProductPrice(String id) async {
     requirePermission(AppPermission.suppliersManage);
     final index = _supplierProductPrices.indexWhere((item) => item.id == id);
-    if (index == -1) return;
-    final updated = _supplierProductPrices[index].copyWith(
-      deletedAt: DateTime.now(),
-      syncStatus: 'pending',
-      lastModifiedByDeviceId: _deviceId,
-    );
     if (LocalDatabaseService.isSqliteAuthoritative) {
       final db = SqliteMigrationManager.database;
       if (db == null) {
@@ -424,7 +418,7 @@ Future<void> deleteSupplierProductPrice(String id) async {
         entityType: 'supplier_product_price',
         entityId: id,
         operation: 'delete',
-        payload: updated.toJson(),
+        payload: index == -1 ? const <String, dynamic>{} : _supplierProductPrices[index].toJson(),
         preparePayload: () async {
           final current = (await BusinessSqliteStore.readSupplierProductPrices(db))
               .where((item) => item.id == id)
@@ -443,12 +437,21 @@ Future<void> deleteSupplierProductPrice(String id) async {
       );
       if (!committed) return;
       final committedIndex = _supplierProductPrices.indexWhere((item) => item.id == id);
-      if (committedIndex == -1) return;
-      _supplierProductPrices[committedIndex] = committedPrice!;
+      if (committedIndex == -1) {
+        _supplierProductPrices.add(committedPrice!);
+      } else {
+        _supplierProductPrices[committedIndex] = committedPrice!;
+      }
       _touchDataRevisions(supplierProductPrices: true);
       notifyListeners();
       return;
     }
+    if (index == -1) return;
+    final updated = _supplierProductPrices[index].copyWith(
+      deletedAt: DateTime.now(),
+      syncStatus: 'pending',
+      lastModifiedByDeviceId: _deviceId,
+    );
     _supplierProductPrices[index] = updated;
     _recordSyncChange(
       entityType: 'supplier_product_price',
