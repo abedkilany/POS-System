@@ -64,6 +64,7 @@ void main() {
         fullName: 'First Bootstrap Owner',
         username: 'first_bootstrap_owner',
         password: 'FirstBootstrapPass123',
+        requestId: 'w16-bootstrap-restart-001',
       );
       final created = store.security.users.single;
       final identityAfterSetup = store.runtime.identity;

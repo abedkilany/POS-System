@@ -68,6 +68,7 @@ void main() {
         fullName: 'First Bootstrap Owner',
         username: 'first_bootstrap_owner',
         password: 'FirstBootstrapPass123',
+        requestId: 'w16-bootstrap-cross-module-001',
       );
       final created = store.security.users.single;
       final identityAfterSetup = store.runtime.identity;
@@ -113,6 +114,11 @@ void main() {
           'First Bootstrap Owner');
       expect(durableOwnerRows.single.read<String>('password_hash'),
           isNot('FirstBootstrapPass123'));
+      final durableAdminRole = (await BusinessSqliteStore.readRoles(db))
+          .singleWhere((role) => role.id == 'admin');
+      expect(durableAdminRole.name, 'Admin');
+      expect(durableAdminRole.isSystem, isTrue);
+      expect(store.security.roleById('admin')?.id, durableAdminRole.id);
 
       await support.shutdownPhase5SqliteStoreForTesting();
       await _reopenValidatedSqlite();

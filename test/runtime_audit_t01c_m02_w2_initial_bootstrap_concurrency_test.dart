@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/store_bootstrap_service.dart';
@@ -23,6 +25,7 @@ void main() {
         fullName: 'W2 Initial Setup Owner',
         username: 'w2_initial_setup_owner',
         password: 'W2InitialSetupPass123',
+        requestId: 'w2-initial-setup-normal-001',
       );
 
       final durableUsers = await BusinessSqliteStore.readUsers(
@@ -57,6 +60,7 @@ void main() {
         required String fullName,
         required String username,
         required String password,
+        required String requestId,
       }) async {
         try {
           await StoreBootstrapService.completeInitialAdminSetup(
@@ -64,6 +68,7 @@ void main() {
             fullName: fullName,
             username: username,
             password: password,
+            requestId: requestId,
           );
           return true;
         } on StateError {
@@ -76,22 +81,35 @@ void main() {
           fullName: 'First Concurrent Admin',
           username: 'first_concurrent_admin',
           password: 'FirstConcurrentPass123',
+          requestId: 'w2-initial-setup-concurrent-first-001',
         ),
         attempt(
           fullName: 'Second Concurrent Admin',
           username: 'second_concurrent_admin',
           password: 'SecondConcurrentPass123',
+          requestId: 'w2-initial-setup-concurrent-second-002',
         ),
       ]);
       final durableUsers = await BusinessSqliteStore.readUsers(
         SqliteMigrationManager.database!,
       );
+      final setupReceipts = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings "
+        "WHERE key LIKE 'initial_admin_setup_receipt_v1_%'",
+      ).get();
 
       expect(outcomes.where((accepted) => accepted), hasLength(1));
       expect(durableUsers, hasLength(1));
       expect(store.security.users, hasLength(1));
       expect(store.security.users.single.username, durableUsers.single.username);
+      expect(store.security.activeUser?.id, durableUsers.single.id);
       expect(store.runtime.identity.deviceRole, DeviceRole.host);
+      expect(setupReceipts, hasLength(1));
+      final receipt =
+          jsonDecode(setupReceipts.single.read<String>('value')) as Map;
+      expect(receipt['userId'], durableUsers.single.id);
+      expect(receipt['username'], durableUsers.single.username);
+      expect(receipt['fullName'], durableUsers.single.fullName);
     },
   );
 }
