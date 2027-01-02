@@ -6,9 +6,13 @@ extension _LocalDatabaseServiceImplPart3
     required List<SyncChange> changeUpserts,
     required List<SyncQueueItem> queueUpserts,
     required Map<String, String> scalarValues,
+    bool preserveSequenceHighWater = false,
   }) async {
     final db = SqliteMigrationManager.database;
     if (!_sqliteReady || db == null) {
+      if (preserveSequenceHighWater) {
+        throw StateError('Authoritative SQLite sync database is unavailable.');
+      }
       await upsertSyncChanges(changeUpserts);
       await upsertSyncQueueItems(queueUpserts);
       for (final entry in scalarValues.entries) {
@@ -16,10 +20,24 @@ extension _LocalDatabaseServiceImplPart3
       }
       return;
     }
+    final committedScalars = Map<String, String>.of(scalarValues);
     await db.transaction(() async {
       await SyncSqliteStore.upsertSyncChanges(db, changeUpserts);
       await SyncSqliteStore.upsertSyncQueueItems(db, queueUpserts);
-      for (final entry in scalarValues.entries) {
+      // A delta-only flush can have captured an older sequence before
+      // another authoritative transaction committed. Never rewind the
+      // durable high-water mark on that path. Full snapshot/restore callers
+      // retain their explicit sequence semantics.
+      if (preserveSequenceHighWater &&
+          committedScalars.containsKey(SyncSqliteStore.syncSequenceKey)) {
+        final key = SyncSqliteStore.syncSequenceKey;
+        final requested = int.tryParse(committedScalars[key]!);
+        final durable = int.tryParse(await SyncSqliteStore.readSyncSequence(db));
+        if (requested != null && durable != null && durable > requested) {
+          committedScalars[key] = durable.toString();
+        }
+      }
+      for (final entry in committedScalars.entries) {
         if (SyncSqliteStore.isSqliteBackedKey(entry.key)) {
           await SyncSqliteStore.saveKeyJson(db, entry.key, entry.value);
         } else {
@@ -48,7 +66,15 @@ extension _LocalDatabaseServiceImplPart3
         }
       }
     });
-    _sqliteMirror.addAll(scalarValues);
+    if (changeUpserts.isNotEmpty &&
+        !committedScalars.containsKey(SyncSqliteStore.syncChangesKey)) {
+      _sqliteMirror.remove(SyncSqliteStore.syncChangesKey);
+    }
+    if (queueUpserts.isNotEmpty &&
+        !committedScalars.containsKey(SyncSqliteStore.syncQueueKey)) {
+      _sqliteMirror.remove(SyncSqliteStore.syncQueueKey);
+    }
+    _sqliteMirror.addAll(committedScalars);
   }
 
   Future<void> upsertBusinessEntityJson(
