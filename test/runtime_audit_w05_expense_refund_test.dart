@@ -94,6 +94,42 @@ void main() {
     expect(await _cash(db),15);
     expect(await _count(db,"SELECT COUNT(*) n FROM cash_ledger_transactions WHERE idempotency_key='expense_refund:w05-refund-retry:same-key'"),1);
     expect(await _count(db,"SELECT COUNT(*) n FROM journal_entries WHERE reference_type='expense_refund' AND reference_id='w05-refund-retry:same-key' AND status='posted'"),1);
+    await expectLater(
+      service.refundExpenseCash(
+        expenseId: 'w05-refund-retry',
+        expenseTitle: 'Refund retry',
+        requestedAmount: 10,
+        maxRefundAmount: 20,
+        cashLocationId: 'w05-refund-drawer',
+        cashDrawerSessionId: 'w05-refund-shift',
+        refundKey: 'same-key',
+      ),
+      throwsStateError,
+    );
+    expect(await _cash(db),15);
+    expect(await _count(db,"SELECT COUNT(*) n FROM settings WHERE key LIKE 'expense_refund_intent_v1_%'"),1);
+  });
+
+  test('[AUD-T01C-W05-082] distinct concurrent refund intents cannot exceed the overpayment cap', () async {
+    final db = await _open(); addTearDown(db.close); await _seedOverpayment(db, 'w05-refund-distinct-cap');
+    final service = PaymentVoucherService(db);
+    Future<double> refund(String key) => service.refundExpenseCash(
+      expenseId: 'w05-refund-distinct-cap',
+      expenseTitle: 'Distinct refund intents',
+      requestedAmount: 20,
+      maxRefundAmount: 20,
+      cashLocationId: 'w05-refund-drawer',
+      cashDrawerSessionId: 'w05-refund-shift',
+      refundKey: key,
+    );
+    final results = await Future.wait(<Future<double>>[
+      refund('distinct-a'),
+      refund('distinct-b'),
+    ]);
+    expect(results, containsAll(<double>[20, 0]));
+    expect(await _cash(db),20);
+    expect(await _count(db,"SELECT COUNT(*) n FROM cash_ledger_transactions WHERE type='expense_refund' AND reference_id LIKE 'w05-refund-distinct-cap:%'"),1);
+    expect(await _count(db,"SELECT COUNT(*) n FROM journal_entries WHERE reference_type='expense_refund' AND reference_id LIKE 'w05-refund-distinct-cap:%' AND status='posted'"),1);
   });
 
   test('[AUD-T01C-W05-032] refund journal and ledger roll back together when refund ledger insert fails', () async {

@@ -2,6 +2,44 @@ part of 'payment_voucher_service.dart';
 
 extension PaymentVoucherServiceSplitPart4 on PaymentVoucherService {
 
+  String _expenseRefundReceiptKey(String idempotencyKey) =>
+      'expense_refund_intent_v1_${sha256.convert(utf8.encode(idempotencyKey))}';
+
+  String _expenseRefundFingerprint({
+    required String expenseId,
+    required double requestedAmount,
+    required double? maxRefundAmount,
+    required String currency,
+    required String notes,
+    required DateTime? date,
+  }) =>
+      sha256.convert(utf8.encode(jsonEncode(<Object?>[
+        expenseId.trim(),
+        requestedAmount,
+        maxRefundAmount,
+        _currency(currency),
+        notes.trim(),
+        date?.toUtc().toIso8601String(),
+      ]))).toString();
+
+  Future<double?> _readExpenseRefundReceipt({
+    required String idempotencyKey,
+    required String fingerprint,
+  }) async {
+    final row = await _db.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(_expenseRefundReceiptKey(idempotencyKey)),
+      ],
+    ).getSingleOrNull();
+    if (row == null) return null;
+    final decoded = jsonDecode(row.read<String>('value'));
+    if (decoded is! Map || decoded['fingerprint'] != fingerprint) {
+      throw StateError('Expense refund key already used for different data.');
+    }
+    return _number(decoded['amount']);
+  }
+
   Future<double> refundPurchaseCash({
     required String purchaseId,
     required String purchaseNo,
@@ -281,23 +319,67 @@ extension PaymentVoucherServiceSplitPart4 on PaymentVoucherService {
     DateTime? date,
   }) async {
     if (!requestedAmount.isFinite || requestedAmount <= 0) return 0;
+    if (maxRefundAmount != null && !maxRefundAmount.isFinite) {
+      throw ArgumentError('Refund cap must be finite.');
+    }
     final cleanExpenseId = expenseId.trim();
     final cleanKey = refundKey.trim().isEmpty ? 'full' : refundKey.trim();
     final refundReferenceId = '$cleanExpenseId:$cleanKey';
     final idempotencyKey = 'expense_refund:$refundReferenceId';
+    final fingerprint = _expenseRefundFingerprint(
+      expenseId: cleanExpenseId,
+      requestedAmount: requestedAmount,
+      maxRefundAmount: maxRefundAmount,
+      currency: currency,
+      notes: notes,
+      date: date,
+    );
+    final receipt = await _readExpenseRefundReceipt(
+      idempotencyKey: idempotencyKey,
+      fingerprint: fingerprint,
+    );
+    if (receipt != null) return receipt;
     final existing = await _db.customSelect(
       "SELECT amount FROM cash_ledger_transactions WHERE idempotency_key = ? AND deleted_at = '' LIMIT 1",
       variables: <Variable<Object>>[Variable<String>(idempotencyKey)],
     ).getSingleOrNull();
     if (existing != null) return _number(existing.data['amount']);
-    final refundable = await refundableCashForExpense(
-      cleanExpenseId,
-      maxRefundAmount: maxRefundAmount,
-    );
-    final amount = _money(min(requestedAmount, refundable));
-    if (amount <= 0) return 0;
     final when = (date ?? DateTime.now()).toUtc();
     final result = await _db.transaction(() async {
+      final receiptInTransaction = await _readExpenseRefundReceipt(
+        idempotencyKey: idempotencyKey,
+        fingerprint: fingerprint,
+      );
+      if (receiptInTransaction != null) return receiptInTransaction;
+      final committedWithKey = await _db.customSelect(
+        "SELECT amount FROM cash_ledger_transactions WHERE idempotency_key = ? AND deleted_at = '' LIMIT 1",
+        variables: <Variable<Object>>[Variable<String>(idempotencyKey)],
+      ).getSingleOrNull();
+      if (committedWithKey != null) {
+        return _number(committedWithKey.data['amount']);
+      }
+
+      var effectiveCap = maxRefundAmount;
+      if (effectiveCap != null) {
+        final expenseRow = await _db.customSelect(
+          "SELECT amount FROM expenses WHERE id = ? AND deleted_at = '' "
+          "AND expense_status = 'Posted' LIMIT 1",
+          variables: <Variable<Object>>[Variable<String>(cleanExpenseId)],
+        ).getSingleOrNull();
+        if (expenseRow == null) return 0.0;
+        final paidInCash = await cashPaidForExpense(cleanExpenseId);
+        final currentOverpayment = max(
+          0.0,
+          paidInCash - _number(expenseRow.data['amount']),
+        );
+        effectiveCap = min(effectiveCap, currentOverpayment);
+      }
+      final refundableInTransaction = await refundableCashForExpense(
+        cleanExpenseId,
+        maxRefundAmount: effectiveCap,
+      );
+      final amount = _money(min(requestedAmount, refundableInTransaction));
+      if (amount <= 0) return 0.0;
       final session = await _db.customSelect(
         "SELECT id FROM cash_drawer_sessions WHERE id = ? AND cash_location_id = ? AND status = 'open' LIMIT 1",
         variables: <Variable<Object>>[
@@ -387,6 +469,20 @@ extension PaymentVoucherServiceSplitPart4 on PaymentVoucherService {
         lastModifiedByDeviceId: deviceId.trim(),
       ));
       await _moveCashLocation(cashLocationId.trim(), amount, now);
+      await _db.customInsert(
+        '''
+        INSERT OR REPLACE INTO settings (key, value, updated_at)
+        VALUES (?, ?, ?)
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(_expenseRefundReceiptKey(idempotencyKey)),
+          Variable<String>(jsonEncode(<String, Object?>{
+            'fingerprint': fingerprint,
+            'amount': amount,
+          })),
+          Variable<String>(DateTime.now().toUtc().toIso8601String()),
+        ],
+      );
       return amount;
     });
     AccountingService.notifyCommittedMutation();
