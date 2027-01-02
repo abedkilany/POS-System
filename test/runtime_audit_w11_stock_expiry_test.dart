@@ -1341,9 +1341,32 @@ void main() {
     ).getSingle();
     expect(repairedCost.read<double>('average_cost'), 4);
 
-    final second = await ProductCostRepairService(store).repair();
-    expect(second.repairedBatches, 0);
-    expect(second.postedRevaluations, 0);
+    final beforeNoOp = await db.customSelect('''
+      SELECT p.version AS productVersion, pc.updated_at AS costUpdatedAt,
+             (SELECT COUNT(*) FROM sync_events e
+              WHERE e.entity_type = 'product'
+                AND e.entity_id = 'w11-cost-repair-product') AS productEvents
+      FROM products p
+      LEFT JOIN product_costs pc ON pc.product_id = p.id AND pc.deleted_at = ''
+      WHERE p.id = 'w11-cost-repair-product'
+    ''').getSingle();
+    final noOpRepairs = await Future.wait(<Future<ProductCostRepairResult>>[
+      ProductCostRepairService(store).repair(),
+      ProductCostRepairService(store).repair(),
+    ]);
+    expect(noOpRepairs.every((repair) => repair.repairedBatches == 0), isTrue);
+    expect(noOpRepairs.every((repair) => repair.rebuiltProducts == 0), isTrue);
+    expect(noOpRepairs.every((repair) => repair.postedRevaluations == 0), isTrue);
+    final afterNoOp = await db.customSelect('''
+      SELECT p.version AS productVersion, pc.updated_at AS costUpdatedAt,
+             (SELECT COUNT(*) FROM sync_events e
+              WHERE e.entity_type = 'product'
+                AND e.entity_id = 'w11-cost-repair-product') AS productEvents
+      FROM products p
+      LEFT JOIN product_costs pc ON pc.product_id = p.id AND pc.deleted_at = ''
+      WHERE p.id = 'w11-cost-repair-product'
+    ''').getSingle();
+    expect(afterNoOp.data, beforeNoOp.data);
     final persistedAfterRestart = await _afterSqliteRestart(store, (reopened) async {
       final cost = await SqliteMigrationManager.database!.customSelect(
         "SELECT average_cost FROM product_costs WHERE product_id = ? AND deleted_at = ''",

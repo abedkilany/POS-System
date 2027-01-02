@@ -8,6 +8,7 @@ import '../../core/storage/sqlite/business_sqlite_store.dart';
 import '../../core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/contracts/application_session.dart';
 import '../../models/product.dart';
+import '../../models/product_costing.dart';
 
 class ProductCostRepairResult {
   const ProductCostRepairResult({
@@ -49,14 +50,6 @@ class ProductCostRepairService {
     if (db == null) {
       throw StateError('SQLite database is not initialized.');
     }
-    await store.catalog.ensureProductsLoaded();
-    await store.catalog.ensureProductCostsLoaded();
-
-    final products = <String, Product>{
-      for (final product in store.catalog.products)
-        if (!product.isDeleted && product.id.trim().isNotEmpty)
-          product.id: product,
-    };
     final now = DateTime.now().toUtc();
     var repairedBatches = 0;
     var postedRevaluations = 0;
@@ -64,9 +57,18 @@ class ProductCostRepairService {
     var rebuiltProducts = 0;
 
     await store.sync.persistBusinessMutations(() async {
+      final durableProducts = <String, Product>{
+        for (final product in await BusinessSqliteStore.readProducts(db))
+          if (!product.isDeleted && product.id.trim().isNotEmpty)
+            product.id: product,
+      };
+      final durableCosts = <String, ProductCost>{
+        for (final cost in await BusinessSqliteStore.readProductCosts(db))
+          cost.productId: cost,
+      };
       final purchaseRepair = await _repairPurchaseBatches(
         db,
-        products: products,
+        products: durableProducts,
         now: now,
       );
       repairedBatches += purchaseRepair.changed;
@@ -74,7 +76,7 @@ class ProductCostRepairService {
       postedRevaluations += purchaseRepair.revaluations;
 
       final manufacturingRepair =
-          await _repairManufacturingBatches(db, products, now);
+          await _repairManufacturingBatches(db, durableProducts, now);
       repairedBatches += manufacturingRepair.changed;
       unresolvedBatches += manufacturingRepair.unresolved;
       postedRevaluations += manufacturingRepair.revaluations;
@@ -100,7 +102,7 @@ class ProductCostRepairService {
       final costUpdates = <Map<String, dynamic>>[];
       for (final row in aggregateRows) {
         final productId = row.data['productId']?.toString() ?? '';
-        final product = products[productId];
+        final product = durableProducts[productId];
         if (product == null) continue;
         final quantity = (row.data['quantity'] as num? ?? 0).toDouble();
         final carryingValue =
@@ -113,27 +115,40 @@ class ProductCostRepairService {
           productId: productId,
           fallback: averageCost,
         );
-        final updated = product.copyWith(
-          cost:
-              product.costCurrency.toUpperCase() == 'USD' ? averageCost : null,
-          originalCost:
-              product.costCurrency.toUpperCase() == 'USD' ? averageCost : null,
-          usdCost: averageCost,
-          updatedAt: now,
-          version: product.version + 1,
-          deviceId: store.runtime.identity.deviceId,
-          lastModifiedByDeviceId: store.runtime.identity.deviceId,
-          syncStatus: 'pending',
-        );
-        productUpdates.add(updated.toJson());
-        costUpdates.add(<String, dynamic>{
-          'productId': productId,
-          'averageCost': averageCost,
-          'lastCost': lastCost,
-          'currencyCode': 'USD',
-          'createdAt': now.toIso8601String(),
-          'updatedAt': now.toIso8601String(),
-        });
+        final updatesReferenceCost = product.costCurrency.toUpperCase() == 'USD';
+        final productCostChanged =
+            (product.usdCost - averageCost).abs() > 0.000001 ||
+                (updatesReferenceCost &&
+                    ((product.cost - averageCost).abs() > 0.000001 ||
+                        (product.originalCost - averageCost).abs() > 0.000001));
+        if (productCostChanged) {
+          final updated = product.copyWith(
+            cost: updatesReferenceCost ? averageCost : null,
+            originalCost: updatesReferenceCost ? averageCost : null,
+            usdCost: averageCost,
+            updatedAt: now,
+            version: product.version + 1,
+            deviceId: store.runtime.identity.deviceId,
+            lastModifiedByDeviceId: store.runtime.identity.deviceId,
+            syncStatus: 'pending',
+          );
+          productUpdates.add(updated.toJson());
+        }
+        final existingCost = durableCosts[productId];
+        final productCostRowChanged = existingCost == null ||
+            (existingCost.averageCost - averageCost).abs() > 0.000001 ||
+            (existingCost.lastCost - lastCost).abs() > 0.000001 ||
+            existingCost.currencyCode.toUpperCase() != 'USD';
+        if (productCostRowChanged) {
+          costUpdates.add(<String, dynamic>{
+            'productId': productId,
+            'averageCost': averageCost,
+            'lastCost': lastCost,
+            'currencyCode': 'USD',
+            'createdAt': now.toIso8601String(),
+            'updatedAt': now.toIso8601String(),
+          });
+        }
       }
 
       if (productUpdates.isNotEmpty) {
