@@ -112,6 +112,11 @@ void main() {
       await store.security.logout();
       final owner = store.security.storeOwnerUser!;
       final database = SqliteMigrationManager.database!;
+      var notifications = 0;
+      void countNotification() => notifications++;
+      store.addListener(countNotification);
+      final durableRemember = LocalDatabaseService.getString('remember_login_v1');
+      final durableActive = LocalDatabaseService.getString('active_user_v1');
       await database.customStatement('''
         CREATE TRIGGER w16_reject_login_write
         BEFORE INSERT ON app_users
@@ -126,8 +131,27 @@ void main() {
           throwsA(anything),
         );
         expect(store.security.activeUser, isNull);
+        expect(store.security.rememberLogin, isFalse);
+        expect(notifications, 0);
+        expect(store.security.users.singleWhere((item) => item.id == owner.id).lastLoginAt, owner.lastLoginAt);
         expect((await BusinessSqliteStore.readUsers(database)).singleWhere((item) => item.id == owner.id).lastLoginAt, owner.lastLoginAt);
+        expect(LocalDatabaseService.getString('remember_login_v1'), durableRemember);
+        expect(LocalDatabaseService.getString('active_user_v1'), durableActive);
+        final durableMarkers = await database.customSelect(
+          'SELECT key, value FROM local_key_values WHERE key IN (?, ?)',
+          variables: <Variable<Object>>[
+            Variable<String>('remember_login_v1'),
+            Variable<String>('active_user_v1'),
+          ],
+        ).get();
+        final markerValues = <String, String>{
+          for (final row in durableMarkers)
+            row.data['key'] as String: row.data['value'] as String,
+        };
+        expect(markerValues['remember_login_v1'], durableRemember);
+        expect(markerValues['active_user_v1'], durableActive);
       } finally {
+        store.removeListener(countNotification);
         await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_login_write');
       }
     });
@@ -228,6 +252,13 @@ void main() {
           SELECT RAISE(ABORT, 'injected W16 user persistence failure');
         END
       ''');
+      final eventsBefore = await database.customSelect(
+        'SELECT sequence, operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('user'),
+          Variable<String>('w16-fail-user'),
+        ],
+      ).get();
       try {
         await expectLater(
           store.security.addOrUpdateUser(
@@ -244,6 +275,14 @@ void main() {
         );
         expect(store.security.users.any((item) => item.id == 'w16-fail-user'), isFalse);
         expect((await BusinessSqliteStore.readUsers(database)).any((item) => item.id == 'w16-fail-user'), isFalse);
+        final eventsAfter = await database.customSelect(
+          'SELECT sequence, operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>('user'),
+            Variable<String>('w16-fail-user'),
+          ],
+        ).get();
+        expect(eventsAfter.map((row) => row.data).toList(), eventsBefore.map((row) => row.data).toList());
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_user_insert');
       }
@@ -299,6 +338,13 @@ void main() {
       const user = AppUser(id: 'w16-failed-edit', fullName: 'Before', username: 'w16_failed_edit', passwordHash: '', roleId: 'admin');
       await store.security.addOrUpdateUser(user, password: 'StaffPass123');
       final database = SqliteMigrationManager.database!;
+      final eventsBefore = await database.customSelect(
+        'SELECT sequence, operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('user'),
+          Variable<String>(user.id),
+        ],
+      ).get();
       await database.customStatement('''
         CREATE TRIGGER w16_reject_user_edit
         BEFORE INSERT ON app_users
@@ -314,6 +360,14 @@ void main() {
         );
         expect(store.security.users.singleWhere((item) => item.id == user.id).fullName, 'Before');
         expect((await BusinessSqliteStore.readUsers(database)).singleWhere((item) => item.id == user.id).fullName, 'Before');
+        final eventsAfter = await database.customSelect(
+          'SELECT sequence, operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>('user'),
+            Variable<String>(user.id),
+          ],
+        ).get();
+        expect(eventsAfter.map((row) => row.data).toList(), eventsBefore.map((row) => row.data).toList());
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_user_edit');
       }
@@ -400,6 +454,13 @@ void main() {
       const role = UserRole(id: 'w16-failed-role-edit', name: 'Before', permissions: {AppPermission.salesView});
       await store.security.addOrUpdateRole(role);
       final database = SqliteMigrationManager.database!;
+      final eventsBefore = await database.customSelect(
+        'SELECT sequence, operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('role'),
+          Variable<String>(role.id),
+        ],
+      ).get();
       await database.customStatement('''
         CREATE TRIGGER w16_reject_role_edit
         BEFORE INSERT ON user_roles
@@ -415,6 +476,14 @@ void main() {
         );
         expect(store.security.roleById(role.id)!.name, 'Before');
         expect((await BusinessSqliteStore.readRoles(database)).singleWhere((item) => item.id == role.id).name, 'Before');
+        final eventsAfter = await database.customSelect(
+          'SELECT sequence, operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>('role'),
+            Variable<String>(role.id),
+          ],
+        ).get();
+        expect(eventsAfter.map((row) => row.data).toList(), eventsBefore.map((row) => row.data).toList());
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_role_edit');
       }
@@ -465,6 +534,14 @@ void main() {
         );
         expect(store.security.roleById('w16-failed-role-create'), isNull);
         expect((await BusinessSqliteStore.readRoles(database)).any((item) => item.id == 'w16-failed-role-create'), isFalse);
+        final events = await database.customSelect(
+          'SELECT sequence, operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>('role'),
+            Variable<String>('w16-failed-role-create'),
+          ],
+        ).get();
+        expect(events, isEmpty);
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_role_create');
       }

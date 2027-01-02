@@ -143,23 +143,57 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
       _failedLoginAttempts.remove(normalized);
       _loginBlockedUntil.remove(normalized);
       final updated = user.copyWith(lastLoginAt: DateTime.now());
+      // Login is a session boundary. Persist it before returning so an
+      // immediate restart or database refresh cannot observe a half-written
+      // user/session state. Keep the in-memory session unpublished until the
+      // durable user row and both session keys commit together.
+      if (LocalDatabaseService.isSqliteAuthoritative &&
+          SqliteMigrationManager.database != null) {
+        final db = SqliteMigrationManager.database!;
+        final candidateUsers = List<AppUser>.from(_users)..[index] = updated;
+        try {
+          await LocalDatabaseService.runSqliteAuthoritativeTransaction(() async {
+            await LocalDatabaseService.setString(
+              AppStore._rememberLoginKey,
+              remember ? 'true' : 'false',
+            );
+            await LocalDatabaseService.setString(
+              AppStore._activeUserKey,
+              remember ? updated.id : '',
+            );
+            await BusinessSqliteStore.saveKeyJson(
+              db,
+              AppStore._usersKey,
+              jsonEncode(candidateUsers.map((item) => item.toJson()).toList()),
+            );
+          });
+        } catch (_) {
+          await LocalDatabaseService.refreshSqliteMirrorAfterRollback();
+          rethrow;
+        }
+      } else {
+        await LocalDatabaseService.setString(
+          AppStore._rememberLoginKey,
+          remember ? 'true' : 'false',
+        );
+        await LocalDatabaseService.setString(
+          AppStore._activeUserKey,
+          remember ? updated.id : '',
+        );
+        final previous = _users[index];
+        _users[index] = updated;
+        try {
+          await _saveRolesAndUsers();
+        } catch (_) {
+          _users[index] = previous;
+          rethrow;
+        }
+      }
       _users[index] = updated;
       _clearSensitiveActionAuthorization();
       _activeUser = updated;
       _rememberLogin = remember;
       notifyListeners();
-      // Login is a session boundary. Persist it before returning so an
-      // immediate restart or database refresh cannot observe a half-written
-      // user/session state.
-      await LocalDatabaseService.setString(
-        AppStore._rememberLoginKey,
-        remember ? 'true' : 'false',
-      );
-      await LocalDatabaseService.setString(
-        AppStore._activeUserKey,
-        remember ? updated.id : '',
-      );
-      await _saveRolesAndUsers();
       unawaited(
         AppLogger.info(
           area: 'login',
@@ -456,6 +490,11 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
       await _updateRoleWithRequest(role, updateRequestId);
       return;
     }
+    if (LocalDatabaseService.isSqliteAuthoritative &&
+        SqliteMigrationManager.database != null) {
+      await _addOrUpdateRoleWithoutRequest(role);
+      return;
+    }
     requirePermission(AppPermission.rolesManage);
     _requireSensitiveActionAuthorization(SensitiveAction.rolesManage);
     if (role.name.trim().isEmpty) throw ArgumentError('Role name is required.');
@@ -513,6 +552,88 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     );
     notifyListeners();
   }
+
+  Future<void> _addOrUpdateRoleWithoutRequest(UserRole role) =>
+      _serializeSyncMaintenance(() async {
+    requirePermission(AppPermission.rolesManage);
+    _requireSensitiveActionAuthorization(SensitiveAction.rolesManage);
+    if (role.name.trim().isEmpty) throw ArgumentError('Role name is required.');
+    final db = SqliteMigrationManager.database!;
+    final requestedId = role.id.trim();
+    final id = requestedId.isEmpty
+        ? 'role_${DateTime.now().microsecondsSinceEpoch}'
+        : requestedId;
+    if (id == 'admin') {
+      throw StateError('The built-in Admin role cannot be edited.');
+    }
+    UserRole? saved;
+    List<UserRole>? updatedRoles;
+    var isCreate = false;
+    await _persistBusinessAndSync(
+      db,
+      entityType: 'role',
+      entityId: id,
+      operation: 'update',
+      resolveOperation: () => isCreate ? 'create' : 'update',
+      payload: const {},
+      preparePayload: () async {
+        final durableRoles = await BusinessSqliteStore.readRoles(db);
+        final index = durableRoles.indexWhere((item) => item.id == id);
+        final current = index == -1 ? null : durableRoles[index];
+        isCreate = current == null;
+        if (current?.isSystem == true || role.isSystem) {
+          throw StateError('System roles cannot be edited.');
+        }
+        final now = DateTime.now();
+        saved = UserRole(
+          id: id,
+          name: role.name.trim(),
+          permissions: role.permissions.intersection(
+              Set<String>.from(AppPermission.all)),
+          isSystem: false,
+          createdAt: current?.createdAt ?? role.createdAt ?? now,
+          updatedAt: now,
+        );
+        updatedRoles = List<UserRole>.from(durableRoles);
+        if (isCreate) {
+          updatedRoles!.add(saved!);
+        } else {
+          updatedRoles![index] = saved!;
+        }
+        return saved!.toJson();
+      },
+      writeBusiness: () async {
+        await BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._rolesKey,
+          jsonEncode(updatedRoles!.map((item) => item.toJson()).toList()),
+        );
+        final row = saved!;
+        await AuditLogger.record(
+          entityType: 'role', entityId: row.id,
+          action: isCreate ? 'create' : 'update',
+          summary: isCreate ? 'Role created' : 'Role updated',
+          details: jsonEncode(<String, Object?>{
+            'name': row.name,
+            'permissions': row.permissions.toList()..sort(),
+          }),
+          userId: _activeUser?.id ?? '', userName: _activeUser?.username ?? '',
+          storeId: appIdentity.storeId, branchId: appIdentity.branchId,
+          sessionId: _deviceId, traceId: _deviceId, deviceId: _deviceId,
+          sourceModule: 'security', isImportant: true,
+          transactionDatabase: db,
+        );
+      },
+    );
+    final row = saved!;
+    final index = _roles.indexWhere((item) => item.id == row.id);
+    if (index == -1) {
+      _roles.add(row);
+    } else {
+      _roles[index] = row;
+    }
+    notifyListeners();
+  });
 
   Future<void> _updateRoleWithRequest(UserRole role, String requestId) =>
       _serializeSyncMaintenance(() async {
