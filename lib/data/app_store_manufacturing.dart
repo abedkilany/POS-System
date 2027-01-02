@@ -359,7 +359,9 @@ extension _AppStoreSplitManufacturing on AppStore {
     // NaN or infinities consistently across storage backends, so those values
     // must fail here with the same domain error before any persistence work.
     if (!outputQuantity.isFinite || outputQuantity <= 0) {
-      throw ArgumentError('Output quantity must be a finite value greater than zero.');
+      throw ArgumentError(
+        'Output quantity must be a finite value greater than zero.',
+      );
     }
     if (components.isEmpty) {
       throw ArgumentError('BOM must contain at least one component.');

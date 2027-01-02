@@ -180,7 +180,8 @@ void main() {
               ],
             ),
             throwsA(isA<ArgumentError>()),
-            reason: 'Output quantity $outputQuantity must fail domain validation.',
+            reason:
+                'Output quantity $outputQuantity must fail domain validation.',
           );
         }
 
